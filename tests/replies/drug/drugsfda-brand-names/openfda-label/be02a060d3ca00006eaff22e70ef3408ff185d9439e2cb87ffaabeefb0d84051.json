@@ -1,0 +1,193 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Fioricet%22%20OR%20openfda.generic_name%3A%22Fioricet%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796760422,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 140,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-08",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "spl_product_data_elements": [
+        "Fioricet Butalbital, Acetaminophen, and Caffeine BUTALBITAL BUTALBITAL ACETAMINOPHEN ACETAMINOPHEN CAFFEINE CAFFEINE Light Blue Body Light Blue Cap FIORICET Hard Gelatin Capsule"
+      ],
+      "boxed_warning": [
+        "Hepatotoxicity Acetaminophen has been associated with cases of acute liver failure, at times resulting in liver transplant and death. Most of the cases of liver injury are associated with the use of acetaminophen at doses that exceed 4000 milligrams per day, and often involve more than one acetaminophen-containing product."
+      ],
+      "description": [
+        "DESCRIPTION Fioricet is supplied in hard-gelatin capsule form for oral administration. Each capsule contains the following active ingredients: Butalbital, USP……………………50 mg Acetaminophen, USP…………….300 mg Caffeine, USP……………………..40 mg Inactive Ingredients: sodium lauryl sulfate, talc, microcrystalline cellulose, stearic acid, FD&C red # 40, titanium dioxide, FD&C blue # 1,FD&C yellow # 6, gelatin. Butalbital (5-allyl-5-isobutylbarbituric acid), is a short to intermediate-acting barbiturate. It has the following structural formula: Acetaminophen (4´-hydroxyacetanilide), is a non-opiate, non-salicylate analgesic and antipyretic. It has the following structural formula: Caffeine (1,3,7-trimethylxanthine), is a central nervous system stimulant. It has the following structural formula: Butalbital SF Acetaminophen SF Caffeine SF"
+      ],
+      "clinical_pharmacology": [
+        "CLINICAL PHARMACOLOGY This combination drug product is intended as a treatment for tension headache. It consists of a fixed combination of butalbital, acetaminophen, and caffeine. The role each component plays in the relief of the complex of symptoms known as tension headache is incompletely understood. Pharmacokinetics The behavior of the individual components is described below. Butalbital Butalbital is well absorbed from the gastrointestinal tract and is expected to distribute to most tissues in the body. Barbiturates in general may appear in breast milk and readily cross the placental barrier. They are bound to plasma and tissue proteins to a varying degree and binding increases directly as a function of lipid solubility. Elimination of butalbital is primarily via the kidney (59% to 88% of the dose) as unchanged drug or metabolites. The plasma half-life is about 35 hours. Urinary excretion products include parent drug (about 3.6% of the dose), 5-isobutyl-5-(2, 3-dihydroxypropyl) barbituric acid (about 24% of the dose), 5-allyl-5(3-hydroxy-2-methyl-1-propyl) barbituric acid (about 4.8% of the dose), products with the barbituric acid ring hydrolyzed with excretion of urea (about 14% of the dose), as well as unidentified materials. Of the material excreted in the urine, 32% is conjugated. The in vitro plasma protein binding of butalbital is 45% over the concentration range of 0.5-20 mcg/mL. This falls within the range of plasma protein binding (20%-45%) reported with other barbiturates such as phenobarbital, pentobarbital, and secobarbital sodium. The plasma-to-blood concentration ratio was almost unity, indicating that there is no preferential distribution of butalbital into either plasma or blood cells. [See OVERDOSAGE for toxicity information.] Acetaminophen Acetaminophen is rapidly absorbed from the gastrointestinal tract and is distributed throughout most body tissues. The plasma half-life is 1.25 to 3 hours, but may be increased by liver damage and following overdosage. Elimination of acetaminophen is principally by liver metabolism (conjugation) and subsequent renal excretion of metabolites. Approximately 85% of an oral dose appears in the urine within 24 hours of administration, most as the glucuronide conjugate, with small amounts of other conjugates and unchanged drug. [See OVERDOSAGE for toxicity information.] Caffeine Like most xanthines, caffeine is rapidly absorbed and distributed in all body tissues and fluids, including the CNS, fetal tissues, and breast milk. Caffeine is cleared through metabolism and excretion in the urine. The plasma half-life is about 3 hours. Hepatic biotransformation prior to excretion results in about equal amounts of 1-methylxanthine and 1-methyluric acid. Of the 70% of the dose that is recovered in the urine, only 3% is unchanged drug. [See OVERDOSAGE for toxicity information.]",
+        "Pharmacokinetics The behavior of the individual components is described below. Butalbital Butalbital is well absorbed from the gastrointestinal tract and is expected to distribute to most tissues in the body. Barbiturates in general may appear in breast milk and readily cross the placental barrier. They are bound to plasma and tissue proteins to a varying degree and binding increases directly as a function of lipid solubility. Elimination of butalbital is primarily via the kidney (59% to 88% of the dose) as unchanged drug or metabolites. The plasma half-life is about 35 hours. Urinary excretion products include parent drug (about 3.6% of the dose), 5-isobutyl-5-(2, 3-dihydroxypropyl) barbituric acid (about 24% of the dose), 5-allyl-5(3-hydroxy-2-methyl-1-propyl) barbituric acid (about 4.8% of the dose), products with the barbituric acid ring hydrolyzed with excretion of urea (about 14% of the dose), as well as unidentified materials. Of the material excreted in the urine, 32% is conjugated. The in vitro plasma protein binding of butalbital is 45% over the concentration range of 0.5-20 mcg/mL. This falls within the range of plasma protein binding (20%-45%) reported with other barbiturates such as phenobarbital, pentobarbital, and secobarbital sodium. The plasma-to-blood concentration ratio was almost unity, indicating that there is no preferential distribution of butalbital into either plasma or blood cells. [See OVERDOSAGE for toxicity information.] Acetaminophen Acetaminophen is rapidly absorbed from the gastrointestinal tract and is distributed throughout most body tissues. The plasma half-life is 1.25 to 3 hours, but may be increased by liver damage and following overdosage. Elimination of acetaminophen is principally by liver metabolism (conjugation) and subsequent renal excretion of metabolites. Approximately 85% of an oral dose appears in the urine within 24 hours of administration, most as the glucuronide conjugate, with small amounts of other conjugates and unchanged drug. [See OVERDOSAGE for toxicity information.] Caffeine Like most xanthines, caffeine is rapidly absorbed and distributed in all body tissues and fluids, including the CNS, fetal tissues, and breast milk. Caffeine is cleared through metabolism and excretion in the urine. The plasma half-life is about 3 hours. Hepatic biotransformation prior to excretion results in about equal amounts of 1-methylxanthine and 1-methyluric acid. Of the 70% of the dose that is recovered in the urine, only 3% is unchanged drug. [See OVERDOSAGE for toxicity information.]"
+      ],
+      "indications_and_usage": [
+        "INDICATIONS AND USAGE Fioricet is indicated for the relief of the symptom complex of tension (or muscle contraction) headache. Evidence supporting the efficacy and safety of this combination product in the treatment of multiple recurrent headaches is unavailable. Caution in this regard is required because butalbital is habit-forming and potentially abusable."
+      ],
+      "contraindications": [
+        "CONTRAINDICATIONS This product is contraindicated under the following conditions: Hypersensitivity or intolerance to any component of this product Patients with porphyria."
+      ],
+      "warnings": [
+        "WARNINGS Butalbital is habit-forming and potentially abusable. Consequently, the extended use of this product is not recommended. Hepatotoxicity Acetaminophen has been associated with cases of acute liver failure, at times resulting in liver transplant and death. Most of the cases of liver injury are associated with the use of acetaminophen at doses that exceed 4000 milligrams per day, and often involve more than one acetaminophen-containing product. The excessive intake of acetaminophen may be intentional to cause self-harm or unintentional as patients attempt to obtain more pain relief or unknowingly take other acetaminophen-containing products. The risk of acute liver failure is high in individuals with underlying liver disease and in individuals who ingest alcohol while taking acetaminophen. Instruct patients to look for acetaminophen or APAP on package labels and not to use more than one product that contains acetaminophen. Instruct patients to seek medical attention immediately upon ingestion of more than 4000 milligrams of acetaminophen per day, even if they feel well. Serious Skin Reactions Rarely, acetaminophen may cause serious skin reactions such as acute generalized exanthematous pustulosis (AGEP), Stevens-Johnson Syndrome (SJS), and toxic epidermal necrolysis (TEN), which can be fatal. Patients should be informed about the signs of serious skin reactions and use of the drug should be discontinued at the first appearance of skin rash or any other sign of hypersensitivity. Hypersensitivity/ Anaphylaxis There have been post-marketing reports of hypersensitivity and anaphylaxis associated with use of acetaminophen. Clinical signs included swelling of the face, mouth, and throat, respiratory distress, urticaria, rash, pruritus, and vomiting. There were infrequent reports of life-threatening anaphylaxis requiring emergency medical attention. Instruct patients to discontinue Fioricet immediately and seek medical care if they experience these symptoms. Do not prescribe Fioricet for patients with acetaminophen allergy.",
+        "Hepatotoxicity Acetaminophen has been associated with cases of acute liver failure, at times resulting in liver transplant and death. Most of the cases of liver injury are associated with the use of acetaminophen at doses that exceed 4000 milligrams per day, and often involve more than one acetaminophen-containing product. The excessive intake of acetaminophen may be intentional to cause self-harm or unintentional as patients attempt to obtain more pain relief or unknowingly take other acetaminophen-containing products. The risk of acute liver failure is high in individuals with underlying liver disease and in individuals who ingest alcohol while taking acetaminophen. Instruct patients to look for acetaminophen or APAP on package labels and not to use more than one product that contains acetaminophen. Instruct patients to seek medical attention immediately upon ingestion of more than 4000 milligrams of acetaminophen per day, even if they feel well.",
+        "Serious Skin Reactions Rarely, acetaminophen may cause serious skin reactions such as acute generalized exanthematous pustulosis (AGEP), Stevens-Johnson Syndrome (SJS), and toxic epidermal necrolysis (TEN), which can be fatal. Patients should be informed about the signs of serious skin reactions and use of the drug should be discontinued at the first appearance of skin rash or any other sign of hypersensitivity.",
+        "Hypersensitivity/ Anaphylaxis There have been post-marketing reports of hypersensitivity and anaphylaxis associated with use of acetaminophen. Clinical signs included swelling of the face, mouth, and throat, respiratory distress, urticaria, rash, pruritus, and vomiting. There were infrequent reports of life-threatening anaphylaxis requiring emergency medical attention. Instruct patients to discontinue Fioricet immediately and seek medical care if they experience these symptoms. Do not prescribe Fioricet for patients with acetaminophen allergy."
+      ],
+      "precautions": [
+        "PRECAUTIONS General Fioricet should be prescribed with caution in certain special-risk patients, such as the elderly or debilitated, and those with severe impairment of renal or hepatic function, or acute abdominal conditions. Information for Patients This product may impair mental and/or physical abilities required for the performance of potentially hazardous tasks such as driving a car or operating machinery. Such tasks should be avoided while taking this product. Alcohol and other CNS depressants may produce an additive CNS depression when taken with this combination product, and should be avoided. Butalbital may be habit-forming. Patients should take the drug only for as long as it is prescribed, in the amounts prescribed, and no more frequently than prescribed. For information on use in geriatric patients, (see PRECAUTIONS /Geriatric Use) . • Do not take Fioricet if you are allergic to any of its ingredients. • If you develop signs of allergy such as a rash or difficulty breathing stop taking Fioricet and contact your healthcare provider immediately. • Do not take more than 4000 milligrams of acetaminophen per day. Call your doctor if you took more than the recommended dose. Laboratory Tests In patients with severe hepatic or renal disease, effects of therapy should be monitored with serial liver and/or renal function tests. Drug Interactions The CNS effects of butalbital may be enhanced by monoamine oxidase (MAO) inhibitors. Butalbital, acetaminophen, and caffeine may enhance the effects of: other narcotic analgesics, alcohol, general anesthetics, tranquilizers such as chlordiazepoxide, sedative-hypnotics, or other CNS depressants, causing increased CNS depression. Drug/Laboratory Test Interactions Acetaminophen may produce false-positive test results for urinary 5-hydroxyindoleacetic acid. Carcinogenesis, Mutagenesis, Impairment of Fertility No adequate studies have been conducted in animals to determine whether acetaminophen or butalbital have a potential for carcinogenesis, mutagenesis or impairment of fertility. Pregnancy Teratogenic Effects Pregnancy Category C : Animal reproduction studies have not been conducted with this combination product. It is also not known whether butalbital, acetaminophen, and caffeine can cause fetal harm when administered to a pregnant woman or can affect reproduction capacity. This product should be given to a pregnant woman only when clearly needed. Nonteratogenic Effects Withdrawal seizures were reported in a two-day-old male infant whose mother had taken a butalbital-containing drug during the last two months of pregnancy. Butalbital was found in the infant’s serum. The infant was given phenobarbital 5 mg/kg, which was tapered without further seizure or other withdrawal symptoms. Nursing Mothers Caffeine, barbiturates, and acetaminophen are excreted in breast milk in small amounts, but the significance of their effects on nursing infants is not known. Because of potential for serious adverse reactions in nursing infants from butalbital, acetaminophen, and caffeine, a decision should be made whether to discontinue nursing or to discontinue the drug, taking into account the importance of the drug to the mother. Pediatric Use Safety and effectiveness in pediatric patients below the age of 12 have not been established. Geriatric Use Clinical studies of butalbital, acetaminophen, and caffeine capsules did not include sufficient numbers of subjects aged 65 and over to determine whether they respond differently from younger subjects. Other reported clinical experience has not identified differences in responses between the elderly and younger patients. In general, dose selection for an elderly patient should be cautious, usually starting at the low end of the dosing range, reflecting the greater frequency of decreased hepatic, renal, or cardiac function, and of concomitant disease or other drug therapy. Butalbital is known to be substantially excreted by the kidney, and the risk of toxic reactions to this drug may be greater in patients with impaired renal function. Because elderly patients are more likely to have decreased renal function, care should be taken in dose selection, and it may be useful to monitor renal function."
+      ],
+      "general_precautions": [
+        "General Fioricet should be prescribed with caution in certain special-risk patients, such as the elderly or debilitated, and those with severe impairment of renal or hepatic function, or acute abdominal conditions."
+      ],
+      "information_for_patients": [
+        "Information for Patients This product may impair mental and/or physical abilities required for the performance of potentially hazardous tasks such as driving a car or operating machinery. Such tasks should be avoided while taking this product. Alcohol and other CNS depressants may produce an additive CNS depression when taken with this combination product, and should be avoided. Butalbital may be habit-forming. Patients should take the drug only for as long as it is prescribed, in the amounts prescribed, and no more frequently than prescribed. For information on use in geriatric patients, (see PRECAUTIONS /Geriatric Use) . • Do not take Fioricet if you are allergic to any of its ingredients. • If you develop signs of allergy such as a rash or difficulty breathing stop taking Fioricet and contact your healthcare provider immediately. • Do not take more than 4000 milligrams of acetaminophen per day. Call your doctor if you took more than the recommended dose."
+      ],
+      "laboratory_tests": [
+        "Laboratory Tests In patients with severe hepatic or renal disease, effects of therapy should be monitored with serial liver and/or renal function tests."
+      ],
+      "drug_interactions": [
+        "Drug Interactions The CNS effects of butalbital may be enhanced by monoamine oxidase (MAO) inhibitors. Butalbital, acetaminophen, and caffeine may enhance the effects of: other narcotic analgesics, alcohol, general anesthetics, tranquilizers such as chlordiazepoxide, sedative-hypnotics, or other CNS depressants, causing increased CNS depression."
+      ],
+      "drug_and_or_laboratory_test_interactions": [
+        "Drug/Laboratory Test Interactions Acetaminophen may produce false-positive test results for urinary 5-hydroxyindoleacetic acid."
+      ],
+      "carcinogenesis_and_mutagenesis_and_impairment_of_fertility": [
+        "Carcinogenesis, Mutagenesis, Impairment of Fertility No adequate studies have been conducted in animals to determine whether acetaminophen or butalbital have a potential for carcinogenesis, mutagenesis or impairment of fertility."
+      ],
+      "pregnancy": [
+        "Pregnancy Teratogenic Effects Pregnancy Category C : Animal reproduction studies have not been conducted with this combination product. It is also not known whether butalbital, acetaminophen, and caffeine can cause fetal harm when administered to a pregnant woman or can affect reproduction capacity. This product should be given to a pregnant woman only when clearly needed. Nonteratogenic Effects Withdrawal seizures were reported in a two-day-old male infant whose mother had taken a butalbital-containing drug during the last two months of pregnancy. Butalbital was found in the infant’s serum. The infant was given phenobarbital 5 mg/kg, which was tapered without further seizure or other withdrawal symptoms."
+      ],
+      "teratogenic_effects": [
+        "Teratogenic Effects Pregnancy Category C : Animal reproduction studies have not been conducted with this combination product. It is also not known whether butalbital, acetaminophen, and caffeine can cause fetal harm when administered to a pregnant woman or can affect reproduction capacity. This product should be given to a pregnant woman only when clearly needed."
+      ],
+      "nonteratogenic_effects": [
+        "Nonteratogenic Effects Withdrawal seizures were reported in a two-day-old male infant whose mother had taken a butalbital-containing drug during the last two months of pregnancy. Butalbital was found in the infant’s serum. The infant was given phenobarbital 5 mg/kg, which was tapered without further seizure or other withdrawal symptoms."
+      ],
+      "nursing_mothers": [
+        "Nursing Mothers Caffeine, barbiturates, and acetaminophen are excreted in breast milk in small amounts, but the significance of their effects on nursing infants is not known. Because of potential for serious adverse reactions in nursing infants from butalbital, acetaminophen, and caffeine, a decision should be made whether to discontinue nursing or to discontinue the drug, taking into account the importance of the drug to the mother."
+      ],
+      "pediatric_use": [
+        "Pediatric Use Safety and effectiveness in pediatric patients below the age of 12 have not been established."
+      ],
+      "geriatric_use": [
+        "Geriatric Use Clinical studies of butalbital, acetaminophen, and caffeine capsules did not include sufficient numbers of subjects aged 65 and over to determine whether they respond differently from younger subjects. Other reported clinical experience has not identified differences in responses between the elderly and younger patients. In general, dose selection for an elderly patient should be cautious, usually starting at the low end of the dosing range, reflecting the greater frequency of decreased hepatic, renal, or cardiac function, and of concomitant disease or other drug therapy. Butalbital is known to be substantially excreted by the kidney, and the risk of toxic reactions to this drug may be greater in patients with impaired renal function. Because elderly patients are more likely to have decreased renal function, care should be taken in dose selection, and it may be useful to monitor renal function."
+      ],
+      "adverse_reactions": [
+        "ADVERSE REACTIONS Frequently Observed The most frequently reported adverse reactions are drowsiness, lightheadedness, dizziness, sedation, shortness of breath, nausea, vomiting, abdominal pain, and intoxicated feeling. Infrequently Observed All adverse events tabulated below are classified as infrequent. Central Nervous System: headache, shaky feeling, tingling, agitation, fainting, fatigue, heavy eyelids, high energy, hot spells, numbness, sluggishness, seizure. Mental confusion, excitement, or depression can also occur due to intolerance, particularly in elderly or debilitated patients, or due to overdosage of butalbital. Autonomic Nervous System: dry mouth, hyperhidrosis. Gastrointestinal: difficulty swallowing, heartburn, flatulence, constipation. Cardiovascular: tachycardia. Musculoskeletal: leg pain, muscle fatigue. Genitourinary: diuresis. Miscellaneous: pruritus, fever, earache, nasal congestion, tinnitus, euphoria, allergic reactions. Several cases of dermatological reactions, including toxic epidermal necrolysis and erythema multiforme, have been reported. The following adverse drug events may be borne in mind as potential effects of the components of this product. Potential effects of high dosage are listed in the OVERDOSAGE section. Acetaminophen: allergic reactions, rash, thrombocytopenia, agranulocytosis. Caffeine: cardiac stimulation, irritability, tremor, dependence, nephrotoxicity, hyperglycemia. To report SUSPECTED ADVERSE REACTIONS, contact LGM Pharma Solutions at 1-877-288-1495 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch for voluntary reporting of adverse reactions."
+      ],
+      "drug_abuse_and_dependence": [
+        "DRUG ABUSE AND DEPENDENCE Abuse and Dependence Butalbital Barbiturates may be habit-forming: Tolerance, psychological dependence, and physical dependence may occur especially following prolonged use of high doses of barbiturates. The average daily dose for the barbiturate addict is usually about 1500 mg. As tolerance to barbiturates develops, the amount needed to maintain the same level of intoxication increases; tolerance to a fatal dosage, however, does not increase more than two-fold. As this occurs, the margin between an intoxication dosage and fatal dosage becomes smaller. The lethal dose of a barbiturate is far less if alcohol is also ingested. Major withdrawal symptoms (convulsions and delirium) may occur within 16 hours and last up to 5 days after abrupt cessation of these drugs. Intensity of withdrawal symptoms gradually declines over a period of approximately 15 days. Treatment of barbiturate dependence consists of cautious and gradual withdrawal of the drug. Barbiturate-dependent patients can be withdrawn by using a number of different withdrawal regimens. One method involves initiating treatment at the patient’s regular dosage level and gradually decreasing the daily dosage as tolerated by the patient.",
+        "Abuse and Dependence Butalbital Barbiturates may be habit-forming: Tolerance, psychological dependence, and physical dependence may occur especially following prolonged use of high doses of barbiturates. The average daily dose for the barbiturate addict is usually about 1500 mg. As tolerance to barbiturates develops, the amount needed to maintain the same level of intoxication increases; tolerance to a fatal dosage, however, does not increase more than two-fold. As this occurs, the margin between an intoxication dosage and fatal dosage becomes smaller. The lethal dose of a barbiturate is far less if alcohol is also ingested. Major withdrawal symptoms (convulsions and delirium) may occur within 16 hours and last up to 5 days after abrupt cessation of these drugs. Intensity of withdrawal symptoms gradually declines over a period of approximately 15 days. Treatment of barbiturate dependence consists of cautious and gradual withdrawal of the drug. Barbiturate-dependent patients can be withdrawn by using a number of different withdrawal regimens. One method involves initiating treatment at the patient’s regular dosage level and gradually decreasing the daily dosage as tolerated by the patient."
+      ],
+      "overdosage": [
+        "OVERDOSAGE Following an acute overdosage of butalbital, acetaminophen, and caffeine, toxicity may result from the barbiturate or the acetaminophen. Toxicity due to caffeine is less likely, due to the relatively small amounts in this formulation. Signs and Symptoms Toxicity from barbiturate poisoning includes drowsiness, confusion, and coma; respiratory depression; hypotension; and hypovolemic shock. In acetaminophen overdosage: dose-dependent, potentially fatal hepatic necrosis is the most serious adverse effect. Renal tubular necrosis, hypoglycemic coma, and coagulation defects may also occur. Early symptoms following a potentially hepatotoxic overdose may include: nausea, vomiting, diaphoresis, and general malaise. Clinical and laboratory evidence of hepatic toxicity may not be apparent until 48 to 72 hours post-ingestion. Acute caffeine poisoning may cause insomnia, restlessness, tremor, and delirium, tachycardia and extrasystoles. Treatment A single or multiple drug overdose with this combination product is a potentially lethal polydrug overdose, and consultation with a regional poison control center is recommended. Immediate treatment includes support of cardiorespiratory function and measures to reduce drug absorption. Oxygen, intravenous fluids, vasopressors, and other supportive measures should be employed as indicated. Assisted or controlled ventilation should also be considered. Gastric decontamination with activated charcoal should be administered just prior to N-acetylcysteine (NAC) to decrease systemic absorption if acetaminophen ingestion is known or suspected to have occurred within a few hours of presentation. Serum acetaminophen levels should be obtained immediately if the patient presents 4 hours or more after ingestion to assess potential risk of hepatotoxicity; acetaminophen levels drawn less than 4 hours post-ingestion may be misleading. To obtain the best possible outcome, NAC should be administered as soon as possible where impending or evolving liver injury is suspected. Intravenous NAC may be administered when circumstances preclude oral administration. Vigorous supportive therapy is required in severe intoxication. Procedures to limit the continuing absorption of the drug must be readily performed since the hepatic injury is dose dependent and occurs early in the course of intoxication."
+      ],
+      "dosage_and_administration": [
+        "DOSAGE AND ADMINISTRATION 1 or 2 capsules every 4 hours as needed. Total daily dosage should not exceed 6 capsules. Extended and repeated use of this product is not recommended because of the potential for physical dependence."
+      ],
+      "how_supplied": [
+        "HOW SUPPLIED Fioricet 50 mg/300 mg/40 mg Containing 50 mg butalbital, 300 mg acetaminophen, and 40 mg caffeine. Available as hard gelatin capsules with a light blue opaque body and a light blue opaque cap. Cap is imprinted twice with \"FIORICET\" in black and body is imprinted twice with a three-head profile \" \" in black. The capsules are supplied in bottles of 100 capsules (NDC 52544-080-01). Store at 20 o to 25 o C (68 o to 77 o F) [see USP Controlled Room Temperature.] Dispense in a tight, light-resistant container. Rx only Manufactured by: LGM Pharma Solutions, LLC Irvine, CA 92614 Manufactured for: Teva Pharmaceuticals USA, Inc. Parsippany, NJ 07054 7029-0100-WB-EC Rev. 01/2021 Watson 3 Heads Imprint"
+      ],
+      "package_label_principal_display_panel": [
+        "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL NDC 52544-080-01 Fioricet ® (butalbital, acetaminophen, and caffeine capsules, USP) Each Capsule Contains: Butalbital, USP...............................................50 mg Warning: May be habit-forming Acetaminophen, USP ................................... 300 mg Caffeine, USP.................................................40 mg RX only 100 Capsules image"
+      ],
+      "set_id": "c018be7d-f7b8-45e2-97b8-8e7a71740657",
+      "id": "b31b5178-c2d3-4d0c-9e68-95acc212a74a",
+      "effective_time": "20251210",
+      "version": "11",
+      "openfda": {
+        "application_number": [
+          "ANDA040885"
+        ],
+        "brand_name": [
+          "Fioricet"
+        ],
+        "generic_name": [
+          "BUTALBITAL, ACETAMINOPHEN, AND CAFFEINE"
+        ],
+        "manufacturer_name": [
+          "Actavis Pharma, Inc."
+        ],
+        "product_ndc": [
+          "52544-080"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "BUTALBITAL",
+          "ACETAMINOPHEN",
+          "CAFFEINE"
+        ],
+        "rxcui": [
+          "889520",
+          "1432261"
+        ],
+        "spl_id": [
+          "b31b5178-c2d3-4d0c-9e68-95acc212a74a"
+        ],
+        "spl_set_id": [
+          "c018be7d-f7b8-45e2-97b8-8e7a71740657"
+        ],
+        "package_ndc": [
+          "52544-080-01"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0352544080018"
+        ],
+        "nui": [
+          "N0000175693",
+          "M0002177",
+          "N0000175739",
+          "N0000175729",
+          "N0000175790",
+          "M0023046"
+        ],
+        "pharm_class_epc": [
+          "Barbiturate [EPC]",
+          "Central Nervous System Stimulant [EPC]",
+          "Methylxanthine [EPC]"
+        ],
+        "pharm_class_cs": [
+          "Barbiturates [CS]",
+          "Xanthines [CS]"
+        ],
+        "pharm_class_pe": [
+          "Central Nervous System Stimulation [PE]"
+        ],
+        "unii": [
+          "KHS0AZ4JVK",
+          "362O9ITL9D",
+          "3G6A5W338E"
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

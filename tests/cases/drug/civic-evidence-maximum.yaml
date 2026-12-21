@@ -1,0 +1,19 @@
+feature: drug-civic
+story: CIViC therapy evidence accepts the advertised page size of 200.
+live_check: Synthetic CIViC claim from the evidence fixture generator.
+replay: drug/civic-evidence-streams
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, drug, '5', civic, --source, civic, --civic-kind, evidence, --section-limit, '200', --evidence-level, A, --evidence-status, accepted]
+    expect: &large_page
+      /status: complete
+      /result/civic/data/evidence/page/total: 1
+      /result/civic/data/evidence/page/returned: 1
+      /result/civic/data/evidence/records/0/claim/record/id: EID900008
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: '5', section: civic, source: civic, civic_kind: evidence, section_limit: 200, evidence_level: [A], evidence_status: accepted}
+    expect: *large_page

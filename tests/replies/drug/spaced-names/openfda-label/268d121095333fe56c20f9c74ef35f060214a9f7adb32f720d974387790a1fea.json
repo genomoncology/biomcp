@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=metamizole%20sodium",
+  "exchanges": [
+    {
+      "fetched": 1796743634,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 117,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data": [{"spl_version": 1, "published_date": "Nov 23, 2026", "title": "METAMIZOLE SODIUM MONOHYDRATE POWDER [EVEREEN SHANGHAI BIOTECHNOLOGY LTD.]", "setid": "ecbe5305-fcd2-48af-9176-5071bc2a14d0"}, {"spl_version": 2, "published_date": "Jan 09, 2025", "title": "DIPYRONE (METAMIZOLE SODIUM) MONOHYDRATE POWDER [AX PHARMACEUTICAL CORP]", "setid": "d005e5de-8fce-4794-a9b9-1b7f66c65cec"}, {"spl_version": 1, "published_date": "Jan 07, 2025", "title": "METAMIZOLE SODIUM POWDER [EVEREEN SHANGHAI BIOTECHNOLOGY LTD.]", "setid": "1e5680ba-4a09-4fd2-bbab-eb5c226a2c5c"}, {"spl_version": 1, "published_date": "Mar 08, 2021", "title": "METAMIZOLE SODIUM POWDER [PROFESSIONAL GROUP OF PHARMACISTS NEW YORK LLC]", "setid": "883f2214-e3f5-4877-8429-1223a66e58f2"}, {"spl_version": 1, "published_date": "Dec 06, 2017", "title": "AX PHARMACEUTICAL CORP (METAMIZOLE SODIUM) POWDER [AX PHARMACEUTICAL CORP]", "setid": "cdcb4a7d-c019-4f40-af37-2aa73ee1cd99"}, {"spl_version": 1, "published_date": "Dec 05, 2017", "title": "AX PHARMACEUTICAL CORP (METAMIZOLE SODIUM) POWDER [AX PHARMACEUTICAL CORP]", "setid": "fc54a563-2705-45c9-913a-f5513a466765"}, {"spl_version": 1, "published_date": "May 22, 2014", "title": "METAMIZOLE SODIUM POWDER [AMERICAN PHARMACEUTICAL INGREDIENTS LLC]", "setid": "9fb5c122-d499-4ed3-9718-9c4410ec9c99"}], "metadata": {"db_published_date": "Dec 07, 2026 11:07:36PM EST", "elements_per_page": 100, "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=metamizole%20sodium", "next_page_url": "null", "total_elements": 7, "total_pages": 1, "current_page": 1, "previous_page": "null", "previous_page_url": "null", "next_page": "null"}}
+      }
+    }
+  ]
+}

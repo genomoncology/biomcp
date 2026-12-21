@@ -1,0 +1,538 @@
+{
+  "feature": "drug-ema",
+  "live_check": "synthetic authored EMA medicine pages and PDFs; no live provider observation",
+  "story": "Read and search EMA European product information and opinion/refusal summaries on demand by section number, section name or --find, with document date/revision and link, distinguishing no document published yet, section not found, unreadable PDF and source failure across CLI, MCP and hosted mode without falling back to a US label.",
+  "replay": "drug/ema-label",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ema"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/rows": 9
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "EMEA/H/C/009903",
+        "--source",
+        "ema"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "EMEA/H/C/009903",
+        "/result/available_sections": [
+          "regulatory",
+          "label"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "EMEA/H/C/009903",
+        "regulatory",
+        "--source",
+        "ema"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "EMEA/H/C/009903",
+        "/result/regulatory/state": "data"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-label/9",
+        "/status": "complete",
+        "/result/identity/id": "EMEA/H/C/004077",
+        "/result/label/state": "empty",
+        "/result/sections": {
+          "includes_all_of": [
+            "4.1 Therapeutic indications",
+            "4.4 Special warnings and precautions for use",
+            "5.1 Pharmacodynamic properties",
+            "summary_of_opinion"
+          ]
+        },
+        "/result/hint": "EMA European product information (revised 2026-07-21, revision 30, https://www.ema.europa.eu/en/documents/product-information/darzalex-epar-product-information_en.pdf). Pass sections as label_section (--label-section on the command line), by number (such as 4.4) or name, separated by commas, to read their text. Also published: summary_of_opinion (https://www.ema.europa.eu/en/documents/smop-initial/chmp-summary-opinion-darzalex_en.pdf).",
+        "/sources/0/source": "ema"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.4",
+        "--section-limit",
+        "1"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.4",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-label/9",
+        "/status": "complete",
+        "/result/identity/id": "EMEA/H/C/004077",
+        "/result/label/state": "data",
+        "/result/label/source": "ema",
+        "/result/label/data/heading": "4.4 Special warnings and precautions for use",
+        "/result/label/data/label/id": "EMEA/H/C/004077",
+        "/result/label/data/label/version": "30",
+        "/result/label/data/label/revised": "2026-07-21",
+        "/result/label/data/label/url": "https://www.ema.europa.eu/en/documents/product-information/darzalex-epar-product-information_en.pdf",
+        "/result/label/data/offset": 0,
+        "/result/label/data/fragments": {
+          "count": 1
+        },
+        "/next/0/kind": "page"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "EMEA/H/C/004077",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "special_warnings_and_precautions_for_use",
+        "--section-offset",
+        "1",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "4.4 Special warnings and precautions for use",
+        "/result/label/data/offset": 1,
+        "/result/label/data/fragments": {
+          "count": 2
+        },
+        "/result/label/data": {
+          "omits": [
+            "remaining"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "5.1",
+        "--find",
+        "MMY3019"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "5.1",
+        "--find",
+        "MMY3019"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "5.1 Pharmacodynamic properties",
+        "/result/label/data/text": "",
+        "/result/label/data/search/matched": true,
+        "/result/label/data/search/total_matches": 1,
+        "/result/label/data/search/excerpts/0/text": "Study MMY3019 (CEPHEUS) was a Phase 3 study comparing D-VRd versus VRd in newly diagnosed multiple myeloma patients for whom autologous stem cell transplant was not planned. The primary efficacy endpoint was overall MRD-negativity rate (10^-5), which was 60.9% in the D-VRd arm versus 39.4% in the VRd arm.",
+        "/result/label/data/label/url": "https://www.ema.europa.eu/en/documents/product-information/darzalex-epar-product-information_en.pdf"
+      }
+    },
+    {
+      "mcp": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "5.1",
+        "--find",
+        "MMY3019"
+      ],
+      "hosted": true,
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "5.1 Pharmacodynamic properties",
+        "/result/label/data/search/matched": true,
+        "/result/label/data/search/excerpts/0/text": "Study MMY3019 (CEPHEUS) was a Phase 3 study comparing D-VRd versus VRd in newly diagnosed multiple myeloma patients for whom autologous stem cell transplant was not planned. The primary efficacy endpoint was overall MRD-negativity rate (10^-5), which was 60.9% in the D-VRd arm versus 39.4% in the VRd arm."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--find",
+        "Hepatitis B"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "4.4 Special warnings and precautions for use",
+        "/result/label/data/search/matched": true,
+        "/result/label/data/search/total_matches": 1
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.10"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "empty",
+        "/result/sections": {
+          "includes": "4.4 Special warnings and precautions for use"
+        },
+        "/result/hint": "Darzalex (EMEA/H/C/004077)'s European product information has no 4.10 section; sections lists the sections it has, and label_section (--label-section on the command line) reads one."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "summary_of_opinion"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "summary_of_opinion",
+        "/result/label/data/label/version": "EMA/CHMP/174469/2016",
+        "/result/label/data/label/revised": "2016-04-01",
+        "/result/label/data/label/url": "https://www.ema.europa.eu/en/documents/smop-initial/chmp-summary-opinion-darzalex_en.pdf",
+        "/result/label/data/text": "1 April 2016\nEMA/CHMP/174469/2016\nSummary of opinion (initial authorisation)\nDarzalex (daratumumab)\nOn 31 March 2016, the CHMP adopted a positive opinion recommending conditional marketing authorisation for Darzalex."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Beqalzi",
+        "label",
+        "--source",
+        "ema"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Beqalzi",
+        "label",
+        "--source",
+        "ema"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "EMEA/H/C/006770",
+        "/result/label/state": "data",
+        "/result/label/source": "ema",
+        "/result/label/data/heading": "summary_of_opinion",
+        "/result/label/data/label/version": "EMADOC-1829012207-82754",
+        "/result/label/data/label/revised": "2026-12-11",
+        "/result/label/data/label/url": "https://www.ema.europa.eu/en/documents/smop-initial/chmp-summary-positive-opinion-beqalzi_en.pdf",
+        "/result/label/data/text": "10 December 2026\nEMADOC-1829012207-82754\nSummary of opinion (initial authorisation)\nBeqalzi (sonrotoclax)\nOn 10 December 2026, the CHMP adopted a positive opinion recommending conditional marketing authorisation for Beqalzi.\nThe full indication is: Beqalzi as monotherapy is indicated for the treatment of adult patients with relapsed or refractory mantle cell lymphoma (MCL) who have previously been treated with anti-CD20 directed therapy and a BTK inhibitor.",
+        "/result/hint": "No European product information (SmPC) is published yet for Beqalzi (EMEA/H/C/006770) (status: Opinion, Positive); showing EMA's summary of opinion (https://www.ema.europa.eu/en/documents/smop-initial/chmp-summary-positive-opinion-beqalzi_en.pdf)."
+      }
+    },
+    {
+      "mcp": [
+        "get",
+        "drug",
+        "Beqalzi",
+        "label",
+        "--source",
+        "ema"
+      ],
+      "hosted": true,
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "summary_of_opinion",
+        "/result/label/data/text": "10 December 2026\nEMADOC-1829012207-82754\nSummary of opinion (initial authorisation)\nBeqalzi (sonrotoclax)\nOn 10 December 2026, the CHMP adopted a positive opinion recommending conditional marketing authorisation for Beqalzi.\nThe full indication is: Beqalzi as monotherapy is indicated for the treatment of adult patients with relapsed or refractory mantle cell lymphoma (MCL) who have previously been treated with anti-CD20 directed therapy and a BTK inhibitor."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Beqalzi",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "empty",
+        "/result/sections": [
+          "summary_of_opinion"
+        ],
+        "/result/hint": "No European product information (SmPC) is published yet for Beqalzi (EMEA/H/C/006770) (status: Opinion, Positive). EMA has published a summary of opinion; pass label_section summary_of_opinion (--label-section summary_of_opinion) to read it.",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "EMEA/H/C/006770",
+          "label",
+          "--label-section",
+          "summary_of_opinion",
+          "--source",
+          "ema"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Turalio",
+        "label",
+        "--source",
+        "ema",
+        "--find",
+        "liver"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Turalio",
+        "label",
+        "--source",
+        "ema",
+        "--find",
+        "liver"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "EMEA/H/C/004832",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "refusal_summary",
+        "/result/label/data/label/version": "EMA/336104/2020",
+        "/result/label/data/label/revised": "2020-06-26",
+        "/result/label/data/label/url": "https://www.ema.europa.eu/en/documents/smop-initial/questions-answers-refusal-marketing-authorisation-turalio-pexidartinib_en.pdf",
+        "/result/label/data/search/matched": true,
+        "/result/label/data/search/excerpts/0/text": "…for refusing the marketing authorisation? Although the main study found that tumours shrank in patients with tenosynovial giant cell tumour, there was only a small improvement in symptoms. There was also serious concern about unpredictable, potentially life-threatening effects of Turalio on the liver. Therefore, the Agency recommended refusing marketing authorisation."
+      }
+    },
+    {
+      "mcp": [
+        "get",
+        "drug",
+        "Turalio",
+        "label",
+        "--source",
+        "ema"
+      ],
+      "hosted": true,
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "refusal_summary",
+        "/result/label/data/text": "26 June 2020\nEMA/336104/2020\nRefusal of the marketing authorisation for Turalio (pexidartinib)\nWhat were the main reasons for refusing the marketing authorisation?\nAlthough the main study found that tumours shrank in patients with tenosynovial giant cell tumour, there was only a small improvement in symptoms.\nThere was also serious concern about unpredictable, potentially life-threatening effects of Turalio on the liver.\nTherefore, the Agency recommended refusing marketing authorisation."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Comtess",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "EMEA/H/C/000170",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "4.1 Therapeutic indications",
+        "/result/label/data/label/revised": "2026-11-26",
+        "/result/label/data/text": "Entacapone is indicated as an adjunct to standard preparations of levodopa/benserazide or levodopa/carbidopa in adult patients with Parkinson's disease.",
+        "/result/hint": "EMA lists Comtess (EMEA/H/C/000170) as Withdrawn; this text is from its published European product information (https://www.ema.europa.eu/en/documents/product-information/comtess-epar-product-information_en.pdf)."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Ifinwil",
+        "label",
+        "--source",
+        "ema"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "EMEA/H/C/006067",
+        "/result/label/state": "empty",
+        "/result/hint": "No European product information or summary of opinion is published on EMA's medicine page for Ifinwil (EMEA/H/C/006067) (status: Application withdrawn). Page: https://www.ema.europa.eu/en/medicines/human/EPAR/ifinwil."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DamagedDoc",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.1"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "DamagedDoc",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/identity/id": "EMEA/H/C/009901",
+        "/result/label/state": "unavailable",
+        "/result/hint": "EMA's published European product information (https://www.ema.europa.eu/en/documents/product-information/damaged-doc-epar-product-information_en.pdf) could not be read: the PDF structure is damaged.",
+        "/sources/0/notices/*/message": {
+          "includes": "This PDF is damaged: its structure is broken or irregular, and BioMCP does not repair damaged PDFs, so none of its text was read. Fetch the document another way."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "ScanDoc",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/identity/id": "EMEA/H/C/009902",
+        "/result/label/state": "unavailable",
+        "/result/hint": "EMA's published European product information (https://www.ema.europa.eu/en/documents/product-information/scan-doc-epar-product-information_en.pdf) could not be read: the PDF has no embedded text (such as a scan)."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "OutageDoc",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.1"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "OutageDoc",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.1"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/source": "ema",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "unavailable"
+      }
+    },
+    {
+      "mcp": [
+        "get",
+        "drug",
+        "OutageDoc",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.1"
+      ],
+      "hosted": true,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/source": "ema",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "unavailable"
+      }
+    }
+  ]
+}

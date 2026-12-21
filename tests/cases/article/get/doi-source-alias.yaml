@@ -1,0 +1,17 @@
+feature: article-get
+story: A DOI attached to the PubMed record still resolves to its PMID.
+live_check: Retained PubMed recording.
+replay: article/get/doi
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, article, '10.3389/fcell.2020.573599']
+    expect: &verified
+      /status: complete
+      /result/items/0/answer/card/pmid: '33123537'
+      /result/items/0/answer/card/doi: '10.3389/fcell.2020.573599'
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        get: {id: '10.3389/fcell.2020.573599'}
+    expect: *verified

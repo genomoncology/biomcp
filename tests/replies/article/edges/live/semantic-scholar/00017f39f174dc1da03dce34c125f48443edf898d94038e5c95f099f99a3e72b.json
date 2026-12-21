@@ -1,0 +1,759 @@
+{
+  "method": "GET",
+  "source": "semantic-scholar",
+  "url": "https://api.semanticscholar.org/graph/v1/paper/PMID%3A34096690/references?limit=1000&fields=contexts%2Cintents%2CisInfluential%2CexternalIds%2Ctitle%2Cyear",
+  "exchanges": [
+    {
+      "fetched": 1792853286,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 168,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "offset": 0,
+          "citingPaperInfo": {
+            "openAccessPdf": {
+              "url": "https://example.org/synthetic/citing-b.pdf",
+              "status": "BRONZE",
+              "license": null,
+              "disclaimer": "Synthetic notice."
+            },
+            "title": "Synthetic citing paper citing-b",
+            "authors": [
+              {
+                "authorId": "7001",
+                "name": "Synthetic Author 1"
+              },
+              {
+                "authorId": "7002",
+                "name": "Synthetic Author 2"
+              },
+              {
+                "authorId": "7003",
+                "name": "Synthetic Author 3"
+              },
+              {
+                "authorId": "7004",
+                "name": "Synthetic Author 4"
+              },
+              {
+                "authorId": "7005",
+                "name": "Synthetic Author 5"
+              },
+              {
+                "authorId": "7006",
+                "name": "Synthetic Author 6"
+              },
+              {
+                "authorId": "7007",
+                "name": "Synthetic Author 7"
+              },
+              {
+                "authorId": "7008",
+                "name": "Synthetic Author 8"
+              },
+              {
+                "authorId": "7009",
+                "name": "Synthetic Author 9"
+              },
+              {
+                "authorId": "7010",
+                "name": "Synthetic Author 10"
+              },
+              {
+                "authorId": "7011",
+                "name": "Synthetic Author 11"
+              },
+              {
+                "authorId": "7012",
+                "name": "Synthetic Author 12"
+              },
+              {
+                "authorId": "7013",
+                "name": "Synthetic Author 13"
+              },
+              {
+                "authorId": "7014",
+                "name": "Synthetic Author 14"
+              },
+              {
+                "authorId": "7015",
+                "name": "Synthetic Author 15"
+              },
+              {
+                "authorId": "7016",
+                "name": "Synthetic Author 16"
+              },
+              {
+                "authorId": "7017",
+                "name": "Synthetic Author 17"
+              },
+              {
+                "authorId": "7018",
+                "name": "Synthetic Author 18"
+              },
+              {
+                "authorId": "7019",
+                "name": "Synthetic Author 19"
+              },
+              {
+                "authorId": "7020",
+                "name": "Synthetic Author 20"
+              },
+              {
+                "authorId": "7021",
+                "name": "Synthetic Author 21"
+              },
+              {
+                "authorId": "7022",
+                "name": "Synthetic Author 22"
+              },
+              {
+                "authorId": "7023",
+                "name": "Synthetic Author 23"
+              },
+              {
+                "authorId": "7024",
+                "name": "Synthetic Author 24"
+              },
+              {
+                "authorId": "7025",
+                "name": "Synthetic Author 25"
+              },
+              {
+                "authorId": "7026",
+                "name": "Synthetic Author 26"
+              }
+            ]
+          },
+          "data": [
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000075",
+                "externalIds": {
+                  "DOI": "10.1234/synthetic.b.117",
+                  "CorpusId": 900000117,
+                  "PubMed": "99100146"
+                },
+                "title": "Synthetic b reference 117",
+                "year": 2021
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000076",
+                "externalIds": {
+                  "PubMedCentral": "9900118",
+                  "MAG": "9000000118",
+                  "DOI": "10.1234/SYNTHETIC.B.118",
+                  "CorpusId": 900000118,
+                  "PubMed": "99100145"
+                },
+                "title": "Synthetic b reference 118",
+                "year": 2020
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000077",
+                "externalIds": {
+                  "MAG": "9000000119",
+                  "PubMedCentral": "9900119",
+                  "DOI": "10.1234/SYNTHETIC.B.119",
+                  "CorpusId": 900000119
+                },
+                "title": "Synthetic b reference 119",
+                "year": 2020
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000078",
+                "externalIds": {
+                  "MAG": "9000000120",
+                  "PubMedCentral": "9900120",
+                  "DOI": "10.1234/SYNTHETIC.B.120",
+                  "CorpusId": 900000120,
+                  "PubMed": "99100143"
+                },
+                "title": "Synthetic b reference 120",
+                "year": 2020
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000079",
+                "externalIds": {
+                  "MAG": "9000000121",
+                  "DOI": "10.1234/synthetic.b.121",
+                  "CorpusId": 900000121,
+                  "PubMed": "99100140"
+                },
+                "title": "Synthetic b reference 121",
+                "year": 2020
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000007a",
+                "externalIds": {
+                  "PubMedCentral": "9900122",
+                  "MAG": "9000000122",
+                  "DOI": "10.1234/synthetic.b.122",
+                  "CorpusId": 900000122,
+                  "PubMed": "99100137"
+                },
+                "title": "Synthetic b reference 122",
+                "year": 2020
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000007b",
+                "externalIds": {
+                  "MAG": "9000000123",
+                  "DOI": "10.1234/synthetic.b.123",
+                  "CorpusId": 900000123,
+                  "PubMed": "99100135"
+                },
+                "title": "Synthetic b reference 123",
+                "year": 2019
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000007c",
+                "externalIds": {
+                  "MAG": "9000000124",
+                  "PubMedCentral": "9900124",
+                  "DOI": "10.1234/SYNTHETIC.B.124",
+                  "CorpusId": 900000124,
+                  "PubMed": "99100134"
+                },
+                "title": "Synthetic b reference 124",
+                "year": 2019
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000007d",
+                "externalIds": {
+                  "MAG": "9000000125",
+                  "PubMedCentral": "9900125",
+                  "DOI": "10.1234/synthetic.b.125",
+                  "CorpusId": 900000125,
+                  "PubMed": "99100133"
+                },
+                "title": "Synthetic b reference 125",
+                "year": 2019
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000007e",
+                "externalIds": {
+                  "MAG": "9000000126",
+                  "DOI": "10.1234/synthetic.b.126",
+                  "CorpusId": 900000126,
+                  "PubMed": "99100129"
+                },
+                "title": "Synthetic b reference 126",
+                "year": 2019
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000007f",
+                "externalIds": {
+                  "MAG": "9000000127",
+                  "DOI": "10.1234/SYNTHETIC.B.127",
+                  "CorpusId": 900000127,
+                  "PubMed": "99100132"
+                },
+                "title": "Synthetic b reference 127",
+                "year": 2019
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000080",
+                "externalIds": {
+                  "MAG": "9000000128",
+                  "DOI": "10.1234/synthetic.b.128",
+                  "CorpusId": 900000128,
+                  "PubMed": "99100128"
+                },
+                "title": "合成 synthetic b reference 128",
+                "year": 2019
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000081",
+                "externalIds": {
+                  "MAG": "9000000129",
+                  "DOI": "10.1234/SYNTHETIC.B.129",
+                  "CorpusId": 900000129,
+                  "PubMed": "99100130"
+                },
+                "title": "Synthetic b reference 129",
+                "year": 2019
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000082",
+                "externalIds": {
+                  "MAG": "9000000130",
+                  "PubMedCentral": "9900130",
+                  "DOI": "10.1234/SYNTHETIC.B.130",
+                  "CorpusId": 900000130,
+                  "PubMed": "99100124"
+                },
+                "title": "Synthetic b reference 130",
+                "year": 2018
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000083",
+                "externalIds": {
+                  "MAG": "9000000131",
+                  "DOI": "10.1234/SYNTHETIC.B.131",
+                  "CorpusId": 900000131,
+                  "PubMed": "99100123"
+                },
+                "title": "合成 synthetic b reference 131",
+                "year": 2018
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000084",
+                "externalIds": {
+                  "PubMedCentral": "9900132",
+                  "MAG": "9000000132",
+                  "DOI": "10.1234/SYNTHETIC.B.132",
+                  "CorpusId": 900000132,
+                  "PubMed": "99100120"
+                },
+                "title": "Synthetic b reference 132",
+                "year": 2017
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000085",
+                "externalIds": {
+                  "MAG": "9000000133",
+                  "DOI": "10.1234/SYNTHETIC.B.133",
+                  "CorpusId": 900000133
+                },
+                "title": "Synthetic b reference 133",
+                "year": 2017
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000086",
+                "externalIds": {
+                  "MAG": "9000000134",
+                  "DOI": "10.1234/synthetic.b.134",
+                  "CorpusId": 900000134,
+                  "PubMed": "99100117"
+                },
+                "title": "合成 synthetic b reference 134",
+                "year": 2017
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000087",
+                "externalIds": {
+                  "PubMedCentral": "9900135",
+                  "MAG": "9000000135",
+                  "DOI": "10.1234/SYNTHETIC.B.135",
+                  "CorpusId": 900000135,
+                  "PubMed": "99100112"
+                },
+                "title": "Synthetic b reference 135",
+                "year": 2016
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000088",
+                "externalIds": {
+                  "MAG": "9000000136",
+                  "DOI": "10.1234/synthetic.b.136",
+                  "CorpusId": 900000136,
+                  "PubMed": "99100110"
+                },
+                "title": "Synthetic b reference 136",
+                "year": 2016
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000089",
+                "externalIds": {
+                  "MAG": "9000000137",
+                  "DOI": "10.1234/SYNTHETIC.B.137",
+                  "CorpusId": 900000137,
+                  "PubMed": "99100104"
+                },
+                "title": "Synthetic b reference 137",
+                "year": 2016
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000008a",
+                "externalIds": {
+                  "PubMedCentral": "9900138",
+                  "MAG": "9000000138",
+                  "DOI": "10.1234/synthetic.b.138",
+                  "CorpusId": 900000138,
+                  "PubMed": "99100109"
+                },
+                "title": "Synthetic b reference 138",
+                "year": 2016
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000008b",
+                "externalIds": {
+                  "MAG": "9000000139",
+                  "DOI": "10.1234/SYNTHETIC.B.139",
+                  "CorpusId": 900000139,
+                  "PubMed": "99100105"
+                },
+                "title": "Synthetic b reference 139",
+                "year": 2016
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000008c",
+                "externalIds": {
+                  "MAG": "9000000140",
+                  "PubMedCentral": "9900140",
+                  "DOI": "10.1234/synthetic.b.140",
+                  "CorpusId": 900000140,
+                  "PubMed": "99100106"
+                },
+                "title": "Synthetic b reference 140",
+                "year": 2016
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000008d",
+                "externalIds": {
+                  "MAG": "9000000141",
+                  "CorpusId": 900000141,
+                  "PubMed": "99100102"
+                },
+                "title": "Synthetic b reference 141",
+                "year": 2015
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000008e",
+                "externalIds": {
+                  "PubMedCentral": "9900142",
+                  "MAG": "9000000142",
+                  "DOI": "10.1234/SYNTHETIC.B.142",
+                  "CorpusId": 900000142,
+                  "PubMed": "99100101"
+                },
+                "title": "Synthetic b reference 142",
+                "year": 2015
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000008f",
+                "externalIds": {
+                  "MAG": "9000000143",
+                  "PubMedCentral": "9900143",
+                  "DOI": "10.1234/SYNTHETIC.B.143",
+                  "CorpusId": 900000143,
+                  "PubMed": "99100098"
+                },
+                "title": "Synthetic b reference 143",
+                "year": 2015
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000090",
+                "externalIds": {
+                  "MAG": "9000000144",
+                  "PubMedCentral": "9900144",
+                  "DOI": "10.1234/synthetic.b.144",
+                  "CorpusId": 900000144,
+                  "PubMed": "99100094"
+                },
+                "title": "Synthetic b reference 144",
+                "year": 2014
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000091",
+                "externalIds": {
+                  "MAG": "9000000145",
+                  "DOI": "10.1234/SYNTHETIC.B.145",
+                  "CorpusId": 900000145,
+                  "PubMed": "99100093"
+                },
+                "title": "Synthetic b reference 145",
+                "year": 2014
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000092",
+                "externalIds": {
+                  "MAG": "9000000146",
+                  "DOI": "10.1234/SYNTHETIC.B.146",
+                  "CorpusId": 900000146,
+                  "PubMed": "99100092"
+                },
+                "title": "Synthetic b reference 146",
+                "year": 2014
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000093",
+                "externalIds": {
+                  "MAG": "9000000147",
+                  "DOI": "10.1234/synthetic.b.147",
+                  "CorpusId": 900000147
+                },
+                "title": "Synthetic b reference 147",
+                "year": 2013
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000094",
+                "externalIds": {
+                  "PubMedCentral": "9900148",
+                  "MAG": "9000000148",
+                  "DOI": "10.1234/synthetic.b.148",
+                  "CorpusId": 900000148,
+                  "PubMed": "99100091"
+                },
+                "title": "Synthetic b reference 148",
+                "year": 2013
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000095",
+                "externalIds": {
+                  "PubMedCentral": "9900149",
+                  "MAG": "9000000149",
+                  "DOI": "10.1234/synthetic.b.149",
+                  "CorpusId": 900000149,
+                  "PubMed": "99100085"
+                },
+                "title": "Synthetic b reference 149",
+                "year": 2013
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000096",
+                "externalIds": {
+                  "MAG": "9000000150",
+                  "PubMedCentral": "9900150",
+                  "DOI": "10.1234/SYNTHETIC.B.150",
+                  "CorpusId": 900000150,
+                  "PubMed": "99100082"
+                },
+                "title": "Synthetic b reference 150",
+                "year": 2012
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000097",
+                "externalIds": {
+                  "MAG": "9000000151",
+                  "PubMedCentral": "9900151",
+                  "DOI": "10.1234/synthetic.b.151",
+                  "CorpusId": 900000151,
+                  "PubMed": "99100070"
+                },
+                "title": "Synthetic b reference 151",
+                "year": 2010
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000098",
+                "externalIds": {
+                  "MAG": "9000000152",
+                  "PubMedCentral": "9900152",
+                  "DOI": "10.1234/SYNTHETIC.B.152",
+                  "CorpusId": 900000152,
+                  "PubMed": "99100041"
+                },
+                "title": "Synthetic b reference 152",
+                "year": 2008
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "0000000000000000000000000000000000000099",
+                "externalIds": {
+                  "MAG": "9000000153",
+                  "DOI": "10.1234/SYNTHETIC.B.153",
+                  "CorpusId": 900000153,
+                  "PubMed": "99100019"
+                },
+                "title": "Synthetic b reference 153",
+                "year": 2004
+              }
+            },
+            {
+              "isInfluential": false,
+              "contexts": [],
+              "intents": [],
+              "citedPaper": {
+                "paperId": "000000000000000000000000000000000000009a",
+                "externalIds": {
+                  "MAG": "9000000154",
+                  "DOI": "10.1234/SYNTHETIC.B.154",
+                  "CorpusId": 900000154,
+                  "PubMed": "99100002"
+                },
+                "title": "Synthetic b reference 154",
+                "year": 2000
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

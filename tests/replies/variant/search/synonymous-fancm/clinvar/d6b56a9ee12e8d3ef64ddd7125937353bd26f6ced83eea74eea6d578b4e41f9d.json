@@ -1,0 +1,175 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=1578170&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1797685259,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esummary",
+            "version": "0.3"
+          },
+          "result": {
+            "uids": [
+              "1578170"
+            ],
+            "1578170": {
+              "uid": "1578170",
+              "obj_type": "single nucleotide variant",
+              "accession": "VCV001578170",
+              "accession_version": "VCV001578170.8",
+              "title": "NM_020937.4(FANCM):c.5103G>A (p.Gln1701=)",
+              "variation_set": [
+                {
+                  "measure_id": "1587638",
+                  "variation_xrefs": [
+                    {
+                      "db_source": "ClinGen",
+                      "db_id": "CA486347571"
+                    },
+                    {
+                      "db_source": "dbSNP",
+                      "db_id": "1160184503"
+                    }
+                  ],
+                  "variation_name": "NM_020937.4(FANCM):c.5103G>A (p.Gln1701=)",
+                  "cdna_change": "c.5103G>A",
+                  "aliases": [],
+                  "variation_loc": [
+                    {
+                      "status": "current",
+                      "assembly_name": "GRCh38",
+                      "chr": "14",
+                      "band": "14q21.2",
+                      "start": "45189125",
+                      "stop": "45189125",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "45189125",
+                      "display_stop": "45189125",
+                      "assembly_acc_ver": "GCF_000001405.38",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    },
+                    {
+                      "status": "previous",
+                      "assembly_name": "GRCh37",
+                      "chr": "14",
+                      "band": "14q21.2",
+                      "start": "45658328",
+                      "stop": "45658328",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "45658328",
+                      "display_stop": "45658328",
+                      "assembly_acc_ver": "GCF_000001405.25",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    }
+                  ],
+                  "allele_freq_set": [
+                    {
+                      "source": "The Genome Aggregation Database (gnomAD)",
+                      "value": "0.00001",
+                      "minor_allele": ""
+                    }
+                  ],
+                  "variant_type": "single nucleotide variant",
+                  "canonical_spdi": "NC_000014.9:45189124:G:A",
+                  "common_name": ""
+                }
+              ],
+              "supporting_submissions": {
+                "scv": [
+                  "SCV002371032"
+                ],
+                "rcv": [
+                  "RCV002090462"
+                ]
+              },
+              "germline_classification": {
+                "description": "Likely benign",
+                "last_evaluated": "2021/03/29 00:00",
+                "review_status": "criteria provided, single submitter",
+                "fda_recognized_database": "",
+                "trait_set": [
+                  {
+                    "trait_xrefs": [
+                      {
+                        "db_source": "Orphanet",
+                        "db_id": "84"
+                      },
+                      {
+                        "db_source": "MedGen",
+                        "db_id": "C0015625"
+                      },
+                      {
+                        "db_source": "MeSH",
+                        "db_id": "D005199"
+                      },
+                      {
+                        "db_source": "MONDO",
+                        "db_id": "MONDO:0019391"
+                      },
+                      {
+                        "db_source": "OMIM",
+                        "db_id": "PS227650"
+                      }
+                    ],
+                    "trait_name": "Fanconi anemia"
+                  }
+                ]
+              },
+              "clinical_impact_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "oncogenicity_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "record_status": "",
+              "gene_sort": "FANCM",
+              "chr_sort": "14",
+              "location_sort": "00000000000045189125",
+              "variation_set_name": "",
+              "variation_set_id": "",
+              "genes": [
+                {
+                  "symbol": "FANCM",
+                  "geneid": "57697",
+                  "strand": "+",
+                  "source": "submitted"
+                }
+              ],
+              "molecular_consequence_list": [
+                "synonymous variant"
+              ],
+              "protein_change": "",
+              "fda_recognized_database": ""
+            }
+          }
+        }
+      }
+    }
+  ]
+}

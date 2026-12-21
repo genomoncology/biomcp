@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+  "exchanges": [
+    {
+      "fetched": 1797600818,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 6,
+              "published_date": "Apr 25, 2024",
+              "title": "WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+              "setid": "f5e548d0-cc79-4c34-a3f5-e20a5b8b6564"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

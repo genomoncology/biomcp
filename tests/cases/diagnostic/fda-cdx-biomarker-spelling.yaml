@@ -1,0 +1,82 @@
+feature: diagnostic-cdx
+live_check: public
+story: A companion diagnostic biomarker search that names an HGNC gene, or finds nothing, says the filter matches FDA's own wording, and when the asked name is an HGNC symbol or alias of a gene FDA's table spells another way, offers that spelling as the next search. When HGNC cannot be read, the reply is partial and names HGNC as the gap, and still says the filter matches FDA's own wording.
+verified: The FDA table is the cdx-group-join capture of 2026-11-13. The HGNC complete-set body is the published file captured by BioMCP, trimmed to its header and the CD274, ERBB2, KRAS and PDCD1 rows with cells unchanged; the withdrawn file is the article search capture. In this table 15 individual rows name PD-L1 whole and none names CD274 or PDL1.
+replay: diagnostic/cdx-group-join
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [sync, fda-cdx]
+    expect:
+      /result/rows: 244
+  # Before any HGNC read: offline, HGNC cannot look for other spellings. Rows FDA's table
+  # found still answer the question, and the reply says what was not checked (1430).
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, PD-L1]
+    offline: true
+    expect:
+      /status: complete
+      /page/total: 15
+      /sources/0/notices/*/message:
+        includes: "HGNC could not be read to check whether FDA's table spells \"PD-L1\" another way."
+      /sources/*/source: {excludes: hgnc}
+  # Offline, a search that finds nothing is partial; FDA's table still answered.
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, CD274]
+    offline: true
+    expect:
+      /status: partial
+      /incomplete/0/source: hgnc
+      /page/total: 0
+      /sources/0/state: ok
+      /sources/0/notices/*/message:
+        includes: "No row names \"CD274\" whole: the biomarker filter matches FDA's own wording."
+      /sources/1/source: hgnc
+      /sources/1/state: failed
+      "": {omits: [next]}
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, PD-L1]
+    expect:
+      /status: complete
+      /page/total: 15
+      /sources/0/notices/*/message:
+        includes: "\"PD-L1\" names HGNC gene CD274, but the biomarker filter matches FDA's own wording."
+      /next/*/kind: {excludes: configure}
+  # A gene name that finds rows still says the filter is FDA's wording, and offers the gene's
+  # other names FDA's table uses (1430).
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, HER2]
+    expect:
+      /status: complete
+      /sources/0/notices/*/message:
+        includes: "\"HER2\" names HGNC gene ERBB2, but the biomarker filter matches FDA's own wording. Names of HGNC gene ERBB2 that FDA's table also uses: ERBB2; next searches each."
+      /next/*/kind: {includes: configure}
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, CD274]
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/source: fda-cdx
+      /sources/0/notices/*/message:
+        includes: "No row names \"CD274\" whole: the biomarker filter matches FDA's own wording. Names of HGNC gene CD274 that FDA's table uses: PD-L1; next searches each."
+      /next/0/kind: configure
+      /next/0/args: {includes_all_of: [--source, fda-cdx, --biomarker, PD-L1]}
+  - mcp_call:
+      name: diagnostic
+      arguments:
+        action: search
+        search: {source: fda-cdx, biomarker: CD274}
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/notices/*/message:
+        includes: "No row names \"CD274\" whole: the biomarker filter matches FDA's own wording. Names of HGNC gene CD274 that FDA's table uses: PD-L1; next searches each."
+      /next/0/kind: configure
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, PDL1]
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/notices/*/message:
+        includes: "No row names \"PDL1\" whole: the biomarker filter matches FDA's own wording. Names of HGNC gene CD274 that FDA's table uses: PD-L1; next searches each."
+      /next/0/args: {includes_all_of: [--source, fda-cdx, --biomarker, PD-L1]}
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, PDCD1]
+    expect:
+      /page/total: 0
+      /sources/0/notices/*/message:
+        includes: "No row names \"PDCD1\" whole: the biomarker filter matches FDA's own wording."
+      "": {omits: [next]}

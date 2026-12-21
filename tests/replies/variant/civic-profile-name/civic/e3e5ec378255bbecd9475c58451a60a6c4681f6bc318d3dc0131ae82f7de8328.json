@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "ac784e25ddaf313d262842fe6f60e2f3e5d0aaf707691567751f483ffa2f80aa"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795974742,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 83,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":4547,"name":"BCOR ITD ","rawName":"#VID4527","link":"/molecular-profiles/4547","isComplex":false,"variants":[{"id":4527,"name":"ITD ","link":"/variants/4527","feature":{"id":12555,"name":"BCOR","featureType":"GENE","featureInstance":{}},"alleleRegistryId":null,"hgvsDescriptions":[]}],"evidenceItems":{"totalCount":11,"pageInfo":{"hasNextPage":true,"endCursor":"MQ"},"nodes":[{"id":10802,"status":"ACCEPTED","evidenceType":"ONCOGENIC","evidenceLevel":"B","evidenceDirection":"SUPPORTS","significance":"ONCOGENICITY","disease":{"name":"Kidney Clear Cell Sarcoma","doid":"4880"},"therapies":[],"therapyInteractionType":null,"source":{"citationId":"26573325","sourceType":"PUBMED"}}]},"assertions":{"totalCount":3,"pageInfo":{"hasNextPage":true,"endCursor":"MQ"},"nodes":[{"id":95,"status":"ACCEPTED","assertionType":"DIAGNOSTIC","assertionDirection":"SUPPORTS","significance":"POSITIVE","ampLevel":"TIER_I_LEVEL_A","disease":{"name":"Central Nervous System Tumor With BCOR Internal Tandem Duplication","doid":"0081315"},"therapies":[],"therapyInteractionType":null,"variantOrigin":"SOMATIC"}]}}]}}}
+      }
+    }
+  ]
+}

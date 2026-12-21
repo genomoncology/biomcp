@@ -1,0 +1,64 @@
+feature: drug-recall
+story: A drug search returns typed-name results marked partial when its name lookups cannot finish or MyChem, the name source, is disabled, on its first and later pages.
+live_check: Recorded public recall response, synthetic EMA rows and authored name-source outages.
+replay: drug/search-unfinished-names
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+  disable_sources: [openfda-label]
+steps:
+  - run: [search, drug, metformin, --source, fda-drug-recall, --limit, "3"]
+    expect: &partial
+      /status: partial
+      /page/total: 91
+      /page/returned: 3
+      /sources/0/notices/*/message: {includes: "name lookup unfinished; typed only"}
+      /sources/1/source: mychem
+      /sources/1/state: skipped
+      /sources/1/reason: unavailable
+      /sources/2/source: chembl
+      /sources/2/reason: unavailable
+      /incomplete/0/source: fda-drug-recall
+      /incomplete/0/at: /sources/0/notices/1
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search: {query: metformin, source: fda-drug-recall, limit: 3}
+    expect: *partial
+  - run: [--disable-sources, mychem, search, drug, metformin, --source, fda-drug-recall, --limit, "3"]
+    expect:
+      /status: partial
+      /page/total: 91
+      /sources/0/notices/*/message: {includes: "name source disabled; typed only"}
+      /sources/1/source: mychem
+      /sources/1/state: skipped
+      /sources/1/reason: disabled
+      /incomplete/0/source: fda-drug-recall
+      /incomplete/0/at: /sources/0/notices/1
+  - run: [sync, ema]
+    expect:
+      /status: complete
+  - run: [search, drug, Tibsovo, --source, ema, --limit, "1"]
+    expect:
+      /status: partial
+      /result/total: 2
+      /page/returned: 1
+      /sources/0/notices/1/kind: drug-name-search
+      /sources/0/notices/*/message: {includes: "name lookup unfinished; typed only"}
+      /sources/1/source: mychem
+      /sources/1/state: skipped
+      /incomplete: {count: 1}
+      /incomplete/0/source: ema
+      /incomplete/0/at: /sources/0/notices/1
+  - follow: page
+    expect:
+      /status: partial
+      /result/total: 2
+      /page/offset: 1
+      /page/returned: 1
+      /sources/0/notices/1/kind: drug-name-search
+      /sources/1/source: mychem
+      /incomplete: {count: 1}
+      /incomplete/0/source: ema
+      /incomplete/0/at: /sources/0/notices/1

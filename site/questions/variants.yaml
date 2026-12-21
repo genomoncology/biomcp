@@ -1,0 +1,66 @@
+- id: clinvar-significance
+  question: How do I get the ClinVar clinical significance of a variant?
+  source: cases
+  frequency: "use case 05; 0.9 annotate-variants how-to"
+  rank: 8
+  page: /how-to/clinvar-classification/
+  reference: /reference/commands/variant-assertions/
+- id: gnomad-frequency
+  question: How do I get gnomAD allele counts for a variant?
+  source: product
+  frequency: listed from variant population
+  rank: 27
+  page: /how-to/gnomad-frequency/
+  reference: /reference/commands/variant-population/
+- id: hgvs-to-grch38
+  question: How do I convert HGVS c. notation to GRCh38 genomic coordinates?
+  source: cases
+  frequency: "use case 16 normalize to codes"
+  rank: 30
+  page: /how-to/annotate-variants/
+  reference: /reference/commands/variant-normalize/
+  answers_page: true
+  example: a-hgvs-grch38
+  answer: |
+    Resolve the description with the ClinGen Allele Registry: `biomcp variant normalize --source car --hgvs 'NM_004985.5:c.35G>A'`. The reply maps the transcript change to its ClinGen allele ID and its GRCh38 genomic descriptions. KRAS c.35G>A, the change behind G12D, resolves to CA122538 and NC_000012.12:g.25245350C>T.
+  why: |
+    The registry stores each allele once and lists every description of it: transcripts, GRCh37 and GRCh38. BioMCP sends your text unchanged and returns the registry's mappings; it never edits the description to make it match.
+  limits: |
+    The description needs a versioned reference sequence, such as `NM_004985.5`. A reference-base mismatch can return `outcome: rejected`. If the registry cannot look up the accession or position, the call can exit 4 with reason `unavailable` and no outcome. `--source mutalyzer` and `--source variantvalidator` check the same description with other services.
+  explain:
+    outcome: "`resolved` means the Allele Registry knows the variant."
+    field: "The Allele Registry field: `@id` is the allele's registry link, `genomicAlleles.GRCh38.hgvs` a GRCh38 genomic HGVS."
+    value: "The value of that field."
+- id: rsid-to-gene
+  question: Which gene and alleles does an rsID belong to?
+  source: product
+  frequency: listed from get variant inputs
+  rank: 32
+  page: /how-to/annotate-variants/
+  reference: /reference/commands/get-variant/
+  answers_page: true
+  example: a-rsid-gene
+  answer: |
+    Run `biomcp get variant RSID`. An rsID can name several alternate alleles, so BioMCP returns one candidate per allele, each with its gene, its other identifiers and its genomic HGVS. This BioMCP 1.0 run shows the three alleles MyVariant.info records for rs113488022 in BRAF.
+  why: |
+    dbSNP rsIDs name a position and can cover more than one change. BioMCP keeps every source candidate and does not pick one. The candidate whose ClinVar ID is `clinvar:13961` is the A>T change that encodes BRAF V600E; Its chromosome position in the reply is on GRCh38.
+  limits: |
+    This reply reports genomic HGVS on GRCh38. Check each representation’s build before using a coordinate elsewhere. An rsID absent from MyVariant.info returns no candidates, which is not proof it does not exist.
+  explain:
+    ids: "The identifiers of one candidate allele: the rsID, a ClinGen allele ID when available, and a separate ClinVar ID when ClinVar has the allele."
+    genes: "The gene the allele lies in."
+    hgvs: "The allele's genomic HGVS on GRCh38 (chr7)."
+- id: civic-evidence
+  question: How do I find CIViC evidence for a variant?
+  source: product
+  frequency: listed from the civic section
+  rank: 35
+  page: /how-to/annotate-variants/
+  reference: /reference/commands/get-variant/
+- id: indel-identifiers
+  question: Which identifiers does get variant accept?
+  source: public
+  frequency: "issue #249 (indel IDs rejected)"
+  rank: 42
+  page: /how-to/annotate-variants/
+  reference: /reference/commands/get-variant/

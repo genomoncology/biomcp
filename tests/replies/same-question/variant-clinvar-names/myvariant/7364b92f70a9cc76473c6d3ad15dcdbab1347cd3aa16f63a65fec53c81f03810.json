@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=clinvar.variant_id%3A432&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796780745,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 409,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":3,"total":1,"max_score":1.0,"hits":[{"_id":"chr1:g.97450058C>T","_score":1.0,"chrom":"1","clingen":{"caid":"CA114277"},"clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":432},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"DPYD"},"rsid":"rs3918290"},"hg38":{"end":97450058,"start":97450058},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"effect":"splice_donor_variant&intron_variant","feature_id":"NM_000110.3","feature_type":"transcript","gene_id":"DPYD","genename":"DPYD","hgvs_c":"c.1905+1G>A","putative_impact":"HIGH","rank":"14","total":"22","transcript_biotype":"protein_coding"}}}]}
+      }
+    }
+  ]
+}

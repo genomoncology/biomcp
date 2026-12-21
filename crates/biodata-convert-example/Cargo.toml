@@ -1,0 +1,25 @@
+[package]
+name = "biodata-convert-example"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+# Every tests/*.rs file is a test program listed below or a module of one (1454).
+autotests = false
+publish = false
+description = "Example program that turns saved source replies into BioData records without BioMCP's fetch layer."
+
+[dependencies]
+# Conversions only: no fetch crate, no network, no BioMCP settings.
+biomcp-adapters = { workspace = true, default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+biodata = { workspace = true }
+
+[lints]
+workspace = true
+
+[[test]]
+name = "convert_example"

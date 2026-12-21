@@ -1,0 +1,9 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/disease_ontology/_license
+/disease_ontology/ancestors
+/disease_ontology/children
+/disease_ontology/def
+/disease_ontology/descendants
+/mondo/ancestors
+/mondo/children
+/mondo/descendants

@@ -1,0 +1,14 @@
+feature: drug-name-get
+story: Reusing a native label revision ID on another page makes the name unresolved even if the duplicate claims a different SPL set ID.
+live_check: Projected from the metformin label recording with a synthetic repeated revision and conflicting set ID.
+replay: drug/label-name-pages-duplicate
+steps:
+  - run: [get, drug, metformin, label, --label-section, indications_and_usage]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/0/reason: unavailable
+      /sources/0/notices/*/message: {includes: "openFDA returned repeated label record IDs."}
+      /next/0/kind: fresh
+      /next/0/args: [get, drug, metformin, label, --label-section, indications_and_usage, --source, openfda-label, --fresh]
+      "": {omits: [result]}

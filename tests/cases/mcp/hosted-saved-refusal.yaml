@@ -1,0 +1,19 @@
+feature: mcp-parity
+live_check: Local command validation, with no source requests.
+story: A hosted server without a saved-work folder says saved work is unavailable there, and a local HTTP server directs callers to the command line.
+config: {mcp_tool_mode: typed}
+steps:
+  - mcp: [saved, show]
+    hosted: true
+    offline: true
+    is_error: true
+    expect:
+      /error/code: usage.mcp_unavailable
+      /error/message: this command is unavailable in hosted mode
+  - mcp: [saved, show]
+    http: true
+    offline: true
+    is_error: true
+    expect:
+      /error/code: usage.mcp_unavailable
+      /error/message: run biomcp saved from the command line

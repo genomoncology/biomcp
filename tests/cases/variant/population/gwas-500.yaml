@@ -1,0 +1,30 @@
+{
+  "feature": "variant-population",
+  "live_check": "synthetic response-only failure over actual recorded request identity",
+  "story": "gwas 500 remains unavailable and never becomes a zero or a cached success",
+  "replay": "variant-population/gwas-500",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs113488022",
+        "gwas"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "": {
+          "omits": [
+            "result"
+          ]
+        },
+        "/sources/0/source": "gwas",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "unavailable"
+      },
+      "max_bytes": 563
+    }
+  ]
+}

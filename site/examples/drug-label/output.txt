@@ -1,0 +1,12 @@
+38eea320-7e0c-485a-bc30-98c3c45e2763	ZELBORAF	spl_set
+get drug 38eea320-7e0c-485a-bc30-98c3c45e2763 label --label-section
+adverse_reactions --source openfda-label
+get drug 38eea320-7e0c-485a-bc30-98c3c45e2763 label --label-section
+adverse_reactions_table --source openfda-label
+get drug 38eea320-7e0c-485a-bc30-98c3c45e2763 label --label-section
+animal_pharmacology_and_or_toxicology --source openfda-label
+get drug 38eea320-7e0c-485a-bc30-98c3c45e2763 label --label-section
+carcinogenesis_and_mutagenesis_and_impairment_of_fertility --source
+openfda-label
+get drug 38eea320-7e0c-485a-bc30-98c3c45e2763 label --label-section
+clinical_pharmacology --source openfda-label

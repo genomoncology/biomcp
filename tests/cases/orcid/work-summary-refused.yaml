@@ -1,0 +1,45 @@
+{
+  "feature": "author-orcid",
+  "story": "An unreadable ORCID work group counts toward the total.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "orcid/work-summary-refused",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0000-0000-0925"
+      ],
+      "expect": {
+        "/page/total": 3,
+        "/page/returned": 2,
+        "/status": "partial",
+        "/problems/*/field": {
+          "includes": "work_summary"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "author_papers",
+          "author_papers": {
+            "id": "orcid:0000-0000-0000-0925"
+          }
+        }
+      },
+      "expect": {
+        "/page/total": 3,
+        "/page/returned": 2,
+        "/status": "partial",
+        "/problems/*/field": {
+          "includes": "work_summary"
+        }
+      }
+    }
+  ]
+}

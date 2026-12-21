@@ -1,0 +1,10 @@
+{
+  "$id": "biodata.text/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+  "maxLength": 1048576,
+  "minLength": 1,
+  "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+  "title": "Text",
+  "type": "string"
+}

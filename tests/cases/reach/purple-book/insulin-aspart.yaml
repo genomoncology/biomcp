@@ -1,0 +1,33 @@
+{
+  "feature": "drug-purple-book",
+  "live_check": "Offline shipped roster.",
+  "story": "The shipped Purple Book roster returns every INSULIN ASPART biosimilar application, each other license with that proper name, and their presentation counts.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "INSULIN ASPART",
+        "--source",
+        "purple-book",
+        "--offline"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 4,
+        "/result/items/*/bla": [
+          "BLA208751",
+          "BLA761188",
+          "BLA761325",
+          "BLA761497"
+        ],
+        "/result/items/*/presentation_count": [
+          4,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "feature": "disease-ols",
+  "story": "An empty native page with a positive source total leaves the search partial.",
+  "live_check": "Response-only variant of disease/ols-source-rows.",
+  "replay": "disease/short-native-page",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "disease",
+        "SLC6A1",
+        "--limit",
+        "12"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/returned": 0,
+        "/page/total": 4
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "SLC6A1",
+            "limit": 12
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/page/returned": 0,
+        "/page/total": 4
+      }
+    }
+  ]
+}

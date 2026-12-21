@@ -1,0 +1,3200 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22WARFARIN%20SODIUM%22%20OR%20openfda.generic_name%3A%22WARFARIN%20SODIUM%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796742713,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 786,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 78
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20261109",
+              "id": "5fdb62ce-0dd1-4499-e063-6394a90adf7e",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-4635"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855344"
+                ],
+                "spl_id": [
+                  "5fdb62ce-0dd1-4499-e063-6394a90adf7e"
+                ],
+                "spl_set_id": [
+                  "61ab23a7-bc67-4777-854a-bf43c788a69a"
+                ],
+                "package_ndc": [
+                  "70518-4635-1",
+                  "70518-4635-0"
+                ],
+                "original_packager_product_ndc": [
+                  "51672-4034"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "61ab23a7-bc67-4777-854a-bf43c788a69a",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C YELLOW NO. 10 ALUMINUM LAKE Flat beveled capsule shaped 7;1;2;WARFARIN;TARO"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            },
+            {
+              "effective_time": "20261109",
+              "id": "5fdb00db-f766-ee96-e063-6394a90a4179",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-4634"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855312"
+                ],
+                "spl_id": [
+                  "5fdb00db-f766-ee96-e063-6394a90a4179"
+                ],
+                "spl_set_id": [
+                  "6b227c9e-02e9-4ec9-8b11-3ab6fe5093e5"
+                ],
+                "package_ndc": [
+                  "70518-4634-1",
+                  "70518-4634-0"
+                ],
+                "original_packager_product_ndc": [
+                  "51672-4029"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "6b227c9e-02e9-4ec9-8b11-3ab6fe5093e5",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C YELLOW NO. 10 ALUMINUM LAKE FD&C BLUE NO. 2--ALUMINUM LAKE Flat beveled capsule shaped 2;1;2;WARFARIN;TARO"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            },
+            {
+              "effective_time": "20261109",
+              "id": "5fdc753e-fb1f-4235-e063-6394a90ad98a",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-4637"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288"
+                ],
+                "spl_id": [
+                  "5fdc753e-fb1f-4235-e063-6394a90ad98a"
+                ],
+                "spl_set_id": [
+                  "73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+                ],
+                "package_ndc": [
+                  "70518-4637-1",
+                  "70518-4637-0"
+                ],
+                "original_packager_product_ndc": [
+                  "51672-4027"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C RED NO. 6 BARIUM LAKE Flat beveled capsule shaped 1;WARFARIN;TARO"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            },
+            {
+              "effective_time": "20261109",
+              "id": "5fdb8195-cd85-6220-e063-6394a90ac90d",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-4636"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855296"
+                ],
+                "spl_id": [
+                  "5fdb8195-cd85-6220-e063-6394a90ac90d"
+                ],
+                "spl_set_id": [
+                  "7b3b6f89-1feb-4939-a95b-7ad0707f4d76"
+                ],
+                "package_ndc": [
+                  "70518-4636-1",
+                  "70518-4636-0"
+                ],
+                "original_packager_product_ndc": [
+                  "51672-4035"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "7b3b6f89-1feb-4939-a95b-7ad0707f4d76",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE Flat beveled capsule shaped 10;WARFARIN;TARO"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            },
+            {
+              "effective_time": "20261105",
+              "id": "5f8d2d6c-4402-6c79-e063-6294a90a1a75",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "PD-Rx Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "43063-176"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855332"
+                ],
+                "spl_id": [
+                  "5f8d2d6c-4402-6c79-e063-6294a90a1a75"
+                ],
+                "spl_set_id": [
+                  "21255cd5-3c2e-4574-9620-9347d14256b3"
+                ],
+                "package_ndc": [
+                  "43063-176-14",
+                  "43063-176-30"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1721"
+                ],
+                "upc": [
+                  "0343063176306"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "21255cd5-3c2e-4574-9620-9347d14256b3",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C YELLOW NO. 6 FD&C RED NO. 40 D&C YELLOW NO. 10 ALUMINUM LAKE peach TV;5;1721 capsule-shaped"
+              ],
+              "version": "15",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20261103",
+              "id": "95bc01ad-a6a0-4c79-9219-a0d28337cc6f",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "Preferred Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "68788-8402"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855312"
+                ],
+                "spl_id": [
+                  "95bc01ad-a6a0-4c79-9219-a0d28337cc6f"
+                ],
+                "spl_set_id": [
+                  "ac117f50-8e67-4203-8d97-e53dd0687c20"
+                ],
+                "package_ndc": [
+                  "68788-8402-3",
+                  "68788-8402-6",
+                  "68788-8402-9",
+                  "68788-8402-1"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-763"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "ac117f50-8e67-4203-8d97-e53dd0687c20",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN D&C YELLOW NO. 10 FD&C BLUE NO. 1 light 763;2;1;2;AN"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: \u2022 Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). \u2022 Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. \u2022 Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: \u2022 Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. \u2022 Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. \u2022 Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use \u2022 Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage."
+              ]
+            },
+            {
+              "effective_time": "20261102",
+              "id": "5f510fb2-9c73-5203-e063-6294a90afa66",
+              "openfda": {
+                "application_number": [
+                  "ANDA090935"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "Aphena Pharma Solutions - Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "43353-021",
+                  "43353-023",
+                  "43353-028",
+                  "43353-029",
+                  "43353-030",
+                  "43353-033",
+                  "43353-053",
+                  "43353-054"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288",
+                  "855296",
+                  "855302",
+                  "855312",
+                  "855318",
+                  "855324",
+                  "855332",
+                  "855344"
+                ],
+                "spl_id": [
+                  "5f510fb2-9c73-5203-e063-6294a90afa66"
+                ],
+                "spl_set_id": [
+                  "4f276251-49b7-438f-9c47-f1cdfc47e519"
+                ],
+                "package_ndc": [
+                  "43353-023-15",
+                  "43353-023-20",
+                  "43353-023-59",
+                  "43353-023-47",
+                  "43353-023-25",
+                  "43353-023-68",
+                  "43353-023-28",
+                  "43353-023-30",
+                  "43353-023-21",
+                  "43353-023-78",
+                  "43353-023-35",
+                  "43353-023-44",
+                  "43353-023-40",
+                  "43353-023-45",
+                  "43353-023-11",
+                  "43353-023-50",
+                  "43353-023-38",
+                  "43353-023-46",
+                  "43353-023-53",
+                  "43353-023-61",
+                  "43353-023-55",
+                  "43353-023-57",
+                  "43353-023-60",
+                  "43353-023-65",
+                  "43353-023-70",
+                  "43353-028-30",
+                  "43353-028-60",
+                  "43353-021-30",
+                  "43353-021-35",
+                  "43353-021-40",
+                  "43353-021-45",
+                  "43353-021-50",
+                  "43353-021-53",
+                  "43353-021-61",
+                  "43353-021-55",
+                  "43353-021-60",
+                  "43353-021-70",
+                  "43353-029-30",
+                  "43353-029-35",
+                  "43353-029-40",
+                  "43353-029-45",
+                  "43353-029-53",
+                  "43353-029-60",
+                  "43353-030-30",
+                  "43353-030-60",
+                  "43353-033-30",
+                  "43353-053-30",
+                  "43353-054-30"
+                ],
+                "original_packager_product_ndc": [
+                  "76282-332",
+                  "76282-327",
+                  "76282-328",
+                  "76282-329",
+                  "76282-330",
+                  "76282-331",
+                  "76282-334",
+                  "76282-335"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "4f276251-49b7-438f-9c47-f1cdfc47e519",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE STARCH, CORN HYDROXYPROPYL CELLULOSE (TYPE E) MAGNESIUM STEARATE FD&C YELLOW NO. 6 Peach IG;W;5 Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE STARCH, CORN HYDROXYPROPYL CELLULOSE (TYPE E) MAGNESIUM STEARATE D&C RED NO. 30 Light pink IG;W;1 Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE STARCH, CORN HYDROXYPROPYL CELLULOSE (TYPE E) MAGNESIUM STEARATE FD&C BLUE NO. 2 FD&C RED NO. 40 Lavender IG;W;2 Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE STARCH, CORN HYDROXYPROPYL CELLULOSE (TYPE E) MAGNESIUM STEARATE D&C YELLOW NO. 10 FD&C BLUE NO. 2 IG;W;2;1;2 Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE STARCH, CORN HYDROXYPROPYL CELLULOSE (TYPE E) MAGNESIUM STEARATE FD&C YELLOW NO. 6 FD&C BLUE NO. 2 FD&C RED NO. 40 Tan IG;W;3 Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE STARCH, CORN HYDROXYPROPYL CELLULOSE (TYPE E) MAGNESIUM STEARATE FD&C BLUE NO. 2 IG;W;4 Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE STARCH, CORN HYDROXYPROPYL CELLULOSE (TYPE E) MAGNESIUM STEARATE FD&C YELLOW NO. 6 D&C YELLOW NO. 10 IG;W;7;1;2 Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE STARCH, CORN HYDROXYPROPYL CELLULOSE (TYPE E) MAGNESIUM STEARATE IG;W;10"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1. INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction (1) Limitation of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20261028",
+              "id": "5eeb320c-69ef-1989-e063-6294a90a0bf6",
+              "openfda": {
+                "application_number": [
+                  "ANDA040416"
+                ],
+                "brand_name": [
+                  "Jantoven"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Upsher-Smith Laboratories, LLC"
+                ],
+                "product_ndc": [
+                  "0832-1211",
+                  "0832-1212",
+                  "0832-1213",
+                  "0832-1214",
+                  "0832-1215",
+                  "0832-1216",
+                  "0832-1217",
+                  "0832-1218",
+                  "0832-1219"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288",
+                  "855292",
+                  "855296",
+                  "855300",
+                  "855302",
+                  "855306",
+                  "855312",
+                  "855316",
+                  "855318",
+                  "855322",
+                  "855324",
+                  "855328",
+                  "855332",
+                  "855336",
+                  "855338",
+                  "855342",
+                  "855344",
+                  "855348"
+                ],
+                "spl_id": [
+                  "5eeb320c-69ef-1989-e063-6294a90a0bf6"
+                ],
+                "spl_set_id": [
+                  "19a69a72-ac5d-45d5-a94d-a5aaecbe4730"
+                ],
+                "package_ndc": [
+                  "0832-1211-00",
+                  "0832-1211-10",
+                  "0832-1211-89",
+                  "0832-1211-01",
+                  "0832-1212-00",
+                  "0832-1212-10",
+                  "0832-1212-89",
+                  "0832-1212-01",
+                  "0832-1213-00",
+                  "0832-1213-10",
+                  "0832-1213-89",
+                  "0832-1213-01",
+                  "0832-1214-00",
+                  "0832-1214-10",
+                  "0832-1214-89",
+                  "0832-1214-01",
+                  "0832-1215-00",
+                  "0832-1215-10",
+                  "0832-1215-89",
+                  "0832-1215-01",
+                  "0832-1216-00",
+                  "0832-1216-10",
+                  "0832-1216-89",
+                  "0832-1216-01",
+                  "0832-1217-00",
+                  "0832-1217-10",
+                  "0832-1217-89",
+                  "0832-1217-01",
+                  "0832-1218-00",
+                  "0832-1218-50",
+                  "0832-1218-89",
+                  "0832-1218-01",
+                  "0832-1219-00",
+                  "0832-1219-50",
+                  "0832-1219-89",
+                  "0832-1219-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0308321217009",
+                  "0308321212004",
+                  "0308321215005",
+                  "0308321211007"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+              "spl_product_data_elements": [
+                "Jantoven Warfarin Sodium WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POVIDONE, UNSPECIFIED STARCH, CORN FD&C RED NO. 40 WRF;1;832 Jantoven Warfarin Sodium WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POVIDONE, UNSPECIFIED STARCH, CORN FD&C BLUE NO. 2 FD&C RED NO. 40 lavender WRF;2;832 Jantoven Warfarin Sodium WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POVIDONE, UNSPECIFIED STARCH, CORN D&C YELLOW NO. 10 FD&C BLUE NO. 1 WRF;2;1;2;832 Jantoven Warfarin Sodium WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POVIDONE, UNSPECIFIED STARCH, CORN BROWN IRON OXIDE tan WRF;3;832 Jantoven Warfarin Sodium WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POVIDONE, UNSPECIFIED STARCH, CORN FD&C BLUE NO. 1 WRF;4;832 Jantoven Warfarin Sodium WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POVIDONE, UNSPECIFIED STARCH, CORN FD&C YELLOW NO. 6 peach WRF;5;832 Jantoven Warfarin Sodium WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POVIDONE, UNSPECIFIED STARCH, CORN FERRIC OXIDE YELLOW FERROSOFERRIC OXIDE FD&C BLUE NO. 1 teal WRF;6;832 Jantoven Warfarin Sodium WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POVIDONE, UNSPECIFIED STARCH, CORN D&C YELLOW NO. 10 FD&C YELLOW NO. 6 WRF;7;1;2;832 Jantoven Warfarin Sodium WARFARIN SODIUM WARFARIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POVIDONE, UNSPECIFIED STARCH, CORN WRF;10;832"
+              ],
+              "version": "14",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE JANTOVEN \u00ae is indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin Sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. JANTOVEN is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin Sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20261027",
+              "id": "5ed43532-f8fe-1241-e063-6394a90adec6",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-4368"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855332"
+                ],
+                "spl_id": [
+                  "5ed43532-f8fe-1241-e063-6394a90adec6"
+                ],
+                "spl_set_id": [
+                  "72d3ea20-27e4-4368-a666-a9b76530dbb9"
+                ],
+                "package_ndc": [
+                  "70518-4368-0",
+                  "70518-4368-1",
+                  "70518-4368-3",
+                  "70518-4368-2"
+                ],
+                "original_packager_product_ndc": [
+                  "51672-4032"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "72d3ea20-27e4-4368-a666-a9b76530dbb9",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C RED NO. 6 BARIUM LAKE D&C YELLOW NO. 10 ALUMINUM LAKE Peach Flat beveled capsule shaped 5;WARFARIN;TARO"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            },
+            {
+              "effective_time": "20261023",
+              "id": "5e869939-b13c-fd9a-e063-6394a90a7258",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-4027",
+                  "51672-4028",
+                  "51672-4029",
+                  "51672-4030",
+                  "51672-4031",
+                  "51672-4032",
+                  "51672-4033",
+                  "51672-4034",
+                  "51672-4035"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288",
+                  "855296",
+                  "855302",
+                  "855312",
+                  "855318",
+                  "855324",
+                  "855332",
+                  "855338",
+                  "855344"
+                ],
+                "spl_id": [
+                  "5e869939-b13c-fd9a-e063-6394a90a7258"
+                ],
+                "spl_set_id": [
+                  "8ad881e0-ca41-42ad-9d7d-eb85b3a30af0"
+                ],
+                "package_ndc": [
+                  "51672-4027-1",
+                  "51672-4027-3",
+                  "51672-4027-7",
+                  "51672-4027-0",
+                  "51672-4028-1",
+                  "51672-4028-3",
+                  "51672-4028-7",
+                  "51672-4028-0",
+                  "51672-4029-1",
+                  "51672-4029-3",
+                  "51672-4029-7",
+                  "51672-4029-0",
+                  "51672-4030-1",
+                  "51672-4030-3",
+                  "51672-4030-7",
+                  "51672-4030-0",
+                  "51672-4031-1",
+                  "51672-4031-3",
+                  "51672-4031-7",
+                  "51672-4031-0",
+                  "51672-4032-1",
+                  "51672-4032-3",
+                  "51672-4032-7",
+                  "51672-4032-0",
+                  "51672-4033-1",
+                  "51672-4033-3",
+                  "51672-4033-7",
+                  "51672-4033-0",
+                  "51672-4034-1",
+                  "51672-4034-3",
+                  "51672-4034-0",
+                  "51672-4035-1",
+                  "51672-4035-3",
+                  "51672-4035-0"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0351672402815",
+                  "0351672403416",
+                  "0351672402914",
+                  "0351672403119",
+                  "0351672403218",
+                  "0351672403010",
+                  "0351672403515",
+                  "0351672403317"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "8ad881e0-ca41-42ad-9d7d-eb85b3a30af0",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C RED NO. 6 BARIUM LAKE Flat beveled capsule shaped 1;WARFARIN;TARO Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE FD&C BLUE NO. 2--ALUMINUM LAKE FD&C RED NO. 40 ALUMINUM LAKE Lavender Flat beveled capsule shaped 2;WARFARIN;TARO Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C YELLOW NO. 10 ALUMINUM LAKE FD&C BLUE NO. 2--ALUMINUM LAKE Flat beveled capsule shaped 2;1;2;WARFARIN;TARO Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE FD&C RED NO. 40 ALUMINUM LAKE D&C YELLOW NO. 10 ALUMINUM LAKE FD&C BLUE NO. 2--ALUMINUM LAKE Tan Flat beveled capsule shaped 3;WARFARIN;TARO Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE FD&C BLUE NO. 1 ALUMINUM LAKE Flat beveled capsule shaped 4;WARFARIN;TARO Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C RED NO. 6 BARIUM LAKE D&C YELLOW NO. 10 ALUMINUM LAKE Peach Flat beveled capsule shaped 5;WARFARIN;TARO Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C YELLOW NO. 10 ALUMINUM LAKE FD&C BLUE NO. 2--ALUMINUM LAKE Teal Flat beveled capsule shaped 6;WARFARIN;TARO Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C YELLOW NO. 10 ALUMINUM LAKE Flat beveled capsule shaped 7;1;2;WARFARIN;TARO Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE Flat beveled capsule shaped 10;WARFARIN;TARO"
+              ],
+              "version": "15",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            },
+            {
+              "effective_time": "20261022",
+              "id": "5e71bed3-cde7-ce74-e063-6394a90aaeef",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-0280"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855324"
+                ],
+                "spl_id": [
+                  "5e71bed3-cde7-ce74-e063-6394a90aaeef"
+                ],
+                "spl_set_id": [
+                  "ba65ae56-ca3b-4895-9938-1dde2c3d34bf"
+                ],
+                "package_ndc": [
+                  "70518-0280-0",
+                  "70518-0280-1",
+                  "70518-0280-3",
+                  "70518-0280-2"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1716"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "ba65ae56-ca3b-4895-9938-1dde2c3d34bf",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C BLUE NO. 1 ALUMINUM LAKE FD&C BLUE NO. 2--ALUMINUM LAKE TV;4;1716 capsule-shaped"
+              ],
+              "version": "23",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20261006",
+              "id": "42dc1583-ca3e-4a8c-97d5-f2655b64e5f2",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Cardinal Health 107, LLC"
+                ],
+                "product_ndc": [
+                  "55154-4695",
+                  "55154-4697"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855302",
+                  "855332"
+                ],
+                "spl_id": [
+                  "42dc1583-ca3e-4a8c-97d5-f2655b64e5f2"
+                ],
+                "spl_set_id": [
+                  "cdbbc317-35d3-42ba-94f0-c83891358529"
+                ],
+                "package_ndc": [
+                  "55154-4695-0",
+                  "55154-4697-0"
+                ],
+                "original_packager_product_ndc": [
+                  "62584-984",
+                  "62584-994"
+                ],
+                "upc": [
+                  "0055154469708"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "cdbbc317-35d3-42ba-94f0-c83891358529",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE FD&C BLUE NO. 2 ALUMINUM LAKE FD&C RED NO. 40 ALUMINUM LAKE Lavender Flat beveled capsule shaped 2;WARFARIN;TARO Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C RED NO. 6 BARIUM LAKE D&C YELLOW NO. 10 ALUMINUM LAKE Peach Flat beveled capsule shaped 5;WARFARIN;TARO"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: \u2022 Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). \u2022 Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. \u2022 Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium is a vitamin K antagonist indicated for: \u2022 Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (1) \u2022 Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement (1) \u2022 Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction (1) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260921",
+              "id": "8aa906ed-d5fd-46c4-9ee3-fc3f621467d5",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-5439"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855332"
+                ],
+                "spl_id": [
+                  "8aa906ed-d5fd-46c4-9ee3-fc3f621467d5"
+                ],
+                "spl_set_id": [
+                  "654ca5d2-d4c1-48f8-90c4-130a21162bb0"
+                ],
+                "package_ndc": [
+                  "50090-5439-2",
+                  "50090-5439-1",
+                  "50090-5439-0"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1721"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "654ca5d2-d4c1-48f8-90c4-130a21162bb0",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C YELLOW NO. 6 FD&C RED NO. 40 D&C YELLOW NO. 10 ALUMINUM LAKE peach TV;5;1721 capsule-shaped"
+              ],
+              "version": "9",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260915",
+              "id": "af41a188-068e-42ec-bb07-e921815b791e",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-2582",
+                  "50090-2586",
+                  "50090-2613",
+                  "50090-2617",
+                  "50090-2645",
+                  "50090-2646",
+                  "50090-2654",
+                  "50090-2936",
+                  "50090-3263"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288",
+                  "855296",
+                  "855302",
+                  "855312",
+                  "855318",
+                  "855324",
+                  "855332",
+                  "855338",
+                  "855344"
+                ],
+                "spl_id": [
+                  "af41a188-068e-42ec-bb07-e921815b791e"
+                ],
+                "spl_set_id": [
+                  "541c9a70-adaf-4ef3-94ba-ad4e70dfa057"
+                ],
+                "package_ndc": [
+                  "50090-2582-0",
+                  "50090-2582-1",
+                  "50090-2586-0",
+                  "50090-2586-1",
+                  "50090-2613-0",
+                  "50090-2617-0",
+                  "50090-2645-0",
+                  "50090-2646-1",
+                  "50090-2646-0",
+                  "50090-2654-0",
+                  "50090-2936-0",
+                  "50090-2936-2",
+                  "50090-2936-1",
+                  "50090-3263-0"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-768",
+                  "65162-763",
+                  "65162-764",
+                  "65162-767",
+                  "65162-765",
+                  "65162-761",
+                  "65162-762",
+                  "65162-766",
+                  "65162-769"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 D&C YELLOW NO. 10 Light 768;7;1;2;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN D&C YELLOW NO. 10 FD&C BLUE NO. 1 light 763;2;1;2;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 FD&C BLUE NO. 2 FD&C RED NO. 40 light tan 764;3;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 FD&C BLUE NO. 1 light teal 767;6;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C BLUE NO. 1 Light 765;4;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN D&C RED NO. 6 light 761;1;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C BLUE NO. 2 FD&C RED NO. 40 Light Lavender 762;2;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 Light peach 766;5;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN 769;10;AN"
+              ],
+              "version": "56",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260911",
+              "id": "6a04f416-9063-4129-aa28-655f368db64c",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-5390"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855324"
+                ],
+                "spl_id": [
+                  "6a04f416-9063-4129-aa28-655f368db64c"
+                ],
+                "spl_set_id": [
+                  "ecd271ad-765e-4ac5-99f4-2e9c6e466336"
+                ],
+                "package_ndc": [
+                  "50090-5390-0"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1716"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "ecd271ad-765e-4ac5-99f4-2e9c6e466336",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C BLUE NO. 1 ALUMINUM LAKE FD&C BLUE NO. 2--ALUMINUM LAKE TV;4;1716 capsule-shaped"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260831",
+              "id": "5a5b5d79-6112-f2ac-e063-6394a90a2244",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "Coupler LLC"
+                ],
+                "product_ndc": [
+                  "67046-1145"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855312"
+                ],
+                "spl_id": [
+                  "5a5b5d79-6112-f2ac-e063-6394a90a2244"
+                ],
+                "spl_set_id": [
+                  "5a5b5e3a-6556-a542-e063-6294a90a6d3f"
+                ],
+                "package_ndc": [
+                  "67046-1145-3"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-763"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "5a5b5e3a-6556-a542-e063-6294a90a6d3f",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN D&C YELLOW NO. 10 FD&C BLUE NO. 1 light 763;2;1;2;AN"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260825",
+              "id": "2b231598-49ad-4a47-8a82-c8350782998e",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Cardinal Health 107, LLC"
+                ],
+                "product_ndc": [
+                  "55154-4696"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855312"
+                ],
+                "spl_id": [
+                  "2b231598-49ad-4a47-8a82-c8350782998e"
+                ],
+                "spl_set_id": [
+                  "7c4deb97-9966-4c8e-9ba6-bb260b71e130"
+                ],
+                "package_ndc": [
+                  "55154-4696-0"
+                ],
+                "original_packager_product_ndc": [
+                  "68084-027"
+                ],
+                "upc": [
+                  "0055154469609"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "7c4deb97-9966-4c8e-9ba6-bb260b71e130",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C YELLOW NO. 10 ALUMINUM LAKE FD&C BLUE NO. 2 ALUMINUM LAKE Flat beveled capsule shaped 2;1;2;WARFARIN;TARO"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: \u2022 Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). \u2022 Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. \u2022 Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium is a vitamin K antagonist indicated for: \u2022 Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (1) \u2022 Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement (1) \u2022 Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction (1) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260821",
+              "id": "598e5d50-6680-0f45-e063-6294a90ab6a9",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "Coupler LLC"
+                ],
+                "product_ndc": [
+                  "67046-1185"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855318"
+                ],
+                "spl_id": [
+                  "598e5d50-6680-0f45-e063-6294a90ab6a9"
+                ],
+                "spl_set_id": [
+                  "598e5e2e-9264-8371-e063-6394a90aaf18"
+                ],
+                "package_ndc": [
+                  "67046-1185-3"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-764"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "598e5e2e-9264-8371-e063-6394a90aaf18",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 FD&C BLUE NO. 2 FD&C RED NO. 40 light tan 764;3;AN"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260810",
+              "id": "58b1b2a2-c989-f37f-e063-6394a90a3972",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-4722"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855318"
+                ],
+                "spl_id": [
+                  "58b1b2a2-c989-f37f-e063-6394a90a3972"
+                ],
+                "spl_set_id": [
+                  "bd6ea120-5d1c-4815-94f2-81e28dc6b7a9"
+                ],
+                "package_ndc": [
+                  "70518-4722-1",
+                  "70518-4722-0"
+                ],
+                "original_packager_product_ndc": [
+                  "51672-4030"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "bd6ea120-5d1c-4815-94f2-81e28dc6b7a9",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE FD&C RED NO. 40 D&C YELLOW NO. 10 ALUMINUM LAKE FD&C BLUE NO. 2--ALUMINUM LAKE ALUMINUM OXIDE Tan Flat beveled capsule shaped 3;WARFARIN;TARO"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            },
+            {
+              "effective_time": "20260701",
+              "id": "558dafeb-1d6b-5b03-e063-6394a90acea1",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-0727"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288"
+                ],
+                "spl_id": [
+                  "558dafeb-1d6b-5b03-e063-6394a90acea1"
+                ],
+                "spl_set_id": [
+                  "724b0061-f42a-4008-a078-09c800ee9785"
+                ],
+                "package_ndc": [
+                  "70518-0727-0",
+                  "70518-0727-1",
+                  "70518-0727-3",
+                  "70518-0727-2",
+                  "70518-0727-4"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1712"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "724b0061-f42a-4008-a078-09c800ee9785",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C RED NO. 40 WARFARIN SODIUM WARFARIN TV;1;1712 capsule-shaped"
+              ],
+              "version": "19",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260630",
+              "id": "55779286-0836-a465-e063-6394a90afc5b",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-2394"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855338"
+                ],
+                "spl_id": [
+                  "55779286-0836-a465-e063-6394a90afc5b"
+                ],
+                "spl_set_id": [
+                  "d7fb4290-ed37-4ed3-ae51-c400191961dc"
+                ],
+                "package_ndc": [
+                  "70518-2394-1",
+                  "70518-2394-0",
+                  "70518-2394-2"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-767"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "d7fb4290-ed37-4ed3-ae51-c400191961dc",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 FD&C BLUE NO. 1 WARFARIN SODIUM WARFARIN light teal 767;6;AN"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260629",
+              "id": "556508f2-7dcc-d265-e063-6394a90a0b4d",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-2717"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855344"
+                ],
+                "spl_id": [
+                  "556508f2-7dcc-d265-e063-6394a90a0b4d"
+                ],
+                "spl_set_id": [
+                  "2fb8b8d5-f643-4069-8e47-5eae31a8fbc8"
+                ],
+                "package_ndc": [
+                  "70518-2717-1",
+                  "70518-2717-0",
+                  "70518-2717-2"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-768"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "2fb8b8d5-f643-4069-8e47-5eae31a8fbc8",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 D&C YELLOW NO. 10 WARFARIN SODIUM WARFARIN Light 768;7;1;2;AN"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260629",
+              "id": "5564457a-0124-1165-e063-6394a90ac461",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-2816"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855312"
+                ],
+                "spl_id": [
+                  "5564457a-0124-1165-e063-6394a90ac461"
+                ],
+                "spl_set_id": [
+                  "51e98fb6-ba76-497e-95d8-fe895ef0b7ed"
+                ],
+                "package_ndc": [
+                  "70518-2816-1",
+                  "70518-2816-0",
+                  "70518-2816-2"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-763"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "51e98fb6-ba76-497e-95d8-fe895ef0b7ed",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN D&C YELLOW NO. 10 FD&C BLUE NO. 1 WARFARIN SODIUM WARFARIN light 763;2;1;2;AN"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260629",
+              "id": "556512c8-4717-21d6-e063-6394a90ac65e",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-2380"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855318"
+                ],
+                "spl_id": [
+                  "556512c8-4717-21d6-e063-6394a90ac65e"
+                ],
+                "spl_set_id": [
+                  "884cdbf6-0a52-4126-8e14-b0d7c9367e33"
+                ],
+                "package_ndc": [
+                  "70518-2380-1",
+                  "70518-2380-0",
+                  "70518-2380-2"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-764"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "884cdbf6-0a52-4126-8e14-b0d7c9367e33",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 FD&C BLUE NO. 2 FD&C RED NO. 40 WARFARIN SODIUM WARFARIN light tan 764;3;AN"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260629",
+              "id": "55653db4-0c73-254a-e063-6394a90a774e",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-4684"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855296"
+                ],
+                "spl_id": [
+                  "55653db4-0c73-254a-e063-6394a90a774e"
+                ],
+                "spl_set_id": [
+                  "8eddba53-19c4-411b-b0d4-cb2f948ba125"
+                ],
+                "package_ndc": [
+                  "70518-4684-0"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-769"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "8eddba53-19c4-411b-b0d4-cb2f948ba125",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN WARFARIN SODIUM WARFARIN 769;10;AN"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260629",
+              "id": "5564b633-eaed-d561-e063-6394a90aa6ab",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-2383"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288"
+                ],
+                "spl_id": [
+                  "5564b633-eaed-d561-e063-6394a90aa6ab"
+                ],
+                "spl_set_id": [
+                  "a4cf3107-5646-4b91-8aae-94548e4409ef"
+                ],
+                "package_ndc": [
+                  "70518-2383-1",
+                  "70518-2383-0",
+                  "70518-2383-2",
+                  "70518-2383-3",
+                  "70518-2383-4"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-761"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "a4cf3107-5646-4b91-8aae-94548e4409ef",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN D&C RED NO. 6 WARFARIN SODIUM WARFARIN light 761;1;AN"
+              ],
+              "version": "11",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260625",
+              "id": "5513211b-4bc2-a1da-e063-6294a90acb54",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-2381"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855302"
+                ],
+                "spl_id": [
+                  "5513211b-4bc2-a1da-e063-6294a90acb54"
+                ],
+                "spl_set_id": [
+                  "2cbcc99d-9107-4d39-a1e9-e19305de8b5d"
+                ],
+                "package_ndc": [
+                  "70518-2381-1",
+                  "70518-2381-0",
+                  "70518-2381-2"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-762"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "2cbcc99d-9107-4d39-a1e9-e19305de8b5d",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C BLUE NO. 2 FD&C RED NO. 40 WARFARIN SODIUM WARFARIN Light Lavender 762;2;AN"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260625",
+              "id": "551745ee-d98b-054f-e063-6394a90a2ffd",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-2395"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855324"
+                ],
+                "spl_id": [
+                  "551745ee-d98b-054f-e063-6394a90a2ffd"
+                ],
+                "spl_set_id": [
+                  "545ec40d-2db1-4581-b3ec-ce195e5f5400"
+                ],
+                "package_ndc": [
+                  "70518-2395-1",
+                  "70518-2395-0",
+                  "70518-2395-2"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-765"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "545ec40d-2db1-4581-b3ec-ce195e5f5400",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C BLUE NO. 1 WARFARIN SODIUM WARFARIN Light 765;4;AN"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260625",
+              "id": "55134e91-612d-b109-e063-6394a90ad96f",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-2382"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855332"
+                ],
+                "spl_id": [
+                  "55134e91-612d-b109-e063-6394a90ad96f"
+                ],
+                "spl_set_id": [
+                  "8ee94789-72d2-4c42-9dbd-0501e9767d97"
+                ],
+                "package_ndc": [
+                  "70518-2382-1",
+                  "70518-2382-0",
+                  "70518-2382-2",
+                  "70518-2382-3",
+                  "70518-2382-4",
+                  "70518-2382-5"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-766"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "8ee94789-72d2-4c42-9dbd-0501e9767d97",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 WARFARIN SODIUM WARFARIN Light peach 766;5;AN"
+              ],
+              "version": "13",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260624",
+              "id": "55027266-c106-cf08-e063-6394a90ab4bf",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-0255"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855302"
+                ],
+                "spl_id": [
+                  "55027266-c106-cf08-e063-6394a90ab4bf"
+                ],
+                "spl_set_id": [
+                  "1244c338-9140-425a-bf2a-9da6b4ac0287"
+                ],
+                "package_ndc": [
+                  "70518-0255-0",
+                  "70518-0255-1"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1713"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "1244c338-9140-425a-bf2a-9da6b4ac0287",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE SILICON DIOXIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C BLUE NO. 2--ALUMINUM LAKE FD&C RED NO. 40 WARFARIN SODIUM WARFARIN lavender TV;2;1713 capsule-shaped"
+              ],
+              "version": "22",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260624",
+              "id": "550363c3-1eb1-6985-e063-6394a90a184f",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-0273"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855318"
+                ],
+                "spl_id": [
+                  "550363c3-1eb1-6985-e063-6394a90a184f"
+                ],
+                "spl_set_id": [
+                  "4dc2d94e-f856-47da-9d44-24773d97eb87"
+                ],
+                "package_ndc": [
+                  "70518-0273-0",
+                  "70518-0273-1",
+                  "70518-0273-2",
+                  "70518-0273-4",
+                  "70518-0273-3"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1715"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "4dc2d94e-f856-47da-9d44-24773d97eb87",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C YELLOW NO. 6 FD&C BLUE NO. 2--ALUMINUM LAKE FD&C RED NO. 40 D&C YELLOW NO. 10 ALUMINUM LAKE WARFARIN SODIUM WARFARIN tan TV;3;1715 capsule-shaped"
+              ],
+              "version": "22",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260624",
+              "id": "55031a75-cfab-2522-e063-6394a90af614",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-0266"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855296"
+                ],
+                "spl_id": [
+                  "55031a75-cfab-2522-e063-6394a90af614"
+                ],
+                "spl_set_id": [
+                  "d6083d68-4360-4d47-a1b2-1eb2763024bb"
+                ],
+                "package_ndc": [
+                  "70518-0266-0",
+                  "70518-0266-1"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1720"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "d6083d68-4360-4d47-a1b2-1eb2763024bb",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE WARFARIN SODIUM WARFARIN TV;10;1720 capsule-shaped"
+              ],
+              "version": "19",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260624",
+              "id": "55026821-54f8-ea01-e063-6294a90afa05",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-0253"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855332"
+                ],
+                "spl_id": [
+                  "55026821-54f8-ea01-e063-6294a90afa05"
+                ],
+                "spl_set_id": [
+                  "f5fb1a5f-0dda-4f47-8683-ea63ac88a69d"
+                ],
+                "package_ndc": [
+                  "70518-0253-0",
+                  "70518-0253-1"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1721"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "f5fb1a5f-0dda-4f47-8683-ea63ac88a69d",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C YELLOW NO. 6 FD&C RED NO. 40 D&C YELLOW NO. 10 ALUMINUM LAKE WARFARIN SODIUM WARFARIN peach TV;5;1721 capsule-shaped"
+              ],
+              "version": "19",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260622",
+              "id": "c4a32596-527c-4385-888a-012d34fedff3",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7999"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288"
+                ],
+                "spl_id": [
+                  "c4a32596-527c-4385-888a-012d34fedff3"
+                ],
+                "spl_set_id": [
+                  "8cd0e744-b499-4344-b1db-59f85950e169"
+                ],
+                "package_ndc": [
+                  "50090-7999-1",
+                  "50090-7999-0"
+                ],
+                "original_packager_product_ndc": [
+                  "51672-4027"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "8cd0e744-b499-4344-b1db-59f85950e169",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE D&C RED NO. 6 BARIUM LAKE WARFARIN SODIUM WARFARIN Flat beveled capsule shaped 1;WARFARIN;TARO"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            },
+            {
+              "effective_time": "20260615",
+              "id": "ee453990-95ba-4cc4-9999-bd3f4a9bf0bc",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-1211"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855302"
+                ],
+                "spl_id": [
+                  "ee453990-95ba-4cc4-9999-bd3f4a9bf0bc"
+                ],
+                "spl_set_id": [
+                  "991b1e3e-236e-44cf-ad61-7233f777ce67"
+                ],
+                "package_ndc": [
+                  "50090-1211-0"
+                ],
+                "original_packager_product_ndc": [
+                  "51672-4028"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "991b1e3e-236e-44cf-ad61-7233f777ce67",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium ANHYDROUS LACTOSE ZEA MAYS (CORN) STARCH MAGNESIUM STEARATE FD&C BLUE NO. 2 ALUMINUM LAKE FD&C RED NO. 40 ALUMINUM OXIDE WARFARIN SODIUM WARFARIN Lavender Flat beveled capsule shaped 2;WARFARIN;TARO"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            },
+            {
+              "effective_time": "20260529",
+              "id": "caa13d7d-5a78-412c-8e5e-e03a51164e96",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "Amneal Pharmaceuticals LLC"
+                ],
+                "product_ndc": [
+                  "65162-761",
+                  "65162-762",
+                  "65162-763",
+                  "65162-764",
+                  "65162-765",
+                  "65162-766",
+                  "65162-767",
+                  "65162-768",
+                  "65162-769"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288",
+                  "855296",
+                  "855302",
+                  "855312",
+                  "855318",
+                  "855324",
+                  "855332",
+                  "855338",
+                  "855344"
+                ],
+                "spl_id": [
+                  "caa13d7d-5a78-412c-8e5e-e03a51164e96"
+                ],
+                "spl_set_id": [
+                  "558b7a0d-5490-4c1b-802e-3ab3f1efe760"
+                ],
+                "package_ndc": [
+                  "65162-761-10",
+                  "65162-761-50",
+                  "65162-761-11",
+                  "65162-762-10",
+                  "65162-762-50",
+                  "65162-762-11",
+                  "65162-763-10",
+                  "65162-763-50",
+                  "65162-763-11",
+                  "65162-764-10",
+                  "65162-764-50",
+                  "65162-764-11",
+                  "65162-765-10",
+                  "65162-765-50",
+                  "65162-765-11",
+                  "65162-766-10",
+                  "65162-766-50",
+                  "65162-766-11",
+                  "65162-767-10",
+                  "65162-767-50",
+                  "65162-767-11",
+                  "65162-768-10",
+                  "65162-768-50",
+                  "65162-768-11",
+                  "65162-769-10",
+                  "65162-769-50",
+                  "65162-769-11"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0365162764109",
+                  "0365162769104",
+                  "0365162762105",
+                  "0365162767100",
+                  "0365162763102",
+                  "0365162765106"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "558b7a0d-5490-4c1b-802e-3ab3f1efe760",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN D&C RED NO. 6 light 761;1;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C BLUE NO. 2 FD&C RED NO. 40 Light Lavender 762;2;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN D&C YELLOW NO. 10 FD&C BLUE NO. 1 light 763;2;1;2;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 FD&C BLUE NO. 2 FD&C RED NO. 40 light tan 764;3;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C BLUE NO. 1 Light 765;4;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 Light peach 766;5;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 FD&C BLUE NO. 1 light teal 767;6;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C YELLOW NO. 6 D&C YELLOW NO. 10 Light 768;7;1;2;AN Warfarin Sodium Warfarin WARFARIN SODIUM WARFARIN HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN 769;10;AN"
+              ],
+              "version": "20",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260526",
+              "id": "52bac5dc-e9f1-728d-e063-6394a90a2f1c",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "Coupler LLC"
+                ],
+                "product_ndc": [
+                  "67046-2072"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288"
+                ],
+                "spl_id": [
+                  "52bac5dc-e9f1-728d-e063-6394a90a2f1c"
+                ],
+                "spl_set_id": [
+                  "52bacf1e-9ba8-7eca-e063-6394a90ab60b"
+                ],
+                "package_ndc": [
+                  "67046-2072-3"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-761"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "52bacf1e-9ba8-7eca-e063-6394a90ab60b",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN D&C RED NO. 6 WARFARIN SODIUM WARFARIN light 761;1;AN"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260521",
+              "id": "5256c41c-f9ec-c35b-e063-6394a90ab165",
+              "openfda": {
+                "application_number": [
+                  "ANDA202202"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN"
+                ],
+                "manufacturer_name": [
+                  "Coupler LLC"
+                ],
+                "product_ndc": [
+                  "67046-1067"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855302"
+                ],
+                "spl_id": [
+                  "5256c41c-f9ec-c35b-e063-6394a90ab165"
+                ],
+                "spl_set_id": [
+                  "5256c518-31bf-f73b-e063-6394a90a71da"
+                ],
+                "package_ndc": [
+                  "67046-1067-3"
+                ],
+                "original_packager_product_ndc": [
+                  "65162-762"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "5256c518-31bf-f73b-e063-6394a90a71da",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin HYDROXYPROPYL CELLULOSE (70000 WAMW) LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN FD&C BLUE NO. 2 FD&C RED NO. 40 WARFARIN SODIUM WARFARIN Light Lavender 762;2;AN"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism. (1) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement. (1) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction. (1) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. (1)"
+              ]
+            },
+            {
+              "effective_time": "20260312",
+              "id": "4cd5cd7e-84c7-c8d8-e063-6294a90aa736",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-0261"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855338"
+                ],
+                "spl_id": [
+                  "4cd5cd7e-84c7-c8d8-e063-6294a90aa736"
+                ],
+                "spl_set_id": [
+                  "3f1c3083-91d1-488c-ad07-b198fda21da6"
+                ],
+                "package_ndc": [
+                  "70518-0261-0",
+                  "70518-0261-2",
+                  "70518-0261-1"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1718"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "3f1c3083-91d1-488c-ad07-b198fda21da6",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE D&C YELLOW NO. 10 ALUMINUM LAKE FD&C BLUE NO. 1 ALUMINUM LAKE WARFARIN SODIUM WARFARIN teal TV;6;1718 capsule-shaped"
+              ],
+              "version": "17",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260123",
+              "id": "490e79de-1149-1bdc-e063-6394a90ad7aa",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-1467"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855344"
+                ],
+                "spl_id": [
+                  "490e79de-1149-1bdc-e063-6394a90ad7aa"
+                ],
+                "spl_set_id": [
+                  "748ebea5-c65b-4b5a-b237-f4eb880865fa"
+                ],
+                "package_ndc": [
+                  "70518-1467-0"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1723"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "748ebea5-c65b-4b5a-b237-f4eb880865fa",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE D&C YELLOW NO. 10 ALUMINUM LAKE FD&C YELLOW NO. 6 WARFARIN SODIUM WARFARIN TV;7;1;2;1719 capsule-shaped"
+              ],
+              "version": "14",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260123",
+              "id": "49111ac2-8af6-56f8-e063-6394a90a6882",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-1492"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855312"
+                ],
+                "spl_id": [
+                  "49111ac2-8af6-56f8-e063-6394a90a6882"
+                ],
+                "spl_set_id": [
+                  "b1bd0d02-eccb-4449-82b9-9b552835029e"
+                ],
+                "package_ndc": [
+                  "70518-1492-0"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1714"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "b1bd0d02-eccb-4449-82b9-9b552835029e",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE D&C YELLOW NO. 10 ALUMINUM LAKE FD&C BLUE NO. 1 ALUMINUM LAKE WARFARIN SODIUM WARFARIN TV;2;1;2;1714 capsule-shaped"
+              ],
+              "version": "14",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260101",
+              "id": "4b81033f-d891-feb5-e063-6394a90a7538",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Northwind Health Company, LLC"
+                ],
+                "product_ndc": [
+                  "51655-620"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288"
+                ],
+                "spl_id": [
+                  "4b81033f-d891-feb5-e063-6394a90a7538"
+                ],
+                "spl_set_id": [
+                  "f32d3578-0c90-567c-e053-2a95a90a23b8"
+                ],
+                "package_ndc": [
+                  "51655-620-52"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1712"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "f32d3578-0c90-567c-e053-2a95a90a23b8",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C RED NO. 40 WARFARIN SODIUM WARFARIN TV;1;1712 capsule-shaped"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260101",
+              "id": "4b8128c6-bcaa-458c-e063-6294a90ab2bd",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Northwind Health Company, LLC"
+                ],
+                "product_ndc": [
+                  "51655-629"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855332"
+                ],
+                "spl_id": [
+                  "4b8128c6-bcaa-458c-e063-6294a90ab2bd"
+                ],
+                "spl_set_id": [
+                  "f32dd451-3f7a-815b-e053-2995a90a528f"
+                ],
+                "package_ndc": [
+                  "51655-629-26",
+                  "51655-629-52"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1721"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "f32dd451-3f7a-815b-e053-2995a90a528f",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C YELLOW NO. 6 FD&C RED NO. 40 D&C YELLOW NO. 10 ALUMINUM LAKE WARFARIN SODIUM WARFARIN peach TV;5;1721 capsule-shaped"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260101",
+              "id": "4bcf808c-64ca-a1d3-e063-6294a90adc62",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Northwind Health Company, LLC"
+                ],
+                "product_ndc": [
+                  "51655-993"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855302"
+                ],
+                "spl_id": [
+                  "4bcf808c-64ca-a1d3-e063-6294a90adc62"
+                ],
+                "spl_set_id": [
+                  "f86fe457-a1b6-e54d-e053-6294a90a9bc7"
+                ],
+                "package_ndc": [
+                  "51655-993-52"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1713"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "f86fe457-a1b6-e54d-e053-6294a90a9bc7",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C BLUE NO. 2--ALUMINUM LAKE FD&C RED NO. 40 WARFARIN SODIUM WARFARIN lavender TV;2;1713 capsule-shaped"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250825",
+              "id": "22b29f88-9bc1-4425-b81d-86aea4d81745",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-0840"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855296"
+                ],
+                "spl_id": [
+                  "22b29f88-9bc1-4425-b81d-86aea4d81745"
+                ],
+                "spl_set_id": [
+                  "3aeb6bb1-bc43-4fe7-83f2-36cd0bf46102"
+                ],
+                "package_ndc": [
+                  "71335-0840-1",
+                  "71335-0840-2",
+                  "71335-0840-3"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1720"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "3aeb6bb1-bc43-4fe7-83f2-36cd0bf46102",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE TV;10;1720 capsule-shaped Warfarin Structural Formula"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250825",
+              "id": "491f715c-a6b2-4d04-85e1-893efa4535e2",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-0637"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855302"
+                ],
+                "spl_id": [
+                  "491f715c-a6b2-4d04-85e1-893efa4535e2"
+                ],
+                "spl_set_id": [
+                  "8eae6b6c-1851-4342-b320-7e1896894658"
+                ],
+                "package_ndc": [
+                  "71335-0637-1",
+                  "71335-0637-2",
+                  "71335-0637-3",
+                  "71335-0637-4",
+                  "71335-0637-5",
+                  "71335-0637-6",
+                  "71335-0637-7",
+                  "71335-0637-8"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1713"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "8eae6b6c-1851-4342-b320-7e1896894658",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C BLUE NO. 2--ALUMINUM LAKE FD&C RED NO. 40 lavender TV;2;1713 capsule-shaped Warfarin Structural Formula"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250825",
+              "id": "5ee2776f-c27c-445e-8fca-8ec4263cebad",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-0270"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855288"
+                ],
+                "spl_id": [
+                  "5ee2776f-c27c-445e-8fca-8ec4263cebad"
+                ],
+                "spl_set_id": [
+                  "a1860448-d4ef-40f2-b096-056429ca3aea"
+                ],
+                "package_ndc": [
+                  "71335-0270-9",
+                  "71335-0270-1",
+                  "71335-0270-2",
+                  "71335-0270-3",
+                  "71335-0270-4",
+                  "71335-0270-5",
+                  "71335-0270-6",
+                  "71335-0270-7",
+                  "71335-0270-8"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1712"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "a1860448-d4ef-40f2-b096-056429ca3aea",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C RED NO. 40 TV;1;1712 capsule-shaped Warfarin Structural Formula"
+              ],
+              "version": "102",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250820",
+              "id": "47fbc4b8-a0b5-4eb8-9b18-128cdb07dd81",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-0452"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855324"
+                ],
+                "spl_id": [
+                  "47fbc4b8-a0b5-4eb8-9b18-128cdb07dd81"
+                ],
+                "spl_set_id": [
+                  "d166f83b-7052-4dc7-b7d4-47faae7dcaed"
+                ],
+                "package_ndc": [
+                  "71335-0452-1",
+                  "71335-0452-2",
+                  "71335-0452-3",
+                  "71335-0452-4"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1716"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "d166f83b-7052-4dc7-b7d4-47faae7dcaed",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C BLUE NO. 1 ALUMINUM LAKE FD&C BLUE NO. 2--ALUMINUM LAKE TV;4;1716 capsule-shaped Warfarin Structural Formula"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250820",
+              "id": "5d9a7cb2-1030-4aba-90f9-0baf4043d1e0",
+              "openfda": {
+                "application_number": [
+                  "ANDA040616"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-8843"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855332"
+                ],
+                "spl_id": [
+                  "5d9a7cb2-1030-4aba-90f9-0baf4043d1e0"
+                ],
+                "spl_set_id": [
+                  "e7f78a33-71eb-4aac-ba9d-70f75136fab0"
+                ],
+                "package_ndc": [
+                  "63629-8843-1"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-1721"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "e7f78a33-71eb-4aac-ba9d-70f75136fab0",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium WARFARIN SODIUM WARFARIN SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FD&C YELLOW NO. 6 FD&C RED NO. 40 D&C YELLOW NO. 10 peach TV;5;1721 capsule-shaped Warfarin Structural Formula"
+              ],
+              "version": "103",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae. Warfarin sodium tablets are a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium tablets have no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250819",
+              "id": "ccaac18e-bb44-4d53-b127-f815859fada6",
+              "openfda": {
+                "application_number": [
+                  "ANDA040301"
+                ],
+                "brand_name": [
+                  "Warfarin Sodium"
+                ],
+                "generic_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-4543"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "WARFARIN SODIUM"
+                ],
+                "rxcui": [
+                  "855296"
+                ],
+                "spl_id": [
+                  "ccaac18e-bb44-4d53-b127-f815859fada6"
+                ],
+                "spl_set_id": [
+                  "694e258d-86bd-440c-870b-a7d27fb1c467"
+                ],
+                "package_ndc": [
+                  "63629-4543-1",
+                  "63629-4543-2",
+                  "63629-4543-3"
+                ],
+                "original_packager_product_ndc": [
+                  "51672-4035"
+                ],
+                "unii": [
+                  "6153CWM0CL"
+                ]
+              },
+              "set_id": "694e258d-86bd-440c-870b-a7d27fb1c467",
+              "spl_product_data_elements": [
+                "Warfarin Sodium Warfarin Sodium ANHYDROUS LACTOSE STARCH, CORN MAGNESIUM STEARATE WARFARIN SODIUM WARFARIN Flat beveled capsule shaped 10;WARFARIN;TARO Chemical Structure"
+              ],
+              "version": "1003",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Warfarin sodium tablets, USP are indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction. Warfarin sodium is a vitamin K antagonist indicated for: Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism ( 1 ) Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation and/or cardiac valve replacement ( 1 ) Reduction in the risk of death, recurrent myocardial infarction, and thromboembolic events such as stroke or systemic embolization after myocardial infarction ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. ( 1 ) Limitations of Use Warfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

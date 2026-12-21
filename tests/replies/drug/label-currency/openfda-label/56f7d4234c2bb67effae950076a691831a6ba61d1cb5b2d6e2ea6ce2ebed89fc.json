@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA213721",
+  "exchanges": [
+    {
+      "fetched": 1796230269,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 80,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "56f7d4234c2bb67effae950076a691831a6ba61d1cb5b2d6e2ea6ce2ebed89fc-0.bin"
+      }
+    }
+  ]
+}

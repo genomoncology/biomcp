@@ -1,0 +1,245 @@
+{
+  "feature": "variant-search",
+  "live_check": "synthetic projection of native identity facts",
+  "replay": "variant/search/shorthand",
+  "story": "Quoted, unquoted, explicit and MCP protein selectors return the same checked BRAF candidate, while explicit raw queries stay raw.",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "variant",
+        "BRAF V600E"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/gene": "BRAF",
+        "/query/protein": "V600E",
+        "/query/build": "GRCh38",
+        "/page/total": 1,
+        "/result/items/0/record/id": "chr7:g.140753336A>T"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "BRAF",
+        "V600E"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/gene": "BRAF",
+        "/query/protein": "V600E",
+        "/query/build": "GRCh38",
+        "/page/total": 1,
+        "/result/items/0/record/id": "chr7:g.140753336A>T"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BRAF",
+        "--protein",
+        "V600E"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/gene": "BRAF",
+        "/query/protein": "V600E",
+        "/query/build": "GRCh38",
+        "/page/total": 1,
+        "/result/items/0/record/id": "chr7:g.140753336A>T"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "BRAF V600E"
+          }
+        }
+      },
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/gene": "BRAF",
+        "/query/protein": "V600E",
+        "/query/build": "GRCh38",
+        "/page/total": 1,
+        "/result/items/0/record/id": "chr7:g.140753336A>T"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "biomcp",
+        "arguments": {
+          "args": [
+            "search",
+            "variant",
+            "BRAF",
+            "V600E"
+          ]
+        }
+      },
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/gene": "BRAF",
+        "/query/protein": "V600E",
+        "/query/build": "GRCh38",
+        "/page/total": 1,
+        "/result/items/0/record/id": "chr7:g.140753336A>T"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--query",
+        "BRAF V600E",
+        "--source",
+        "myvariant"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/query": "BRAF V600E",
+        "/query/source": "myvariant",
+        "/page/total": 0,
+        "/result/source_query": "BRAF V600E",
+        "/query/build": "GRCh38",
+        "/result/build": "GRCh38",
+        "/sources/0/notices/0/message": "MyVariant found no records for this raw query. Search by gene and protein to query those annotation fields.",
+        "/next/0/kind": "configure",
+        "/next/0/args": {
+          "includes_all_of": [
+            "--gene",
+            "BRAF",
+            "--protein",
+            "V600E",
+            "--build",
+            "GRCh38"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "BRAF V600E",
+        "--source",
+        "myvariant",
+        "--build",
+        "GRCh37"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/query": "BRAF V600E",
+        "/query/source": "myvariant",
+        "/page/total": 0,
+        "/result/source_query": "BRAF V600E",
+        "/query/build": "GRCh37",
+        "/result/build": "GRCh37",
+        "/sources/0/notices/0/message": "MyVariant found no records for this raw query. Search by gene and protein to query those annotation fields.",
+        "/next/0/kind": "configure",
+        "/next/0/args": {
+          "includes_all_of": [
+            "--gene",
+            "BRAF",
+            "--protein",
+            "V600E",
+            "--build",
+            "GRCh37"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "BRAF V600E",
+            "source": "myvariant",
+            "build": "GRCh37"
+          }
+        }
+      },
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/query": "BRAF V600E",
+        "/query/source": "myvariant",
+        "/page/total": 0,
+        "/result/source_query": "BRAF V600E",
+        "/query/build": "GRCh37",
+        "/result/build": "GRCh37",
+        "/sources/0/notices/0/message": "MyVariant found no records for this raw query. Search by gene and protein to query those annotation fields.",
+        "/next/0/kind": "configure",
+        "/next/0/arguments/search/gene": "BRAF",
+        "/next/0/arguments/search/protein": "V600E",
+        "/next/0/arguments/search/build": "GRCh37"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "BRAF V600E",
+        "--gene",
+        "TP53"
+      ],
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2,
+      "is_error": true
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--query",
+        "BRAF V600E",
+        "--coding",
+        "c.1799T>A"
+      ],
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2,
+      "is_error": true
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--query",
+        "BRAF V600bogus"
+      ],
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2,
+      "is_error": true
+    }
+  ],
+  "verified": "The explicit raw query on the default GRCh38 index returned zero on 2026-12-01 from the native MyVariant endpoint. The remaining replay uses the existing synthetic projection."
+}

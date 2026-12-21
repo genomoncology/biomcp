@@ -1,0 +1,33 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=Alzheimer%20disease&rows=1&start=0&ontology=doid&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 208,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 19,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110042",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110042",
+        "label": "Alzheimer's disease 3",
+        "obo_id": "DOID:0110042",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

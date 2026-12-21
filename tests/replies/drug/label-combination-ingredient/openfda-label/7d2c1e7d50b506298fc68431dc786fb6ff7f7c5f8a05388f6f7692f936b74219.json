@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=ENTRESTO",
+  "exchanges": [
+    {
+      "fetched": 1796713690,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 411,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data": [{"spl_version": 26, "published_date": "Dec 03, 2026", "title": "ENTRESTO (SACUBITRIL AND VALSARTAN) TABLET, FILM COATED ENTRESTO (SACUBITRIL AND VALSARTAN) PELLET [NOVARTIS PHARMACEUTICALS CORPORATION]", "setid": "000dc81d-ab91-450c-8eae-8eb74e72296f"}, {"spl_version": 2, "published_date": "Jun 30, 2025", "title": "ENTRESTO (SACUBITRIL AND VALSARTAN) TABLET, FILM COATED [APHENA PHARMA SOLUTIONS - TENNESSEE, LLC ]", "setid": "152335bf-12c4-28e6-e063-6294a90ac20f"}, {"spl_version": 1, "published_date": "Apr 01, 2024", "title": "ENTRESTO (SACUBITRIL AND VALSARTAN) TABLET, FILM COATED [APHENA PHARMA SOLUTIONS - TENNESSEE, LLC ]", "setid": "14bf8041-0b7f-9acb-e063-6294a90a8256"}, {"spl_version": 1, "published_date": "Apr 01, 2024", "title": "ENTRESTO (SACUBITRIL AND VALSARTAN) TABLET, FILM COATED [APHENA PHARMA SOLUTIONS - TENNESSEE, LLC ]", "setid": "14bfc60a-9ddf-cac7-e063-6294a90a597b"}], "metadata": {"db_published_date": "Dec 07, 2026 11:07:36PM EST", "elements_per_page": 100, "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=ENTRESTO", "next_page_url": "null", "total_elements": 4, "total_pages": 1, "current_page": 1, "previous_page": "null", "previous_page_url": "null", "next_page": "null"}}
+      }
+    }
+  ]
+}

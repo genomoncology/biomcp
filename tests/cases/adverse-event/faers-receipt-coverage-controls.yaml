@@ -1,0 +1,30 @@
+{
+  "feature": "adverse-event-search",
+  "live_check": "synthetic empty pages with and without a publisher update date",
+  "story": "An undated FAERS no-match remains complete and discloses that the publisher dataset date is unknown. A dated zero retains the publisher update and gives the coverage limitation when the requested dates extend past that update.",
+  "replay": "adverse-event/faers-receipt-coverage-controls",
+  "steps": [
+    {
+      "run": ["search", "adverse-event", "Synthetic medicine", "--exact-term", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 0,
+        "/page/returned": 0,
+        "/sources/0/source": "faers",
+        "/sources/0/state": "ok",
+        "/sources/0/count": 0,
+        "/sources/0/notices/0/message": "Publisher dataset date is unknown. An empty search without a dataset date cannot confirm how current the source is."
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Synthetic medicine", "--exact-term", "--limit", "1", "--received-from", "2026-10", "--received-to", "2026-10"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 0,
+        "/result/source_updated": "2026-10-28",
+        "/sources/0/state": "ok",
+        "/sources/0/notices/*/message": {"includes": "Zero matching reports in the available FAERS data. openFDA last updated FAERS on 2026-10-28, before the requested end date 2026-10-31."}
+      }
+    }
+  ]
+}

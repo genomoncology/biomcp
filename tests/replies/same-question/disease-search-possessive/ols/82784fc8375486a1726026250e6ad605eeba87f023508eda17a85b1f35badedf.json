@@ -1,0 +1,195 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=Alzheimer%20disease&rows=50&start=0&ontology=doid&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 220,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 19,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110042",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110042",
+        "label": "Alzheimer's disease 3",
+        "obo_id": "DOID:0110042",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110035",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110035",
+        "label": "Alzheimer's disease 2",
+        "obo_id": "DOID:0110035",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110040",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110040",
+        "label": "Alzheimer's disease 4",
+        "obo_id": "DOID:0110040",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110037",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110037",
+        "label": "Alzheimer's disease 5",
+        "obo_id": "DOID:0110037",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110041",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110041",
+        "label": "Alzheimer's disease 8",
+        "obo_id": "DOID:0110041",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110043",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110043",
+        "label": "Alzheimer's disease 10",
+        "obo_id": "DOID:0110043",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110039",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110039",
+        "label": "Alzheimer's disease 7",
+        "obo_id": "DOID:0110039",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110045",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110045",
+        "label": "Alzheimer's disease 12",
+        "obo_id": "DOID:0110045",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110038",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110038",
+        "label": "Alzheimer's disease 6",
+        "obo_id": "DOID:0110038",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110049",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110049",
+        "label": "Alzheimer's disease 17",
+        "obo_id": "DOID:0110049",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110044",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110044",
+        "label": "Alzheimer's disease 11",
+        "obo_id": "DOID:0110044",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110046",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110046",
+        "label": "Alzheimer's disease 13",
+        "obo_id": "DOID:0110046",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110047",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110047",
+        "label": "Alzheimer's disease 14",
+        "obo_id": "DOID:0110047",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110048",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110048",
+        "label": "Alzheimer's disease 15",
+        "obo_id": "DOID:0110048",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110050",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110050",
+        "label": "Alzheimer's disease 18",
+        "obo_id": "DOID:0110050",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_10652",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_10652",
+        "label": "Alzheimer's disease",
+        "obo_id": "DOID:10652",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0080348",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0080348",
+        "label": "Alzheimer's disease 1",
+        "obo_id": "DOID:0080348",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110036",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110036",
+        "label": "Alzheimer's disease 16",
+        "obo_id": "DOID:0110036",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0111364",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0111364",
+        "label": "Alzheimer's disease 9",
+        "obo_id": "DOID:0111364",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

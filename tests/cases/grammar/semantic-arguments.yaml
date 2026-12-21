@@ -1,0 +1,36 @@
+{
+  "feature": "query-validation",
+  "live_check": "synthetic",
+  "story": "Semantic argument errors name checked identities without rejected values",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gwas",
+        "GCST004415",
+        "loci"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "id"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gwas",
+        "GCST004415",
+        "--snapshot",
+        " "
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--snapshot"
+      }
+    }
+  ]
+}

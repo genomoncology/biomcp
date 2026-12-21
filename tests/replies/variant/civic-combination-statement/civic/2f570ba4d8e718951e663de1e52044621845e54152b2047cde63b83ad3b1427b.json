@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "3850831cd00f8e514b7e218f646fc480dc7138cdda8ee6f50951ea6332fa973f"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796213547,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 211,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":41,"pageInfo":{"hasNextPage":false,"endCursor":"NDE"},"nodes":[{"id":12,"name":"BRAF V600E"},{"id":4707,"name":"BRAF V600E OR BRAF K601E"},{"id":5175,"name":"BRAF V600E AND MSI Low"},{"id":4174,"name":"BRAF Amplification AND ( BRAF V600E OR BRAF V600K )"},{"id":4170,"name":"BRAF V600E AND BRAF V600M"},{"id":4173,"name":"BRAF V600E AND BRAF Amplification"},{"id":685,"name":"BRAF V600E+V600K"},{"id":4213,"name":"NOT KRAS Mutation AND ( BRAF V600E OR BRAF D594G )"},{"id":4241,"name":"BRAF V600E AND EZH2 Y646F"},{"id":4251,"name":"BRAF V600E AND EGFR L858R AND EGFR T790M"},{"id":4452,"name":"BRAF V600E AND CDKN2A Deletion AND CDKN2B Deletion AND TET2 E796K AND BAX L76R AND AXIN2 P455K"},{"id":4453,"name":"BRAF V600E OR KIAA1549::BRAF Fusion"},{"id":4715,"name":"BRAF V600E OR NRAS Mutation OR HRAS Mutation OR KRAS Mutation OR NF1 Mutation"},{"id":4748,"name":"BRAF V600E OR NRAS Mutation OR HRAS Mutation OR KRAS Mutation OR NF1 Inactivating Mutation"},{"id":4765,"name":"BRAF V600E AND ERBB2 Amplification AND SMAD4 LOSS AND TP53 V218E"},{"id":5379,"name":"BRAF V600E AND NF1 Loss"},{"id":5480,"name":"BRAF V600E AND AKT1 Overexpression"},{"id":5481,"name":"BRAF V600E AND AKT3 E17K"},{"id":5482,"name":"BRAF V600E AND AKT1 Q79K"},{"id":5483,"name":"BRAF V600E AND AKT3 Overexpression"},{"id":5484,"name":"AKT1 E17K AND BRAF V600E"},{"id":5490,"name":"BRAF V600E AND MAP2K1 C121S"},{"id":5491,"name":"BRAF V600E AND GNAS R201C"},{"id":5492,"name":"BRAF V600E AND ARAF S490T"},{"id":5493,"name":"BRAF V600E AND MAP2K1 K57T"},{"id":5666,"name":"BRAF V600E OR BRAF V600K"},{"id":5670,"name":"BRAF V600E AND NF1 Mutation"},{"id":5697,"name":"BRAF V600E AND PIK3CA E545K"},{"id":5698,"name":"BRAF V600E AND PIK3R2 Overexpression"},{"id":5699,"name":"BRAF V600E AND PIK3CA E545G"},{"id":5700,"name":"BRAF V600E AND NRAS Q61L"},{"id":5701,"name":"BRAF V600E AND PIK3CA D350G"},{"id":5702,"name":"BRAF V600E AND PIK3R2 N561D"},{"id":5703,"name":"BRAF V600E AND NRAS Mutation"},{"id":5704,"name":"BRAF V600E AND PTEN Loss"},{"id":5739,"name":"BRAF V600E AND MSI High"},{"id":5804,"name":"BRAF V600E AND PIK3CA Overexpression"},{"id":5806,"name":"BRAF V600E AND KRAS G12D"},{"id":5837,"name":"BRAF V600E AND KRAS Mutation"},{"id":5981,"name":"BRAF V600E AND ( KRAS G12C OR KRAS G12R OR KRAS Q61H )"},{"id":5993,"name":"BRAF V600E OR EGFR L858R OR EGFR T790M"}]}}}
+      }
+    }
+  ]
+}

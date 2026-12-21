@@ -1,0 +1,97 @@
+---
+title: Read BioMCP results
+description: How to read a BioMCP 1.0 reply, its JSON envelope, status, source outcomes and next commands, and why an empty result is not an absence.
+goal: The reader can read any BioMCP reply, tell complete from partial, absent and failed, and knows what an empty result does and does not show.
+reader: A BioMCP user or developer parsing replies, often from an agent
+kind: explanation
+verified: 2026-12-08
+---
+import Example from '../../components/Example.astro';
+import Fact from '../../components/Fact.astro';
+import EnvelopeTable from '../../components/EnvelopeTable.astro';
+
+What does a BioMCP <Fact k="version" /> reply tell you, and what does it leave out? JSON data commands use a common envelope across [entities](/reference/entities/). Errors use a separate envelope.
+
+## The short answer
+
+Check `status`, then each entry in `sources`, then `result`. A reply says which sources answered, which failed or were skipped, and why. A search that returns no rows tells you about that source, query and filters, nothing more.
+
+## The envelope
+
+A trial search with its rows removed shows the envelope:
+
+<Example id="results-envelope" />
+
+| Field | What it holds |
+| --- | --- |
+| `schema` | The reply's schema name and version. Pass that value to `biomcp schema` to inspect its fields. |
+| `status` | The outcome of the whole command. |
+| `query` | Your request as BioMCP understood it, with defaults filled in. |
+| `result` | The rows or the record. Its shape depends on the schema. |
+| `sources` | Source outcomes include the [use group](/sources/#use-groups), state and any reason or notice. Searches can include `count` (matches reported by the source) and `retrieved_count` (identities retrieved). |
+| `problems` | Present when a source sent a value BioMCP could not check, such as an unknown field value. Each names the source, record, field and a code. [Look up a variant](/how-to/annotate-variants/#3-read-population-counts) shows a population reply. |
+| `next` | Commands to run next, each with a `kind` and complete `args`. |
+
+The [reply envelope reference](/reference/envelope/) lists every value of every field.
+
+## Status
+
+<EnvelopeTable field="status" />
+
+Error replies use a separate envelope with `status` `usage` (exit code 2), `expired` (exit code 3) or `local` (exit code 5). [Exit codes](/reference/error-codes/) lists them.
+
+[How status is decided](/reference/envelope/#how-status-is-decided) gives the full rules for searches, single reads and reads of several IDs.
+
+## Partial replies
+
+A `partial` reply has an answer with a gap. The gap is not always a source that failed. Here every source answered, but three FDA reference products carry the name minoxidil, so the label shown is one of several, and it has no boxed warning while other minoxidil labels do:
+
+<Example id="label-by-name" status="partial" />
+
+The `incomplete` list names each gap: its `source`, a `reason` or problem `code` when one is known, and `at`, a JSON pointer to the part of the reply that holds the detail. Here one entry points at the reason the label was shown and one at the empty `label`, and the `hint` and `next` commands say how to read a label that has the section. A source that failed, answered from a stale local copy or is still syncing also makes a reply `partial`, and its `incomplete` entry points at that source in `sources`.
+
+## Failed replies
+
+A `failed` reply means no source the command needed answered. With `--offline`, sources that need the network fail with the reason `offline`:
+
+<Example id="offline-failures" status="failed" />
+
+Each source keeps its name and terms in `sources`, and the reply holds no empty rows in place of an answer. A `next` command, such as a `sync`, says what would let the command answer.
+
+## Source outcomes
+
+Each entry in `sources` has a `state`:
+
+<EnvelopeTable field="state" />
+
+The `reason` says why a source did not answer. In the quickstart, OncoKB was skipped:
+
+<Example id="qs-get-gene" lines={26} />
+
+The example reports `no-key`. In other runs, read the reply's `reason`. `disabled` means source settings excluded it; `no-key` means a required credential is missing. Other reasons include `offline`, `deadline-exceeded` and `rate-limited`.
+
+## Empty is not absence
+
+A search that matches nothing returns `complete` with zero rows:
+
+<Example id="results-empty" status="complete" />
+
+That reply says PubMed answered and returned no articles for those words. It does not say no such article exists. Another source, other words, other filters or a later date can return rows. When you report an empty result, report the source, the query and the filters with it.
+
+`get` behaves the same way. An identifier no source knows returns `absent` and exit code 1:
+
+<Example id="qs-absent" status="absent" />
+
+Absent means "not found by these sources for this input". A missing variant in one population database is not a zero frequency, and a trial missing from one registry search is not proof that no trial exists.
+
+## Terms travel with the data
+
+Use each outcome's `use` to find its source in the [source reference](/reference/data-sources/). Check the publisher's terms and any record-specific license before reuse.
+
+## JSON or Markdown
+
+JSON is the default. `--format md` renders the same reply as Markdown with tables and copyable next commands. Set `"format": "md"` in `config.json` to make Markdown your default. MCP query tools use JSON. See [MCP reply form](/reference/mcp-server/#mcp-reply-form) for the transport settings.
+
+## Read next
+
+The capability guides apply this to real questions. Start with [Search and read biomedical literature](/how-to/find-articles/).

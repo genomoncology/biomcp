@@ -1,0 +1,71 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/73412138-6d8f-4ea6-bb72-a740190470ff/packaging.json",
+  "exchanges": [
+    {
+      "fetched": 1797610244,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "spl_version": 6,
+            "products": [
+              {
+                "packaging": [
+                  {
+                    "ndc": "61755-013-01",
+                    "package_descriptions": [
+                      "1  in 1 CARTON",
+                      "2.3 mL in 1 VIAL, SINGLE-USE"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "150 mg in 1 mL",
+                    "name": "EVINACUMAB"
+                  }
+                ],
+                "product_name_generic": "evinacumab",
+                "product_name": "Evkeeza",
+                "product_code": "61755-013"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "61755-010-01",
+                    "package_descriptions": [
+                      "1  in 1 CARTON",
+                      "8 mL in 1 VIAL, SINGLE-USE"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "150 mg in 1 mL",
+                    "name": "EVINACUMAB"
+                  }
+                ],
+                "product_name_generic": "evinacumab",
+                "product_name": "Evkeeza",
+                "product_code": "61755-010"
+              }
+            ],
+            "published_date": "Dec 14, 2026",
+            "title": "EVKEEZA (EVINACUMAB) INJECTION, SOLUTION, CONCENTRATE [REGENERON PHARMACEUTICALS, INC.]",
+            "setid": "73412138-6d8f-4ea6-bb72-a740190470ff"
+          },
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/73412138-6d8f-4ea6-bb72-a740190470ff/packaging.json"
+          }
+        }
+      }
+    }
+  ]
+}

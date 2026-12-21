@@ -1,5 +1,0 @@
-**
-!Dockerfile
-!dist/
-!dist/container/
-!dist/container/**

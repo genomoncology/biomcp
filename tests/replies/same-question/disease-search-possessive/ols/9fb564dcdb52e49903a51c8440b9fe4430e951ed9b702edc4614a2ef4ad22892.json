@@ -1,0 +1,87 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=Alzheimer%20disease&rows=7&start=0&ontology=doid&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 226,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 19,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110042",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110042",
+        "label": "Alzheimer's disease 3",
+        "obo_id": "DOID:0110042",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110035",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110035",
+        "label": "Alzheimer's disease 2",
+        "obo_id": "DOID:0110035",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110040",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110040",
+        "label": "Alzheimer's disease 4",
+        "obo_id": "DOID:0110040",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110037",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110037",
+        "label": "Alzheimer's disease 5",
+        "obo_id": "DOID:0110037",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110041",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110041",
+        "label": "Alzheimer's disease 8",
+        "obo_id": "DOID:0110041",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110043",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110043",
+        "label": "Alzheimer's disease 10",
+        "obo_id": "DOID:0110043",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0110039",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0110039",
+        "label": "Alzheimer's disease 7",
+        "obo_id": "DOID:0110039",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

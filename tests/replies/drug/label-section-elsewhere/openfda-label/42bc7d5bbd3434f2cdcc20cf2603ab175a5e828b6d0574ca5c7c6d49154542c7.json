@@ -1,0 +1,3347 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc&skip=50",
+  "exchanges": [
+    {
+      "fetched": 1796699598,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 235,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-07",
+            "results": {
+              "skip": 50,
+              "limit": 50,
+              "total": 363
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "Inlifay Minoxidil TOPICAL Minoxidil MINOXIDIL MINOXIDIL PROPYLENE GLYCOL ALCOHOL WATER"
+              ],
+              "indications_and_usage": [
+                "Direction Apply 1 mL with dropper 2times a day directly onto thescalp in the hair loss area. Using more or applying moreoften will not improve results. Continued use is necessaryto increase and keep your hairregrowth, or hair loss willbegin again."
+              ],
+              "set_id": "5d77bf11-36a8-7130-e063-6294a90a9da4",
+              "id": "5d77bf1c-3fc6-6cc2-e063-6394a90a465d",
+              "effective_time": "20261010",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M016"
+                ],
+                "brand_name": [
+                  "Inlifay Minoxidil TOPICAL"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Huanmei Cosmetics Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87710-008"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5d77bf1c-3fc6-6cc2-e063-6394a90a465d"
+                ],
+                "spl_set_id": [
+                  "5d77bf11-36a8-7130-e063-6294a90a9da4"
+                ],
+                "package_ndc": [
+                  "87710-008-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "2% MINOXIDIL SERUM FOR WOMEN 2% MINOXIDIL SERUM FOR WOMEN MINOXIDIL MINOXIDIL WATER ARGININE PANAX GINSENG ROOT BIOTIN CALYCOPHYLLUM MULTIFLORUM WHOLE ZINGIBER OFFICINALE (GINGER) ROOT OIL PINUS MASSONIANA LEAF CITRIC ACID GLYCERIN VITAMIN E POLYETHYLENE GLYCOL SUCCINATE PHENOXYETHANOL"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS USAGE SECTION INDICATIONS USAGE SECTION INDICATIONS USAGE SECTION"
+              ],
+              "set_id": "5d4feaaf-0586-77d5-e063-6394a90a359b",
+              "id": "5d4feaaf-0587-77d5-e063-6394a90a359b",
+              "effective_time": "20261008",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "2% MINOXIDIL SERUM FOR WOMEN"
+                ],
+                "generic_name": [
+                  "2% MINOXIDIL SERUM FOR WOMEN"
+                ],
+                "manufacturer_name": [
+                  "Lance (Guangzhou) Biological Technology Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87593-103"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311723"
+                ],
+                "spl_id": [
+                  "5d4feaaf-0587-77d5-e063-6394a90a359b"
+                ],
+                "spl_set_id": [
+                  "5d4feaaf-0586-77d5-e063-6394a90a359b"
+                ],
+                "package_ndc": [
+                  "87593-103-50"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Serum Minoxidil Serum MINOXIDIL MINOXIDIL WATER ARGININE OLEATE PANAX GINSENG ROOT BIOTIN CALYCOPHYLLUM MULTIFLORUM WHOLE ZINGIBER OFFICINALE (GINGER) ROOT OIL PINUS MASSONIANA LEAF CITRIC ACID GLYCERIN VITAMIN E POLYETHYLENE GLYCOL SUCCINATE PHENOXYETHANOL"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS USAGE SECTION INDICATIONS USAGE SECTION INDICATIONS USAGE SECTION"
+              ],
+              "set_id": "5d507b2e-92cf-647b-e063-6294a90a6cf3",
+              "id": "5d507b2e-92d0-647b-e063-6294a90a6cf3",
+              "effective_time": "20261008",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "Minoxidil Serum"
+                ],
+                "generic_name": [
+                  "MINOXIDIL SERUM"
+                ],
+                "manufacturer_name": [
+                  "Lance (Guangzhou) Biological Technology Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87593-104"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5d507b2e-92d0-647b-e063-6294a90a6cf3"
+                ],
+                "spl_set_id": [
+                  "5d507b2e-92cf-647b-e063-6294a90a6cf3"
+                ],
+                "package_ndc": [
+                  "87593-104-50"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Growater Minoxidil MINOXIDIL MINOXIDIL ALCOHOL"
+              ],
+              "indications_and_usage": [
+                "For hairline recession at the temples, a receding hairline, thinning at the crown, a widening part on the top of the scalp, and overall hair thinning. Growater may not be effective if hair follicles are no longer present in the area of hair loss."
+              ],
+              "set_id": "5d55f726-9bd7-c198-e063-6394a90ae3d7",
+              "id": "5d55f54f-9d12-c01b-e063-6394a90aeb0a",
+              "effective_time": "20261008",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M032"
+                ],
+                "brand_name": [
+                  "Growater"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangdong Jiaoyu Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "87722-095"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5d55f54f-9d12-c01b-e063-6394a90aeb0a"
+                ],
+                "spl_set_id": [
+                  "5d55f726-9bd7-c198-e063-6394a90ae3d7"
+                ],
+                "package_ndc": [
+                  "87722-095-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Poyan 5% Minoxidil Hair Regrowth Treatment 5% Minoxidil Hair Regrowth Treatment MINOXIDIL MINOXIDIL WATER BIOTIN DIMETHYL ISOSORBIDE PROPYLENE GLYCOL PANTHENOL NIACINAMIDE"
+              ],
+              "indications_and_usage": [
+                "Uses - to regrow hair on the top of the scalp"
+              ],
+              "set_id": "5d5b6920-7891-b614-e063-6294a90aa0e3",
+              "id": "5d5b69d7-a8ee-5e16-e063-6394a90a3676",
+              "effective_time": "20261008",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "Poyan 5% Minoxidil Hair Regrowth Treatment"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL HAIR REGROWTH TREATMENT"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Jingliang Cosmetics Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87408-037"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5d5b69d7-a8ee-5e16-e063-6394a90a3676"
+                ],
+                "spl_set_id": [
+                  "5d5b6920-7891-b614-e063-6294a90aa0e3"
+                ],
+                "package_ndc": [
+                  "87408-037-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "hers hair regrowth treatment Minoxidil MINOXIDIL MINOXIDIL BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL CITRIC ACID MONOHYDRATE ALCOHOL ISOBUTANE LACTIC ACID, UNSPECIFIED FORM POLYSORBATE 60 PROPANE WATER STEARYL ALCOHOL off-white, clear"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (see pictures on side of this carton)"
+              ],
+              "set_id": "77b917ec-65ea-4c7c-941e-fc37f598294b",
+              "id": "a521dded-25e8-4907-be95-5d91767919b7",
+              "effective_time": "20261008",
+              "version": "3",
+              "openfda": {
+                "application_number": [
+                  "ANDA091344"
+                ],
+                "brand_name": [
+                  "hers hair regrowth treatment"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Hims Inc"
+                ],
+                "product_ndc": [
+                  "71730-129"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "a521dded-25e8-4907-be95-5d91767919b7"
+                ],
+                "spl_set_id": [
+                  "77b917ec-65ea-4c7c-941e-fc37f598294b"
+                ],
+                "package_ndc": [
+                  "71730-129-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "DABIDA 5% Minoxidil Hair Regrowth Treatment 5% Minoxidil Hair Regrowth Treatment MINOXIDIL MINOXIDIL WATER BIOTIN DIMETHYL ISOSORBIDE PROPYLENE GLYCOL PANTHENOL NIACINAMIDE"
+              ],
+              "indications_and_usage": [
+                "Uses - to regrow hair on the top of the scalp"
+              ],
+              "set_id": "5d484c83-aa49-df92-e063-6394a90ae9cc",
+              "id": "5d484c96-368f-c546-e063-6294a90a040f",
+              "effective_time": "20261007",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "DABIDA 5% Minoxidil Hair Regrowth Treatment"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL HAIR REGROWTH TREATMENT"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Jingliang Cosmetics Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87408-036"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "1537948"
+                ],
+                "spl_id": [
+                  "5d484c96-368f-c546-e063-6294a90a040f"
+                ],
+                "spl_set_id": [
+                  "5d484c83-aa49-df92-e063-6394a90ae9cc"
+                ],
+                "package_ndc": [
+                  "87408-036-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "FUZYAT 5% Minoxidil Hair Growth Treatment 5% Minoxidil Hair Growth Treatment MINOXIDIL MINOXIDIL WATER BIOTIN DIMETHYL ISOSORBIDE PROPYLENE GLYCOL PANTHENOL NIACINAMIDE"
+              ],
+              "indications_and_usage": [
+                "Uses - to regrow hair on the top of the scalp (vertex only) and promote beard growth on the face"
+              ],
+              "set_id": "5cdc3001-6659-2df6-e063-6394a90ac473",
+              "id": "5cdc3015-072d-af46-e063-6294a90ae66b",
+              "effective_time": "20261001",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "FUZYAT 5% Minoxidil Hair Growth Treatment"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL HAIR GROWTH TREATMENT"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Jingliang Cosmetics Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87408-035"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5cdc3015-072d-af46-e063-6294a90ae66b"
+                ],
+                "spl_set_id": [
+                  "5cdc3001-6659-2df6-e063-6394a90ac473"
+                ],
+                "package_ndc": [
+                  "87408-035-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Hairmax Womens Minoxidil Hair Growth Treatment Unscented MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the scalp"
+              ],
+              "set_id": "dd9025c2-95d8-437c-846a-11485a3d877f",
+              "id": "5cb66719-eae3-9914-e063-6394a90af48b",
+              "effective_time": "20261001",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA078176"
+                ],
+                "brand_name": [
+                  "Hairmax Womens Minoxidil Hair Growth Treatment Unscented"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Hairmax International, LLC"
+                ],
+                "product_ndc": [
+                  "87616-019"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311723"
+                ],
+                "spl_id": [
+                  "5cb66719-eae3-9914-e063-6394a90af48b"
+                ],
+                "spl_set_id": [
+                  "dd9025c2-95d8-437c-846a-11485a3d877f"
+                ],
+                "package_ndc": [
+                  "87616-019-00"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0850087387149"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "INNERBLOOM BEARD CARE ROLL-ON Minoxidil MINOXIDIL MINOXIDIL AQUA GLYCERIN BUTYLENE GLYCOL PROPANEDIOL LARIX DECIDUA WHOLE PROPYLENE GLYCOL DIAMINOPYRIMIDINE OXIDE PANTHENOL APIGENIN SODIUM METABISULFITE ZINC CHLORIDE GLYCINE CAMELLIA SINENSIS LEAF ROSMARINUS OFFICINALIS (ROSEMARY) LEAF POWDER TRIGONELLA FOENUM-GRAECUM WHOLE PISUM SATIVUM WHOLE PEG-40 HYDROGENATED CASTOR OIL OLEANOLIC ACID RED CLOVER MORINGA OLEIFERA LEAF GLYCINE SOJA (SOYBEAN) SEED TRITICUM VULGARE (WHEAT) BRAN SCUTELLARIA BAICALENSIS ROOT SERENOA SERRULATA FRUIT POWDER PHENOXYETHANOL PPG-26-BUTETH-26 BIOTINOYL TRIPEPTIDE-1 LACTIC ACID ETHYLENEDIAMINETETRAACETIC ACID MANGANESE DISODIUM DIHYDRATE CALCIUM GLUCONATE MONOHYDRATE SODIUM BENZOATE ETHYLHEXYLGLYCERIN ARGININE GLUCONOLACTONE FRAGRANCE 13576 CI 19140 CI 42090"
+              ],
+              "indications_and_usage": [
+                "Uses Shake before use. Roll onto the desired area of the face or hair in the morning and evening. Wash your hands after use if the formula comes in contact with your hands. Keep away from pets. Use for 28 months daily to see the best results. Make sure tube is turned upside down while using. Press down slightly while using."
+              ],
+              "set_id": "5caeb25a-f809-2c3f-e063-6394a90a0c31",
+              "id": "5caeb25a-f80a-2c3f-e063-6394a90a0c31",
+              "effective_time": "20260930",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "INNERBLOOM BEARD CARE ROLL-ON"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Hechuang Commercial Service Co.,Ltd."
+                ],
+                "product_ndc": [
+                  "87298-061"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "spl_id": [
+                  "5caeb25a-f80a-2c3f-e063-6394a90a0c31"
+                ],
+                "spl_set_id": [
+                  "5caeb25a-f809-2c3f-e063-6394a90a0c31"
+                ],
+                "package_ndc": [
+                  "87298-061-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "INNERBLOOM EYEBROW SERUM Minoxidil MINOXIDIL MINOXIDIL AQUA GLYCERIN NIACINAMIDE PANTHENOL MYRISTOYL PENTAPEPTIDE-4 MYRISTOYL PENTAPEPTIDE-17 BIOTINOYL TRIPEPTIDE-1 BIOTIN ALOE FEROX LEAF JUICE CHRYSANTHEMUM INDICUM TOP EQUISETUM ARVENSE WHOLE PANAX GINSENG ROOT TRIFOLIUM PRATENSE FLOWER SERENOA SERRULATA FRUIT POWDER PUMPKIN SEED CAMELLIA SINENSIS LEAF OIL FOLIC ACID PANTOTHENIC ACID PYRIDOXINE SODIUM HYALURONATE PENTYLENE GLYCOL ARGININE CYANOCOBALAMIN SACCHAROMYCES CEREVISIAE RIBOFLAVIN THIAMINE XANTHAN GUM"
+              ],
+              "indications_and_usage": [
+                "Shake before use. Use brush to apply serum to eyebrows. Avoid getting serum in eyes. Use every morning and evening. For best results use daily for 2-8 months. Keep away from pets."
+              ],
+              "set_id": "5cb22bca-a776-f038-e063-6294a90a83f5",
+              "id": "5cb22bca-a778-f038-e063-6294a90a83f5",
+              "effective_time": "20260930",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "INNERBLOOM EYEBROW SERUM"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Hechuang Commercial Service Co.,Ltd."
+                ],
+                "product_ndc": [
+                  "87298-062"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "spl_id": [
+                  "5cb22bca-a778-f038-e063-6294a90a83f5"
+                ],
+                "spl_set_id": [
+                  "5cb22bca-a776-f038-e063-6294a90a83f5"
+                ],
+                "package_ndc": [
+                  "87298-062-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "INNERBLOOM HAIR SERUM Minoxidil MINOXIDIL MINOXIDIL ETHYLHEXYLGLYCERIN FRAGRANCE 13576 CI 19140 SODIUM BENZOATE PROPANEDIOL ARGININE CI 42090 AQUA GLYCERIN BUTYLENE GLYCOL LARIX DECIDUA WHOLE PROPYLENE GLYCOL DIAMINOPYRIMIDINE OXIDE PANTHENOL APIGENIN SODIUM METABISULFITE ZINC CHLORIDE GLYCINE CAMELLIA SINENSIS LEAF ROSMARINUS OFFICINALIS (ROSEMARY) LEAF POWDER TRIGONELLA FOENUM-GRAECUM WHOLE PISUM SATIVUM WHOLE PEG-40 HYDROGENATED CASTOR OIL OLEANOLIC ACID RED CLOVER MORINGA OLEIFERA LEAF GLYCINE SOJA (SOYBEAN) SEED TRITICUM VULGARE (WHEAT) BRAN SCUTELLARIA BAICALENSIS ROOT SERENOA SERRULATA FRUIT POWDER PHENOXYETHANOL PPG-26-BUTETH-26 BIOTINOYL TRIPEPTIDE-1 LACTIC ACID ETHYLENEDIAMINETETRAACETIC ACID MANGANESE DISODIUM DIHYDRATE CALCIUM GLUCONATE MONOHYDRATE GLUCONOLACTONE"
+              ],
+              "indications_and_usage": [
+                "Shake before use. Hold roller at an upside down angle and roll onto hair thinning areas. Press down slightly while rolling. Avoid getting serum in eyes. Use every morning and evening. For best results use daily for 2-8 months. Keep away from pets."
+              ],
+              "set_id": "5cb2a95e-1d6d-0686-e063-6294a90a3e31",
+              "id": "5cb2a9b6-faca-d2d3-e063-6394a90a3b40",
+              "effective_time": "20260930",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "INNERBLOOM HAIR SERUM"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Hechuang Commercial Service Co.,Ltd."
+                ],
+                "product_ndc": [
+                  "87298-063"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "spl_id": [
+                  "5cb2a9b6-faca-d2d3-e063-6394a90a3b40"
+                ],
+                "spl_set_id": [
+                  "5cb2a95e-1d6d-0686-e063-6294a90a3e31"
+                ],
+                "package_ndc": [
+                  "87298-063-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "INNERBLOOM HAIR NOURISHING SERUM Minoxidil MINOXIDIL MINOXIDIL AQUA ARCTIUM LAPPA ROOT ANGELICA POLYMORPHA ROOT CARTHAMUS TINCTORIUS FLOWER BUD HYDROLYSED BOVINE COLLAGEN (ENZYMATIC; 2000-5000 MW) BIOTIN PANAX GINSENG ROOT PLATYCLADUS ORIENTALIS LEAF CAPSAICIN COPTIS CHINENSIS ROOT GLYCYRRHIZA URALENSIS ROOT CNIDIUM OFFICINALE ROOT SCUTELLARIA BAICALENSIS ROOT ZINGIBER OFFICINALE WHOLE ALCOHOL"
+              ],
+              "indications_and_usage": [
+                "Spray 5 sprays twice daily. Apply once in the morning and once in the evening before bedtime. Ensure hair is fully dry before use. Directly spray onto the scalp, in the area experiencing hair loss. Results may vary and take time to become visible. We recommend using the product consistently for a minimum of 3- 5 months for optimal results. Using more or increasing the frequency will not enhance the effectiveness. Continued and regular use is necessary to prevent hair loss from recurring"
+              ],
+              "set_id": "5cb2c87c-8140-3a2f-e063-6294a90ad61b",
+              "id": "5cb2c782-2ecf-4008-e063-6294a90a9e4f",
+              "effective_time": "20260930",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "INNERBLOOM HAIR NOURISHING SERUM"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Hechuang Commercial Service Co.,Ltd."
+                ],
+                "product_ndc": [
+                  "87298-064"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "spl_id": [
+                  "5cb2c782-2ecf-4008-e063-6294a90a9e4f"
+                ],
+                "spl_set_id": [
+                  "5cb2c87c-8140-3a2f-e063-6294a90ad61b"
+                ],
+                "package_ndc": [
+                  "87298-064-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "5% Minoxidil Hair Growth 5% Minoxidil Hair Growth BIOTIN BIOTIN MINOXIDIL MINOXIDIL NIACINAMIDE NIACINAMIDE CASTOR OIL CASTOR OIL AQUA PROPANEDIOL"
+              ],
+              "indications_and_usage": [
+                "For daily hair care"
+              ],
+              "set_id": "5c82c915-db83-a9f2-e063-6394a90a4562",
+              "id": "5c82c915-db84-a9f2-e063-6394a90a4562",
+              "effective_time": "20260928",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M016"
+                ],
+                "brand_name": [
+                  "5% Minoxidil Hair Growth"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL HAIR GROWTH"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Yanxi Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84025-333"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "BIOTIN",
+                  "MINOXIDIL",
+                  "NIACINAMIDE",
+                  "CASTOR OIL"
+                ],
+                "spl_id": [
+                  "5c82c915-db84-a9f2-e063-6394a90a4562"
+                ],
+                "spl_set_id": [
+                  "5c82c915-db83-a9f2-e063-6394a90a4562"
+                ],
+                "package_ndc": [
+                  "84025-333-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "6SO6U10H04",
+                  "5965120SH1",
+                  "25X51I8RD4",
+                  "D5340Y2I9G"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "5% Minoxidil Hair Growth 5% Minoxidil Hair Growth MINOXIDIL MINOXIDIL NIACINAMIDE NIACINAMIDE BIOTIN BIOTIN CASTOR OIL CASTOR OIL AQUA PROPANEDIOL"
+              ],
+              "indications_and_usage": [
+                "For daily hair care"
+              ],
+              "set_id": "5c8311b5-6ba5-087f-e063-6294a90a3abc",
+              "id": "5c8311b5-6ba6-087f-e063-6294a90a3abc",
+              "effective_time": "20260928",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M016"
+                ],
+                "brand_name": [
+                  "5% Minoxidil Hair Growth"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL HAIR GROWTH"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Yanxi Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84025-334"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL",
+                  "NIACINAMIDE",
+                  "BIOTIN",
+                  "CASTOR OIL"
+                ],
+                "spl_id": [
+                  "5c8311b5-6ba6-087f-e063-6294a90a3abc"
+                ],
+                "spl_set_id": [
+                  "5c8311b5-6ba5-087f-e063-6294a90a3abc"
+                ],
+                "package_ndc": [
+                  "84025-334-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1",
+                  "25X51I8RD4",
+                  "6SO6U10H04",
+                  "D5340Y2I9G"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL 5% (FOR MEN) MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL ANHYDROUS CITRIC ACID BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL GLYCERIN ISOBUTANE LACTIC ACID, UNSPECIFIED FORM POLYSORBATE 60 PROPANE WATER STEARYL ALCOHOL"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of this carton)"
+              ],
+              "set_id": "92fa5802-c8f6-4751-bae6-e30d7492e208",
+              "id": "92fa5802-c8f6-4751-bae6-e30d7492e208",
+              "effective_time": "20260928",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA218616"
+                ],
+                "brand_name": [
+                  "MINOXIDIL 5% (FOR MEN)"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Aurohealth LLC"
+                ],
+                "product_ndc": [
+                  "58602-614"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "92fa5802-c8f6-4751-bae6-e30d7492e208"
+                ],
+                "spl_set_id": [
+                  "92fa5802-c8f6-4751-bae6-e30d7492e208"
+                ],
+                "package_ndc": [
+                  "58602-614-23"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "AGIKENB 5% Minoxidil Hair Growth Foam Minoxidil MINOXIDIL MINOXIDIL BIOTIN BIOTIN ALCOHOL GLYCERIN CETYL ALCOHOL STEARYL ALCOHOL POLYSORBATE 80 ANHYDROUS CITRIC ACID LACTIC ACID, L- CASTOR OIL EDETATE DISODIUM WATER BUTANE ISOBUTANE"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair of the scalp"
+              ],
+              "set_id": "5c36588a-651c-435e-e063-6294a90a5a30",
+              "id": "5c36588a-651d-435e-e063-6294a90a5a30",
+              "effective_time": "20260924",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "AGIKENB 5% Minoxidil Hair Growth Foam"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Borderless Technology Co., Ltd."
+                ],
+                "product_ndc": [
+                  "85304-033"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL",
+                  "BIOTIN"
+                ],
+                "rxcui": [
+                  "2723100"
+                ],
+                "spl_id": [
+                  "5c36588a-651d-435e-e063-6294a90a5a30"
+                ],
+                "spl_set_id": [
+                  "5c36588a-651c-435e-e063-6294a90a5a30"
+                ],
+                "package_ndc": [
+                  "85304-033-01",
+                  "85304-033-02"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1",
+                  "6SO6U10H04"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MinoxidilTopical Serum Minoxidil MINOXIDIL MINOXIDIL WATER"
+              ],
+              "indications_and_usage": [
+                "Do not use if you have red, inflamed, irritated or infected scalp"
+              ],
+              "set_id": "5c2b340a-9775-b5ef-e063-6394a90a8170",
+              "id": "5c2b3706-aec6-bae3-e063-6394a90aa4fe",
+              "effective_time": "20260923",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M032"
+                ],
+                "brand_name": [
+                  "MinoxidilTopical Serum"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangdong Jiaoyu Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "87722-096"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5c2b3706-aec6-bae3-e063-6394a90aa4fe"
+                ],
+                "spl_set_id": [
+                  "5c2b340a-9775-b5ef-e063-6394a90a8170"
+                ],
+                "package_ndc": [
+                  "87722-096-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Psalmonica Minoxidil 5% Hair Regrowth 5% Minoxidil WATER GLYCERIN BUTYLENE GLYCOL PROPANEDIOL NIACINAMIDE PANTHENOL CAFFEINE SAW PALMETTO BIOTIN ROSEMARY OIL MENTHA ARVENSIS LEAF OIL ASIAN GINSENG ALOE VERA LEAF SODIUM HYALURONATE HYDROLYZED WHEAT PROTEIN (ENZYMATIC; 3000 MW) LICORICE CAPRYLYL/CAPRYL OLIGOGLUCOSIDE CASTOR OIL ROSA CANINA FRUIT OIL ANHYDROUS CITRIC ACID EDETATE DISODIUM ETHYLHEXYLGLYCERIN CAPRYLYL GLYCOL HYDROXYACETOPHENONE MINOXIDIL MINOXIDIL"
+              ],
+              "indications_and_usage": [
+                "Helps regrow hair on the scalp For treatment of hereditary hair loss in men and women Supports thicker, fuller-looking hair"
+              ],
+              "set_id": "1ff326bf-ce58-406f-95ed-d2a0f8a02cca",
+              "id": "3307cfbc-1897-45f1-93b0-185ffc2364cb",
+              "effective_time": "20260921",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "Psalmonica Minoxidil 5% Hair Regrowth"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Psalmonica LLC"
+                ],
+                "product_ndc": [
+                  "88027-001"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "2753791"
+                ],
+                "spl_id": [
+                  "3307cfbc-1897-45f1-93b0-185ffc2364cb"
+                ],
+                "spl_set_id": [
+                  "1ff326bf-ce58-406f-95ed-d2a0f8a02cca"
+                ],
+                "package_ndc": [
+                  "88027-001-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "5% Minoxidil 5% Minoxidil MINOXIDIL MINOXIDIL BIOTIN BIOTIN NIACINAMIDE NIACINAMIDE CASTOR OIL CASTOR OIL AQUA 3-ISOPROPYLAMINO-1,2-PROPANEDIOL PHENOXYETHANOL"
+              ],
+              "indications_and_usage": [
+                "For daily hair care"
+              ],
+              "set_id": "59da331e-3dde-16ef-e063-6394a90a8c76",
+              "id": "59da3299-d049-16ac-e063-6394a90a7575",
+              "effective_time": "20260920",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M016"
+                ],
+                "brand_name": [
+                  "5% Minoxidil"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Yanxi Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84025-328"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL",
+                  "BIOTIN",
+                  "NIACINAMIDE",
+                  "CASTOR OIL"
+                ],
+                "spl_id": [
+                  "59da3299-d049-16ac-e063-6394a90a7575"
+                ],
+                "spl_set_id": [
+                  "59da331e-3dde-16ef-e063-6394a90a8c76"
+                ],
+                "package_ndc": [
+                  "84025-328-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1",
+                  "6SO6U10H04",
+                  "25X51I8RD4",
+                  "D5340Y2I9G"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "5% Minoxidil 5% Minoxidil MINOXIDIL MINOXIDIL BIOTIN BIOTIN NIACINAMIDE NIACINAMIDE CASTOR OIL CASTOR OIL AQUA PROPANEDIOL PHENOXYETHANOL"
+              ],
+              "indications_and_usage": [
+                "For daily hair care"
+              ],
+              "set_id": "5be12cae-7812-d3c8-e063-6294a90aeeb5",
+              "id": "5be12cae-7813-d3c8-e063-6294a90aeeb5",
+              "effective_time": "20260920",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M016"
+                ],
+                "brand_name": [
+                  "5% Minoxidil"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Yanxi Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84025-329"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL",
+                  "BIOTIN",
+                  "NIACINAMIDE",
+                  "CASTOR OIL"
+                ],
+                "spl_id": [
+                  "5be12cae-7813-d3c8-e063-6294a90aeeb5"
+                ],
+                "spl_set_id": [
+                  "5be12cae-7812-d3c8-e063-6294a90aeeb5"
+                ],
+                "package_ndc": [
+                  "84025-329-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1",
+                  "6SO6U10H04",
+                  "25X51I8RD4",
+                  "D5340Y2I9G"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Hair Regrowth Roll-On Minoxidil Hair Regrowth Roll-On MINOXIDIL MINOXIDIL BIOTIN BIOTIN AQUA"
+              ],
+              "indications_and_usage": [
+                "For daily hair care"
+              ],
+              "set_id": "5be19097-cbf0-dcdf-e063-6394a90a7e1b",
+              "id": "5be19097-cbf1-dcdf-e063-6394a90a7e1b",
+              "effective_time": "20260920",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M016"
+                ],
+                "brand_name": [
+                  "Minoxidil Hair Regrowth Roll-On"
+                ],
+                "generic_name": [
+                  "MINOXIDIL HAIR REGROWTH ROLL-ON"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Yanxi Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84025-330"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL",
+                  "BIOTIN"
+                ],
+                "spl_id": [
+                  "5be19097-cbf1-dcdf-e063-6394a90a7e1b"
+                ],
+                "spl_set_id": [
+                  "5be19097-cbf0-dcdf-e063-6394a90a7e1b"
+                ],
+                "package_ndc": [
+                  "84025-330-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1",
+                  "6SO6U10H04"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Hair Regrowth Roll-On Minoxidil Hair Regrowth Roll-On MINOXIDIL MINOXIDIL BIOTIN BIOTIN AQUA"
+              ],
+              "indications_and_usage": [
+                "For daily hair care"
+              ],
+              "set_id": "5be2085a-a757-8891-e063-6294a90a80c4",
+              "id": "5be2085a-a758-8891-e063-6294a90a80c4",
+              "effective_time": "20260920",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M016"
+                ],
+                "brand_name": [
+                  "Minoxidil Hair Regrowth Roll-On"
+                ],
+                "generic_name": [
+                  "MINOXIDIL HAIR REGROWTH ROLL-ON"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Yanxi Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84025-331"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL",
+                  "BIOTIN"
+                ],
+                "spl_id": [
+                  "5be2085a-a758-8891-e063-6294a90a80c4"
+                ],
+                "spl_set_id": [
+                  "5be2085a-a757-8891-e063-6294a90a80c4"
+                ],
+                "package_ndc": [
+                  "84025-331-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1",
+                  "6SO6U10H04"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "5% Minoxidil for Men and Women 5% Minoxidil for Men and Women BIOTIN BIOTIN TOCOPHEROL TOCOPHEROL AQUA ALCOHOL"
+              ],
+              "indications_and_usage": [
+                "For daily hair care"
+              ],
+              "set_id": "5be2ba30-0281-d819-e063-6394a90a7b14",
+              "id": "5be2bcec-0eb6-0741-e063-6294a90a83c8",
+              "effective_time": "20260920",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M016"
+                ],
+                "brand_name": [
+                  "5% Minoxidil for Men and Women"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL FOR MEN AND WOMEN"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Yanxi Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84025-332"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "BIOTIN",
+                  "TOCOPHEROL"
+                ],
+                "spl_id": [
+                  "5be2bcec-0eb6-0741-e063-6294a90a83c8"
+                ],
+                "spl_set_id": [
+                  "5be2ba30-0281-d819-e063-6394a90a7b14"
+                ],
+                "package_ndc": [
+                  "84025-332-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "6SO6U10H04",
+                  "R0ZB2556P8"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Hair Growth Oil Minoxidil Hair Growth Oil MINOXIDIL MINOXIDIL PHENOXYETHANOL PHENOXYETHANOL AQUA"
+              ],
+              "indications_and_usage": [
+                "For daily hair care"
+              ],
+              "set_id": "5bb9cdaf-c3bc-e62a-e063-6394a90a86f2",
+              "id": "5bb9cdaf-c3bd-e62a-e063-6394a90a86f2",
+              "effective_time": "20260917",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M016"
+                ],
+                "brand_name": [
+                  "Minoxidil Hair Growth Oil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL HAIR GROWTH OIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Yanxi Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84025-327"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL",
+                  "PHENOXYETHANOL"
+                ],
+                "spl_id": [
+                  "5bb9cdaf-c3bd-e62a-e063-6394a90a86f2"
+                ],
+                "spl_set_id": [
+                  "5bb9cdaf-c3bc-e62a-e063-6394a90a86f2"
+                ],
+                "package_ndc": [
+                  "84025-327-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1",
+                  "HIE492ZZ3T"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL 5% (FOR WOMEN) MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL ANHYDROUS CITRIC ACID BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL GLYCERIN ISOBUTANE LACTIC ACID, UNSPECIFIED FORM POLYSORBATE 60 PROPANE WATER STEARYL ALCOHOL"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (see pictures on side of this carton)"
+              ],
+              "set_id": "72ef2c23-c4fe-4595-9c44-d69396ed2c37",
+              "id": "72ef2c23-c4fe-4595-9c44-d69396ed2c37",
+              "effective_time": "20260915",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA218616"
+                ],
+                "brand_name": [
+                  "MINOXIDIL 5% (FOR WOMEN)"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Aurohealth LLC"
+                ],
+                "product_ndc": [
+                  "58602-104"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "72ef2c23-c4fe-4595-9c44-d69396ed2c37"
+                ],
+                "spl_set_id": [
+                  "72ef2c23-c4fe-4595-9c44-d69396ed2c37"
+                ],
+                "package_ndc": [
+                  "58602-104-23"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil 5% (For Men) Minoxidil MINOXIDIL MINOXIDIL BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL ANHYDROUS CITRIC ACID ALCOHOL ISOBUTANE LACTIC ACID, UNSPECIFIED FORM BUTANE POLYSORBATE 60 PROPANE WATER STEARYL ALCOHOL white to off-white foam"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of this carton)"
+              ],
+              "set_id": "52210e2d-d87c-4b53-9b58-95c65c9d11fa",
+              "id": "5b254c35-7fbb-fb4f-e063-6294a90abb19",
+              "effective_time": "20260910",
+              "version": "9",
+              "openfda": {
+                "application_number": [
+                  "ANDA209074"
+                ],
+                "brand_name": [
+                  "Minoxidil 5% (For Men)"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-2128"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "5b254c35-7fbb-fb4f-e063-6294a90abb19"
+                ],
+                "spl_set_id": [
+                  "52210e2d-d87c-4b53-9b58-95c65c9d11fa"
+                ],
+                "package_ndc": [
+                  "51672-2128-4",
+                  "51672-2128-9"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0351672212841"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil For Women Minoxidil MINOXIDIL MINOXIDIL BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL ANHYDROUS CITRIC ACID ALCOHOL ISOBUTANE LACTIC ACID, UNSPECIFIED FORM BUTANE POLYSORBATE 60 PROPANE WATER STEARYL ALCOHOL white to off-white foam"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (see pictures on side of this carton)"
+              ],
+              "set_id": "82d7a480-46b2-423b-8da0-a4fc252f7747",
+              "id": "5b25e4b1-52cb-f6c2-e063-6394a90a3adf",
+              "effective_time": "20260910",
+              "version": "10",
+              "openfda": {
+                "application_number": [
+                  "ANDA209074"
+                ],
+                "brand_name": [
+                  "Minoxidil For Women"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-2129"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "5b25e4b1-52cb-f6c2-e063-6394a90a3adf"
+                ],
+                "spl_set_id": [
+                  "82d7a480-46b2-423b-8da0-a4fc252f7747"
+                ],
+                "package_ndc": [
+                  "51672-2129-4",
+                  "51672-2129-8"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0351672212940"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Dcsily Minoxidil Hair Regrowth Treatment Minoxidil Hair Regrowth Treatment MINOXIDIL MINOXIDIL WATER PROPYLENE GLYCOL ALCOHOL POTASSIUM SORBATE .GAMMA.-AMINOBUTYRIC ACID"
+              ],
+              "indications_and_usage": [
+                "Use To regrow hair on the top of the scalp."
+              ],
+              "set_id": "5b199644-acc9-59fd-e063-6294a90a5a5f",
+              "id": "5b199644-acca-59fd-e063-6294a90a5a5f",
+              "effective_time": "20260909",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "Dcsily Minoxidil Hair Regrowth Treatment"
+                ],
+                "generic_name": [
+                  "MINOXIDIL HAIR REGROWTH TREATMENT"
+                ],
+                "manufacturer_name": [
+                  "Shenzhen Xinxin Yunhai Technology Co., Ltd."
+                ],
+                "product_ndc": [
+                  "83818-036"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5b199644-acca-59fd-e063-6294a90a5a5f"
+                ],
+                "spl_set_id": [
+                  "5b199644-acc9-59fd-e063-6294a90a5a5f"
+                ],
+                "package_ndc": [
+                  "83818-036-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "HAIR REGROWTH TREATMENT minoxidil MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of carton)"
+              ],
+              "set_id": "0ce77e6b-c4cf-49e2-8fd9-183286c26f8a",
+              "id": "e982b326-6366-44b7-8b32-b4c64c38e17c",
+              "effective_time": "20260908",
+              "version": "2",
+              "openfda": {
+                "application_number": [
+                  "ANDA075598"
+                ],
+                "brand_name": [
+                  "HAIR REGROWTH TREATMENT"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Amazon.com Services LLC"
+                ],
+                "product_ndc": [
+                  "72288-667"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "e982b326-6366-44b7-8b32-b4c64c38e17c"
+                ],
+                "spl_set_id": [
+                  "0ce77e6b-c4cf-49e2-8fd9-183286c26f8a"
+                ],
+                "package_ndc": [
+                  "72288-667-00",
+                  "72288-667-40"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "EITIKO Minoxidil Hair Regrowth Treatment Minoxidil MINOXIDIL MINOXIDIL ETHYLHEXYLGLYCERIN DEHYDRATED ALCOHOL PHENOXYETHANOL PROPYLENE GLYCOL ALOE BARBADENSIS LEAF WATER POLYGLYCERIN-10 ROSMARINUS OFFICINALIS (ROSEMARY) LEAF OIL 1,2-HEXANEDIOL DIPOTASSIUM GLYCYRRHIZATE NIACINAMIDE BUTYLENE GLYCOL SODIUM POLYGLUTAMATE (200000 MW) CAFFEINE CYCLODEXTRINS BIOTIN"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the scalp"
+              ],
+              "set_id": "5aa2a552-f8b5-f11a-e063-6394a90abb1a",
+              "id": "5aa2a565-bb5f-63ea-e063-6294a90aa972",
+              "effective_time": "20260904",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "EITIKO Minoxidil Hair Regrowth Treatment"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Ariel Medical Technology Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87815-006"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5aa2a565-bb5f-63ea-e063-6294a90aa972"
+                ],
+                "spl_set_id": [
+                  "5aa2a552-f8b5-f11a-e063-6394a90abb1a"
+                ],
+                "package_ndc": [
+                  "87815-006-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "6980428530003"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "FIGTORUS Minoxidil Hair Growth Treatment Minoxidil Hair Growth Treatment MINOXIDIL MINOXIDIL WATER BIOTIN ALCOHOL PROPYLENE GLYCOL"
+              ],
+              "indications_and_usage": [
+                "Uses - to regrow hair on the top of the scalp (vertex only) and promote beard growth on the face"
+              ],
+              "set_id": "5aa2da98-9015-1a91-e063-6394a90ad7ff",
+              "id": "5aa2db1d-dda9-b0d7-e063-6294a90a67a5",
+              "effective_time": "20260903",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "FIGTORUS Minoxidil Hair Growth Treatment"
+                ],
+                "generic_name": [
+                  "MINOXIDIL HAIR GROWTH TREATMENT"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Jingliang Cosmetics Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87408-033"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "5aa2db1d-dda9-b0d7-e063-6294a90a67a5"
+                ],
+                "spl_set_id": [
+                  "5aa2da98-9015-1a91-e063-6394a90ad7ff"
+                ],
+                "package_ndc": [
+                  "87408-033-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "5% Minoxidil Foam Minoxidil MINOXIDIL MINOXIDIL GLYCERIN CETYL ALCOHOL STEARYL ALCOHOL SODIUM LAUROYL SARCOSINATE WATER POLYSORBATE 80 ANHYDROUS CITRIC ACID LACTIC ACID, UNSPECIFIED FORM CASTOR OIL .ALPHA.-TOCOPHEROL EDETATE SODIUM"
+              ],
+              "indications_and_usage": [
+                "Helps regrow hair on the scalp"
+              ],
+              "set_id": "5a7b2dec-4879-7491-e063-6394a90a874f",
+              "id": "5a7b2dec-487a-7491-e063-6394a90a874f",
+              "effective_time": "20260902",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "5% Minoxidil Foam"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "HONG KONG YUEJIE INTERNATIONAL TRADING LIMITED"
+                ],
+                "product_ndc": [
+                  "87986-001"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "5a7b2dec-487a-7491-e063-6394a90a874f"
+                ],
+                "spl_set_id": [
+                  "5a7b2dec-4879-7491-e063-6394a90a874f"
+                ],
+                "package_ndc": [
+                  "87986-001-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "HAIR REGROWTH TREATMENT Minoxidil MINOXIDIL MINOXIDIL BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL CITRIC ACID MONOHYDRATE ALCOHOL ISOBUTANE LACTIC ACID, UNSPECIFIED FORM POLYSORBATE 60 PROPANE WATER STEARYL ALCOHOL off white"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of this carton)"
+              ],
+              "set_id": "728db7d9-3f38-4006-8024-018f0d9c96da",
+              "id": "ebc9f8da-7903-4dbd-a6f1-bb9a5de00f16",
+              "effective_time": "20260831",
+              "version": "2",
+              "openfda": {
+                "application_number": [
+                  "ANDA091344"
+                ],
+                "brand_name": [
+                  "HAIR REGROWTH TREATMENT"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Amazon.com Services LLC"
+                ],
+                "product_ndc": [
+                  "72288-674"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "ebc9f8da-7903-4dbd-a6f1-bb9a5de00f16"
+                ],
+                "spl_set_id": [
+                  "728db7d9-3f38-4006-8024-018f0d9c96da"
+                ],
+                "package_ndc": [
+                  "72288-674-00",
+                  "72288-674-03"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL 5% (FOR MEN) MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL ANHYDROUS CITRIC ACID BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL GLYCERIN ISOBUTANE LACTIC ACID, UNSPECIFIED FORM POLYSORBATE 60 PROPANE WATER STEARYL ALCOHOL"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of this carton)"
+              ],
+              "set_id": "53e33414-2aa4-3dbd-e063-6294a90a06b5",
+              "id": "1bea79e7-410c-4ff5-980c-f7d8ce0cceb6",
+              "effective_time": "20260827",
+              "version": "2",
+              "openfda": {
+                "application_number": [
+                  "ANDA218616"
+                ],
+                "brand_name": [
+                  "MINOXIDIL 5% (FOR MEN)"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Better Living Brands, LLC"
+                ],
+                "product_ndc": [
+                  "21130-208"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "1bea79e7-410c-4ff5-980c-f7d8ce0cceb6"
+                ],
+                "spl_set_id": [
+                  "53e33414-2aa4-3dbd-e063-6294a90a06b5"
+                ],
+                "package_ndc": [
+                  "21130-208-03"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL 5% TOPICAL AEROSOL60g Minoxidil MINOXIDIL MINOXIDIL BIOTIN BIOTIN CETYL ALCOHOL CITRIC ACID GLYCERIN ISOBUTANE LACTIC ACID POLYSORBATE 60 WATER ALCOHOL STEARYL ALCOHOL BUTANE EDETATE DISODIUM"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp"
+              ],
+              "set_id": "5a03675b-0bfd-7058-e063-6294a90acf4d",
+              "id": "5a03675b-0bfe-7058-e063-6294a90acf4d",
+              "effective_time": "20260827",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "MINOXIDIL 5% TOPICAL AEROSOL60g"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Shenzhen Joyuflsh Technology Co.,Ltd."
+                ],
+                "product_ndc": [
+                  "83766-005"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL",
+                  "BIOTIN"
+                ],
+                "rxcui": [
+                  "2723100"
+                ],
+                "spl_id": [
+                  "5a03675b-0bfe-7058-e063-6294a90acf4d"
+                ],
+                "spl_set_id": [
+                  "5a03675b-0bfd-7058-e063-6294a90acf4d"
+                ],
+                "package_ndc": [
+                  "83766-005-01",
+                  "83766-005-02"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1",
+                  "6SO6U10H04"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE par;256;MINOXIDIL;2;1;2 Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE par;257;MINOXIDIL;10"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "0b4fc036-9497-442b-b629-c4b386932789",
+              "id": "59e01b3f-17d8-badc-e063-6294a90a3245",
+              "effective_time": "20260825",
+              "version": "12",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826",
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "American Health Packaging"
+                ],
+                "product_ndc": [
+                  "68084-204",
+                  "68084-205"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986",
+                  "197987"
+                ],
+                "spl_id": [
+                  "59e01b3f-17d8-badc-e063-6294a90a3245"
+                ],
+                "spl_set_id": [
+                  "0b4fc036-9497-442b-b629-c4b386932789"
+                ],
+                "package_ndc": [
+                  "68084-204-11",
+                  "68084-204-01",
+                  "68084-205-11",
+                  "68084-205-01"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256",
+                  "49884-257"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Hair Regrowth Treatment MINOXIDIL MINOXIDIL MINOXIDIL PROPYLENE GLYCOL POTASSIUM SORBATE CASTOR OIL WATER CHAMOMILE CYMBOPOGON CITRATUS LEAF ROSEMARY BIOTIN LAVENDER OIL GINGER"
+              ],
+              "indications_and_usage": [
+                "Use Use to regrow hair of the scalp and beard growth for men and wemen"
+              ],
+              "set_id": "59b52a52-dab0-87b5-e063-6294a90a0596",
+              "id": "59b52a5e-d3b3-b00f-e063-6394a90a7ac1",
+              "effective_time": "20260823",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M032"
+                ],
+                "brand_name": [
+                  "Minoxidil Hair Regrowth Treatment"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Shenzhen Earth Surface Trading Co., Ltd."
+                ],
+                "product_ndc": [
+                  "85636-032"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "1537948"
+                ],
+                "spl_id": [
+                  "59b52a5e-d3b3-b00f-e063-6394a90a7ac1"
+                ],
+                "spl_set_id": [
+                  "59b52a52-dab0-87b5-e063-6294a90a0596"
+                ],
+                "package_ndc": [
+                  "85636-032-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "5% Minoxidil hair growth Serum MINOXIDIL MINOXIDIL MINOXIDIL WATER PROPYLENE GLYCOL ALCOHOL GLYCERIN PHENOXYETHANOL HYDROGENATED CASTOR OIL EDETATE DISODIUM ALOE BARBADENSIS LEAF PROPANEDIOL PENTYLENE GLYCOL CAPRYLYL GLYCOL"
+              ],
+              "indications_and_usage": [
+                "Uses Helps regrow hair on the scalp in adults with thinning hair."
+              ],
+              "set_id": "597582b0-cfcc-f7b7-e063-6394a90a0e9a",
+              "id": "597582b0-cfcd-f7b7-e063-6394a90a0e9a",
+              "effective_time": "20260820",
+              "version": "1",
+              "openfda": {
+                "brand_name": [
+                  "5% Minoxidil hair growth Serum"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Huanmei Cosmetics Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87710-003"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "597582b0-cfcd-f7b7-e063-6394a90a0e9a"
+                ],
+                "spl_set_id": [
+                  "597582b0-cfcc-f7b7-e063-6394a90a0e9a"
+                ],
+                "package_ndc": [
+                  "87710-003-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par256;Minoxidil;2;5 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "75b2832c-0a6c-4125-9514-19a6d8dbf6cf",
+              "id": "a31276c5-3bc1-47ed-9a2f-6d1b5dba2416",
+              "effective_time": "20260820",
+              "version": "106",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-9433"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "a31276c5-3bc1-47ed-9a2f-6d1b5dba2416"
+                ],
+                "spl_set_id": [
+                  "75b2832c-0a6c-4125-9514-19a6d8dbf6cf"
+                ],
+                "package_ndc": [
+                  "63629-9433-1",
+                  "63629-9433-2",
+                  "63629-9433-3",
+                  "63629-9433-4"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL ANHYDROUS LACTOSE DOCUSATE SODIUM MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE SODIUM BENZOATE SODIUM STARCH GLYCOLATE TYPE A POTATO DAN;5642;2;5 Structural formula of minoxidil Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "8ccd07ab-07ed-4b42-b182-3d22b98abca7",
+              "id": "bdaf2f64-637e-462b-ab1f-1025cd5b9225",
+              "effective_time": "20260820",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA071344"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-3174"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "bdaf2f64-637e-462b-ab1f-1025cd5b9225"
+                ],
+                "spl_set_id": [
+                  "8ccd07ab-07ed-4b42-b182-3d22b98abca7"
+                ],
+                "package_ndc": [
+                  "71335-3174-1",
+                  "71335-3174-2",
+                  "71335-3174-3",
+                  "71335-3174-4"
+                ],
+                "original_packager_product_ndc": [
+                  "0591-5642"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "KIRKLAND SIGNATURE MINOXIDIL minoxidil MINOXIDIL MINOXIDIL BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL CITRIC ACID MONOHYDRATE ISOBUTANE LACTIC ACID, UNSPECIFIED FORM POLYSORBATE 60 PROPANE WATER STEARYL ALCOHOL"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of this carton)"
+              ],
+              "set_id": "90137bb7-f0e3-4c3c-9cfb-d4d5eed13a9c",
+              "id": "efbe7224-66a2-4e92-bebc-9d82f5528e91",
+              "effective_time": "20260820",
+              "version": "2",
+              "openfda": {
+                "application_number": [
+                  "ANDA091344"
+                ],
+                "brand_name": [
+                  "KIRKLAND SIGNATURE MINOXIDIL"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Costco Wholesale Company"
+                ],
+                "product_ndc": [
+                  "63981-098"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "efbe7224-66a2-4e92-bebc-9d82f5528e91"
+                ],
+                "spl_set_id": [
+                  "90137bb7-f0e3-4c3c-9cfb-d4d5eed13a9c"
+                ],
+                "package_ndc": [
+                  "63981-098-01",
+                  "63981-098-06"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "apgwgzminoxidil5% minoxidil MINOXIDIL MINOXIDIL WATER"
+              ],
+              "indications_and_usage": [
+                "Helps regrow hair."
+              ],
+              "set_id": "596d0b43-5cb1-be25-e063-6394a90abbed",
+              "id": "596d0c4e-5eb9-bf37-e063-6394a90a157e",
+              "effective_time": "20260819",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M032"
+                ],
+                "brand_name": [
+                  "apgwgzminoxidil5%"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangdong Jiaoyu Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "87722-092"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "596d0c4e-5eb9-bf37-e063-6394a90a157e"
+                ],
+                "spl_set_id": [
+                  "596d0b43-5cb1-be25-e063-6394a90abbed"
+                ],
+                "package_ndc": [
+                  "87722-092-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL ANHYDROUS CITRIC ACID GLYCERIN ISOBUTANE LACTIC ACID POLYSORBATE 60 PROPANE WATER ALCOHOL STEARYL ALCOHOL"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (see pictures on side of this carton)"
+              ],
+              "set_id": "4af782f4-68d5-4338-a0a6-85d11a23ce98",
+              "id": "5d8ff259-bc22-4e95-8367-8cda4630eee6",
+              "effective_time": "20260818",
+              "version": "7",
+              "openfda": {
+                "application_number": [
+                  "ANDA208092"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Keranique"
+                ],
+                "product_ndc": [
+                  "70550-116"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "5d8ff259-bc22-4e95-8367-8cda4630eee6"
+                ],
+                "spl_set_id": [
+                  "4af782f4-68d5-4338-a0a6-85d11a23ce98"
+                ],
+                "package_ndc": [
+                  "70550-116-02",
+                  "70550-116-20"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0885418012797"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "apgwgzminoxidil2% minoxidil MINOXIDIL MINOXIDIL WATER"
+              ],
+              "indications_and_usage": [
+                "Helps regrow hair on the scalp"
+              ],
+              "set_id": "5957c990-e274-6278-e063-6394a90af2b7",
+              "id": "5957c949-5dc2-956f-e063-6294a90ac22b",
+              "effective_time": "20260818",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M032"
+                ],
+                "brand_name": [
+                  "apgwgzminoxidil2%"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangdong Jiaoyu Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "87722-091"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311723"
+                ],
+                "spl_id": [
+                  "5957c949-5dc2-956f-e063-6294a90ac22b"
+                ],
+                "spl_set_id": [
+                  "5957c990-e274-6278-e063-6394a90af2b7"
+                ],
+                "package_ndc": [
+                  "87722-091-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "5% MINOXIDIL SERUM 5% MINOXIDIL SERUM MINOXIDIL MINOXIDIL WATER PROPYLENE GLYCOL GLYCERIN BUTANEDIOL (MIXED ISOMERS) PEG-40 HYDROGENATED CASTOR OIL GLYCINE XANTHAN GUM"
+              ],
+              "indications_and_usage": [
+                "Use Use to regrow hair on the vertex (top of scalp) in men with androgenetic alopecia."
+              ],
+              "set_id": "595d2e2f-ce05-3a42-e063-6294a90ab0d2",
+              "id": "595d2fa4-5108-3867-e063-6294a90ae1e4",
+              "effective_time": "20260818",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "5% MINOXIDIL SERUM"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL SERUM"
+                ],
+                "manufacturer_name": [
+                  "GUANGZHOU YUSONG FINE CHEMICLS Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84558-031"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "595d2fa4-5108-3867-e063-6294a90ae1e4"
+                ],
+                "spl_set_id": [
+                  "595d2e2f-ce05-3a42-e063-6294a90ab0d2"
+                ],
+                "package_ndc": [
+                  "84558-031-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "ValBello Minoxidil MINOXIDIL MINOXIDIL WATER PROPYLENE GLYCOL ALCOHOL DMDM HYDANTOIN PHENOXYETHANOL BENZYL ALCOHOL HYDROXYACETOPHENONE CASTOR OIL BERGAMOT OIL"
+              ],
+              "indications_and_usage": [
+                "Uses Helps regrow hair on the scalp."
+              ],
+              "set_id": "5947dda0-c712-abfa-e063-6394a90ad675",
+              "id": "5947dda0-c713-abfa-e063-6394a90ad675",
+              "effective_time": "20260817",
+              "version": "1",
+              "openfda": {
+                "brand_name": [
+                  "ValBello"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "ValBello LLC"
+                ],
+                "product_ndc": [
+                  "87942-0001"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5947dda0-c713-abfa-e063-6394a90ad675"
+                ],
+                "spl_set_id": [
+                  "5947dda0-c712-abfa-e063-6394a90ad675"
+                ],
+                "package_ndc": [
+                  "87942-0001-1"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Olivita Extra Strength Minoxidil MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+              ],
+              "indications_and_usage": [
+                "Uses To regrow hair on the scalp (vertex only, see picture on side of carton)"
+              ],
+              "set_id": "b2da549b-eb79-46ed-aaec-87326c4a1fbe",
+              "id": "593f9d01-5c19-7e54-e063-6294a90a9664",
+              "effective_time": "20260817",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA076239"
+                ],
+                "brand_name": [
+                  "Olivita Extra Strength Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Olivita Beauty Inc"
+                ],
+                "product_ndc": [
+                  "87695-008"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "593f9d01-5c19-7e54-e063-6294a90a9664"
+                ],
+                "spl_set_id": [
+                  "b2da549b-eb79-46ed-aaec-87326c4a1fbe"
+                ],
+                "package_ndc": [
+                  "87695-008-00"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "5% Minoxidil Topical Solution 5% Minoxidil Topical Solution MINOXIDIL MINOXIDIL WATER 2-(ETHYLTHIO)ETHANOL DIPROPYLENE GLYCOL"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp.Use only on the scalp. Avoid contact with eyes. If contact occurs, rinse thoroughly with cool water.Wash hands immediately after application.This product is flammable. Keep away from fire or flame until dry.Do not use if pregnant or breastfeeding."
+              ],
+              "set_id": "57f7058b-68c0-66c8-e063-6394a90a5bb9",
+              "id": "58e8f7a9-54a2-3db5-e063-6294a90a22e8",
+              "effective_time": "20260813",
+              "version": "3",
+              "openfda": {
+                "brand_name": [
+                  "5% Minoxidil Topical Solution"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL TOPICAL SOLUTION"
+                ],
+                "manufacturer_name": [
+                  "Shenzhen Jinyang E-commerce Business Department (A Sole Proprietorship)"
+                ],
+                "product_ndc": [
+                  "87863-021"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "spl_id": [
+                  "58e8f7a9-54a2-3db5-e063-6294a90a22e8"
+                ],
+                "spl_set_id": [
+                  "57f7058b-68c0-66c8-e063-6394a90a5bb9"
+                ],
+                "package_ndc": [
+                  "87863-021-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL CITRIC ACID MONOHYDRATE GLYCERIN ISOBUTANE LACTIC ACID POLYSORBATE 60 PROPANE WATER ALCOHOL STEARYL ALCOHOL"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of carton)"
+              ],
+              "set_id": "869ce741-3094-4123-9059-0669f3591b2f",
+              "id": "5eda5f90-d06c-41a2-b97b-c8e132cc9516",
+              "effective_time": "20260806",
+              "version": "6",
+              "openfda": {
+                "application_number": [
+                  "ANDA208092"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "P & L Development, LLC"
+                ],
+                "product_ndc": [
+                  "59726-125"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "5eda5f90-d06c-41a2-b97b-c8e132cc9516"
+                ],
+                "spl_set_id": [
+                  "869ce741-3094-4123-9059-0669f3591b2f"
+                ],
+                "package_ndc": [
+                  "59726-125-60",
+                  "59726-125-70"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

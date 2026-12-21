@@ -1,0 +1,17 @@
+feature: variant-population
+story: A disabled gnomAD lookup keeps the disabled reason even for an allele outside its scope.
+config:
+  disable_sources: [gnomad]
+steps:
+  - run: [get, variant, "NC_000017.11:g.43045700_43045800delinsA", population]
+    expect:
+      /result/candidates/0/sections/population/reason: disabled
+      /sources/0/source: gnomad
+      /sources/0/state: skipped
+      /sources/0/reason: disabled
+  - run: [variant, population, "NC_000017.11:g.43045700_43045800delinsA"]
+    exit: 4
+    expect:
+      /sources/0/source: gnomad
+      /sources/0/state: skipped
+      /sources/0/reason: disabled

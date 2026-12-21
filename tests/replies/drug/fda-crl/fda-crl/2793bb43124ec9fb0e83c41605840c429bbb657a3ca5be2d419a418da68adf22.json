@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "fda-crl",
+  "url": "https://api.fda.gov/transparency/crl.json?search=%28text%3A%22imatinib%22%20OR%20company_name%3A%22imatinib%22%20OR%20text%3A%22Glamox%22%20OR%20company_name%3A%22Glamox%22%20OR%20text%3A%22GLIVEC%22%20OR%20company_name%3A%22GLIVEC%22%20OR%20text%3A%22STI571%22%20OR%20company_name%3A%22STI571%22%20OR%20text%3A%22GLEEVEC%22%20OR%20company_name%3A%22GLEEVEC%22%20OR%20text%3A%22ST-1571%22%20OR%20company_name%3A%22ST-1571%22%20OR%20text%3A%22STI-571%22%20OR%20company_name%3A%22STI-571%22%20OR%20text%3A%22CGP57148%22%20OR%20company_name%3A%22CGP57148%22%20OR%20text%3A%22CGP%2057148%22%20OR%20company_name%3A%22CGP%2057148%22%20OR%20text%3A%22CGP-57148%22%20OR%20company_name%3A%22CGP-57148%22%20OR%20text%3A%22CGP57148B%22%20OR%20company_name%3A%22CGP57148B%22%20OR%20text%3A%22CGP-57148B%22%20OR%20company_name%3A%22CGP-57148B%22%20OR%20text%3A%22CGP057148B%22%20OR%20company_name%3A%22CGP057148B%22%20OR%20text%3A%22Imatinibum%22%20OR%20company_name%3A%22Imatinibum%22%20OR%20text%3A%22NSC-743414%22%20OR%20company_name%3A%22NSC-743414%22%20OR%20text%3A%22NSC-759854%22%20OR%20company_name%3A%22NSC-759854%22%20OR%20text%3A%22CGP-57-148B%22%20OR%20company_name%3A%22CGP-57-148B%22%20OR%20text%3A%22STI571%2CGLEEVEC%22%20OR%20company_name%3A%22STI571%2CGLEEVEC%22%20OR%20text%3A%22GLEEVEC%2CSTI-571%22%20OR%20company_name%3A%22GLEEVEC%2CSTI-571%22%20OR%20text%3A%22imatinib%20mesilate%22%20OR%20company_name%3A%22imatinib%20mesilate%22%20OR%20text%3A%22IMATINIB%20MESYLATE%22%20OR%20company_name%3A%22IMATINIB%20MESYLATE%22%29&limit=10&skip=0&sort=letter_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797692401,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 384,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    }
+  ]
+}

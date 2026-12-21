@@ -1,0 +1,37 @@
+{
+  "feature": "author-orcid",
+  "story": "An ORCID work with no journal title remains complete.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "orcid/work-summary-optional",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0000-0000-0925"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "author_papers",
+          "author_papers": {
+            "id": "orcid:0000-0000-0000-0925"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+feature: variant-identity
+live_check: synthetic response case
+story: A variant card keeps the registry's notations that are not checked expressions as written, with no problem for them, beside its recognized representations.
+replay: variant/duplicate-car-expression
+steps:
+  - run: [get, variant, 'NM_004333.4:c.1799T>A', --disable-sources, myvariant]
+    expect:
+      /result/resolution: resolved
+      /result/candidates/0/identity/representations/0/expression/value: 'NC_000007.14:g.140753336A>T'
+      /result/candidates/0/identity/representations/0/assembly: GRCh38
+      /result/candidates/0/identity/unchecked_representations/*/notation:
+        equals: [unrecognized expression one, unrecognized expression two, unrecognized expression three]
+      /result/candidates/0/identity/unchecked_representations/*/source:
+        equals: [car, car, car]
+      "": {omits: [problems]}

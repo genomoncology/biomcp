@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "cbioportal",
+      "state": "ok",
+      "reason": null
+    }
+  ],
+  "studies": [
+    {
+      "studyId": "desm_broad_2015",
+      "name": "Desmoplastic Melanoma (Broad Institute, Nat Genet 2015)"
+    },
+    {
+      "studyId": "mel_tsam_liang_2017",
+      "name": "Acral Melanoma (TGEN, Genome Res 2017)"
+    },
+    {
+      "studyId": "mixed_allen_2018",
+      "name": "MSS Mixed Solid Tumors (Broad/Dana-Farber, Nat Genet 2018)"
+    }
+  ]
+}

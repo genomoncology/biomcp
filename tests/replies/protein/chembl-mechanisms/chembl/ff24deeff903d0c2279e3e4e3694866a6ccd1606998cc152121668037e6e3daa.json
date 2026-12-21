@@ -1,0 +1,370 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_components__accession=P48067&target_type=SINGLE%20PROTEIN&organism=Homo%20sapiens&limit=2&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685570,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 463,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "page_meta": {
+            "limit": 2,
+            "next": null,
+            "offset": 0,
+            "previous": null,
+            "total_count": 1
+          },
+          "targets": [
+            {
+              "cross_references": [],
+              "organism": "Homo sapiens",
+              "pref_name": "Sodium- and chloride-dependent glycine transporter 1",
+              "species_group_flag": false,
+              "target_chembl_id": "CHEMBL2337",
+              "target_components": [
+                {
+                  "accession": "P48067",
+                  "component_description": "Sodium- and chloride-dependent glycine transporter 1",
+                  "component_id": 678,
+                  "component_type": "PROTEIN",
+                  "relationship": "SINGLE PROTEIN",
+                  "target_component_synonyms": [
+                    {
+                      "component_synonym": "GlyT-1",
+                      "syn_type": "UNIPROT"
+                    },
+                    {
+                      "component_synonym": "GlyT1",
+                      "syn_type": "UNIPROT"
+                    },
+                    {
+                      "component_synonym": "SLC6A9",
+                      "syn_type": "GENE_SYMBOL"
+                    },
+                    {
+                      "component_synonym": "Sodium- and chloride-dependent glycine transporter 1",
+                      "syn_type": "UNIPROT"
+                    },
+                    {
+                      "component_synonym": "Solute carrier family 6 member 9",
+                      "syn_type": "UNIPROT"
+                    }
+                  ],
+                  "target_component_xrefs": [
+                    {
+                      "xref_id": "P48067",
+                      "xref_name": null,
+                      "xref_src_db": "AlphaFoldDB"
+                    },
+                    {
+                      "xref_id": "P48067",
+                      "xref_name": null,
+                      "xref_src_db": "ExpressionAtlas"
+                    },
+                    {
+                      "xref_id": "GO:0005768",
+                      "xref_name": "endosome",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0005886",
+                      "xref_name": "plasma membrane",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0009925",
+                      "xref_name": "basal plasma membrane",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0014069",
+                      "xref_name": "postsynaptic density",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0016020",
+                      "xref_name": "membrane",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0016323",
+                      "xref_name": "basolateral plasma membrane",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0016324",
+                      "xref_name": "apical plasma membrane",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0016328",
+                      "xref_name": "lateral plasma membrane",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0030672",
+                      "xref_name": "synaptic vesicle membrane",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0032279",
+                      "xref_name": "asymmetric synapse",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0042734",
+                      "xref_name": "presynaptic membrane",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0045211",
+                      "xref_name": "postsynaptic membrane",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0098686",
+                      "xref_name": "hippocampal mossy fiber to CA3 synapse",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0098688",
+                      "xref_name": "parallel fiber to Purkinje cell synapse",
+                      "xref_src_db": "GoComponent"
+                    },
+                    {
+                      "xref_id": "GO:0005283",
+                      "xref_name": "amino acid:sodium symporter activity",
+                      "xref_src_db": "GoFunction"
+                    },
+                    {
+                      "xref_id": "GO:0015187",
+                      "xref_name": "glycine transmembrane transporter activity",
+                      "xref_src_db": "GoFunction"
+                    },
+                    {
+                      "xref_id": "GO:0015375",
+                      "xref_name": "glycine:sodium symporter activity",
+                      "xref_src_db": "GoFunction"
+                    },
+                    {
+                      "xref_id": "GO:0022857",
+                      "xref_name": "transmembrane transporter activity",
+                      "xref_src_db": "GoFunction"
+                    },
+                    {
+                      "xref_id": "GO:0006836",
+                      "xref_name": "neurotransmitter transport",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:0006865",
+                      "xref_name": "amino acid transport",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:0015816",
+                      "xref_name": "glycine transport",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:0035725",
+                      "xref_name": "sodium ion transmembrane transport",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:0046985",
+                      "xref_name": "positive regulation of hemoglobin biosynthetic process",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:0060012",
+                      "xref_name": "synaptic transmission, glycinergic",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:0060092",
+                      "xref_name": "regulation of synaptic transmission, glycinergic",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:0070455",
+                      "xref_name": "positive regulation of heme biosynthetic process",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:0150104",
+                      "xref_name": "transport across blood-brain barrier",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:1903804",
+                      "xref_name": "glycine import across plasma membrane",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "GO:1904782",
+                      "xref_name": "negative regulation of NMDA glutamate receptor activity",
+                      "xref_src_db": "GoProcess"
+                    },
+                    {
+                      "xref_id": "HGNC:11056",
+                      "xref_name": "SLC6A9",
+                      "xref_src_db": "HGNC"
+                    },
+                    {
+                      "xref_id": "P48067",
+                      "xref_name": null,
+                      "xref_src_db": "IntAct"
+                    },
+                    {
+                      "xref_id": "IPR000175",
+                      "xref_name": "Na/ntran_symport",
+                      "xref_src_db": "InterPro"
+                    },
+                    {
+                      "xref_id": "IPR003028",
+                      "xref_name": "Na/ntran_symport_glycine_GLY1",
+                      "xref_src_db": "InterPro"
+                    },
+                    {
+                      "xref_id": "IPR037272",
+                      "xref_name": "SNS_sf",
+                      "xref_src_db": "InterPro"
+                    },
+                    {
+                      "xref_id": "PTHR11616",
+                      "xref_name": "SODIUM/CHLORIDE DEPENDENT TRANSPORTER",
+                      "xref_src_db": "PANTHER"
+                    },
+                    {
+                      "xref_id": "PTHR11616:SF263",
+                      "xref_name": "SODIUM- AND CHLORIDE-DEPENDENT GLYCINE TRANSPORTER 1",
+                      "xref_src_db": "PANTHER"
+                    },
+                    {
+                      "xref_id": "6ZBV",
+                      "xref_name": null,
+                      "xref_src_db": "PDB"
+                    },
+                    {
+                      "xref_id": "6ZPL",
+                      "xref_name": null,
+                      "xref_src_db": "PDB"
+                    },
+                    {
+                      "xref_id": "8WFI",
+                      "xref_name": null,
+                      "xref_src_db": "PDB"
+                    },
+                    {
+                      "xref_id": "8WFJ",
+                      "xref_name": null,
+                      "xref_src_db": "PDB"
+                    },
+                    {
+                      "xref_id": "8WFK",
+                      "xref_name": null,
+                      "xref_src_db": "PDB"
+                    },
+                    {
+                      "xref_id": "8WFL",
+                      "xref_name": null,
+                      "xref_src_db": "PDB"
+                    },
+                    {
+                      "xref_id": "9J8B",
+                      "xref_name": null,
+                      "xref_src_db": "PDB"
+                    },
+                    {
+                      "xref_id": "9J8C",
+                      "xref_name": null,
+                      "xref_src_db": "PDB"
+                    },
+                    {
+                      "xref_id": "9J8D",
+                      "xref_name": null,
+                      "xref_src_db": "PDB"
+                    },
+                    {
+                      "xref_id": "6ZBV",
+                      "xref_name": "A",
+                      "xref_src_db": "PDBe"
+                    },
+                    {
+                      "xref_id": "6ZPL",
+                      "xref_name": "A",
+                      "xref_src_db": "PDBe"
+                    },
+                    {
+                      "xref_id": "PF00209",
+                      "xref_name": "SNF",
+                      "xref_src_db": "Pfam"
+                    },
+                    {
+                      "xref_id": "PA35916",
+                      "xref_name": "solute carrier family 6 member 9",
+                      "xref_src_db": "PharmGKB"
+                    },
+                    {
+                      "xref_id": "P48067",
+                      "xref_name": null,
+                      "xref_src_db": "Pharos"
+                    },
+                    {
+                      "xref_id": "R-HSA-442660",
+                      "xref_name": "Na+/Cl- dependent neurotransmitter transporters",
+                      "xref_src_db": "Reactome"
+                    },
+                    {
+                      "xref_id": "A6NDH1",
+                      "xref_name": "Sodium- and chloride-dependent glycine transporter 1",
+                      "xref_src_db": "UniProt"
+                    },
+                    {
+                      "xref_id": "A6NII2",
+                      "xref_name": "Sodium- and chloride-dependent glycine transporter 1",
+                      "xref_src_db": "UniProt"
+                    },
+                    {
+                      "xref_id": "A6NNZ8",
+                      "xref_name": "Sodium- and chloride-dependent glycine transporter 1",
+                      "xref_src_db": "UniProt"
+                    },
+                    {
+                      "xref_id": "P48067",
+                      "xref_name": "Sodium- and chloride-dependent glycine transporter 1",
+                      "xref_src_db": "UniProt"
+                    },
+                    {
+                      "xref_id": "Q5TAB8",
+                      "xref_name": "Sodium- and chloride-dependent glycine transporter 1",
+                      "xref_src_db": "UniProt"
+                    },
+                    {
+                      "xref_id": "Q5TAB9",
+                      "xref_name": "Sodium- and chloride-dependent glycine transporter 1",
+                      "xref_src_db": "UniProt"
+                    },
+                    {
+                      "xref_id": "Q5TAC0",
+                      "xref_name": "Sodium- and chloride-dependent glycine transporter 1",
+                      "xref_src_db": "UniProt"
+                    }
+                  ]
+                }
+              ],
+              "target_type": "SINGLE PROTEIN",
+              "tax_id": 9606
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

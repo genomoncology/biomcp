@@ -1,0 +1,31 @@
+{
+  "deadline_seconds": 4,
+  "max_bytes": 131072,
+  "spacing_seconds": 1,
+  "requests": [
+    {
+      "id": "741ff3e3-dc1a-45a6-84e5-2481b27131aa",
+      "source": "DailyMed",
+      "response_format": "json",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=741ff3e3-dc1a-45a6-84e5-2481b27131aa"
+    },
+    {
+      "id": "211ef2da-2868-4a77-8055-1cb2cd78e24b",
+      "source": "DailyMed",
+      "response_format": "json",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=211ef2da-2868-4a77-8055-1cb2cd78e24b"
+    },
+    {
+      "id": "095a08ac-cf0e-497e-a682-ddef38d6b29c",
+      "source": "DailyMed",
+      "response_format": "json",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=095a08ac-cf0e-497e-a682-ddef38d6b29c"
+    },
+    {
+      "id": "a454cd24-0c6d-46e8-b1e4-197388606175",
+      "source": "DailyMed",
+      "response_format": "json",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=a454cd24-0c6d-46e8-b1e4-197388606175"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+---
+title: How do I find recruiting trials for KRAS G12C non-small cell lung cancer?
+description: Find recruiting KRAS G12C lung cancer trials and open their
+  registry records with BioMCP.
+goal: "Answer: How do I find recruiting trials for KRAS G12C non-small cell lung
+  cancer?"
+reader: Someone who searched for this question
+kind: answer
+verified: 2026-12-09
+sidebar:
+  hidden: true
+pagefind: true
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Search ClinicalTrials.gov with the condition, the variant text and the status: `biomcp search trial --condition "non-small cell lung cancer" --variant "KRAS G12C" --status RECRUITING`. This BioMCP 1.0 run returns the first three recruiting trials that mention KRAS G12C in their registry text for that condition.
+
+## Command
+
+<Example id="a-kras-g12c-trials" />
+
+## Reading the output
+
+| Field | In this run | Meaning |
+| --- | --- | --- |
+| `nct_id` | `NCT07416058` | The trial's ClinicalTrials.gov identifier. `biomcp get trial` takes it. |
+| `title` | `PHOENIX: QL1706 Plus Chemotherapy and B…` | The registered title. The `cut` filter shortens it to 56 characters and adds …. |
+
+## Why it works
+
+`--condition` searches the registry's condition field, `--variant` searches general text and eligibility criteria, including alternate spellings, and `--status RECRUITING` keeps trials whose overall status is recruiting. The registry ranks the results. Each NCT identifier goes to `biomcp get trial NCT eligibility` for the eligibility text.
+
+## Limits
+
+Registry text decides the match, so trials that name only the drug or use wording outside the search terms can be missed. Run the broader searches too: `--gene KRAS` without the variant, and `--intervention` with a drug name. BioMCP makes no eligibility judgment, and a listing is not an enrollment recommendation.
+
+## Read next
+
+- [Find clinical trials by condition, gene or variant](/how-to/find-trials/)
+- [biomcp search trial](/reference/commands/search-trial/)
+
+Verified on 2026-12-09 with BioMCP 1.0.0.

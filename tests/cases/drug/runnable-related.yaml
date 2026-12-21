@@ -1,0 +1,225 @@
+{
+  "live_check": "recorded only; reuses the drug/approvals-page recording of openFDA Drugs@FDA BLA761445",
+  "feature": "runnable-related-queries",
+  "story": "A Drugs@FDA card lists its approvals section as a runnable command with that section's options as fill-in templates; the approvals page offers its own call with its date window, letter and page options; a refused unknown option's first next step is the corrected call, not help; and each offered call and filled-in option runs, over the CLI and typed MCP.",
+  "replay": "drug/approvals-page",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "BLA761445",
+        "--source",
+        "drugsfda"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        },
+        "/next/1/kind": "section",
+        "/next/1/args": [
+          "get",
+          "drug",
+          "BLA761445",
+          "approvals",
+          "--source",
+          "drugsfda"
+        ],
+        "/next/1/options": {
+          "equals": {
+            "--decision-from": "<YYYY-MM-DD>",
+            "--decision-to": "<YYYY-MM-DD>",
+            "--document-id": "<LETTER_DOC_ID>",
+            "--product-number": "<TEXT>",
+            "--limit": "<1-200>",
+            "--offset": "<N>"
+          }
+        }
+      },
+      "max_bytes": 1026
+    },
+    {
+      "follow": "section",
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 2
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "BLA761445",
+            "source": "drugsfda"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        },
+        "/next/1/kind": "section",
+        "/next/1/name": "drug",
+        "/next/1/arguments/get/section": [
+          "approvals"
+        ],
+        "/next/1/options": {
+          "equals": {
+            "decision_from": "<YYYY-MM-DD>",
+            "decision_to": "<YYYY-MM-DD>",
+            "document_id": "<LETTER_DOC_ID>",
+            "product_number": "<TEXT>",
+            "section_limit": "<1-200>",
+            "section_offset": "<N>"
+          }
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "BLA761445",
+        "approvals",
+        "--source",
+        "drugsfda"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        },
+        "/next/1/kind": "configure",
+        "/next/1/args": [
+          "get",
+          "drug",
+          "BLA761445",
+          "approvals",
+          "--source",
+          "drugsfda"
+        ],
+        "/next/1/options": {
+          "equals": {
+            "--decision-from": "<YYYY-MM-DD>",
+            "--decision-to": "<YYYY-MM-DD>",
+            "--document-id": "<LETTER_DOC_ID>",
+            "--product-number": "<TEXT>",
+            "--limit": "<1-200>",
+            "--offset": "<N>"
+          }
+        }
+      },
+      "max_bytes": 3326
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "BLA761445",
+            "source": "drugsfda",
+            "section": "approvals"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        },
+        "/next/1/kind": "configure",
+        "/next/1/name": "drug",
+        "/next/1/options": {
+          "equals": {
+            "decision_from": "<YYYY-MM-DD>",
+            "decision_to": "<YYYY-MM-DD>",
+            "document_id": "<LETTER_DOC_ID>",
+            "product_number": "<TEXT>",
+            "section_limit": "<1-200>",
+            "section_offset": "<N>"
+          }
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "BLA761445",
+        "approvals",
+        "--source",
+        "drugsfda",
+        "--decision-from",
+        "2020-01-01",
+        "--decision-to",
+        "2030-12-31",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 1
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "BLA761445",
+        "approvals",
+        "--source",
+        "drugsfda",
+        "--bogus",
+        "x"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/option": "--bogus",
+        "/next": {
+          "count": 1
+        },
+        "/next/0/kind": "configure",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "BLA761445",
+          "approvals",
+          "--source",
+          "drugsfda"
+        ],
+        "/next/0/options": {
+          "equals": {
+            "--decision-from": "<YYYY-MM-DD>",
+            "--decision-to": "<YYYY-MM-DD>",
+            "--document-id": "<LETTER_DOC_ID>",
+            "--product-number": "<TEXT>",
+            "--limit": "<1-200>",
+            "--offset": "<N>"
+          }
+        }
+      }
+    },
+    {
+      "follow": "configure",
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 2
+      }
+    }
+  ]
+}

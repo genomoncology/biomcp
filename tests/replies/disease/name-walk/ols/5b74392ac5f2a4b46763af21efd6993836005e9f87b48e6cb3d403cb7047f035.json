@@ -1,0 +1,474 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=lymphoma&rows=50&start=150&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 1150,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 250,
+      "start": 150,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0859748",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0859748",
+        "label": "grade II lymphomatoid granulomatosis",
+        "obo_id": "MONDO:0859748",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0000901",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0000901",
+        "label": "relapsed/refractory diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0000901",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0005581",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0005581",
+        "label": "AVL induced bursal lymphoma",
+        "obo_id": "MONDO:0005581",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0015045",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0015045",
+        "label": "alpha-heavy chain disease",
+        "obo_id": "MONDO:0015045",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0700169",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0700169",
+        "label": "canine cutaneous t-cell lymphoma",
+        "obo_id": "MONDO:0700169",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0700172",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0700172",
+        "label": "horse lymphoma",
+        "obo_id": "MONDO:0700172",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0700176",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0700176",
+        "label": "feline lymphoma",
+        "obo_id": "MONDO:0700176",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0700190",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0700190",
+        "label": "chicken bursal lymphoma",
+        "obo_id": "MONDO:0700190",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0700194",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0700194",
+        "label": "chicken lymphoma",
+        "obo_id": "MONDO:0700194",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0700198",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0700198",
+        "label": "porcine lymphoma",
+        "obo_id": "MONDO:0700198",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0850418",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0850418",
+        "label": "diffuse large B-cell lymphoma activated B-cell type",
+        "obo_id": "MONDO:0850418",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0850419",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0850419",
+        "label": "diffuse large B-cell lymphoma germinal center B-cell type",
+        "obo_id": "MONDO:0850419",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0850468",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0850468",
+        "label": "BN2 diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0850468",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0850469",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0850469",
+        "label": "EZB diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0850469",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0850470",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0850470",
+        "label": "MCD diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0850470",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0850471",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0850471",
+        "label": "N1 diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0850471",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0850472",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0850472",
+        "label": "ST2 diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0850472",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0850473",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0850473",
+        "label": "A53 diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0850473",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0859747",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0859747",
+        "label": "grade I lymphomatoid granulomatosis",
+        "obo_id": "MONDO:0859747",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0859749",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0859749",
+        "label": "grade III lymphomatoid granulomatosis",
+        "obo_id": "MONDO:0859749",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0956987",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0956987",
+        "label": "EZB-MYC+ diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0956987",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0956988",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0956988",
+        "label": "EZB-MYC- diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0956988",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0968974",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0968974",
+        "label": "large B-cell lymphoma",
+        "obo_id": "MONDO:0968974",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1010214",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1010214",
+        "label": "non-hodgkin lymphoma, non-human animal",
+        "obo_id": "MONDO:1010214",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1010948",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1010948",
+        "label": "non-hodgkin lymphoma, dog",
+        "obo_id": "MONDO:1010948",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1010949",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1010949",
+        "label": "non-hodgkin lymphoma, domestic cat",
+        "obo_id": "MONDO:1010949",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1011442",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1011442",
+        "label": "enteropathy-associated T cell lymphoma, non-human animal",
+        "obo_id": "MONDO:1011442",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1011498",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1011498",
+        "label": "enteropathy-associated T cell lymphoma, STAT5B-related, domestic cat",
+        "obo_id": "MONDO:1011498",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013092",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013092",
+        "label": "primary central nervous system lymphoma, non-human animal",
+        "obo_id": "MONDO:1013092",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013093",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013093",
+        "label": "gastric lymphoma, non-human animal",
+        "obo_id": "MONDO:1013093",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013094",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013094",
+        "label": "eye lymphoma, non-human animal",
+        "obo_id": "MONDO:1013094",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013095",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013095",
+        "label": "orbit lymphoma, non-human animal",
+        "obo_id": "MONDO:1013095",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013362",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013362",
+        "label": "primary bone lymphoma, non-human animal",
+        "obo_id": "MONDO:1013362",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013363",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013363",
+        "label": "heart lymphoma, non-human animal",
+        "obo_id": "MONDO:1013363",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013364",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013364",
+        "label": "liver lymphoma, non-human animal",
+        "obo_id": "MONDO:1013364",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013365",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013365",
+        "label": "rectum lymphoma, non-human animal",
+        "obo_id": "MONDO:1013365",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013423",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013423",
+        "label": "ovarian lymphoma, non-human animal",
+        "obo_id": "MONDO:1013423",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_1013517",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_1013517",
+        "label": "mediastinal malignant lymphoma, non-human animal",
+        "obo_id": "MONDO:1013517",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0003537",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0003537",
+        "label": "T lymphoblastic leukemia/lymphoma",
+        "obo_id": "MONDO:0003537",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0003641",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0003641",
+        "label": "central nervous system hematopoietic neoplasm",
+        "obo_id": "MONDO:0003641",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0015810",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0015810",
+        "label": "primary cutaneous CD4+ small/medium-sized pleomorphic T-cell lymphoma",
+        "obo_id": "MONDO:0015810",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0015816",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0015816",
+        "label": "indolent primary cutaneous T-cell lymphoma",
+        "obo_id": "MONDO:0015816",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0015819",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0015819",
+        "label": "indolent primary cutaneous B-cell lymphoma",
+        "obo_id": "MONDO:0015819",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0015820",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0015820",
+        "label": "primary cutaneous B-cell lymphoma",
+        "obo_id": "MONDO:0015820",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0017207",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0017207",
+        "label": "primary organ-specific lymphoma",
+        "obo_id": "MONDO:0017207",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0017595",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0017595",
+        "label": "aggressive B-cell non-Hodgkin lymphoma",
+        "obo_id": "MONDO:0017595",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0017601",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0017601",
+        "label": "diffuse large B-cell lymphoma with chronic inflammation",
+        "obo_id": "MONDO:0017601",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0019466",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0019466",
+        "label": "lymphomatoid granulomatosis",
+        "obo_id": "MONDO:0019466",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0044881",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0044881",
+        "label": "hematopoietic and lymphoid cell neoplasm",
+        "obo_id": "MONDO:0044881",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0700102",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0700102",
+        "label": "lymphoma, non-human animal",
+        "obo_id": "MONDO:0700102",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

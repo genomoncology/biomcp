@@ -1,0 +1,26 @@
+{
+  "live_check": "local-only unknown stored pool refusal before source access",
+  "feature": "article-search",
+  "story": "Article search accepts only checked selectors and offers a restart for an unknown pool.",
+  "replay": "article/search/live",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "article",
+        "AKT1 E17K",
+        "--pool",
+        "00000000000000000000000000000000"
+      ],
+      "exit": 3,
+      "expect": {
+        "/error/code": {
+          "equals": "pool.expired"
+        },
+        "/next/0/kind": {
+          "equals": "restart"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "feature": "adverse-event-get",
+  "story": "Coded FAERS values keep the source code beside the meaning openFDA publishes for it; a code outside the published list, including a seriousness flag other than 1 or 2, keeps its code with the meaning unrecognized, and nothing is dropped for it.",
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "replay": "adverse-event/faers-code-words",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "adverse-event",
+        "100"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/patient/sex": {
+          "equals": {
+            "meaning": "female",
+            "code": "2"
+          }
+        },
+        "/result/reporter/qualification": {
+          "equals": {
+            "meaning": "physician",
+            "code": "1"
+          }
+        },
+        "/result/reporter/country": "US",
+        "/result/seriousness/death": {
+          "equals": {
+            "status": "unrecognized",
+            "code": "3"
+          }
+        },
+        "/result/seriousness": {
+          "omits": [
+            "death_label"
+          ]
+        },
+        "/result/patient/age/value": 3.0,
+        "/result/patient/age/unit": {
+          "equals": {
+            "meaning": "unrecognized",
+            "code": "806"
+          }
+        },
+        "/result/patient": {
+          "omits": [
+            "sex_label",
+            "age_unit_label"
+          ]
+        },
+        "/result": {
+          "omits": [
+            "unmapped_codes"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "adverse-event",
+        "100",
+        "reactions"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/reactions/records/0/outcome": {
+          "equals": {
+            "meaning": "unknown",
+            "code": "6"
+          }
+        },
+        "/result/reactions/records/1/outcome": {
+          "equals": {
+            "meaning": "unrecognized",
+            "code": "9"
+          }
+        },
+        "/result/reactions/records/0": {
+          "omits": [
+            "outcome_label",
+            "unmapped_codes"
+          ]
+        },
+        "/result/reactions/records/1": {
+          "omits": [
+            "outcome_label",
+            "unmapped_codes"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "adverse-event",
+        "100",
+        "drugs"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/drugs/records/0/role": {
+          "equals": {
+            "meaning": "suspect",
+            "code": "1"
+          }
+        },
+        "/result/drugs/records/0/action_taken": {
+          "equals": {
+            "meaning": "unknown",
+            "code": "5"
+          }
+        },
+        "/result/drugs/records/1/role": {
+          "equals": {
+            "meaning": "unrecognized",
+            "code": "7"
+          }
+        },
+        "/result/drugs/records/0": {
+          "omits": [
+            "role_label",
+            "action_taken_label",
+            "unmapped_codes"
+          ]
+        },
+        "/result/drugs/records/1": {
+          "omits": [
+            "role_label",
+            "unmapped_codes"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "adverse-event",
+        "101"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/patient/sex": {
+          "equals": {
+            "meaning": "female",
+            "code": "2"
+          }
+        },
+        "/result/patient": {
+          "omits": [
+            "age",
+            "age_unit_label"
+          ]
+        },
+        "/result": {
+          "omits": [
+            "unmapped_codes"
+          ]
+        }
+      }
+    }
+  ]
+}

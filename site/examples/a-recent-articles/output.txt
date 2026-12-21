@@ -1,0 +1,15 @@
+{
+  "pmid": "43139946",
+  "date": "2026-12-05",
+  "title": "CSF-tissue discordance of sotorasib exposure in resected…"
+}
+{
+  "pmid": "43109609",
+  "date": "2026-11-30",
+  "title": "AMG 410 Is a Pan-KRAS Selective Inhibitor That Suppresse…"
+}
+{
+  "pmid": "43085592",
+  "date": "2026-11-25",
+  "title": "Metabolic profiling of adaptive responses and functional…"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "schema": "biomcp.help/7"
+}
+exit code 0
+"complete"
+Usage: biomcp <command> [arguments]
+Run biomcp --help for commands.
+{
+  "status": "complete",
+  "command": [
+    "get",
+    "gene"
+  ]
+}

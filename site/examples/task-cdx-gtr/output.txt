@@ -1,0 +1,4 @@
+tests: 460
+GTR000305704.1	Cardiofaciocutaneous Syn…	Center for Human Genetic…	Clinical
+GTR000305706.2	Cardio-facio-cutaneous s…	Center for Human Genetic…	Clinical
+GTR000305737.1	Noonan syndrome 3 (KRAS)	Center for Human Genetic…	Clinical

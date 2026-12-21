@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "string-db",
+  "url": "https://version-12-5.string-db.org/api/json/interaction_partners?identifiers=Q05BU3&species=9606&required_score=400&limit=0&caller_identity=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796090311,
+      "status": 404,
+      "content_type": "text/json; charset=utf-8",
+      "delay_ms": 436,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{ "Error" : "not found", "ErrorMessage" : "<p>Sorry, STRING did not find a protein called 'Q05BU3' in the taxon '9606'.</p><p>Generally, STRING understands a number of different names/symbols for proteins.<br/>Here is a selection of typical names: 'YEL036C', 'TRPB_ECOLI', 'trpB', 'ENSP00000249373', 'BRCA1', 'CG11561', 'daf-3', ...</p><p>Try to identify your protein with a different name/symbol that you might know. Alternatively, you can paste the raw amino-acid sequence of your protein into the input-form, and STRING will try to identify it via a similarity search.</p>"  }]
+      }
+    }
+  ]
+}

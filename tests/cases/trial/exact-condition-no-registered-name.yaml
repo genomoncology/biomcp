@@ -1,0 +1,14 @@
+feature: trial-search
+story: A trial without a registered condition name can trigger a condition-word mismatch notice while offering no exact-condition follow-up.
+live_check: "configured replay: synthetic trial without a registered condition"
+verified: The search reply supplies one trial with no conditions module.
+replay: trial/exact-condition-no-registered-name
+steps:
+  - run: [search, trial, --condition, neuronal ceroid lipofuscinosis, --limit, "1"]
+    expect:
+      /status: complete
+      /page/returned: 1
+      /result/items/0/conditions/total: 0
+      /sources/0/notices/*/kind:
+        includes: condition-word-mismatch
+      "": {omits: [next]}

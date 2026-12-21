@@ -1,0 +1,83 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms?obo_id=MONDO%3A0020668",
+  "exchanges": [
+    {
+      "fetched": 1796094816,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 926,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "_embedded" : {
+    "terms" : [ {
+      "iri" : "http://purl.obolibrary.org/obo/MONDO_0020668",
+      "lang" : "en",
+      "description" : [ ],
+      "synonyms" : [ "SPG5B" ],
+      "annotation" : {
+        "database_cross_reference" : [ "OMIM:600146" ],
+        "has exact match" : [ "https://omim.org/entry/600146" ],
+        "id" : [ "MONDO:0020668" ],
+        "term replaced by" : [ "http://purl.obolibrary.org/obo/MONDO_0010047" ]
+      },
+      "label" : "obsolete spastic paraplegia 5B",
+      "ontology_name" : "mondo",
+      "ontology_prefix" : "MONDO",
+      "ontology_iri" : "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+      "is_obsolete" : true,
+      "term_replaced_by" : "MONDO_0010047",
+      "is_defining_ontology" : true,
+      "has_children" : false,
+      "is_root" : true,
+      "short_form" : "MONDO_0020668",
+      "obo_id" : "MONDO:0020668",
+      "in_subset" : null,
+      "obo_definition_citation" : null,
+      "obo_xref" : [ {
+        "database" : "OMIM",
+        "id" : "600146",
+        "description" : "MONDO:obsoleteEquivalentObsolete",
+        "url" : "https://omim.org/entry/600146"
+      } ],
+      "obo_synonym" : [ {
+        "name" : "SPG5B",
+        "scope" : "hasRelatedSynonym",
+        "type" : "abbreviation",
+        "xrefs" : [ {
+          "database" : "GARD",
+          "id" : "0004917",
+          "description" : null,
+          "url" : "https://rarediseases.info.nih.gov/?gard_id=0004917"
+        } ]
+      } ],
+      "is_preferred_root" : false,
+      "_links" : {
+        "self" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0020668?lang=en"
+        },
+        "graph" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0020668/graph"
+        }
+      }
+    } ]
+  },
+  "_links" : {
+    "self" : {
+      "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms?obo_id=MONDO%3A0020668"
+    }
+  },
+  "page" : {
+    "size" : 1,
+    "totalElements" : 1,
+    "totalPages" : 1,
+    "number" : 0
+  }
+}
+      }
+    }
+  ]
+}

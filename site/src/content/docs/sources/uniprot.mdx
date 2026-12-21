@@ -1,0 +1,54 @@
+---
+title: UniProt (uniprot)
+description: "How BioMCP 1.0.0 uses UniProt: what it reads, an example, the key,
+  the use group, terms and limits."
+goal: Find what BioMCP reads from UniProt, which commands reach it, its key, its
+  terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: uniprot
+kind: reference
+verified: 2026-12-03
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP reads reviewed human protein records, features, isoforms, function text and sequences from UniProt. Replies and `--disable-sources` use the name `uniprot`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `uniprot` |
+| Use group | `attribution` |
+| Terms | CC BY 4.0 |
+| Terms page | [https://www.uniprot.org/help/license](https://www.uniprot.org/help/license) |
+| Key | None. |
+
+## Example
+
+<Example id="src-uniprot" />
+
+## Commands
+
+These commands can read UniProt through their own options or sections. They do not take `--source uniprot`:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp protein features`](/reference/commands/protein-features/) | Lists UniProt features of one protein, five at a time, filtered by type or residue. |
+| [`biomcp protein isoforms`](/reference/commands/protein-isoforms/) | Lists the isoforms of one protein, five at a time. |
+| [`biomcp protein structures`](/reference/commands/protein-structures/) | Lists PDB structure references recorded for one protein, five at a time. |
+| [`biomcp protein sequence`](/reference/commands/protein-sequence/) | Prints the whole amino-acid sequence of one UniProt protein or isoform. |
+| [`biomcp search protein`](/reference/commands/search-protein/) | Finds reviewed human UniProt proteins by text or by gene, five at a time. |
+| [`biomcp get protein`](/reference/commands/get-protein/) | Reads UniProt protein records by accession, and optionally sections such as domains or sequence. |
+| [`biomcp get gene`](/reference/commands/get-gene/) | Reads one to twenty human genes, in the order you give, and optionally sections such as constraint or expression. |
+
+## Limits
+
+BioMCP reads reviewed human entries. A missing record or an empty section describes this source for this input. It is not a negative finding.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources uniprot`, or add `"uniprot"` to `disable_sources` in `config.json`. Use the source name to exclude it; this terms category is not a disable group. See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for UniProt is [Look up genes, proteins and pathways](/genes-and-proteins/). [Data sources](/sources/) lists every source.

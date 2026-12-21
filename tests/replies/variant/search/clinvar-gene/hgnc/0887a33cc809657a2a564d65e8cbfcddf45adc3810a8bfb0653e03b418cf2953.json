@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796701163,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5953,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:2928\tDMD\tdystrophin\tprotein-coding gene\tgene with protein product\tApproved\tXp21.2-p21.1\t\"BMD|DXS142|DXS164|DXS206|DXS230|DXS239|DXS268|DXS269|DXS270|DXS272\"\tmuscular dystrophy, Duchenne and Becker types\tMRX85\t\"dystrophin (muscular dystrophy, Duchenne and Becker types), includes DXS142, DXS164, DXS206, DXS230, DXS239, DXS268, DXS269, DXS270, DXS272|mental retardation, X-linked 85\"\t\"Zinc fingers ZZ-type|MicroRNA protein coding host genes|Spectrin repeat containing\"\t\"91|1691|3626\"\t1986-01-01\t\t2008-08-01\t2023-03-15\t1756\tENSG00000198947\tOTTHUMG00000021336\tuc004dda.2\tAF047505\tNM_004006\t\"CCDS14229|CCDS14230|CCDS14231|CCDS14232|CCDS14233|CCDS14234|CCDS48091|CCDS55394|CCDS55395|CCDS94585|CCDS94586\"\tP11532\t\"3282674|3607877|23900271\"\tMGI:94909\tRGD:2507\t\"Leiden Muscular Dystrophy Pages|http://www.dmd.nl|Leiden Muscular Dystrophy pages|http://www.dmd.nl/nmdb2/home.php?select_db=DMD|Leiden Muscular Dystrophy pages|http://www.dmd.nl/nmdb2/home.php?select_db=DMD_d|Global Variome shared LOVD|https://databases.lovd.nl/shared/genes/DMD|LRG_199|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_199.xml\"\t\t300377\t\t\t\t\t121117\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:2928\t\"ENST00000357033.9|NM_004006.3\"\tHGNC:2928\n"
+      }
+    }
+  ]
+}

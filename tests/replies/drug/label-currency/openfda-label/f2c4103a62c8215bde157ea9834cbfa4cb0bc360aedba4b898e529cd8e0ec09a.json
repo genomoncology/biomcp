@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Gavreto%22%20OR%20openfda.generic_name%3A%22Gavreto%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796230265,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 383,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "f2c4103a62c8215bde157ea9834cbfa4cb0bc360aedba4b898e529cd8e0ec09a-0.bin"
+      }
+    }
+  ]
+}

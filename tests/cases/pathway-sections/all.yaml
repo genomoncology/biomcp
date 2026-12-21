@@ -1,0 +1,45 @@
+{
+  "verified": "tests/replies/pathway/sections/README.md identifies the complete native CC0 Reactome relations and HGNC source rows; ordinary public pathway section commands check these replies nightly.",
+  "live_check": "public",
+  "feature": "pathway-reactome",
+  "story": "One call with section all returns both gene and event pages.",
+  "config": {"mcp_tool_mode": "typed"},
+  "replay": "pathway/sections",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "pathway",
+        "R-HSA-5673001",
+        "all"
+      ],
+      "exit": 0,
+      "is_error": false,
+      "expect": {
+        "/status": "complete",
+        "/result/genes/data/total": 332,
+        "/result/genes/data/page/total": 332,
+        "/result/genes/data/page/total_kind": "distinct-references",
+        "/result/genes/data/reference_occurrences": 1010,
+        "/result/genes/data/physical_entities": 151,
+        "/result/events/data/total": 81,
+        "/result/events/data/page/total": 81,
+        "/result/pathway/references/*/pubmed": {
+          "includes": "24937142"
+        }
+      },
+      "max_bytes": 9820
+    },
+    {
+      "mcp_call": {
+        "name": "pathway",
+        "arguments": {"action": "get", "get": {"id": "R-HSA-5673001", "section": "all"}}
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/genes/data/total": 332,
+        "/result/events/data/total": 81
+      }
+    }
+  ]
+}

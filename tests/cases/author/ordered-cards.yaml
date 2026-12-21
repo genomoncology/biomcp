@@ -1,0 +1,42 @@
+{
+  "live_check": "synthetic control",
+  "feature": "author-search",
+  "story": "ordered cards",
+  "replay": "author/synthetic",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "author",
+        "semantic-scholar:456",
+        "semantic-scholar:123",
+        "semantic-scholar:999"
+      ],
+      "is_error": false,
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/input": [
+          "semantic-scholar:456",
+          "semantic-scholar:123",
+          "semantic-scholar:999"
+        ],
+        "/result/items/*/status": [
+          "complete",
+          "complete",
+          "absent"
+        ],
+        "/result/items/0/card/header/name": "Repeated name",
+        "/result/items/1/card/header/counts/scope": "provider_record",
+        "/result/items/1/card/header/counts/citation_count": 0,
+        "/sources/0/state": "ok",
+        "/next/0/kind": "pivot",
+        "/absent": [
+          "semantic-scholar:999"
+        ]
+      },
+      "full_output_bytes": true,
+      "max_bytes": 1146
+    }
+  ]
+}

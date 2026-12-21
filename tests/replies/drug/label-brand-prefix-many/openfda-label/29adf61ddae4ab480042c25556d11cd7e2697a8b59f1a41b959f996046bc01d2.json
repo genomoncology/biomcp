@@ -1,0 +1,144 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22537e1a0d-820d-c3f7-e063-6294a90a56ea%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796710138,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 172,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-07",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "spl_product_data_elements": [
+        "Sudafed Sinus Congestion Plus Cold Severe Day Acetaminophen, Pseudoephedrine MICROCRYSTALLINE CELLULOSE TITANIUM DIOXIDE CANDELILLA WAX CROSPOVIDONE, UNSPECIFIED POVIDONE, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED PSEUDOEPHEDRINE HYDROCHLORIDE PSEUDOEPHEDRINE ZINC STEARATE ACETAMINOPHEN ACETAMINOPHEN CROSCARMELLOSE SODIUM FD&C YELLOW NO. 6 ALUMINUM LAKE HYPROMELLOSE, UNSPECIFIED DT;C"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts"
+      ],
+      "active_ingredient": [
+        "Acetaminophen 500 mg Pseudoephedrine HCl 30 mg"
+      ],
+      "purpose": [
+        "Pain reliever/fever reducer Nasal decongestant"
+      ],
+      "indications_and_usage": [
+        "Uses ■ temporarily relieves these common cold/flu symptoms: ■ minor aches and pains ■ headache ■ sore throat ■ nasal congestion ■ sinus congestion and pressure ■ helps clear nasal passages ■ promotes nasal and sinus drainage ■ temporarily reduces fever"
+      ],
+      "warnings": [
+        "Warnings Warnings Liver warning This product contains acetaminophen. Severe liver damage may occur if you take ■ more than 4,000 mg of acetaminophen in 24 hours ■ with other drugs containing acetaminophen ■ 3 or more alcoholic drinks every day while using this product Allergy alert acetaminophen may cause severe skin reactions. Symptoms may include: ■ skin reddening ■ blisters ■ rash If a skin reaction occurs, stop use and seek medical help right away. Sore throat warning If sore throat is severe, persists for more than 2 days, is accompanied or followed by fever, headache, rash, nausea, or vomiting, consult a doctor promptly. Do not use ■ with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. ■ if you are now taking a prescription monoamine oxidase inhibitor (MAOI) (certain drugs for depression, psychiatric or emotional conditions, or Parkinson’s disease), or for 2 weeks after stopping the MAOI drug. If you do not know if your prescription drug contains an MAOI, ask a doctor or pharmacist before taking this product. ■ if you have ever had an allergic reaction to this product or any of its ingredients Ask a doctor before use if you have ■ liver disease ■ heart disease ■ high blood pressure ■ thyroid disease ■ diabetes ■ trouble urinating due to an enlarged prostate gland Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin When using this product do not exceed recommended dose Stop use and ask a doctor if ■ nervousness, dizziness, or sleeplessness occur ■ pain or nasal congestion gets worse or lasts more than 7 days ■ fever gets worse or lasts more than 3 days ■ redness or swelling is present ■ new symptoms occur These could be signs of a serious condition. If pregnant or breast-feeding , ask a health professional before use. Keep out of reach of children. Overdose warning In case of overdose, get medical help or contact a Poison Control Center right away. (1-800-222-1222) Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+      ],
+      "do_not_use": [
+        "Do not use ■ with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. ■ if you are now taking a prescription monoamine oxidase inhibitor (MAOI) (certain drugs for depression, psychiatric or emotional conditions, or Parkinson’s disease), or for 2 weeks after stopping the MAOI drug. If you do not know if your prescription drug contains an MAOI, ask a doctor or pharmacist before taking this product. ■ if you have ever had an allergic reaction to this product or any of its ingredients"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have ■ liver disease ■ heart disease ■ high blood pressure ■ thyroid disease ■ diabetes ■ trouble urinating due to an enlarged prostate gland"
+      ],
+      "ask_doctor_or_pharmacist": [
+        "Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin"
+      ],
+      "when_using": [
+        "When using this product do not exceed recommended dose"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if ■ nervousness, dizziness, or sleeplessness occur ■ pain or nasal congestion gets worse or lasts more than 7 days ■ fever gets worse or lasts more than 3 days ■ redness or swelling is present ■ new symptoms occur These could be signs of a serious condition."
+      ],
+      "pregnancy_or_breast_feeding": [
+        "If pregnant or breast-feeding , ask a health professional before use."
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children."
+      ],
+      "dosage_and_administration": [
+        "Directions ■ do not take more than directed (see overdose warning) adults and children 12 years and over ■ take 2 caplets every 6 hours while symptoms last ■ do not take more than 6 caplets in 24 hours, unless directed by a doctor ■ do not use for more than 10 days unless directed by a doctor children under 12 years ask a doctor"
+      ],
+      "dosage_and_administration_table": [
+        "<table border=\"0\"><tbody><tr><td>adults and children   12 years and over </td><td>&#x25A0; take 2 caplets every 6 hours while symptoms last   &#x25A0; do not take more than 6 caplets in 24 hours, unless   directed by a doctor   &#x25A0; do not use for more than 10 days unless directed   by a doctor </td></tr><tr><td>children under 12 years</td><td>ask a doctor</td></tr></tbody></table>"
+      ],
+      "storage_and_handling": [
+        "Other information ■ store between 20 - 25°C (68 - 77°F) ■ do not use if blister unit is torn or broken"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients candelilla wax, croscarmellose sodium, crospovidone, FD&C yellow no. 6 aluminum lake, hypromellose, microcrystalline cellulose, polyethylene glycol, povidone, pregelatinized starch, titanium dioxide, zinc stearate"
+      ],
+      "questions": [
+        "Questions or comments? call 1-888-217-2117 (toll-free) or 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL NEW NDC 50580-659-10 SUDAFED ® SINUS CONGESTION + COLD SEVERE Acetaminophen, Pseudoephedrine HCI, Pain Reliever/Fever Reducer, Nasal Decongestant • SINUS PRESSURE + CONGESTION • FEVER • HEAD + BODY ACHES actual size NON-DROWSY 10 TABLETS sudafed-1.jpg"
+      ],
+      "set_id": "537e1a0d-820d-c3f7-e063-6294a90a56ea",
+      "id": "537e1a0d-820e-c3f7-e063-6294a90a56ea",
+      "effective_time": "20260610",
+      "version": "1",
+      "openfda": {
+        "application_number": [
+          "M012"
+        ],
+        "brand_name": [
+          "Sudafed Sinus Congestion Plus Cold Severe Day"
+        ],
+        "generic_name": [
+          "ACETAMINOPHEN, PSEUDOEPHEDRINE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "50580-659"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "PSEUDOEPHEDRINE HYDROCHLORIDE",
+          "ACETAMINOPHEN"
+        ],
+        "rxcui": [
+          "1090743"
+        ],
+        "spl_id": [
+          "537e1a0d-820e-c3f7-e063-6294a90a56ea"
+        ],
+        "spl_set_id": [
+          "537e1a0d-820d-c3f7-e063-6294a90a56ea"
+        ],
+        "package_ndc": [
+          "50580-659-10"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300450114105"
+        ],
+        "unii": [
+          "6V9V2RYJ8N",
+          "362O9ITL9D"
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

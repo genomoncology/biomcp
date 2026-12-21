@@ -1,0 +1,172 @@
+{
+  "feature": "query-validation",
+  "live_check": "local-only validation; no source requests",
+  "story": "Unclassified getter input failures retain command help rather than inventing a search.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "trial",
+        "lung cancer"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "input",
+        "/error/message": "value not accepted: give error.option a value valid_values accepts",
+        "/error/valid_values": [
+          "1–20 NCT IDs in caller order."
+        ],
+        "/next/*/args": {
+          "includes": [
+            "help",
+            "get",
+            "trial"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "article",
+        "lung cancer"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "input",
+        "/next/*/args": {
+          "includes": [
+            "help",
+            "get",
+            "article"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600bogus"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "input",
+        "/next/*/args": {
+          "includes": [
+            "help",
+            "get",
+            "variant"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "--",
+        "--help"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--help",
+        "/error/message": "A record ID cannot start with a dash. Supply a record ID and use help to check the options.",
+        "/next/*/args": {
+          "includes": [
+            "help",
+            "get",
+            "variant"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT02563002",
+        "--offset",
+        "1"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/next/*/args": {
+          "includes": [
+            "help",
+            "get",
+            "trial"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "author",
+        "123"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/next/*/args": {
+          "includes": [
+            "help",
+            "get",
+            "author"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "article",
+        "secret-input",
+        "indexing"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/next/*/args": {
+          "includes": [
+            "help",
+            "get",
+            "article"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT00000000"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/next/*/args": {
+          "includes": [
+            "help",
+            "get",
+            "trial"
+          ]
+        }
+      }
+    }
+  ]
+}

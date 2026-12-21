@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=F5%5Bgene%5D%20AND%20%22R506Q%22%5BVRNM%5D&retmode=json&retmax=50&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796780729,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 274,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"1","retmax":"1","retstart":"0","idlist":["642"],"translationset":[],"translationstack":[{"term":"F5[gene]","field":"gene","count":"1531","explode":"N"},{"term":"\"R506Q\"[VRNM]","field":"VRNM","count":"118","explode":"N"},"AND"],"querytranslation":"F5[gene] AND \"R506Q\"[VRNM]"}}
+      }
+    }
+  ]
+}

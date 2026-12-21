@@ -1,0 +1,60 @@
+{
+  "verified": "tests/replies/drug/label-reference-drug provenance.json records the live openFDA and Drugs@FDA replies of 2026-12-08 (job j58425) and their body hashes; the Purple Book reference designations come from the bundled October 2026 snapshot. After 1420 matched bupropion hydrobromide labels, the reference lookup for the wider set of applications was recorded live on 2026-12-08 (job j59030) and added to the same provenance file.",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "A generic name with many labels narrows them to the Reference Listed Drugs Drugs@FDA marks, and never picks between different reference products by date: bupropion matches four, WELLBUTRIN SR, WELLBUTRIN XL, Aplenzin (bupropion hydrobromide, matched since 1420 by its salt) and Forfivo XL, and divalproex sodium matches three, Depakote, Depakote Sprinkles and Depakote ER, so each reply is partial, lists the products with application, route and set ID, opens the first by application number as one of several and offers the others. `get drug Depakote` opens the same Depakote label, complete.",
+  "replay": "drug/label-reference-drug",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "bupropion",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/result/identity/id": "cbc8c074-f080-4489-a5ae-207b5fadeba3",
+        "/result/identity/name_resolution/reason": "chose WELLBUTRIN SR (cbc8c074-f080-4489-a5ae-207b5fadeba3) of 243 labels: 243 carry the asked name as their own brand or generic name; 4 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; the name matches 4 FDA reference products: WELLBUTRIN SR (NDA020358, ORAL, set cbc8c074-f080-4489-a5ae-207b5fadeba3); WELLBUTRIN XL (NDA021515, ORAL, set a435da9d-f6e8-4ddc-897d-8cd2bf777b21); Aplenzin (NDA022108, ORAL, set 6494d2d9-0ce4-4126-b1c7-49684395942b); Forfivo XL (NDA022497, ORAL, set 80b01182-dc94-4990-8ebb-55c306d7e536); the first by application number is shown, as one of several"
+      },
+      "max_bytes": 4600
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "divalproex sodium",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/result/identity/id": "08a65cf4-7749-4ceb-6895-8f4805e2b01f",
+        "/result/identity/name_resolution/reason": "chose Depakote (08a65cf4-7749-4ceb-6895-8f4805e2b01f) of 136 labels: 136 carry the asked name as their own brand or generic name; 3 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; the name matches 3 FDA reference products: Depakote (NDA018723, ORAL, set 08a65cf4-7749-4ceb-6895-8f4805e2b01f); Depakote Sprinkles (NDA019680, ORAL, set 4619aff4-0f80-444f-858d-42e4137aa809); Depakote ER (NDA021168, ORAL, set 0dc024ce-efc8-4690-7cb5-639c728fccac); the first by application number is shown, as one of several"
+      },
+      "max_bytes": 8900
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Depakote",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "08a65cf4-7749-4ceb-6895-8f4805e2b01f"
+      },
+      "max_bytes": 7600
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "nct_id": "NCT02987543",
+  "title": "Study of Olaparib (Lynparza\u2122) Versus Enzalutamide or Abiraterone Acetate in Men With Metastatic Castration-Resistant Prostate Cancer (PROfound Study)",
+  "status": "COMPLETED",
+  "phases": [
+    "PHASE3"
+  ],
+  "study_type": "INTERVENTIONAL",
+  "conditions": [
+    "Metastatic Castration-resistant Prostate Cancer"
+  ],
+  "interventions": [
+    "olaparib",
+    "enzalutamide",
+    "abiraterone acetate",
+    "abiraterone acetate",
+    "enzalutamide"
+  ],
+  "sponsor": "AstraZeneca",
+  "start": {
+    "date": "2017-02-06",
+    "kind": "ACTUAL"
+  },
+  "primary_completion": {
+    "date": "2019-06-04",
+    "kind": "ACTUAL"
+  },
+  "completion": {
+    "date": "2023-02-15",
+    "kind": "ACTUAL"
+  },
+  "updated": "2023-10-06",
+  "brief_summary": "The purpose of this study is to evaluate the efficacy and safety of olaparib versus enzalutamide or abiraterone acetate in subjects with metastatic castration-resistant prostate cancer who have failed prior treatment with a new hormonal agent and have homologous recombination repair gene mutations.",
+  "url": "https://clinicaltrials.gov/study/NCT02987543",
+  "updated_kind": "ACTUAL",
+  "results_first_posted": "2020-10-12"
+}

@@ -1,0 +1,20 @@
+feature: article-semantic-sections
+story: Elided references are outside the Semantic Scholar reference graph.
+live_check: authored response based on the observed graph shape
+replay: article/edges/elided-references
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [article, references, 10.1038/nature05933, --source, semantic-scholar]
+    exit: 1
+    expect: &elided
+      /status: absent
+      /sources/0/source: semantic-scholar
+      /sources/0/state: skipped
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/0/message: Semantic Scholar's reference graph covers papers whose references it can expose. The source did not make this paper's references available.
+  - mcp_call:
+      name: article
+      arguments:
+        action: references
+        references: {pmid: 10.1038/nature05933, source: semantic-scholar}
+    expect: *elided

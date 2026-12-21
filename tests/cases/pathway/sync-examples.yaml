@@ -1,0 +1,41 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "pathway-wikipathways",
+  "story": "Two published sync examples replace the synthetic metadata pair through CLI and MCP. An exact non-human ID has no route in the human catalog.",
+  "replay": "pathway/examples-sync",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "wikipathways"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/search/total_rows": 13,
+        "/result/get/human_rows": 12
+      },
+      "max_bytes": 676
+    },
+    {
+      "run": [
+        "sync",
+        "wikipathways",
+        "--fresh"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/search/total_rows": 13,
+        "/result/get/human_rows": 12
+      },
+      "max_bytes": 676
+    },
+    {
+      "run": ["get", "pathway", "WP13"],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/notices/*/message": {"includes": "BioMCP has no route for non-human WikiPathways records."}
+      }
+    }
+  ]
+}

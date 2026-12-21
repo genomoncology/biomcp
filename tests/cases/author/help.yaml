@@ -1,0 +1,54 @@
+{
+  "feature": "author-search",
+  "live_check": "synthetic control",
+  "steps": [
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "query",
+            "--source",
+            "--limit",
+            "--offset",
+            "--pool"
+          ]
+        },
+        "/result/commands/0/description": "Search research paper authors. Sources: pubmed, semantic-scholar.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.\nFields: affiliations, counts, id, name. Choose some with --fields a,b or a dotted path a.b (typed: fields list); always kept: id.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 1836,
+      "run": [
+        "help",
+        "search",
+        "author"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "ids"
+          ]
+        },
+        "/result/commands/0/description": "Get research author details. Sources: orcid, semantic-scholar.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 581,
+      "run": [
+        "help",
+        "get",
+        "author"
+      ]
+    }
+  ],
+  "story": "Author help describes exact provider identity and unavailable topic rank",
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

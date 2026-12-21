@@ -1,0 +1,1678 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22valproic%20acid%22%20OR%20openfda.generic_name%3A%22valproic%20acid%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796742708,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 1309,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 23
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20261123",
+              "id": "60f37b6a-09ae-436a-e063-6394a90ad10a",
+              "openfda": {
+                "application_number": [
+                  "ANDA073484"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "ATLANTIC BIOLOGICALS CORP."
+                ],
+                "product_ndc": [
+                  "17856-0152"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "60f37b6a-09ae-436a-e063-6394a90ad10a"
+                ],
+                "spl_set_id": [
+                  "453444b6-1f50-49de-ab3c-1e429c83bffa"
+                ],
+                "package_ndc": [
+                  "17856-0152-1",
+                  "17856-0152-9"
+                ],
+                "original_packager_product_ndc": [
+                  "69452-150"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "453444b6-1f50-49de-ab3c-1e429c83bffa",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid VALPROIC ACID VALPROIC ACID CORN OIL GELATIN GLYCERIN WATER TITANIUM DIOXIDE FD&C BLUE NO. 1 oblong PA2120"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid Capsules are indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic Acid Capsules are indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic Acid Capsules are indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 ) ] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20260921",
+              "id": "5c021a3b-84b2-1581-e063-6394a90a5a58",
+              "openfda": {
+                "application_number": [
+                  "ANDA073484"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-0079"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "5c021a3b-84b2-1581-e063-6394a90a5a58"
+                ],
+                "spl_set_id": [
+                  "ec41025a-ed7d-48c8-9005-08e3a9417f30"
+                ],
+                "package_ndc": [
+                  "70518-0079-0",
+                  "70518-0079-2",
+                  "70518-0079-1",
+                  "70518-0079-3"
+                ],
+                "original_packager_product_ndc": [
+                  "69452-150"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "ec41025a-ed7d-48c8-9005-08e3a9417f30",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid VALPROIC ACID VALPROIC ACID CORN OIL GELATIN GLYCERIN WATER TITANIUM DIOXIDE FD&C BLUE NO. 1 FERROSOFERRIC OXIDE HYPROMELLOSE, UNSPECIFIED PROPYLENE GLYCOL SODIUM LAURYL SULFATE SHELLAC oblong PA2120"
+              ],
+              "version": "22",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid Capsules are indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic Acid Capsules are indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic Acid Capsules are indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 ) ] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20260903",
+              "id": "5a97f7d4-db88-0f9e-e063-6294a90ae3f2",
+              "openfda": {
+                "application_number": [
+                  "ANDA073178"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-4298"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "5a97f7d4-db88-0f9e-e063-6294a90ae3f2"
+                ],
+                "spl_set_id": [
+                  "1edd220d-d151-4177-9a29-9fee36489fb7"
+                ],
+                "package_ndc": [
+                  "70518-4298-1",
+                  "70518-4298-0",
+                  "70518-4298-3",
+                  "70518-4298-2",
+                  "70518-4298-5",
+                  "70518-4298-4"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-266"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "1edd220d-d151-4177-9a29-9fee36489fb7",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid VALPROIC ACID VALPROIC ACID SORBITOL SOLUTION PROPYLPARABEN METHYLPARABEN FD&C RED NO. 40 GLYCERIN SUCROSE SODIUM HYDROXIDE PROPYLENE GLYCOL ALCOHOL clear sour"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid oral solution is indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic acid oral solution is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid oral solution is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20260901",
+              "id": "e9182abd-fab9-4ff4-b577-510d9a4d3b37",
+              "openfda": {
+                "application_number": [
+                  "ANDA073229"
+                ],
+                "brand_name": [
+                  "Valproic"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Actavis Pharma, Inc."
+                ],
+                "product_ndc": [
+                  "0591-4012"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "e9182abd-fab9-4ff4-b577-510d9a4d3b37"
+                ],
+                "spl_set_id": [
+                  "cef3e335-5891-412f-89c4-79fcd2f145b7"
+                ],
+                "package_ndc": [
+                  "0591-4012-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "cef3e335-5891-412f-89c4-79fcd2f145b7",
+              "spl_product_data_elements": [
+                "Valproic Valproic Acid VALPROIC ACID VALPROIC ACID PEANUT OIL GLYCERIN GELATIN TITANIUM DIOXIDE off-white VALPROIC;250"
+              ],
+              "version": "21",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid is an anti-epileptic drug indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic Acid is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic Acid is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopment disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )]."
+              ]
+            },
+            {
+              "effective_time": "20260804",
+              "id": "5839101e-6dae-a58d-e063-6294a90a7b7a",
+              "openfda": {
+                "application_number": [
+                  "ANDA075379"
+                ],
+                "brand_name": [
+                  "VALPROIC ACID"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "American Health Packaging"
+                ],
+                "product_ndc": [
+                  "60687-942",
+                  "60687-953"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "5839101e-6dae-a58d-e063-6294a90a7b7a"
+                ],
+                "spl_set_id": [
+                  "4b619f73-44e5-4a99-b425-a96cb2228c87"
+                ],
+                "package_ndc": [
+                  "60687-942-40",
+                  "60687-942-46",
+                  "60687-942-77",
+                  "60687-942-17",
+                  "60687-953-42",
+                  "60687-953-48",
+                  "60687-953-56"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "4b619f73-44e5-4a99-b425-a96cb2228c87",
+              "spl_product_data_elements": [
+                "VALPROIC ACID VALPROIC ACID VALPROIC ACID VALPROIC ACID FD&C RED NO. 40 METHYLPARABEN GLYCERIN SODIUM HYDROXIDE SORBITOL SUCROSE ANHYDROUS CITRIC ACID WATER VALPROIC ACID VALPROIC ACID VALPROIC ACID VALPROIC ACID FD&C RED NO. 40 METHYLPARABEN GLYCERIN SODIUM HYDROXIDE SORBITOL SUCROSE ANHYDROUS CITRIC ACID WATER"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid is indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures (1) 1.1 Epilepsy Valproic acid is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions (5.1) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions (5.2 , 5.3 , 5.4) , Use in Specific Populations (8.1) , and Patient Counseling Information (17) ] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications (4) ]."
+              ]
+            },
+            {
+              "effective_time": "20260630",
+              "id": "5a7dde41-0431-4046-b723-63efacc829cc",
+              "openfda": {
+                "application_number": [
+                  "ANDA075379"
+                ],
+                "brand_name": [
+                  "VALPROIC ACID"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "PAI Holdings, LLC dba PAI Pharma"
+                ],
+                "product_ndc": [
+                  "0121-0675",
+                  "0121-4675",
+                  "0121-1350"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "5a7dde41-0431-4046-b723-63efacc829cc"
+                ],
+                "spl_set_id": [
+                  "7d5cb52e-37dd-4dfa-a6f4-09f9548846c6"
+                ],
+                "package_ndc": [
+                  "0121-0675-16",
+                  "0121-0675-85",
+                  "0121-4675-05",
+                  "0121-4675-40",
+                  "0121-4675-00",
+                  "0121-1350-10",
+                  "0121-1350-00"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0301210675850"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "7d5cb52e-37dd-4dfa-a6f4-09f9548846c6",
+              "spl_product_data_elements": [
+                "VALPROIC ACID VALPROIC ACID VALPROIC ACID VALPROIC ACID FD&C RED NO. 40 METHYLPARABEN GLYCERIN SODIUM HYDROXIDE SORBITOL SUCROSE ANHYDROUS CITRIC ACID WATER VALPROIC ACID VALPROIC ACID VALPROIC ACID VALPROIC ACID FD&C RED NO. 40 METHYLPARABEN GLYCERIN SODIUM HYDROXIDE SORBITOL SUCROSE ANHYDROUS CITRIC ACID WATER VALPROIC ACID VALPROIC ACID VALPROIC ACID VALPROIC ACID FD&C RED NO. 40 METHYLPARABEN GLYCERIN SODIUM HYDROXIDE SORBITOL SUCROSE ANHYDROUS CITRIC ACID WATER"
+              ],
+              "version": "23",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid is indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic acid is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient CounselingInformation ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )]."
+              ]
+            },
+            {
+              "effective_time": "20260529",
+              "id": "52f70fdc-addc-66e3-e063-6394a90a1773",
+              "openfda": {
+                "application_number": [
+                  "ANDA073484"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Bionpharma Inc."
+                ],
+                "product_ndc": [
+                  "69452-150"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "52f70fdc-addc-66e3-e063-6394a90a1773"
+                ],
+                "spl_set_id": [
+                  "ceb52870-76d0-4108-a1d4-ba7096fbacdd"
+                ],
+                "package_ndc": [
+                  "69452-150-20"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0369452150207"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "ceb52870-76d0-4108-a1d4-ba7096fbacdd",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid CORN OIL GELATIN GLYCERIN WATER TITANIUM DIOXIDE FD&C BLUE NO. 1 FERROSOFERRIC OXIDE HYPROMELLOSE, UNSPECIFIED PROPYLENE GLYCOL SODIUM LAURYL SULFATE SHELLAC VALPROIC ACID VALPROIC ACID oblong PA2120"
+              ],
+              "version": "13",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid Capsules are indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic Acid Capsules are indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic Acid Capsules are indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 ) ] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20260427",
+              "id": "5071bcb9-2d2f-24e3-e063-6294a90a8e56",
+              "openfda": {
+                "application_number": [
+                  "ANDA075782"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Chartwell RX, LLC"
+                ],
+                "product_ndc": [
+                  "62135-196",
+                  "62135-874"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "5071bcb9-2d2f-24e3-e063-6294a90a8e56"
+                ],
+                "spl_set_id": [
+                  "8051ad62-3b6e-461e-8090-60f5c0a904f4"
+                ],
+                "package_ndc": [
+                  "62135-196-47",
+                  "62135-196-45",
+                  "62135-196-24",
+                  "62135-874-59",
+                  "62135-874-24"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0362135196479"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "8051ad62-3b6e-461e-8090-60f5c0a904f4",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid GLYCERIN METHYLPARABEN PROPYLPARABEN SODIUM HYDROXIDE SORBITOL SUCROSE WATER FD&C RED NO. 40 VALPROIC ACID VALPROIC ACID clear pinkish-red Valproic Acid Valproic Acid GLYCERIN METHYLPARABEN PROPYLPARABEN SODIUM HYDROXIDE SORBITOL SUCROSE WATER FD&C RED NO. 40 VALPROIC ACID VALPROIC ACID clear pinkish-red"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid oral solution is indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic acid oral solution is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid oral solution is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [ see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 ) ]. For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20260402",
+              "id": "4459a233-1fe1-41dc-e063-6394a90a5ab4",
+              "openfda": {
+                "application_number": [
+                  "ANDA070868"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Xttrium Laboratories Inc."
+                ],
+                "product_ndc": [
+                  "0116-4021"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "4459a233-1fe1-41dc-e063-6394a90a5ab4"
+                ],
+                "spl_set_id": [
+                  "3b124a29-30bd-d30e-e063-6294a90ac4ca"
+                ],
+                "package_ndc": [
+                  "0116-4021-05",
+                  "0116-4021-40",
+                  "0116-4021-41",
+                  "0116-4021-10",
+                  "0116-4021-11",
+                  "0116-4021-16"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "3b124a29-30bd-d30e-e063-6294a90ac4ca",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid PRUNUS SEROTINA (WILD CHERRY) BARK GLYCERIN PROPYLENE GLYCOL WATER FD&C RED NO. 40 SODIUM BENZOATE POTASSIUM PHOSPHATE, DIBASIC CORN SYRUP METHYLPARABEN SODIUM HYDROXIDE HYDROCHLORIC ACID SUCROSE VALPROIC ACID VALPROIC ACID ALCOHOL CHERRY Red (Clear)"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE 1.1 Epilepsy Valproic acid is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20260331",
+              "id": "36e8a44c-2c80-4c44-8cad-9ea6de9807c3",
+              "openfda": {
+                "application_number": [
+                  "ANDA073178"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "ANI Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "62559-266"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "36e8a44c-2c80-4c44-8cad-9ea6de9807c3"
+                ],
+                "spl_set_id": [
+                  "2314af65-b928-42a9-91eb-6372909ab4f5"
+                ],
+                "package_ndc": [
+                  "62559-266-16"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0362559266161"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "2314af65-b928-42a9-91eb-6372909ab4f5",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid VALPROIC ACID VALPROIC ACID SORBITOL SOLUTION PROPYLPARABEN METHYLPARABEN FD&C RED NO. 40 GLYCERIN SUCROSE SODIUM HYDROXIDE PROPYLENE GLYCOL ALCOHOL clear sour"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid oral solution is indicated for: \u2022 Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic acid oral solution is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid oral solution is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20251119",
+              "id": "43f6119e-621e-ca3f-e063-6394a90a562e",
+              "openfda": {
+                "application_number": [
+                  "ANDA075782"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Chartwell Governmental & Specialty RX, LLC."
+                ],
+                "product_ndc": [
+                  "68999-196",
+                  "68999-874"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "43f6119e-621e-ca3f-e063-6394a90a562e"
+                ],
+                "spl_set_id": [
+                  "5d19f389-7180-4e01-845f-519b7ea60ba0"
+                ],
+                "package_ndc": [
+                  "68999-196-45",
+                  "68999-196-24",
+                  "68999-874-59",
+                  "68999-874-24"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "5d19f389-7180-4e01-845f-519b7ea60ba0",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid GLYCERIN METHYLPARABEN PROPYLPARABEN SODIUM HYDROXIDE SORBITOL SUCROSE WATER FD&C RED NO. 40 VALPROIC ACID VALPROIC ACID clear pinkish-red Valproic Acid Valproic Acid GLYCERIN METHYLPARABEN PROPYLPARABEN SODIUM HYDROXIDE SORBITOL SUCROSE WATER FD&C RED NO. 40 VALPROIC ACID VALPROIC ACID clear pinkish-red"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid Oral Solution is indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic Acid Oral Solution is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid oral solution is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [ see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 ) ]. For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20251031",
+              "id": "3aea592e-0fb0-4853-83d1-41b2d13c5302",
+              "openfda": {
+                "application_number": [
+                  "ANDA075379"
+                ],
+                "brand_name": [
+                  "VALPROIC ACID"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Major Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "0904-7620",
+                  "0904-7621"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "3aea592e-0fb0-4853-83d1-41b2d13c5302"
+                ],
+                "spl_set_id": [
+                  "a33f7657-ad0f-43e9-ba48-024746e6d08e"
+                ],
+                "package_ndc": [
+                  "0904-7620-41",
+                  "0904-7620-94",
+                  "0904-7620-70",
+                  "0904-7621-66",
+                  "0904-7621-72"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0309047621668",
+                  "0309047620418"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "a33f7657-ad0f-43e9-ba48-024746e6d08e",
+              "spl_product_data_elements": [
+                "VALPROIC ACID VALPROIC ACID VALPROIC ACID VALPROIC ACID FD&C RED NO. 40 METHYLPARABEN GLYCERIN SODIUM HYDROXIDE SORBITOL SUCROSE ANHYDROUS CITRIC ACID WATER VALPROIC ACID VALPROIC ACID VALPROIC ACID VALPROIC ACID FD&C RED NO. 40 METHYLPARABEN GLYCERIN SODIUM HYDROXIDE SORBITOL SUCROSE ANHYDROUS CITRIC ACID WATER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid is indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic acid is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient CounselingInformation ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )]."
+              ]
+            },
+            {
+              "effective_time": "20250717",
+              "id": "3a214bf4-ea91-0892-e063-6394a90a9a9d",
+              "openfda": {
+                "application_number": [
+                  "ANDA073178"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Kesin Pharma Corporation"
+                ],
+                "product_ndc": [
+                  "81033-266"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "3a214bf4-ea91-0892-e063-6394a90a9a9d"
+                ],
+                "spl_set_id": [
+                  "3a2155d0-e79d-3e11-e063-6294a90a4aae"
+                ],
+                "package_ndc": [
+                  "81033-266-05",
+                  "81033-266-50",
+                  "81033-266-10",
+                  "81033-266-52"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-266"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "3a2155d0-e79d-3e11-e063-6294a90a4aae",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid WATER SORBITOL SOLUTION PROPYLPARABEN METHYLPARABEN FD&C RED NO. 40 GLYCERIN SUCROSE SODIUM HYDROXIDE ALCOHOL VALPROIC ACID VALPROIC ACID SOUR CHERRY clear sour"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE 1.1 Epilepsy Valproic acid oral solution is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid oral solution is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions (5.1) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions (5.2, 5.3, 5.4), Use in Specific Populations (8.1), and Patient Counseling Information (17)]. For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications (4)]. Valproic acid oral solution is indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250709",
+              "id": "39829040-e2d4-f4ca-e063-6394a90ace84",
+              "openfda": {
+                "application_number": [
+                  "ANDA073229"
+                ],
+                "brand_name": [
+                  "valproic acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Upsher-Smith Laboratories, LLC"
+                ],
+                "product_ndc": [
+                  "0832-0310"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "39829040-e2d4-f4ca-e063-6394a90ace84"
+                ],
+                "spl_set_id": [
+                  "7d4df6ad-3d53-4664-9200-749487bf3689"
+                ],
+                "package_ndc": [
+                  "0832-0310-11"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "7d4df6ad-3d53-4664-9200-749487bf3689",
+              "spl_product_data_elements": [
+                "valproic acid valproic acid GELATIN, UNSPECIFIED GLYCERIN PEANUT OIL TITANIUM DIOXIDE VALPROIC ACID VALPROIC ACID off-White US;250"
+              ],
+              "version": "13",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid capsules are indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic acid capsules are indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid capsules are indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions (5.1) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions (5.2 , 5.3 , 5.4) , Use in Specific Populations (8.1) , and Patient Counseling Information (17) ] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications (4) ] ."
+              ]
+            },
+            {
+              "effective_time": "20250604",
+              "id": "1c3c29dc-91bf-4a3a-8b8b-b43ad586e66b",
+              "openfda": {
+                "application_number": [
+                  "ANDA073484"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "NCS HealthCare of KY, LLC dba Vangard Labs"
+                ],
+                "product_ndc": [
+                  "0615-8205"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "1c3c29dc-91bf-4a3a-8b8b-b43ad586e66b"
+                ],
+                "spl_set_id": [
+                  "8785a152-3010-4370-aaf5-11315a1a56e1"
+                ],
+                "package_ndc": [
+                  "0615-8205-39"
+                ],
+                "original_packager_product_ndc": [
+                  "69452-150"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "8785a152-3010-4370-aaf5-11315a1a56e1",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid VALPROIC ACID VALPROIC ACID CORN OIL GELATIN GLYCERIN WATER TITANIUM DIOXIDE FD&C BLUE NO. 1 PA2120 oblong"
+              ],
+              "version": "10",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid Capsules are indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic Acid Capsules are indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic Acid Capsules are indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 ) ] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20250523",
+              "id": "35d13593-172f-3a08-e063-6294a90a72fe",
+              "openfda": {
+                "application_number": [
+                  "ANDA073229"
+                ],
+                "brand_name": [
+                  "Valproic"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Aphena Pharma Solutions - Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "71610-906"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "35d13593-172f-3a08-e063-6294a90a72fe"
+                ],
+                "spl_set_id": [
+                  "34a0d45a-4388-7d8b-e063-6394a90a6c3f"
+                ],
+                "package_ndc": [
+                  "71610-906-30",
+                  "71610-906-53",
+                  "71610-906-60",
+                  "71610-906-80",
+                  "71610-906-70",
+                  "71610-906-90"
+                ],
+                "original_packager_product_ndc": [
+                  "0591-4012"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "34a0d45a-4388-7d8b-e063-6394a90a6c3f",
+              "spl_product_data_elements": [
+                "Valproic Valproic Acid PEANUT OIL GLYCERIN GELATIN TITANIUM DIOXIDE VALPROIC ACID VALPROIC ACID off-white VALPROIC;250"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid is an anti-epileptic drug indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic Acid is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic Acid is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precaution ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopment disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )]."
+              ]
+            },
+            {
+              "effective_time": "20250124",
+              "id": "fee430e4-2cf7-4384-a11a-3e5ea5bac5c1",
+              "openfda": {
+                "application_number": [
+                  "ANDA073484"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-2454"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "fee430e4-2cf7-4384-a11a-3e5ea5bac5c1"
+                ],
+                "spl_set_id": [
+                  "a9cef1ec-ba52-4849-8889-87898d6f4199"
+                ],
+                "package_ndc": [
+                  "63629-2454-1"
+                ],
+                "original_packager_product_ndc": [
+                  "69452-150"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "a9cef1ec-ba52-4849-8889-87898d6f4199",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid CORN OIL GELATIN, UNSPECIFIED GLYCERIN WATER TITANIUM DIOXIDE FD&C BLUE NO. 1 VALPROIC ACID VALPROIC ACID oblong PA2120 undefined undefined undefined"
+              ],
+              "version": "103",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid Capsules are indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic Acid Capsules are indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic Acid Capsules are indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 ) ] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20250120",
+              "id": "2c290b36-b0f4-2265-e063-6394a90af311",
+              "openfda": {
+                "application_number": [
+                  "ANDA073229"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Direct_Rx"
+                ],
+                "product_ndc": [
+                  "72189-010",
+                  "72189-267"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "2c290b36-b0f4-2265-e063-6394a90af311"
+                ],
+                "spl_set_id": [
+                  "8bdbacb1-b38a-3282-e053-2a95a90af022"
+                ],
+                "package_ndc": [
+                  "72189-010-30",
+                  "72189-267-30"
+                ],
+                "original_packager_product_ndc": [
+                  "0832-0310",
+                  "71930-057"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "8bdbacb1-b38a-3282-e053-2a95a90af022",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid PEANUT OIL VALPROIC ACID VALPROIC ACID TITANIUM DIOXIDE GELATIN, UNSPECIFIED GLYCERIN (off-white) US;250 VALPROIC ACID VALPROIC ACID POLYSORBATE 80 PROPYLPARABEN VALPROIC ACID VALPROIC ACID CORN OIL GELATIN GLYCERIN METHYLPARABEN TITANIUM DIOXIDE ST;1"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "These highlights do not include all the information needed to use VALPROIC ACID CAPSULES safely and effectively. See full prescribing information for VALPROIC ACID CAPSULES. VALPROIC ACID capsules for oral use Initial U.S. Approval: 1978 WARNING: LIFE THREATENING ADVERSE REACTIONS SEE FULL PRESCRIBING INFORMATION FOR COMPLETE BOXED WARNING. Hepatotoxicity, including fatalities, usually during the first 6 months of treatment. Children under the age of two years and patients with mitochondrial disorders are at higher risk. Monitor patients closely, and perform serum liver testing prior to therapy and at frequent intervals thereafter (5.1) Fetal Risk, particularly neural tube defects, other major malformations, and decreased IQ (5.2, 5.3, 5.4) Pancreatitis, including fatal hemorrhagic cases (5.5) INDICATIONS AND USAGE Valproic Acid Capsules are an anti-epileptic drug indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures (1) DOSAGE AND ADMINISTRATION Valproic acid capsules are intended for oral administration. (2.1) Simple and Complex Absence Seizures: Start at 10 to 15 mg/kg/day, increasing at 1 week intervals by 5 to 10 mg/kg/week until seizure control or limiting side effects (2.1) Safety of doses above 60 mg/kg/day is not established (2.1, 2.2) DOSAGE FORMS AND STRENGTHS Capsules: 250 mg valproic acid (3) CONTRAINDICATIONS Hepatic disease or significant hepatic dysfunction (4, 5.1) Known mitochondrial disorders caused by mutations in mitochondrial DNA polymerase \u03b3 (POLG) (4, 5.1) Suspected POLG-related disorder in children under two years of age (4, 5.1) Known hypersensitivity to the drug (4, 5.12) Urea cycle disorders (4, 5.6) WARNINGS AND PRECAUTIONS Hepatotoxicity; evaluate high risk populations and monitor serum liver tests (5.1) Birth defects and decreased IQ following in utero exposure; only use to treat pregnant women with epilepsy if other medications are unacceptable; should not be administered to a woman of childbearing potential unless essential (5.2, 5.3, 5.4) Pancreatitis; valproic acid capsules should ordinarily be discontinued (5.5) Suicidal behavior or ideation; Antiepileptic drugs, including valproic acid capsules, increase the risk of suicidal thoughts or behavior (5.7) Bleeding and other hematopoietic disorders; monitor platelet counts and coagulation tests (5.8) Hyperammonemia and hyperammonemic encephalopathy; measure ammonia level if unexplained lethargy and vomiting or changes in mental status and also with concomitant topiramate use; consider discontinuation of valproate therapy (5.6, 5.9, 5.10) Hypothermia; Hypothermia has been reported during valproate therapy with or without associated hyperammonemia. This adverse reaction can also occur in patients using concomitant topiramate (5.11) Drug Reaction with Eosinophilia and Systemic Symptoms (DRESS)/Multiorgan hypersensitivity reaction; discontinue valproic acid capsules (5.12) Somnolence in the elderly can occur. Valproic acid capsules dosage should be increased slowly and with regular monitoring for fluid and nutritional intake (5.14) ADVERSE REACTIONS Most common adverse reactions (reported >5%) are abdominal pain, alopecia, amblyopia/blurred vision, amnesia, anorexia, asthenia, ataxia, bronchitis, constipation, depression, diarrhea, diplopia, dizziness, dyspepsia, dyspnea, ecchymosis, emotional lability, fever, flu syndrome, headache, increased appetite, infection, insomnia, nausea, nervousness, nystagmus, peripheral edema, pharyngitis, rhinitis, somnolence, thinking abnormal, thrombocytopenia, tinnitus, tremor, vomiting, weight gain, weight loss. (6.1) The safety and tolerability of valproate in pediatric patients were shown to be comparable to those in adults (8.4). To report SUSPECTED ADVERSE REACTIONS, contact Upsher-Smith Laboratories, LLC at 1-855-899-9180 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch DRUG INTERACTIONS Hepatic enzyme-inducing drugs (e.g., phenytoin, carbamazepine, phenobarbital, primidone, rifampin) can increase valproate clearance, while enzyme inhibitors (e.g., felbamate) can decrease valproate clearance. Therefore increased monitoring of valproate and concomitant drug concentrations and dosage adjustment are indicated whenever enzyme-inducing or inhibiting drugs are introduced or withdrawn (7.1) Aspirin, carbapenem antibiotics, estrogen-containing hormonal contraceptives: Monitoring of valproate concentrations is recommended (7.1) Coadministration of valproate can affect the pharmacokinetics of other drugs (e.g. diazepam, ethosuximide, lamotrigine, phenytoin) by inhibiting their metabolism or protein binding displacement (7.2) Patients stabilized on rufinamide should begin valproate therapy at a low dose, and titrate to clinically effective dose (7.2) Dosage adjustment of amitriptyline/nortriptyline, propofol, warfarin, and zidovudine may be necessary if used concomitantly with valproic acid capsules (7.2) Topiramate: Hyperammonemia and encephalopathy (5.10, 7.3) USE IN SPECIFIC POPULATIONS Pregnancy: Valproic acid capsules can cause congenital malformations including neural tube defects and decreased IQ (5.2, 5.3, 8.1) Pediatric: Children under the age of two years are at considerably higher risk of fatal hepatotoxicity (5.1, 8.4) Geriatric: Reduce starting dose; increase dosage more slowly; monitor fluid and nutritional intake, and somnolence (5.14, 8.5) See 17 for PATIENT COUNSELING INFORMATION and Medication Guide. Revised: 4/2018"
+              ]
+            },
+            {
+              "effective_time": "20241004",
+              "id": "b150ac16-0468-489e-8305-80f6a6729f87",
+              "openfda": {
+                "application_number": [
+                  "ANDA075379"
+                ],
+                "brand_name": [
+                  "VALPROIC ACID"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2250"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "b150ac16-0468-489e-8305-80f6a6729f87"
+                ],
+                "spl_set_id": [
+                  "db53c5aa-d7a5-49ba-8227-c2d67ced23e2"
+                ],
+                "package_ndc": [
+                  "71335-2250-1"
+                ],
+                "original_packager_product_ndc": [
+                  "0121-0675"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "db53c5aa-d7a5-49ba-8227-c2d67ced23e2",
+              "spl_product_data_elements": [
+                "VALPROIC ACID VALPROIC ACID VALPROIC ACID VALPROIC ACID FD&C RED NO. 40 METHYLPARABEN GLYCERIN SODIUM HYDROXIDE SORBITOL SUCROSE ANHYDROUS CITRIC ACID WATER Chemical Structure Figure 1 Figure 2"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid is indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic acid is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions (5.1) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions (5.2 , 5.3 , 5.4) , Use in Specific Populations (8.1) , and Patient Counseling Information (17) ] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications (4) ]."
+              ]
+            },
+            {
+              "effective_time": "20240527",
+              "id": "1286acbf-3497-5aed-e063-6294a90af8be",
+              "openfda": {
+                "application_number": [
+                  "ANDA073178"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "NorthStar Rx LLC"
+                ],
+                "product_ndc": [
+                  "72603-253"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "1286acbf-3497-5aed-e063-6294a90af8be"
+                ],
+                "spl_set_id": [
+                  "1286ab49-fa34-488e-e063-6394a90ad582"
+                ],
+                "package_ndc": [
+                  "72603-253-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "1286ab49-fa34-488e-e063-6394a90ad582",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid SORBITOL SOLUTION PROPYLPARABEN METHYLPARABEN FD&C RED NO. 40 GLYCERIN SUCROSE SODIUM HYDROXIDE PROPYLENE GLYCOL ALCOHOL VALPROIC ACID VALPROIC ACID clear sour"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid oral solution is indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic acid oral solution is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid oral solution is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20240502",
+              "id": "a8e717fe-e79e-46f6-90da-8b8cfe78fae7",
+              "openfda": {
+                "application_number": [
+                  "ANDA090517"
+                ],
+                "brand_name": [
+                  "VALPROIC ACID"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "QUAGEN PHARMACEUTICALS LLC"
+                ],
+                "product_ndc": [
+                  "70752-202"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099687"
+                ],
+                "spl_id": [
+                  "a8e717fe-e79e-46f6-90da-8b8cfe78fae7"
+                ],
+                "spl_set_id": [
+                  "531c0fc7-5e80-49a5-a9d1-0916ec45d52c"
+                ],
+                "package_ndc": [
+                  "70752-202-12"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "531c0fc7-5e80-49a5-a9d1-0916ec45d52c",
+              "spl_product_data_elements": [
+                "VALPROIC ACID VALPROIC ACID VALPROIC ACID VALPROIC ACID FD&C RED NO. 40 GLYCERIN METHYLPARABEN SODIUM PROPYLPARABEN SODIUM NONCRYSTALLIZING SORBITOL SOLUTION WATER SORBITOL SUCROSE HYDROCHLORIC ACID SODIUM HYDROXIDE"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic acid oral solution is an anti-epileptic drug indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures (1) 1.1 Epilepsy Valproic acid oral solution is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid oral solution is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions (5.1) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be administered to a woman of childbearing potential unless the drug is essential to the management of her medical condition [see Warnings and Precautions (5.2, 5.3, 5.4) , Use in Specific Populations (8.1) , and Patient Counseling Information (17) ].",
+                "1.1 Epilepsy Valproic acid oral solution is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid oral solution is indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions (5.1) for statement regarding fatal hepatic dysfunction.",
+                "1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be administered to a woman of childbearing potential unless the drug is essential to the management of her medical condition [see Warnings and Precautions (5.2, 5.3, 5.4) , Use in Specific Populations (8.1) , and Patient Counseling Information (17) ]."
+              ]
+            },
+            {
+              "effective_time": "20171017",
+              "id": "1f5efbea-ccd0-4213-9324-769b0077144f",
+              "openfda": {
+                "application_number": [
+                  "ANDA073484"
+                ],
+                "brand_name": [
+                  "Valproic Acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Aphena Pharma Solutions - Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "43353-279"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "1f5efbea-ccd0-4213-9324-769b0077144f"
+                ],
+                "spl_set_id": [
+                  "3798f957-8b32-4ac0-8fd1-80283414c255"
+                ],
+                "package_ndc": [
+                  "43353-279-53",
+                  "43353-279-60",
+                  "43353-279-70",
+                  "43353-279-80",
+                  "43353-279-90",
+                  "43353-279-94"
+                ],
+                "original_packager_product_ndc": [
+                  "69452-150"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "3798f957-8b32-4ac0-8fd1-80283414c255",
+              "spl_product_data_elements": [
+                "Valproic Acid Valproic Acid Valproic Acid Valproic Acid Corn oil Gelatin GLYCERIN WATER TITANIUM DIOXIDE FD&C Blue No. 1 oblong PA2120"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid Capsules are an anti-epileptic drug indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic Acid Capsules are indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic Acid Capsules are indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precaution ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be administered to a woman of childbearing potential unless the drug is essential to the management of her medical condition [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 )] ."
+              ]
+            },
+            {
+              "effective_time": "20171017",
+              "id": "a83d04b7-84f7-4967-9721-a82a0fe8d83e",
+              "openfda": {
+                "application_number": [
+                  "ANDA073229"
+                ],
+                "brand_name": [
+                  "valproic acid"
+                ],
+                "generic_name": [
+                  "VALPROIC ACID"
+                ],
+                "manufacturer_name": [
+                  "Aphena Pharma Solutions - Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "43353-085"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VALPROIC ACID"
+                ],
+                "rxcui": [
+                  "1099681"
+                ],
+                "spl_id": [
+                  "a83d04b7-84f7-4967-9721-a82a0fe8d83e"
+                ],
+                "spl_set_id": [
+                  "3904177b-8a26-4356-9080-d2a2e3f468af"
+                ],
+                "package_ndc": [
+                  "43353-085-53",
+                  "43353-085-60",
+                  "43353-085-70",
+                  "43353-085-80",
+                  "43353-085-90",
+                  "43353-085-94"
+                ],
+                "original_packager_product_ndc": [
+                  "0832-0310"
+                ],
+                "nui": [
+                  "N0000175753",
+                  "N0000008486",
+                  "N0000175751"
+                ],
+                "pharm_class_epc": [
+                  "Anti-epileptic Agent [EPC]",
+                  "Mood Stabilizer [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Central Nervous System Disorganized Electrical Activity [PE]"
+                ],
+                "unii": [
+                  "614OI1Z5WI"
+                ]
+              },
+              "set_id": "3904177b-8a26-4356-9080-d2a2e3f468af",
+              "spl_product_data_elements": [
+                "valproic acid valproic acid valproic acid valproic acid gelatin glycerin peanut oil titanium dioxide off-White US;250"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproic Acid Capsules, USP are an anti-epileptic drug indicated for: Monotherapy and adjunctive therapy of complex partial seizures; sole and adjunctive therapy of simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproic acid capsules are indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproic acid capsules are indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types which include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precaution (5.1) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be administered to a woman of childbearing potential unless the drug is essential to the management of her medical condition [see Warnings and Precautions (5.2 , 5.3 , 5.4) , Use in Specific Populations (8.1) , and Patient Counseling Information (17) ]."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

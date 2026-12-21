@@ -1,0 +1,12 @@
+feature: disease-ols
+live_check: public replay
+story: OLS retrieves a record through its NCIt ontology route.
+verified: "NCIt CC BY 4.0. Selected the exact returned NCIT:C34807 term from the OLS reply recorded without a key on November 19 in disease/orphanet-id."
+replay: disease/orphanet-id
+steps:
+  - run: [get, disease, "NCIT:C34807", --source, ols, --ontology, ncit]
+    expect:
+      /status: complete
+      /sources/*/source: [ols]
+      /result/returned_id: "NCIT:C34807"
+      /result/concept/label: Marfan Syndrome

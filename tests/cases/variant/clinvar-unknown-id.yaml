@@ -1,0 +1,16 @@
+feature: variant-identity
+story: A ClinVar Variation ID that names no variation is absent whether or not the ClinVar section is asked for.
+live_check: public
+verified: BioMCP recorded ClinVar's empty archive reply for Variation ID 999999999.
+replay: variant/clinvar-unknown-id
+steps:
+  - run: [get, variant, "clinvar:999999999"]
+    exit: 1
+    expect:
+      /status: absent
+  - run: [get, variant, "clinvar:999999999", clinvar]
+    exit: 1
+    expect:
+      /status: absent
+      /result/resolution: absent
+      /result/candidates/0/sections/clinvar/state: empty

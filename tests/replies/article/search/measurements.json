@@ -1,0 +1,54 @@
+{
+  "akt1": {
+    "pages": 20,
+    "first_bytes": 4148,
+    "largest_bytes": 4780,
+    "measured_plus_15_percent": 5497
+  },
+  "egfr": {
+    "pages": 1,
+    "first_bytes": 4288,
+    "largest_bytes": 4288,
+    "measured_plus_15_percent": 4932
+  },
+  "notice": {
+    "pages": 1,
+    "first_bytes": 3689,
+    "largest_bytes": 3689,
+    "measured_plus_15_percent": 4243
+  },
+  "her2": {
+    "pages": 55,
+    "first_bytes": 5052,
+    "largest_bytes": 5604,
+    "measured_plus_15_percent": 6445,
+    "first_plus_15_percent": 5810
+  },
+  "sur1": {
+    "pages": 1,
+    "first_bytes": 526,
+    "largest_bytes": 526,
+    "measured_plus_15_percent": 605,
+    "first_plus_15_percent": 605
+  },
+  "akt1-gene": {
+    "pages": 1,
+    "first_bytes": 4349,
+    "largest_bytes": 4349,
+    "measured_plus_15_percent": 5002
+  },
+  "kras": {
+    "pages": 1,
+    "first_bytes": 4511,
+    "largest_bytes": 4511,
+    "measured_plus_15_percent": 5188,
+    "first_plus_15_percent": 5188
+  },
+  "hgnc-id": {
+    "pages": 1,
+    "first_bytes": 4150,
+    "largest_bytes": 4150,
+    "measured_plus_15_percent": 4773,
+    "first_plus_15_percent": 4773
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "feature": "variant-civic",
+  "live_check": "public",
+  "story": "Read native evidence and assertions by CIViC profile ID or exact name without an allele or required therapy. Disease, drug and evidence selectors apply before paging. The TMB High profile exposes submitted evidence, and both routes return the same accepted evidence status for the evidence they share.",
+  "verified": "CIViC CC0 https://civicdb.org/releases/licensing. Public keyless GraphQL responses recorded on 2026-11-27. MSI High is profile 5118; EID1940 belongs to the separate BRAF V600E AND MSI High profile. Status-specific assertion replays project the complete recorded non-rejected results.",
+  "replay": "variant/civic-profiles",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "MSI High",
+        "civic",
+        "--disease",
+        "Colorectal",
+        "--evidence-status",
+        "accepted",
+        "--evidence-significance",
+        "sensitivityresponse",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/membership": "profile",
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/feature_type": "factor",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID12561",
+        "/sources/*/source": [
+          "civic"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "5118",
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/ncit_id": "C36318",
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/total": 2,
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/next/input": "5118",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "EID12561"
+        ]
+      }
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID12562",
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/total": 2,
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "EID12562"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "5877",
+        "civic",
+        "--disease",
+        "Renal Wilms' Tumor",
+        "--evidence-status",
+        "submitted",
+        "--evidence-significance",
+        "poor_outcome",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/membership": "profile",
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/feature_type": "region",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID12836",
+        "/sources/*/source": [
+          "civic"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/iscn_name": "del(17p)",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/status": "SUBMITTED",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "EID12836"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "ETV6::NTRK3 Fusion",
+        "civic",
+        "--disease",
+        "Congenital Mesoblastic Nephroma",
+        "--evidence-status",
+        "accepted",
+        "--evidence-significance",
+        "positive",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/membership": "profile",
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/feature_type": "fusion",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID10841",
+        "/sources/*/source": [
+          "civic"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/assertion_page/total": 2,
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/2/record/id": "AID61",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "EID10841",
+          "EID11279",
+          "AID61",
+          "AID71"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "ETV6::NTRK3",
+        "civic"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/state": "data",
+        "/result/candidates/0/sections/civic/data/total": 0,
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": [
+          "get",
+          "variant",
+          "ETV6::NTRK3 Fusion",
+          "civic"
+        ],
+        "/next": {
+          "count": 3
+        },
+        "/sources/*/source": [
+          "civic"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CDKN2A Loss OR CDKN2A Mutation",
+        "civic",
+        "--disease",
+        "Biliary Tract Cancer",
+        "--drug",
+        "Palbociclib",
+        "--evidence-status",
+        "accepted",
+        "--evidence-significance",
+        "sensitivityresponse",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/membership": "profile",
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/feature_type": "gene",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID11654",
+        "/sources/*/source": [
+          "civic"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/members/*/feature_type": [
+          "gene",
+          "gene"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/total": 1,
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "EID11654"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CA397842035",
+        "civic",
+        "--disable-sources",
+        "myvariant"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/state": "empty",
+        "/result/candidates/0/sections/civic/record/id": "CA397842035",
+        "/status": "complete",
+        "/sources/0/state": "ok"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "TP53 R158G",
+        "civic"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/membership": "profile",
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/feature_type": "gene",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID10560",
+        "/sources/*/source": [
+          "civic"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "EID10560"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "TMB High",
+        "civic",
+        "--disease",
+        "Solid Tumor",
+        "--drug",
+        "Pembrolizumab",
+        "--evidence-status",
+        "submitted",
+        "--evidence-significance",
+        "sensitivityresponse",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/membership": "profile",
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/feature_type": "factor",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID12082",
+        "/sources/*/source": [
+          "civic"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/ncit_id": "C150128",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/status": "SUBMITTED",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/1/status": "SUBMITTED",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/1/record/id": "EID12086",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "EID12082",
+          "EID12086",
+          "AID134"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "TMB High",
+        "civic",
+        "--disease",
+        "Solid Tumor",
+        "--drug",
+        "Pembrolizumab",
+        "--evidence-status",
+        "accepted",
+        "--evidence-significance",
+        "sensitivityresponse",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/membership": "profile",
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/feature_type": "factor",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID12594",
+        "/sources/*/source": [
+          "civic"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/members/0/ncit_id": "C150128",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/status": "ACCEPTED",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "EID12594"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "138",
+        "civic",
+        "--source",
+        "civic",
+        "--civic-profile",
+        "5117",
+        "--civic-kind",
+        "evidence",
+        "--section-limit",
+        "2",
+        "--evidence-status",
+        "accepted",
+        "--evidence-significance",
+        "sensitivityresponse"
+      ],
+      "expect": {
+        "/result/civic/data/evidence/records/*/claim/record/id": [
+          "EID12083",
+          "EID12594"
+        ],
+        "/result/civic/data/evidence/records/*/claim/status": [
+          "ACCEPTED",
+          "ACCEPTED"
+        ],
+        "/result/civic/data/evidence/records/1/profile/members/0/feature_type": "factor",
+        "/result/civic/data/evidence/records/1/profile/members/0/ncit_id": "C150128"
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+ "projection": "openFDA label rows keep only identity, harmonized fields and product data, and on single-set reads also recent_major_changes, indications_and_usage and package_label_principal_display_panel; every other reply is whole.",
+ "sha256": "SHA-256 of each original reply body as received",
+ "originals": [
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Wegovy%22%20OR%20openfda.generic_name%3A%22Wegovy%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "21b4451ff6c4f7ff2e27f373e460a035ab7fe0b135877b720b79eeb14fde62e6",
+   "status": 200,
+   "bytes": 263304,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22NDA215256%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "21b4451ff6c4f7ff2e27f373e460a035ab7fe0b135877b720b79eeb14fde62e6",
+   "status": 200,
+   "bytes": 263304,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=spl_product_data_elements%3A%22WEGOVY%22%20AND%20NOT%20_exists_%3Aopenfda.brand_name%20AND%20NOT%20_exists_%3Aopenfda.generic_name&limit=50&sort=effective_time%3Adesc",
+   "sha256": "e6d7767224e78d89ea308337ac08af3f714792fdd3c0f012251ae30ac74a846a",
+   "status": 200,
+   "bytes": 503976,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA215256",
+   "sha256": "860f36876c80b20e056fdd7a6ac3c8e4c9faba7215467e25efdc2d2cd8bf905f",
+   "status": 200,
+   "bytes": 780,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ee06186f-2aa3-4990-a760-757579d8f77b/packaging.json",
+   "sha256": "975fc31f1047818b4014e501114148b1a2cd3e79ae3ad2ae2d355c82cef1e9b9",
+   "status": 200,
+   "bytes": 5970,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22ee06186f-2aa3-4990-a760-757579d8f77b%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%22ee06186f-2aa3-4990-a760-757579d8f77b%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "22adfaeade39a620e990be9d9aa5f7e92cddd79352fefe30a6c4d3265e73b65c",
+   "status": 200,
+   "bytes": 503975,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22f5e548d0-cc79-4c34-a3f5-e20a5b8b6564%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "9c183fee4ccdca5584d64daeb844b40fc38c6a2e4438d2cb0cda5be3d517feb2",
+   "status": 200,
+   "bytes": 263303,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+   "sha256": "8810042717e5c9f03329871caf0d857e4b5277c7f5e8430b6becd1229dfae915",
+   "status": 200,
+   "bytes": 564,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22NDA215256%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "3caa72d9e69e9edf7c8b8c83f42f9473f5f63776fd54029fce7f11e48d20d024",
+   "status": 200,
+   "bytes": 19871,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "852d0f397e9e4088307d0bb84447426519cf3f6b78c44a6f6d1cbc0bd5578988",
+   "status": 200,
+   "bytes": 1106110,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22NDA209637%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "852d0f397e9e4088307d0bb84447426519cf3f6b78c44a6f6d1cbc0bd5578988",
+   "status": 200,
+   "bytes": 1106110,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=spl_product_data_elements%3A%22Ozempic%22%20AND%20NOT%20_exists_%3Aopenfda.brand_name%20AND%20NOT%20_exists_%3Aopenfda.generic_name&limit=50&sort=effective_time%3Adesc",
+   "sha256": "4c815397e30b2d9d99b1774b53c144920e158e31946705e834fbc913ea07afdf",
+   "status": 200,
+   "bytes": 1348342,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA209637",
+   "sha256": "d7d3afe61a94861e8a072145f2c4f572eebb2783928d79374a2d953568061a07",
+   "status": 200,
+   "bytes": 1490,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/adec4fd2-6858-4c99-91d4-531f5f2a2d79/packaging.json",
+   "sha256": "782c88d2773526f2766610e8bd2a881da6c10be40cfcefaca75af9196e24ea9c",
+   "status": 200,
+   "bytes": 3760,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22adec4fd2-6858-4c99-91d4-531f5f2a2d79%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%22adec4fd2-6858-4c99-91d4-531f5f2a2d79%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "6c8954b16624eca7b594c628df8f801d32f60e0e9fc03a3bcb92b293cf812588",
+   "status": 200,
+   "bytes": 423479,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2242bdd912-2393-44c4-b7e0-47672ca28991%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "56e4974b66030ae87602a70a57af4fd706953974aea452acef166f37e0a9b1fd",
+   "status": 200,
+   "bytes": 407751,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=42bdd912-2393-44c4-b7e0-47672ca28991",
+   "sha256": "ed51b97848fe35821de5480388f71afbd5b99fc8dca400860555349c5ef54f79",
+   "status": 200,
+   "bytes": 565,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22NDA209637%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "27b1b96307277eb976ede5ee5271c1f8c9fd62fd7fbcd623cf2c4821d99b063b",
+   "status": 200,
+   "bytes": 18212,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

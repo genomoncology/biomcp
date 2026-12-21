@@ -1,0 +1,20 @@
+{
+  "source": "CIViC",
+  "license": "CC0 1.0",
+  "url": "https://civicdb.org/api/graphql",
+  "retrieved": "2026-11-27T18:37:02.426409+00:00",
+  "request": {
+    "query": "query($id:Int!,$after:String){therapy(id:$id){id name link} evidenceItems(therapyId:$id,status:ACCEPTED,evidenceLevel:A,first:25,after:$after){totalCount pageInfo{hasNextPage endCursor} nodes{id status significance disease{name doid} therapies{id name} therapyInteractionType evidenceType evidenceLevel evidenceDirection source{citationId sourceType} molecularProfile{id name rawName link isComplex variants{id name link feature{id name featureType featureInstance{... on Factor{ncitId}}} ... on RegionVariant{iscnName} ... on GeneVariant{alleleRegistryId hgvsDescriptions coordinates{referenceBuild}}}}}}}",
+    "variables": {
+      "id": 5,
+      "after": null
+    }
+  },
+  "request_sha256": "1f77cf1e7045b9ed519c93586d7c8897dd01819a2298913b0f0292aa505e8747",
+  "response_sha256": "3606938ee6be87d74aede33b75051f5be03ed07859f20d3605215fc91b04a6a9",
+  "status": 200,
+  "headers": {
+    "Date": "Fri, 27 Nov 2026 18:37:02 GMT",
+    "Content-Type": "application/json; charset=utf-8"
+  }
+}

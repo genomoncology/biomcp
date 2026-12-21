@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/drug?select=name%2Cclinpgxid&name=imatch.%5E%28clopidogrel%7Czyllt%7CIscover%7CR%20130964%7CR-130964%7CSR%2025990%7CSR-25990%7CSR-25990C%7CNSC-758613%7CClopidogrelum%7C%5C%28%5C%2B%5C%29-Clopidogrel%7Cclopidogrel%20HCl%7Cclopidogrel%20sulfate%7Cclopidogrel%20besilate%7Cclopidogrel%20bisulfate%7Cclopidogrel%20hydrobromide%7Cclopidogrel%20hydrochloride%7Cclopidogrel%20hydrogen%20sulphate%29%24&order=name.asc&limit=5",
+  "exchanges": [
+    {
+      "fetched": 1796713339,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "0-0/*",
+      "delay_ms": 102,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"name":"clopidogrel","clinpgxid":"PA449053"}]
+      }
+    }
+  ]
+}

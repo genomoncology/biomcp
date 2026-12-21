@@ -1,0 +1,100 @@
+feature: drug-approvals
+story: A truncated drug batch with a miss and a deferred hit never settles to absent or exit 1 in either order across CLI and typed MCP; individual misses stay intact and following the page step retrieves the deferred drug.
+live_check: synthetic Drugs@FDA batch replies with 404 miss
+replay: drug/batch-drugsfda-budget
+config:
+  drug_batch_bytes: 4096
+  mcp_tool_mode: typed
+steps:
+  - run: [get, drug, NDA999999, NDA201001, approvals]
+    exit: 0
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: partial
+      /absent: [NDA999999]
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NDA999999
+      /result/items/0/status: absent
+      /next/0/kind: page
+      /next/0/args: [get, drug, NDA201001, approvals, --source, drugsfda]
+  - follow: page
+    exit: 0
+    expect:
+      /schema: biomcp.drug-approvals/10
+      /status: complete
+      /query/input: NDA201001
+      /result/identity/id: NDA201001
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: [NDA999999, NDA201001]
+          section: [approvals]
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: partial
+      /absent: [NDA999999]
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NDA999999
+      /result/items/0/status: absent
+      /next/0/kind: page
+      /next/0/name: drug
+  - follow: page
+    expect:
+      /schema: biomcp.drug-approvals/10
+      /status: complete
+      /query/input: NDA201001
+      /result/identity/id: NDA201001
+  - run: [get, drug, NDA201001, NDA999999, approvals]
+    exit: 0
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NDA201001
+      /result/items/0/status: complete
+      /next/0/kind: page
+      /next/0/args: [get, drug, NDA999999, approvals, --source, drugsfda]
+  - follow: page
+    exit: 1
+    expect:
+      /schema: biomcp.drug-approvals/10
+      /status: absent
+      /query/input: NDA999999
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: [NDA201001, NDA999999]
+          section: [approvals]
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NDA201001
+      /result/items/0/status: complete
+      /next/0/kind: page
+      /next/0/name: drug
+  - follow: page
+    expect:
+      /schema: biomcp.drug-approvals/10
+      /status: absent
+      /query/input: NDA999999

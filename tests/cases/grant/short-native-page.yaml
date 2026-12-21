@@ -1,0 +1,43 @@
+{
+  "feature": "grant-search",
+  "story": "An empty native page with a positive source total leaves the search partial.",
+  "live_check": "Response-only variant of grant/search.",
+  "replay": "grant/short-native-page",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "grant",
+        "--investigator",
+        "Pasi Janne",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/returned": 0,
+        "/page/total": 70
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "grant_search",
+          "grant_search": {
+            "investigator": "Pasi Janne",
+            "limit": 3
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/page/returned": 0,
+        "/page/total": 70
+      }
+    }
+  ]
+}

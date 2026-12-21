@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+  "exchanges": [
+    {
+      "fetched": 1796742714,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 28,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 14,
+              "published_date": "Nov 02, 2026",
+              "title": "JANTOVEN (WARFARIN SODIUM) TABLET [UPSHER-SMITH LABORATORIES, LLC]",
+              "setid": "19a69a72-ac5d-45d5-a94d-a5aaecbe4730"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 07, 2026 11:07:36PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

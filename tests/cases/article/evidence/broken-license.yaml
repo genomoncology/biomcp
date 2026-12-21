@@ -1,0 +1,29 @@
+feature: article-evidence
+story: Citation evidence offers the citing article's abstract when PMC omits its license.
+live_check: synthetic
+replay: article/fulltext/synthetic-broken-license
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+  disable_sources: [semantic-scholar]
+steps:
+  - run: [article, citation-evidence, PMC7573235, 10.1038/nature05933, --fulltext]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/0/source: pmc-oa
+      /sources/0/state: failed
+      /sources/0/reason: not-stated
+      /next/0/args: [get, article, PMC7573235]
+  - mcp_call:
+      name: article
+      arguments:
+        action: citation_evidence
+        citation_evidence: {citing: PMC7573235, cited: 10.1038/nature05933, fulltext: true}
+    is_error: true
+    expect:
+      /status: failed
+      /sources/0/source: pmc-oa
+      /sources/0/state: failed
+      /sources/0/reason: not-stated
+      /next/0/arguments/get/id: [PMC7573235]

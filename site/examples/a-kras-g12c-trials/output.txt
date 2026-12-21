@@ -1,0 +1,12 @@
+{
+  "nct_id": "NCT07416058",
+  "title": "PHOENIX: QL1706 Plus Chemotherapy and Bevacizumab in AGA…"
+}
+{
+  "nct_id": "NCT07288034",
+  "title": "Immunotherapy Biomarkers to Predict First-line PD(L)1-ba…"
+}
+{
+  "nct_id": "NCT07252739",
+  "title": "KEYMAKER-U01 Substudy 01J: A Study of Pembrolizumab Plus…"
+}

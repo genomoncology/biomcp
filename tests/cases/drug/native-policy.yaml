@@ -1,0 +1,25 @@
+{
+  "live_check": "local-only selector validation before provider access",
+  "feature": "drug-native-sources",
+  "story": "Native drug source admission and explicit selector validation happen before provider access",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "Enhertu",
+        "--source",
+        "ema",
+        "--name-selector",
+        "preferred"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "max_bytes": 481,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments"
+      }
+    }
+  ]
+}

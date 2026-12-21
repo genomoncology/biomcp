@@ -1,0 +1,18 @@
+feature: article-semantic-sections
+story: A summary and citation counts without paper identity cannot be attached to a requested article.
+live_check: Synthetic Semantic Scholar response.
+replay: article/tldr/unidentified
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, article, '33123537', tldr]
+    expect: &refused
+      /status: partial
+      /result/items/0/answer/card/pmid: '33123537'
+      /result/items/0/sections/tldr/state: unavailable
+      /result/items/0/sections/tldr/reason: bad-reply
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        get: {id: '33123537', section: tldr}
+    expect: *refused

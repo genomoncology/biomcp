@@ -1,0 +1,31 @@
+{
+  "source": "chembl",
+  "method": "GET",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/drug_indication.json?parent_molecule_chembl_id=CHEMBL941&limit=1&offset=0",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "drug_indications": [
+            {
+              "drugind_id": 0,
+              "molecule_chembl_id": "CHEMBL941",
+              "max_phase_for_ind": {},
+              "parent_molecule_chembl_id": "CHEMBL941"
+            }
+          ],
+          "page_meta": {
+            "offset": 0,
+            "limit": 1,
+            "total_count": 1
+          }
+        }
+      }
+    }
+  ]
+}

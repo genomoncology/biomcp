@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "c555e6558fe27fffcf882aaccc92e797d43a8adbb48f3fe41ef6c1cefb07fec8"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795967311,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 88,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"variants":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":1199,"name":"V600G","link":"/variants/1199","feature":{"id":5,"name":"BRAF"},"alleleRegistryId":"CA281998","hgvsDescriptions":[]}]}}}
+      }
+    }
+  ]
+}

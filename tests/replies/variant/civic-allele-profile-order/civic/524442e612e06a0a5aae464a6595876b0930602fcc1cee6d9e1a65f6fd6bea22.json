@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "b3479b76b36db0ff40eafd3abca51734326ac31aa0e2bc7adfae87bbf538ec92"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795975017,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 84,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":3475,"name":"EZH2 Y646C","rawName":"#VID3607","link":"/molecular-profiles/3475","isComplex":false,"variants":[{"id":3607,"name":"Y646C","link":"/variants/3607","feature":{"id":63,"name":"EZH2","featureType":"GENE","featureInstance":{}},"alleleRegistryId":"CA369713035","hgvsDescriptions":["NC_000007.14:g.148811635T\u003eC","NC_000007.13:g.148508727T\u003eC","ENST00000320356.7:c.1937A\u003eG","ENSP00000320147.2:p.Tyr646Cys","NM_004456.5:c.1937A\u003eG","NP_004447.2:p.Tyr646Cys"]}],"evidenceItems":{"totalCount":2,"pageInfo":{"hasNextPage":false,"endCursor":"Mg"},"nodes":[{"id":11052,"status":"SUBMITTED","evidenceType":"FUNCTIONAL","evidenceLevel":"D","evidenceDirection":"SUPPORTS","significance":"GAIN_OF_FUNCTION","disease":null,"therapies":[],"therapyInteractionType":null,"source":{"citationId":"35034955","sourceType":"PUBMED"}},{"id":9868,"status":"ACCEPTED","evidenceType":"FUNCTIONAL","evidenceLevel":"D","evidenceDirection":"SUPPORTS","significance":"LOSS_OF_FUNCTION","disease":null,"therapies":[],"therapyInteractionType":null,"source":{"citationId":"20601953","sourceType":"PUBMED"}}]},"assertions":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":84,"status":"SUBMITTED","assertionType":"PREDICTIVE","assertionDirection":"SUPPORTS","significance":"SENSITIVITYRESPONSE","ampLevel":"TIER_I_LEVEL_A","disease":{"name":"Follicular Lymphoma","doid":"0050873"},"therapies":[{"name":"Tazemetostat"}],"therapyInteractionType":null,"variantOrigin":"SOMATIC"}]}}]}}}
+      }
+    }
+  ]
+}

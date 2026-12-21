@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=FANCM%5BGENE%5D%20AND%20%22p.Gln1701%3D%22%5BVRNM%5D&retmode=json&retmax=10&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796111294,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 173,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"2","retmax":"2","retstart":"0","idlist":["1578170","412519"],"translationset":[],"translationstack":[{"term":"FANCM[GENE]","field":"GENE","count":"4440","explode":"N"},{"term":"\"p0x2eGln1701=\"[VRNM]","field":"VRNM","count":"48","explode":"N"},"AND"],"querytranslation":"FANCM[GENE] AND \"p0x2eGln1701=\"[VRNM]"}}
+      }
+    }
+  ]
+}

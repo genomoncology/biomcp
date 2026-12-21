@@ -1,0 +1,32 @@
+{
+ "projection": "openFDA label name pages keep only effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage of each label; every other reply, meta and request identity are the original live reply's. sha256 is of the original body as canonical JSON.",
+ "job": "j58425",
+ "retrieved": "2026-12-08",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "openfda-label/05a037d1156c8d1b1b94594b0a313db429dff52971cfe55edee593fe72408137.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Humira%22%20OR%20openfda.generic_name%3A%22Humira%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "a24f825d758406e1943a48ac5a677045b5980f0400125629e96011d76363e30f",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/76f808e06f2b3f3a7789f2e8b624a8d58bac18a4e4c144da434044de05f4d1b9.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=4977567e-3525-44ac-9ff5-f1e74b053950",
+   "sha256": "51087b7e4d1e63dc5b6e2d4be61e55923797191619c2d4ba5984acdaa2039236",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/81577e974c6c62c2acf49bf45e4ae9ba3241d31d26b4359afbd944ad32d38037.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%224977567e-3525-44ac-9ff5-f1e74b053950%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "6783174c5d6e6288e4fce0535552e8545997e66e5b715ce2b2873af063f38e38",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/bedd054bc9d086d3dbaee2b13889778d18ab5f42c66f09e496ad90269bc66b43.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22adalimumab%22%20OR%20openfda.generic_name%3A%22adalimumab%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "c652efbd538cad65135bdbb6a72f3f9824542f1fe8f577ab8471d5d539842445",
+   "status": 200
+  }
+ ]
+}

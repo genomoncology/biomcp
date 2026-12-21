@@ -1,0 +1,57 @@
+{
+  "feature": "variant-civic",
+  "live_check": "public",
+  "story": "The CIViC section returns as many evidence and assertion rows as --section-limit asks, and CIViC filters both by disease and drug text before paging. The default returns accepted and submitted evidence.",
+  "verified": "CIViC CC0 https://civicdb.org/releases/licensing. Public keyless replies recorded 2026-11-12 for CA126713 (EGFR L858R, profile 33): the unfiltered page by biomcp --record, the disease and drug pages by the same request bodies posted directly. No clinical meaning is inferred. The list of every profile holding the allele, which orders the section's profiles, was recorded 2026-11-29 by biomcp --record in pm job j49961.",
+  "replay": "variant/civic-section-limit",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "CA126713",
+        "civic",
+        "--disable-sources",
+        "myvariant",
+        "--section-limit",
+        "10"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/returned": 10,
+        "/result/candidates/0/sections/civic/data/total": 11,
+        "/result/candidates/0/sections/civic/data/page/total": 11,
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/total": 48,
+        "/result/candidates/0/sections/civic/data/profiles/0/assertion_page/returned": 5,
+        "/next/*/kind": {
+          "includes": "page"
+        },
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/status": "ACCEPTED",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/6/status": "SUBMITTED"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CA126713",
+        "civic",
+        "--disable-sources",
+        "myvariant",
+        "--section-limit",
+        "10",
+        "--disease",
+        "lung",
+        "--drug",
+        "erlotinib"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/returned": 10,
+        "/result/candidates/0/sections/civic/data/total": 11,
+        "/result/candidates/0/sections/civic/data/page/total": 11,
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/total": 13,
+        "/result/candidates/0/sections/civic/data/profiles/0/assertion_page/total": 1,
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID2994"
+      }
+    }
+  ]
+}

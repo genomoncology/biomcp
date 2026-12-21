@@ -1,0 +1,11 @@
+feature: gene-identity
+story: A gene lookup by cytogenetic band explains the miss and offers the band search.
+replay: gene/main
+steps:
+  - run: [get, gene, 7q34]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/notices/*/message:
+        includes: 7q34 is a cytogenetic band. Search by band to find its genes.
+      /next/0/args: [search, gene, --band, 7q34]

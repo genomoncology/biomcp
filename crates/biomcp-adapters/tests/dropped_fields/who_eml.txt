@@ -1,0 +1,14 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/@context
+/@type
+/activeIngredient
+/antibioticStewardshipGroup
+/description
+/drugUnit
+/ingredient
+/ingredient/*/@type
+/ingredient/*/name
+/ingredient/*/sameAs
+/nonProprietaryName
+/sameAs
+/status

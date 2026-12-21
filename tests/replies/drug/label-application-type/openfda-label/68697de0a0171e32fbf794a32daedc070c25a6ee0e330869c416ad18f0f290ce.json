@@ -1,0 +1,99 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=33&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797685239,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 33,
+              "total": 4
+            }
+          },
+          "results": [
+            {
+              "id": "cc3e8671-e1bd-494e-bedb-de8dc0e2f482",
+              "set_id": "6a2b6dc2-48bd-4da7-a611-bc6bae2893c8",
+              "version": "4",
+              "effective_time": "20260629",
+              "openfda": {},
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Mosunetuzumab-axgb is a T-cell engaging bispecific antibody that binds to the CD3 receptor expressed on the surface of T-cells and CD20 expressed on the surface of lymphoma cells and some healthy B-lineage cells. In vitro, mosunetuzumab-axgb activated T-cells, caused the release of proinflammatory cytokines, and induced lysis of B-cells."
+              ],
+              "spl_product_data_elements": [
+                "Lunsumio Velo Mosunetuzumab MOSUNETUZUMAB MOSUNETUZUMAB HISTIDINE ACETIC ACID SUCROSE POLYSORBATE 20 METHIONINE WATER Lunsumio Velo Mosunetuzumab MOSUNETUZUMAB MOSUNETUZUMAB HISTIDINE ACETIC ACID SUCROSE POLYSORBATE 20 METHIONINE WATER"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 5 mg/0.5 mL Vial Carton NDC 50242-177-01 Lunsumio Velo\u2122 (mosunetuzumab-axgb) Injection 5 mg/0.5 mL For Subcutaneous Use Only. Single-Dose Vial. Discard Unused Portion. ATTENTION: Dispense the enclosed Medication Guide to each patient. 1 vial Rx only Genentech 11027680 PRINCIPAL DISPLAY PANEL - 5 mg/0.5 mL Vial Carton",
+                "PRINCIPAL DISPLAY PANEL - 45 mg/mL Vial Carton NDC 50242-201-01 Lunsumio Velo\u2122 (mosunetuzumab-axgb) Injection 45 mg/mL For Subcutaneous Use Only. Single-Dose Vial. Discard Unused Portion. ATTENTION: Dispense the enclosed Medication Guide to each patient. 1 vial Rx only Genentech 11027612 PRINCIPAL DISPLAY PANEL - 45 mg/mL Vial Carton"
+              ]
+            },
+            {
+              "id": "6e83a5e5-a286-42e0-b22b-7d5f0b2cb920",
+              "set_id": "594bb413-af3b-4b97-afb3-bfe2b174f2ed",
+              "version": "15",
+              "effective_time": "20260220",
+              "openfda": {},
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action BREYANZI is a CD19-directed genetically modified autologous cell immunotherapy administered as a defined composition to reduce variability in CD8-positive and CD4-positive T cell dose. The CAR is comprised of an FMC63 monoclonal antibody-derived single chain variable fragment (scFv), IgG4 hinge region, CD28 transmembrane domain, 4-1BB (CD137) costimulatory domain, and CD3 zeta activation domain. CD3 zeta signaling is critical for initiating activation and antitumor activity, while 4-1BB (CD137) signaling enhances the expansion and persistence of BREYANZI. CAR binding to CD19 expressed on the cell surface of tumor and normal B cells induces activation and proliferation of CAR T cells, release of pro-inflammatory cytokines, and cytotoxic killing of target cells."
+              ],
+              "spl_product_data_elements": [
+                "BREYANZI Lisocabtagene maraleucel BREYANZI (CD4) LISOCABTAGENE MARALEUCEL LISOCABTAGENE MARALEUCEL LISOCABTAGENE MARALEUCEL DIMETHYL SULFOXIDE ALBUMIN HUMAN BREYANZI (CD8) LISOCABTAGENE MARALEUCEL LISOCABTAGENE MARALEUCEL LISOCABTAGENE MARALEUCEL DIMETHYL SULFOXIDE ALBUMIN HUMAN"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - Kit Carton lisocabtagene maraleucel Breyanzi \u2122 lisocabtagene maraleucel Breyanzi \u00ae NDC 73153-900-01 Rx only FOR AUTOLOGOUS & INTRAVENOUS USE ONLY Dispense with Medication Guide Dosage: See Release for Infusion Certificate (inside shipper). Contains DMSO 7.5% v/v. 1 to 4 single-dose vials/component. Each vial contains up to 70 x 10 6 CAR-positive viable T cells/mL. 4.6 mL per vial. Store at \u2264 -130\u00b0C; vapor phase of liquid nitrogen. Do not filter or irradiate. Not evaluated for infectious substances. Discard unused portion. Manufactured by: Juno Therapeutics, Inc., a Bristol-Myers Squibb Company Bothell, WA 98021 Phone: 1-888-805-4555 US License #: 2156 304029 NDC 73153-900-01 VERIFY PATIENT ID First: FIRST NAME Last: LAST NAME Date of birth: DD-MMM-YYYY JOIN: XXXX-XXXXX Aph ID/DIN: XXX XXX XXX XXX CD8 component CD4 component Lot XXXX-XXXXXY XXXX-XXXXXY Expiration DD-MMM-YYYY DD-MMM-YYYY STOP Confirm patient ID prior to infusion fig_kit_carton"
+              ]
+            },
+            {
+              "id": "381f1ba3-f115-424f-9890-75eb06ab6666",
+              "set_id": "aad3ba54-dfd3-4cb3-9e2b-c5ef89559189",
+              "version": "18",
+              "effective_time": "20251216",
+              "openfda": {},
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action KYMRIAH is a CD19-directed genetically modified autologous T cell immunotherapy which involves reprogramming a patient\u2019s own T cells with a transgene encoding a chimeric antigen receptor (CAR) to identify and eliminate CD19-expressing malignant and normal cells. The CAR is comprised of a murine single-chain antibody fragment which recognizes CD19 and is fused to intracellular signaling domains from 4-1BB (CD137) and CD3 zeta. The CD3 zeta component is critical for initiating T cell activation and antitumor activity, while 4-1BB enhances the expansion and persistence of KYMRIAH. Upon binding to CD19-expressing cells, the CAR transmits a signal to promote T cell expansion, activation, target cell elimination, and persistence of the KYMRIAH cells."
+              ],
+              "spl_product_data_elements": [
+                "KYMRIAH tisagenlecleucel TISAGENLECLEUCEL TISAGENLECLEUCEL DIMETHYL SULFOXIDE ALBUMIN HUMAN DEXTRAN 40 KYMRIAH tisagenlecleucel TISAGENLECLEUCEL TISAGENLECLEUCEL DIMETHYL SULFOXIDE ALBUMIN HUMAN DEXTRAN 40"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL tisagenlecleucel KYMRIAH \u00ae NDC 0078-0958-19 Human T cells Rx only Suspension for IV infusion Cultured, genetically modified For autologous use only Dispense with Medication Guide NOVARTIS PRINCIPAL DISPLAY PANEL tisagenlecleucel KYMRIAH\u00ae NDC 0078-0958-19 Human T cells Rx only Suspension for IV infusion Cultured, genetically modified For autologous use only Dispense with Medication Guide NOVARTIS",
+                "PRINCIPAL DISPLAY PANEL tisagenlecleucel KYMRIAH \u00ae NDC 0078-0846-19 Human T cells Rx only Suspension for IV infusion Cultured, genetically modified For autologous use only Dispense with Medication Guide NOVARTIS PRINCIPAL DISPLAY PANEL tisagenlecleucel KYMRIAH\u00ae NDC 0078-0846-19 Human T cells Rx only Suspension for IV infusion Cultured, genetically modified For autologous use only Dispense with Medication Guide NOVARTIS"
+              ]
+            },
+            {
+              "id": "d82c287f-a94e-4831-9991-4742cdd17348",
+              "set_id": "e9fd0739-1b3f-4b8b-824a-1f0a902384d3",
+              "version": "6",
+              "effective_time": "20250702",
+              "openfda": {},
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Linvoseltamab-gcpt is a bispecific T-cell engaging antibody that binds to the CD3 receptor expressed on the surface of T-cells and B-cell maturation antigen (BCMA) expressed on the surface of multiple myeloma cells and some healthy B-lineage cells. In vitro, linvoseltamab-gcpt activated T-cells, caused the release of various proinflammatory cytokines, and resulted in the lysis of multiple myeloma cells. Linvoseltamab-gcpt had anti-tumor activity in mouse models of multiple myeloma."
+              ],
+              "spl_product_data_elements": [
+                "LYNOZYFIC linvoseltamab-gcpt LINVOSELTAMAB LINVOSELTAMAB HISTIDINE HISTIDINE HYDROCHLORIDE MONOHYDRATE POLYSORBATE 80 SUCROSE WATER LYNOZYFIC linvoseltamab-gcpt LINVOSELTAMAB LINVOSELTAMAB HISTIDINE HISTIDINE HYDROCHLORIDE MONOHYDRATE POLYSORBATE 80 SUCROSE WATER"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 5 mg / 2.5 mL Vial Carton NDC 61755-054-01 Rx only LYNOZYFIC\u2122 (linvoseltamab-gcpt) Injection 5 mg / 2.5 mL (2 mg/mL) For Intravenous Infusion after Dilution Single-Dose Vial. Discard unused portion. ATTENTION: Dispense the enclosed Medication Guide to each patient. One 2.5 mL Vial REGENERON PRINCIPAL DISPLAY PANEL - 5 mg / 2.5 mL Vial Carton",
+                "PRINCIPAL DISPLAY PANEL - 200 mg / 10 mL Vial Carton NDC 61755-056-01 Rx only LYNOZYFIC\u2122 (linvoseltamab-gcpt) Injection 200 mg / 10 mL (20 mg/mL) For Intravenous Infusion after Dilution Single-Dose Vial. Discard unused portion. ATTENTION: Dispense the enclosed Medication Guide to each patient. One 10 mL Vial REGENERON PRINCIPAL DISPLAY PANEL - 200 mg / 10 mL Vial Carton"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

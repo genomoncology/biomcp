@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "c9145fad5d158e82d58b911192a9e85dce53263966f53cd91128a08e70219e73"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796425655,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 260,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"therapies":{"totalCount":0,"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[]}}}
+      }
+    }
+  ]
+}

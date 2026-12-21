@@ -1,0 +1,54 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "drug-ddinter",
+  "story": "Synthetic native pairs preserve source IDs, order, duplicate origins and stored-only reads after a complete explicit sync",
+  "replay": "drug/ddinter-synthetic",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/rows": 16
+      },
+      "max_bytes": 179
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9001",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--section-limit",
+        "1",
+        "--section-offset",
+        "1",
+        "--fresh"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/*/notices/*/data_date": {"includes": "2020-09-04"},
+        "/result/interactions/data/total": 4,
+        "/result/interactions/data/records/0/partner/id": "DDInter9005",
+        "/result/interactions/data/offset": 1
+      },
+      "max_bytes": 1800
+    },
+    {
+      "run": [
+        "sync",
+        "ddinter",
+        "--fresh"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/rows": 16
+      },
+      "max_bytes": 179
+    }
+  ]
+}

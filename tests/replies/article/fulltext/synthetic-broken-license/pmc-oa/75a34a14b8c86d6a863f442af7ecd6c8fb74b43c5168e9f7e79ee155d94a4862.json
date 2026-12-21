@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "pmc-oa",
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC7573235.",
+  "exchanges": [
+    {
+      "fetched": 1792843178,
+      "status": 200,
+      "content_type": "application/xml",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<ListBucketResult><IsTruncated>false</IsTruncated><Contents><Key>PMC7573235.1/PMC7573235.1.json</Key></Contents></ListBucketResult>"
+      }
+    }
+  ]
+}

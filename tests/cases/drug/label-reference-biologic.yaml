@@ -1,0 +1,45 @@
+{
+  "verified": "tests/replies/drug/label-reference-biologic provenance.json records the live openFDA and Drugs@FDA replies of 2026-12-08 (job j58425) and their body hashes; the Purple Book reference designations come from the bundled October 2026 snapshot.",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "adalimumab and Humira open one label. Seven labels carry adalimumab as their own name (Humira's and unbranded biosimilars); the Purple Book names Humira's BLA 125057 as the biosimilars' reference product, so its labels win the reference step; two of them are from the original packager and share the newest effective date, so the reply is partial, shows the first by set ID and offers the other. Humira's own three labels go through the same steps to the same label.",
+  "replay": "drug/label-reference-biologic",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "adalimumab",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/result/identity/id": "4977567e-3525-44ac-9ff5-f1e74b053950",
+        "/result/identity/name_resolution/reason": "chose Humira (4977567e-3525-44ac-9ff5-f1e74b053950) of 7 labels: 7 carry the asked name as their own brand or generic name; 3 of those carry the BLA the Purple Book names as the reference product; 2 of the 3 labels are from the original packager; 2 share the most recent effective date, 2025-12-23, so they tie and the first by set ID is shown"
+      },
+      "max_bytes": 7600
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Humira",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/result/identity/id": "4977567e-3525-44ac-9ff5-f1e74b053950",
+        "/result/identity/name_resolution/reason": "chose Humira (4977567e-3525-44ac-9ff5-f1e74b053950) of 3 labels: 3 carry the asked name as their own brand or generic name; 3 of those carry the BLA the Purple Book names as the reference product; 2 of the 3 labels are from the original packager; 2 share the most recent effective date, 2025-12-23, so they tie and the first by set ID is shown"
+      },
+      "max_bytes": 7200
+    }
+  ]
+}

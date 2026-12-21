@@ -1,16 +1,29 @@
-# Pattern: Drug regulatory and approval evidence
+# Read an exact regulatory medicine record
 
-Use this when the question asks for brand-to-generic mapping, approval status, or whether a drug belongs to a target-defined class.
+## Question
 
-```bash
-biomcp get drug "Gocovri" regulatory --region us
-biomcp get drug "zanubrutinib" approvals
-biomcp get drug "zanubrutinib" targets
-biomcp search article --drug "zanubrutinib" -k "second-generation BTK inhibitor" --limit 5
+What regulatory fields belong to the exact EMA record I requested?
+
+## 1. Retrieve and inspect
+
+```sh
+biomcp get drug EMEA/H/C/000406 --source ema
 ```
 
-Interpretation:
-- Let BioMCP normalize brand names first: Gocovri resolves to amantadine, then the U.S. regulatory section answers the FDA-approval question.
-- Do not use `biomcp get drug "ADS-5102" all`; current drug cards do not resolve that investigational code, so keep ADS-5102 only as an article or trial-search synonym when needed.
-- Split multi-part yes/no questions: approval comes from structured regulatory or approvals sections, while target/class evidence starts with `biomcp get drug "zanubrutinib" targets`.
-- Use literature only for context not carried by structured fields, such as first- vs second-generation BTK inhibitor wording.
+Typed tool: `drug` `{"action":"get","get":{"id":"EMEA/H/C/000406","source":"ema"}}`.
+
+Inspect the exact application identifier, product name and available sections. A source record identifier is distinct from a molecular identity.
+
+## 2. Retrieve and inspect
+
+```sh
+biomcp get drug EMEA/H/C/000406 regulatory --source ema
+```
+
+Read jurisdiction, source status and dates with their named roles. Keep separate applications separate.
+
+## Next
+
+If the stored bundle is missing, use the explicit sync command returned in the reply and repeat the read. Follow the regulator’s record for current product information; this record does not choose treatment.
+
+Read response status, problems and source terms at every step. Live replies can change.

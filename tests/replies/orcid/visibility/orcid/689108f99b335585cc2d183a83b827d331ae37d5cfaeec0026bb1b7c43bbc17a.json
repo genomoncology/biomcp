@@ -1,0 +1,30 @@
+{
+  "method": "GET",
+  "source": "orcid",
+  "url": "https://pub.orcid.org/v3.0/0000-0000-0000-0925/person",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "path": "/0000-0000-0000-0925/person",
+          "name": {
+            "path": "0000-0000-0000-0925",
+            "visibility": "public",
+            "credit-name": null,
+            "given-names": {
+              "value": "Synthetic"
+            },
+            "family-name": {
+              "value": "Author"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

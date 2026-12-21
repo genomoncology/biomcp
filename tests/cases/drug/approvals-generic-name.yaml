@@ -1,0 +1,31 @@
+feature: drug-name-get
+story: A Drugs@FDA approvals lookup by generic name reaches the application and explains a match through its listed salt or ester form.
+live_check: public
+replay: drug/approvals-generic-name
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [get, drug, copanlisib, approvals, --source, drugsfda, --section-limit, "5"]
+    expect:
+      /status: complete
+      /result/identity/id: NDA209936
+      /result/identity/name_resolution/input: copanlisib
+      /result/identity/name_resolution/basis: generic
+      /result/identity/name_resolution/reason: The selected application matched through a salt or ester form of the requested generic name.
+      /result/products/0/brand_name: ALIQOPA
+      /result/products/0/active_ingredients/0/name: COPANLISIB DIHYDROCHLORIDE
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: [copanlisib]
+          section: [approvals]
+          source: drugsfda
+          section_limit: 5
+    expect:
+      /status: complete
+      /result/identity/id: NDA209936
+      /result/identity/name_resolution/reason: The selected application matched through a salt or ester form of the requested generic name.
+      /result/products/0/active_ingredients/0/name: COPANLISIB DIHYDROCHLORIDE

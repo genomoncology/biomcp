@@ -1,0 +1,3 @@
+biomcp: result.absent: Check the identifier or search terms.
+exit code 1
+{"status":"absent","items":[{"input":"NOTAREALGENEXYZ","status":"absent"}]}

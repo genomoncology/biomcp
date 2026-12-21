@@ -1,0 +1,173 @@
+{
+  "feature": "adverse-event-search",
+  "story": "Ordinary single-ingredient brand names (Tylenol, Advil, Ozempic) count the same FAERS adverse events as their generic names across CLI and MCP, while product lines without a single-ingredient product (Robitussin) stay typed only and combination products (Soliqua, Symbicort, Suboxone, Paxlovid, Entresto, Cobenfy, Advair, Combivent) keep their own combination counts.",
+  "live_check": "public",
+  "verified": "Recorded live on 2026-12-19 with scripts/fill_replays.py --replace for ticket 1587. Live totals: Tylenol and acetaminophen both 1,005,351; Advil and ibuprofen both 569,704; Ozempic and semaglutide both 111,489; Robitussin 268,631 (typed only); Soliqua 3,688; Symbicort 100,974; Suboxone 27,012; Paxlovid 53,967; Entresto 116,365; Cobenfy 2,768; Advair 132,428; Combivent 29,560.",
+  "replay": "adverse-event/brand-generic-parity",
+  "steps": [
+    {
+      "run": ["search", "adverse-event", "Tylenol", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Tylenol", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1005351,
+        "/sources/0/notices/1/kind": "drug-name-search",
+        "/sources/0/notices/1/names": {
+          "includes_all_of": ["Tylenol", "Acetaminophen", "Paracetamol", "APAP"]
+        }
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "acetaminophen", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "acetaminophen", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1005351,
+        "/sources/0/notices/1/kind": "drug-name-search",
+        "/sources/0/notices/1/names": {
+          "includes_all_of": ["acetaminophen", "Paracetamol", "APAP"]
+        }
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Advil", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Advil", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 569704,
+        "/sources/0/notices/1/kind": "drug-name-search",
+        "/sources/0/notices/1/names": {
+          "includes_all_of": ["Advil", "Ibuprofen"]
+        }
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "ibuprofen", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "ibuprofen", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 569704,
+        "/sources/0/notices/1/kind": "drug-name-search",
+        "/sources/0/notices/1/names": {
+          "includes_all_of": ["ibuprofen", "Advil"]
+        }
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Ozempic", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Ozempic", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 111489,
+        "/sources/0/notices/1/kind": "drug-name-search",
+        "/sources/0/notices/1/names": {
+          "includes_all_of": ["Ozempic", "Semaglutide", "Wegovy", "Rybelsus"]
+        },
+        "/sources/0/notices/1/message": "one FAERS query, so a report naming several counts once; counts combination products containing this ingredient; skipped non-ascii: Sémaglutide; skipped bracketed: Ozempic (injectable semaglutide), Rybelsus (oral semaglutide)"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "semaglutide", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "semaglutide", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 111489,
+        "/sources/0/notices/1/kind": "drug-name-search",
+        "/sources/0/notices/1/names": {
+          "includes_all_of": ["semaglutide", "Ozempic", "Wegovy", "Rybelsus"]
+        },
+        "/sources/0/notices/1/message": "one FAERS query, so a report naming several counts once; counts combination products containing this ingredient; skipped non-ascii: Sémaglutide; skipped bracketed: Ozempic (injectable semaglutide), Rybelsus (oral semaglutide)"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Robitussin", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Robitussin", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 268631,
+        "/sources/0/notices/1/names": ["Robitussin"],
+        "/sources/0/notices/1/message": "multiple products with different active ingredients; typed only"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Soliqua", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Soliqua", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 3688,
+        "/sources/0/notices/1/names": ["Soliqua", "Soliqua 100/33", "insulin glargine and lixisenatide"],
+        "/sources/0/notices/1/message": "combination of insulin glargine and lixisenatide; one FAERS query, so a report naming several counts once"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Symbicort", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Symbicort", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 100974,
+        "/sources/0/notices/1/names": ["Symbicort", "Budesonide and Formoterol Fumarate Dihydrate"],
+        "/sources/0/notices/1/message": "combination of budesonide and formoterol; one FAERS query, so a report naming several counts once"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Suboxone", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Suboxone", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 27012,
+        "/sources/0/notices/1/names": ["Suboxone", "buprenorphine hydrochloride, naloxone hydrochloride"],
+        "/sources/0/notices/1/message": "combination of buprenorphine and naloxone; one FAERS query, so a report naming several counts once"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Paxlovid", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Paxlovid", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 53967,
+        "/sources/0/notices/1/names": ["Paxlovid", "nirmatrelvir and ritonavir"],
+        "/sources/0/notices/1/message": "combination of nirmatrelvir and ritonavir; one FAERS query, so a report naming several counts once"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Entresto", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Entresto", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 116365,
+        "/sources/0/notices/1/names": ["Entresto", "Sacubitril and Valsartan"],
+        "/sources/0/notices/1/message": "combination of sacubitril and valsartan; one FAERS query, so a report naming several counts once"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Cobenfy", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Cobenfy", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2768,
+        "/sources/0/notices/1/names": ["Cobenfy", "xanomeline and trospium chloride"],
+        "/sources/0/notices/1/message": "combination of trospium and xanomeline; one FAERS query, so a report naming several counts once"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Advair", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Advair", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 132428,
+        "/sources/0/notices/1/names": ["Advair", "fluticasone propionate and salmeterol"],
+        "/sources/0/notices/1/message": "combination of fluticasone propionate and salmeterol; one FAERS query, so a report naming several counts once"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "Combivent", "--source", "faers", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "Combivent", "--source", "faers", "--limit", "1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 29560,
+        "/sources/0/notices/1/names": ["Combivent", "Combivent Respimat", "ipratropium bromide and albuterol"],
+        "/sources/0/notices/1/message": "combination of albuterol and ipratropium; one FAERS query, so a report naming several counts once"
+      }
+    }
+  ]
+}

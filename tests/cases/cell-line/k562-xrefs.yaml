@@ -1,0 +1,40 @@
+{
+  "verified": "The cross-reference generator in crates/biomcp/tests/runner/cell_line/examples.rs records the native K-562 body from the Cellosaurus fixtures. The nightly run retrieves the public record and follows its local section pages.",
+  "live_check": "public",
+  "feature": "cell-line-identity",
+  "story": "A caller walks all 1,398 K-562 source cross-references in native order without gaps or duplicate identities.",
+  "replay": "cell-line/k562-xrefs",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "cell-line",
+        "CVCL_0004",
+        "xrefs",
+        "--section-limit",
+        "25"
+      ],
+      "walk": {
+        "items": "/result/items/items",
+        "max_pages": 56
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/total": 1398,
+        "/result/items/total": 1398,
+        "/result/items/items": {
+          "count": 1398,
+          "unique": true
+        },
+        "/result/items/items/*/namespace": {
+          "equals_file": "k562-xref-databases.json"
+        },
+        "/result/items/items/*/id": {
+          "equals_file": "k562-xref-accessions.json"
+        }
+      },
+      "max_bytes": 5868,
+      "full_output_bytes": true
+    }
+  ]
+}

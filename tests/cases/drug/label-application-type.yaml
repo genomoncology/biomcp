@@ -1,0 +1,295 @@
+feature: drug-label-mechanism
+story: >-
+  Filtering openFDA label searches by --application-type never hides a matching label only because
+  openFDA left its application numbers empty. Confirmed rows come first, untagged rows follow marked
+  application_type_status=not-stated with names from their own product data and no inferred
+  application numbers, and the page counts confirmed and untagged rows separately. Paging walks
+  cleanly across the boundary between the two groups, searches with no untagged match stay unchanged,
+  and the typed MCP drug tool returns the same page even with fields narrowed.
+live_check: Projected openFDA replies from 2026-12-19; local replay only, excluded from provider live checks.
+verified: >-
+  tests/replies/drug/label-application-type/provenance.json records the twelve live openFDA replies
+  fetched on 2026-12-19 with original body SHA-256 hashes: CD3 unfiltered (21 labels: 17 BLA and 4
+  untagged), CD3 BLA confirmed (17) plus untagged (4: Lunsumio Velo, BREYANZI, KYMRIAH, LYNOZYFIC)
+  at limit 50 and across three 10-row pages, and NTRK NDA (2 confirmed, 0 untagged).
+replay: drug/label-application-type
+config:
+  mcp_tool_mode: typed
+steps:
+  - run:
+      - search
+      - drug
+      - --source
+      - openfda-label
+      - --mechanism-of-action
+      - CD3
+      - --limit
+      - "50"
+    expect:
+      /status: complete
+      /page/total: 21
+      /page/returned: 21
+      /result:
+        omits:
+          - application_type_matched
+          - application_type_not_stated
+      /result/items/0/name: TALVEY
+      /result/items/9/id: 6a2b6dc2-48bd-4da7-a611-bc6bae2893c8
+      /result/items/9/name: Lunsumio Velo
+      /result/items/9:
+        omits:
+          - application_numbers
+          - application_type_status
+      /result/items/16/id: 594bb413-af3b-4b97-afb3-bfe2b174f2ed
+      /result/items/16/name: BREYANZI
+      /result/items/16:
+        omits:
+          - application_numbers
+          - application_type_status
+      /result/items/17/id: aad3ba54-dfd3-4cb3-9e2b-c5ef89559189
+      /result/items/17/name: KYMRIAH
+      /result/items/17:
+        omits:
+          - application_numbers
+          - application_type_status
+      /result/items/20/id: e9fd0739-1b3f-4b8b-824a-1f0a902384d3
+      /result/items/20/name: LYNOZYFIC
+      /result/items/20:
+        omits:
+          - application_numbers
+          - application_type_status
+
+  - run:
+      - search
+      - drug
+      - --source
+      - openfda-label
+      - --mechanism-of-action
+      - CD3
+      - --application-type
+      - bla
+      - --limit
+      - "50"
+    expect: &cd3_bla_all
+      /status: complete
+      /query/application_type:
+        - bla
+      /page/total: 21
+      /page/returned: 21
+      /result/total: 21
+      /result/application_type_matched: 17
+      /result/application_type_not_stated: 4
+      /result/items/0/name: TALVEY
+      /result/items/0/application_numbers:
+        - BLA761342
+      /result/items/0:
+        omits:
+          - application_type_status
+      /result/items/16/name: CARVYKTI
+      /result/items/16/application_numbers:
+        - BLA125746
+      /result/items/16:
+        omits:
+          - application_type_status
+      /result/items/17/id: 6a2b6dc2-48bd-4da7-a611-bc6bae2893c8
+      /result/items/17/name: Lunsumio Velo
+      /result/items/17/application_type_status: not-stated
+      /result/items/17:
+        omits:
+          - application_numbers
+      /result/items/18/id: 594bb413-af3b-4b97-afb3-bfe2b174f2ed
+      /result/items/18/name: BREYANZI
+      /result/items/18/application_type_status: not-stated
+      /result/items/18:
+        omits:
+          - application_numbers
+      /result/items/19/id: aad3ba54-dfd3-4cb3-9e2b-c5ef89559189
+      /result/items/19/name: KYMRIAH
+      /result/items/19/application_type_status: not-stated
+      /result/items/19:
+        omits:
+          - application_numbers
+      /result/items/20/id: e9fd0739-1b3f-4b8b-824a-1f0a902384d3
+      /result/items/20/name: LYNOZYFIC
+      /result/items/20/application_type_status: not-stated
+      /result/items/20:
+        omits:
+          - application_numbers
+      /sources/0/notices/*/message:
+        includes: >-
+          17 labels state a requested application type (BLA) and 4 more matching labels have no
+          application numbers in openFDA; they follow the confirmed rows marked
+          application_type_status=not-stated without inferring their application type.
+
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search:
+          source: openfda-label
+          mechanism_of_action: CD3
+          application_type:
+            - bla
+          limit: 50
+        fields:
+          - name
+          - application_numbers
+          - matched_sentence
+    expect: *cd3_bla_all
+
+  - run:
+      - search
+      - drug
+      - --source
+      - openfda-label
+      - --mechanism-of-action
+      - CD3
+      - --application-type
+      - bla
+      - --limit
+      - "10"
+    expect:
+      /status: complete
+      /page/offset: 0
+      /page/returned: 10
+      /page/total: 21
+      /result/total: 21
+      /result/application_type_matched: 17
+      /result/application_type_not_stated: 4
+      /result/items/0/name: TALVEY
+      /result/items/9/name: Thymoglobulin
+      /result/items/9:
+        omits:
+          - application_type_status
+      /next/*/kind:
+        includes: page
+
+  - run:
+      - search
+      - drug
+      - --source
+      - openfda-label
+      - --mechanism-of-action
+      - CD3
+      - --application-type
+      - bla
+      - --limit
+      - "10"
+      - --offset
+      - "10"
+    expect:
+      /status: complete
+      /page/offset: 10
+      /page/returned: 10
+      /page/total: 21
+      /result/total: 21
+      /result/application_type_matched: 17
+      /result/application_type_not_stated: 4
+      /result/items/6/name: CARVYKTI
+      /result/items/6:
+        omits:
+          - application_type_status
+      /result/items/7/name: Lunsumio Velo
+      /result/items/7/application_type_status: not-stated
+      /result/items/8/name: BREYANZI
+      /result/items/8/application_type_status: not-stated
+      /result/items/9/name: KYMRIAH
+      /result/items/9/application_type_status: not-stated
+      /next/*/kind:
+        includes: page
+
+  - run:
+      - search
+      - drug
+      - --source
+      - openfda-label
+      - --mechanism-of-action
+      - CD3
+      - --application-type
+      - bla
+      - --limit
+      - "10"
+      - --offset
+      - "20"
+    expect:
+      /status: complete
+      /page/offset: 20
+      /page/returned: 1
+      /page/total: 21
+      /result/total: 21
+      /result/application_type_matched: 17
+      /result/application_type_not_stated: 4
+      /result/items/0/id: e9fd0739-1b3f-4b8b-824a-1f0a902384d3
+      /result/items/0/name: LYNOZYFIC
+      /result/items/0/application_type_status: not-stated
+      /result/items/0:
+        omits:
+          - application_numbers
+      /next/*/kind:
+        excludes: page
+
+  - run:
+      - search
+      - drug
+      - --source
+      - openfda-label
+      - --mechanism-of-action
+      - CD3
+      - --application-type
+      - bla
+      - --limit
+      - "10"
+    walk:
+      items: /result/items
+      max_pages: 3
+    expect:
+      /page/total: 21
+      /result/items:
+        count: 21
+      /result/items/0/id: 9001355e-003d-4d4e-b4ce-337e0fd14952
+      /result/items/16/id: 7d040b91-3fb8-41db-ba7f-60a36f06e2c2
+      /result/items/17/id: 6a2b6dc2-48bd-4da7-a611-bc6bae2893c8
+      /result/items/18/id: 594bb413-af3b-4b97-afb3-bfe2b174f2ed
+      /result/items/19/id: aad3ba54-dfd3-4cb3-9e2b-c5ef89559189
+      /result/items/20/id: e9fd0739-1b3f-4b8b-824a-1f0a902384d3
+
+  - run:
+      - search
+      - drug
+      - --source
+      - openfda-label
+      - --mechanism-of-action
+      - NTRK
+      - --application-type
+      - nda
+      - --limit
+      - "10"
+    expect: &ntrk_nda
+      /status: complete
+      /page/total: 2
+      /page/returned: 2
+      /result/total: 2
+      /result:
+        omits:
+          - application_type_matched
+          - application_type_not_stated
+      /result/items/0/name: Rozlytrek
+      /result/items/0:
+        omits:
+          - application_type_status
+      /result/items/1/name: Augtyro
+      /result/items/1:
+        omits:
+          - application_type_status
+
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search:
+          source: openfda-label
+          mechanism_of_action: NTRK
+          application_type:
+            - nda
+          limit: 10
+    expect: *ntrk_nda

@@ -1,0 +1,154 @@
+{
+ "drug/label-reference-drug": {
+  "keep": "fill",
+  "sources": [
+   "openfda-label",
+   "drugsfda"
+  ],
+  "commands": [
+   [
+    "get",
+    "drug",
+    "bupropion",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-no-reference": {
+  "keep": "fill",
+  "sources": [
+   "openfda-label",
+   "drugsfda"
+  ],
+  "commands": [
+   [
+    "get",
+    "drug",
+    "valproic acid",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-brand-fallbacks": {
+  "keep": "fill",
+  "sources": [
+   "openfda-label",
+   "drugsfda"
+  ],
+  "commands": [
+   [
+    "get",
+    "drug",
+    "Lamisil",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ],
+   [
+    "get",
+    "drug",
+    "Coumadin",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ],
+   [
+    "get",
+    "drug",
+    "Zyban",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-section-elsewhere": {
+  "keep": "fill",
+  "sources": [
+   "openfda-label",
+   "drugsfda"
+  ],
+  "commands": [
+   [
+    "get",
+    "drug",
+    "minoxidil",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-brand-prefix": {
+  "keep": "fill",
+  "sources": [
+   "openfda-label",
+   "drugsfda"
+  ],
+  "commands": [
+   [
+    "get",
+    "drug",
+    "Wellbutrin",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-brand-choice": {
+  "keep": "fill",
+  "sources": [
+   "openfda-label",
+   "drugsfda"
+  ],
+  "commands": [
+   [
+    "get",
+    "drug",
+    "Xarelto",
+    "label",
+    "--label-section",
+    "indications_and_usage"
+   ]
+  ]
+ },
+ "drug/label-generic-choice": {
+  "keep": "fill",
+  "sources": [
+   "openfda-label",
+   "drugsfda"
+  ],
+  "commands": [
+   [
+    "get",
+    "drug",
+    "rivaroxaban",
+    "label",
+    "--label-section",
+    "indications_and_usage"
+   ]
+  ]
+ },
+ "drug/label-holder-choice": {
+  "keep": "fill",
+  "sources": [
+   "openfda-label",
+   "drugsfda"
+  ],
+  "commands": [
+   [
+    "get",
+    "drug",
+    "ELIQUIS",
+    "label",
+    "--label-section",
+    "indications_and_usage"
+   ]
+  ]
+ }
+}

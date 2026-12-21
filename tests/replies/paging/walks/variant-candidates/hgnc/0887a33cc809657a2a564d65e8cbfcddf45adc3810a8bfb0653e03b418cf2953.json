@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796701163,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5953,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:11998\tTP53\ttumor protein p53\tprotein-coding gene\tgene with protein product\tApproved\t17p13.1\t\"p53|LFS1\"\tLi-Fraumeni syndrome\t\t\tp53 transcription factor family\t4068\t1986-01-01\t\t2008-01-16\t2023-01-20\t7157\tENSG00000141510\tOTTHUMG00000162125\tuc060aur.1\tAF307851\tNM_000546\t\"CCDS11118|CCDS45605|CCDS45606|CCDS73963|CCDS73964|CCDS73965|CCDS73966|CCDS73967|CCDS73968|CCDS73969|CCDS73970|CCDS73971\"\tP04637\t\"6396087|3456488|2047879\"\tMGI:98834\tRGD:3889\t\"IARC TP53 Mutation Database|http://www-p53.iarc.fr/|p53 UMD TP53 mutation database|http://p53.fr/|Database of Germline p53 Mutations|http://www.lf2.cuni.cz/projects/germline_mut_p53.htm|MUTP53LOAD, Mutant p53 Loss Of Activity Database|http://www.umd.be:2072/|LRG_321|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_321.xml\"\tTP53\t191170\t\t\t\t\t120204\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:11998\t\"ENST00000269305.9|NM_000546.6\"\tHGNC:11998\n"
+      }
+    }
+  ]
+}

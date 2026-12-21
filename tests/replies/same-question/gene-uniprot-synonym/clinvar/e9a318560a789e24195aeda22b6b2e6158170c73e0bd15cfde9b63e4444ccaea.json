@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=EGFR%5BGENE%5D&retmode=json&retmax=3&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796736854,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 112,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"4305","retmax":"3","retstart":"0","idlist":["5039707","5035846","5035844"],"translationset":[],"translationstack":[{"term":"EGFR[GENE]","field":"GENE","count":"4305","explode":"N"},"GROUP"],"querytranslation":"EGFR[GENE]"}}
+      }
+    }
+  ]
+}

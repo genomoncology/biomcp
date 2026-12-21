@@ -1,0 +1,64 @@
+---
+title: ClinGen gene validity and dosage (clingen)
+description: "How BioMCP 1.0.0 uses ClinGen gene validity and dosage: what it
+  reads, an example, the key, the use group, terms and limits."
+goal: Find what BioMCP reads from ClinGen gene validity and dosage, which
+  commands reach it, its key, its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: clingen
+kind: reference
+verified: 2026-12-04
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP reads ClinGen gene-disease validity and dosage curation from a local [bundle](/concepts/glossary/#bundle) that it can synchronize when a read needs it. A [bundle](/local-data/) is a local copy of the source that `biomcp sync clingen` downloads. Replies and `--disable-sources` use the name `clingen`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `clingen` |
+| Use group | `open` |
+| Terms | CC0 1.0 |
+| Terms page | [https://clinicalgenome.org/docs/terms-of-use/](https://clinicalgenome.org/docs/terms-of-use/) |
+| Key | None. |
+| Local bundle | [`biomcp sync clingen`](/reference/commands/sync/#arguments) |
+
+## Example
+
+This output replays a recorded public ClinGen response. A live first read may need to download the bundle.
+
+<Example id="src-clingen" />
+
+## Commands
+
+Pick this source with `--source clingen` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp get disease`](/reference/commands/get-disease/) | Reads a disease concept or cancer site, with optional sections supported by the source. |
+
+These commands can read ClinGen gene validity and dosage through their own options or sections. They do not take `--source clingen`:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp get gene`](/reference/commands/get-gene/) | Reads one to twenty human genes, in the order you give, and optionally sections such as constraint or expression. |
+| [`biomcp search gene`](/reference/commands/search-gene/) | Finds human genes by text, by cytoband, or both. |
+
+## Limits
+
+BioMCP synchronizes the ClinGen bundle when a read needs it. Each classification keeps its expert panel and date.
+
+## Cautions
+
+### Clinical actionability
+
+`get gene FGF23 clingen` reads the adult and pediatric actionability summaries alongside validity and dosage. Each context reports its read status and the source rows for the resolved gene. A successful read with `status.count` of zero means the published summary has no matching rows. An unscored curation still links to its report and gives the early rule-out status. Scores, evidence grades, and retraction labels come from ClinGen. Actionability is included for single-gene requests. If a first read runs out of time, repeating the command reuses any bundles it already downloaded. [ClinGen clinical actionability reports](https://search.clinicalgenome.org/kb/actionability/report-index)
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources clingen`, or add `"clingen"` to `disable_sources` in `config.json`. The group `open` also excludes sources and fields in that [category](/concepts/glossary/#category). See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for ClinGen gene validity and dosage is [Look up genes, proteins and pathways](/genes-and-proteins/). [Data sources](/sources/) lists every source.

@@ -1,0 +1,105 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22NTRK%22%20AND%20openfda.application_number%3A%28NDA%2A%29&limit=10&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797685247,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 10,
+              "total": 2
+            }
+          },
+          "results": [
+            {
+              "id": "28428ae7-c18b-49d4-9615-8b9a6305c2bc",
+              "set_id": "c7c71b0c-2549-4495-86b6-c2807fa54908",
+              "version": "20",
+              "effective_time": "20261113",
+              "openfda": {
+                "application_number": [
+                  "NDA212725",
+                  "NDA218550"
+                ],
+                "brand_name": [
+                  "Rozlytrek"
+                ],
+                "generic_name": [
+                  "ENTRECTINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "c7c71b0c-2549-4495-86b6-c2807fa54908"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Entrectinib is an inhibitor of the tropomyosin receptor tyrosine kinases (TRK) TRKA, TRKB, and TRKC (encoded by the neurotrophic tyrosine receptor kinase [ NTRK ] genes NTRK1, NTRK2, and NTRK3 , respectively), proto-oncogene tyrosine-protein kinase ROS1 (ROS1), and anaplastic lymphoma kinase (ALK) with IC 50 values of 0.1 to 2 nM. Entrectinib also inhibits JAK2 and TNK2 with IC 50 values > 5 nM. The major active metabolite of entrectinib, M5, showed similar in vitro activity against TRK, ROS1, and ALK. Fusion proteins that include TRK, ROS1, or ALK kinase domains can drive tumorigenic potential through hyperactivation of downstream signaling pathways leading to unconstrained cell proliferation. Entrectinib demonstrated in vitro and in vivo inhibition of cancer cell lines derived from multiple tumor types harboring NTRK , ROS1, and ALK fusion genes. Entrectinib demonstrated steady-state brain-to-plasma concentration ratios of 0.4 \u2013 2.2 in multiple animal species (mice, rats, and dogs) and demonstrated in vivo anti-tumor activity in mice with intracranial implantation of TRKA- and ALK-driven tumor cell lines."
+              ],
+              "spl_product_data_elements": [
+                "Rozlytrek ENTRECTINIB ENTRECTINIB ENTRECTINIB ANHYDROUS LACTOSE MICROCRYSTALLINE CELLULOSE TARTARIC ACID HYPROMELLOSE, UNSPECIFIED CROSPOVIDONE, UNSPECIFIED MAGNESIUM STEARATE SILICON DIOXIDE TITANIUM DIOXIDE FERRIC OXIDE YELLOW SHELLAC PROPYLENE GLYCOL ENT;100 Rozlytrek ENTRECTINIB ENTRECTINIB ENTRECTINIB ANHYDROUS LACTOSE MICROCRYSTALLINE CELLULOSE TARTARIC ACID HYPROMELLOSE, UNSPECIFIED CROSPOVIDONE, UNSPECIFIED MAGNESIUM STEARATE SILICON DIOXIDE TITANIUM DIOXIDE FD&C YELLOW NO. 6 SHELLAC PROPYLENE GLYCOL ENT;200 Rozlytrek ENTRECTINIB ENTRECTINIB ENTRECTINIB MICROCRYSTALLINE CELLULOSE TARTARIC ACID SILICON DIOXIDE CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MANNITOL MAGNESIUM STEARATE brownish orange or greyish orange"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 100 mg Capsules Bottle Carton NDC 50242-091-30 Rozlytrek \u00ae (entrectinib) capsules 100 mg PHARMACIST: Dispense with the included Instructions for Use 30 capsules Rx only Genentech 11042812 PRINCIPAL DISPLAY PANEL - 100 mg Capsules Bottle Carton",
+                "PRINCIPAL DISPLAY PANEL - 200 mg Capsules Bottle Carton NDC 50242-094-90 Rozlytrek \u00ae (entrectinib) capsules 200 mg PHARMACIST: Dispense with the included Instructions for Use 90 capsules Rx only Genentech 11042785 PRINCIPAL DISPLAY PANEL - 200 mg Capsules Bottle Carton",
+                "PRINCIPAL DISPLAY PANEL - 50 mg Pellets Packet Carton NDC 50242-623-42 Rozlytrek \u00ae (entrectinib) oral pellets 50 mg 42 packets Rx only Genentech 11006603 PRINCIPAL DISPLAY PANEL - 50 mg Pellets Packet Carton"
+              ]
+            },
+            {
+              "id": "9fa5a47f-24bf-464a-aed7-54ad81abf121",
+              "set_id": "fb526827-40ba-4462-94cf-179ae3b0cb8a",
+              "version": "6",
+              "effective_time": "20240613",
+              "openfda": {
+                "application_number": [
+                  "NDA218213"
+                ],
+                "brand_name": [
+                  "Augtyro"
+                ],
+                "generic_name": [
+                  "REPOTRECTINIB"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "spl_set_id": [
+                  "fb526827-40ba-4462-94cf-179ae3b0cb8a"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Repotrectinib is an inhibitor of proto-oncogene tyrosine-protein kinase ROS1 (ROS1) and of the tropomyosin receptor tyrosine kinases (TRKs) TRKA, TRKB, and TRKC. Fusion proteins that include ROS1 or TRK domains can drive tumorigenic potential through hyperactivation of downstream signaling pathways leading to unconstrained cell proliferation. Repotrectinib exhibited anti-tumor activity in cultured cells expressing ROS1 fusions and mutations including SDC4-ROS1, SDC4-ROS1 G2032R , CD74-ROS1, CD74-ROS1 G2032R , CD74-ROS1 D2033N , and CD74-ROS1 L2026M . Repotrectinib also inhibited cell proliferation in cultured cells expressing NTRK fusions and mutations including LMNA-TRKA, LMNA-TRKA G595R , EVT6-TRKB G639R , and ETV6-TRKC G623R ."
+              ],
+              "spl_product_data_elements": [
+                "Augtyro repotrectinib REPOTRECTINIB REPOTRECTINIB MICROCRYSTALLINE CELLULOSE SODIUM LAURYL SULFATE CROSCARMELLOSE SODIUM SILICON DIOXIDE OPAQUE REP;40 Augtyro repotrectinib REPOTRECTINIB REPOTRECTINIB MICROCRYSTALLINE CELLULOSE SODIUM LAURYL SULFATE CROSCARMELLOSE SODIUM SILICON DIOXIDE MAGNESIUM STEARATE OPAQUE REP;160"
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL NDC 0003-4160-14 14 Capsules AUGTYRO TM (repotrectinib) capsules 160mg Swallow capsules whole Rx only Bristol Myers Squibb NDC 0003-4160-14 14 Capsules AUGTYRO TM (repotrectinib) capsules 160mg Swallow capsules whole Rx only Bristol Myers Squibb NDC 0003-4040-60 60 Capsules AUGTYRO TM (repotrectinib) capsules 40mg Swallow capsules whole Rx only Bristol Myers Squibb NDC 0003-4040-60 60 Capsules AUGTYRO TM (repotrectinib) capsules 40mg Swallow capsules whole Rx only Bristol Myers Squibb NDC 0003-4040-12 120 Capsules AUGTYRO TM (repotrectinib) capsules 40mg Swallow capsules whole Rx only Bristol Myers Squibb Augtyro 160 mg capsules_2.PNG Augtyro 160 mg\\augtyro 160 mg_1.PNG repo-40mg-60ct-btl-lbl repo-40mg-60ct-car repo-40mg-120ct-btl-lbl"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

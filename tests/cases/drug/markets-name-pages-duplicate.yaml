@@ -1,0 +1,31 @@
+feature: drug-markets
+story: A repeated Drugs@FDA application on a later page leaves the market choice and match count unresolved.
+live_check: Derived from the recorded market replies, keeping application IDs, product names and original submission dates, with one deliberate page inconsistency.
+replay: drug/markets-name-pages-duplicate
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [get, drug, lamivudine, markets, --source, drugsfda]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/0/reason: unavailable
+      /sources/0/notices/*/message: {includes: "openFDA returned repeated application IDs."}
+      /next/0/kind: fresh
+      "": {omits: [result]}
+      /next/0/args: &retry [get, drug, lamivudine, markets, --source, drugsfda, --fresh]
+  - is_error: true
+    mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: lamivudine, source: drugsfda, section: [markets]}
+    expect:
+      /status: failed
+      /sources/0/reason: unavailable
+      /sources/0/notices/*/message: {includes: "openFDA returned repeated application IDs."}
+      /next/0/kind: fresh
+      "": {omits: [result]}
+      /next/0/name: biomcp
+      /next/0/arguments/args: *retry

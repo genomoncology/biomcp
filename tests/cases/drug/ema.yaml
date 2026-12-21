@@ -1,0 +1,152 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "drug-ema",
+  "story": "Synthetic medicines preserve exact EMA records, native date roles, separate Tibsovo applications and local-only bounded reads after one explicit sync; a generic name finds its brand's medicines by default, each medicine once, and --exact-term searches the typed name only",
+  "replay": "drug/ema-synthetic",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ema"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/rows": 7
+      },
+      "max_bytes": 438
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Tibsovo",
+        "--source",
+        "ema",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-page/9",
+        "/status": "complete",
+        "/result/total": 2,
+        "/result/items/0/id": "EMEA/H/C/005936",
+        "/page/returned": 1,
+        "/page/offset": 0
+      },
+      "max_bytes": 1557
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Tibsovo",
+        "--source",
+        "ema",
+        "--limit",
+        "1",
+        "--offset",
+        "1",
+        "--fresh"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/total": 2,
+        "/result/items/0/id": "EMEA/H/C/005056",
+        "/page/offset": 1
+      },
+      "max_bytes": 1385
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "EMEA/H/C/000406",
+        "--source",
+        "ema"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "EMEA/H/C/000406",
+        "/result/header/name": "Glivec",
+        "/result/header/identity_level": "unknown",
+        "/result/available_sections": [
+          "regulatory",
+          "label"
+        ]
+      },
+      "max_bytes": 850
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "EMEA/H/C/000406",
+        "regulatory",
+        "--source",
+        "ema"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-regulatory/9",
+        "/status": "complete",
+        "/result/identity/id": "EMEA/H/C/000406",
+        "/result/regulatory/state": "data",
+        "/result/regulatory/data/version": "2026-10-24T18:22:32Z",
+        "/result/regulatory/data/records/0/status": "Authorised",
+        "/result/regulatory/data/records/0/dates/1/role": "marketing_authorisation_date",
+        "/result/regulatory/data/records/0/dates/1/date": "2001-11-07"
+      },
+      "max_bytes": 1227
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "ivosidenib",
+        "--source",
+        "ema",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/total": 2,
+        "/result/items/0/id": "EMEA/H/C/005936",
+        "/sources/0/notices/1/names": [
+          "ivosidenib",
+          "AG120",
+          "AG-120",
+          "Tibsovo"
+        ],
+        "/sources/0/notices/1/kind": "drug-name-search"
+      }
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/status": "complete",
+        "/result/total": 2,
+        "/result/items/0/id": "EMEA/H/C/005056",
+        "/page/offset": 1
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "ivosidenib",
+        "--source",
+        "ema",
+        "--limit",
+        "5",
+        "--exact-term"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/total": 0,
+        "/sources/0/source": "ema",
+        "/sources/0/state": "ok",
+        "/sources/0/count": 0
+      }
+    }
+  ]
+}

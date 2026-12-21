@@ -1,0 +1,35 @@
+feature: article-pdf
+live_check: authored provider metadata retaining the public URL
+story: A PMC article landing page remains a browser link and is outside the save route’s PDF scope.
+replay: article/pdf/pmc-landing
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [get, article, '19282848', pdf]
+    expect:
+      /status: complete
+      /result/items/0/sections/pdf/data/url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705918/
+      /next/*/args:
+        excludes: [article, pdf, '19282848', --save, 19282848.pdf]
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        get: {id: '19282848', section: pdf}
+    expect:
+      /status: complete
+      /result/items/0/sections/pdf/data/url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705918/
+      /next/*/arguments/action: {excludes: pdf}
+  - run: [article, pdf, '19282848', --save, landing.pdf]
+    exit: 1
+    expect: &save_scope
+      /status: absent
+      /result/file/reason: out-of-scope
+      /sources/0/state: skipped
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/0/message: PDF saves support direct PDF URLs from permitted publishers. Semantic Scholar supplied a link outside that scope.
+  - mcp_call:
+      name: article
+      arguments:
+        action: pdf
+        pdf: {input: '19282848', save: landing.pdf}
+    expect: *save_scope

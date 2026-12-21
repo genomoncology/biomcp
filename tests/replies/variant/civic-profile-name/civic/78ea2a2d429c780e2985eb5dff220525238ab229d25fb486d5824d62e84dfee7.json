@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "7cf4ad55e7df4ce9420058c5a7a8c016f34400cc45d0906a2b2147c0631e8552"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795974743,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 213,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":1762,"name":"VHL L128R (c.383T\u003eG)"}]}}}
+      }
+    }
+  ]
+}

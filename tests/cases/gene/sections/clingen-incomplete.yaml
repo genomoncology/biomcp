@@ -1,0 +1,28 @@
+feature: gene-clingen
+story: Disabling ClinGen skips the section, and a failed adult actionability read leaves the other ClinGen parts available.
+replay: gene/clingen-actionability-failed
+steps:
+- run: [get, gene, FGF23, clingen, --disable-sources, clingen]
+  expect:
+    /status: partial
+    /sources/2/source: clingen
+    /sources/2/state: skipped
+    /sources/2/reason: disabled
+    /result/items/0/sections/clingen/state: skipped
+    /incomplete/0/at: /result/items/0/sections/clingen
+    /incomplete/0/reason: disabled
+- run: [get, gene, FGF23, clingen, --fresh]
+  expect:
+    /status: partial
+    /sources/2/source: clingen
+    /sources/2/state: failed
+    /sources/2/reason: unavailable
+    /result/items/0/status: partial
+    /result/items/0/sections/clingen/state: data
+    /result/items/0/sections/clingen/data/validity_status/state: ok
+    /result/items/0/sections/clingen/data/dosage_status/state: ok
+    /result/items/0/sections/clingen/data/dosage_evidence_status/state: ok
+    /result/items/0/sections/clingen/data/actionability/adult/status/state: failed
+    /result/items/0/sections/clingen/data/actionability/pediatric/status/state: ok
+    /incomplete/*/at:
+      includes: /result/items/0/sections/clingen/data/actionability/adult/status

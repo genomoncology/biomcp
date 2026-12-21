@@ -1,0 +1,78 @@
+{
+  "feature": "gene-identity",
+  "story": "A pathologist types TTF1 meaning the lung marker, and a researcher types MST1 meaning the kinase. By HGNC's rules each symbol names its own gene, TTF1 and MST1, so the answer stays complete for that gene; the reply says HGNC also lists the symbol as an alias of NKX2-1 or STK4, and get gene offers that gene next. Every command that takes a gene says the same.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09; HGNC rows trimmed to the genes the case names. Before 1430, get gene TTF1 and get gene MST1 were complete with no notice and no step to NKX2-1 or STK4.",
+  "replay": "same-question/gene-symbol-also-alias",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "TTF1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:12397",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "TTF1 is also an HGNC alias of NKX2-1; this answer is for TTF1, and next opens that gene.",
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": [
+          "get",
+          "gene",
+          "HGNC:11825"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "MST1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:7380",
+        "/sources/0/notices/0/message": "MST1 is also an HGNC alias of STK4; this answer is for MST1, and next opens that gene.",
+        "/next/0/args": [
+          "get",
+          "gene",
+          "HGNC:11408"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "gene",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "TTF1"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/0/message": "TTF1 is also an HGNC alias of NKX2-1; this answer is for TTF1, and next opens that gene."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "protein",
+        "--gene",
+        "TTF1",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "TTF1 is also an HGNC alias of NKX2-1; this answer is for TTF1."
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed"
+  }
+}

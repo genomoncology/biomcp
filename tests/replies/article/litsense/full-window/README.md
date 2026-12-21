@@ -1,0 +1,1 @@
+The LitSense body is synthetic. It cycles through the seven PMIDs from the neighboring licensed subset to reach the 100-sentence cap before BioMCP deduplicates articles. It contains no sentence text, source timestamp or simulated latency. The request identity is reused unchanged. The PubMed replies were recorded for those same seven PMIDs and are unchanged.

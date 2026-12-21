@@ -1,0 +1,21 @@
+feature: drug-name-get
+story: "A code or short name MyChem states only in synonym fields its free-text search does not reach opens the record the drug's own name opens, and says so: T-DXd (a DrugBank synonym of trastuzumab deruxtecan) and JNJ-54767414 (a Guide to Pharmacology synonym of daratumumab) are never absent. A Drugs@FDA application number typed with a space, NDA 021588, opens that application."
+live_check: public
+verified: "Recorded live on 2026-12-09 with scripts/fill_replays.py --replace for 1428. On main after 1426, all three were absent while trastuzumab deruxtecan, daratumumab and NDA021588 opened their records."
+replay: drug/synonym-field-names
+steps:
+  - run: [get, drug, T-DXd]
+    exit: 0
+    expect:
+      /result/header/name_resolution/input: T-DXd
+      /result/header/id: 5384HK7574
+      /result/header/name_resolution/reason: 'MyChem states T-DXd only as a synonym of Trastuzumab deruxtecan, in fields its name search does not reach; this is the record `get drug Trastuzumab deruxtecan` opens.'
+  - run: [get, drug, JNJ-54767414]
+    exit: 0
+    expect:
+      /result/header/name_resolution/input: JNJ-54767414
+      /result/header/id: 4Z63YK6E0E
+  - run: [get, drug, NDA 021588, --source, drugsfda]
+    exit: 0
+    expect:
+      /status: complete

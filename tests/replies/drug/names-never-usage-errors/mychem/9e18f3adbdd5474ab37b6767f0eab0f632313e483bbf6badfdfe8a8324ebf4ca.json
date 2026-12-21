@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=VEMURAFENIB&size=50&from=0&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+  "exchanges": [
+    {
+      "fetched": 1796785584,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 111,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":2,"max_score":34.68877,"hits":[{"_id":"GPXBXXGIAQBQNI-UHFFFAOYSA-N","_score":34.68877,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL1229517","molecule_synonyms":[{"molecule_synonym":"PLX-4032","syn_type":"RESEARCH_CODE","synonyms":"PLX-4032"},{"molecule_synonym":"PLX4032","syn_type":"RESEARCH_CODE","synonyms":"PLX4032"},{"molecule_synonym":"RG 7204","syn_type":"RESEARCH_CODE","synonyms":"RG 7204"},{"molecule_synonym":"RG-7204","syn_type":"RESEARCH_CODE","synonyms":"RG-7204"},{"molecule_synonym":"RO 5185426","syn_type":"RESEARCH_CODE","synonyms":"RO 5185426"},{"molecule_synonym":"RO-51-85426","syn_type":"RESEARCH_CODE","synonyms":"RO-51-85426"},{"molecule_synonym":"RO-5185426","syn_type":"RESEARCH_CODE","synonyms":"RO-5185426"},{"molecule_synonym":"Vemurafenib","syn_type":"ATC","synonyms":"VEMURAFENIB"},{"molecule_synonym":"Vemurafenib","syn_type":"BNF","synonyms":"VEMURAFENIB"},{"molecule_synonym":"Vemurafenib","syn_type":"EMA","synonyms":"VEMURAFENIB"},{"molecule_synonym":"Vemurafenib","syn_type":"FDA","synonyms":"VEMURAFENIB"},{"molecule_synonym":"Vemurafenib","syn_type":"INN","synonyms":"VEMURAFENIB"},{"molecule_synonym":"Vemurafenib","syn_type":"MERCK_INDEX","synonyms":"VEMURAFENIB"},{"molecule_synonym":"Vemurafenib","syn_type":"OTHER","synonyms":"VEMURAFENIB"},{"molecule_synonym":"Vemurafenib","syn_type":"USAN","synonyms":"VEMURAFENIB"},{"molecule_synonym":"Zelboraf","syn_type":"TRADE_NAME","synonyms":"ZELBORAF"}],"molecule_type":"Small molecule","pref_name":"VEMURAFENIB"},"drugbank":{"_license":"https://bit.ly/3Hikpvm","name":"Vemurafenib","synonyms":["Vémurafénib","Vemurafenib","Vemurafenibum"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","synonyms":["PLX-4032","RO 5185426","RG 7204","vemurafenib","zelboraf","Ro 51-85426"]},"gtopdb":{"_license":"https://www.guidetopharmacology.org/download.jsp","name":"vemurafenib","synonyms":"PLX4032|RG7204|Zelboraf&reg;","type":"synthetic organic"},"ndc":{"_license":"https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking","nonproprietaryname":"Vemurafenib","producttypename":"HUMAN PRESCRIPTION DRUG","proprietaryname":"ZELBORAF"},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"VEMURAFENIB","ingredient_type":"INGREDIENT SUBSTANCE","unii":"207SMY3FQT"}},{"_id":"C3192263","_score":17.662651}]}
+      }
+    }
+  ]
+}

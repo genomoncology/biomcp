@@ -1,0 +1,1 @@
+This synthetic Complex Portal search reply is an adapter test control. The test mutates the participant’s cross-references and checks that the participant and refusal survive a snapshot round trip. The complex membership in this reply was authored for the test.

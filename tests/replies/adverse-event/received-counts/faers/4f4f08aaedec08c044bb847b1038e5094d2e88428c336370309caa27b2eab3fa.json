@@ -1,0 +1,259 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22pembrolizumab%22%20OR%20patient.drug.openfda.brand_name%3A%22pembrolizumab%22%20OR%20patient.drug.medicinalproduct%3A%22pembrolizumab%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22GME751%22%20OR%20patient.drug.openfda.brand_name%3A%22GME751%22%20OR%20patient.drug.medicinalproduct%3A%22GME751%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22ABP%20234%22%20OR%20patient.drug.openfda.brand_name%3A%22ABP%20234%22%20OR%20patient.drug.medicinalproduct%3A%22ABP%20234%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22MK-3475%22%20OR%20patient.drug.openfda.brand_name%3A%22MK-3475%22%20OR%20patient.drug.medicinalproduct%3A%22MK-3475%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22keytruda%22%20OR%20patient.drug.openfda.brand_name%3A%22keytruda%22%20OR%20patient.drug.medicinalproduct%3A%22keytruda%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22SCH-900475%22%20OR%20patient.drug.openfda.brand_name%3A%22SCH-900475%22%20OR%20patient.drug.medicinalproduct%3A%22SCH-900475%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Lambrolizumab%22%20OR%20patient.drug.openfda.brand_name%3A%22Lambrolizumab%22%20OR%20patient.drug.medicinalproduct%3A%22Lambrolizumab%22%29%29%20AND%20patient.reaction.reactionmeddrapt%3A%22myocarditis%22%20AND%20receivedate%3A%5B20220101%20TO%2020221231%5D&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796744955,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 319,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 198
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "2",
+      "safetyreportid": "21796274",
+      "primarysourcecountry": "JP",
+      "occurcountry": "JP",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20230722",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20221229",
+      "receiptdateformat": "102",
+      "receiptdate": "20230628",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "JP-Eisai-202212644_LEN-EC_P_1",
+      "duplicate": "1",
+      "reportduplicate": {
+        "duplicatesource": "Eisai Co. Ltd.",
+        "duplicatenumb": "JP-Eisai-202212644"
+      },
+      "primarysource": {
+        "reportercountry": "JP",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "26.0",
+            "reactionmeddrapt": "Myocarditis",
+            "reactionoutcome": "6"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "LENVIMA",
+            "drugauthorizationnumb": "206947",
+            "drugdosagetext": "DOSE AND FREQUENCY UNKNOWN",
+            "drugdosageform": "Capsules",
+            "drugadministrationroute": "048",
+            "drugindication": "Endometrial cancer",
+            "actiondrug": "1",
+            "activesubstance": {
+              "activesubstancename": "LENVATINIB"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA206947"
+              ],
+              "brand_name": [
+                "LENVIMA"
+              ],
+              "generic_name": [
+                "LENVATINIB"
+              ],
+              "manufacturer_name": [
+                "Eisai Inc."
+              ],
+              "product_ndc": [
+                "62856-704",
+                "62856-712",
+                "62856-710",
+                "62856-714",
+                "62856-724",
+                "62856-720",
+                "62856-718",
+                "62856-708"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "LENVATINIB"
+              ],
+              "rxcui": [
+                "1604345",
+                "1604348",
+                "1604349",
+                "1604350",
+                "1604351",
+                "1604352",
+                "1604383",
+                "1604384",
+                "1604394",
+                "1604395",
+                "1792377",
+                "1792392",
+                "1792393",
+                "1796538",
+                "1796664",
+                "1796665",
+                "2054156",
+                "2054157",
+                "2054158",
+                "2054159"
+              ],
+              "spl_id": [
+                "8f0e037d-342f-4eb8-9ce5-92fc907d82c5"
+              ],
+              "spl_set_id": [
+                "f4bedd21-efde-44c6-9d9c-b48b78d7ed1e"
+              ],
+              "package_ndc": [
+                "62856-704-05",
+                "62856-704-30",
+                "62856-712-05",
+                "62856-712-30",
+                "62856-710-05",
+                "62856-710-30",
+                "62856-714-05",
+                "62856-714-30",
+                "62856-724-05",
+                "62856-724-30",
+                "62856-720-05",
+                "62856-720-30",
+                "62856-718-05",
+                "62856-718-30",
+                "62856-708-05",
+                "62856-708-30"
+              ],
+              "nui": [
+                "N0000175605",
+                "N0000020000"
+              ],
+              "pharm_class_epc": [
+                "Kinase Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Receptor Tyrosine Kinase Inhibitors [MoA]"
+              ],
+              "unii": [
+                "EE083865G2"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "KEYTRUDA",
+            "drugdosagetext": "DOSE AND FREQUENCY UNKNOWN",
+            "drugdosageform": "Injection",
+            "drugadministrationroute": "041",
+            "drugindication": "Endometrial cancer",
+            "actiondrug": "1",
+            "activesubstance": {
+              "activesubstancename": "PEMBROLIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA125514"
+              ],
+              "brand_name": [
+                "KEYTRUDA"
+              ],
+              "generic_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "manufacturer_name": [
+                "Merck Sharp & Dohme LLC"
+              ],
+              "product_ndc": [
+                "0006-3026",
+                "0006-3029"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "rxcui": [
+                "1657746",
+                "1657749",
+                "1657750",
+                "1657751"
+              ],
+              "spl_id": [
+                "2291b8ec-f403-4671-9dda-da13b1a824f8"
+              ],
+              "spl_set_id": [
+                "9333c79b-d487-4538-a9f0-71b91a02b287"
+              ],
+              "package_ndc": [
+                "0006-3029-01",
+                "0006-3029-02",
+                "0006-3026-01",
+                "0006-3026-02",
+                "0006-3026-04"
+              ],
+              "nui": [
+                "N0000191260",
+                "N0000191259"
+              ],
+              "pharm_class_epc": [
+                "Programmed Death Receptor-1 Blocking Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "DPT0O3T46P"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+---
+title: Follow an article's citations
+description: Use BioMCP 1.0 to list the papers that cite an article from NIH iCite or Semantic Scholar, the papers it cites, and similar papers.
+goal: The reader lists the papers that cite an article and knows the commands for references, citation sentences and recommendations.
+reader: A researcher or agent builder following the literature forward or backward from one paper
+kind: how-to
+verified: 2026-12-08
+---
+import Example from '../../../../components/Example.astro';
+
+`biomcp article citations` lists the papers that cite an article. NIH iCite is the default source; `--source semantic-scholar` uses Semantic Scholar's citation graph. The example is PMID 33123537, a review of AKT1 E17K.
+
+## Requirements
+
+- BioMCP installed. No key is needed. A Semantic Scholar key raises that source's rate limit; see [keys and configuration](/getting-started/api-keys/).
+
+## List the citing papers
+
+<Example id="lit-citations" />
+
+The columns are the citing paper's PMID, its date and its title.
+
+## Other directions
+
+| Command | Returns |
+| --- | --- |
+| `article references ID` | the papers the article cites |
+| `article citation-evidence ID` | the sentences where one paper cites another |
+| `article recommendations ID` | similar papers, from Semantic Scholar |
+
+`article citation-evidence CITING CITED` returns the sentences in which one paper cites another, here the AKT1 E17K review citing the paper that first described the mutation:
+
+<Example id="lit-evidence" />
+
+`article recommendations` lists papers Semantic Scholar recommends from one or more seed papers, in its own order:
+
+<Example id="lit-recommendations" />
+
+## Limits
+
+A citation count is the source's count. It does not measure a paper's quality.
+
+`article citation-evidence CITING CITED` answers `not-in-references` or `no-contexts` only when every reference on the pages it read was readable and none matched the cited paper. When a reference that could be the match was unreadable, the answer is `unresolved-reference`: the reply is `partial`, a problem names the unreadable `paper_id`, and `next` offers the same call with `--fulltext` to read the citing paper's own text.
+
+## Next
+
+[Find clinical trials by condition, gene or variant](/how-to/find-trials/) searches trials for the same gene.

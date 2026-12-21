@@ -1,0 +1,22 @@
+{
+ "method": "GET",
+ "source": "semantic-scholar",
+ "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=kimmtrak&limit=100&fields=externalIds%2Ctitle%2Cvenue%2Cyear%2CpublicationDate%2Cauthors",
+ "exchanges": [
+  {
+   "fetched": 1794786631,
+   "status": 200,
+   "content_type": "application/json",
+   "delay_ms": 427,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "total": 3,
+     "offset": 0,
+     "data": []
+    }
+   }
+  }
+ ]
+}

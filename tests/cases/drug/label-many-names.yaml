@@ -1,0 +1,30 @@
+{
+  "verified": "tests/replies/drug/label-many-names/provenance.json records the live openFDA replies of 2026-11-12 (job j38824, and a direct request for the Glumetza label) and their body hashes; its skip=50 name page is kept whole at 9.1 MB. The Drugs@FDA reference-drug lookup the label rule adds was fetched live on 2026-12-08 for the URL these label pages lead to (job j58507) and is listed in the same provenance file.",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "A label read by a generic name that matches hundreds of labels reads every 50-label name page, including one larger than the former 8 MiB reply bound: metformin's word search finds 396 labels in 8 pages. Of the 284 exact matches, only Glumetza carries the Reference Listed Drug application under a brand of its own (the authorized generic sold as Metformin hydrochloride under the same application does not count), so the reply reads Glumetza and says how the rule chose it.",
+  "replay": "drug/label-many-names",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "metformin",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/query/source": "openfda-label",
+        "/result/identity/id": "fb832474-88d9-4e29-95cd-fbc446944cc4",
+        "/result/identity/name": "Glumetza",
+        "/result/identity/name_resolution/basis": "generic",
+        "/result/identity/name_resolution/total": 284,
+        "/result/identity/name_resolution/reason": "chose Glumetza (fb832474-88d9-4e29-95cd-fbc446944cc4) of 284 labels: 284 carry the asked name as their own brand or generic name; 1 of those carries an application Drugs@FDA marks as the Orange Book Reference Listed Drug"
+      },
+      "max_bytes": 12000
+    }
+  ]
+}

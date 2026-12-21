@@ -1,0 +1,28 @@
+{
+  "feature": "drug-label",
+  "live_check": "Derived exact-ID lookup from retained public source row; no live provider observation",
+  "story": "A label without harmonized names, whose retained display panel and indications print no product name, has no display name rather than its set ID, and retains the complete native product-data paragraph.",
+  "replay": "drug/label-display",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "4764f37b-c9e6-4ede-bcc2-8a03b7c521df",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "spl_product_data_elements"
+      ],
+      "expect": {
+        "/result/identity": {
+          "omits": [
+            "name"
+          ]
+        },
+        "/result/label/data/text": "SPRYCEL dasatinib dasatinib dasatinib anhydrous lactose monohydrate MICROCRYSTALLINE CELLULOSE croscarmellose sodium HYDROXYPROPYL CELLULOSE (1600000 WAMW) magnesium stearate HYPROMELLOSE, UNSPECIFIED titanium dioxide POLYETHYLENE GLYCOL, UNSPECIFIED biconvex BMS;527 SPRYCEL dasatinib dasatinib dasatinib anhydrous lactose monohydrate MICROCRYSTALLINE CELLULOSE croscarmellose sodium HYDROXYPROPYL CELLULOSE (1600000 WAMW) magnesium stearate HYPROMELLOSE, UNSPECIFIED titanium dioxide POLYETHYLENE GLYCOL, UNSPECIFIED biconvex BMS;528 SPRYCEL dasatinib dasatinib dasatinib anhydrous lactose monohydrate MICROCRYSTALLINE CELLULOSE croscarmellose sodium HYDROXYPROPYL CELLULOSE (1600000 WAMW) magnesium stearate HYPROMELLOSE, UNSPECIFIED titanium dioxide POLYETHYLENE GLYCOL, UNSPECIFIED biconvex BMS;524 SPRYCEL dasatinib dasatinib dasatinib anhydrous lactose monohydrate MICROCRYSTALLINE CELLULOSE croscarmellose sodium HYDROXYPROPYL CELLULOSE (1600000 WAMW) magnesium stearate HYPROMELLOSE, UNSPECIFIED titanium dioxide POLYETHYLENE GLYCOL, UNSPECIFIED biconvex BMS80;855 SPRYCEL dasatinib dasatinib dasatinib anhydrous lactose monohydrate MICROCRYSTALLINE CELLULOSE croscarmellose sodium HYDROXYPROPYL CELLULOSE (1600000 WAMW) magnesium stearate HYPROMELLOSE, UNSPECIFIED titanium dioxide POLYETHYLENE GLYCOL, UNSPECIFIED biconvex BMS100;852 SPRYCEL dasatinib dasatinib dasatinib anhydrous lactose monohydrate MICROCRYSTALLINE CELLULOSE croscarmellose sodium HYDROXYPROPYL CELLULOSE (1600000 WAMW) magnesium stearate HYPROMELLOSE, UNSPECIFIED titanium dioxide POLYETHYLENE GLYCOL, UNSPECIFIED biconvex BMS140;857"
+      }
+    }
+  ]
+}

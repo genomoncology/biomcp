@@ -1,0 +1,58 @@
+feature: diagnostic-gtr
+story: An unversioned GTR accession resolves to the current version or offers a labeled historical lookup when the only version was deleted.
+live_check: Replay of the published GTR version rows shared with gtr-version-sections.
+replay: diagnostic/gtr-version-sections
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [sync, gtr]
+    expect:
+      /status: complete
+  - run: [get, diagnostic, GTR000500168, --source, gtr]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/notices/0/message: "GTR has no current version for GTR000500168. Historical lookup: GTR000500168.1, the last recorded version. GTR reports a deletion date of 2019-07-26."
+      /next/0/kind: configure
+      /next/0/args: {includes: GTR000500168.1}
+  - follow: configure
+    expect:
+      /status: complete
+      /result/header/id: GTR000500168.1
+      /result/native_status/now_current: "0"
+      /result/test_deletion_date: "2019-07-26"
+      /sources/0/notices/0/message: GTR marks this exact test version as non-current.
+  - mcp_call:
+      name: diagnostic
+      arguments:
+        action: get
+        get: {id: GTR000500168, source: gtr}
+    expect:
+      /status: absent
+      /sources/0/notices/0/message: "GTR has no current version for GTR000500168. Historical lookup: GTR000500168.1, the last recorded version. GTR reports a deletion date of 2019-07-26."
+      /next/0/kind: configure
+      /next/0/name: diagnostic
+      /next/0/arguments/get/id: GTR000500168.1
+  - follow: configure
+    expect:
+      /status: complete
+      /result/header/id: GTR000500168.1
+  - run: [get, diagnostic, GTR000527948, --source, gtr]
+    expect:
+      /status: complete
+      /query/id: GTR000527948
+      /result/header/id: GTR000527948.7
+      /result/native_status/now_current: "1"
+      /sources/0/notices/0/message: GTR resolved GTR000527948 to current version GTR000527948.7.
+  - mcp_call:
+      name: diagnostic
+      arguments:
+        action: get
+        get: {id: GTR000527948, source: gtr}
+    expect:
+      /status: complete
+      /query/id: GTR000527948
+      /result/header/id: GTR000527948.7
+      /result/native_status/now_current: "1"
+      /sources/0/notices/0/message: GTR resolved GTR000527948 to current version GTR000527948.7.

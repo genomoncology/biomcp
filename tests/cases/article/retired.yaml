@@ -1,0 +1,68 @@
+{
+  "live_check": "local-only retired syntax refusals before source access",
+  "feature": "article-retired",
+  "story": "Retired article spellings give fixed guidance and preserve argument boundaries",
+  "replay": "article/annotations/live",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "secret-input",
+        "indexing"
+      ],
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2,
+      "is_error": true
+    },
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "secret-input"
+      ],
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2,
+      "is_error": true
+    },
+    {
+      "run": [
+        "article",
+        "--",
+        "entities"
+      ],
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2
+    },
+    {
+      "run": [
+        "--offline",
+        "article",
+        "recommendations"
+      ],
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2
+    },
+    {
+      "run": [
+        "article",
+        "supplement",
+        "assets",
+        "--find",
+        "--outline"
+      ],
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+feature: disease-gene-validity
+story: A classification typo, or a label only the unselected publisher uses, is refused with each selected publisher's labels. Refuted and Refuted Evidence select their respective publisher's rows, and paging states the publisher and export order.
+live_check: Excerpts of public ClinGen and GenCC exports.
+replay: disease/gene-validity-classifications
+steps:
+  - run: [get, disease, 'MONDO:0016248', gene-validity, --classification, unclassified]
+    exit: 2
+    expect:
+      /status: usage
+      /error/option: --classification
+      /error/valid_values_by_source/clingen:
+        [Definitive, Disputed, Limited, Moderate, No Known Disease Relationship, Refuted, Strong]
+      /error/valid_values_by_source/gencc:
+        [Animal Model Only, Definitive, Disputed Evidence, Limited, Moderate, No Known Disease Relationship, Refuted Evidence, Strong, Supportive]
+  - run: [get, disease, 'MONDO:0016248', gene-validity, --source, gencc, --classification, Refuted]
+    exit: 2
+    expect:
+      /status: usage
+      /error/option: --classification
+      /error/valid_values_by_source:
+        equals:
+          gencc: [Animal Model Only, Definitive, Disputed Evidence, Limited, Moderate, No Known Disease Relationship, Refuted Evidence, Strong, Supportive]
+  - run: [sync, gencc]
+    expect:
+      /status: complete
+  - run: [get, disease, 'MONDO:0016248', gene-validity, --section-limit, '1']
+    expect:
+      /status: complete
+      /result/items/*/source: [clingen]
+      /sources/2/notices/*/message:
+        includes: "Rows are ordered by publisher, ClinGen first and then GenCC, in each publisher's export order."
+      /next/0/kind: page
+  - run: [get, disease, 'MONDO:0016248', gene-validity, --classification, refuted]
+    expect:
+      /status: complete
+      /query/classification: Refuted
+      /page/total: 3
+      /sources/2/count: 3
+      /sources/3/count: 0
+      /result/items/*/assertion/classification: [Refuted, Refuted, Refuted]
+  - run: [get, disease, 'MONDO:0016248', gene-validity, --classification, refuted evidence]
+    expect:
+      /status: complete
+      /query/classification: Refuted Evidence
+      /page/total: 3
+      /sources/2/count: 0
+      /sources/3/count: 3
+      /result/items/*/assertion/classification: [Refuted Evidence, Refuted Evidence, Refuted Evidence]

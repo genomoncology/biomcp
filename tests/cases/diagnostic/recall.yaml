@@ -1,0 +1,154 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "diagnostic-device-recall",
+  "story": "Native device recall records retain their own identifiers and join exact enforcement classification in search rows and cards, without projecting product-code metadata; a failed or wrong-identity join leaves the rows visible and the reply partial; an empty enforcement string states no value and no problem. An enforcement record whose recall record is missing still shows its own reason under a classification filter.",
+  "replay": "diagnostic/recall-synthetic",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "fda-device-recall",
+        "--manufacturer",
+        "Synthetic maker"
+      ],
+      "expect": {
+        "/result/count_unit": "recall-records",
+        "/result/items/0/header/recall_number": "Z-0001-2024",
+        "/result/items/0/classification": "Class II"
+      },
+      "max_bytes": 880,
+      "full_output_bytes": true
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "fda-device-recall",
+        "--product-code",
+        "ABC"
+      ],
+      "expect": {
+        "/sources/*/notices/*/message": {"includes": "Newest device recall event initiation date first."},
+        "/page/total": 1,
+        "/result/items/0/classification": "Class II"
+      },
+      "max_bytes": 843,
+      "full_output_bytes": true
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "fda-device-recall",
+        "--manufacturer",
+        "Failing join"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/result/items/0/header/recall_number": "Z-0002-2024",
+        "/result/items/0": {
+          "omits": [
+            "classification"
+          ]
+        },
+        "/sources/0/state": "failed"
+      },
+      "max_bytes": 1100,
+      "full_output_bytes": true
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "fda-device-recall",
+        "--manufacturer",
+        "Wrong join"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/result/items/0/header/recall_number": "Z-0003-2024",
+        "/result/items/0": {
+          "omits": [
+            "classification"
+          ]
+        },
+        "/sources/0/state": "failed",
+        "/problems/*/code": [
+          "identity.conflict"
+        ],
+        "/problems/*/field": [
+          "recall_number"
+        ]
+      },
+      "max_bytes": 1100,
+      "full_output_bytes": true
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "Z-0001-2024",
+        "--source",
+        "fda-device-recall"
+      ],
+      "expect": {
+        "/result/classification": "Class II",
+        "/result/k_numbers/0": "K000001",
+        "/result/pma_numbers/0": "P000001",
+        "/result": {
+          "omits": [
+            "initial_firm_notification",
+            "product_quantity"
+          ]
+        },
+        "": {
+          "omits": [
+            "problems"
+          ]
+        }
+      },
+      "max_bytes": 1064,
+      "full_output_bytes": true
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "fda-device-recall",
+        "--firm",
+        "Abbott",
+        "--classification",
+        "Class I",
+        "--initiated-from",
+        "2025-01-01",
+        "--initiated-to",
+        "2025-12-31"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 9,
+        "/result/items/4/header/recall_number": "Z-0112-2026",
+        "/result/items/4/classification": "Class I",
+        "/result/items/4/reason": "Abbott has become aware of a limited number of tip detachment events during catheter removal from the packaging.",
+        "/result/items/4/header": {
+          "omits": [
+            "firm",
+            "product_code"
+          ]
+        },
+        "/result/items/0/header/firm": "Abbott Diabetes Care, Inc.",
+        "/sources/0/notices/*/message": {
+          "includes": "1 of 5 returned rows have no exact openFDA device recall record and show only the recall number, classification and reason."
+        }
+      }
+    }
+  ]
+}

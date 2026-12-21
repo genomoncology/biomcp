@@ -1,0 +1,44 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "article-supplements",
+  "story": "A workbook sheet with an empty name is kept: the overview lists the named sheet and reports the unnamed one as a problem, and a search still reads the unnamed sheet's rows, which carry no sheet name.",
+  "replay": "article/supplements/synthetic-unnamed-sheet",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "supplement",
+        "28944238",
+        "MGG3-5-553-s002.xlsx"
+      ],
+      "expect": {
+        "/result/content/data/sheets/*/name": ["Synthetic variants"],
+        "/problems/*/field": {
+          "includes": "sheets.0.name"
+        }
+      },
+      "max_bytes": 6000
+    },
+    {
+      "run": [
+        "article",
+        "supplement",
+        "28944238",
+        "MGG3-5-553-s002.xlsx",
+        "--find",
+        "F1761I"
+      ],
+      "expect": {
+        "/page/total": 2,
+        "/result/content/data/rows/0/row": 2,
+        "/result/content/data/rows/0": {
+          "omits": ["sheet"]
+        },
+        "/result/content/data/rows/0/cells": ["SYNTH1", "F1761I unnamed sheet"],
+        "/result/content/data/rows/1/sheet": "Synthetic variants",
+        "/result/content/data/rows/1/cells": ["SYNTH2", "F1761I named sheet"]
+      },
+      "max_bytes": 6000
+    }
+  ]
+}

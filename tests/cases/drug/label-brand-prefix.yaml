@@ -1,0 +1,41 @@
+{
+  "verified": "tests/replies/drug/label-brand-prefix/provenance.json records the live openFDA replies of 2026-12-08 (job j57622) and their body hashes; openFDA held no label named Wellbutrin and two, WELLBUTRIN XL and WELLBUTRIN SR, whose brand names begin with it. The base commit 6c875b51a answered the same command absent, exit 1 (job j57591). The Drugs@FDA reference-drug lookup the label rule adds was recorded live on 2026-12-08 (job j58425) and is listed in the same provenance file.",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "A brand no label carries whole, Wellbutrin, reads a label whose brand name begins with it instead of coming back absent: WELLBUTRIN SR and WELLBUTRIN XL begin with it and are two FDA reference products, so the reply says no label carries the name whole, lists both products, reads the first by application number, WELLBUTRIN SR, as one of several, offers the other, and is partial.",
+  "replay": "drug/label-brand-prefix",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Wellbutrin",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/result/identity/id": "cbc8c074-f080-4489-a5ae-207b5fadeba3",
+        "/result/identity/name": "WELLBUTRIN SR",
+        "/result/identity/route": [
+          "ORAL"
+        ],
+        "/result/identity/name_resolution/basis": "brand",
+        "/result/identity/name_resolution/total": 2,
+        "/result/identity/name_resolution/reason": "no label carries this name as a whole brand or generic name; 2 labels carry a brand name that begins with it: WELLBUTRIN SR, WELLBUTRIN XL; chose WELLBUTRIN SR (cbc8c074-f080-4489-a5ae-207b5fadeba3) of 2 labels: 2 carry a brand name that begins with the asked name; 2 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; the name matches 2 FDA reference products: WELLBUTRIN SR (NDA020358, ORAL, set cbc8c074-f080-4489-a5ae-207b5fadeba3); WELLBUTRIN XL (NDA021515, ORAL, set a435da9d-f6e8-4ddc-897d-8cd2bf777b21); the first by application number is shown, as one of several",
+        "/result/identity/name_resolution/alternatives/0/args": [
+          "get",
+          "drug",
+          "a435da9d-f6e8-4ddc-897d-8cd2bf777b21",
+          "--source",
+          "openfda-label"
+        ],
+        "/result/label/state": "data"
+      },
+      "max_bytes": 4000
+    }
+  ]
+}

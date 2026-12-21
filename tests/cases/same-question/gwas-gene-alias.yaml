@@ -1,0 +1,53 @@
+{
+  "feature": "gwas-search",
+  "story": "A researcher asks the GWAS Catalog for associations mapped to HER2, the same gene as ERBB2. GWAS search looks the gene up in HGNC first by the one gene rule: HER2 is searched as ERBB2 and says so, and MLL2, a name of two genes, is partial and offers each.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json (pm job j58963); HGNC rows trimmed to the rows the replies read. Before the 1421 review, search gwas --gene HER2 was complete with 0 associations (ERBB2 33).",
+  "replay": "same-question/gwas-gene-alias",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "gwas",
+        "--gene",
+        "ERBB2",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 33
+      }
+    },
+    {
+      "run": [
+        "search",
+        "gwas",
+        "--gene",
+        "HER2",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 33,
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "gwas",
+        "--gene",
+        "MLL2",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/query/query/gene"
+      }
+    }
+  ]
+}

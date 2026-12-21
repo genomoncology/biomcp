@@ -1,0 +1,59 @@
+{
+  "live_check": "public",
+  "feature": "gene-identity",
+  "story": "A clean miss in a gene batch keeps the reply complete and explains where to find sections. A real symbol such as PDF is read as an ID when given first.",
+  "replay": "gene/main",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "BRAF",
+        "bogussection"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/absent": ["bogussection"],
+        "/result/items/0/status": "complete",
+        "/result/items/1/input": "bogussection",
+        "/result/items/1/status": "absent",
+        "/next/0/args": ["help", "get", "gene"],
+        "/sources/0/notices/*/message": {
+          "includes": "Some gene IDs were absent. If you meant a section, use protein, civic, clingen, gencc, clinvar, constraint, expression, pathways, oncokb, all. Run biomcp help get gene."
+        },
+        "": {"omits": ["incomplete"]}
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "PDF",
+        "BRAF"
+      ],
+      "expect": {
+        "/result/items/0/input": "PDF",
+        "/result/items/1/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "BRAF",
+        "PDF"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/option": "PDF",
+        "/next/0/args": [
+          "help",
+          "get",
+          "gene"
+        ]
+      }
+    }
+  ]
+}

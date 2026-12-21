@@ -1,0 +1,46 @@
+---
+title: How do I convert HGVS c. notation to GRCh38 genomic coordinates?
+description: "Resolve the description with the ClinGen Allele Registry: `biomcp
+  variant normalize --source car --hgvs 'NM_004985.5:c.35G>A'`. The reply maps
+  the transcript change to its ClinGen allele ID and its GRCh38 genomic
+  descriptions. KRAS c.35G>A, the change behind G12D, resolves to CA122538 and
+  NC_000012."
+goal: "Answer: How do I convert HGVS c. notation to GRCh38 genomic coordinates?"
+reader: Someone who searched for this question
+kind: answer
+verified: 2026-12-09
+sidebar:
+  hidden: true
+pagefind: true
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Resolve the description with the ClinGen Allele Registry: `biomcp variant normalize --source car --hgvs 'NM_004985.5:c.35G>A'`. The reply maps the transcript change to its ClinGen allele ID and its GRCh38 genomic descriptions. KRAS c.35G>A, the change behind G12D, resolves to CA122538 and NC_000012.12:g.25245350C>T.
+
+## Command
+
+<Example id="a-hgvs-grch38" />
+
+## Reading the output
+
+| Field | In this run | Meaning |
+| --- | --- | --- |
+| `outcome` | `resolved` | `resolved` means the Allele Registry knows the variant. |
+| `field` | `@id` | The Allele Registry field: `@id` is the allele's registry link, `genomicAlleles.GRCh38.hgvs` a GRCh38 genomic HGVS. |
+| `value` | `http://reg.genome.network/allele/CA1225…` | The value of that field. |
+
+## Why it works
+
+The registry stores each allele once and lists every description of it: transcripts, GRCh37 and GRCh38. BioMCP sends your text unchanged and returns the registry's mappings; it never edits the description to make it match.
+
+## Limits
+
+The description needs a versioned reference sequence, such as `NM_004985.5`. A reference-base mismatch can return `outcome: rejected`. If the registry cannot look up the accession or position, the call can exit 4 with reason `unavailable` and no outcome. `--source mutalyzer` and `--source variantvalidator` check the same description with other services.
+
+## Read next
+
+- [Look up a variant](/how-to/annotate-variants/)
+- [biomcp variant normalize](/reference/commands/variant-normalize/)
+
+Verified on 2026-12-09 with BioMCP 1.0.0.

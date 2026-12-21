@@ -1,0 +1,50 @@
+feature: variant-identity
+story: A current ClinVar record remains readable by either identifier when allele identity providers cannot map it.
+live_check: Recorded public MyVariant.info, ClinGen Allele Registry and ClinVar replies.
+replay: variant/clinvar-identity-fallback
+steps:
+  - run: [get, variant, "clinvar:217107"]
+    expect:
+      /status: complete
+      /result/resolution: unresolved
+      /result/candidates/0/record/id: "clinvar:217107"
+      /result/candidates/0/sections/clinvar/state: data
+      /result/candidates/0/sections/clinvar/data/page/total: 3
+      /result/candidates/0/identity: {omits: [representations]}
+  - run: [get, variant, VCV000217107]
+    expect:
+      /result/resolution: unresolved
+      /result/candidates/0/record/id: "clinvar:217107"
+      /result/candidates/0/sections/clinvar/state: data
+  - run: [get, variant, "clinvar:686612"]
+    expect:
+      /result/resolution: unresolved
+      /result/candidates/0/record/id: "clinvar:686612"
+      /result/candidates/0/sections/clinvar/state: data
+  - run: [get, variant, "clinvar:96966"]
+    expect:
+      /result/resolution: unresolved
+      /result/candidates/0/record/id: "clinvar:96966"
+      /result/candidates/0/sections/clinvar/state: data
+  - run: [get, variant, "clinvar:1527616"]
+    expect:
+      /status: complete
+      /result/resolution: unresolved
+      /result/candidates/0/record/id: "clinvar:1527616"
+      /result/candidates/0/sections/clinvar/state: data
+      /sources/0/source: myvariant
+      /sources/0/reason: out-of-scope
+  - run: [get, variant, "clinvar:217107", clinvar, erepo, predict]
+    expect:
+      /status: partial
+      /result/resolution: unresolved
+      /result/candidates/0/sections/clinvar/state: data
+      /result/candidates/0/sections/erepo/reason: no-join-id
+      /result/candidates/0/sections/predict/reason: no-join-id
+      /sources/*/source: {equals: [myvariant, car, clinvar]}
+  - run: [get, variant, "clinvar:999999999"]
+    exit: 1
+    expect:
+      /status: absent
+      /result/resolution: absent
+      /sources/*/source: {equals: [myvariant, car, clinvar]}

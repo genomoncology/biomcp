@@ -1,0 +1,62 @@
+{
+  "feature": "study-rows",
+  "story": "A study's BRAF mutations read the same for BRAF, braf and Entrez 673. cBioPortal knows the gene only as BRAF, so a gene it reports as not found is read again under its HGNC symbol and the reply says so.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54967); HGNC rows trimmed to the genes the case names. Before the fix, the sweep in pm job j54943 got 245 rows for BRAF and 673 but absent for braf.",
+  "replay": "same-question/study-gene-case",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "study",
+        "skcm_tcga_pan_can_atlas_2018",
+        "mutations",
+        "--gene",
+        "BRAF",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/entrez_gene_id": "673",
+        "/result/total": 245
+      }
+    },
+    {
+      "run": [
+        "get",
+        "study",
+        "skcm_tcga_pan_can_atlas_2018",
+        "mutations",
+        "--gene",
+        "braf",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/entrez_gene_id": "673",
+        "/result/total": 245,
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "braf is another letter case of the HGNC symbol BRAF; this answer is for BRAF."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "study",
+        "skcm_tcga_pan_can_atlas_2018",
+        "mutations",
+        "--gene",
+        "673",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/entrez_gene_id": "673",
+        "/result/total": 245
+      }
+    }
+  ]
+}

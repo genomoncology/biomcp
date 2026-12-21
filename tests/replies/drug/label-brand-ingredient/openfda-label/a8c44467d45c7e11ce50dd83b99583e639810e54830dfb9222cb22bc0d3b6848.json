@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=fb832474-88d9-4e29-95cd-fbc446944cc4",
+  "exchanges": [
+    {
+      "fetched": 1796700864,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 38,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data": [{"spl_version": 32, "published_date": "Sep 21, 2026", "title": "GLUMETZA (METFORMIN HYDROCHLORIDE) TABLET, FILM COATED, EXTENDED RELEASE [SANTARUS, INC.]", "setid": "fb832474-88d9-4e29-95cd-fbc446944cc4"}], "metadata": {"db_published_date": "Dec 04, 2026 10:53:28PM EST", "elements_per_page": 100, "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=fb832474-88d9-4e29-95cd-fbc446944cc4", "next_page_url": "null", "total_elements": 1, "total_pages": 1, "current_page": 1, "previous_page": "null", "previous_page_url": "null", "next_page": "null"}}
+      }
+    }
+  ]
+}

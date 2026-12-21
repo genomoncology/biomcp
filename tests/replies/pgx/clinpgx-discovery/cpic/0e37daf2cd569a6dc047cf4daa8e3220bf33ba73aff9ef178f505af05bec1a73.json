@@ -1,0 +1,21 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/drug?select=clinpgxid&name=imatch.%5EWarfarin%24&limit=2",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "clinpgxid": "PA451906"
+          }
+        ]
+      }
+    }
+  ]
+}

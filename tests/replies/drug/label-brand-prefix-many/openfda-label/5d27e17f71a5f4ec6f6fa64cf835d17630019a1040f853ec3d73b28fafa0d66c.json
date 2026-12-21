@@ -1,0 +1,136 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%221d089074-3969-ce6e-e063-6294a90aa70c%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "SUDAFED OM Sinus Severe Original Oxymetazoline Hydrochloride BENZYL ALCOHOL SODIUM PHOSPHATE, DIBASIC EDETATE DISODIUM SODIUM PHOSPHATE, MONOBASIC POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE PROPYLENE GLYCOL WATER OXYMETAZOLINE HYDROCHLORIDE OXYMETAZOLINE"
+              ],
+              "spl_unclassified_section": [
+                "Drug Facts"
+              ],
+              "active_ingredient": [
+                "Active ingredient Oxymetazoline hydrochloride 0.05%"
+              ],
+              "purpose": [
+                "Purpose Nasal decongestant"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves nasal congestion due to: common cold hay fever upper respiratory allergies temporarily relieves sinus congestion and pressure shrinks swollen nasal membranes so you can breathe more freely"
+              ],
+              "warnings": [
+                "Warnings Ask a doctor before use if you have heart disease high blood pressure thyroid disease diabetes trouble urinating due to an enlarged prostate gland When using this product do not use more than directed do not use for more than 3 days. Use only as directed. Frequent or prolonged use may cause nasal congestion to recur or worsen. temporary discomfort such as burning, stinging, sneezing or an increase in nasal discharge may occur use of this container by more than one person may spread infection Stop use and ask a doctor if symptoms persist If pregnant or breast-feeding, ask a health professional before use. Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away (1-800-222-1222)."
+              ],
+              "ask_doctor": [
+                "Ask a doctor before use if you have heart disease high blood pressure thyroid disease diabetes trouble urinating due to an enlarged prostate gland"
+              ],
+              "when_using": [
+                "When using this product do not use more than directed do not use for more than 3 days. Use only as directed. Frequent or prolonged use may cause nasal congestion to recur or worsen. temporary discomfort such as burning, stinging, sneezing or an increase in nasal discharge may occur use of this container by more than one person may spread infection"
+              ],
+              "stop_use": [
+                "Stop use and ask a doctor if symptoms persist"
+              ],
+              "pregnancy_or_breast_feeding": [
+                "If pregnant or breast-feeding, ask a health professional before use."
+              ],
+              "keep_out_of_reach_of_children": [
+                "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away (1-800-222-1222)."
+              ],
+              "dosage_and_administration": [
+                "Directions adults and children 6 to under 12 years of age (with adult supervision): 2 or 3 sprays in each nostril not more often than every 10 to 12 hours. Do not exceed 2 doses in any 24-hour period. children under 6 years of age: ask a doctor To Use: Push firmly down on cap and turn counter clockwise. To spray, squeeze bottle quickly and firmly. Do not tilt head backward while spraying. Wipe nozzle clean after use. Secure cap after use."
+              ],
+              "storage_and_handling": [
+                "Other information store at 20-25\u00b0C (68-77\u00b0F) retain carton for future reference on full labeling"
+              ],
+              "inactive_ingredient": [
+                "Inactive ingredients benzalkonium chloride solution, benzyl alcohol, dibasic sodium phosphate, edetate disodium, monobasic sodium phosphate, polyethylene glycol, povidone, propylene glycol, purified water"
+              ],
+              "questions": [
+                "Questions or comments? call 1-888-217-2117 (toll-free) or 215-273-8755 (collect)"
+              ],
+              "recent_major_changes": [
+                ""
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL NEW NDC 50580-787-01 SUDAFED \u00aeOM Oxymetazoline HCI 0.05%, Nasal Decongestant SINUS SEVERE ORIGINAL Nasal Spray Fast, powerful congestion relief due to colds or allergies UP TO 12 HR RELIEF MAXIMUM STRENGTH 1 fl oz (30 mL) sudafed-1"
+              ],
+              "set_id": "1d089074-3969-ce6e-e063-6294a90aa70c",
+              "id": "291005be-b77a-be4a-e063-6294a90a04f0",
+              "effective_time": "20241212",
+              "version": "2",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "SUDAFED OM Sinus Severe Original"
+                ],
+                "generic_name": [
+                  "OXYMETAZOLINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-787"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "NASAL"
+                ],
+                "substance_name": [
+                  "OXYMETAZOLINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1000990",
+                  "1001081"
+                ],
+                "spl_id": [
+                  "291005be-b77a-be4a-e063-6294a90a04f0"
+                ],
+                "spl_set_id": [
+                  "1d089074-3969-ce6e-e063-6294a90aa70c"
+                ],
+                "package_ndc": [
+                  "50580-787-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450528018"
+                ],
+                "unii": [
+                  "K89MJ0S5VY"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

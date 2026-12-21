@@ -1,0 +1,51 @@
+[package]
+name = "biomcp-fetch"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+# Every tests/*.rs file is a test program listed below or a module of one (1454).
+autotests = false
+
+[dependencies]
+prost.workspace = true
+tonic = { workspace = true, features = ["codegen"] }
+h2 = { workspace = true }
+hyper = { version = "1", default-features = false, features = ["http2"] }
+tokio = { workspace = true }
+tokio-rustls = { workspace = true }
+base64.workspace = true
+csv.workspace = true
+flate2.workspace = true
+biomcp-types = { workspace = true }
+biomcp-decode = { workspace = true }
+url.workspace = true
+idna_adapter.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+ureq.workspace = true
+rustls.workspace = true
+ring.workspace = true
+# Typed CA-as-leaf diagnostics reuse rustls' already locked verifier error.
+webpki = { package = "rustls-webpki", version = "=0.103.16", default-features = false, features = ["std"] }
+rustls-platform-verifier.workspace = true
+sha2.workspace = true
+httpdate.workspace = true
+quick-xml.workspace = true
+rusqlite.workspace = true
+
+tempfile.workspace = true
+
+[dev-dependencies]
+biomcp-test-support.workspace = true
+rusqlite = { workspace = true, features = ["trace"] }
+
+[lints]
+workspace = true
+
+[package.metadata.cargo-machete]
+# This exact direct constraint selects url's ASCII-only IDNA backend.
+ignored = ["idna_adapter"]
+
+[[test]]
+name = "fetch"

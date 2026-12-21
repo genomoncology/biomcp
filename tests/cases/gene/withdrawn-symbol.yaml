@@ -1,0 +1,31 @@
+feature: gene-identity
+story: A shared withdrawn HGNC symbol asks the caller to choose a candidate. The exact HGNC identifier still resolves the withdrawn record.
+live_check: Synthetic additions to retained HGNC files.
+replay: gene/withdrawn-symbol
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, gene, ZZWITHDRAWNX]
+    expect: &ambiguous
+      /status: complete
+      /result/items/0/answer/resolution: ambiguous-withdrawn
+      /result/items/0/answer/candidates/*/hgnc_id: ['HGNC:990001', 'HGNC:990002']
+      /result/items/0/answer/candidates/1/merged_into: ['HGNC:6692']
+      /next/*/kind: [disambiguate, disambiguate]
+  - mcp_call:
+      name: gene
+      arguments:
+        action: get
+        get: {id: ZZWITHDRAWNX}
+    expect: *ambiguous
+  - run: [get, gene, 'HGNC:990001']
+    expect: &verified
+      /status: complete
+      /result/items/0/answer/resolution: withdrawn
+      /result/items/0/answer/hgnc_id: 'HGNC:990001'
+      /result/items/0/answer/symbol: ZZWITHDRAWNX
+  - mcp_call:
+      name: gene
+      arguments:
+        action: get
+        get: {id: 'HGNC:990001'}
+    expect: *verified

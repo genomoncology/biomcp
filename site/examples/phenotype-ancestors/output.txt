@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "total": 4,
+  "ancestors": [
+    "HP:0000001 All",
+    "HP:0000118 Phenotypic abnormality",
+    "HP:0000707 Abnormality of the nervous system",
+    "HP:0012638 Abnormal nervous system physiology"
+  ],
+  "sources": [
+    {
+      "source": "ols",
+      "state": "ok"
+    }
+  ]
+}

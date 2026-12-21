@@ -1,0 +1,71 @@
+{
+  "feature": "drug-native-sources",
+  "live_check": "public",
+  "story": "A caller reads source-stated ChEMBL indication and cross-reference values from retained publisher replies.",
+  "verified": "Existing ChEMBL CC BY-SA 3.0 source fixtures and their original request dates remain in tests/fixtures/drug/native/provenance.json. Bodies copied unchanged: 010.json 4d432e495473f7dcd8c8c8e37b58f6f173140fcc90c3d4f34b9fac28e63ce46a, 011.json 42fa20820af908bb5546fdbe50e01083a018bf588b65674a9df67993f2c61a45; the family-filtered indication page was captured on 2026-11-27 (SHA256 1bdf499b728a53d8e5511292c03b289392e288b224de3d60c2e65d54e5924f57)",
+  "replay": "drug/native-chembl",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "CHEMBL941",
+        "indications",
+        "--source",
+        "chembl",
+        "--section-limit",
+        "1",
+        "--section-offset",
+        "36"
+      ],
+      "expect": {
+        "/result/identity/id": "CHEMBL941",
+        "/status": "complete",
+        "/page/total": 134,
+        "/next/*/kind": {"includes": "page"},
+        "/page/offset": 36,
+        "/page/returned": 1,
+        "/result/indications/data/records/0/disease_references/0/id": "EFO:0000220",
+        "/result/indications/data/records/0/disease_references/1/id": "D054198",
+        "/result/indications/data/records/0/stage/value": "3.0",
+        "/result/indications/data/records/0/attribution/source": "chembl",
+        "/result/indications/data/records/0": { "omits": ["drug"] },
+        "/result": { "omits": ["indication_attribution", "regulatory_context"] }
+      },
+      "max_bytes": 2139
+    },
+    {
+      "run": [
+        "get", "drug", "CHEMBL941", "indications", "--source", "chembl",
+        "--section-limit", "1", "--section-offset", "36", "--fields", "stage.value"
+      ],
+      "expect": {
+        "/result/indications/data/records/0/stage/value": "3.0",
+        "/result/indications/data/records/0/attribution/source": "chembl"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "CHEMBL1201585",
+        "xrefs",
+        "--source",
+        "chembl",
+        "--section-limit",
+        "1",
+        "--section-offset",
+        "1"
+      ],
+      "expect": {
+        "/page/total": 12,
+        "/page/offset": 1,
+        "/result/xrefs/data/records/0/identity/id": "human/EPAR/ogivri",
+        "/result/xrefs/data/records/0/identity/namespace": "EMA",
+        "/result/xrefs/data/records/0/identity/identity_level": "unknown",
+        "/result/xrefs/data/records/0/attribution/source": "chembl"
+      },
+      "max_bytes": 1253
+    }
+  ]
+}

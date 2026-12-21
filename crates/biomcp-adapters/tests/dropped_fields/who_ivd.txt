@@ -1,0 +1,2 @@
+# Checked against a private publisher replay, pm job j54314, 2026-12-03; the Git check uses an authored reply because the publisher terms forbid committing real rows.
+# Paths whose removal leaves the adapter projection unchanged.

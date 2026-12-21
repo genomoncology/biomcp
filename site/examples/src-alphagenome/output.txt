@@ -1,0 +1,14 @@
+## Result
+
+**config:** keys.alphagenome\_api\_key
+
+**environment:** ALPHAGENOME\_API\_KEY
+
+**guidance:** biomcp key set alphagenome
+
+**source:** alphagenome
+
+**status:** complete
+
+
+<https://biomcp.org/reference/commands/help-key-alphagenome/>

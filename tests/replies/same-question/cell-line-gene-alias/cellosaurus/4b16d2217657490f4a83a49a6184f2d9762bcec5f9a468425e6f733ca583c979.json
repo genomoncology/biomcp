@@ -1,0 +1,264 @@
+{
+  "method": "GET",
+  "source": "cellosaurus",
+  "url": "https://api.cellosaurus.org/search/cell-line?q=var%3A%22ERBB2%22&format=json&fields=ac%2Cid%2Csy%2Cox%2Cdi%2Cca%2Cvar&rows=3",
+  "exchanges": [
+    {
+      "fetched": 1796779085,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 375,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "Cellosaurus": {
+    "cell-line-list": [
+      {
+        "accession-list": [
+          {
+            "type": "primary",
+            "value": "CVCL_A2CN"
+          }
+        ],
+        "category": "Cancer cell line",
+        "disease-list": [
+          {
+            "accession": "C7888",
+            "category": "Medical resources",
+            "database": "NCIt",
+            "iri": "http://purl.obolibrary.org/obo/NCIT_C7888",
+            "label": "Small intestinal adenocarcinoma",
+            "url": "https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C7888"
+          },
+          {
+            "accession": "Orphanet_104075",
+            "category": "Medical resources",
+            "database": "ORDO",
+            "iri": "http://www.orpha.net/ORDO/Orphanet_104075",
+            "label": "Adenocarcinoma of the small instestine",
+            "url": "https://www.ebi.ac.uk/ols4/ontologies/ordo/classes/http%253A%252F%252Fwww.orpha.net%252FORDO%252FOrphanet_104075"
+          }
+        ],
+        "name-list": [
+          {
+            "type": "identifier",
+            "value": "SBA-16"
+          }
+        ],
+        "sequence-variation-list": [
+          {
+            "mutation-description": "p.Tyr803His (c.2407T>C)",
+            "mutation-type": "Simple",
+            "source-list": [
+              {
+                "reference": {
+                  "resource-internal-ref": "PubMed=30352910"
+                }
+              }
+            ],
+            "variation-type": "Mutation",
+            "xref-list": [
+              {
+                "accession": "HGNC:3430",
+                "category": "Organism-specific databases",
+                "database": "HGNC",
+                "label": "ERBB2",
+                "url": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:3430"
+              }
+            ],
+            "zygosity-type": "Unspecified"
+          }
+        ],
+        "species-list": [
+          {
+            "accession": "9606",
+            "category": "Taxonomy",
+            "database": "NCBI_TaxID",
+            "iri": "http://purl.obolibrary.org/obo/NCBITaxon_9606",
+            "label": "Homo sapiens (Human)",
+            "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=9606&lvl=3"
+          }
+        ]
+      },
+      {
+        "accession-list": [
+          {
+            "type": "primary",
+            "value": "CVCL_WH05"
+          }
+        ],
+        "category": "Cancer cell line",
+        "disease-list": [
+          {
+            "accession": "C4004",
+            "category": "Medical resources",
+            "database": "NCIt",
+            "iri": "http://purl.obolibrary.org/obo/NCIT_C4004",
+            "label": "Gastric adenocarcinoma",
+            "url": "https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C4004"
+          }
+        ],
+        "name-list": [
+          {
+            "type": "identifier",
+            "value": "KKP"
+          }
+        ],
+        "sequence-variation-list": [
+          {
+            "mutation-description": "p.Ser903Arg (c.2709T>G)",
+            "mutation-type": "Simple",
+            "source-list": [
+              {
+                "reference": {
+                  "resource-internal-ref": "PubMed=26919099"
+                }
+              }
+            ],
+            "variation-type": "Mutation",
+            "xref-list": [
+              {
+                "accession": "HGNC:3430",
+                "category": "Organism-specific databases",
+                "database": "HGNC",
+                "label": "ERBB2",
+                "url": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:3430"
+              }
+            ],
+            "zygosity-type": "Unspecified"
+          },
+          {
+            "mutation-description": "p.Pro1170Ala (c.3508C>G)",
+            "mutation-type": "Simple",
+            "source-list": [
+              {
+                "reference": {
+                  "resource-internal-ref": "PubMed=26919099"
+                }
+              }
+            ],
+            "variation-type": "Mutation",
+            "xref-list": [
+              {
+                "accession": "HGNC:3430",
+                "category": "Organism-specific databases",
+                "database": "HGNC",
+                "label": "ERBB2",
+                "url": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:3430"
+              },
+              {
+                "accession": "VCV000134082",
+                "category": "Polymorphism and mutation databases",
+                "database": "ClinVar",
+                "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/VCV000134082"
+              }
+            ],
+            "zygosity-type": "Unspecified"
+          },
+          {
+            "mutation-description": "p.Thr757Lys (c.2270C>A)",
+            "mutation-type": "Simple",
+            "source-list": [
+              {
+                "reference": {
+                  "resource-internal-ref": "PubMed=26919099"
+                }
+              }
+            ],
+            "variation-type": "Mutation",
+            "xref-list": [
+              {
+                "accession": "HGNC:3431",
+                "category": "Organism-specific databases",
+                "database": "HGNC",
+                "label": "ERBB3",
+                "url": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:3431"
+              }
+            ],
+            "zygosity-type": "Unspecified"
+          }
+        ],
+        "species-list": [
+          {
+            "accession": "9606",
+            "category": "Taxonomy",
+            "database": "NCBI_TaxID",
+            "iri": "http://purl.obolibrary.org/obo/NCBITaxon_9606",
+            "label": "Homo sapiens (Human)",
+            "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=9606&lvl=3"
+          }
+        ]
+      },
+      {
+        "accession-list": [
+          {
+            "type": "primary",
+            "value": "CVCL_A8QP"
+          }
+        ],
+        "category": "Cancer cell line",
+        "disease-list": [
+          {
+            "accession": "C34447",
+            "category": "Medical resources",
+            "database": "NCIt",
+            "iri": "http://purl.obolibrary.org/obo/NCIT_C34447",
+            "label": "Head and neck squamous cell carcinoma",
+            "url": "https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C34447"
+          }
+        ],
+        "name-list": [
+          {
+            "type": "identifier",
+            "value": "LB919-SCCHN"
+          }
+        ],
+        "sequence-variation-list": [
+          {
+            "mutation-description": "p.Ile655Val (c.1963A>G)",
+            "mutation-type": "Simple",
+            "source-list": [
+              {
+                "reference": {
+                  "resource-internal-ref": "PubMed=28765120"
+                }
+              }
+            ],
+            "variation-type": "Mutation",
+            "xref-list": [
+              {
+                "accession": "HGNC:3430",
+                "category": "Organism-specific databases",
+                "database": "HGNC",
+                "label": "ERBB2",
+                "url": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:3430"
+              },
+              {
+                "accession": "VCV000013873",
+                "category": "Polymorphism and mutation databases",
+                "database": "ClinVar",
+                "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/VCV000013873"
+              }
+            ],
+            "zygosity-type": "Unspecified"
+          }
+        ],
+        "species-list": [
+          {
+            "accession": "9606",
+            "category": "Taxonomy",
+            "database": "NCBI_TaxID",
+            "iri": "http://purl.obolibrary.org/obo/NCBITaxon_9606",
+            "label": "Homo sapiens (Human)",
+            "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=9606&lvl=3"
+          }
+        ]
+      }
+    ]
+  }
+}
+      }
+    }
+  ]
+}

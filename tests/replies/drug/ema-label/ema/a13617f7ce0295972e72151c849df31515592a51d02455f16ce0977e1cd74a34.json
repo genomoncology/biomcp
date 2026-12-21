@@ -1,0 +1,51 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/report/referrals-output-json-report_en.json",
+  "exchanges": [
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "{\"meta\": {\"total_records\": 1, \"timestamp\": \"2026-12-19T06:06:22Z\"}, \"data\": [{\"reference_number\": \"EMEA/H/A-31/0001\", \"european_commission_decision_date\": \"01/01/2025\"}]}"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "{\"meta\": {\"total_records\": 1, \"timestamp\": \"2026-12-19T06:06:22Z\"}, \"data\": [{\"reference_number\": \"EMEA/H/A-31/0001\", \"european_commission_decision_date\": \"01/01/2025\"}]}"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "{\"meta\": {\"total_records\": 1, \"timestamp\": \"2026-12-19T06:06:22Z\"}, \"data\": [{\"reference_number\": \"EMEA/H/A-31/0001\", \"european_commission_decision_date\": \"01/01/2025\"}]}"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "{\"meta\": {\"total_records\": 1, \"timestamp\": \"2026-12-19T06:06:22Z\"}, \"data\": [{\"reference_number\": \"EMEA/H/A-31/0001\", \"european_commission_decision_date\": \"01/01/2025\"}]}"
+      }
+    }
+  ]
+}

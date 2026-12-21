@@ -1,0 +1,51 @@
+---
+title: Is there an MCP server for ClinicalTrials.gov?
+description: Connect BioMCP to an MCP client and search ClinicalTrials.gov
+  trials, eligibility criteria and site locations from that client.
+goal: "Answer: Is there an MCP server for ClinicalTrials.gov?"
+reader: Someone who searched for this question
+kind: answer
+verified: 2026-12-18
+sidebar:
+  hidden: true
+pagefind: true
+---
+
+import Example from '../../../components/Example.astro';
+import ExampleFile from '../../../components/ExampleFile.astro';
+
+BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Yes, BioMCP 1.0 runs as an MCP server whose `trial` tool searches ClinicalTrials.gov by default. Connect a local client using the entry from `biomcp mcp-config`, then let your client call `trial` through `call_tool`. This stdio session asks ClinicalTrials.gov for three recruiting melanoma trials that mention BRAF V600E.
+
+## Command
+
+The example reads `messages.json`:
+
+<ExampleFile id="a-clinicaltrials-mcp" file="messages.json" />
+
+<Example id="a-clinicaltrials-mcp" />
+
+## Reading the output
+
+| Field | In this run | Meaning |
+| --- | --- | --- |
+| `nct_id` | `NCT07751042` | The ClinicalTrials.gov identifier. Pass it to `trial` with `action: "get"` to read eligibility or sites. |
+| `status` | `RECRUITING` | The study's overall recruitment status as ClinicalTrials.gov reports it. |
+| `title` | `Phase 1/2 Study of Intravenous Injectio…` | The registered study title, shortened to 52 characters by `cut`. |
+
+## Why it works
+
+Starting `biomcp serve` exposes `search_tools` to inspect tool schemas and `call_tool` to execute them. Passing `trial` with `action: "search"` sends your condition, variant and status filters to ClinicalTrials.gov and returns the same JSON reply as `biomcp search trial`. Follow any returned NCT ID with `action: "get"` and a section such as `eligibility`, `locations` or `results`. With an NCI key, setting `source: "nci"` queries the NCI Clinical Trials Search API instead.
+
+## Limits
+
+A trial listing shows what a sponsor registered; it is not eligibility advice or an enrollment recommendation. Variant filters match registry text and eligibility criteria rather than a molecular profile, so trials that name only a gene or drug can be missed. Sponsor entries can lag behind site recruitment status, and an empty reply describes only that query and its filters.
+
+## Read next
+
+- [Find clinical trials by condition, gene or variant](/how-to/find-trials/)
+- [MCP server tools](/reference/mcp-server/)
+- [How to use the MCP](/getting-started/use-the-mcp/)
+- [Connect an agent](/getting-started/mcp-clients/)
+- [ClinicalTrials.gov (ctgov)](/sources/clinicaltrials-gov/)
+
+Verified on 2026-12-18 with BioMCP 1.0.0.

@@ -1,0 +1,256 @@
+{
+  "$defs": {
+    "Accession": {
+      "description": "A reference sequence accession: RefSeq or Ensembl with its version, or LRG.",
+      "pattern": "^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENS[GTP][0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$",
+      "type": "string"
+    },
+    "Allele": {
+      "description": "Source-stated interbase replacement; equality never claims normalized equivalence.",
+      "properties": {
+        "alternate": {
+          "$ref": "#/$defs/Sequence",
+          "description": "Replacement bases as an IUPAC string, empty for a deletion."
+        },
+        "location": {
+          "$ref": "#/$defs/SequenceLocation",
+          "description": "Reference sequence accession and zero-based half-open span of the replacement."
+        },
+        "reference": {
+          "$ref": "#/$defs/Sequence",
+          "description": "Reference bases as an IUPAC string, empty for an insertion."
+        }
+      },
+      "required": [
+        "location",
+        "reference",
+        "alternate"
+      ],
+      "type": "object"
+    },
+    "Build": {
+      "description": "The assembly stated by the source; no default is inferred.",
+      "enum": [
+        "GRCh37",
+        "GRCh38"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Genome Reference Consortium human build 37.",
+        " Genome Reference Consortium human build 38."
+      ],
+      "x-enum-open": true
+    },
+    "Expression": {
+      "description": "Source expression checked for its reference and syntax only, without a full parser or normalization.",
+      "properties": {
+        "syntax": {
+          "$ref": "#/$defs/ExpressionSyntax",
+          "description": "Notation used to write the expression."
+        },
+        "syntax_version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version of the notation when stated by the source."
+        },
+        "value": {
+          "$ref": "#/$defs/Text",
+          "description": "Original expression text."
+        }
+      },
+      "required": [
+        "syntax",
+        "value"
+      ],
+      "type": "object"
+    },
+    "ExpressionSyntax": {
+      "description": "Published syntax label for a source-preserved expression; cytogenetic text has no checked form and stays unchecked notation.",
+      "enum": [
+        "hgvs.g",
+        "hgvs.c",
+        "hgvs.n",
+        "hgvs.r",
+        "hgvs.p",
+        "hgvs.m",
+        "hgvs.o",
+        "spdi",
+        "gnomad",
+        "vcf"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " HGVS genomic description.",
+        " HGVS coding description.",
+        " HGVS noncoding transcript description.",
+        " HGVS RNA description.",
+        " HGVS protein description.",
+        " HGVS mitochondrial description.",
+        " HGVS circular genomic description.",
+        " NCBI SPDI interbase description.",
+        " gnomAD chromosome-position-reference-alternate identifier.",
+        " Padded VCF chromosome-position-reference-alternate text."
+      ],
+      "x-enum-open": true
+    },
+    "ReferenceAssembly": {
+      "description": "Native publisher vocabulary; new values are retained unchanged. Known values: GRCh38; GRCh37; NCBI36; ",
+      "type": "string"
+    },
+    "Sequence": {
+      "description": "A literal IUPAC DNA sequence; empty sequences express insertions or deletions.",
+      "pattern": "^[ACGTNRYSWKMBDHV]*$",
+      "type": "string"
+    },
+    "SequenceLocation": {
+      "description": "An interbase interval on one versioned sequence accession.",
+      "properties": {
+        "sequence": {
+          "$ref": "#/$defs/Accession",
+          "description": "Versioned source sequence, without an inferred genome build."
+        },
+        "span": {
+          "$ref": "#/$defs/Span0",
+          "description": "Zero-based half-open bounds."
+        }
+      },
+      "required": [
+        "sequence",
+        "span"
+      ],
+      "type": "object"
+    },
+    "Span0": {
+      "description": "A zero-based half-open span with ordered bounds; empty spans are valid.",
+      "properties": {
+        "end": {
+          "description": "Zero-based interbase end offset, excluded from the span.",
+          "format": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "start": {
+          "description": "Zero-based interbase start offset, included in the span.",
+          "format": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.representation/6",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source's own expression, assembly and optional source-stated interbase allele; a build never disagrees with a GRCh37, GRCh38 or NCBI36 stated assembly.",
+  "not": {
+    "anyOf": [
+      {
+        "properties": {
+          "assembly": {
+            "description": "Stated assembly other than GRCh37.",
+            "enum": [
+              "GRCh38",
+              "NCBI36"
+            ]
+          },
+          "build": {
+            "const": "GRCh37",
+            "description": "Caller build GRCh37."
+          }
+        },
+        "required": [
+          "build",
+          "assembly"
+        ]
+      },
+      {
+        "properties": {
+          "assembly": {
+            "description": "Stated assembly other than GRCh38.",
+            "enum": [
+              "GRCh37",
+              "NCBI36"
+            ]
+          },
+          "build": {
+            "const": "GRCh38",
+            "description": "Caller build GRCh38."
+          }
+        },
+        "required": [
+          "build",
+          "assembly"
+        ]
+      }
+    ],
+    "description": "A build that disagrees with the known assembly the source states."
+  },
+  "properties": {
+    "allele": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Allele"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source-supplied allele, without local normalization or equivalence inference."
+    },
+    "assembly": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReferenceAssembly"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Assembly as the source names it, kept even when it is not a Build."
+    },
+    "build": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Build"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Build the caller placed this form on, omitted when absent; it matches a GRCh37 or GRCh38 stated assembly and is absent beside NCBI36."
+    },
+    "expression": {
+      "$ref": "#/$defs/Expression",
+      "description": "Published notation kept unchanged."
+    },
+    "source": {
+      "$ref": "#/$defs/Text",
+      "description": "Source asserting this form."
+    }
+  },
+  "required": [
+    "source",
+    "expression"
+  ],
+  "title": "Representation",
+  "type": "object"
+}

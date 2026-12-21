@@ -1,0 +1,6 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/translations
+/translations/*/definition
+/translations/*/language
+/translations/*/name
+/translations/*/status

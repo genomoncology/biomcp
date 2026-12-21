@@ -1,0 +1,16 @@
+feature: drug-fda-dsc
+story: A communication found through the shipped index states where and when its index row was collected.
+live_check: Public recorded communication page with the index replay omitted.
+replay: drug/fda-dsc-seed-fallback
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: 4ec3359d-b7fe-41ca-9724-9602b68d8ca6, source: fda-dsc}
+    expect:
+      /status: complete
+      /result/header/page_read: true
+      /sources/0/copies/0/origin: bundled
+      /sources/0/copies/0/captured: "2026-11-20"

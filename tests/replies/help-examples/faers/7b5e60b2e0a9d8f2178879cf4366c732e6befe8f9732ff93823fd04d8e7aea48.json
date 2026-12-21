@@ -1,0 +1,2755 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22pembrolizumab%22%20OR%20patient.drug.openfda.brand_name%3A%22pembrolizumab%22%20OR%20patient.drug.medicinalproduct%3A%22pembrolizumab%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Lambrolizumab%22%20OR%20patient.drug.openfda.brand_name%3A%22Lambrolizumab%22%20OR%20patient.drug.medicinalproduct%3A%22Lambrolizumab%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22MK-3475%22%20OR%20patient.drug.openfda.brand_name%3A%22MK-3475%22%20OR%20patient.drug.medicinalproduct%3A%22MK-3475%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Keytruda%22%20OR%20patient.drug.openfda.brand_name%3A%22Keytruda%22%20OR%20patient.drug.medicinalproduct%3A%22Keytruda%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22SCH-900475%22%20OR%20patient.drug.openfda.brand_name%3A%22SCH-900475%22%20OR%20patient.drug.medicinalproduct%3A%22SCH-900475%22%29%29%20AND%20receivedate%3A%5B20240101%20TO%2020241231%5D&limit=5&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796714680,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 452,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 5,
+      "total": 16100
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "24791324",
+      "primarysourcecountry": "JP",
+      "occurcountry": "JP",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20250115",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20241231",
+      "receiptdateformat": "102",
+      "receiptdate": "20241231",
+      "fulfillexpeditecriteria": "1",
+      "companynumb": "JP-MSD-M2024-54737",
+      "primarysource": {
+        "reportercountry": "JP",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "1",
+        "senderorganization": "MERCK"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "66",
+        "patientonsetageunit": "801",
+        "patientsex": "1",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Amyotrophic lateral sclerosis",
+            "reactionoutcome": "6"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "KEYTRUDA",
+            "drugauthorizationnumb": "125514",
+            "drugstructuredosagenumb": "200",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "3",
+            "drugintervaldosagedefinition": "803",
+            "drugdosagetext": "200 MILLIGRAM, Q3W",
+            "drugdosageform": "Solution for injection",
+            "drugadministrationroute": "041",
+            "drugindication": "Non-small cell lung cancer",
+            "drugstartdateformat": "610",
+            "drugstartdate": "202408",
+            "actiondrug": "4",
+            "activesubstance": {
+              "activesubstancename": "PEMBROLIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA125514"
+              ],
+              "brand_name": [
+                "KEYTRUDA"
+              ],
+              "generic_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "manufacturer_name": [
+                "Merck Sharp & Dohme LLC"
+              ],
+              "product_ndc": [
+                "0006-3026",
+                "0006-3029"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "rxcui": [
+                "1657746",
+                "1657749",
+                "1657750",
+                "1657751"
+              ],
+              "spl_id": [
+                "2291b8ec-f403-4671-9dda-da13b1a824f8"
+              ],
+              "spl_set_id": [
+                "9333c79b-d487-4538-a9f0-71b91a02b287"
+              ],
+              "package_ndc": [
+                "0006-3029-01",
+                "0006-3029-02",
+                "0006-3026-01",
+                "0006-3026-02",
+                "0006-3026-04"
+              ],
+              "nui": [
+                "N0000191260",
+                "N0000191259"
+              ],
+              "pharm_class_epc": [
+                "Programmed Death Receptor-1 Blocking Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "DPT0O3T46P"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "PEMETREXED DISODIUM",
+            "drugdosagetext": "UNK",
+            "drugadministrationroute": "065",
+            "activesubstance": {
+              "activesubstancename": "PEMETREXED DISODIUM"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA204890",
+                "NDA021462",
+                "ANDA208696",
+                "ANDA209085",
+                "NDA215179",
+                "ANDA215460",
+                "ANDA211899",
+                "ANDA209851",
+                "ANDA202596",
+                "NDA214657",
+                "ANDA090384",
+                "ANDA215479",
+                "ANDA203774"
+              ],
+              "brand_name": [
+                "PEMETREXED",
+                "ALIMTA",
+                "PEMRYDI RTU",
+                "PEMETREXED DISODIUM"
+              ],
+              "generic_name": [
+                "PEMETREXED DISODIUM"
+              ],
+              "manufacturer_name": [
+                "Sagent Pharmaceuticals",
+                "Qilu Pharmaceutical Co., Ltd.",
+                "Eli Lilly and Company",
+                "Meitheal Pharmaceuticals Inc.",
+                "BluePoint Laboratories",
+                "Amneal Pharmaceuticals LLC",
+                "Camber Pharmaceuticals, Inc.",
+                "Waverley Pharma Inc",
+                "NorthStar RxLLC",
+                "Dr. Reddys Laboratories Inc",
+                "Somerset Therapeutics LLC",
+                "Sandoz Inc.",
+                "Fresenius Kabi USA, LLC",
+                "SHILPA MEDICARE LIMITED"
+              ],
+              "product_ndc": [
+                "25021-260",
+                "25021-261",
+                "67184-0503",
+                "67184-0504",
+                "0002-7623",
+                "0002-7640",
+                "71288-166",
+                "71288-167",
+                "68001-546",
+                "68001-538",
+                "68001-539",
+                "70121-2453",
+                "70121-2461",
+                "70121-2462",
+                "31722-336",
+                "31722-337",
+                "72338-100",
+                "72338-101",
+                "68001-545",
+                "72603-325",
+                "72603-425",
+                "43598-370",
+                "43598-386",
+                "43598-387",
+                "70069-834",
+                "70069-835",
+                "0781-3518",
+                "0781-3519",
+                "0781-3520",
+                "63323-134",
+                "63323-450",
+                "63323-621",
+                "63323-622",
+                "71288-145",
+                "71288-146",
+                "71288-147",
+                "71288-148",
+                "63759-3048",
+                "63759-3049",
+                "63759-3050",
+                "75907-408",
+                "68001-543",
+                "68001-544"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMETREXED DISODIUM HEMIPENTAHYDRATE",
+                "PEMETREXED DISODIUM HEPTAHYDRATE",
+                "PEMETREXED DISODIUM"
+              ],
+              "rxcui": [
+                "1728072",
+                "1728077",
+                "1728075",
+                "1728079",
+                "2601728",
+                "2637958",
+                "2637964",
+                "2637966",
+                "2637967",
+                "2637968",
+                "2637969",
+                "2602136",
+                "2602363",
+                "2602365",
+                "2602366"
+              ],
+              "spl_id": [
+                "54581a8b-ea74-4481-9b05-a802a13dcd15",
+                "0dc735ab-c4c9-4e19-bb80-8a439be7208c",
+                "3af0bc84-13d6-46aa-a4c0-c62410b73bc6",
+                "ff3919aa-86df-48e3-b7e2-48d268b53dc5",
+                "fa3ecbbb-86e3-6fca-e053-6394a90a56d9",
+                "eed98f1e-acdf-28da-e053-2a95a90a046c",
+                "b6a00be1-95d1-4b91-93bf-4430a57eeff6",
+                "31b2e68a-5c70-b490-e063-6294a90aaab0",
+                "d0687ba7-a598-4409-8459-0204bcb6d9f3",
+                "fa3ecbbb-86e6-6fca-e053-6394a90a56d9",
+                "c754c764-7f07-480c-b130-c5ce64cf0b80",
+                "ad279b3e-152b-998b-a0d8-f96ecff31439",
+                "34c64c32-89bd-e0a0-e063-6394a90a8ddf",
+                "764ab64b-c642-4314-83a9-efee79fe83a3",
+                "c7ff62a1-e697-4a7c-9907-59163f393528",
+                "b369ac27-0118-4e53-be05-c9ba2dbf6875",
+                "2c36c55c-1ed5-4fe9-814d-52642ab52cbd",
+                "b7d2bdd5-36b6-96d3-2cf8-52c53dfcf6be",
+                "0759eb55-d7ae-c87a-e063-6394a90abe08",
+                "6276b655-49ad-49cb-ab32-e376faa966b4"
+              ],
+              "spl_set_id": [
+                "fa8f1f52-3f05-4ae8-bfec-7f0a029e6825",
+                "46a9b89d-7135-4e0c-b8e4-52580554769b",
+                "f5a860f3-37ec-429c-ae04-9c88d7c55c08",
+                "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+                "61588f3c-4c06-4c35-a000-201dd1019093",
+                "c9f34c00-1176-4f44-8cff-bae5bdc0c40f",
+                "0f006b06-ab85-423d-ba0c-dfc3fc25844e",
+                "2ca1ce75-5284-4282-b76a-3700d203c714",
+                "95633c32-89a8-4275-94e7-939c9f2e6135",
+                "14974d4e-2f01-4e02-aea2-c28b3ca0781c",
+                "64f4a9ed-26ff-4bc7-bef1-4faa98b35563",
+                "1d8bcf03-e055-a274-7844-ae9a523e3c4c",
+                "39219e4b-80a6-4d4f-96a3-1202e542d050",
+                "7ac04ab7-7f8c-46ce-ab56-a7a08cd02ab3",
+                "ae77f00f-d43b-4b75-afd5-a2a9cb7138da",
+                "b185f459-5489-4e18-8521-1686b5d16f67",
+                "fe432994-e61b-4a87-8c98-cc20b847d0fe",
+                "9483f06f-d725-0928-32a7-63aa12426740",
+                "4cc1574b-3d2f-489b-9ad3-55695bb97200",
+                "e0d000a3-b9d2-4fa9-9591-f7acb077481d"
+              ],
+              "package_ndc": [
+                "25021-260-10",
+                "25021-261-50",
+                "67184-0503-1",
+                "67184-0504-1",
+                "0002-7640-01",
+                "0002-7623-01",
+                "71288-166-10",
+                "71288-167-50",
+                "68001-546-41",
+                "68001-538-41",
+                "68001-539-41",
+                "70121-2453-1",
+                "70121-2461-1",
+                "70121-2462-1",
+                "31722-336-31",
+                "31722-337-31",
+                "72338-100-01",
+                "72338-101-01",
+                "68001-545-41",
+                "72603-325-01",
+                "72603-425-01",
+                "43598-386-62",
+                "43598-387-11",
+                "43598-370-74",
+                "70069-834-01",
+                "70069-835-01",
+                "0781-3518-76",
+                "0781-3519-90",
+                "0781-3520-91",
+                "63323-134-10",
+                "63323-450-50",
+                "63323-621-00",
+                "63323-622-00",
+                "71288-145-10",
+                "71288-146-50",
+                "71288-147-50",
+                "71288-148-51",
+                "63759-3048-1",
+                "63759-3049-1",
+                "63759-3050-1",
+                "75907-408-62",
+                "68001-543-41",
+                "68001-544-41",
+                "71288-166-91",
+                "71288-167-95"
+              ],
+              "unii": [
+                "F4GSH45R4C",
+                "9T47E4OM16",
+                "2PKU919BA9"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "CARBOPLATIN",
+            "drugdosagetext": "UNK",
+            "drugadministrationroute": "065",
+            "activesubstance": {
+              "activesubstancename": "CARBOPLATIN"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA077861",
+                "ANDA076517",
+                "ANDA077059",
+                "ANDA207324",
+                "NDA219921",
+                "ANDA077269",
+                "ANDA205487",
+                "ANDA206775",
+                "ANDA077266"
+              ],
+              "brand_name": [
+                "CARBOPLATIN",
+                "KYXATA"
+              ],
+              "generic_name": [
+                "CARBOPLATIN"
+              ],
+              "manufacturer_name": [
+                "Apotex Corp.",
+                "Hospira, Inc.",
+                "Gland Pharma Limited",
+                "Teyro Labs Private Limited",
+                "AVYXA Pharma, LLC",
+                "Teva Parenteral Medicines, Inc.",
+                "Natco Pharma USA LLC",
+                "Eugia US LLC",
+                "Accord Healthcare, Inc.",
+                "BPI Labs LLC",
+                "Fresenius Kabi USA, LLC"
+              ],
+              "product_ndc": [
+                "60505-6282",
+                "61703-150",
+                "61703-360",
+                "61703-262",
+                "61703-600",
+                "68083-190",
+                "68083-191",
+                "68083-192",
+                "68083-193",
+                "82511-003",
+                "82511-004",
+                "82511-005",
+                "82511-006",
+                "83831-141",
+                "83831-140",
+                "83831-142",
+                "0703-4239",
+                "0703-4244",
+                "0703-4246",
+                "0703-4248",
+                "69339-364",
+                "69339-365",
+                "69339-366",
+                "69339-367",
+                "61703-339",
+                "55150-333",
+                "55150-334",
+                "55150-335",
+                "55150-386",
+                "16729-295",
+                "54288-164",
+                "54288-165",
+                "54288-166",
+                "54288-167",
+                "63323-172"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "CARBOPLATIN"
+              ],
+              "rxcui": [
+                "597195",
+                "2721602"
+              ],
+              "spl_id": [
+                "0e68e276-b0df-4f03-e063-6394a90a22b9",
+                "5aa72c15-8033-4559-b257-373371b18958",
+                "5af07c55-5bef-4da3-91fa-9b3d8d1253d3",
+                "2b3f8994-659d-b905-e063-6394a90a3aec",
+                "abca9035-3ea6-421d-9ffb-07b7dee6cc28",
+                "bed4c1cf-f3ef-4faa-b2a4-24ee9a9879df",
+                "4c89cedc-e48b-445c-ad05-54dbe60e4fb0",
+                "0ddf4411-7138-412a-908a-fadf22bdfb79",
+                "6029d051-ee8d-44cc-8dae-b91c3385d4c3",
+                "5f9d65c8-75c4-6fb3-e063-6394a90a87cf",
+                "b943761e-6a46-45a0-bdb4-1fec1e101f8c",
+                "c0a7463c-d90f-4060-a54e-6a4888e8af0e",
+                "3a1dd588-13b0-4d58-8d46-3a25a4fc6b40",
+                "5abfcb87-bb02-4384-9c9d-7d0e3e809311"
+              ],
+              "spl_set_id": [
+                "1c275825-0275-4c73-b650-e4c1519f13b8",
+                "47677091-fd20-49af-933c-c9dd2be21de9",
+                "9eb057eb-29ce-40d2-9ac8-ed107f25f5ab",
+                "f64a0cbe-7fe3-407e-8933-21c30e1a1ebc",
+                "f91c48da-68d1-4aa7-89b8-d84a3e8b629b",
+                "f330f5a2-2cad-402f-bcbb-26245a753276",
+                "4c89cedc-e48b-445c-ad05-54dbe60e4fb0",
+                "c3ae9880-44bb-4f4e-93d8-8a5e21708a30",
+                "f5fe9a20-47a5-45b9-ab06-c6158d9b6aca",
+                "48aa7ef3-9f44-2a08-e054-00144ff88e88",
+                "e176b6ef-2ff6-498b-a9d8-7a634d147f37",
+                "5484d2f0-0cc2-4bba-8f26-c7f6539a9606",
+                "b4fa7aac-c9d2-4af4-a281-3e6cfc502ff6",
+                "5abfcb87-bb02-4384-9c9d-7d0e3e809311"
+              ],
+              "package_ndc": [
+                "60505-6282-1",
+                "60505-6282-3",
+                "60505-6282-6",
+                "60505-6282-7",
+                "61703-360-18",
+                "61703-150-05",
+                "61703-262-05",
+                "61703-600-05",
+                "68083-190-01",
+                "68083-191-01",
+                "68083-192-01",
+                "68083-193-01",
+                "82511-004-15",
+                "82511-003-05",
+                "82511-005-45",
+                "82511-006-60",
+                "83831-140-02",
+                "83831-141-08",
+                "83831-142-50",
+                "0703-4244-01",
+                "0703-4246-01",
+                "0703-4248-01",
+                "0703-4239-01",
+                "69339-364-05",
+                "69339-365-15",
+                "69339-366-45",
+                "69339-367-60",
+                "61703-339-18",
+                "61703-339-22",
+                "61703-339-50",
+                "61703-339-56",
+                "55150-333-01",
+                "55150-334-01",
+                "55150-335-01",
+                "55150-386-01",
+                "16729-295-31",
+                "16729-295-33",
+                "16729-295-34",
+                "16729-295-12",
+                "16729-295-38",
+                "0703-4244-81",
+                "0703-4246-81",
+                "0703-4248-81",
+                "0703-4239-81",
+                "54288-165-01",
+                "54288-166-01",
+                "54288-167-01",
+                "54288-164-01",
+                "63323-172-60",
+                "55150-335-00",
+                "55150-386-00"
+              ],
+              "nui": [
+                "N0000175413",
+                "N0000175073"
+              ],
+              "pharm_class_epc": [
+                "Platinum-based Drug [EPC]"
+              ],
+              "unii": [
+                "BG3F62OND5"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20240101"
+        }
+      }
+    },
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "24791512",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20250114",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnessdeath": "1",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20241231",
+      "receiptdateformat": "102",
+      "receiptdate": "20241231",
+      "fulfillexpeditecriteria": "1",
+      "companynumb": "US-009507513-2412USA009643",
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "3"
+      },
+      "sender": {
+        "sendertype": "1",
+        "senderorganization": "MERCK"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Death",
+            "reactionoutcome": "5"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "KEYTRUDA",
+            "drugauthorizationnumb": "125514",
+            "drugdosageform": "Powder for injection",
+            "actiondrug": "6",
+            "drugadditional": "4",
+            "activesubstance": {
+              "activesubstancename": "PEMBROLIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA125514"
+              ],
+              "brand_name": [
+                "KEYTRUDA"
+              ],
+              "generic_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "manufacturer_name": [
+                "Merck Sharp & Dohme LLC"
+              ],
+              "product_ndc": [
+                "0006-3026",
+                "0006-3029"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "rxcui": [
+                "1657746",
+                "1657749",
+                "1657750",
+                "1657751"
+              ],
+              "spl_id": [
+                "2291b8ec-f403-4671-9dda-da13b1a824f8"
+              ],
+              "spl_set_id": [
+                "9333c79b-d487-4538-a9f0-71b91a02b287"
+              ],
+              "package_ndc": [
+                "0006-3029-01",
+                "0006-3029-02",
+                "0006-3026-01",
+                "0006-3026-02",
+                "0006-3026-04"
+              ],
+              "nui": [
+                "N0000191260",
+                "N0000191259"
+              ],
+              "pharm_class_epc": [
+                "Programmed Death Receptor-1 Blocking Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "DPT0O3T46P"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "safetyreportversion": "2",
+      "safetyreportid": "24791569",
+      "primarysourcecountry": "FR",
+      "occurcountry": "FR",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20250409",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnesshospitalization": "1",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20241231",
+      "receiptdateformat": "102",
+      "receiptdate": "20250127",
+      "fulfillexpeditecriteria": "1",
+      "authoritynumb": "FR-AFSSAPS-MA2024001802",
+      "duplicate": "1",
+      "reportduplicate": {
+        "duplicatesource": "EU-HA-EVHUMAN",
+        "duplicatenumb": "FR-AFSSAPS-MA2025000056"
+      },
+      "primarysource": {
+        "reportercountry": "FR",
+        "qualification": "2"
+      },
+      "sender": {
+        "sendertype": "6",
+        "senderorganization": "ASTELLAS"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "74",
+        "patientonsetageunit": "801",
+        "patientagegroup": "6",
+        "patientweight": "77",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Anaphylactic shock",
+            "reactionoutcome": "1"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Anaphylactic shock",
+            "reactionoutcome": "1"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PADCEV",
+            "drugbatchnumb": "Unknown",
+            "drugauthorizationnumb": "761137",
+            "drugstructuredosagenumb": "96",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugdosageform": "Infusion",
+            "drugadministrationroute": "042",
+            "drugindication": "Bladder cancer",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20230928",
+            "drugenddateformat": "102",
+            "drugenddate": "20230928",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "ENFORTUMAB VEDOTIN-EJFV"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA761137"
+              ],
+              "brand_name": [
+                "PADCEV EJFV"
+              ],
+              "generic_name": [
+                "ENFORTUMAB VEDOTIN"
+              ],
+              "manufacturer_name": [
+                "SEAGEN INC."
+              ],
+              "product_ndc": [
+                "51144-020",
+                "51144-030"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "ENFORTUMAB VEDOTIN"
+              ],
+              "rxcui": [
+                "2268311",
+                "2268315",
+                "2268317",
+                "2268319"
+              ],
+              "spl_id": [
+                "e8e304ca-8a56-4869-96e2-427ee4a1fe3c"
+              ],
+              "spl_set_id": [
+                "b5631d3e-4604-4363-8f20-11dfc5a4a8ed"
+              ],
+              "package_ndc": [
+                "51144-020-01",
+                "51144-030-01"
+              ],
+              "unii": [
+                "DLE8519RWM"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PADCEV",
+            "drugauthorizationnumb": "761137",
+            "drugindication": "Transitional cell carcinoma",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "ENFORTUMAB VEDOTIN-EJFV"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA761137"
+              ],
+              "brand_name": [
+                "PADCEV EJFV"
+              ],
+              "generic_name": [
+                "ENFORTUMAB VEDOTIN"
+              ],
+              "manufacturer_name": [
+                "SEAGEN INC."
+              ],
+              "product_ndc": [
+                "51144-020",
+                "51144-030"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "ENFORTUMAB VEDOTIN"
+              ],
+              "rxcui": [
+                "2268311",
+                "2268315",
+                "2268317",
+                "2268319"
+              ],
+              "spl_id": [
+                "e8e304ca-8a56-4869-96e2-427ee4a1fe3c"
+              ],
+              "spl_set_id": [
+                "b5631d3e-4604-4363-8f20-11dfc5a4a8ed"
+              ],
+              "package_ndc": [
+                "51144-020-01",
+                "51144-030-01"
+              ],
+              "unii": [
+                "DLE8519RWM"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "KEYTRUDA",
+            "drugbatchnumb": "Unknown",
+            "drugstructuredosagenumb": "200",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "4",
+            "drugintervaldosagedefinition": "803",
+            "drugdosagetext": "C1 ON 08/04/2023, C2 ON 08/30/2023, C3 ON 09/25/2023",
+            "drugdosageform": "Unknown",
+            "drugadministrationroute": "042",
+            "drugindication": "Bladder cancer",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20230804",
+            "drugenddateformat": "102",
+            "drugenddate": "20230925",
+            "drugtreatmentduration": "52",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "PEMBROLIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA125514"
+              ],
+              "brand_name": [
+                "KEYTRUDA"
+              ],
+              "generic_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "manufacturer_name": [
+                "Merck Sharp & Dohme LLC"
+              ],
+              "product_ndc": [
+                "0006-3026",
+                "0006-3029"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "rxcui": [
+                "1657746",
+                "1657749",
+                "1657750",
+                "1657751"
+              ],
+              "spl_id": [
+                "2291b8ec-f403-4671-9dda-da13b1a824f8"
+              ],
+              "spl_set_id": [
+                "9333c79b-d487-4538-a9f0-71b91a02b287"
+              ],
+              "package_ndc": [
+                "0006-3029-01",
+                "0006-3029-02",
+                "0006-3026-01",
+                "0006-3026-02",
+                "0006-3026-04"
+              ],
+              "nui": [
+                "N0000191260",
+                "N0000191259"
+              ],
+              "pharm_class_epc": [
+                "Programmed Death Receptor-1 Blocking Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "DPT0O3T46P"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20230925"
+        }
+      }
+    },
+    {
+      "safetyreportversion": "2",
+      "safetyreportid": "24791974",
+      "primarysourcecountry": "NL",
+      "occurcountry": "NL",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20250408",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnessdeath": "1",
+      "seriousnesshospitalization": "1",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20241231",
+      "receiptdateformat": "102",
+      "receiptdate": "20250326",
+      "fulfillexpeditecriteria": "1",
+      "companynumb": "NL-009507513-2412NLD006079",
+      "primarysource": {
+        "reportercountry": "NL",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "6",
+        "senderorganization": "Unknown Manufacturer"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "72",
+        "patientonsetageunit": "801",
+        "patientagegroup": "6",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Malignant neoplasm progression",
+            "reactionoutcome": "5"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "COVID-19",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Superinfection bacterial",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Cutaneous lupus erythematosus",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Pulmonary embolism",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Blister",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Erythema multiforme",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Stevens-Johnson syndrome",
+            "reactionoutcome": "6"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Toxic epidermal necrolysis",
+            "reactionoutcome": "6"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PEMETREXED",
+            "drugbatchnumb": "Unknown",
+            "drugauthorizationnumb": "215179",
+            "drugdosageform": "Unknown",
+            "drugadministrationroute": "065",
+            "drugindication": "Non-small cell lung cancer stage IV",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20221122",
+            "drugenddateformat": "102",
+            "drugenddate": "20221122",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "PEMETREXED"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA210661",
+                "NDA209472",
+                "ANDA204890",
+                "NDA214218",
+                "ANDA208696",
+                "ANDA214632",
+                "ANDA209085",
+                "ANDA215460",
+                "ANDA211899",
+                "ANDA216582",
+                "ANDA209851",
+                "NDA214657",
+                "ANDA090384",
+                "ANDA215479",
+                "ANDA203485",
+                "NDA215179",
+                "ANDA203774",
+                "NDA208419"
+              ],
+              "brand_name": [
+                "AXTLE",
+                "PEMFEXY",
+                "PEMETREXED"
+              ],
+              "generic_name": [
+                "PEMETREXED",
+                "PEMETREXED DISODIUM"
+              ],
+              "manufacturer_name": [
+                "Avyxa Pharma, LLC",
+                "Acacia Pharma, Ltd.",
+                "Sagent Pharmaceuticals",
+                "Qilu Pharmaceutical Co., Ltd.",
+                "Hospira, Inc.",
+                "Meitheal Pharmaceuticals Inc.",
+                "BluePoint Laboratories",
+                "Eugia US LLC",
+                "Camber Pharmaceuticals, Inc.",
+                "Waverley Pharma Inc",
+                "Solco Healthcare US, LLC",
+                "NorthStar RxLLC",
+                "Somerset Therapeutics LLC",
+                "Sandoz Inc.",
+                "Fresenius Kabi USA, LLC",
+                "Eagle Pharmaceuticals, Inc.",
+                "Accord Healthcare Inc.",
+                "SHILPA MEDICARE LIMITED",
+                "Teva Pharmaceuticals, Inc."
+              ],
+              "product_ndc": [
+                "83831-131",
+                "83831-132",
+                "71390-250",
+                "25021-260",
+                "25021-261",
+                "67184-0503",
+                "67184-0504",
+                "0409-1045",
+                "0409-2188",
+                "0409-3532",
+                "71288-166",
+                "71288-167",
+                "68001-535",
+                "68001-536",
+                "68001-537",
+                "68001-546",
+                "55150-381",
+                "55150-382",
+                "55150-383",
+                "68001-538",
+                "68001-539",
+                "31722-336",
+                "31722-337",
+                "72338-100",
+                "72338-101",
+                "43547-632",
+                "68001-545",
+                "72603-325",
+                "72603-425",
+                "0409-0004",
+                "0409-0020",
+                "0409-0021",
+                "70069-834",
+                "70069-835",
+                "0781-3518",
+                "0781-3519",
+                "0781-3520",
+                "63323-134",
+                "63323-450",
+                "63323-621",
+                "63323-622",
+                "42367-531",
+                "71288-145",
+                "71288-146",
+                "71288-147",
+                "71288-148",
+                "16729-229",
+                "16729-230",
+                "16729-244",
+                "63759-3048",
+                "63759-3049",
+                "63759-3050",
+                "68001-543",
+                "68001-544",
+                "0480-4514",
+                "0480-4516",
+                "0480-4515"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMETREXED",
+                "PEMETREXED MONOHYDRATE",
+                "PEMETREXED DISODIUM HEMIPENTAHYDRATE",
+                "PEMETREXED DISODIUM",
+                "PEMETREXED DISODIUM HEPTAHYDRATE"
+              ],
+              "rxcui": [
+                "1728072",
+                "1728077",
+                "2699339",
+                "2699341",
+                "2590672",
+                "2590677",
+                "2602363",
+                "2602365",
+                "2602366",
+                "2601728",
+                "2602136",
+                "2637958",
+                "2637966",
+                "2637968"
+              ],
+              "spl_id": [
+                "6e125601-ebbb-4fe6-9d9e-80d093b12532",
+                "49baf2a0-c1bf-49a8-a2f9-176cae0b7410",
+                "54581a8b-ea74-4481-9b05-a802a13dcd15",
+                "0dc735ab-c4c9-4e19-bb80-8a439be7208c",
+                "54cf7e63-ef81-4ced-b833-a73ad8980230",
+                "ff3919aa-86df-48e3-b7e2-48d268b53dc5",
+                "044d8cd9-3d5c-5c5e-e063-6394a90a3bbf",
+                "fa3ecbbb-86e3-6fca-e053-6394a90a56d9",
+                "d9465d8d-67cb-4650-8c84-a9293d45ac92",
+                "eed98f1e-acdf-28da-e053-2a95a90a046c",
+                "31b2e68a-5c70-b490-e063-6294a90aaab0",
+                "d0687ba7-a598-4409-8459-0204bcb6d9f3",
+                "b2088b2f-1c23-4bbf-91b3-1fc879180b8f",
+                "fa3ecbbb-86e6-6fca-e053-6394a90a56d9",
+                "c754c764-7f07-480c-b130-c5ce64cf0b80",
+                "b61d5060-31ca-4067-8e5c-d31e76c6390d",
+                "34c64c32-89bd-e0a0-e063-6394a90a8ddf",
+                "764ab64b-c642-4314-83a9-efee79fe83a3",
+                "c7ff62a1-e697-4a7c-9907-59163f393528",
+                "efadeccf-c754-46aa-999e-4da07a4cd2ce",
+                "b369ac27-0118-4e53-be05-c9ba2dbf6875",
+                "1d874430-c6ce-cff2-e063-6394a90a4a49",
+                "2c36c55c-1ed5-4fe9-814d-52642ab52cbd",
+                "0759eb55-d7ae-c87a-e063-6394a90abe08",
+                "6276b655-49ad-49cb-ab32-e376faa966b4",
+                "21155bd2-118e-4ce6-adb8-dddc69ae34c7"
+              ],
+              "spl_set_id": [
+                "9582c46c-d8b0-44b7-a2ee-9c86f5e9b7b1",
+                "caef07ce-066b-4c48-98dc-974b05ebbbe0",
+                "fa8f1f52-3f05-4ae8-bfec-7f0a029e6825",
+                "46a9b89d-7135-4e0c-b8e4-52580554769b",
+                "3ae68628-7ab0-4491-b3ae-6a8330b719c8",
+                "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+                "495c6751-8d6f-4093-8108-9bed283fce03",
+                "61588f3c-4c06-4c35-a000-201dd1019093",
+                "737ead51-f73c-414f-b68f-d3affc27a225",
+                "c9f34c00-1176-4f44-8cff-bae5bdc0c40f",
+                "2ca1ce75-5284-4282-b76a-3700d203c714",
+                "95633c32-89a8-4275-94e7-939c9f2e6135",
+                "bd0ada98-3237-4465-8ba2-3a12c33116fb",
+                "14974d4e-2f01-4e02-aea2-c28b3ca0781c",
+                "64f4a9ed-26ff-4bc7-bef1-4faa98b35563",
+                "3e087418-69ff-47fa-93c2-f28699309433",
+                "39219e4b-80a6-4d4f-96a3-1202e542d050",
+                "7ac04ab7-7f8c-46ce-ab56-a7a08cd02ab3",
+                "ae77f00f-d43b-4b75-afd5-a2a9cb7138da",
+                "2308f4e8-21c8-49c1-a5b8-deb8610bac6a",
+                "b185f459-5489-4e18-8521-1686b5d16f67",
+                "dfd19e67-54cb-c062-e053-2995a90a294a",
+                "fe432994-e61b-4a87-8c98-cc20b847d0fe",
+                "4cc1574b-3d2f-489b-9ad3-55695bb97200",
+                "e0d000a3-b9d2-4fa9-9591-f7acb077481d",
+                "8b660f68-b770-4e0a-b2f9-25e663deecc3"
+              ],
+              "package_ndc": [
+                "83831-131-01",
+                "83831-132-01",
+                "71390-250-02",
+                "25021-260-10",
+                "25021-261-50",
+                "67184-0503-1",
+                "67184-0504-1",
+                "0409-1045-01",
+                "0409-2188-01",
+                "0409-3532-01",
+                "71288-166-10",
+                "71288-167-50",
+                "68001-535-41",
+                "68001-536-41",
+                "68001-537-41",
+                "68001-546-41",
+                "55150-381-01",
+                "55150-382-01",
+                "55150-383-01",
+                "68001-538-41",
+                "68001-539-41",
+                "31722-336-31",
+                "31722-337-31",
+                "72338-100-01",
+                "72338-101-01",
+                "43547-632-01",
+                "68001-545-41",
+                "72603-325-01",
+                "72603-425-01",
+                "0409-0020-02",
+                "0409-0021-03",
+                "0409-0004-04",
+                "70069-834-01",
+                "70069-835-01",
+                "0781-3518-76",
+                "0781-3519-90",
+                "0781-3520-91",
+                "63323-134-10",
+                "63323-450-50",
+                "63323-621-00",
+                "63323-622-00",
+                "42367-531-33",
+                "71288-145-10",
+                "71288-146-50",
+                "71288-147-50",
+                "71288-148-51",
+                "16729-229-03",
+                "16729-230-11",
+                "16729-244-38",
+                "63759-3048-1",
+                "63759-3049-1",
+                "63759-3050-1",
+                "68001-543-41",
+                "68001-544-41",
+                "71288-166-91",
+                "71288-167-95",
+                "0480-4516-01",
+                "0480-4514-01",
+                "0480-4515-01"
+              ],
+              "nui": [
+                "N0000175584",
+                "N0000000111"
+              ],
+              "pharm_class_epc": [
+                "Folate Analog Metabolic Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Folic Acid Metabolism Inhibitors [MoA]"
+              ],
+              "unii": [
+                "04Q9AIZ7NO",
+                "236Y2F7D9J",
+                "F4GSH45R4C",
+                "2PKU919BA9",
+                "9T47E4OM16"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PEMETREXED",
+            "drugbatchnumb": "Unknown",
+            "drugauthorizationnumb": "215179",
+            "drugdosageform": "Unknown",
+            "drugadministrationroute": "065",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20221213",
+            "drugenddateformat": "102",
+            "drugenddate": "20221213",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "PEMETREXED"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA210661",
+                "NDA209472",
+                "ANDA204890",
+                "NDA214218",
+                "ANDA208696",
+                "ANDA214632",
+                "ANDA209085",
+                "ANDA215460",
+                "ANDA211899",
+                "ANDA216582",
+                "ANDA209851",
+                "NDA214657",
+                "ANDA090384",
+                "ANDA215479",
+                "ANDA203485",
+                "NDA215179",
+                "ANDA203774",
+                "NDA208419"
+              ],
+              "brand_name": [
+                "AXTLE",
+                "PEMFEXY",
+                "PEMETREXED"
+              ],
+              "generic_name": [
+                "PEMETREXED",
+                "PEMETREXED DISODIUM"
+              ],
+              "manufacturer_name": [
+                "Avyxa Pharma, LLC",
+                "Acacia Pharma, Ltd.",
+                "Sagent Pharmaceuticals",
+                "Qilu Pharmaceutical Co., Ltd.",
+                "Hospira, Inc.",
+                "Meitheal Pharmaceuticals Inc.",
+                "BluePoint Laboratories",
+                "Eugia US LLC",
+                "Camber Pharmaceuticals, Inc.",
+                "Waverley Pharma Inc",
+                "Solco Healthcare US, LLC",
+                "NorthStar RxLLC",
+                "Somerset Therapeutics LLC",
+                "Sandoz Inc.",
+                "Fresenius Kabi USA, LLC",
+                "Eagle Pharmaceuticals, Inc.",
+                "Accord Healthcare Inc.",
+                "SHILPA MEDICARE LIMITED",
+                "Teva Pharmaceuticals, Inc."
+              ],
+              "product_ndc": [
+                "83831-131",
+                "83831-132",
+                "71390-250",
+                "25021-260",
+                "25021-261",
+                "67184-0503",
+                "67184-0504",
+                "0409-1045",
+                "0409-2188",
+                "0409-3532",
+                "71288-166",
+                "71288-167",
+                "68001-535",
+                "68001-536",
+                "68001-537",
+                "68001-546",
+                "55150-381",
+                "55150-382",
+                "55150-383",
+                "68001-538",
+                "68001-539",
+                "31722-336",
+                "31722-337",
+                "72338-100",
+                "72338-101",
+                "43547-632",
+                "68001-545",
+                "72603-325",
+                "72603-425",
+                "0409-0004",
+                "0409-0020",
+                "0409-0021",
+                "70069-834",
+                "70069-835",
+                "0781-3518",
+                "0781-3519",
+                "0781-3520",
+                "63323-134",
+                "63323-450",
+                "63323-621",
+                "63323-622",
+                "42367-531",
+                "71288-145",
+                "71288-146",
+                "71288-147",
+                "71288-148",
+                "16729-229",
+                "16729-230",
+                "16729-244",
+                "63759-3048",
+                "63759-3049",
+                "63759-3050",
+                "68001-543",
+                "68001-544",
+                "0480-4514",
+                "0480-4516",
+                "0480-4515"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMETREXED",
+                "PEMETREXED MONOHYDRATE",
+                "PEMETREXED DISODIUM HEMIPENTAHYDRATE",
+                "PEMETREXED DISODIUM",
+                "PEMETREXED DISODIUM HEPTAHYDRATE"
+              ],
+              "rxcui": [
+                "1728072",
+                "1728077",
+                "2699339",
+                "2699341",
+                "2590672",
+                "2590677",
+                "2602363",
+                "2602365",
+                "2602366",
+                "2601728",
+                "2602136",
+                "2637958",
+                "2637966",
+                "2637968"
+              ],
+              "spl_id": [
+                "6e125601-ebbb-4fe6-9d9e-80d093b12532",
+                "49baf2a0-c1bf-49a8-a2f9-176cae0b7410",
+                "54581a8b-ea74-4481-9b05-a802a13dcd15",
+                "0dc735ab-c4c9-4e19-bb80-8a439be7208c",
+                "54cf7e63-ef81-4ced-b833-a73ad8980230",
+                "ff3919aa-86df-48e3-b7e2-48d268b53dc5",
+                "044d8cd9-3d5c-5c5e-e063-6394a90a3bbf",
+                "fa3ecbbb-86e3-6fca-e053-6394a90a56d9",
+                "d9465d8d-67cb-4650-8c84-a9293d45ac92",
+                "eed98f1e-acdf-28da-e053-2a95a90a046c",
+                "31b2e68a-5c70-b490-e063-6294a90aaab0",
+                "d0687ba7-a598-4409-8459-0204bcb6d9f3",
+                "b2088b2f-1c23-4bbf-91b3-1fc879180b8f",
+                "fa3ecbbb-86e6-6fca-e053-6394a90a56d9",
+                "c754c764-7f07-480c-b130-c5ce64cf0b80",
+                "b61d5060-31ca-4067-8e5c-d31e76c6390d",
+                "34c64c32-89bd-e0a0-e063-6394a90a8ddf",
+                "764ab64b-c642-4314-83a9-efee79fe83a3",
+                "c7ff62a1-e697-4a7c-9907-59163f393528",
+                "efadeccf-c754-46aa-999e-4da07a4cd2ce",
+                "b369ac27-0118-4e53-be05-c9ba2dbf6875",
+                "1d874430-c6ce-cff2-e063-6394a90a4a49",
+                "2c36c55c-1ed5-4fe9-814d-52642ab52cbd",
+                "0759eb55-d7ae-c87a-e063-6394a90abe08",
+                "6276b655-49ad-49cb-ab32-e376faa966b4",
+                "21155bd2-118e-4ce6-adb8-dddc69ae34c7"
+              ],
+              "spl_set_id": [
+                "9582c46c-d8b0-44b7-a2ee-9c86f5e9b7b1",
+                "caef07ce-066b-4c48-98dc-974b05ebbbe0",
+                "fa8f1f52-3f05-4ae8-bfec-7f0a029e6825",
+                "46a9b89d-7135-4e0c-b8e4-52580554769b",
+                "3ae68628-7ab0-4491-b3ae-6a8330b719c8",
+                "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+                "495c6751-8d6f-4093-8108-9bed283fce03",
+                "61588f3c-4c06-4c35-a000-201dd1019093",
+                "737ead51-f73c-414f-b68f-d3affc27a225",
+                "c9f34c00-1176-4f44-8cff-bae5bdc0c40f",
+                "2ca1ce75-5284-4282-b76a-3700d203c714",
+                "95633c32-89a8-4275-94e7-939c9f2e6135",
+                "bd0ada98-3237-4465-8ba2-3a12c33116fb",
+                "14974d4e-2f01-4e02-aea2-c28b3ca0781c",
+                "64f4a9ed-26ff-4bc7-bef1-4faa98b35563",
+                "3e087418-69ff-47fa-93c2-f28699309433",
+                "39219e4b-80a6-4d4f-96a3-1202e542d050",
+                "7ac04ab7-7f8c-46ce-ab56-a7a08cd02ab3",
+                "ae77f00f-d43b-4b75-afd5-a2a9cb7138da",
+                "2308f4e8-21c8-49c1-a5b8-deb8610bac6a",
+                "b185f459-5489-4e18-8521-1686b5d16f67",
+                "dfd19e67-54cb-c062-e053-2995a90a294a",
+                "fe432994-e61b-4a87-8c98-cc20b847d0fe",
+                "4cc1574b-3d2f-489b-9ad3-55695bb97200",
+                "e0d000a3-b9d2-4fa9-9591-f7acb077481d",
+                "8b660f68-b770-4e0a-b2f9-25e663deecc3"
+              ],
+              "package_ndc": [
+                "83831-131-01",
+                "83831-132-01",
+                "71390-250-02",
+                "25021-260-10",
+                "25021-261-50",
+                "67184-0503-1",
+                "67184-0504-1",
+                "0409-1045-01",
+                "0409-2188-01",
+                "0409-3532-01",
+                "71288-166-10",
+                "71288-167-50",
+                "68001-535-41",
+                "68001-536-41",
+                "68001-537-41",
+                "68001-546-41",
+                "55150-381-01",
+                "55150-382-01",
+                "55150-383-01",
+                "68001-538-41",
+                "68001-539-41",
+                "31722-336-31",
+                "31722-337-31",
+                "72338-100-01",
+                "72338-101-01",
+                "43547-632-01",
+                "68001-545-41",
+                "72603-325-01",
+                "72603-425-01",
+                "0409-0020-02",
+                "0409-0021-03",
+                "0409-0004-04",
+                "70069-834-01",
+                "70069-835-01",
+                "0781-3518-76",
+                "0781-3519-90",
+                "0781-3520-91",
+                "63323-134-10",
+                "63323-450-50",
+                "63323-621-00",
+                "63323-622-00",
+                "42367-531-33",
+                "71288-145-10",
+                "71288-146-50",
+                "71288-147-50",
+                "71288-148-51",
+                "16729-229-03",
+                "16729-230-11",
+                "16729-244-38",
+                "63759-3048-1",
+                "63759-3049-1",
+                "63759-3050-1",
+                "68001-543-41",
+                "68001-544-41",
+                "71288-166-91",
+                "71288-167-95",
+                "0480-4516-01",
+                "0480-4514-01",
+                "0480-4515-01"
+              ],
+              "nui": [
+                "N0000175584",
+                "N0000000111"
+              ],
+              "pharm_class_epc": [
+                "Folate Analog Metabolic Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Folic Acid Metabolism Inhibitors [MoA]"
+              ],
+              "unii": [
+                "04Q9AIZ7NO",
+                "236Y2F7D9J",
+                "F4GSH45R4C",
+                "2PKU919BA9",
+                "9T47E4OM16"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PEMETREXED",
+            "drugbatchnumb": "Unknown",
+            "drugauthorizationnumb": "215179",
+            "drugdosageform": "Unknown",
+            "drugadministrationroute": "065",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20230103",
+            "drugenddateformat": "102",
+            "drugenddate": "20230103",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "PEMETREXED"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA210661",
+                "NDA209472",
+                "ANDA204890",
+                "NDA214218",
+                "ANDA208696",
+                "ANDA214632",
+                "ANDA209085",
+                "ANDA215460",
+                "ANDA211899",
+                "ANDA216582",
+                "ANDA209851",
+                "NDA214657",
+                "ANDA090384",
+                "ANDA215479",
+                "ANDA203485",
+                "NDA215179",
+                "ANDA203774",
+                "NDA208419"
+              ],
+              "brand_name": [
+                "AXTLE",
+                "PEMFEXY",
+                "PEMETREXED"
+              ],
+              "generic_name": [
+                "PEMETREXED",
+                "PEMETREXED DISODIUM"
+              ],
+              "manufacturer_name": [
+                "Avyxa Pharma, LLC",
+                "Acacia Pharma, Ltd.",
+                "Sagent Pharmaceuticals",
+                "Qilu Pharmaceutical Co., Ltd.",
+                "Hospira, Inc.",
+                "Meitheal Pharmaceuticals Inc.",
+                "BluePoint Laboratories",
+                "Eugia US LLC",
+                "Camber Pharmaceuticals, Inc.",
+                "Waverley Pharma Inc",
+                "Solco Healthcare US, LLC",
+                "NorthStar RxLLC",
+                "Somerset Therapeutics LLC",
+                "Sandoz Inc.",
+                "Fresenius Kabi USA, LLC",
+                "Eagle Pharmaceuticals, Inc.",
+                "Accord Healthcare Inc.",
+                "SHILPA MEDICARE LIMITED",
+                "Teva Pharmaceuticals, Inc."
+              ],
+              "product_ndc": [
+                "83831-131",
+                "83831-132",
+                "71390-250",
+                "25021-260",
+                "25021-261",
+                "67184-0503",
+                "67184-0504",
+                "0409-1045",
+                "0409-2188",
+                "0409-3532",
+                "71288-166",
+                "71288-167",
+                "68001-535",
+                "68001-536",
+                "68001-537",
+                "68001-546",
+                "55150-381",
+                "55150-382",
+                "55150-383",
+                "68001-538",
+                "68001-539",
+                "31722-336",
+                "31722-337",
+                "72338-100",
+                "72338-101",
+                "43547-632",
+                "68001-545",
+                "72603-325",
+                "72603-425",
+                "0409-0004",
+                "0409-0020",
+                "0409-0021",
+                "70069-834",
+                "70069-835",
+                "0781-3518",
+                "0781-3519",
+                "0781-3520",
+                "63323-134",
+                "63323-450",
+                "63323-621",
+                "63323-622",
+                "42367-531",
+                "71288-145",
+                "71288-146",
+                "71288-147",
+                "71288-148",
+                "16729-229",
+                "16729-230",
+                "16729-244",
+                "63759-3048",
+                "63759-3049",
+                "63759-3050",
+                "68001-543",
+                "68001-544",
+                "0480-4514",
+                "0480-4516",
+                "0480-4515"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMETREXED",
+                "PEMETREXED MONOHYDRATE",
+                "PEMETREXED DISODIUM HEMIPENTAHYDRATE",
+                "PEMETREXED DISODIUM",
+                "PEMETREXED DISODIUM HEPTAHYDRATE"
+              ],
+              "rxcui": [
+                "1728072",
+                "1728077",
+                "2699339",
+                "2699341",
+                "2590672",
+                "2590677",
+                "2602363",
+                "2602365",
+                "2602366",
+                "2601728",
+                "2602136",
+                "2637958",
+                "2637966",
+                "2637968"
+              ],
+              "spl_id": [
+                "6e125601-ebbb-4fe6-9d9e-80d093b12532",
+                "49baf2a0-c1bf-49a8-a2f9-176cae0b7410",
+                "54581a8b-ea74-4481-9b05-a802a13dcd15",
+                "0dc735ab-c4c9-4e19-bb80-8a439be7208c",
+                "54cf7e63-ef81-4ced-b833-a73ad8980230",
+                "ff3919aa-86df-48e3-b7e2-48d268b53dc5",
+                "044d8cd9-3d5c-5c5e-e063-6394a90a3bbf",
+                "fa3ecbbb-86e3-6fca-e053-6394a90a56d9",
+                "d9465d8d-67cb-4650-8c84-a9293d45ac92",
+                "eed98f1e-acdf-28da-e053-2a95a90a046c",
+                "31b2e68a-5c70-b490-e063-6294a90aaab0",
+                "d0687ba7-a598-4409-8459-0204bcb6d9f3",
+                "b2088b2f-1c23-4bbf-91b3-1fc879180b8f",
+                "fa3ecbbb-86e6-6fca-e053-6394a90a56d9",
+                "c754c764-7f07-480c-b130-c5ce64cf0b80",
+                "b61d5060-31ca-4067-8e5c-d31e76c6390d",
+                "34c64c32-89bd-e0a0-e063-6394a90a8ddf",
+                "764ab64b-c642-4314-83a9-efee79fe83a3",
+                "c7ff62a1-e697-4a7c-9907-59163f393528",
+                "efadeccf-c754-46aa-999e-4da07a4cd2ce",
+                "b369ac27-0118-4e53-be05-c9ba2dbf6875",
+                "1d874430-c6ce-cff2-e063-6394a90a4a49",
+                "2c36c55c-1ed5-4fe9-814d-52642ab52cbd",
+                "0759eb55-d7ae-c87a-e063-6394a90abe08",
+                "6276b655-49ad-49cb-ab32-e376faa966b4",
+                "21155bd2-118e-4ce6-adb8-dddc69ae34c7"
+              ],
+              "spl_set_id": [
+                "9582c46c-d8b0-44b7-a2ee-9c86f5e9b7b1",
+                "caef07ce-066b-4c48-98dc-974b05ebbbe0",
+                "fa8f1f52-3f05-4ae8-bfec-7f0a029e6825",
+                "46a9b89d-7135-4e0c-b8e4-52580554769b",
+                "3ae68628-7ab0-4491-b3ae-6a8330b719c8",
+                "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+                "495c6751-8d6f-4093-8108-9bed283fce03",
+                "61588f3c-4c06-4c35-a000-201dd1019093",
+                "737ead51-f73c-414f-b68f-d3affc27a225",
+                "c9f34c00-1176-4f44-8cff-bae5bdc0c40f",
+                "2ca1ce75-5284-4282-b76a-3700d203c714",
+                "95633c32-89a8-4275-94e7-939c9f2e6135",
+                "bd0ada98-3237-4465-8ba2-3a12c33116fb",
+                "14974d4e-2f01-4e02-aea2-c28b3ca0781c",
+                "64f4a9ed-26ff-4bc7-bef1-4faa98b35563",
+                "3e087418-69ff-47fa-93c2-f28699309433",
+                "39219e4b-80a6-4d4f-96a3-1202e542d050",
+                "7ac04ab7-7f8c-46ce-ab56-a7a08cd02ab3",
+                "ae77f00f-d43b-4b75-afd5-a2a9cb7138da",
+                "2308f4e8-21c8-49c1-a5b8-deb8610bac6a",
+                "b185f459-5489-4e18-8521-1686b5d16f67",
+                "dfd19e67-54cb-c062-e053-2995a90a294a",
+                "fe432994-e61b-4a87-8c98-cc20b847d0fe",
+                "4cc1574b-3d2f-489b-9ad3-55695bb97200",
+                "e0d000a3-b9d2-4fa9-9591-f7acb077481d",
+                "8b660f68-b770-4e0a-b2f9-25e663deecc3"
+              ],
+              "package_ndc": [
+                "83831-131-01",
+                "83831-132-01",
+                "71390-250-02",
+                "25021-260-10",
+                "25021-261-50",
+                "67184-0503-1",
+                "67184-0504-1",
+                "0409-1045-01",
+                "0409-2188-01",
+                "0409-3532-01",
+                "71288-166-10",
+                "71288-167-50",
+                "68001-535-41",
+                "68001-536-41",
+                "68001-537-41",
+                "68001-546-41",
+                "55150-381-01",
+                "55150-382-01",
+                "55150-383-01",
+                "68001-538-41",
+                "68001-539-41",
+                "31722-336-31",
+                "31722-337-31",
+                "72338-100-01",
+                "72338-101-01",
+                "43547-632-01",
+                "68001-545-41",
+                "72603-325-01",
+                "72603-425-01",
+                "0409-0020-02",
+                "0409-0021-03",
+                "0409-0004-04",
+                "70069-834-01",
+                "70069-835-01",
+                "0781-3518-76",
+                "0781-3519-90",
+                "0781-3520-91",
+                "63323-134-10",
+                "63323-450-50",
+                "63323-621-00",
+                "63323-622-00",
+                "42367-531-33",
+                "71288-145-10",
+                "71288-146-50",
+                "71288-147-50",
+                "71288-148-51",
+                "16729-229-03",
+                "16729-230-11",
+                "16729-244-38",
+                "63759-3048-1",
+                "63759-3049-1",
+                "63759-3050-1",
+                "68001-543-41",
+                "68001-544-41",
+                "71288-166-91",
+                "71288-167-95",
+                "0480-4516-01",
+                "0480-4514-01",
+                "0480-4515-01"
+              ],
+              "nui": [
+                "N0000175584",
+                "N0000000111"
+              ],
+              "pharm_class_epc": [
+                "Folate Analog Metabolic Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Folic Acid Metabolism Inhibitors [MoA]"
+              ],
+              "unii": [
+                "04Q9AIZ7NO",
+                "236Y2F7D9J",
+                "F4GSH45R4C",
+                "2PKU919BA9",
+                "9T47E4OM16"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PEMBROLIZUMAB",
+            "drugbatchnumb": "Unknown",
+            "drugdosageform": "Solution for injection",
+            "drugindication": "Non-small cell lung cancer stage IV",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20221122",
+            "drugenddateformat": "102",
+            "drugenddate": "20221122",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "PEMBROLIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA125514"
+              ],
+              "brand_name": [
+                "KEYTRUDA"
+              ],
+              "generic_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "manufacturer_name": [
+                "Merck Sharp & Dohme LLC"
+              ],
+              "product_ndc": [
+                "0006-3026",
+                "0006-3029"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "rxcui": [
+                "1657746",
+                "1657749",
+                "1657750",
+                "1657751"
+              ],
+              "spl_id": [
+                "2291b8ec-f403-4671-9dda-da13b1a824f8"
+              ],
+              "spl_set_id": [
+                "9333c79b-d487-4538-a9f0-71b91a02b287"
+              ],
+              "package_ndc": [
+                "0006-3029-01",
+                "0006-3029-02",
+                "0006-3026-01",
+                "0006-3026-02",
+                "0006-3026-04"
+              ],
+              "nui": [
+                "N0000191260",
+                "N0000191259"
+              ],
+              "pharm_class_epc": [
+                "Programmed Death Receptor-1 Blocking Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "DPT0O3T46P"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PEMBROLIZUMAB",
+            "drugbatchnumb": "Unknown",
+            "drugdosageform": "Solution for injection",
+            "drugadministrationroute": "065",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20221213",
+            "drugenddateformat": "102",
+            "drugenddate": "20221213",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "PEMBROLIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA125514"
+              ],
+              "brand_name": [
+                "KEYTRUDA"
+              ],
+              "generic_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "manufacturer_name": [
+                "Merck Sharp & Dohme LLC"
+              ],
+              "product_ndc": [
+                "0006-3026",
+                "0006-3029"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "rxcui": [
+                "1657746",
+                "1657749",
+                "1657750",
+                "1657751"
+              ],
+              "spl_id": [
+                "2291b8ec-f403-4671-9dda-da13b1a824f8"
+              ],
+              "spl_set_id": [
+                "9333c79b-d487-4538-a9f0-71b91a02b287"
+              ],
+              "package_ndc": [
+                "0006-3029-01",
+                "0006-3029-02",
+                "0006-3026-01",
+                "0006-3026-02",
+                "0006-3026-04"
+              ],
+              "nui": [
+                "N0000191260",
+                "N0000191259"
+              ],
+              "pharm_class_epc": [
+                "Programmed Death Receptor-1 Blocking Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "DPT0O3T46P"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PEMBROLIZUMAB",
+            "drugbatchnumb": "Unknown",
+            "drugdosageform": "Solution for injection",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20230301",
+            "drugenddateformat": "102",
+            "drugenddate": "20230301",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "PEMBROLIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA125514"
+              ],
+              "brand_name": [
+                "KEYTRUDA"
+              ],
+              "generic_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "manufacturer_name": [
+                "Merck Sharp & Dohme LLC"
+              ],
+              "product_ndc": [
+                "0006-3026",
+                "0006-3029"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "rxcui": [
+                "1657746",
+                "1657749",
+                "1657750",
+                "1657751"
+              ],
+              "spl_id": [
+                "2291b8ec-f403-4671-9dda-da13b1a824f8"
+              ],
+              "spl_set_id": [
+                "9333c79b-d487-4538-a9f0-71b91a02b287"
+              ],
+              "package_ndc": [
+                "0006-3029-01",
+                "0006-3029-02",
+                "0006-3026-01",
+                "0006-3026-02",
+                "0006-3026-04"
+              ],
+              "nui": [
+                "N0000191260",
+                "N0000191259"
+              ],
+              "pharm_class_epc": [
+                "Programmed Death Receptor-1 Blocking Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "DPT0O3T46P"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "CISPLATIN",
+            "drugbatchnumb": "Unknown",
+            "drugdosageform": "Unknown",
+            "drugadministrationroute": "065",
+            "drugindication": "Non-small cell lung cancer stage IV",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20221122",
+            "drugenddateformat": "102",
+            "drugenddate": "20221122",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "CISPLATIN"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA074656",
+                "NDA220748",
+                "NDA018057",
+                "ANDA075036",
+                "ANDA207323",
+                "ANDA206774",
+                "ANDA218868",
+                "ANDA074735"
+              ],
+              "brand_name": [
+                "CISPLATIN",
+                "AXYCIS"
+              ],
+              "generic_name": [
+                "CISPLATIN"
+              ],
+              "manufacturer_name": [
+                "Teva Parenteral Medicines, Inc.",
+                "AVYXA Pharma, LLC",
+                "WG Critical Care, LLC",
+                "Hikma Pharmaceuticals USA Inc.",
+                "Sagent Pharmaceuticals",
+                "BluePoint Laboratories",
+                "Accord Healthcare Inc.",
+                "Apotex Corp.",
+                "FOSUN PHARMA USA INC",
+                "Fresenius Kabi USA, LLC",
+                "Gland Pharma Limited"
+              ],
+              "product_ndc": [
+                "0703-5747",
+                "0703-5748",
+                "83831-158",
+                "44567-530",
+                "0143-9504",
+                "0143-9505",
+                "25021-253",
+                "44567-509",
+                "44567-510",
+                "44567-511",
+                "68001-283",
+                "16729-288",
+                "60505-6279",
+                "72266-252",
+                "72266-253",
+                "63323-103",
+                "68083-162",
+                "68083-163",
+                "68001-608",
+                "68001-609"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "CISPLATIN"
+              ],
+              "rxcui": [
+                "309311",
+                "2755660",
+                "1736854"
+              ],
+              "spl_id": [
+                "adf5773e-9095-4cb4-a90f-72cbf82f4493",
+                "11d9dc37-e6e9-471c-aed6-496d0c9a3e88",
+                "bf273433-d76e-4071-99a9-a71caf064734",
+                "b463892e-6ca3-4c57-ae72-bdd3a7370a08",
+                "bf489cd3-17a3-4398-ba7e-2cb9e87b9c13",
+                "dd45d777-d4c1-40ee-b4f0-c9e001a15a8c",
+                "11314cd7-5167-4699-e063-6394a90a93b8",
+                "2860827e-1817-2b85-e063-6394a90a127e",
+                "0e147fbc-5660-4d80-b834-f069e8487f59",
+                "189a1ee6-231d-7e56-e063-6394a90abc01",
+                "24604fc6-875c-4f70-973a-9cca93f9a7a7",
+                "89007399-3c34-40d2-8068-a0b8e09cbef8",
+                "0c3ef530-de61-73f7-e063-6294a90a9973"
+              ],
+              "spl_set_id": [
+                "a440f077-46f6-4688-a209-65bce38d1c92",
+                "93edf309-993c-48ec-be90-27d89c86b62b",
+                "508496cb-3441-46b3-a4fe-e0d440e6adc6",
+                "76aea034-6d58-4390-a164-36aa09c1f101",
+                "00396546-6a80-4b9f-a5f8-c22c1d1bb173",
+                "2bf8d2fb-80c8-401d-8e9b-d58463f5e954",
+                "a60c5173-6bc0-4c9d-9674-b3f4d68f79ba",
+                "b2b029f5-0d7e-4e7f-accc-b722aec34c68",
+                "8d170f6f-37d7-41ce-aae2-33307a6ef3ae",
+                "0219eae9-82b4-b779-e063-6394a90a311e",
+                "de6302d5-85f0-4116-a709-57826c2c84fe",
+                "a32820f7-9ff6-4c13-a96a-4483a943fe82",
+                "0372598e-4837-43c6-b56f-63527ac94559"
+              ],
+              "package_ndc": [
+                "0703-5747-11",
+                "0703-5748-11",
+                "83831-158-01",
+                "44567-530-01",
+                "0143-9505-01",
+                "0143-9504-01",
+                "25021-253-50",
+                "25021-253-51",
+                "44567-509-01",
+                "44567-510-01",
+                "44567-511-01",
+                "68001-283-24",
+                "68001-283-27",
+                "68001-283-33",
+                "68001-283-32",
+                "16729-288-11",
+                "16729-288-38",
+                "60505-6279-0",
+                "72266-252-01",
+                "72266-253-01",
+                "63323-103-51",
+                "63323-103-65",
+                "63323-103-64",
+                "68083-162-01",
+                "68083-163-01",
+                "68001-608-24",
+                "68001-609-33"
+              ],
+              "nui": [
+                "N0000175413",
+                "N0000175073"
+              ],
+              "pharm_class_epc": [
+                "Platinum-based Drug [EPC]"
+              ],
+              "unii": [
+                "Q20Q21Q62J"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "CISPLATIN",
+            "drugbatchnumb": "Unknown",
+            "drugdosageform": "Unknown",
+            "drugadministrationroute": "065",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20221213",
+            "drugenddateformat": "102",
+            "drugenddate": "20221213",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "CISPLATIN"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA074656",
+                "NDA220748",
+                "NDA018057",
+                "ANDA075036",
+                "ANDA207323",
+                "ANDA206774",
+                "ANDA218868",
+                "ANDA074735"
+              ],
+              "brand_name": [
+                "CISPLATIN",
+                "AXYCIS"
+              ],
+              "generic_name": [
+                "CISPLATIN"
+              ],
+              "manufacturer_name": [
+                "Teva Parenteral Medicines, Inc.",
+                "AVYXA Pharma, LLC",
+                "WG Critical Care, LLC",
+                "Hikma Pharmaceuticals USA Inc.",
+                "Sagent Pharmaceuticals",
+                "BluePoint Laboratories",
+                "Accord Healthcare Inc.",
+                "Apotex Corp.",
+                "FOSUN PHARMA USA INC",
+                "Fresenius Kabi USA, LLC",
+                "Gland Pharma Limited"
+              ],
+              "product_ndc": [
+                "0703-5747",
+                "0703-5748",
+                "83831-158",
+                "44567-530",
+                "0143-9504",
+                "0143-9505",
+                "25021-253",
+                "44567-509",
+                "44567-510",
+                "44567-511",
+                "68001-283",
+                "16729-288",
+                "60505-6279",
+                "72266-252",
+                "72266-253",
+                "63323-103",
+                "68083-162",
+                "68083-163",
+                "68001-608",
+                "68001-609"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "CISPLATIN"
+              ],
+              "rxcui": [
+                "309311",
+                "2755660",
+                "1736854"
+              ],
+              "spl_id": [
+                "adf5773e-9095-4cb4-a90f-72cbf82f4493",
+                "11d9dc37-e6e9-471c-aed6-496d0c9a3e88",
+                "bf273433-d76e-4071-99a9-a71caf064734",
+                "b463892e-6ca3-4c57-ae72-bdd3a7370a08",
+                "bf489cd3-17a3-4398-ba7e-2cb9e87b9c13",
+                "dd45d777-d4c1-40ee-b4f0-c9e001a15a8c",
+                "11314cd7-5167-4699-e063-6394a90a93b8",
+                "2860827e-1817-2b85-e063-6394a90a127e",
+                "0e147fbc-5660-4d80-b834-f069e8487f59",
+                "189a1ee6-231d-7e56-e063-6394a90abc01",
+                "24604fc6-875c-4f70-973a-9cca93f9a7a7",
+                "89007399-3c34-40d2-8068-a0b8e09cbef8",
+                "0c3ef530-de61-73f7-e063-6294a90a9973"
+              ],
+              "spl_set_id": [
+                "a440f077-46f6-4688-a209-65bce38d1c92",
+                "93edf309-993c-48ec-be90-27d89c86b62b",
+                "508496cb-3441-46b3-a4fe-e0d440e6adc6",
+                "76aea034-6d58-4390-a164-36aa09c1f101",
+                "00396546-6a80-4b9f-a5f8-c22c1d1bb173",
+                "2bf8d2fb-80c8-401d-8e9b-d58463f5e954",
+                "a60c5173-6bc0-4c9d-9674-b3f4d68f79ba",
+                "b2b029f5-0d7e-4e7f-accc-b722aec34c68",
+                "8d170f6f-37d7-41ce-aae2-33307a6ef3ae",
+                "0219eae9-82b4-b779-e063-6394a90a311e",
+                "de6302d5-85f0-4116-a709-57826c2c84fe",
+                "a32820f7-9ff6-4c13-a96a-4483a943fe82",
+                "0372598e-4837-43c6-b56f-63527ac94559"
+              ],
+              "package_ndc": [
+                "0703-5747-11",
+                "0703-5748-11",
+                "83831-158-01",
+                "44567-530-01",
+                "0143-9505-01",
+                "0143-9504-01",
+                "25021-253-50",
+                "25021-253-51",
+                "44567-509-01",
+                "44567-510-01",
+                "44567-511-01",
+                "68001-283-24",
+                "68001-283-27",
+                "68001-283-33",
+                "68001-283-32",
+                "16729-288-11",
+                "16729-288-38",
+                "60505-6279-0",
+                "72266-252-01",
+                "72266-253-01",
+                "63323-103-51",
+                "63323-103-65",
+                "63323-103-64",
+                "68083-162-01",
+                "68083-163-01",
+                "68001-608-24",
+                "68001-609-33"
+              ],
+              "nui": [
+                "N0000175413",
+                "N0000175073"
+              ],
+              "pharm_class_epc": [
+                "Platinum-based Drug [EPC]"
+              ],
+              "unii": [
+                "Q20Q21Q62J"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "CISPLATIN",
+            "drugbatchnumb": "Unknown",
+            "drugdosageform": "Unknown",
+            "drugadministrationroute": "065",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20230103",
+            "drugenddateformat": "102",
+            "drugenddate": "20230103",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "CISPLATIN"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA074656",
+                "NDA220748",
+                "NDA018057",
+                "ANDA075036",
+                "ANDA207323",
+                "ANDA206774",
+                "ANDA218868",
+                "ANDA074735"
+              ],
+              "brand_name": [
+                "CISPLATIN",
+                "AXYCIS"
+              ],
+              "generic_name": [
+                "CISPLATIN"
+              ],
+              "manufacturer_name": [
+                "Teva Parenteral Medicines, Inc.",
+                "AVYXA Pharma, LLC",
+                "WG Critical Care, LLC",
+                "Hikma Pharmaceuticals USA Inc.",
+                "Sagent Pharmaceuticals",
+                "BluePoint Laboratories",
+                "Accord Healthcare Inc.",
+                "Apotex Corp.",
+                "FOSUN PHARMA USA INC",
+                "Fresenius Kabi USA, LLC",
+                "Gland Pharma Limited"
+              ],
+              "product_ndc": [
+                "0703-5747",
+                "0703-5748",
+                "83831-158",
+                "44567-530",
+                "0143-9504",
+                "0143-9505",
+                "25021-253",
+                "44567-509",
+                "44567-510",
+                "44567-511",
+                "68001-283",
+                "16729-288",
+                "60505-6279",
+                "72266-252",
+                "72266-253",
+                "63323-103",
+                "68083-162",
+                "68083-163",
+                "68001-608",
+                "68001-609"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "CISPLATIN"
+              ],
+              "rxcui": [
+                "309311",
+                "2755660",
+                "1736854"
+              ],
+              "spl_id": [
+                "adf5773e-9095-4cb4-a90f-72cbf82f4493",
+                "11d9dc37-e6e9-471c-aed6-496d0c9a3e88",
+                "bf273433-d76e-4071-99a9-a71caf064734",
+                "b463892e-6ca3-4c57-ae72-bdd3a7370a08",
+                "bf489cd3-17a3-4398-ba7e-2cb9e87b9c13",
+                "dd45d777-d4c1-40ee-b4f0-c9e001a15a8c",
+                "11314cd7-5167-4699-e063-6394a90a93b8",
+                "2860827e-1817-2b85-e063-6394a90a127e",
+                "0e147fbc-5660-4d80-b834-f069e8487f59",
+                "189a1ee6-231d-7e56-e063-6394a90abc01",
+                "24604fc6-875c-4f70-973a-9cca93f9a7a7",
+                "89007399-3c34-40d2-8068-a0b8e09cbef8",
+                "0c3ef530-de61-73f7-e063-6294a90a9973"
+              ],
+              "spl_set_id": [
+                "a440f077-46f6-4688-a209-65bce38d1c92",
+                "93edf309-993c-48ec-be90-27d89c86b62b",
+                "508496cb-3441-46b3-a4fe-e0d440e6adc6",
+                "76aea034-6d58-4390-a164-36aa09c1f101",
+                "00396546-6a80-4b9f-a5f8-c22c1d1bb173",
+                "2bf8d2fb-80c8-401d-8e9b-d58463f5e954",
+                "a60c5173-6bc0-4c9d-9674-b3f4d68f79ba",
+                "b2b029f5-0d7e-4e7f-accc-b722aec34c68",
+                "8d170f6f-37d7-41ce-aae2-33307a6ef3ae",
+                "0219eae9-82b4-b779-e063-6394a90a311e",
+                "de6302d5-85f0-4116-a709-57826c2c84fe",
+                "a32820f7-9ff6-4c13-a96a-4483a943fe82",
+                "0372598e-4837-43c6-b56f-63527ac94559"
+              ],
+              "package_ndc": [
+                "0703-5747-11",
+                "0703-5748-11",
+                "83831-158-01",
+                "44567-530-01",
+                "0143-9505-01",
+                "0143-9504-01",
+                "25021-253-50",
+                "25021-253-51",
+                "44567-509-01",
+                "44567-510-01",
+                "44567-511-01",
+                "68001-283-24",
+                "68001-283-27",
+                "68001-283-33",
+                "68001-283-32",
+                "16729-288-11",
+                "16729-288-38",
+                "60505-6279-0",
+                "72266-252-01",
+                "72266-253-01",
+                "63323-103-51",
+                "63323-103-65",
+                "63323-103-64",
+                "68083-162-01",
+                "68083-163-01",
+                "68001-608-24",
+                "68001-609-33"
+              ],
+              "nui": [
+                "N0000175413",
+                "N0000175073"
+              ],
+              "pharm_class_epc": [
+                "Platinum-based Drug [EPC]"
+              ],
+              "unii": [
+                "Q20Q21Q62J"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20221201"
+        }
+      }
+    },
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "24792065",
+      "primarysourcecountry": "JP",
+      "occurcountry": "JP",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20250115",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnessdeath": "1",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20241231",
+      "receiptdateformat": "102",
+      "receiptdate": "20241231",
+      "fulfillexpeditecriteria": "1",
+      "companynumb": "JP-MSD-M2024-55257",
+      "primarysource": {
+        "reportercountry": "JP",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "1",
+        "senderorganization": "MERCK"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "6",
+        "patientonsetageunit": "800",
+        "patientsex": "1",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Pneumonia",
+            "reactionoutcome": "5"
+          },
+          {
+            "reactionmeddraversionpt": "27.1",
+            "reactionmeddrapt": "Malignant neoplasm progression",
+            "reactionoutcome": "6"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "KEYTRUDA",
+            "drugauthorizationnumb": "125514",
+            "drugstructuredosagenumb": "200",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "3",
+            "drugintervaldosagedefinition": "803",
+            "drugdosagetext": "200 MILLIGRAM, Q3W",
+            "drugdosageform": "Solution for injection",
+            "drugadministrationroute": "041",
+            "drugindication": "Non-small cell lung cancer",
+            "drugstartdateformat": "610",
+            "drugstartdate": "202412",
+            "drugenddateformat": "610",
+            "drugenddate": "202412",
+            "actiondrug": "1",
+            "activesubstance": {
+              "activesubstancename": "PEMBROLIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA125514"
+              ],
+              "brand_name": [
+                "KEYTRUDA"
+              ],
+              "generic_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "manufacturer_name": [
+                "Merck Sharp & Dohme LLC"
+              ],
+              "product_ndc": [
+                "0006-3026",
+                "0006-3029"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "rxcui": [
+                "1657746",
+                "1657749",
+                "1657750",
+                "1657751"
+              ],
+              "spl_id": [
+                "2291b8ec-f403-4671-9dda-da13b1a824f8"
+              ],
+              "spl_set_id": [
+                "9333c79b-d487-4538-a9f0-71b91a02b287"
+              ],
+              "package_ndc": [
+                "0006-3029-01",
+                "0006-3029-02",
+                "0006-3026-01",
+                "0006-3026-02",
+                "0006-3026-04"
+              ],
+              "nui": [
+                "N0000191260",
+                "N0000191259"
+              ],
+              "pharm_class_epc": [
+                "Programmed Death Receptor-1 Blocking Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "DPT0O3T46P"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20241201"
+        }
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

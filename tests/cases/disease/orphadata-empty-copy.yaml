@@ -1,0 +1,15 @@
+feature: disease-orphadata
+story: An empty prevalence lookup identifies the local epidemiology copy that was searched.
+live_check: Synthetic Orphadata XML.
+replay: disease/orphanet-only
+steps:
+  - run: [sync, orphadata]
+    expect:
+      /status: complete
+  - run: [get, disease, "ORPHA:999999", prevalence, --source, orphadata]
+    exit: 1
+    expect:
+      /page/total: 0
+      /sources/0/source: orphadata
+      /sources/0/copies/0/origin: cache
+      /sources/0/copies/*/acquired: {count: 1}

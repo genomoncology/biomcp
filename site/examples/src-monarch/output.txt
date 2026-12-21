@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "monarch",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "gene": "CDK4",
+  "disease": "familial melanoma"
+}
+{
+  "gene": "CDKN2B",
+  "disease": "familial melanoma"
+}

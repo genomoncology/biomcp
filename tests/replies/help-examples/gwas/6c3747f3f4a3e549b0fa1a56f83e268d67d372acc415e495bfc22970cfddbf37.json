@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "gwas",
+  "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST000035",
+  "exchanges": [
+    {
+      "fetched": 1796714636,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 1192,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"initial_sample_size":"390 European ancestry cases, 364 European ancestry controls","replication_sample_size":"4,364 East Asian ancestry cases, 24,174 European ancestry controls, 3,564 East Asian ancestry controls, 24,391 European ancestry controls","gxe":false,"gxg":false,"snp_count":205586,"imputed":false,"pooled":false,"accession_id":"GCST000035","full_summary_stats_available":false,"user_requested":false,"pubmed_id":17529967,"platforms":"Perlegen [205586]","disease_trait":"Breast cancer","genotyping_technologies":["Genome-wide genotyping array"],"efo_traits":[{"efo_id":"MONDO_0004989","efo_trait":"breast carcinoma"}],"discovery_ancestry":["754 European (U.K.)"],"replication_ancestry":["48565 European (Australia, Denmark, Finland, Germany, NR, Netherlands, New Zealand, Poland, Spain, Sweden, U.K., U.S.)","7928 East Asian (NR, Republic of Korea, Taiwan, Thailand)"],"full_summary_stats":"NA","terms_of_license":"https://www.ebi.ac.uk/about/terms-of-use/","bg_efo_traits":[],"array_manufacturer":["Perlegen"],"_links":{"self":{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST000035"},"ancestries":{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST000035/ancestries{?sort,direction}","templated":true}}}
+      }
+    }
+  ]
+}

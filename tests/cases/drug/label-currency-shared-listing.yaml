@@ -1,0 +1,32 @@
+feature: drug-label
+story: "A label page checks every set with DailyMed once: rows that share a product name share one DailyMed listing by that name, and a set that listing already holds under another product name, as DailyMed lists Mavenclad's set under Cladribine, needs no lookup of its own."
+live_check: public
+verified: "Recorded live on 2026-12-08 with scripts/fill_replays.py for 1426. The 1420 review re-recorded the Gavreto label page, which had carried this proof, without Cladribine and Mavenclad rows; this case carries it again. Its replay holds one DailyMed listing, by the name Cladribine, and no set lookup for Mavenclad's set 9c75e30a-a410-40f1-b653-04d532bd9144, so a page that looked that set up on its own would fail."
+replay: drug/label-currency-shared-listing
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [search, drug, cladribine, --source, openfda-label, --exact-term, --limit, "10"]
+    exit: 0
+    expect:
+      /status: complete
+      /page/returned: 8
+      /result/items/4/id: 9c75e30a-a410-40f1-b653-04d532bd9144
+      /result/items/4/name: Mavenclad
+      /next: {count: 1}
+      /next/0/kind: disambiguate
+      /next/0/args: [get, drug, f538cba9-001a-4a21-e053-2a95a90a00ec, --source, openfda-label]
+      /sources/*/notices/*/message:
+        includes: "DailyMed lists these sets as current: f538cba9-001a-4a21-e053-2a95a90a00ec, 71c39b37-33b5-42e1-bf4f-93ff751cc7fe, e0b363cb-db83-44d6-89d0-1f7176be7459, 407c52d5-6498-7da5-da35-acc9ca73ced3, 9c75e30a-a410-40f1-b653-04d532bd9144, f1d650a5-4205-720b-f39b-4213277b6612, a2592a9b-bca6-4a5a-89c2-855a0634d5fe, 5736aecc-cc1d-47dd-86c0-5fb2e9d70f61."
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search: {query: cladribine, source: openfda-label, exact_term: true, limit: 10}
+    expect:
+      /status: complete
+      /page/returned: 8
+      /next: {count: 1}
+      /next/0/kind: disambiguate
+      /next/0/arguments/get/id: f538cba9-001a-4a21-e053-2a95a90a00ec

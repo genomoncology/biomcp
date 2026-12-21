@@ -1,0 +1,21 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&filter.advanced=AREA%5BPhase%5DPHASE3&pageSize=10&pageToken=ZVNj7o2Elu8o3lp9WIql577umpOQJJxsZPel2vATkA&query.cond=%28uveal%20melanoma%29",
+  "exchanges": [
+    {
+      "fetched": 1796715190,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 93,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT00110123","briefTitle":"Intravenous or Hepatic Arterial Infusion of Fotemustine in Treating Patients With Unresectable Liver Metastases From Eye Melanoma","officialTitle":"Intravenous Versus Intra-Arterial Fotemustine Chemotherapy in Patients With Liver Metastases From Uveal Melanoma: A Randomized Phase III Study of the EORTC Melanoma Group"},"statusModule":{"overallStatus":"TERMINATED","whyStopped":"low accrual","startDateStruct":{"date":"2005-01"},"primaryCompletionDateStruct":{"date":"2011-06","type":"ACTUAL"},"lastUpdatePostDateStruct":{"date":"2012-09-24"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"European Organisation for Research and Treatment of Cancer - EORTC"}},"conditionsModule":{"conditions":["Intraocular Melanoma","Metastatic Cancer"]},"designModule":{"phases":["PHASE3"]},"armsInterventionsModule":{"interventions":[{"name":"fotemustine"},{"name":"isolated perfusion"}]}},"hasResults":false},
+{"protocolSection":{"identificationModule":{"nctId":"NCT01974752","briefTitle":"Selumetinib (AZD6244: ARRY-142886) (Hyd-Sulfate) in Metastatic Uveal Melanoma (SUMIT)","officialTitle":"A Randomised, Double-Blind Study to Assess the Efficacy of Selumetinib (AZD6244: ARRY-142886) (Hyd-Sulfate) in Combination With Dacarbazine Compared With Placebo in Combination With Dacarbazine as First Systemic Therapy in Patients With Metastatic Uveal Melanoma (SUMIT)","acronym":"SUMIT"},"statusModule":{"overallStatus":"COMPLETED","startDateStruct":{"date":"2014-04"},"primaryCompletionDateStruct":{"date":"2015-05","type":"ACTUAL"},"lastUpdatePostDateStruct":{"date":"2017-01-05"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"AstraZeneca"}},"conditionsModule":{"conditions":["Metastatic","Uveal Melanoma"]},"designModule":{"phases":["PHASE3"]},"armsInterventionsModule":{"interventions":[{"name":"75mg selumetinib"},{"name":"placebo"},{"name":"Dacarbazine"}]}},"hasResults":true}
+]}
+      }
+    }
+  ]
+}

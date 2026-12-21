@@ -1,0 +1,17 @@
+feature: disease-mydisease
+story: An obsolete MONDO card offers the replacement that MyDisease names.
+live_check: public
+verified: BioMCP recorded the public MONDO annotations from MyDisease in job j50926.
+replay: trial/obsolete-condition-id
+steps:
+  - run: [get, disease, "MONDO:0020668"]
+    expect:
+      /status: partial
+      /result/obsolete: true
+      /sources/0/notices/0/message: MONDO marks MONDO:0020668 obsolete and names MONDO:0010047 as its replacement.
+      /next: {count: 1}
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/id: "MONDO:0010047"
+      /result/returned_id: "MONDO:0010047"

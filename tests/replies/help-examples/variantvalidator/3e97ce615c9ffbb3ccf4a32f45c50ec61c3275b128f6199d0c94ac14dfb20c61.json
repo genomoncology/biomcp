@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "variantvalidator",
+  "url": "https://rest.variantvalidator.org/VariantValidator/variantvalidator/GRCh38/NM_004333.4%3Ac.1799T%3EA/all?content-type=application%2Fjson",
+  "exchanges": [
+    {
+      "fetched": 1796714779,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 992,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"NM_004333.4:c.1799T>A":{"alt_genomic_loci":[],"annotations":{"chromosome":"7","db_xref":{"CCDS":"CCDS5863.1","ensemblgene":null,"hgnc":"HGNC:1097","ncbigene":"673","select":false},"ensembl_select":false,"mane_plus_clinical":false,"mane_select":false,"map":"7q34","note":"B-Raf proto-oncogene, serine/threonine kinase","refseq_select":false,"variant":"0"},"gene_ids":{"ccds_ids":["CCDS5863","CCDS87555","CCDS94218","CCDS94219"],"ensembl_gene_id":"ENSG00000157764","entrez_gene_id":"673","hgnc_id":"HGNC:1097","omim_id":["164757"],"ucsc_id":"uc003vwc.5"},"gene_symbol":"BRAF","genome_context_intronic_sequence":"","hgvs_lrg_transcript_variant":"LRG_299t1:c.1799T>A","hgvs_lrg_variant":"LRG_299:g.176429T>A","hgvs_predicted_protein_consequence":{"lrg_slr":"LRG_299p1:p.(V600E)","lrg_tlr":"LRG_299p1:p.(Val600Glu)","slr":"NP_004324.2:p.(V600E)","tlr":"NP_004324.2:p.(Val600Glu)"},"hgvs_refseqgene_variant":"NG_007873.3:g.176429T>A","hgvs_transcript_variant":"NM_004333.4:c.1799T>A","lovd_corrections":null,"lovd_messages":null,"primary_assembly_loci":{"grch37":{"hgvs_genomic_description":"NC_000007.13:g.140453136A>T","vcf":{"alt":"T","chr":"7","pos":"140453136","ref":"A"}},"grch38":{"hgvs_genomic_description":"NC_000007.14:g.140753336A>T","vcf":{"alt":"T","chr":"7","pos":"140753336","ref":"A"}},"hg19":{"hgvs_genomic_description":"NC_000007.13:g.140453136A>T","vcf":{"alt":"T","chr":"chr7","pos":"140453136","ref":"A"}},"hg38":{"hgvs_genomic_description":"NC_000007.14:g.140753336A>T","vcf":{"alt":"T","chr":"chr7","pos":"140753336","ref":"A"}}},"reference_sequence_records":{"lrg":"http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_299.xml","protein":"https://www.ncbi.nlm.nih.gov/nuccore/NP_004324.2","refseqgene":"https://www.ncbi.nlm.nih.gov/nuccore/NG_007873.3","transcript":"https://www.ncbi.nlm.nih.gov/nuccore/NM_004333.4"},"refseqgene_context_intronic_sequence":"","rna_variant_descriptions":null,"selected_assembly":"GRCh38","submitted_variant":"NM_004333.4:c.1799T>A","transcript_description":"Homo sapiens B-Raf proto-oncogene, serine/threonine kinase (BRAF), mRNA","validation_warnings":["TranscriptVersionWarning: A more recent version of the selected reference sequence NM_004333.4 is available for genome build GRCh38 (NM_004333.6)"],"variant_exonic_positions":{"NC_000007.13":{"end_exon":"15","start_exon":"15"},"NC_000007.14":{"end_exon":"15","start_exon":"15"},"NG_007873.3":{"end_exon":"15","start_exon":"15"}}},"flag":"gene_variant","metadata":{"variantvalidator_hgvs_version":"4.0.0","variantvalidator_version":"4.0.1.dev7+gbdab9c72f","vvdb_version":"vvdb_2025_3","vvseqrepo_db":"VV_SR_2025_02/master","vvta_version":"vvta_2025_02"}}
+      }
+    }
+  ]
+}

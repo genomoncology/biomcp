@@ -1,0 +1,61 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/search?q=SLC6A1&rows=12&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+  "exchanges": [
+    {
+      "fetched": 1795389671,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 426,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "response": {
+            "numFound": 4,
+            "start": 0,
+            "docs": [
+              {
+                "iri": "http://identifiers.org/hgnc/11042",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "11042",
+                "label": "SLC6A1",
+                "obo_id": "11042",
+                "type": "class"
+              },
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0014633",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0014633",
+                "label": "epilepsy with myoclonic atonic seizures",
+                "obo_id": "MONDO:0014633",
+                "type": "class"
+              },
+              {
+                "iri": "http://identifiers.org/hgnc/27960",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "27960",
+                "label": "SLC6A19",
+                "obo_id": "27960",
+                "type": "class"
+              },
+              {
+                "iri": "http://identifiers.org/hgnc/31399",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "31399",
+                "label": "SLC6A17",
+                "obo_id": "31399",
+                "type": "class"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "live_check": "public",
+  "feature": "trial-get",
+  "story": "Exact NCT02578680 card retains the clinically reviewed study identity and whole registry summary",
+  "replay": "trial/get/NCT02578680",
+  "verified": "Source collected 2026-10-24 in trial investigation; unchanged reply delivered through local TLS to actual CLI --record. Fetch timestamp is local delivery. Ceiling is measured compact CLI bytes plus 15 percent. No eligibility inference. Section ceilings use the largest measured page plus 15 percent; FLAURA eligibility/outcomes, CodeBreaK eligibility, OlympiA outcomes, VISION eligibility and DESTINY arms stay below their comparable released 0.9 outputs. The section walker checks every character and whole record against the original response, including later pages. Card ceilings retain the stricter original bound after adding native date qualifiers; final card bytes remain below it. The all-section bound now includes native references and the document manifest, plus section-owned typed continuations; ceilings use measured output plus 15 percent. The FLAURA all response stays below its released 0.9 all response of 71851 bytes. The eligibility page lists the registry's 10 inclusion and 25 exclusion items in place of the text (1044); its ceiling is the measured 8,092 bytes plus 15 percent. tests/replies/trial/get/README.md identifies unchanged public registry GET replies. Local TLS delivered those bodies to the recorder; ordinary public trial get commands check them nightly.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT02578680",
+        "eligibility"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/id/id": "NCT02578680",
+        "/result/items/0/sections/eligibility/data/minimum_age": {
+          "equals": {
+            "state": "source",
+            "raw": "18 Years"
+          }
+        },
+        "/result/items/0/sections/eligibility/data/maximum_age": {
+          "equals": {
+            "state": "no_limit"
+          }
+        },
+        "/result/items/0/sections/eligibility/data/inclusion": {
+          "count": 10
+        },
+        "/result/items/0/sections/eligibility/data/inclusion/0": "* Has a histologically-confirmed or cytologically confirmed diagnosis of stage IV nonsquamous NSCLC.",
+        "/result/items/0/sections/eligibility/data/inclusion/9": "* If male with a female partner(s) of child-bearing potential, must agree to use adequate contraception starting with the first dose of study medication through 120 days after the last dose of study medication or through 180 days after last dose of chemotherapeutic agents.",
+        "/result/items/0/sections/eligibility/data/exclusion": {
+          "count": 25
+        },
+        "/result/items/0/sections/eligibility/data/exclusion/0": "* Has predominantly squamous cell histology NSCLC.",
+        "/result/items/0/sections/eligibility/data": {
+          "omits": [
+            "not_split",
+            "criteria",
+            "preamble",
+            "continuation"
+          ]
+        }
+      },
+      "max_bytes": 9306
+    },
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT02578680"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/status": "COMPLETED",
+        "/result/items/0/card/enrollment": {
+          "equals": {
+            "count": 616,
+            "kind": "ACTUAL"
+          }
+        },
+        "/result/items/0/card": {
+          "omits": [
+            "why_stopped"
+          ]
+        }
+      },
+      "max_bytes": 4098
+    }
+  ],
+  "harvest": "Reviewed question bank: T04, T05, T06"
+}

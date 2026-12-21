@@ -1,0 +1,365 @@
+{
+  "$defs": {
+    "Reply_DrugId": {
+      "description": "A published native drug record identifier, without a consumer source prefix.",
+      "pattern": "^(?:[A-Z][A-Z0-9_.-]*:)?[A-Za-z0-9][A-Za-z0-9_.-]*(/[A-Za-z0-9_.-]+)*$",
+      "type": "string"
+    },
+    "Reply_DrugIdentityLevel": {
+      "description": "Identity level established by the source endpoint or record type, never inferred from ID shape.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Source-stated ingredient identity.",
+        " Source-stated salt identity.",
+        " Source-stated clinical formulation identity.",
+        " Source-stated branded product identity.",
+        " Source-stated spl set identity.",
+        " Source-stated spl version identity.",
+        " Source-stated ndc package identity.",
+        " Source-stated fda application identity.",
+        " Source-stated fda product identity.",
+        " Source-stated ema authorization identity.",
+        " Source-stated ema application identity.",
+        " Source-stated orphan designation identity.",
+        " Source-stated unknown identity."
+      ],
+      "x-extensible-enum": [
+        "ingredient",
+        "salt",
+        "clinical_formulation",
+        "branded_product",
+        "spl_set",
+        "spl_version",
+        "ndc_package",
+        "fda_application",
+        "fda_product",
+        "ema_authorization",
+        "ema_application",
+        "orphan_designation",
+        "unknown"
+      ]
+    },
+    "Reply_DrugNameMatch": {
+      "description": "Complete native name fields matching the requested label name.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " The complete brand name matches.",
+        " The complete generic name matches.",
+        " Both complete name fields match."
+      ],
+      "x-extensible-enum": [
+        "brand",
+        "generic",
+        "both"
+      ]
+    },
+    "Reply_DrugNameResolution": {
+      "description": "Exact source name choice; brand before generic, FDA application then earliest approval, labels by holder then indications, else source order.",
+      "properties": {
+        "alternatives": {
+          "description": "Up to five other exact records as ready get commands.",
+          "items": {
+            "$ref": "#/$defs/Reply_Step"
+          },
+          "type": "array"
+        },
+        "basis": {
+          "$ref": "#/$defs/Reply_DrugNameMatch",
+          "description": "Name basis selected after demoting a brand identical to its own ingredient."
+        },
+        "input": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Original complete name matched case-insensitively."
+        },
+        "ranking": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Applied ambiguity ordering, emitted only from fixed nonempty rule text."
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Which record was chosen and why: label names, and CIViC names listed under several therapies."
+        },
+        "total": {
+          "description": "Distinct exact-name source records found among the rows read, including the selected record; MyChem reads at most 250 rows.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "input",
+        "basis",
+        "ranking",
+        "total"
+      ],
+      "type": "object"
+    },
+    "Reply_DrugSource": {
+      "description": "A supported drug data source.",
+      "type": "string",
+      "x-extensible-enum": [
+        "who-pq",
+        "fda-drug-recall",
+        "fda-crl",
+        "mychem",
+        "chembl",
+        "opentargets",
+        "civic",
+        "openfda-label",
+        "drugsfda",
+        "ema",
+        "ddinter",
+        "who-eml",
+        "fda-dsc",
+        "fda-safety-signals",
+        "fda-withdrawn-approvals",
+        "purple-book"
+      ]
+    },
+    "Reply_LabelApplicationTypeStatus": {
+      "description": "Whether openFDA stated an application type for a label kept by an application-type filter.",
+      "enum": [
+        "not-stated"
+      ],
+      "type": "string"
+    },
+    "Reply_LabelNameStatus": {
+      "description": "Why a label search row has no display name.",
+      "enum": [
+        "not-stated"
+      ],
+      "type": "string"
+    },
+    "Reply_PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Reply_Step": {
+      "description": "A command argument list spelled from a typed action.",
+      "properties": {
+        "args": {
+          "description": "CLI and MCP arguments.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/Reply_StepKind",
+          "description": "Purpose of the action."
+        },
+        "options": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Options this call also takes, each with a placeholder to fill in, such as\n`\"--decision-from\": \"<YYYY-MM-DD>\"`; add any of them to `args`. MCP names them as tool\narguments. Absent when the step is only runnable as it is.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "Reply_StepKind": {
+      "description": "Purpose of an available next command.",
+      "enum": [
+        "restart",
+        "section",
+        "sort",
+        "page",
+        "fresh",
+        "disambiguate",
+        "pivot",
+        "sync",
+        "key",
+        "configure"
+      ],
+      "type": "string"
+    },
+    "Reply_Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.drug-header/4",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source candidate, without authorization, targets, label text or interactions.",
+  "properties": {
+    "application_numbers": {
+      "description": "Regulator application numbers the record names, such as NDA216340, as the publisher spells them.",
+      "items": {
+        "$ref": "#/$defs/Reply_Text"
+      },
+      "type": "array"
+    },
+    "application_type_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_LabelApplicationTypeStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Application-type state on an openFDA label row kept under `--application-type` because\nopenFDA omitted its application numbers; omitted on confirmed rows and other searches.",
+      "x-kept": true
+    },
+    "currency_notice": {
+      "description": "DailyMed currency warning for this openFDA search row.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effective_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the publisher states the record took effect, such as a label's effective time."
+    },
+    "id": {
+      "$ref": "#/$defs/Reply_DrugId",
+      "description": "Identifier of the published drug record."
+    },
+    "identity_level": {
+      "$ref": "#/$defs/Reply_DrugIdentityLevel",
+      "description": "Level established by the endpoint or record type; unknown stays unknown."
+    },
+    "matched_name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_DrugNameMatch"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Complete native name fields matching the search input; omitted outside label searches."
+    },
+    "matched_sentence": {
+      "$ref": "#/$defs/Reply_Text",
+      "description": "The label sentence holding the searched mechanism wording; openFDA label mechanism searches only."
+    },
+    "name": {
+      "$ref": "#/$defs/Reply_Text",
+      "description": "Drug or product name as displayed by the publisher."
+    },
+    "name_resolution": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_DrugNameResolution"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Exact name choice, ranking rule and bounded alternative commands; omitted for native ID calls."
+    },
+    "name_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_LabelNameStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Present only on openFDA label search rows without a stated drug name.",
+      "x-kept": true
+    },
+    "route": {
+      "description": "Routes of administration the record states, such as ORAL or TOPICAL, as published.",
+      "items": {
+        "$ref": "#/$defs/Reply_Text"
+      },
+      "type": "array"
+    },
+    "source": {
+      "$ref": "#/$defs/Reply_DrugSource",
+      "description": "The single source responsible for this header."
+    },
+    "type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publisher's category for this kind of drug record."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Web address of the original drug record.",
+      "format": "uri"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Revision of the record as the publisher numbers it, such as a label's SPL version."
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "identity_level"
+  ],
+  "title": "DrugHeader",
+  "type": "object"
+}

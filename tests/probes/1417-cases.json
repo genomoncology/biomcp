@@ -1,0 +1,258 @@
+{
+ "gene-ncbi-id": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "gene",
+    "7157"
+   ],
+   [
+    "get",
+    "gene",
+    "NCBIGene:7157"
+   ],
+   [
+    "get",
+    "gene",
+    "ENTREZ:7157"
+   ]
+  ]
+ },
+ "phenotype-alternate-id": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:0001250",
+    "diseases",
+    "--section-limit",
+    "3"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:0001275",
+    "diseases",
+    "--section-limit",
+    "3"
+   ]
+  ]
+ },
+ "protein-entry-name": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "P00533"
+   ],
+   [
+    "get",
+    "protein",
+    "EGFR_HUMAN"
+   ],
+   [
+    "get",
+    "protein",
+    "pdcd1_human"
+   ]
+  ]
+ },
+ "protein-features-symbol": {
+  "agree": "total",
+  "ways": [
+   [
+    "protein",
+    "features",
+    "Q9H244",
+    "--limit",
+    "2"
+   ],
+   [
+    "protein",
+    "features",
+    "P2RY12",
+    "--limit",
+    "2"
+   ]
+  ]
+ },
+ "study-id-case": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "study",
+    "skcm_tcga_pan_can_atlas_2018"
+   ],
+   [
+    "get",
+    "study",
+    "SKCM_TCGA_PAN_CAN_ATLAS_2018"
+   ]
+  ]
+ },
+ "variant-clinvar-names": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "CFTR F508del"
+   ],
+   [
+    "get",
+    "variant",
+    "CFTR p.Phe508del"
+   ],
+   [
+    "get",
+    "variant",
+    "TP53 R213X"
+   ],
+   [
+    "get",
+    "variant",
+    "BRCA1 185delAG"
+   ],
+   [
+    "get",
+    "variant",
+    "BRCA1 E23fs"
+   ],
+   [
+    "get",
+    "variant",
+    "F5 R506Q"
+   ],
+   [
+    "get",
+    "variant",
+    "MTHFR C677T"
+   ],
+   [
+    "get",
+    "variant",
+    "MTHFR 677C>T"
+   ],
+   [
+    "get",
+    "variant",
+    "DPYD*2A"
+   ],
+   [
+    "get",
+    "variant",
+    "BRAF zz9zz"
+   ]
+  ]
+ },
+ "variant-merged-rs": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs4134713"
+   ],
+   [
+    "get",
+    "variant",
+    "rs8175347"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1801711"
+   ],
+   [
+    "get",
+    "variant",
+    "rs199826652"
+   ]
+  ]
+ },
+ "article-edges-pmc-only": {
+  "agree": "total",
+  "ways": [
+   [
+    "article",
+    "citations",
+    "PMC6711238",
+    "--source",
+    "semantic-scholar"
+   ],
+   [
+    "article",
+    "references",
+    "PMC6711238",
+    "--source",
+    "semantic-scholar"
+   ]
+  ]
+ },
+ "variant-name-absent": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "BRAF 99999delAG"
+   ],
+   [
+    "get",
+    "variant",
+    "BRAF 99999delGA"
+   ]
+  ]
+ },
+ "replay-shorthand-clinvar": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "BRAF V9999E"
+   ],
+   [
+    "get",
+    "variant",
+    "BRAF p.V9999E"
+   ]
+  ]
+ },
+ "replay-phenotype-hpo": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:9999999",
+    "diseases"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:9999999",
+    "genes"
+   ]
+  ]
+ },
+ "replay-protein-hgnc": {
+  "agree": "record",
+  "ways": [
+   [
+    "protein",
+    "features",
+    "P02340"
+   ],
+   [
+    "protein",
+    "isoforms",
+    "P02340"
+   ]
+  ]
+ }
+}

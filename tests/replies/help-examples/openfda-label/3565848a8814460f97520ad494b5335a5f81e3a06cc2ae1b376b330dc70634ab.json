@@ -1,0 +1,584 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22survival%22%20OR%20openfda.generic_name%3A%22survival%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796714773,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 694,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-08",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 6
+    }
+  },
+  "results": [
+    {
+      "spl_product_data_elements": [
+        "EVERLIT SURVIVAL PREP PAD ISOPROPYL ALCOHOL WATER ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL"
+      ],
+      "active_ingredient": [
+        "Active Ingredient Isopropyl Alcohol, 70% v/v Purpose First aid to help reduce the risk of infection in minor cuts, srapes, and burns"
+      ],
+      "purpose": [
+        "Purpose First aid to help reduce the risk of infection in minor cuts, srapes, and burns"
+      ],
+      "dosage_and_administration": [
+        "Uses Cleaning and preparing skin for medical procedures"
+      ],
+      "warnings": [
+        "Warnings Flammable, keep away from fire or flame Avoid contact with the eyes. If happens, rinse thoroughly with water For External Use Only Do Not Use With electrocautery prodedures If irritation develops for more than 72 hours, consult a physician Keep out of reach of children In case of accidental swallowing, get medical help or contact a Poison Control Center immediately"
+      ],
+      "do_not_use": [
+        "Do Not Use With electrocautery prodedures"
+      ],
+      "stop_use": [
+        "If irritation develops for more than 72 hours, consult a physician"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children In case of accidental swallowing, get medical help or contact a Poison Control Center immediately"
+      ],
+      "indications_and_usage": [
+        "Directions Tear open packet, use alcohol pad to cleanse desired skin area or surfaces. Discard pad appropriately after use. Other Information Store at room temperature"
+      ],
+      "storage_and_handling": [
+        "Other Information Store at room temperature"
+      ],
+      "inactive_ingredient": [
+        "Inactive Ingredients Purified Water"
+      ],
+      "recent_major_changes": [
+        "Directions Tear open packet, use alcohol pad to cleanse desired skin area or surfaces. Discard pad appropriately after use."
+      ],
+      "package_label_principal_display_panel": [
+        "NA"
+      ],
+      "set_id": "3a03ed81-5b1d-172e-e063-6394a90ac59c",
+      "id": "49121f52-1d91-6a4f-e063-6394a90aac1c",
+      "effective_time": "20260123",
+      "version": "2",
+      "openfda": {
+        "application_number": [
+          "M003"
+        ],
+        "brand_name": [
+          "EVERLIT SURVIVAL PREP PAD"
+        ],
+        "generic_name": [
+          "ISOPROPYL ALCOHOL"
+        ],
+        "manufacturer_name": [
+          "EVERLIT GLOBAL INC."
+        ],
+        "product_ndc": [
+          "83807-021"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "ISOPROPYL ALCOHOL"
+        ],
+        "rxcui": [
+          "797544"
+        ],
+        "spl_id": [
+          "49121f52-1d91-6a4f-e063-6394a90aac1c"
+        ],
+        "spl_set_id": [
+          "3a03ed81-5b1d-172e-e063-6394a90ac59c"
+        ],
+        "package_ndc": [
+          "83807-021-01"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "ND2M416302"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Everlit Survival Antiseptic Wipe Antiseptic Wipe WATER SODIUM BICARBONATE BENZALKONIUM CHLORIDE BENZALKONIUM"
+      ],
+      "active_ingredient": [
+        "Active Ingredient Benzalkonium Chloride, 0.13% Purpose To disinfect skin surfaces"
+      ],
+      "purpose": [
+        "Purpose To disinfect skin surfaces"
+      ],
+      "indications_and_usage": [
+        "Uses Sanitize Hands/ Clean Wounds"
+      ],
+      "warnings": [
+        "Warnings Avoid contact with eyes, if happens, rinse thoroughly with water For External Use Only If pain, irritation, swelling, or infection develops, discontinue use and consult a phsicien Keep out of reach of children In case of accidental swallowing, seek medical help or contact a Poison Control Center immediately"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children In case of accidental swallowing, seek medical help or contact a Poison Control Center immediately"
+      ],
+      "dosage_and_administration": [
+        "Directions Tear open packet, unfold towelett, use to cleanse desired skin area. Discard towelette appropriately after use. Other Information Store at room temperature"
+      ],
+      "other_safety_information": [
+        "Other Information Store at room temperature"
+      ],
+      "inactive_ingredient": [
+        "Inactive Ingredients Purified Water, Sodium Bicaronate"
+      ],
+      "recent_major_changes": [
+        "Directions Tear open packet, unfold towelett, use to cleanse desired skin area. Discard towelette appropriately after use"
+      ],
+      "package_label_principal_display_panel": [
+        "NA"
+      ],
+      "set_id": "3a03f7e6-cc74-22a2-e063-6394a90a5f9f",
+      "id": "49131f87-b57a-8036-e063-6294a90ae490",
+      "effective_time": "20260123",
+      "version": "2",
+      "openfda": {
+        "application_number": [
+          "M003"
+        ],
+        "brand_name": [
+          "Everlit Survival Antiseptic Wipe"
+        ],
+        "generic_name": [
+          "ANTISEPTIC WIPE"
+        ],
+        "manufacturer_name": [
+          "EVERLIT GLOBAL INC."
+        ],
+        "product_ndc": [
+          "83807-024"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "BENZALKONIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "1038558"
+        ],
+        "spl_id": [
+          "49131f87-b57a-8036-e063-6294a90ae490"
+        ],
+        "spl_set_id": [
+          "3a03f7e6-cc74-22a2-e063-6394a90a5f9f"
+        ],
+        "package_ndc": [
+          "83807-024-01"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "F5UM2KM3W7"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "EVERLIT SURVIVAL IODINE PREP PADS POVIDONE-IODINE WATER NONOXYNOL-10 CITRIC ACID HYDROXYETHYL CELLULOSE (100 MPA.S AT 2%) GLYCERIN SODIUM HYDROXIDE POTASSIUM IODIDE POVIDONE-IODINE IODINE"
+      ],
+      "active_ingredient": [
+        "Active Ingredient Povidone Iodine USP 10% Purpose Antiseptic for wound disinfection"
+      ],
+      "purpose": [
+        "Purpose Antiseptic for wound disinfection"
+      ],
+      "indications_and_usage": [
+        "Uses Topical antimicrobial agent for wound disinfection"
+      ],
+      "warnings": [
+        "Warnings Avoid contact with eyes. If happens, rinse thoroughly with water For External Use Only. If pain, redness, swelling, or infection develops, discontinue use and consult a phsician Keep out of reach of children In case of accidental swallowing, seek medical help or contact a Poison Control Center immediately"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children In case of accidental swallowing, seek medical help or contact a Poison Control Center immediately"
+      ],
+      "other_safety_information": [
+        "Other Information Store at room temperature"
+      ],
+      "inactive_ingredient": [
+        "Inactive Ingredients Citric acid, Glucoside, Hydroxyethyl cellulose, Nonoxynol-10, Glycerin, Soidium hydroxide, Potassium iodine, Purified water"
+      ],
+      "dosage_and_administration": [
+        "Directions Tear open the packet, use iodine saturated pad to cleanse desired skin area. Discard pad appropriately after use."
+      ],
+      "package_label_principal_display_panel": [
+        "NA"
+      ],
+      "set_id": "3a03fc8d-2653-9183-e063-6294a90ad76e",
+      "id": "49120f89-68c1-0bb8-e063-6294a90a0b98",
+      "effective_time": "20260123",
+      "version": "3",
+      "openfda": {
+        "application_number": [
+          "M003"
+        ],
+        "brand_name": [
+          "EVERLIT SURVIVAL IODINE PREP PADS"
+        ],
+        "generic_name": [
+          "POVIDONE-IODINE"
+        ],
+        "manufacturer_name": [
+          "EVERLIT GLOBAL INC."
+        ],
+        "product_ndc": [
+          "83807-023"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "POVIDONE-IODINE"
+        ],
+        "rxcui": [
+          "797730"
+        ],
+        "spl_id": [
+          "49120f89-68c1-0bb8-e063-6294a90a0b98"
+        ],
+        "spl_set_id": [
+          "3a03fc8d-2653-9183-e063-6294a90ad76e"
+        ],
+        "package_ndc": [
+          "83807-023-01"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "nui": [
+          "N0000175486",
+          "M0011640"
+        ],
+        "pharm_class_epc": [
+          "Antiseptic [EPC]"
+        ],
+        "pharm_class_cs": [
+          "Iodine [CS]"
+        ],
+        "unii": [
+          "85H0HZU99M"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Everlit Survival Sting Relief Pad ISOPROPYL ALCOHOL WATER BENZOCAINE BENZOCAINE ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL SODIUM BICARBONATE"
+      ],
+      "active_ingredient": [
+        "Benocaine 6% lsopropyl Alcohol 60%"
+      ],
+      "purpose": [
+        "Topical anesthetic, antiseptic"
+      ],
+      "indications_and_usage": [
+        "USES For temporary relief of pain and itching associated with minor burns, scrapes, and insect bites"
+      ],
+      "warnings": [
+        "For external use only. If irritation develops, consult a physician Avoid contact with eyes. If happens, rinse thoroughly with water Do not use on broken skin, deep puncture wounds"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. In case of accidental swallowing, seek medical help or contacta Poison Control Center immediately"
+      ],
+      "dosage_and_administration": [
+        "Directions Apply to affected area 3 or 4 times daily. Children under 2 yearsof age, consult physician before use."
+      ],
+      "storage_and_handling": [
+        "other Information store at room temperature 15° - 30° C (59° - 86° F)"
+      ],
+      "inactive_ingredient": [
+        "Water, Sodicum bicarbonate"
+      ],
+      "recent_major_changes": [
+        "Uses For temporary relief of pain and itching associated with minor burns, scrapes, and insect bites"
+      ],
+      "package_label_principal_display_panel": [
+        "NA"
+      ],
+      "set_id": "3a0414ea-f862-aa0f-e063-6294a90aecb7",
+      "id": "4911ad70-4685-73b5-e063-6294a90aace0",
+      "effective_time": "20260123",
+      "version": "2",
+      "openfda": {
+        "application_number": [
+          "M003"
+        ],
+        "brand_name": [
+          "Everlit Survival Sting Relief Pad"
+        ],
+        "generic_name": [
+          "ISOPROPYL ALCOHOL"
+        ],
+        "manufacturer_name": [
+          "EVERLIT GLOBAL INC."
+        ],
+        "product_ndc": [
+          "83807-022"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "BENZOCAINE",
+          "ISOPROPYL ALCOHOL"
+        ],
+        "rxcui": [
+          "895749"
+        ],
+        "spl_id": [
+          "4911ad70-4685-73b5-e063-6294a90aace0"
+        ],
+        "spl_set_id": [
+          "3a0414ea-f862-aa0f-e063-6294a90aecb7"
+        ],
+        "package_ndc": [
+          "83807-022-01"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "nui": [
+          "N0000185508",
+          "N0000175629",
+          "N0000184306",
+          "M0000728"
+        ],
+        "pharm_class_epc": [
+          "Standardized Chemical Allergen [EPC]"
+        ],
+        "pharm_class_pe": [
+          "Increased Histamine Release [PE]",
+          "Cell-mediated Immunity [PE]"
+        ],
+        "pharm_class_cs": [
+          "Allergens [CS]"
+        ],
+        "unii": [
+          "U3RSY48JW5",
+          "ND2M416302"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Everlight Survival Sting Relief Pad BENZOCAINE WATER BENZOCAINE BENZOCAINE ALCOHOL ALCOHOL"
+      ],
+      "active_ingredient": [
+        "Active Ingredient Benzocaine 6% w/v SD Alcohol: 60% w/v"
+      ],
+      "purpose": [
+        "Purpose Topical Anesthetic Antiseptic"
+      ],
+      "indications_and_usage": [
+        "Uses: For temporary relief of pain and itching associated with minor burns, scrapes, and insect bites"
+      ],
+      "warnings": [
+        "Warnings: For external use only Do not use: In the eyes, on broken skin, deep puncture wounds. If unusal redness, swelling, irritation, or other symptoms occur, consult a physician immediately."
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away Flammable. Keep away from fire or flame. Avoid contact with eyes. If this happens, rinse thoroughly with water."
+      ],
+      "dosage_and_administration": [
+        "Directions Adults and children 2 yeas of Age or older: Apply to affected area no more than 3-4 times daily Children under 2 yeas of Age or older: Consult a doctor"
+      ],
+      "inactive_ingredient": [
+        "Inactive Ingredient Purified Water"
+      ],
+      "package_label_principal_display_panel": [
+        "Everlight Survival Sting Relief Pad Sting Relief Pad"
+      ],
+      "set_id": "364c9882-339e-fe22-e063-6294a90a37f4",
+      "id": "36c40404-fe90-6fb7-e063-6394a90a2657",
+      "effective_time": "20250604",
+      "version": "2",
+      "openfda": {
+        "application_number": [
+          "M017"
+        ],
+        "brand_name": [
+          "Everlight Survival Sting Relief Pad"
+        ],
+        "generic_name": [
+          "BENZOCAINE"
+        ],
+        "manufacturer_name": [
+          "Yiwu Ori-Power Medtech Co.,Ltd."
+        ],
+        "product_ndc": [
+          "72459-022"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "BENZOCAINE",
+          "ALCOHOL"
+        ],
+        "rxcui": [
+          "1046313"
+        ],
+        "spl_id": [
+          "36c40404-fe90-6fb7-e063-6394a90a2657"
+        ],
+        "spl_set_id": [
+          "364c9882-339e-fe22-e063-6294a90a37f4"
+        ],
+        "package_ndc": [
+          "72459-022-01"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "nui": [
+          "N0000185508",
+          "N0000175629",
+          "N0000184306",
+          "M0000728"
+        ],
+        "pharm_class_epc": [
+          "Standardized Chemical Allergen [EPC]"
+        ],
+        "pharm_class_pe": [
+          "Increased Histamine Release [PE]",
+          "Cell-mediated Immunity [PE]"
+        ],
+        "pharm_class_cs": [
+          "Allergens [CS]"
+        ],
+        "unii": [
+          "U3RSY48JW5",
+          "3K9958V90M"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Winter Survival Kit octinoxate, octisalate, octocrylene, avobenzone CANNON BALM octinoxate, octisalate, octocrylene, avobenzone AVOBENZONE AVOBENZONE TAMANU OIL OCTINOXATE OCTINOXATE SHEA BUTTER CALENDULA OFFICINALIS FLOWER STEVIA REBAUDIUNA LEAF GREEN TEA LEAF PEPPERMINT OIL OCTOCRYLENE OCTOCRYLENE OCTISALATE OCTISALATE TOCOPHEROL COCONUT OIL SUNFLOWER OIL Bloody Knuckles Hand Repair Balm CARBOMER HOMOPOLYMER, UNSPECIFIED TYPE GLYCERIN CETYL ALCOHOL ALLANTOIN ETHYLHEXYLGLYCERIN SODIUM HYDROXIDE JOJOBA OIL SHEA BUTTER CAPRYLIC/CAPRIC/LAURIC TRIGLYCERIDE STEARIC ACID WHITE WAX LANOLIN TOCOPHEROL DIMETHICONE PHENOXYETHANOL TRIBEHENIN Dry Defense Face Lotion GLYCERIN PROPANEDIOL HYDROGENATED POLYBUTENE (1300 MW) EPILOBIUM ANGUSTIFOLIUM FLOWERING TOP DIMETHICONE HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER (100000 MPA.S AT 1.5%) DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER (SOFT PARTICLE) SODIUM METABISULFITE PHENOXYETHANOL PEG-7 TRIMETHYLOLPROPANE COCONUT ETHER PANTHENOL ETHYLHEXYLGLYCERIN ALLANTOIN CAFFEINE ALOE VERA LEAF HYALURONATE SODIUM NIACINAMIDE .ALPHA.-TOCOPHEROL ACETATE SORBITAN ISOSTEARATE"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts"
+      ],
+      "active_ingredient": [
+        "Active ingredients Purpose Avobenzone 2% Sunscreen Octinoxate 6.5% Sunscreen Octisalate 5% Sunscreen Octocrylene 1.5% Sunscreen"
+      ],
+      "active_ingredient_table": [
+        "<table border=\"1\" width=\"100%\"><tbody><tr><td><content styleCode=\"italics\"><content styleCode=\"bold\">Active ingredients</content></content></td><td><content styleCode=\"italics\"><content styleCode=\"bold\">Purpose </content></content></td></tr><tr><td>Avobenzone 2%</td><td><paragraph>Sunscreen</paragraph></td></tr><tr><td>Octinoxate 6.5%</td><td>Sunscreen</td></tr><tr><td>Octisalate 5%</td><td><paragraph>Sunscreen</paragraph></td></tr><tr><td>Octocrylene 1.5%</td><td>Sunscreen</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients Purpose Avobenzone 2% Sunscreen Octinoxate 6.5% Sunscreen Octisalate 5% Sunscreen Octocrylene 1.5% Sunscreen"
+      ],
+      "purpose_table": [
+        "<table border=\"1\" width=\"100%\"><tbody><tr><td><content styleCode=\"italics\"><content styleCode=\"bold\">Active ingredients</content></content></td><td><content styleCode=\"italics\"><content styleCode=\"bold\">Purpose </content></content></td></tr><tr><td>Avobenzone 2%</td><td><paragraph>Sunscreen</paragraph></td></tr><tr><td>Octinoxate 6.5%</td><td>Sunscreen</td></tr><tr><td>Octisalate 5%</td><td><paragraph>Sunscreen</paragraph></td></tr><tr><td>Octocrylene 1.5%</td><td>Sunscreen</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Uses helps prevent sunburn"
+      ],
+      "warnings": [
+        "Warnings Do not use on damaged or broken skin When using this product keep out of eyes Stop use and ask a doctor if rash occurs Keep out of reach of children"
+      ],
+      "do_not_use": [
+        "Do not use on damaged or broken skin"
+      ],
+      "when_using": [
+        "When using this product keep out of eyes"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if rash occurs"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children"
+      ],
+      "dosage_and_administration": [
+        "Directions apply liberally 15 minutes before sun exposure reapply at leaast every 2 hours use a water-resistant sunscreen if swimming or sweating Sun protection measures. Spending time in the sun increases your risk of skin cancer and early skin aging. To decrease this risk, regularly use a sunscreen with a broad spectrum of 15 or higher and other sun protection measures including: limit time in the sun, especially from 10 a.m. - 2 p.m. wear long-sleeved shirts, pants, hats, and sunglasses children under 6 months of age: ask a doctor"
+      ],
+      "other_safety_information": [
+        "Other information protect this product from excessive heat and direct sun"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients organic sunflower oil, organic beeswax, organic coconut oil, organic shea butter, peppermint oil, natural flavor, organic tamanu oil, organic matcha tea, tocopherol, organic calendula extract, organic stevia"
+      ],
+      "questions": [
+        "Questions or comments? call 1.855.354.4438 www.dukecannon.com"
+      ],
+      "package_label_principal_display_panel": [
+        "Tube Label DUKE CANNON SUPPLY CO. CANNON BALM OFFENSIVELY LARGE SUNSCREEN LIP BALM HYDRATE+DEFEND SPF 15 BROAD SPECTRUM SPF 15 TACTICAL SUNSCREEN Formulated to meet the needs of U.S. Military personnel MADE IN USA with imported ingredients. Net Wt 0.56 oz (17g) Dist. by Duke Cannon Supply Co. Minneapolis, MN 55401 Peel here for drug facts Tube Label",
+        "Carton Label DUKE CANNON SUPPLY CO. WINTER SURVIVAL KIT A GIFT TO PROTECT AGAINST DRY SKIN Carton Label"
+      ],
+      "set_id": "2487ab56-7856-66b0-e063-6394a90a9d87",
+      "id": "3490d9f1-554b-de77-e063-6394a90a656e",
+      "effective_time": "20250507",
+      "version": "2",
+      "openfda": {
+        "application_number": [
+          "M020"
+        ],
+        "brand_name": [
+          "Winter Survival Kit"
+        ],
+        "generic_name": [
+          "OCTINOXATE, OCTISALATE, OCTOCRYLENE, AVOBENZONE"
+        ],
+        "manufacturer_name": [
+          "Duke Cannon Supply Co."
+        ],
+        "product_ndc": [
+          "71782-602"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "spl_id": [
+          "3490d9f1-554b-de77-e063-6394a90a656e"
+        ],
+        "spl_set_id": [
+          "2487ab56-7856-66b0-e063-6394a90a9d87"
+        ],
+        "package_ndc": [
+          "71782-602-01",
+          "71782-115-01"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0854410004406"
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

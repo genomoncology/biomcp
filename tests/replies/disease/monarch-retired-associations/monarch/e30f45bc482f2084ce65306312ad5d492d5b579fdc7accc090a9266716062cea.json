@@ -1,0 +1,35 @@
+{
+  "method": "GET",
+  "source": "monarch",
+  "url": "https://api-v3.monarchinitiative.org/v3/api/association?subject=MONDO%3A0020668&object_category=biolink%3APhenotypicFeature&limit=1&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1796094815,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 1045,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "limit": 1,
+          "offset": 0,
+          "total": 1,
+          "items": [
+            {
+              "id": "uuid:940a27a2-d8a7-11f1-ae73-e4fade41113c",
+              "subject": "MONDO:0020668",
+              "object": "HP:0007340",
+              "predicate": "biolink:has_phenotype",
+              "primary_knowledge_source": "infores:orphanet",
+              "subject_label": "obsolete spastic paraplegia 5B",
+              "object_label": "Lower limb muscle weakness"
+            }
+          ],
+          "facet_fields": [],
+          "facet_queries": []
+        }
+      }
+    }
+  ]
+}

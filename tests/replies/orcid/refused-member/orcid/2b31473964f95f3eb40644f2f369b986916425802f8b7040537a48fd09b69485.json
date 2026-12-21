@@ -1,0 +1,393 @@
+{
+  "method": "GET",
+  "source": "orcid",
+  "url": "https://pub.orcid.org/v3.0/0000-0000-0000-0925/works",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "path": "/0000-0000-0000-0925/works",
+          "group": [
+            {
+              "external-ids": {
+                "external-id": []
+              },
+              "work-summary": [
+                {
+                  "path": "/0000-0000-0000-0925/work/1",
+                  "put-code": 1,
+                  "visibility": "public",
+                  "title": {
+                    "title": {
+                      "value": "Synthetic work"
+                    },
+                    "subtitle": null,
+                    "translated-title": null
+                  },
+                  "type": "journal-article",
+                  "publication-date": {
+                    "year": {
+                      "value": "2024"
+                    },
+                    "month": null,
+                    "day": null
+                  },
+                  "journal-title": null,
+                  "url": null,
+                  "display-index": "1",
+                  "source": {
+                    "source-orcid": {
+                      "path": "0000-0000-0000-0925"
+                    },
+                    "source-client-id": null,
+                    "source-name": {
+                      "value": "Synthetic source"
+                    },
+                    "assertion-origin-orcid": null,
+                    "assertion-origin-client-id": null,
+                    "assertion-origin-name": null
+                  },
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "pmid",
+                        "external-id-value": "123",
+                        "external-id-relationship": "self",
+                        "external-id-url": null
+                      },
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/synthetic",
+                        "external-id-relationship": "part-of",
+                        "external-id-url": null
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "/0000-0000-0000-0925/work/2",
+                  "put-code": 2,
+                  "visibility": "public",
+                  "title": {
+                    "title": {
+                      "value": "Synthetic work"
+                    },
+                    "subtitle": null,
+                    "translated-title": null
+                  },
+                  "type": "journal-article",
+                  "publication-date": {
+                    "year": {
+                      "value": "2024"
+                    },
+                    "month": null,
+                    "day": null
+                  },
+                  "journal-title": null,
+                  "url": null,
+                  "display-index": "1",
+                  "source": {
+                    "source-orcid": {
+                      "path": "0000-0000-0000-0925"
+                    },
+                    "source-client-id": null,
+                    "source-name": {
+                      "value": "Synthetic source"
+                    },
+                    "assertion-origin-orcid": null,
+                    "assertion-origin-client-id": null,
+                    "assertion-origin-name": null
+                  },
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "pmid",
+                        "external-id-value": "123",
+                        "external-id-relationship": "self",
+                        "external-id-url": null
+                      },
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/synthetic",
+                        "external-id-relationship": "part-of",
+                        "external-id-url": null
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "/0000-0000-0000-0925/work/3",
+                  "put-code": 3,
+                  "visibility": "PUBLIC",
+                  "title": {
+                    "title": {
+                      "value": "Synthetic work"
+                    },
+                    "subtitle": null,
+                    "translated-title": null
+                  },
+                  "type": "journal-article",
+                  "publication-date": {
+                    "year": {
+                      "value": "2024"
+                    },
+                    "month": null,
+                    "day": null
+                  },
+                  "journal-title": null,
+                  "url": null,
+                  "display-index": "1",
+                  "source": {
+                    "source-orcid": {
+                      "path": "0000-0000-0000-0925"
+                    },
+                    "source-client-id": null,
+                    "source-name": {
+                      "value": "Synthetic source"
+                    },
+                    "assertion-origin-orcid": null,
+                    "assertion-origin-client-id": null,
+                    "assertion-origin-name": null
+                  },
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "pmid",
+                        "external-id-value": "123",
+                        "external-id-relationship": "self",
+                        "external-id-url": null
+                      },
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/synthetic",
+                        "external-id-relationship": "part-of",
+                        "external-id-url": null
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "/0000-0000-0000-0925/work/4",
+                  "put-code": 4,
+                  "visibility": "private",
+                  "title": {
+                    "title": {
+                      "value": "Synthetic work"
+                    },
+                    "subtitle": null,
+                    "translated-title": null
+                  },
+                  "type": "journal-article",
+                  "publication-date": {
+                    "year": {
+                      "value": "2024"
+                    },
+                    "month": null,
+                    "day": null
+                  },
+                  "journal-title": null,
+                  "url": null,
+                  "display-index": "1",
+                  "source": {
+                    "source-orcid": {
+                      "path": "0000-0000-0000-0925"
+                    },
+                    "source-client-id": null,
+                    "source-name": {
+                      "value": "Synthetic source"
+                    },
+                    "assertion-origin-orcid": null,
+                    "assertion-origin-client-id": null,
+                    "assertion-origin-name": null
+                  },
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "pmid",
+                        "external-id-value": "123",
+                        "external-id-relationship": "self",
+                        "external-id-url": null
+                      },
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/synthetic",
+                        "external-id-relationship": "part-of",
+                        "external-id-url": null
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "/0000-0000-0000-0925/work/5",
+                  "put-code": 5,
+                  "visibility": "limited",
+                  "title": {
+                    "title": {
+                      "value": "Synthetic work"
+                    },
+                    "subtitle": null,
+                    "translated-title": null
+                  },
+                  "type": "journal-article",
+                  "publication-date": {
+                    "year": {
+                      "value": "2024"
+                    },
+                    "month": null,
+                    "day": null
+                  },
+                  "journal-title": null,
+                  "url": null,
+                  "display-index": "1",
+                  "source": {
+                    "source-orcid": {
+                      "path": "0000-0000-0000-0925"
+                    },
+                    "source-client-id": null,
+                    "source-name": {
+                      "value": "Synthetic source"
+                    },
+                    "assertion-origin-orcid": null,
+                    "assertion-origin-client-id": null,
+                    "assertion-origin-name": null
+                  },
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "pmid",
+                        "external-id-value": "123",
+                        "external-id-relationship": "self",
+                        "external-id-url": null
+                      },
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/synthetic",
+                        "external-id-relationship": "part-of",
+                        "external-id-url": null
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "/0000-0000-0000-0925/work/6",
+                  "put-code": 6,
+                  "visibility": null,
+                  "title": {
+                    "title": {
+                      "value": "Synthetic work"
+                    },
+                    "subtitle": null,
+                    "translated-title": null
+                  },
+                  "type": "journal-article",
+                  "publication-date": {
+                    "year": {
+                      "value": "2024"
+                    },
+                    "month": null,
+                    "day": null
+                  },
+                  "journal-title": null,
+                  "url": null,
+                  "display-index": "1",
+                  "source": {
+                    "source-orcid": {
+                      "path": "0000-0000-0000-0925"
+                    },
+                    "source-client-id": null,
+                    "source-name": {
+                      "value": "Synthetic source"
+                    },
+                    "assertion-origin-orcid": null,
+                    "assertion-origin-client-id": null,
+                    "assertion-origin-name": null
+                  },
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "pmid",
+                        "external-id-value": "123",
+                        "external-id-relationship": "self",
+                        "external-id-url": null
+                      },
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/synthetic",
+                        "external-id-relationship": "part-of",
+                        "external-id-url": null
+                      }
+                    ]
+                  }
+                },
+                42
+              ]
+            },
+            {
+              "external-ids": {
+                "external-id": []
+              },
+              "work-summary": [
+                {
+                  "path": "/0000-0000-0000-0925/work/7",
+                  "put-code": 7,
+                  "visibility": "public",
+                  "title": {
+                    "title": {
+                      "value": "Second synthetic work"
+                    },
+                    "subtitle": null,
+                    "translated-title": null
+                  },
+                  "type": "journal-article",
+                  "publication-date": {
+                    "year": {
+                      "value": "2024"
+                    },
+                    "month": null,
+                    "day": null
+                  },
+                  "journal-title": null,
+                  "url": null,
+                  "display-index": "1",
+                  "source": {
+                    "source-orcid": {
+                      "path": "0000-0000-0000-0925"
+                    },
+                    "source-client-id": null,
+                    "source-name": {
+                      "value": "Synthetic source"
+                    },
+                    "assertion-origin-orcid": null,
+                    "assertion-origin-client-id": null,
+                    "assertion-origin-name": null
+                  },
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "pmid",
+                        "external-id-value": "124",
+                        "external-id-relationship": "self",
+                        "external-id-url": null
+                      },
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/synthetic-second",
+                        "external-id-relationship": "part-of",
+                        "external-id-url": null
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

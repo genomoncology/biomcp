@@ -1,0 +1,1 @@
+Recorded with BioMCP ec787ad5a on 2026-12-19 for LCZ696. MyChem discovery replies retain hit totals and identifiers only. The Drugs@FDA and openFDA label queries returned no matches. Removed acquisition times and set replay delays to zero. No concept text is included. The [1420 record](../../../../sdlc/records/1420/resolver-design.md) explains why this code stays absent.

@@ -1,0 +1,62 @@
+{
+  "feature": "protein-domains-complexes",
+  "live_check": "public",
+  "story": "The typed MCP protein tool gives the same scope refusals as the CLI for InterPro and Complex Portal, and a STRING miss leaves the card complete with no retry.",
+  "replay": "protein/source-scope",
+  "steps": [
+    {
+      "mcp_call": {
+        "name": "protein",
+        "arguments": {
+          "action": "domains",
+          "domains": {"accession": "A0A0A0MS99"}
+        }
+      },
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "interpro",
+        "/sources/0/state": "skipped",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/0/message": "BioMCP covers InterPro matches for reviewed human proteins only."
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "protein",
+        "arguments": {
+          "action": "complex_members",
+          "complex_members": {"accession": "P00533", "complex": "CPX-1056"}
+        }
+      },
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "complex-portal",
+        "/sources/0/state": "skipped",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/0/message": "BioMCP has no route for non-human Complex Portal records."
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "protein",
+        "arguments": {
+          "action": "get",
+          "get": {"id": ["Q05BU3"], "section": ["interactions"]}
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/interactions/state": "empty",
+        "/sources/1/source": "string-db",
+        "/sources/1/state": "ok",
+        "/next/*/kind": {"excludes": "fresh"}
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_chembl_id__in=CHEMBL4228124&only=molecule_chembl_id%2Cpref_name&limit=1&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685591,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 784,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "molecules": [
+            {
+              "molecule_chembl_id": "CHEMBL4228124",
+              "pref_name": "ORG-25935"
+            }
+          ],
+          "page_meta": {
+            "limit": 1,
+            "next": null,
+            "offset": 0,
+            "previous": null,
+            "total_count": 1
+          }
+        }
+      }
+    }
+  ]
+}

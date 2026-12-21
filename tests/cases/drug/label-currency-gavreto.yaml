@@ -1,0 +1,139 @@
+{
+  "feature": "drug-label",
+  "story": "DailyMed recovers Gavreto by name and NDA when openFDA's indexes miss and its label has no harmonized metadata. A current set read discloses openFDA's older revision without a currency warning.",
+  "replay": "drug/label-currency",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Gavreto",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "16edd46e-28b8-f06d-e063-6394a90ae31b",
+        "/result/identity/name": "Gavreto",
+        "/result/identity/version": "8",
+        "/sources/*/notices/*/message": {
+          "includes": "openFDA supplies version 8; DailyMed lists version 9 for this set."
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "Gavreto",
+            "section": "label",
+            "label_section": "indications_and_usage"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "16edd46e-28b8-f06d-e063-6394a90ae31b",
+        "/result/identity/name": "Gavreto",
+        "/result/identity/version": "8",
+        "/sources/*/notices/*/message": {
+          "includes": "openFDA supplies version 8; DailyMed lists version 9 for this set."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA213721",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "16edd46e-28b8-f06d-e063-6394a90ae31b",
+        "/result/identity/application_numbers/0": "NDA213721",
+        "/result/identity/version": "8",
+        "/sources/*/notices/*/message": {
+          "includes": "openFDA supplies version 8; DailyMed lists version 9 for this set."
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "NDA213721",
+            "section": "label",
+            "label_section": "indications_and_usage"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "16edd46e-28b8-f06d-e063-6394a90ae31b",
+        "/result/identity/application_numbers/0": "NDA213721",
+        "/result/identity/version": "8",
+        "/sources/*/notices/*/message": {
+          "includes": "openFDA supplies version 8; DailyMed lists version 9 for this set."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "16edd46e-28b8-f06d-e063-6394a90ae31b",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "16edd46e-28b8-f06d-e063-6394a90ae31b",
+        "/sources/*/notices/*/message": {
+          "includes": "openFDA supplies version 8; DailyMed lists version 9 for this set.",
+          "excludes": "DailyMed does not list this set as current."
+        },
+        "/sources/0/notices/*/message": {
+          "excludes": "Label currency wasn't checked with DailyMed."
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "16edd46e-28b8-f06d-e063-6394a90ae31b",
+            "section": "label",
+            "label_section": "indications_and_usage"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "16edd46e-28b8-f06d-e063-6394a90ae31b",
+        "/sources/*/notices/*/message": {
+          "includes": "openFDA supplies version 8; DailyMed lists version 9 for this set.",
+          "excludes": "DailyMed does not list this set as current."
+        },
+        "/sources/0/notices/*/message": {
+          "excludes": "Label currency wasn't checked with DailyMed."
+        }
+      }
+    }
+  ],
+  "verified": "Unmodified openFDA and DailyMed response bytes captured in pm job j52600. openFDA supplies Gavreto v8 with an empty openfda block, and DailyMed lists v9."
+}

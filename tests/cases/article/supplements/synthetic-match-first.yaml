@@ -1,0 +1,65 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "article-supplements",
+  "story": "A literal match in a wide row precedes first-row and unrelated cell fragments; original coordinates and continuation preserve all context. A different spelling stays absent.",
+  "replay": "article/supplements/synthetic-match-first",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "supplement",
+        "28944238",
+        "MGG3-5-553-s002.xlsx",
+        "--find",
+        "F1761I"
+      ],
+      "expect": {
+        "/result/content/data/rows/0/row": 2,
+        "/result/content/data/rows/0/fragment": {
+          "equals": {
+            "first_row": false,
+            "column": 40,
+            "offset": 0,
+            "text": "F1761I"
+          }
+        },
+        "/result/content/data/rows/1/row": 3,
+        "/result/content/data/rows/1/fragment/text": "literal F1761I",
+        "/page/returned": 3,
+        "/page/total": 241,
+        "/result/content/data/rows/2/row": 4,
+        "/result/content/data/rows/2/fragment": {
+          "equals": {
+            "first_row": false,
+            "column": 40,
+            "offset": 998,
+            "text": "F1761I"
+          }
+        }
+      },
+      "max_tokens": 649
+    },
+    {
+      "run": [
+        "article",
+        "supplement",
+        "28944238",
+        "MGG3-5-553-s002.xlsx",
+        "--find",
+        "F1761I",
+        "--offset",
+        "3"
+      ],
+      "walk": {
+        "items": "/result/content/data/rows",
+        "max_pages": 15
+      },
+      "expect": {
+        "/result/content/data/rows": {
+          "count": 238
+        }
+      },
+      "max_bytes": 5500
+    }
+  ]
+}

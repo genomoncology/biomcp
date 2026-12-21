@@ -1,0 +1,12 @@
+feature: article-evidence
+story: A confirmed citation can have no contexts even when another reference is unreadable.
+live_check: Synthetic response replay.
+replay: article/evidence/no-contexts-with-refused-edge
+steps:
+  - run: [article, citation-evidence, "33123537", "17611497"]
+    expect:
+      /status: partial
+      /result/semantic_scholar/data/complete: true
+      /result/semantic_scholar/data/notice: no-contexts
+      /result/semantic_scholar/data/contexts/total: 0
+      /problems/*/field: {includes: paper_id}

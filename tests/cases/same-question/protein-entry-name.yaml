@@ -1,0 +1,48 @@
+{
+  "feature": "id-spellings",
+  "story": "A UniProt entry name, the name protein cards print (EGFR_HUMAN, or pdcd1_human in lower case), opens the protein UniProt files under it.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/same_question_sweep.py --record tests/probes/1417-cases.json (pm job j59142). Before the fix, the sweep in pm job j59112 got P00533 for P00533 and absent for EGFR_HUMAN and PDCD1_HUMAN.",
+  "replay": "same-question/protein-entry-name",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "protein",
+        "P00533"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "P00533"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "EGFR_HUMAN"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "P00533",
+        "/sources/*/notices/*/message": {
+          "includes": "UniProt names P00533 by the entry name EGFR_HUMAN."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "pdcd1_human"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "Q15116",
+        "/sources/*/notices/*/message": {
+          "includes": "UniProt names Q15116 by the entry name PDCD1_HUMAN."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+feature: article-get
+story: A PMC article that PubMed does not index opens by its PMC ID, the same record its DOI opens, because the PMC ID lookup checks Europe PMC when PubMed has no match.
+live_check: public
+verified: Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record. Before the fix, the nightly sweep got absent for PMC6711238 after asking only PubMed, while its DOI opened the card with pmcid PMC6711238.
+replay: same-question/article-pmc-only
+steps:
+  - run: [get, article, PMC6711238]
+    expect:
+      /status: complete
+      /result/items/0/answer/card/pmcid: PMC6711238
+      /result/items/0/answer/card/doi: 10.3201/eid2509.ac2509
+      /sources/0/notices/0/message: PMC ID lookup tries PubMed first and checks Europe PMC when PubMed has no match.
+      /sources/1/source: europepmc
+  - run: [get, article, 10.3201/eid2509.ac2509]
+    expect:
+      /status: complete
+      /result/items/0/answer/card/pmcid: PMC6711238
+      /result/items/0/answer/card/doi: 10.3201/eid2509.ac2509

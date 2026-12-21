@@ -1,0 +1,100 @@
+{
+  "feature": "drug-label",
+  "story": "Drug get preserves the label heading, FDA application or biosimilar reference in the next command when it refuses a field or section.",
+  "replay": "drug/label-find",
+  "steps": [
+    {
+      "run": ["get", "drug", "Keytruda", "label", "--source", "openfda-label", "--label-section", "clinical_studies", "--fields=text"],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--fields",
+        "/error/message": "--fields selects label identity or fragment row fields. Find the text at result.label.data.text in each label reply.",
+        "/error/unplaced": ["text"],
+        "/next/0/args": {"includes_all_of": ["get", "drug", "Keytruda", "label", "--source", "openfda-label", "--label-section", "clinical_studies"]}
+      }
+    },
+    {
+      "run": [
+        "get", "drug", "22222222-2222-2222-2222-222222222222", "label",
+        "--source", "openfda-label", "--label-section", "clinical_studies", "--fields=text"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/valid_values": ["characters", "identity", "source_offset", "source_part"]
+      }
+    },
+    {
+      "follow": "configure",
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/heading": "clinical_studies",
+        "/result/label/data/text": "An unrelated study."
+      }
+    },
+    {
+      "run": ["get", "drug", "Keytruda", "label", "--source", "openfda-label", "--label-section", "clinical_studies", "--find", "KEYNOTE-189"],
+      "offline": true,
+      "exit": 4,
+      "expect": {
+        "/query/find": ["KEYNOTE-189"],
+        "/sources/0/reason": "offline"
+      }
+    },
+    {
+      "run": ["get", "drug", "BLA125057", "regulatory", "--source", "drugsfda"],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/source": "drugsfda",
+        "/error/option": "section",
+        "/error/message": "Drugs@FDA does not have a regulatory section. Use approvals for the application's FDA submission history.",
+        "/error/valid_values": ["approvals", "label-history"]
+      }
+    },
+    {
+      "follow": "configure",
+      "offline": true,
+      "exit": 4,
+      "expect": {
+        "/query/input": "BLA125057",
+        "/query/source": "drugsfda",
+        "/query/section": ["approvals"],
+        "/sources/0/reason": "offline"
+      }
+    },
+    {
+      "run": ["get", "drug", "BLA125057", "biosimilars", "--source", "drugsfda"],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "biosimilars",
+        "/error/message": "biosimilars is not a drug get section. Search the FDA Purple Book for the reference drug's biosimilar roster."
+      }
+    },
+    {
+      "follow": "configure",
+      "offline": true,
+      "expect": {
+        "/status": "complete",
+        "/query/query": "BLA125057",
+        "/query/source": "purple-book",
+        "/result/references/0/bla": "BLA125057",
+        "/page/total": 10
+      }
+    },
+    {
+      "mcp": ["get", "drug", "BLA125057", "biosimilars", "--source", "drugsfda"],
+      "hosted": true,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "biosimilars",
+        "/error/valid_values": {"includes": "approvals"},
+        "/next/0/args": {"includes_all_of": ["search", "drug", "BLA125057", "--source", "purple-book"]}
+      }
+    }
+  ]
+}

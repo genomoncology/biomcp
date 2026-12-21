@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA020357",
+  "exchanges": [
+    {
+      "fetched": 1796700860,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 39,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data": [], "metadata": {"db_published_date": "Dec 04, 2026 10:53:28PM EST", "elements_per_page": 100, "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA020357", "next_page_url": "null", "total_elements": 0, "total_pages": 0, "current_page": 1, "previous_page": "null", "previous_page_url": "null", "next_page": "null"}}
+      }
+    }
+  ]
+}

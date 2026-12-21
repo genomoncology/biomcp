@@ -1,0 +1,35 @@
+feature: article-get
+story: PubMed gets the first DOI lookup. Europe PMC resolves a PubMed miss, and absence reports both sources.
+live_check: public
+replay: article/get/doi
+steps:
+  - run: [get, article, 10.22541/au.173561968.84978762/v1]
+    expect:
+      /status: complete
+      /result/items/0/answer/match/kind: doi
+      /result/items/0/answer/card/doi: 10.22541/au.173561968.84978762/v1
+      /result/items/0/answer/card/europepmc_id: PPR1191464
+      /sources/*/source: [pubmed, europepmc]
+      /sources/*/state: [ok, ok]
+  - run: [get, article, 10.3389/fcell.2020.573599, 10.1000/biomcp-unregistered-article]
+    expect:
+      /status: complete
+      /result/items/*/status: [complete, absent]
+      /absent: [10.1000/biomcp-unregistered-article]
+      /sources/0/notices/0/message: DOI lookup tries PubMed first and checks Europe PMC when PubMed has no match.
+      "": {omits: [incomplete]}
+  - run: [get, article, 10.3389/fcell.2020.573599]
+    expect:
+      /status: complete
+      /result/items/0/answer/match/kind: doi
+      /result/items/0/answer/card/doi: 10.3389/fcell.2020.573599
+      /result/items/0/answer/card/pmid: "33123537"
+      /sources/*/source: [pubmed]
+      /sources/0/notices/0/message: DOI lookup tries PubMed first and checks Europe PMC when PubMed has no match.
+  - run: [get, article, 10.1000/biomcp-unregistered-article]
+    exit: 1
+    expect:
+      /status: absent
+      /result/items/0/answer/resolution: not-found
+      /sources/*/source: [pubmed, europepmc]
+      /sources/*/state: [ok, ok]

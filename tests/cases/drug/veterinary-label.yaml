@@ -1,0 +1,13 @@
+feature: drug-label
+live_check: public
+story: A carprofen lookup that finds no human label explains the lack of a veterinary label route.
+replay: drug/veterinary-label
+steps:
+  - run: [get, drug, carprofen, label, --label-section, indications_and_usage]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/source: openfda-label
+      /sources/0/state: ok
+      /sources/0/notices/*/message:
+        includes: BioMCP has no route for veterinary drug labels. This route reads human drug labels.

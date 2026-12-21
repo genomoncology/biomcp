@@ -1,0 +1,13 @@
+feature: drug-name-search
+story: "An article search for warfarin leaves out ChEMBL's trade name \"Choice\", a plain common English word, names it with its reason, and searches warfarin's other names, so the reply counts warfarin's articles instead of every article holding the word choice."
+live_check: "Replays replies recorded live on 2026-12-10 (relay job 253, overflow builder)."
+verified: "On main the same search sent \"Choice\"[All Fields] to PubMed among warfarin's names and replied complete with 489,816 articles (ticket 1451, relay job 233). The branch finds 37,438. Main sends that name, for which this replay holds no reply, so the case fails on main."
+replay: article/common-word-name
+steps:
+  - run: [search, article, warfarin, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 37438
+      /sources/0/source: mychem
+      /sources/0/notices/0/names: {excludes: "Choice", includes: "Coumadin"}
+      /sources/0/notices/0/message: "Searched the names stated by mychem record PJVWKTKQMONHTI-UHFFFAOYSA-N. Left out 1 of 13 names: \"Choice\" (common word)."

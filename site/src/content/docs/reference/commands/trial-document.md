@@ -1,0 +1,50 @@
+---
+title: biomcp trial document
+description: "The BioMCP 1.0.0 command biomcp trial document: Reads, searches or
+  saves one document posted with a ClinicalTrials.gov trial."
+goal: Look up the arguments, sections and examples of biomcp trial document.
+reader: A BioMCP user or agent checking one command
+sidebar:
+  label: trial document
+kind: reference
+verified: 2026-12-13
+---
+
+Read a trial PDF. Sources: ctgov.
+Paging: --offset = --section-offset.
+
+## Usage
+
+```text
+biomcp trial document [OPTIONS] <input> <file>
+```
+
+## Arguments
+
+| Argument | Type | Required | Limits | Choices | Description |
+| --- | --- | --- | --- | --- | --- |
+| `--find` | string | no |  |  | Find a phrase, ignoring case. Value form: string; try race. |
+| `--page-start` | integer | no | min 1 |  | First PDF page (default 1). Value form: integer; try 301. |
+| `--replace` | boolean | no |  |  | Overwrite. Value form: boolean. |
+| `--save` | string | no |  |  | Save to a file or folder. Value form: string; try protocol.pdf. |
+| `--section-offset` | integer | no | min 0 |  | Part or hit offset from 0. Value form: integer; try 0. |
+| `input` (position 1) | string | yes |  |  | NCT ID. |
+| `file` (position 2) | string | yes |  |  | Listed PDF name. |
+
+## Examples
+
+```sh
+biomcp trial document NCT04303780 SAP_001.pdf --save protocol.pdf --replace
+```
+
+```sh
+biomcp trial document NCT04303780 SAP_001.pdf --save analysis.pdf --replace
+```
+
+## Reply
+
+The reply is one JSON object. Its schema is one of [`biomcp.trial-document-text/2`](/reference/schemas/biomcp-trial-document-text-2/), [`biomcp.trial-document/9`](/reference/schemas/biomcp-trial-document-9/), whose page lists its fields.
+
+## Next
+
+The [trial guide](/user-guide/trial/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

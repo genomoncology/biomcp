@@ -1,0 +1,35 @@
+---
+title: "Pharmacogenomics entity"
+description: "The pgx entity in BioMCP 1.0: its commands, sections, sources and one example with DPYD."
+goal: The reader finds the commands, sections and sources for the pgx entity and runs one example.
+reader: A BioMCP user or agent working with pgx records
+kind: reference
+verified: 2026-10-27
+sidebar:
+  label: pgx
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+import CommandTable from '../../../components/CommandTable.astro';
+
+CPIC gene cards, recommendations, guidelines and diplotype lookups, and ClinPGx annotations, for a gene. BioMCP calculates no phenotype, activity score or dose.
+
+## Commands
+
+<CommandTable entity="pgx" />
+
+## Sections of get pgx
+
+See [get pgx](/reference/commands/get-pgx/#sections) for supported sections, and [entities](/reference/entities/) for related commands.
+
+## Sources
+
+The [source reference](/reference/data-sources/) lists source terms and links to the commands each source supports.
+
+## Example
+
+<Example id="pgx-get" />
+
+## Next
+
+[Drugs and safety](/drugs-and-safety/) walks through these commands with more examples. All <Fact k="counts.entities" /> entities are listed in the [entities reference](/reference/entities/).

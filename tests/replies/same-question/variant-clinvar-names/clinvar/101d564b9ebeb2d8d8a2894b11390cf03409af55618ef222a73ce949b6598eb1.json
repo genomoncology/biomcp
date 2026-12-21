@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=MTHFR%5Bgene%5D%20AND%20%22C677T%22%5BALL%5D%20AND%20%22single%20gene%22%5Bprop%5D&retmode=json&retmax=50&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796780741,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 56,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"1","retmax":"1","retstart":"0","idlist":["3520"],"translationset":[],"translationstack":[{"term":"MTHFR[gene]","field":"gene","count":"1094","explode":"N"},{"term":"\"C677T\"[ALL]","field":"ALL","count":"2","explode":"N"},"AND",{"term":"\"single gene\"[prop]","field":"prop","count":"4158673","explode":"N"},"AND"],"querytranslation":"MTHFR[gene] AND \"C677T\"[ALL] AND \"single gene\"[prop]"}}
+      }
+    }
+  ]
+}

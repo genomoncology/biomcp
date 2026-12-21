@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "DrugRecallNumber": {
+      "description": "Native FDA drug recall number, D-NNNN-YYYY or the older D-NNN-YYYY, independent of its event number.",
+      "pattern": "^D-[0-9]{3,4}-[0-9]{4}$",
+      "type": "string"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-recall-header/4",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One FDA drug recall record's header, independent of its recall event.",
+  "properties": {
+    "classification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FDA classification as published, without interpretation."
+    },
+    "firm": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Recalling firm as published."
+    },
+    "initiated": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Day the recall was initiated."
+    },
+    "product_description": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Product wording as published; harmonized names never enter this field."
+    },
+    "recall_number": {
+      "$ref": "#/$defs/DrugRecallNumber",
+      "description": "Recall number FDA assigns."
+    },
+    "reported": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Day of the enforcement report."
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Recall status as published."
+    }
+  },
+  "required": [
+    "recall_number"
+  ],
+  "title": "DrugRecallHeader",
+  "type": "object"
+}

@@ -1,0 +1,60 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=Alzheimer%27s%20disease&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 0,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 4,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C2866",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C2866",
+        "label": "Alzheimer's Disease",
+        "obo_id": "NCIT:C2866",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_10652",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_10652",
+        "label": "Alzheimer's disease",
+        "obo_id": "DOID:10652",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C38778",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C38778",
+        "label": "Alzheimer's Disease Pathway KEGG",
+        "obo_id": "NCIT:C38778",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0004975",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0004975",
+        "label": "Alzheimer disease",
+        "obo_id": "MONDO:0004975",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=%2A&genesymbol=eq.GBA&order=pairid.asc&limit=5&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1796778969,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "0-0/1",
+      "delay_ms": 156,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"pairid":110166,"drugid":"RxNorm:901805","drugname":"velaglucerase alfa","genesymbol":"GBA","guidelinename":null,"guidelineurl":null,"cpiclevel":"A/B","clinpgxlevel":null,"pgxtesting":null,"pmids":null,"usedforrecommendation":"n/a","provisional":true}]
+      }
+    }
+  ]
+}

@@ -2,108 +2,31 @@
   "manifest_version": "0.3",
   "name": "biomcp",
   "display_name": "BioMCP",
-  "version": "0.9.4",
-  "description": "Portable read-only biomedical search and retrieval for desktop MCP clients.",
-  "long_description": "BioMCP bundles verified macOS and Windows executables as a local read-only MCP server. The separate PyPI distribution remains biomcp-cli; the unrelated biomcp PyPI package is not this project.",
+  "description": "Search and retrieve biomedical source records for research. Stdio supports local dataset sync and file saves.",
   "author": {
     "name": "GenomOncology",
     "url": "https://genomoncology.com"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/genomoncology/biomcp.git"
-  },
   "homepage": "https://biomcp.org",
-  "documentation": "https://github.com/genomoncology/biomcp#readme",
-  "support": "https://github.com/genomoncology/biomcp/issues",
   "license": "MIT",
-  "keywords": [
-    "bioinformatics",
-    "mcp",
-    "genomics",
-    "clinical-trials",
-    "pubmed"
-  ],
-  "privacy_policies": [
-    "https://biomcp.org/policies/"
-  ],
   "server": {
     "type": "binary",
     "entry_point": "server/biomcp",
     "mcp_config": {
-      "command": "server/biomcp",
+      "command": "${__dirname}/server/biomcp",
       "args": [
         "serve"
-      ],
-      "env": {
-        "ONCOKB_TOKEN": "${user_config.oncokb_token}",
-        "DISGENET_API_KEY": "${user_config.disgenet_api_key}",
-        "S2_API_KEY": "${user_config.s2_api_key}"
-      },
-      "platform_overrides": {
-        "win32": {
-          "command": "server/biomcp.exe"
-        }
-      }
+      ]
     }
   },
   "tools": [
     {
-      "name": "biomcp",
-      "description": "Run one read-only BioMCP command. Prefer typed tools. Use `biomcp list <entity>` for discovery or `biomcp skill list` for workflows. Set `json` for structured output. Binary downloads and mutations are rejected."
+      "name": "search_tools",
+      "description": "Find tools by task (query) or load one input schema per call by name. Make parallel calls for several."
     },
     {
-      "name": "search",
-      "description": "Search a biomedical entity with typed, bounded inputs."
-    },
-    {
-      "name": "get",
-      "description": "Get one biomedical record with typed inputs. Binary assets are CLI-only."
-    },
-    {
-      "name": "variant_normalize_car",
-      "description": "Normalize 1-50 RefSeq HGVS values with ClinGen Allele Registry."
-    },
-    {
-      "name": "variant_erepo",
-      "description": "Get ClinGen ERepo expert assertions by CAid or gene."
-    },
-    {
-      "name": "gene_cspec",
-      "description": "Get ClinGen CSpec manifests, pages, or attachment metadata."
-    },
-    {
-      "name": "variant_articles",
-      "description": "Get compact literature shortlists for 1-10 variant identities."
+      "name": "call_tool",
+      "description": "Run a typed tool with its arguments."
     }
-  ],
-  "compatibility": {
-    "platforms": [
-      "darwin",
-      "win32"
-    ]
-  },
-  "user_config": {
-    "oncokb_token": {
-      "type": "string",
-      "title": "OncoKB Token",
-      "description": "Optional. Enables OncoKB therapy and level evidence for variant oncokb <id>.",
-      "sensitive": true,
-      "required": false
-    },
-    "disgenet_api_key": {
-      "type": "string",
-      "title": "DisGeNET API Key",
-      "description": "Optional. Enables DisGeNET scored association sections for genes and diseases.",
-      "sensitive": true,
-      "required": false
-    },
-    "s2_api_key": {
-      "type": "string",
-      "title": "Semantic Scholar API Key",
-      "description": "Optional. Improves reliability for article TLDR, citation, reference, and recommendation calls.",
-      "sensitive": true,
-      "required": false
-    }
-  }
+  ]
 }

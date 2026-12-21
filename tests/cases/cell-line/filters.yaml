@@ -1,0 +1,298 @@
+{
+  "feature": "cell-line-identity",
+  "live_check": "public",
+  "story": "Species, NCIt disease, derived-line and sequence variation constraints are sent to Cellosaurus before its native window, so paging stays correct; human melanoma excludes mouse B16 and says how Cellosaurus matches a disease, a specific disease name and ID identify the same source line, excluding derived lines reaches the parent line in the first window, and variation replies show what matched and say the match is on source text.",
+  "verified": "Unchanged public Cellosaurus API reply bodies captured 2026-11-04, CC BY 4.0; cite Bairoch (2018). Native ox (NCBI Taxonomy) and din (NCIt-only disease) fields documented at https://api.cellosaurus.org/api-fields. Variation and derived-line replies captured 2026-11-06 from the same API; var and hi are native fields. Disease name/ID comparison uses the complete one-row Desmoplastic melanoma result; no inferred disease mapping or local result filtering.",
+  "replay": "cell-line/filters",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--species",
+        "Homo sapiens",
+        "--disease",
+        "Melanoma"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/accession": {
+          "equals": [
+            "CVCL_B7MW",
+            "CVCL_VU91",
+            "CVCL_U803",
+            "CVCL_M777",
+            "CVCL_9U99"
+          ]
+        },
+        "/result/items/*/species/*/id": {
+          "equals": [
+            "9606",
+            "9606",
+            "9606",
+            "9606",
+            "9606"
+          ]
+        },
+        "/next/*/args/*": {
+          "includes_all_of": [
+            "--species",
+            "Homo sapiens",
+            "--disease",
+            "Melanoma",
+            "--offset"
+          ]
+        },
+        "/result/items/*/name": {
+          "excludes": "B16"
+        },
+        "/sources/0/notices/*/message": {
+          "includes_all_of": [
+            "Cellosaurus matched --disease to each line's NCIt disease: an ID matches that disease only, and a name matches those words in that order anywhere in the disease name. Narrower NCIt diseases are not added, so a subtype whose name breaks the phrase, such as Pancreatic ductal adenocarcinoma for Pancreatic adenocarcinoma, is a separate search."
+          ]
+        }
+      },
+      "max_bytes": 9000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--species",
+        "9606",
+        "--disease",
+        "Desmoplastic melanoma",
+        "--limit",
+        "25"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/accession": {
+          "equals": [
+            "CVCL_8718"
+          ]
+        },
+        "/result/items/*/species/*/id": {
+          "equals": [
+            "9606"
+          ]
+        }
+      },
+      "max_bytes": 9000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--species",
+        "9606",
+        "--disease",
+        "C37257",
+        "--limit",
+        "25"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/accession": {
+          "equals": [
+            "CVCL_8718"
+          ]
+        },
+        "/result/items/*/species/*/id": {
+          "equals": [
+            "9606"
+          ]
+        }
+      },
+      "max_bytes": 9000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "AsPC-1",
+        "--exclude-derived"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/accession": {
+          "equals": [
+            "CVCL_0152"
+          ]
+        },
+        "/query/exclude_derived": true,
+        "/sources/0/notices/*/message": {
+          "excludes": "Cellosaurus matched --disease"
+        }
+      },
+      "max_bytes": 9000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "NB4",
+        "--exclude-derived",
+        "--limit",
+        "10"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/name": {
+          "includes_all_of": [
+            "NB4"
+          ],
+          "excludes": "NB4-LR1"
+        }
+      },
+      "max_bytes": 9000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--gene",
+        "KRAS",
+        "--protein",
+        "G12D",
+        "--species",
+        "9606",
+        "--exclude-derived"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/variations/items/*/description": {
+          "includes_all_of": [
+            "p.Gly12Asp (c.35G>A)"
+          ]
+        },
+        "/result/variation_match/terms": [
+          "KRAS",
+          "p.Gly12Asp"
+        ],
+        "/next/*/args/*": {
+          "includes_all_of": [
+            "--gene",
+            "KRAS",
+            "--protein",
+            "G12D",
+            "--species",
+            "9606",
+            "--exclude-derived",
+            "--offset"
+          ]
+        }
+      },
+      "max_bytes": 14000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--gene",
+        "KRAS",
+        "--protein",
+        "G12D",
+        "--species",
+        "9606",
+        "--exclude-derived",
+        "--offset",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/offset": 5,
+        "/result/items/*/variations/items/*/description": {
+          "includes_all_of": [
+            "p.Gly12Asp (c.35G>A)"
+          ]
+        }
+      },
+      "max_bytes": 14000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "SW979",
+        "--gene",
+        "KRAS"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/variations/items/*/mutation_type": {
+          "equals": [
+            "None_reported"
+          ]
+        }
+      },
+      "max_bytes": 9000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--gene",
+        "KRAS",
+        "--mutation",
+        "p.Gly12Asp"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/variations/total": {
+          "equals": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "max_bytes": 14000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--gene",
+        "KRAS",
+        "--mutation",
+        "None_reported"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/variations/total": {
+          "includes_all_of": [
+            0
+          ]
+        },
+        "/result/items/2/variations/items/0/provenance/0/value": "Direct_author_submission"
+      },
+      "max_bytes": 14000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--mutation",
+        "G12D"
+      ],
+      "expect": {
+        "/result/variation_match/terms": [
+          "G12D"
+        ]
+      },
+      "max_bytes": 9000
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--exclude-derived"
+      ],
+      "exit": 2,
+      "max_bytes": 9000
+    }
+  ]
+}

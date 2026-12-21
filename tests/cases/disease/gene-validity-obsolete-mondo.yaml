@@ -1,0 +1,67 @@
+feature: disease-gene-validity
+story: A MONDO record marked obsolete offers only the replacement stated by MyDisease, on the CLI and typed MCP.
+live_check: Synthetic source replies.
+replay: disease/gene-validity-obsolete
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [sync, gencc]
+    expect:
+      /status: complete
+  - run: [get, disease, 'MONDO:9999991', gene-validity]
+    expect:
+      /status: partial
+      /sources/0/source: mydisease
+      /sources/0/notices/*/message:
+        includes: MONDO marks MONDO:9999991 obsolete and names MONDO:0019391 as its replacement.
+      /next: {count: 1}
+      /next/0/kind: disambiguate
+      /next/0/args: {includes_all_of: [get, disease, 'MONDO:0019391', gene-validity]}
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/id: 'MONDO:0019391'
+      /page/total: 4
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: 'MONDO:9999991', section: gene-validity}
+    expect:
+      /status: partial
+      /sources/0/source: mydisease
+      /sources/0/notices/*/message:
+        includes: MONDO marks MONDO:9999991 obsolete and names MONDO:0019391 as its replacement.
+      /next: {count: 1}
+      /next/0/kind: disambiguate
+      /next/0/name: disease
+      /next/0/arguments/get/id: 'MONDO:0019391'
+      /next/0/arguments/get/section: gene-validity
+  - run: [get, disease, 'MONDO:9999992', gene-validity]
+    expect: &no_replacement
+      /status: partial
+      /sources/0/source: mydisease
+      /sources/0/notices/*/message:
+        includes: MONDO marks MONDO:9999992 obsolete and names no replacement.
+      "": {omits: [next, page]}
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: 'MONDO:9999992', section: gene-validity}
+    expect: *no_replacement
+  - run: [get, disease, 'MONDO:9999993', gene-validity]
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/notices/*/message:
+        includes: MyDisease has no MONDO record for MONDO:9999993.
+  - run: [get, disease, 'MONDO:0005835', gene-validity, --source, gencc]
+    expect:
+      /status: partial
+      /page/total: 1
+      /sources/0/state: failed
+      /sources/0/notices/*/message:
+        includes: MyDisease could not check whether MONDO marks MONDO:0005835 obsolete.
+      /sources/2/source: gencc
+      /sources/2/state: ok
+      /result/items/0/assertion/id: SGC-003

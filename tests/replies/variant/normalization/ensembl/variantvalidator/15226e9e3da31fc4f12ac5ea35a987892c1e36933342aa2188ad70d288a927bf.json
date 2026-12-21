@@ -1,0 +1,66 @@
+{
+  "method": "GET",
+  "source": "variantvalidator",
+  "url": "https://rest.variantvalidator.org/VariantValidator/variantvalidator_ensembl/GRCh38/ENST00000397752.1%3Ac.3028G%3EA/all?content-type=application%2Fjson",
+  "exchanges": [
+    {
+      "fetched": 1797685159,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 1125,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "flag": "warning",
+          "metadata": {
+            "variantvalidator_hgvs_version": "4.0.0",
+            "variantvalidator_version": "4.0.1.dev7+gbdab9c72f",
+            "vvdb_version": "vvdb_2025_3",
+            "vvseqrepo_db": "VV_SR_2025_02/master",
+            "vvta_version": "vvta_2025_02"
+          },
+          "validation_warning_1": {
+            "alt_genomic_loci": [],
+            "annotations": {},
+            "gene_ids": {},
+            "gene_symbol": "",
+            "genome_context_intronic_sequence": "",
+            "hgvs_lrg_transcript_variant": "",
+            "hgvs_lrg_variant": "",
+            "hgvs_predicted_protein_consequence": {
+              "lrg_slr": "",
+              "lrg_tlr": "",
+              "slr": "",
+              "tlr": ""
+            },
+            "hgvs_refseqgene_variant": "",
+            "hgvs_transcript_variant": "",
+            "lovd_corrections": {
+              "ENST00000397752.1:c.3028G>A": 1
+            },
+            "lovd_messages": {
+              "ISOURCE": "https://api.lovd.nl/v2/checkHGVS/ENST00000397752.1:c.3028G>A",
+              "LIBRARYVERSION": "1.1.2"
+            },
+            "primary_assembly_loci": {},
+            "reference_sequence_records": "",
+            "refseqgene_context_intronic_sequence": "",
+            "rna_variant_descriptions": null,
+            "selected_assembly": "GRCh38",
+            "submitted_variant": "ENST00000397752.1:c.3028G>A",
+            "transcript_description": "",
+            "validation_warnings": [
+              "The transcript ENST00000397752.1 is not in our database. Please check the transcript ID",
+              "The following versions of the requested transcript are available in our database: ENST00000397752.3|ENST00000397752.7|ENST00000397752.8",
+              "LovdSyntaxcheckValid: ENST00000397752.1:c.3028G>A is syntactically correct",
+              "LovdSyntaxcheckSource: https://api.lovd.nl/v2/checkHGVS/ENST00000397752.1:c.3028G>A",
+              "LovdSyntaxcheckLibraryVersion: 1.1.2"
+            ],
+            "variant_exonic_positions": null
+          }
+        }
+      }
+    }
+  ]
+}

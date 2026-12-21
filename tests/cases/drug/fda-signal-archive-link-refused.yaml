@@ -1,0 +1,53 @@
+{
+  "feature": "drug-fda-safety-signals",
+  "story": "A changed FDA archive quarter label is counted as unread.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "drug/fda-signal-archive-link-refused",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "fda-safety-signals"
+      ]
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Example archive medicine",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/problems/*/code": {
+          "includes": "record.declined"
+        },
+        "/result/unread_quarters": 1
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "Example archive medicine",
+            "source": "fda-safety-signals"
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/problems/*/code": {
+          "includes": "record.declined"
+        },
+        "/result/unread_quarters": 1
+      }
+    }
+  ],
+  "cache_acquired": 42
+}

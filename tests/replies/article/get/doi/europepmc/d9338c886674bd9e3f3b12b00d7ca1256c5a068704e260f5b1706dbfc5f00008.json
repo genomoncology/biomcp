@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "europepmc",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1000%2Fbiomcp-unregistered-article%22&format=json&resultType=lite&pageSize=100",
+  "exchanges": [
+    {
+      "fetched": 1796045592,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 13712,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"version":"6.9","hitCount":0,"request":{"queryString":"DOI:\"10.1000/biomcp-unregistered-article\"","resultType":"lite","cursorMark":"*","pageSize":100,"sort":"","synonym":false},"resultList":{"result":[]}}
+      }
+    }
+  ]
+}

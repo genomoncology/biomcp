@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796701163,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5953,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:27310\tFLCN\tfolliculin\tprotein-coding gene\tgene with protein product\tApproved\t17p11.2\t\"BHD|MGC17998|MGC23445|DENND8B\"\t\t\t\tDENN domain containing\t504\t2004-08-05\t\t\t2023-01-20\t201163\tENSG00000154803\tOTTHUMG00000059275\tuc002gra.5\tAF517523\tNM_144606\t\"CCDS32579|CCDS32580\"\tQ8NFG4\t17028174\tMGI:2442184\tRGD:735088\t\"LOVD - Leiden Open Variation Database|https://grenada.lumc.nl/LOVD2/shared1/home.php?select_db=FLCN|The Folliculin Mutation Database|http://www.skingenedatabase.com/home.php?select_db=FLCN|LRG_325|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_325.xml\"\tFLCN\t607273\t\t\t\t\t121839\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:27310\t\"ENST00000285071.9|NM_144997.7\"\tHGNC:27310\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+feature: drug-label
+story: A list of label IDs or drug names runs as a batch get drug call in typed MCP.
+live_check: Synthetic.
+replay: drug/label-find
+config: {mcp_tool_mode: typed}
+steps:
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: [11111111-1111-1111-1111-111111111111, 22222222-2222-2222-2222-222222222222], source: openfda-label, section: label, label_section: clinical_studies, find: study-189}
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /result/items: {count: 2}
+      /result/items/*/input: ["11111111-1111-1111-1111-111111111111", "22222222-2222-2222-2222-222222222222"]
+      /result/items/0/result/kind: label
+      /result/items/0/result/data/identity/id: "11111111-1111-1111-1111-111111111111"
+      /result/items/0/result/data/label/data/search/matched: true
+      /result/items/1/result/kind: label
+      /result/items/1/result/data/identity/id: "22222222-2222-2222-2222-222222222222"
+      /result/items/1/result/data/label/data/search/matched: false
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: [Xeljanz, Olumiant, Rinvoq, Cibinqo], source: openfda-label, section: [label], label_section: [boxed_warning]}
+    offline: true
+    is_error: true
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: failed
+      /query/input: [Xeljanz, Olumiant, Rinvoq, Cibinqo]
+      /result/items: {count: 4}
+      /result/items/*/input: [Xeljanz, Olumiant, Rinvoq, Cibinqo]

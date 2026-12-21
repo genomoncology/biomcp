@@ -1,0 +1,12 @@
+{
+  "pmid": "33703985",
+  "title": "KRAS G12C inhibition and innate immune targeting."
+}
+{
+  "pmid": "34471232",
+  "title": "The KRAS-G12C inhibitor: activity and resistance."
+}
+{
+  "pmid": "34864132",
+  "title": "Resistance looms for KRAS G12C inhibitors and rational t…"
+}

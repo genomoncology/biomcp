@@ -1,0 +1,76 @@
+{
+  "feature": "drug-fda-withdrawn-approvals",
+  "story": "FDA withdrawal searches can page the entire table or filter it by withdrawal date.",
+  "replay": "drug/fda-withdrawn-approvals",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "fda-withdrawn-approvals",
+        "--limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 2,
+        "/next/0/kind": "page"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "source": "fda-withdrawn-approvals",
+            "limit": 2
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 2,
+        "/next/0/kind": "page"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "fda-withdrawn-approvals",
+        "--limit",
+        "10",
+        "2026-09"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "source": "fda-withdrawn-approvals",
+            "limit": 10,
+            "query": "2026-09"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1
+      }
+    }
+  ],
+  "verified": "The unmodified FDA table recording is shared with the withdrawal search cases."
+}

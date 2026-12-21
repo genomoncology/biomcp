@@ -1,0 +1,69 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA209637",
+  "exchanges": [
+    {
+      "fetched": 1797600825,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 1,
+              "published_date": "Jul 31, 2026",
+              "title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+              "setid": "42bdd912-2393-44c4-b7e0-47672ca28991"
+            },
+            {
+              "spl_version": 20,
+              "published_date": "Jun 10, 2026",
+              "title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+              "setid": "adec4fd2-6858-4c99-91d4-531f5f2a2d79"
+            },
+            {
+              "spl_version": 3,
+              "published_date": "Nov 23, 2023",
+              "title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+              "setid": "979e4df4-0597-48ea-b51c-0f699fa6d166"
+            },
+            {
+              "spl_version": 6,
+              "published_date": "Nov 20, 2023",
+              "title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+              "setid": "e6da837c-0da0-41d6-973c-5559bf764367"
+            },
+            {
+              "spl_version": 1,
+              "published_date": "Jan 19, 2021",
+              "title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+              "setid": "35902e95-e00c-47ae-8f4e-ba17d41881ce"
+            },
+            {
+              "spl_version": 1,
+              "published_date": "Sep 18, 2020",
+              "title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+              "setid": "fdf509ac-7ae5-49be-9a3e-8465c76f38e1"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA209637",
+            "next_page_url": "null",
+            "total_elements": 6,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

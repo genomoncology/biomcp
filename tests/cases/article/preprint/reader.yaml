@@ -1,0 +1,32 @@
+{
+  "feature": "article-preprints",
+  "live_check": "public",
+  "story": "Europe PMC JATS uses its core license and the shared Markdown reader",
+  "replay": "article/preprint/live",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "PPR1295425",
+        "fulltext"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/fulltext/state": "data",
+        "/result/items/0/sections/fulltext/data/license": "cc_by",
+        "/result/items/0/sections/fulltext/data/parts/0/title": "Introduction",
+        "/result/items/0/answer/card/authors/total": 10,
+        "/next/0/args": [
+          "article",
+          "text",
+          "PPR1295425",
+          "--find",
+          "<text>"
+        ]
+      },
+      "max_bytes": 5351
+    }
+  ],
+  "verified": "2026-10-24 actual command capture; core license cc by governs JATS whose license-p names CC BY without license-type. Markdown retains checked text and reader continuations. Measured fulltext reply 4379 bytes stays under 4500; first-part reply 4814 bytes stays under the shared 4000-token reader limit. No comparable 0.9 preprint command exists. 1016 added license_terms: measured 4653 bytes in pm job j42069; 5351 is that plus 15 percent."
+}

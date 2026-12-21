@@ -1,0 +1,38 @@
+{
+  "feature": "gene-identity",
+  "story": "A clinician asks get gene for MLL2, or get protein for TAZ, names HGNC gives to two genes each. By the one gene rule, a name of several genes is partial with the candidates, as variant search and recurrence already are, never complete as if one gene answered.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json (pm job j58963); HGNC rows trimmed to the rows the replies read. Before the 1421 review, get gene MLL2 and get protein TAZ were complete.",
+  "replay": "same-question/gene-name-several",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "MLL2"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/resolution": "ambiguous",
+        "/result/items/0/answer/candidates/*/symbol": [
+          "KMT2D",
+          "KMT2B"
+        ],
+        "/incomplete/0/at": "/result/items/0/answer",
+        "/incomplete/0/source": "hgnc"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "TAZ"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/result/items/0/candidates",
+        "/incomplete/0/source": "hgnc"
+      }
+    }
+  ]
+}

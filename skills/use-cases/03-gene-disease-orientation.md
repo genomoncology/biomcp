@@ -1,16 +1,21 @@
-# Pattern: Gene-in-disease orientation
+# Read gene–disease source assessments
 
-Use this when the question names a gene and variant class, but the syndrome or disease caused by that gene is still unclear.
+## Question
 
-```bash
-biomcp get gene IPO8
-biomcp search article -g IPO8 -k "biallelic loss-of-function Loeys-Dietz Shprintzen-Goldberg thoracic aortic aneurysm" --limit 5
-biomcp get gene IPO8 diseases
-biomcp batch article 36905820,34010605 --mode compact
+How can I inspect the source assessments for a named group of genes?
+
+## 1. Retrieve and inspect
+
+```sh
+biomcp get gene MLH1 MSH2 MSH6 PMS2 EPCAM clingen
 ```
 
-Interpretation:
-- Start with the gene card so aliases, summaries, and `_meta.next_commands` tell you which structured surfaces exist for IPO8.
-- Use gene-filtered literature before broad keyword searches; it keeps IPO8 anchored while exploring the loss-of-function and aortopathy clues.
-- Check `get gene IPO8 diseases` before committing to a syndrome name, because disease associations can separate known links from candidate or overlapping phenotypes.
-- Fetch the focused papers that mention syndromic thoracic aortic aneurysm, Loeys-Dietz, or Shprintzen-Goldberg overlap before making the causal disease statement.
+Typed tool: `gene` `{"action":"get","get":{"id":["MLH1","MSH2","MSH6","PMS2","EPCAM"],"section":["clingen"]}}`.
+
+Read each resolved gene identity in input order. Inspect the source disease identifier, assessment label and cited record for each returned validity row. Keep dosage and validity records separate.
+
+## Next
+
+Follow source record links and returned section commands. An assessment about a gene and disease is not a classification of an individual variant or a diagnosis.
+
+Read response status, problems and source terms at every step. Live replies can change.

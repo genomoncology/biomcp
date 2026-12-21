@@ -1,0 +1,69 @@
+{
+  "feature": "article-evidence",
+  "story": "A fully readable references scan can establish absence across a continuation.",
+  "live_check": "Synthetic response replay.",
+  "replay": "article/evidence/edge-absent-next",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "33123537",
+        "17611497"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/semantic_scholar/data/complete": false,
+        "/result/semantic_scholar/data/source_cursor": 5
+      }
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/status": "complete",
+        "/result/semantic_scholar/data/complete": true,
+        "/result/semantic_scholar/data/notice": "not-in-references",
+        "/result/semantic_scholar/data/contexts/total": 0,
+        "": {
+          "omits": [
+            "problems"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "citation_evidence",
+          "citation_evidence": {
+            "citing": "33123537",
+            "cited": "17611497"
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/semantic_scholar/data/complete": false,
+        "/result/semantic_scholar/data/source_cursor": 5
+      }
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/status": "complete",
+        "/result/semantic_scholar/data/complete": true,
+        "/result/semantic_scholar/data/notice": "not-in-references",
+        "/result/semantic_scholar/data/contexts/total": 0,
+        "": {
+          "omits": [
+            "problems"
+          ]
+        }
+      }
+    }
+  ]
+}

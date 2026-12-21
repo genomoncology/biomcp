@@ -1,0 +1,13 @@
+feature: article-get
+story: A PMC ID that PubMed does not index opens only a Europe PMC record that carries that exact PMC ID; a row whose PMC ID differs by a digit is skipped, and a core record that names another PMC ID fails the lookup instead of opening the wrong article or saying absent.
+live_check: synthetic response-only control
+replay: article/get/synthetic-pmcid-identity
+steps:
+  - run: [get, article, PMC6711238]
+    exit: 4
+    expect:
+      /status: failed
+      "": {omits: [result]}
+      /sources/*/source: [pubmed, europepmc]
+      /sources/*/state: [ok, failed]
+      /sources/1/reason: bad-reply

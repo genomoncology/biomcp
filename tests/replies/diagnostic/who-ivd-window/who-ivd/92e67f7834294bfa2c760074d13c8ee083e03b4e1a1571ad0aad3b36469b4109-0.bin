@@ -1,0 +1,36 @@
+"Product name","Product Code","WHO Product ID","Assay Format","Regulatory Version","Manufacturer name",Pathogen/Disease/Marker,"Year prequalification"
+"Synthetic Malaria Pf/Pv Ag Test",SYNMA01,9101-901-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics A, Inc.",Malaria,2026
+"Synthetic Malaria Pf/Pv Ag Test",SYNMA01K,9101-901-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics A, Inc.",Malaria,2026
+"Synthetic Syphilis Rapid Test",SYNSY01,9102-902-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics B",Syphilis,2026
+"Synthetic HIV 1/2 Self Test",SYNHV11,9111-911-01,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics C",HIV,2025
+"Synthetic HIV 1/2 Self Test",SYNHV11K,9111-911-01,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics C",HIV,2025
+"Synthetic HBV HIV Syphilis Combo Test",SYNHV12,19112-912-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics D","HBV, HIV, Syphilis",2025
+"Synthetic HIV-1 Viral Load Assay",SYNHV13,9113-913-00,"NAT (nucleic acid testing)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics E",HIV,2025
+"Synthetic HIV 1/2 Antibody Test",SYNHV14A,9114-914-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics F, Ltd.",HIV,2025
+"Synthetic HIV 1/2 Antibody Test",SYNHV14B,9114-914-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics F, Ltd.",HIV,2025
+"Synthetic HIV 1/2 Antibody Test",SYNHV14C,9114-914-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics F, Ltd.",HIV,2025
+"Synthetic TB Rifampicin Assay",SYNTB01,9103-903-00,"NAT (nucleic acid testing)","Regulation (EU) 2017/746: Annex IX
+Synthetic certificate line","Synthetic Diagnostics E",Tuberculosis,2025
+"Synthetic HIV Early Infant Assay",SYNHV15,9115-915-00,"NAT (nucleic acid testing)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics G",HIV,2024
+"Synthetic HCV Antibody Test",SYNHC01,9104-904-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics B",HCV,2024
+"Synthetic HIV CD4 Counter",SYNHV16,9116-916-00,"Flow cytometry",Rest-of-World,"Synthetic Diagnostics H",HIV,2024
+"Synthetic HIV Recency Test",SYNHV17,9117-917-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics C",HIV,2024
+"Synthetic HIV 1/2 EIA",SYNHV18,9118-918-00,"IA - Enzyme immunoassay EIA","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics J",HIV,2024
+"Synthetic HCV Viral Load Assay",SYNHC02A,9105-905-00,"NAT (nucleic acid testing)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics E",HCV,2023
+"Synthetic HCV Viral Load Assay",SYNHC02B,9105-905-00,"NAT (nucleic acid testing)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics E",HCV,2023
+"Synthetic HCV Viral Load Assay",SYNHC02C,9105-905-00,"NAT (nucleic acid testing)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics E",HCV,2023
+"Synthetic HIV 1/2 Confirmatory Test",SYNHV19,9119-919-00,"IA - Immunoblot","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics K",HIV,2023
+"Synthetic HIV 1/2 Confirmatory Test",SYNHV19K,9119-919-00,"IA - Immunoblot","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics K",HIV,2023
+"Synthetic HCV Core Ag Test",SYNHC03A,9106-906-00,"IA - Enzyme immunoassay EIA",Rest-of-World,"Synthetic Diagnostics B",HCV,2023
+"Synthetic HCV Core Ag Test",SYNHC03B,9106-906-00,"IA - Enzyme immunoassay EIA",Rest-of-World,"Synthetic Diagnostics B",HCV,2023
+"Synthetic HCV Core Ag Test",SYNHC03C,9106-906-00,"IA - Enzyme immunoassay EIA",Rest-of-World,"Synthetic Diagnostics B",HCV,2023
+"Synthetic HCV Core Ag Test",SYNHC03D,9106-906-00,"IA - Enzyme immunoassay EIA",Rest-of-World,"Synthetic Diagnostics B",HCV,2023
+"Synthetic HPV Screening Assay",SYNHP01A,9107-907-00,"NAT (nucleic acid testing)","JMHLW: Minister’s approval","Synthetic Diagnostics L",HPV,2023
+"Synthetic HPV Screening Assay",SYNHP01B,9107-907-00,"NAT (nucleic acid testing)","JMHLW: Minister’s approval","Synthetic Diagnostics L",HPV,2023
+"Synthetic HIV Syphilis Duo Test",SYNHV20,9120-920-00,"Immunochromatographic (lateral flow)",Rest-of-World,"Synthetic Diagnostics D","HIV, Syphilis",2022
+"Synthetic HIV 1 Qualitative Assay",SYNHV21A,9121-921-00,"NAT (nucleic acid testing)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics E",HIV,2019
+"Synthetic HIV 1 Qualitative Assay",SYNHV21B,9121-921-00,"NAT (nucleic acid testing)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics E",HIV,2019
+"Synthetic Glucose-6-Phosphate Dehydrogenase Test",SYNG601,9108-908-00,Enzymatic,Rest-of-World,"Synthetic Diagnostics M",G6PD,2017
+"Synthetic HIV 1/2 Flow-through Test",SYNHV22A,9122-922-00,"Immunofiltration (flow through)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics N",HIV,2012
+"Synthetic HIV 1/2 Flow-through Test",SYNHV22B,9122-922-00,"Immunofiltration (flow through)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics N",HIV,2012
+"Synthetic HIV 1 Qualitative Assay",SYNHV21C,9121-921-00,"NAT (nucleic acid testing)","Directive 98/79/EC: Product design examination certificate, Annex IV.4","Synthetic Diagnostics E",HIV,2019

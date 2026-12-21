@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "PhenotypeGroup": {
+      "description": "The Monarch entity group ranked against a set of HP terms.",
+      "enum": [
+        "genes",
+        "diseases"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Monarch's Human Genes group.",
+        " Monarch's Human Diseases group."
+      ]
+    },
+    "PhenotypeMetric": {
+      "description": "A Monarch similarity metric for ranking against a set of HP terms.",
+      "enum": [
+        "ancestor-information-content",
+        "jaccard-similarity",
+        "phenodigm-score"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Information content of the most informative shared ancestor, Monarch's default.",
+        " Jaccard similarity of the ancestor sets.",
+        " Phenodigm score, the geometric mean of the other two."
+      ]
+    },
+    "PhenotypeSearchMode": {
+      "description": "Which Monarch entities are scored against a set of HP terms.",
+      "enum": [
+        "hybrid",
+        "full"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Monarch's default: score only a shortlist prefiltered by Jaccard overlap.",
+        " Score every entity in the group; slower."
+      ]
+    },
+    "PhenotypeSource": {
+      "enum": [
+        "monarch"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.phenotype-search-query/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Search literal human HP term candidates through Monarch with bounded native pages, or give only HP IDs, comma-separated, to get Monarch's one ranked list of genes or diseases most similar to that set. A term lookup answers terminology and a ranking orders source candidates; neither establishes a diagnosis.",
+  "properties": {
+    "group": {
+      "$ref": "#/$defs/PhenotypeGroup",
+      "description": "HP IDs only: rank genes, the default, or diseases; help search phenotype\nHP IDs only: rank genes, the default, or diseases."
+    },
+    "limit": {
+      "default": 5,
+      "description": "Maximum native headers, default five.",
+      "format": "uint32",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "metric": {
+      "$ref": "#/$defs/PhenotypeMetric",
+      "description": "HP IDs only: the Monarch similarity metric to rank by; help search phenotype\nHP IDs only: the Monarch similarity metric to rank by."
+    },
+    "offset": {
+      "default": 0,
+      "description": "Source row offset; a ranked HP ID set has no further pages.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "search_mode": {
+      "$ref": "#/$defs/PhenotypeSearchMode",
+      "description": "HP IDs only: hybrid (default) or slower full; help search phenotype\nHP IDs only: hybrid (default) or slower full."
+    },
+    "source": {
+      "$ref": "#/$defs/PhenotypeSource",
+      "default": "monarch",
+      "description": "Monarch only; HPO search is unsupported; help search phenotype\nMonarch only; HPO search is unsupported."
+    },
+    "text": {
+      "description": "Unchanged literal term search text, or HP IDs separated by commas to rank genes or diseases for the set.",
+      "minLength": 1,
+      "type": "string",
+      "x-positional": 0
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "PhenotypeSearch",
+  "type": "object"
+}

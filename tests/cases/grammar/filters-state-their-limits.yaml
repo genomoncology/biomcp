@@ -1,0 +1,66 @@
+{
+  "live_check": "local-only validation; no source requests",
+  "feature": "query-validation",
+  "story": "Schemas and errors state what each filter takes: drug sections the selected source serves, NCI disease input as NCIt codes, and one advertised Semantic Scholar spelling.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "imatinib",
+        "targets",
+        "approvals",
+        "--source",
+        "opentargets"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "section",
+        "/error/source": "opentargets",
+        "/error/message": "choose one of the source selector values",
+        "/error/valid_values/*": {
+          "includes_all_of": [
+            "targets",
+            "indications"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "schema",
+        "biomcp.drug-get-command/3"
+      ],
+      "expect": {
+        "/properties/section/x-section-rule": "Sections; omit for card; label-history lists versions or searches with --find."
+      }
+    },
+    {
+      "run": [
+        "schema",
+        "biomcp.trial-search/6"
+      ],
+      "expect": {
+        "/properties/condition/description": "Disease; NCI needs NCIt.\nConditions joined with OR. NCI needs NCIt codes such as C3224 (melanoma); use --condition-id for MONDO or DOID identifiers."
+      }
+    },
+    {
+      "run": [
+        "schema",
+        "biomcp.author-search-query/3"
+      ],
+      "expect": {
+        "/$defs/AuthorSearchSource/enum/*": {
+          "includes_all_of": [
+            "semantic-scholar",
+            "pubmed",
+            "auto"
+          ],
+          "excludes": "semanticscholar"
+        }
+      }
+    }
+  ]
+}

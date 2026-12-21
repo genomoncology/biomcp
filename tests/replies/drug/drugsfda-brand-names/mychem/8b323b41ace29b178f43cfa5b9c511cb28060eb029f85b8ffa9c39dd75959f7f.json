@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/PBGKTOXHQIOBKM-FHFVDXKLSA-N?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796760432,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 79,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"PBGKTOXHQIOBKM-FHFVDXKLSA-N","_version":1,"drugbank":{"_license":"https://bit.ly/3Hikpvm","id":"DB00030","name":"Insulin human","synonyms":["ELGN-2112","High molecular weight insulin human","Human insulin","human insulin (rDNA)","Insulin (human)","Insulin human","Insulin human [rDNA origin]","Insulin Human Regular","Insulin human regular (rDNA)","Insulin human, rDNA origin","Insulin recombinant human","Insulin recombinant purified human","Insulin regular","Insulin, human","Insulina regular","Neutral insulin","Regular Insulin, human","Soluble insulin"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","id":"5003","synonyms":["insulin (human)","insulin","insulin regular human","insulin susp isophane recombinant human","insulin susp isophane semisynthetic purified human","insulin zinc susp extended recombinant human","insulin zinc susp recombinant human","insulin zinc susp semisynthetic purified human","insulin human base","insulin human isophane","insulin human","insulin recombinant human","insulin human (genetical recombination)","humulin","insulin recombinant purified human"],"xrefs":{"chebi":"CHEBI:5931","chembl_id":["CHEMBL1201631","CHEMBL1201540","CHEMBL1201627","CHEMBL1201644"],"drugbank_id":"DB00030","inn_id":"5186","iuphar_ligand_id":"5012","kegg_drug":"D03230","mesh_descriptor_ui":"D007328","mmsl":["4885","4886","d00262","d04369"],"nddf":["000869","000870","006518"],"nui":"N0000179707","pubchem_cid":"118984375","rxnorm":"1372744","snomedct_us":["126210001","39487003","412222002","412223007","417423002","420609005","67866001","96367001"],"umlscui":"C0795635","unii":"1Y17CTI5SR","vandf":["4017559","4017569","4019786","4021631"],"vuid":"4020217"}},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"INSULIN HUMAN","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C65922","rxcui":"253182","unii":"1Y17CTI5SR"}}
+      }
+    }
+  ]
+}

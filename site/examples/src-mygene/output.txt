@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "hgnc",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "mygene",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "oncokb",
+      "state": "skipped",
+      "reason": "no-key"
+    }
+  ]
+}
+{
+  "source": "refseq",
+  "dated": "2017-08",
+  "text": "This gene encodes a protein belonging to the RAF family …"
+}

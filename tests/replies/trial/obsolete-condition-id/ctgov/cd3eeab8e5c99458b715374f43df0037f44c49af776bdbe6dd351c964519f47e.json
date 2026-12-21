@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&pageSize=1&query.cond=%28hereditary%20spastic%20paraplegia%205A%29",
+  "exchanges": [
+    {
+      "fetched": 1796067902,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 188,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":2,"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT05174403","briefTitle":"Imaging Biomarkers in Spastic Paraplegia Type 5","officialTitle":"Imaging Biomarkers in Spastic Paraplegia Type 5","acronym":"SPIMA"},"statusModule":{"overallStatus":"COMPLETED","startDateStruct":{"date":"2022-01-28","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2023-07-25","type":"ACTUAL"},"lastUpdatePostDateStruct":{"date":"2023-08-22"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Assistance Publique - Hôpitaux de Paris"}},"conditionsModule":{"conditions":["Spastic Paraplegia Type 5A, Recessive"]},"designModule":{},"armsInterventionsModule":{"interventions":[{"name":"Cerebral and spinal cord magnetic resonance imaging"}]}},"hasResults":false}
+],"nextPageToken":"ZVNj7o2Elu8o3lp9D4qg56mtmpOQJJxtbPKn3vAYkA"}
+      }
+    }
+  ]
+}

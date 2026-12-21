@@ -1,0 +1,874 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=Capped%20product&size=50&from=200&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "took": 9,
+          "total": 251,
+          "max_score": 30.0,
+          "hits": [
+            {
+              "_id": "BURIEDPHSAAAAA-UHFFFAOYSA-N",
+              "_score": 28.0,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 200"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 200, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 200"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPHTAAAAA-UHFFFAOYSA-N",
+              "_score": 27.99,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 201"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 201, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 201"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPHUAAAAA-UHFFFAOYSA-N",
+              "_score": 27.98,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 202"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 202, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 202"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPHVAAAAA-UHFFFAOYSA-N",
+              "_score": 27.97,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 203"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 203, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 203"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPHWAAAAA-UHFFFAOYSA-N",
+              "_score": 27.96,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 204"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 204, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 204"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPHXAAAAA-UHFFFAOYSA-N",
+              "_score": 27.95,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 205"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 205, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 205"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPHYAAAAA-UHFFFAOYSA-N",
+              "_score": 27.94,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 206"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 206, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 206"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPHZAAAAA-UHFFFAOYSA-N",
+              "_score": 27.93,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 207"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 207, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 207"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.92,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 208"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 208, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 208"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIBAAAAA-UHFFFAOYSA-N",
+              "_score": 27.91,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 209"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 209, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 209"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPICAAAAA-UHFFFAOYSA-N",
+              "_score": 27.9,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 210"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 210, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 210"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIDAAAAA-UHFFFAOYSA-N",
+              "_score": 27.89,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 211"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 211, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 211"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIEAAAAA-UHFFFAOYSA-N",
+              "_score": 27.88,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 212"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 212, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 212"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIFAAAAA-UHFFFAOYSA-N",
+              "_score": 27.87,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 213"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 213, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 213"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIGAAAAA-UHFFFAOYSA-N",
+              "_score": 27.86,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 214"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 214, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 214"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIHAAAAA-UHFFFAOYSA-N",
+              "_score": 27.85,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 215"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 215, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 215"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIIAAAAA-UHFFFAOYSA-N",
+              "_score": 27.84,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 216"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 216, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 216"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIJAAAAA-UHFFFAOYSA-N",
+              "_score": 27.83,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 217"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 217, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 217"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIKAAAAA-UHFFFAOYSA-N",
+              "_score": 27.82,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 218"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 218, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 218"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPILAAAAA-UHFFFAOYSA-N",
+              "_score": 27.81,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 219"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 219, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 219"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIMAAAAA-UHFFFAOYSA-N",
+              "_score": 27.8,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 220"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 220, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 220"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPINAAAAA-UHFFFAOYSA-N",
+              "_score": 27.79,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 221"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 221, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 221"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIOAAAAA-UHFFFAOYSA-N",
+              "_score": 27.78,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 222"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 222, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 222"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIPAAAAA-UHFFFAOYSA-N",
+              "_score": 27.77,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 223"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 223, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 223"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIQAAAAA-UHFFFAOYSA-N",
+              "_score": 27.759999999999998,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 224"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 224, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 224"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIRAAAAA-UHFFFAOYSA-N",
+              "_score": 27.75,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 225"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 225, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 225"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPISAAAAA-UHFFFAOYSA-N",
+              "_score": 27.74,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 226"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 226, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 226"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPITAAAAA-UHFFFAOYSA-N",
+              "_score": 27.73,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 227"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 227, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 227"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIUAAAAA-UHFFFAOYSA-N",
+              "_score": 27.72,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 228"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 228, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 228"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIVAAAAA-UHFFFAOYSA-N",
+              "_score": 27.71,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 229"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 229, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 229"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIWAAAAA-UHFFFAOYSA-N",
+              "_score": 27.7,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 230"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 230, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 230"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIXAAAAA-UHFFFAOYSA-N",
+              "_score": 27.69,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 231"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 231, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 231"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIYAAAAA-UHFFFAOYSA-N",
+              "_score": 27.68,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 232"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 232, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 232"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPIZAAAAA-UHFFFAOYSA-N",
+              "_score": 27.67,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 233"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 233, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 233"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.66,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 234"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 234, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 234"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJBAAAAA-UHFFFAOYSA-N",
+              "_score": 27.65,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 235"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 235, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 235"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJCAAAAA-UHFFFAOYSA-N",
+              "_score": 27.64,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 236"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 236, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 236"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJDAAAAA-UHFFFAOYSA-N",
+              "_score": 27.63,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 237"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 237, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 237"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJEAAAAA-UHFFFAOYSA-N",
+              "_score": 27.62,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 238"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 238, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 238"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJFAAAAA-UHFFFAOYSA-N",
+              "_score": 27.61,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 239"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 239, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 239"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJGAAAAA-UHFFFAOYSA-N",
+              "_score": 27.6,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 240"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 240, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 240"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJHAAAAA-UHFFFAOYSA-N",
+              "_score": 27.59,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 241"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 241, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 241"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJIAAAAA-UHFFFAOYSA-N",
+              "_score": 27.58,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 242"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 242, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 242"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJJAAAAA-UHFFFAOYSA-N",
+              "_score": 27.57,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 243"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 243, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 243"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJKAAAAA-UHFFFAOYSA-N",
+              "_score": 27.56,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 244"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 244, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 244"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJLAAAAA-UHFFFAOYSA-N",
+              "_score": 27.55,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 245"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 245, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 245"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJMAAAAA-UHFFFAOYSA-N",
+              "_score": 27.54,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 246"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 246, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 246"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJNAAAAA-UHFFFAOYSA-N",
+              "_score": 27.53,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 247"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 247, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 247"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJOAAAAA-UHFFFAOYSA-N",
+              "_score": 27.52,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 248"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 248, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 248"
+                }
+              ]
+            },
+            {
+              "_id": "BURIEDPJPAAAAA-UHFFFAOYSA-N",
+              "_score": 27.509999999999998,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 249"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 249, Capped product",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Capped product plus 249"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

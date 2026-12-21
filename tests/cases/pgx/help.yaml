@@ -1,0 +1,91 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "cpic-pgx",
+  "story": "PGx help lists source-specific search selectors and clinical annotation filters.",
+  "steps": [
+    {
+      "run": [
+        "help",
+        "search",
+        "pgx"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "search",
+          "pgx"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/description": "Search CPIC pairs or ClinPGx clinical annotations. Sources: clinpgx, cpic.\nChoices ignore case. Replies use listed spelling.\nPaging: --limit and --offset.\n--fields a,b or a.b selects source row fields and keeps IDs (MCP: fields).",
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "--gene",
+            "--source",
+            "--cpic-level",
+            "--limit",
+            "--offset",
+            "--drug",
+            "--variant"
+          ]
+        },
+        "/result/commands/0/arguments/5/name": "--source",
+        "/result/commands/0/arguments/5/choices": [
+          "cpic",
+          "clinpgx"
+        ]
+      },
+      "max_bytes": 1777,
+      "max_tokens": 446
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "pgx"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "get",
+          "pgx"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/description": "Get pharmacogenomic evidence and source sections. Sources: clinpgx, cpic.\nChoices ignore case. Replies use listed spelling.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.\n--fields a,b keeps only those columns of a named section's rows; a.b names a value inside one.",
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "--gene",
+            "--source",
+            "section",
+            "--diplotype",
+            "--kind",
+            "--drug-id",
+            "--phenotype",
+            "--annotation-id",
+            "--section-limit",
+            "--section-offset",
+            "--snapshot",
+            "--drug",
+            "--level"
+          ]
+        },
+        "/result/commands/0/sections/*/word": [
+          "recommendations",
+          "guidelines",
+          "diplotype",
+          "annotations"
+        ],
+        "/result/commands/0/arguments/12/name": "--source",
+        "/result/commands/0/arguments/12/choices": [
+          "cpic",
+          "clinpgx"
+        ]
+      },
+      "max_bytes": 3835
+    }
+  ],
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

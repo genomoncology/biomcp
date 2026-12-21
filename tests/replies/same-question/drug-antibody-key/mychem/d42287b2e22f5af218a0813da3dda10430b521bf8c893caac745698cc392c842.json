@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/P188ANX8CK?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796716638,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 80,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"P188ANX8CK","_version":1,"drugbank":{"_license":"https://bit.ly/3Hikpvm","id":"DB00072","name":"Trastuzumab","synonyms":["GB221","RHUMAB HER2","Trastuzumab","Trastuzumab beta","trastuzumab-anns","trastuzumab-dkst","trastuzumab-dttb","Trastuzumab-herw","trastuzumab-pkrb","trastuzumab-qyyp","Trastuzumab-strf","Trastuzumab-zerc"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","id":"4979","synonyms":["trastuzumab-dkst","ogivri","trastuzumab","herceptin","trastuzumab (genetical recombination)"],"xrefs":{"chebi":"CHEBI:231601","chembl_id":"CHEMBL1201585","drugbank_id":"DB00072","inn_id":"7637","iuphar_ligand_id":"5082","kegg_drug":"D03257","mesh_descriptor_ui":"D000068878","mesh_supplemental_record_ui":"C000630669","mmsl":["11893","266775","33398","7554","d04357"],"nddf":["007663","017423"],"nui":"N0000148593","pubchem_cid":[],"rxnorm":"101306","snomedct_us":["327397006","387003001"],"umlscui":"C0728747","unii":"P188ANX8CK","vandf":["4021140","4038908"],"vuid":"4021140"}},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"TRASTUZUMAB","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C1647","rxcui":"224905","unii":"P188ANX8CK"}}
+      }
+    }
+  ]
+}

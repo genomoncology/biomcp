@@ -1,0 +1,179 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/Antibody
+/Antibody RRID
+/Antibody RRID/CAB013010
+/Antibody RRID/CAB013243
+/Antibody RRID/HPA018446
+/Biological process
+/Blood concentration - Conc. blood IM [pg~1L]
+/Blood concentration - Conc. blood MS [pg~1L]
+/Blood expression cluster
+/Brain expression cluster
+/CCD Protein
+/CCD Transcript
+/Cancer prognostics - Bladder Urothelial Carcinoma (TCGA)
+/Cancer prognostics - Breast Invasive Carcinoma (TCGA)
+/Cancer prognostics - Breast Invasive Carcinoma (validation)
+/Cancer prognostics - Cervical Squamous Cell Carcinoma and Endocervical Adenocarcinoma (TCGA)
+/Cancer prognostics - Colon Adenocarcinoma (TCGA)
+/Cancer prognostics - Colon Adenocarcinoma (TCGA)/is_prognostic
+/Cancer prognostics - Colon Adenocarcinoma (TCGA)/p_val
+/Cancer prognostics - Colon Adenocarcinoma (TCGA)/prognostic
+/Cancer prognostics - Colon Adenocarcinoma (TCGA)/prognostic type
+/Cancer prognostics - Colon Adenocarcinoma (validation)
+/Cancer prognostics - Colon Adenocarcinoma (validation)/is_prognostic
+/Cancer prognostics - Colon Adenocarcinoma (validation)/p_val
+/Cancer prognostics - Colon Adenocarcinoma (validation)/prognostic
+/Cancer prognostics - Colon Adenocarcinoma (validation)/prognostic type
+/Cancer prognostics - Glioblastoma Multiforme (TCGA)
+/Cancer prognostics - Glioblastoma Multiforme (validation)
+/Cancer prognostics - Head and Neck Squamous Cell Carcinoma (TCGA)
+/Cancer prognostics - Kidney Chromophobe (TCGA)
+/Cancer prognostics - Kidney Renal Clear Cell Carcinoma (TCGA)
+/Cancer prognostics - Kidney Renal Clear Cell Carcinoma (validation)
+/Cancer prognostics - Kidney Renal Papillary Cell Carcinoma (TCGA)
+/Cancer prognostics - Liver Hepatocellular Carcinoma (TCGA)
+/Cancer prognostics - Liver Hepatocellular Carcinoma (validation)
+/Cancer prognostics - Liver Hepatocellular Carcinoma (validation)/is_prognostic
+/Cancer prognostics - Liver Hepatocellular Carcinoma (validation)/p_val
+/Cancer prognostics - Liver Hepatocellular Carcinoma (validation)/prognostic
+/Cancer prognostics - Liver Hepatocellular Carcinoma (validation)/prognostic type
+/Cancer prognostics - Lung Adenocarcinoma (TCGA)
+/Cancer prognostics - Lung Adenocarcinoma (TCGA)/is_prognostic
+/Cancer prognostics - Lung Adenocarcinoma (TCGA)/p_val
+/Cancer prognostics - Lung Adenocarcinoma (TCGA)/prognostic
+/Cancer prognostics - Lung Adenocarcinoma (TCGA)/prognostic type
+/Cancer prognostics - Lung Adenocarcinoma (validation)
+/Cancer prognostics - Lung Adenocarcinoma (validation)/is_prognostic
+/Cancer prognostics - Lung Adenocarcinoma (validation)/p_val
+/Cancer prognostics - Lung Adenocarcinoma (validation)/prognostic
+/Cancer prognostics - Lung Adenocarcinoma (validation)/prognostic type
+/Cancer prognostics - Lung Squamous Cell Carcinoma (TCGA)
+/Cancer prognostics - Lung Squamous Cell Carcinoma (TCGA)/is_prognostic
+/Cancer prognostics - Lung Squamous Cell Carcinoma (TCGA)/p_val
+/Cancer prognostics - Lung Squamous Cell Carcinoma (TCGA)/prognostic
+/Cancer prognostics - Lung Squamous Cell Carcinoma (TCGA)/prognostic type
+/Cancer prognostics - Lung Squamous Cell Carcinoma (validation)
+/Cancer prognostics - Lung Squamous Cell Carcinoma (validation)/is_prognostic
+/Cancer prognostics - Lung Squamous Cell Carcinoma (validation)/p_val
+/Cancer prognostics - Lung Squamous Cell Carcinoma (validation)/prognostic
+/Cancer prognostics - Lung Squamous Cell Carcinoma (validation)/prognostic type
+/Cancer prognostics - Ovary Serous Cystadenocarcinoma (TCGA)
+/Cancer prognostics - Ovary Serous Cystadenocarcinoma (validation)
+/Cancer prognostics - Pancreatic Adenocarcinoma (TCGA)
+/Cancer prognostics - Pancreatic Adenocarcinoma (TCGA)/is_prognostic
+/Cancer prognostics - Pancreatic Adenocarcinoma (TCGA)/p_val
+/Cancer prognostics - Pancreatic Adenocarcinoma (TCGA)/prognostic
+/Cancer prognostics - Pancreatic Adenocarcinoma (TCGA)/prognostic type
+/Cancer prognostics - Pancreatic Adenocarcinoma (validation)
+/Cancer prognostics - Pancreatic Adenocarcinoma (validation)/is_prognostic
+/Cancer prognostics - Pancreatic Adenocarcinoma (validation)/p_val
+/Cancer prognostics - Pancreatic Adenocarcinoma (validation)/prognostic
+/Cancer prognostics - Pancreatic Adenocarcinoma (validation)/prognostic type
+/Cancer prognostics - Prostate Adenocarcinoma (TCGA)
+/Cancer prognostics - Rectum Adenocarcinoma (TCGA)
+/Cancer prognostics - Rectum Adenocarcinoma (TCGA)/is_prognostic
+/Cancer prognostics - Rectum Adenocarcinoma (TCGA)/p_val
+/Cancer prognostics - Rectum Adenocarcinoma (TCGA)/prognostic
+/Cancer prognostics - Rectum Adenocarcinoma (TCGA)/prognostic type
+/Cancer prognostics - Rectum Adenocarcinoma (validation)
+/Cancer prognostics - Rectum Adenocarcinoma (validation)/is_prognostic
+/Cancer prognostics - Rectum Adenocarcinoma (validation)/p_val
+/Cancer prognostics - Rectum Adenocarcinoma (validation)/prognostic
+/Cancer prognostics - Rectum Adenocarcinoma (validation)/prognostic type
+/Cancer prognostics - Skin Cutaneous Melanoma (TCGA)
+/Cancer prognostics - Stomach Adenocarcinoma (TCGA)
+/Cancer prognostics - Stomach Adenocarcinoma (TCGA)/is_prognostic
+/Cancer prognostics - Stomach Adenocarcinoma (TCGA)/p_val
+/Cancer prognostics - Stomach Adenocarcinoma (TCGA)/prognostic
+/Cancer prognostics - Stomach Adenocarcinoma (TCGA)/prognostic type
+/Cancer prognostics - Testicular Germ Cell Tumor (TCGA)
+/Cancer prognostics - Thyroid Carcinoma (TCGA)
+/Cancer prognostics - Uterine Corpus Endometrial Carcinoma (TCGA)
+/Cell line expression cluster
+/Chromosome
+/Disease involvement
+/Evidence
+/Gene
+/Gene description
+/Gene synonym
+/HPA evidence
+/Interactions
+/Molecular function
+/NeXtProt evidence
+/Position
+/Protein cell type distribution
+/Protein cell type specific Intensity
+/Protein cell type specific Intensity/Alveolar cell types
+/Protein cell type specificity
+/Protein cell type specificity score
+/Protein class
+/Protein tissue distribution
+/Protein tissue specific Intensity
+/Protein tissue specific Intensity/lung
+/Protein tissue specificity
+/Protein tissue specificity score
+/RNA blood cell distribution
+/RNA blood cell specific nTPM
+/RNA blood cell specificity
+/RNA blood cell specificity score
+/RNA blood lineage distribution
+/RNA blood lineage specific nTPM
+/RNA blood lineage specificity
+/RNA blood lineage specificity score
+/RNA brain regional distribution
+/RNA brain regional specific nTPM
+/RNA brain regional specificity
+/RNA brain regional specificity score
+/RNA cancer distribution
+/RNA cancer specificity score
+/RNA cell line distribution
+/RNA cell line specific nTPM
+/RNA cell line specific nTPM/Gastric cancer
+/RNA cell line specific nTPM/pancreatic cancer
+/RNA cell line specificity
+/RNA cell line specificity score
+/RNA mouse brain regional distribution
+/RNA mouse brain regional specific nTPM
+/RNA mouse brain regional specificity
+/RNA mouse brain regional specificity score
+/RNA pig brain regional distribution
+/RNA pig brain regional specific nTPM
+/RNA pig brain regional specificity
+/RNA pig brain regional specificity score
+/RNA single cell type distribution
+/RNA single cell type group distribution
+/RNA single cell type group specific nCPM
+/RNA single cell type group specific nCPM/Alveolar cells
+/RNA single cell type group specific nCPM/Gastric glandular cells
+/RNA single cell type group specificity
+/RNA single cell type group specificity score
+/RNA single cell type specific nCPM
+/RNA single cell type specific nCPM/Alveolar cells type 1
+/RNA single cell type specific nCPM/Alveolar cells type 2
+/RNA single cell type specific nCPM/Foveolar cells
+/RNA single cell type specific nCPM/Gastric chief cells
+/RNA single cell type specific nCPM/Gastric progenitor cells
+/RNA single cell type specific nCPM/Mucous neck cells
+/RNA single cell type specific nCPM/Parietal cells
+/RNA single cell type specific nCPM/Transitional alveolar cells
+/RNA single cell type specificity
+/RNA single cell type specificity score
+/RNA single nuclei brain distribution
+/RNA single nuclei brain specific nCPM
+/RNA single nuclei brain specific nCPM/ependymal cell
+/RNA single nuclei brain specificity
+/RNA single nuclei brain specificity score
+/RNA tissue cell type enrichment
+/RNA tissue specificity score
+/Reliability (IF)
+/Reliability (IH)
+/Reliability (Mouse Brain)
+/Secretome function
+/Secretome location
+/Single cell expression cluster
+/Subcellular additional location
+/Subcellular location
+/Tissue expression cluster
+/UniProt evidence
+/Uniprot

@@ -1,0 +1,148 @@
+{
+  "feature": "cpic-pgx",
+  "story": "A pharmacist asks CPIC for the pairs of OATP1B1, the transporter CPIC lists as SLCO1B1, and for HER2, MLL2 and GBA. By the one gene rule, OATP1B1 is searched as SLCO1B1 and says so; HER2 is searched as ERBB2; MLL2, a name of two genes, is partial and offers each; GBA, which HGNC now calls GBA1 but CPIC still lists as GBA, keeps its pair and the reply says which name answered, and GBA1, the approved symbol, finds the same pair under GBA. get pgx reads P450-DB1 as CYP2D6.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/fill_replays.py; HGNC rows trimmed to the genes the case names. Before 1427, search pgx --gene OATP1B1 was complete with 0 pairs (SLCO1B1 has pairs) and MLL2 was complete with 0.",
+  "replay": "same-question/pgx-gene-alias",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "SLCO1B1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "OATP1B1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "OATP1B1 is an HGNC alias of SLCO1B1; this answer is for SLCO1B1."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "HER2",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "MLL2",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/query/gene",
+        "/incomplete/0/source": "hgnc",
+        "/sources/0/notices/0/message": "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them.",
+        "/next/0/kind": "disambiguate",
+        "/next/1/kind": "disambiguate"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "GBA",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "GBA is a previous HGNC symbol of GBA1; the source lists nothing under GBA1 and lists the gene as GBA, so this answer is for GBA.",
+        "/result/page/total": 1
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "GBA1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "GBA is a previous HGNC symbol of GBA1; the source lists nothing under GBA1 and lists the gene as GBA, so this answer is for GBA.",
+        "/result/page/total": 1
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pgx",
+        "--gene",
+        "CYP2D6",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pgx",
+        "--gene",
+        "P450-DB1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "P450-DB1 is an HGNC alias of CYP2D6; this answer is for CYP2D6."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pgx",
+        "--gene",
+        "MLL2",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/query/gene",
+        "/incomplete/0/source": "hgnc",
+        "/sources/0/notices/0/message": "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them.",
+        "/next/0/kind": "disambiguate",
+        "/next/1/kind": "disambiguate"
+      }
+    }
+  ]
+}

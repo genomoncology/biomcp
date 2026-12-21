@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=carprofen&size=50&from=0&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+  "exchanges": [
+    {
+      "fetched": 1796118503,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 342,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":7,"max_score":29.685019,"hits":[{"_id":"PUXBGTOOZJQSKH-UHFFFAOYSA-N","_score":29.685019,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_synonyms":[{"molecule_synonym":"Carprofen","syn_type":"BAN","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofen","syn_type":"FDA","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofen","syn_type":"INN","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofen","syn_type":"USAN","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofene","syn_type":"INN_FRENCH","synonyms":"CARPROFENE"},{"molecule_synonym":"Carprofen for veterinary use","syn_type":"OTHER","synonyms":"CARPROFEN FOR VETERINARY USE"},{"molecule_synonym":"Carprofeno","syn_type":"INN_SPANISH","synonyms":"CARPROFENO"},{"molecule_synonym":"NSC-297935","syn_type":"RESEARCH_CODE","synonyms":"NSC-297935"},{"molecule_synonym":"Rimadyl","syn_type":"TRADE_NAME","synonyms":"RIMADYL"},{"molecule_synonym":"Ro-20-5720-000","syn_type":"RESEARCH_CODE","synonyms":"Ro-20-5720-000"},{"molecule_synonym":"RO 20-5720/000","syn_type":"RESEARCH_CODE","synonyms":"RO 20-5720/000"},{"molecule_synonym":"RO-20-5720/000","syn_type":"RESEARCH_CODE","synonyms":"RO-20-5720/000"}],"molecule_type":"Small molecule","pref_name":"CARPROFEN"},"drugbank":{"_license":"https://bit.ly/3Hikpvm","name":"Carprofen","synonyms":["(+/-)-2-(3-chloro-9H-carbazol-7-yl)propanoic acid","(±)-6-chloro-α-methylcarbazole-2-acetic acid","2-(6-Chloro-9H-carbazol-2-yl)-propionic acid","6-chloro-α-methyl-9H-carbazole-2-acetic acid","Carprofen","Carprofène","Carprofeno","Carprofenum"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","synonyms":["Ro 205720","Ro-205720","rimadyl","carprofen","carprodyl"]},"gtopdb":{"_license":"https://www.guidetopharmacology.org/download.jsp","name":"carprofen","synonyms":"Ro-205720000","type":"synthetic organic"},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"CARPROFEN","ingredient_type":"INGREDIENT SUBSTANCE"}},{"_id":"C0895203","_score":24.064632},{"_id":"C0895204","_score":23.34608},{"_id":"C0895205","_score":22.527897},{"_id":"PUXBGTOOZJQSKH-QMMMGPOBSA-N","_score":17.14276,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_type":"Small molecule"}},{"_id":"PUXBGTOOZJQSKH-MRVPVSSYSA-N","_score":16.54452,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_type":"Small molecule"}},{"_id":"FFL0D546HO","_score":16.54452}]}
+      }
+    }
+  ]
+}

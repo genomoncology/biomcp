@@ -1,0 +1,46 @@
+---
+title: How do I convert a PMID to a PMCID or DOI?
+description: Pass the PMID, PMCID or DOI to `biomcp get article`; the card
+  returns all three identifiers. `get article` takes up to 20 inputs at once, so
+  one call converts a list. This BioMCP 1.0 run resolves a PMID and a DOI to the
+  same paper.
+goal: "Answer: How do I convert a PMID to a PMCID or DOI?"
+reader: Someone who searched for this question
+kind: answer
+verified: 2026-12-09
+sidebar:
+  hidden: true
+pagefind: true
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Pass the PMID, PMCID or DOI to `biomcp get article`; the card returns all three identifiers. `get article` takes up to 20 inputs at once, so one call converts a list. This BioMCP 1.0 run resolves a PMID and a DOI to the same paper.
+
+## Command
+
+<Example id="a-pmid-convert" />
+
+## Reading the output
+
+| Field | In this run | Meaning |
+| --- | --- | --- |
+| `input` | `33123537` | The identifier you gave. |
+| `pmid` | `33123537` | The PubMed ID. |
+| `pmcid` | `PMC7573235` | The PubMed Central ID, when the article is in PMC. |
+| `doi` | `10.3389/fcell.2020.573599` | The article's DOI. |
+
+## Why it works
+
+BioMCP resolves each input through PubMed and Europe PMC and returns `pmid`, `pmcid` and `doi` on the card when the sources record them. Each input keeps its own entry, in order.
+
+## Limits
+
+`pmcid` is null when the article has no PMC copy. A DOI that PubMed does not index can return `absent` for that input.
+
+## Read next
+
+- [Search and read biomedical literature](/how-to/find-articles/)
+- [biomcp get article](/reference/commands/get-article/)
+
+Verified on 2026-12-09 with BioMCP 1.0.0.

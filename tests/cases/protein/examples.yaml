@@ -1,0 +1,200 @@
+{
+  "feature": "protein-docs-accounting",
+  "live_check": "Recorded Complex Portal results and synthetic controls for the other help examples.",
+  "story": "Protein relation help examples parse and preserve the Complex Portal membership and human search scope through CLI and MCP.",
+  "replay": "protein/examples",
+  "steps": [
+    {
+      "run": [
+        "protein",
+        "features",
+        "P00533"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 1042
+    },
+    {
+      "run": [
+        "protein",
+        "features",
+        "P00533",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 1042
+    },
+    {
+      "run": [
+        "protein",
+        "domains",
+        "P00533"
+      ],
+      "starts_within": {
+        "/result/native_total": 300
+      },
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 672
+    },
+    {
+      "run": [
+        "protein",
+        "domains",
+        "P00533",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 672
+    },
+    {
+      "run": [
+        "protein",
+        "isoforms",
+        "P00533"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 487
+    },
+    {
+      "run": [
+        "protein",
+        "isoforms",
+        "P00533",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 487
+    },
+    {
+      "run": [
+        "protein",
+        "complexes",
+        "P00533"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 0,
+        "/result/native_total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "BioMCP has no route for non-human Complex Portal records."
+        }
+      },
+      "max_bytes": 776
+    },
+    {
+      "run": [
+        "protein",
+        "complexes",
+        "P00533",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 0,
+        "/result/native_total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "BioMCP has no route for non-human Complex Portal records."
+        }
+      },
+      "max_bytes": 776
+    },
+    {
+      "run": [
+        "protein",
+        "complex-members",
+        "P38398",
+        "--complex=CPX-715",
+        "--offset=1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2,
+        "/page/returned": 1,
+        "/result/items/0/id": "Q99728"
+      },
+      "max_bytes": 682
+    },
+    {
+      "run": [
+        "protein",
+        "complex-members",
+        "P38398",
+        "--complex",
+        "CPX-715",
+        "--limit",
+        "1",
+        "--offset",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2,
+        "/page/returned": 1,
+        "/result/items/0/id": "Q99728"
+      },
+      "max_bytes": 682
+    },
+    {
+      "run": [
+        "protein",
+        "structures",
+        "P00533"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 458
+    },
+    {
+      "run": [
+        "protein",
+        "structures",
+        "P00533",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 458
+    },
+    {
+      "run": [
+        "protein",
+        "sequence",
+        "P00533"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 255
+    },
+    {
+      "run": [
+        "protein",
+        "sequence",
+        "P00533",
+        "--fresh"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 255
+    }
+  ]
+}

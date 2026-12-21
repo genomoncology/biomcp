@@ -1,0 +1,30 @@
+{
+  "feature": "variant-identity",
+  "live_check": "synthetic response case",
+  "story": "Reviewed native BRAF classification domains retain their own labels and propositions",
+  "replay": "variant/assertions/domains",
+  "verified": "Explicit synthetic response projection of reviewed native VCV000013961.143 aggregate facts; actual CLI request identity from c8f9d899. Complete retained actual default reply measured 1974 bytes; ceiling is ceil(1974*1.15).",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "clinvar:13961",
+        "clinvar"
+      ],
+      "max_bytes": 2271,
+      "expect": {
+        "/result/resolution": "unresolved",
+        "/result/candidates/0/sections/clinvar/data/assertions/0/domain": "germline",
+        "/result/candidates/0/sections/clinvar/data/assertions/0/statement/proposition": "pathogenicity",
+        "/result/candidates/0/sections/clinvar/data/assertions/0/statement/classification/label": "Conflicting classifications of pathogenicity",
+        "/result/candidates/0/sections/clinvar/data/assertions/1/domain": "somatic_clinical_impact",
+        "/result/candidates/0/sections/clinvar/data/assertions/1/statement/proposition": "clinical_significance",
+        "/result/candidates/0/sections/clinvar/data/assertions/1/statement/classification/label": "Tier I - Strong",
+        "/result/candidates/0/sections/clinvar/data/assertions/2/domain": "oncogenicity",
+        "/result/candidates/0/sections/clinvar/data/assertions/2/statement/proposition": "oncogenicity",
+        "/result/candidates/0/sections/clinvar/data/assertions/2/statement/classification/label": "Oncogenic"
+      }
+    }
+  ]
+}

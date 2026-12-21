@@ -1,0 +1,57 @@
+{
+  "feature": "protein-search",
+  "story": "A researcher searches UniProt proteins for HER2 and for MLL2. By the one gene rule, HER2 is searched as ERBB2 and says so, and MLL2, a name of two genes, is partial and offers each instead of a complete page that mixes both.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/fill_replays.py; HGNC rows trimmed to the genes the case names. Before 1427, search protein --gene MLL2 was complete with 2 proteins from two genes.",
+  "replay": "same-question/protein-search-gene-alias",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "protein",
+        "--gene",
+        "ERBB2",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1
+      }
+    },
+    {
+      "run": [
+        "search",
+        "protein",
+        "--gene",
+        "HER2",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2.",
+        "/page/total": 1
+      }
+    },
+    {
+      "run": [
+        "search",
+        "protein",
+        "--gene",
+        "MLL2",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/query/gene",
+        "/incomplete/0/source": "hgnc",
+        "/sources/0/notices/0/message": "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them.",
+        "/next/0/kind": "disambiguate",
+        "/next/1/kind": "disambiguate"
+      }
+    }
+  ]
+}

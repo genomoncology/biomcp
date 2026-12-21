@@ -1,0 +1,17 @@
+feature: disease-gene-validity
+story: A classification label in the export that is missing from the publisher's accepted list is named in a notice, and its row is still returned, so a new publisher word is reported instead of silently unreachable.
+live_check: synthetic authored ClinGen reply; no live observation of an unlisted label
+replay: disease/gene-validity-unlisted-synthetic
+steps:
+  - run: [get, disease, 'MONDO:0016248', gene-validity, --source, clingen, --section-limit, '50']
+    expect:
+      /status: complete
+      /result/items/*/assertion/classification:
+        includes: Synthetic Unlisted Label
+      /sources/2/notices/*/message:
+        includes: "The export uses classification labels that --classification does not accept yet: Synthetic Unlisted Label. These rows are returned when --classification is not given."
+  - run: [get, disease, 'MONDO:0016248', gene-validity, --source, clingen, --classification, Synthetic Unlisted Label]
+    exit: 2
+    expect:
+      /status: usage
+      /error/option: --classification

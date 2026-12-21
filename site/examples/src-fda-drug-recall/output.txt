@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "total": 91,
+  "items": [
+    {
+      "recall_number": "D-0657-2026",
+      "classification": "Class II",
+      "status": "Ongoing",
+      "initiated": "2026-06-12"
+    },
+    {
+      "recall_number": "D-0328-2025",
+      "classification": "Class II",
+      "status": "Ongoing",
+      "initiated": "2025-03-13"
+    }
+  ],
+  "names_searched": [
+    "Metformin",
+    "LA 6023",
+    "LA-6023",
+    "Glucophage",
+    "Metformina"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "drug-ema",
+  "story": "Explicit EMA synchronization imports a complete synthetic medicines file and a one-row referrals file and can explicitly refresh them.",
+  "replay": "drug/ema-synthetic",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ema"
+      ],
+      "max_bytes": 438,
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/status": "complete",
+        "/query/source": "ema",
+        "/result/rows": 7,
+        "/result/bytes": 2756,
+        "/result/downloaded_bytes": 0
+      }
+    },
+    {
+      "run": [
+        "sync",
+        "ema",
+        "--fresh"
+      ],
+      "max_bytes": 438,
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/status": "complete",
+        "/query/source": "ema",
+        "/result/rows": 7,
+        "/result/bytes": 2756,
+        "/result/downloaded_bytes": 0
+      }
+    }
+  ]
+}

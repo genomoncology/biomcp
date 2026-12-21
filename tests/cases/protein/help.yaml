@@ -1,0 +1,267 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "protein-docs-accounting",
+  "story": "Every protein command exposes its source sections, selectors, scope and two parsed case examples.",
+  "steps": [
+    {
+      "run": [
+        "help",
+        "search",
+        "protein"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "search",
+          "protein"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "query",
+            "--gene",
+            "--reviewed",
+            "--limit",
+            "--offset",
+            "--pool"
+          ]
+        }
+      },
+      "max_bytes": 1897
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "protein"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "get",
+          "protein"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "input",
+            "--section",
+            "--section-limit",
+            "--section-offset"
+          ]
+        },
+        "/result/commands/0/sections/*/word": {
+          "includes_all_of": [
+            "features",
+            "domains",
+            "isoforms",
+            "complexes",
+            "interactions",
+            "chembl",
+            "structures",
+            "function",
+            "diseases",
+            "sequence",
+            "all"
+          ]
+        },
+        "/result/commands/0/sections/*/description": {
+          "includes_all_of": [
+            "Exact human Complex Portal complex headers.",
+            "STRING partners with combined scores of 0.4 or higher."
+          ]
+        },
+        "/result/commands/0/section_rule": "Select source sections or all bounded first pages; function keeps one whole text record."
+      },
+      "max_bytes": 3101
+    },
+    {
+      "run": [
+        "help",
+        "protein",
+        "features"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "protein",
+          "features"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "accession",
+            "--limit",
+            "--offset",
+            "--pool",
+            "--position",
+            "--type"
+          ]
+        }
+      },
+      "max_bytes": 1723
+    },
+    {
+      "run": [
+        "help",
+        "protein",
+        "domains"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "protein",
+          "domains"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "accession",
+            "--limit",
+            "--offset",
+            "--pool",
+            "--type"
+          ]
+        }
+      },
+      "max_bytes": 1603
+    },
+    {
+      "run": [
+        "help",
+        "protein",
+        "isoforms"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "protein",
+          "isoforms"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "accession",
+            "--limit",
+            "--offset",
+            "--pool"
+          ]
+        }
+      },
+      "max_bytes": 1364
+    },
+    {
+      "run": [
+        "help",
+        "protein",
+        "complexes"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "protein",
+          "complexes"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "accession",
+            "--limit",
+            "--offset",
+            "--pool"
+          ]
+        }
+      },
+      "max_bytes": 1385
+    },
+    {
+      "run": [
+        "help",
+        "protein",
+        "complex-members"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "protein",
+          "complex-members"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "accession",
+            "--limit",
+            "--offset",
+            "--pool",
+            "--complex"
+          ]
+        }
+      },
+      "max_bytes": 1577
+    },
+    {
+      "run": [
+        "help",
+        "protein",
+        "structures"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "protein",
+          "structures"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "accession",
+            "--limit",
+            "--offset",
+            "--pool"
+          ]
+        }
+      },
+      "max_bytes": 1298
+    },
+    {
+      "run": [
+        "help",
+        "protein",
+        "sequence"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/commands/0/command": [
+          "protein",
+          "sequence"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "isoform"
+          ]
+        }
+      },
+      "max_bytes": 548
+    }
+  ],
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

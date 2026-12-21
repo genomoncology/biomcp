@@ -1,0 +1,17 @@
+{
+  "method": "GET",
+  "source": "who-ivd",
+  "url": "https://extranet.who.int/prequal/vitro-diagnostics/prequalified/in-vitro-diagnostics/export?page&_format=csv",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "text/csv",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "WHO Product ID,Product name,Product Code,Assay Format,Manufacturer name,Pathogen/Disease/Marker,Regulatory Version,Year prequalification\r\n0999-999-99,Synthetic HIV product,CODE-A,Rapid,Synthetic North,HIV-1 / HIV-2,,2024\r\n0999-999-99,Second code,CODE-B,Rapid,Synthetic North,HIV-1 / HIV-2,,2024\r\n1001-001-00,Synthetic product 1,CODE-1,Rapid,Synthetic South,HIV,,2026\r\n1002-001-00,Synthetic product 2,CODE-2,Rapid,Synthetic South,HIV,,2024\r\n1003-001-00,Synthetic product 3,CODE-3,Rapid,Synthetic South,HIV,,2024\r\n1004-001-00,Synthetic product 4,CODE-4,Rapid,Synthetic South,HIV,,2024\r\n1005-001-00,Synthetic product 5,CODE-5,Rapid,Synthetic South,HIV,,2024\r\n1006-001-00,Synthetic product 6,CODE-6,Rapid,Synthetic South,HIV,,2024\r\n2000-001-00,Synthetic non-match,X,Rapid,Other North,SHIV,,2024\r\n2001-001-00,Synthetic other,X,Rapid,xNorth-North-North,HPV,,2024\r\n"
+      }
+    }
+  ]
+}

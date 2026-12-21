@@ -1,0 +1,21 @@
+feature: gwas-get
+story: A multi-SNP Catalog association labels its statistics as describing the haplotype while preserving the individual member alleles.
+replay: gwas/association-scope
+steps:
+- run: [get, gwas, "association:15710339"]
+  expect:
+    /status: complete
+    /result/association/id: "association:15710339"
+    /result/association/multi_snp_haplotype: true
+    /result/association/alleles: {count: 5}
+    /result/association/odds_ratio: 1.7
+    /sources/0/notices/*/message:
+      includes: GWAS Catalog reports statistics for the multi-SNP haplotype as a whole. The listed alleles are members of the association.
+    /next/*/kind: {excludes: fresh}
+- run: [get, gwas, "association:62069681"]
+  expect:
+    /status: complete
+    /result/association/id: "association:62069681"
+    /result/association/snp_interaction: true
+    /sources/0/notices/*/message:
+      includes: GWAS Catalog reports statistics for the SNP-by-SNP interaction as a whole. The listed alleles are members of the association.

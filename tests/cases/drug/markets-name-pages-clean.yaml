@@ -1,0 +1,23 @@
+feature: drug-markets
+story: Agreeing Drugs@FDA name pages resolve lamivudine to the earliest matching originator and count distinct matching applications.
+live_check: Public Drugs@FDA recording described in tests/replies/drug/markets/README.md.
+replay: drug/markets
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [get, drug, lamivudine, markets, --source, drugsfda]
+    expect: &reply
+      /status: complete
+      /result/markets/0/record: NDA020596
+      /result/markets/0/matches: 138
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: lamivudine, source: drugsfda, section: [markets]}
+    expect: *reply
+  - run: [get, drug, imatinib, markets, --source, drugsfda]
+    expect:
+      /status: complete
+      /result/markets/0/record: NDA021335

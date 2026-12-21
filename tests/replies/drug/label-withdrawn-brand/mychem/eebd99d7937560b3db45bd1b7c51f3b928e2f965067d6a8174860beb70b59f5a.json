@@ -1,0 +1,29 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22Pepaxto%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Pepaxto%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1796844446,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 113,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":1,"max_score":5.936203,"hits":[{"_id":"ZCMWSKHHXLCVHI-VROPFNGYSA-N","_score":5.936203,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL4297403","molecule_synonyms":[{"molecule_synonym":"CK 1535","syn_type":"RESEARCH_CODE","synonyms":"CK 1535"},{"molecule_synonym":"CK-1535","syn_type":"RESEARCH_CODE","synonyms":"CK-1535"},{"molecule_synonym":"J1 hydrochloride","syn_type":"RESEARCH_CODE","synonyms":"J1 hydrochloride"},{"molecule_synonym":"J-1 HYDROCHLORIDE","syn_type":"RESEARCH_CODE","synonyms":"J-1 HYDROCHLORIDE"},{"molecule_synonym":"Melflufen","syn_type":"OTHER","synonyms":"MELFLUFEN"},{"molecule_synonym":"Melflufen hydrochloride","syn_type":"OTHER","synonyms":"MELFLUFEN HYDROCHLORIDE"},{"molecule_synonym":"Melphalan flufenamide hydrochloride","syn_type":"EMA","synonyms":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},{"molecule_synonym":"Melphalan flufenamide hydrochloride","syn_type":"OTHER","synonyms":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},{"molecule_synonym":"Melphalan flufenamide hydrochloride","syn_type":"USAN","synonyms":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},{"molecule_synonym":"Pepaxti","syn_type":"TRADE_NAME","synonyms":"PEPAXTI"},{"molecule_synonym":"Pepaxto","syn_type":"TRADE_NAME","synonyms":"PEPAXTO"}],"pref_name":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"}}]}
+      }
+    },
+    {
+      "fetched": 1796844447,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 131,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":1,"max_score":5.936203,"hits":[{"_id":"ZCMWSKHHXLCVHI-VROPFNGYSA-N","_score":5.936203,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL4297403","molecule_synonyms":[{"molecule_synonym":"CK 1535","syn_type":"RESEARCH_CODE","synonyms":"CK 1535"},{"molecule_synonym":"CK-1535","syn_type":"RESEARCH_CODE","synonyms":"CK-1535"},{"molecule_synonym":"J1 hydrochloride","syn_type":"RESEARCH_CODE","synonyms":"J1 hydrochloride"},{"molecule_synonym":"J-1 HYDROCHLORIDE","syn_type":"RESEARCH_CODE","synonyms":"J-1 HYDROCHLORIDE"},{"molecule_synonym":"Melflufen","syn_type":"OTHER","synonyms":"MELFLUFEN"},{"molecule_synonym":"Melflufen hydrochloride","syn_type":"OTHER","synonyms":"MELFLUFEN HYDROCHLORIDE"},{"molecule_synonym":"Melphalan flufenamide hydrochloride","syn_type":"EMA","synonyms":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},{"molecule_synonym":"Melphalan flufenamide hydrochloride","syn_type":"OTHER","synonyms":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},{"molecule_synonym":"Melphalan flufenamide hydrochloride","syn_type":"USAN","synonyms":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},{"molecule_synonym":"Pepaxti","syn_type":"TRADE_NAME","synonyms":"PEPAXTI"},{"molecule_synonym":"Pepaxto","syn_type":"TRADE_NAME","synonyms":"PEPAXTO"}],"pref_name":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"}}]}
+      }
+    }
+  ]
+}

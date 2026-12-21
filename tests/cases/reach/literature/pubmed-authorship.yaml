@@ -1,0 +1,16 @@
+feature: author-search
+live_check: public replay
+story: The citation-author route retrieves a review with a short byline and a randomized trial with a long byline. The returned bylines belong to their respective PubMed records.
+verified: "The retained PubMed ESearch page and ESummary identify PMID 36970111 as Review with 4 authors, and PMID 42162665 as Randomized Controlled Trial with 30 authors. These two classes occur together on the retained tebentafusp page."
+replay: article/search/pubmed-access-rights
+steps:
+  - run: [search, author, tebentafusp, --source, pubmed, --offset, "7", --limit, "2"]
+    expect:
+      /status: complete
+      /sources/*/source: [pubmed]
+      /page/returned: 2
+      /result/literature/papers/*/paper/pmid: ["36970111", "42162665"]
+      /result/literature/papers/0/authors: [Howlett S, Carter TJ, Shaw HM, Nathan PD]
+      /result/literature/papers/1/authors/0: Piperno-Neumann S
+      /result/literature/papers/1/authors: {count: 10}
+      /result/literature/papers/1/authors_omitted: 20

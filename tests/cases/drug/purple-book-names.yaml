@@ -1,0 +1,27 @@
+{
+  "feature": "drug-purple-book",
+  "story": "A biosimilar's own name finds its license and reference product; a reference product without biosimilars finds its own license.",
+  "steps": [
+    {
+      "run": ["search", "drug", "Inflectra", "--source", "purple-book", "--offline"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/0/bla": "BLA125544",
+        "/result/items/0/name": "Inflectra",
+        "/result/references/0/name": "Remicade",
+        "/result/references/0/bla": "BLA103772"
+      }
+    },
+    {
+      "run": ["search", "drug", "Keytruda", "--source", "purple-book", "--offline"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/0/bla": "BLA125514",
+        "/result/items/0/designations": [{"license_type": "351(a)", "count": 2}],
+        "/result": {"omits": ["references"]}
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+--http-max-calls: Limit tool calls in flight. Value form: string; example: --http-max-calls 8.
+--http-max-connections: Limit open HTTP connections; must cover --http-max-calls. Value form: string; example: --http-max-connections 64.

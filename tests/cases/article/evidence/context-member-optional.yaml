@@ -1,0 +1,39 @@
+{
+  "feature": "article-evidence",
+  "story": "Citation contexts remain complete when influence is unstated.",
+  "live_check": "Response-only replay using synthetic edits.",
+  "replay": "article/evidence/context-member-optional",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "33123537",
+        "17611497"
+      ],
+      "expect": {
+        "/result/semantic_scholar/data/contexts/total": 6,
+        "/status": "complete"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "citation_evidence",
+          "citation_evidence": {
+            "citing": "33123537",
+            "cited": "17611497"
+          }
+        }
+      },
+      "expect": {
+        "/result/semantic_scholar/data/contexts/total": 6,
+        "/status": "complete"
+      }
+    }
+  ]
+}

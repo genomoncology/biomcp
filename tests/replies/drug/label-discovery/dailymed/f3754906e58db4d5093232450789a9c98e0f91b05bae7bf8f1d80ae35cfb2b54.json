@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "dailymed",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/00000000-0000-4000-8000-000000000608.xml",
+  "exchanges": [
+    {
+      "fetched": 1797685000,
+      "status": 404,
+      "content_type": "application/xml",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "CellLineInput": {
+      "description": "An exact accession or a database-qualified source identity; never a name lookup.",
+      "pattern": "^(CVCL_[A-Z0-9]{4}|[A-Za-z0-9_.-]+:[^\\s\\x00-\\x1f\\x7f-\\x9f]+)$",
+      "type": "string"
+    },
+    "CellLineSection": {
+      "description": "Named disclosure sections; all requests each bounded first page without an assay count.",
+      "enum": [
+        "names",
+        "identity",
+        "xrefs",
+        "variants",
+        "chembl",
+        "all"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Native display names.",
+        " Independent species, diseases and qualified warnings.",
+        " Complete source cross-reference rows.",
+        " Complete native variation rows.",
+        " Exact accession-linked ChEMBL cell metadata.",
+        " Bounded first page of every named section."
+      ]
+    }
+  },
+  "$id": "biomcp.cell-line-get-query/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One exact identity and an optional bounded named section.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/CellLineInput",
+      "description": "One exact primary accession or qualified source ID.",
+      "x-positional": 0
+    },
+    "section": {
+      "$ref": "#/$defs/CellLineSection",
+      "description": "Omit for the default card; all returns default first pages; help get cell-line",
+      "x-positional": 1,
+      "x-section-rule": "Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count."
+    },
+    "section_limit": {
+      "description": "Row limit (1–100) for one named section; not with all (native variation defaults to 3, others to 5).",
+      "format": "uint32",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "section_offset": {
+      "default": 0,
+      "description": "Offset within each independently requested collection.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "CellLineGet",
+  "type": "object"
+}

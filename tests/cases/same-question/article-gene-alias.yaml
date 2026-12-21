@@ -1,0 +1,50 @@
+{
+  "feature": "article-search",
+  "story": "A researcher searches articles by the gene alias HER2 and gets the same PubMed papers as ERBB2, because PubMed is searched for the HGNC approved symbol alone, as trial search does, and the reply says HER2 was searched as ERBB2.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j55086). Before the fix, the sweep in pm job j54943 searched (ERBB2 OR HER2) for HER2 and found 50,089 papers against 16,890 for ERBB2.",
+  "replay": "same-question/article-gene-alias",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "article",
+        "--gene",
+        "ERBB2",
+        "--disease",
+        "breast cancer",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 16890,
+        "/sources/1/term": "ERBB2 AND breast cancer",
+        "/sources/0/source": "hgnc",
+        "/sources/0": {
+          "omits": [
+            "notices"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "--gene",
+        "HER2",
+        "--disease",
+        "breast cancer",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 16890,
+        "/sources/1/term": "ERBB2 AND breast cancer",
+        "/sources/0/notices/0/message": "\"HER2\" was searched as ERBB2, its HGNC approved symbol."
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796764980,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5916,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:3430\tERBB2\terb-b2 receptor tyrosine kinase 2\tprotein-coding gene\tgene with protein product\tApproved\t17q12\t\"NEU|HER-2|CD340|HER2|c-ERB2|c-ERB-2|MLN-19|p185(erbB2)\"\t\"neuro/glioblastoma derived oncogene homolog|human epidermal growth factor receptor 2|metastatic lymph node gene 19\"\tNGL\t\"v-erb-b2 avian erythroblastic leukemia viral oncogene homolog 2 (neuro/glioblastoma derived oncogene homolog)|v-erb-b2 avian erythroblastic leukemia viral oncogene homolog 2\"\t\"CD molecules|Minor histocompatibility antigens|Erb-b2 receptor tyrosine kinases|MicroRNA protein coding host genes\"\t\"471|870|1096|1691\"\t2001-06-22\t\t2014-12-19\t2023-01-20\t2064\tENSG00000141736\tOTTHUMG00000179300\tuc002hso.4\tX03363\tNM_004448\t\"CCDS32642|CCDS45667|CCDS74052|CCDS77016|CCDS77017|CCDS92296\"\tP04626\t\"2903500|2885835|1675005\"\tMGI:95410\tRGD:2561\tLRG_724|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_724.xml\tERBB2\t164870\t\t\t\t\t\t\t\t\t\tHGNC:3430\t\t\tCD340\t\t\t\t\t\t\tHGNC:3430\t\"ENST00000269571.10|NM_004448.4\"\tHGNC:3430\n"
+      }
+    }
+  ]
+}

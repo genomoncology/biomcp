@@ -1,0 +1,68 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761435%22&limit=1",
+  "exchanges": [
+    {
+      "fetched": 1797600000,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "application_number": "BLA761435",
+              "products": [
+                {
+                  "product_number": "001",
+                  "brand_name": "SYNTHMAB"
+                }
+              ],
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20240326",
+                  "application_docs": [
+                    {
+                      "id": "4351",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761435s000lbl.pdf",
+                      "date": "20240326",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250610",
+                  "application_docs": [
+                    {
+                      "id": "4352",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761435s001lbl.pdf",
+                      "date": "20250610",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

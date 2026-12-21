@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796764980,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5916,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:12530\tUGT1A1\tUDP glucuronosyltransferase family 1 member A1\tother\tcomplex locus constituent\tApproved\t2q37.1\tUGT1A\t\t\"UGT1|GNT1\"\tUDP glycosyltransferase 1 family, polypeptide A1\tUDP glucuronosyltransferases\t363\t1989-02-13\t\t2016-03-01\t2023-01-20\t54658\tENSG00000241635\tOTTHUMG00000059117\tuc002vvb.4\tM57899\tNM_000463\tCCDS2510\tP22309\t\"9295054|9535849\"\tMGI:98898\tRGD:3935\tLRG_733|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_733.xml\t\t191740\t\t\t\t\t120380\t\t\t\t\tHGNC:12530\t\t\t\t\t2.4.1.17\t\t\t\t\tHGNC:12530\t\"ENST00000305208.10|NM_000463.3\"\tHGNC:12530\n"
+      }
+    }
+  ]
+}

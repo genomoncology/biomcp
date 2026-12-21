@@ -1,0 +1,69 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=Alzheimer%20disease&rows=5&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 0,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 40,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0004975",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0004975",
+        "label": "Alzheimer disease",
+        "obo_id": "MONDO:0004975",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0011913",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0011913",
+        "label": "Alzheimer disease 3",
+        "obo_id": "MONDO:0011913",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0007089",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0007089",
+        "label": "Alzheimer disease 2",
+        "obo_id": "MONDO:0007089",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0011743",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0011743",
+        "label": "Alzheimer disease 4",
+        "obo_id": "MONDO:0011743",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0014265",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0014265",
+        "label": "Alzheimer disease 18",
+        "obo_id": "MONDO:0014265",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

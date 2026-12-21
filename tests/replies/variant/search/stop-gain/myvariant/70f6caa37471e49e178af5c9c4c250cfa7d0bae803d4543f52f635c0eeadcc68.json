@@ -1,0 +1,57 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=snpeff.ann.genename%3AFANCM%20AND%20snpeff.ann.hgvs_p%3A%28%22Q1701%5C%2A%22%20OR%20%22Gln1701Ter%22%20OR%20%22p.Q1701%5C%2A%22%20OR%20%22p.Gln1701Ter%22%20OR%20%22Gln1701%5C%2A%22%20OR%20%22p.Gln1701%5C%2A%22%29&size=10&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Cchrom%2Chg19%2Chg38%2Csnpeff.ann&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796045616,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 274,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "total": 1,
+          "hits": [
+            {
+              "_id": "chr14:g.45189123C>T",
+              "chrom": "14",
+              "hg38": {
+                "end": 45189123,
+                "start": 45189123
+              },
+              "dbsnp": {
+                "rsid": "rs147021911",
+                "gene": {
+                  "symbol": "FANCM"
+                }
+              },
+              "clinvar": {
+                "variant_id": 412519
+              },
+              "snpeff": {
+                "ann": [
+                  {
+                    "feature_id": "NM_020937.3",
+                    "feature_type": "transcript",
+                    "genename": "FANCM",
+                    "hgvs_c": "c.5101C>T",
+                    "hgvs_p": "p.Gln1701*"
+                  },
+                  {
+                    "feature_id": "NM_001308133.1",
+                    "feature_type": "transcript",
+                    "genename": "FANCM",
+                    "hgvs_c": "c.5023C>T",
+                    "hgvs_p": "p.Gln1675*"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

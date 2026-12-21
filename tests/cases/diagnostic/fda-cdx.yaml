@@ -1,0 +1,71 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "diagnostic-cdx",
+  "story": "Synthetic companion tables preserve whole cells, native row order, owned identifiers and pinned continuations through CLI and MCP. Ceilings use measured complete CLI wire replies with fifteen percent headroom.",
+  "replay": "diagnostic/fda-cdx-synthetic",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "fda-cdx"
+      ],
+      "max_bytes": 354,
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/result/rows": 9
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "fda-cdx",
+        "--device-id",
+        "P200010/S026"
+      ],
+      "max_bytes": 2100,
+      "expect": {
+        "/schema": "biomcp.diagnostic-companion/7",
+        "/page/offset": 0,
+        "/page/returned": 1,
+        "/page/total": 1,
+        "/result/items/0/drug_applications/1": "BLA125084"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--biomarker",
+        "KRAS",
+        "--bundle-revision",
+        "sha256:3eb93d3ba1a08b508955b0699d32042584fd8e0c805c72f7eeb470ef04ba959a",
+        "--offset",
+        "5",
+        "--source",
+        "fda-cdx"
+      ],
+      "max_bytes": 6012,
+      "expect": {
+        "/schema": "biomcp.diagnostic-companion/7",
+        "/page/offset": 5,
+        "/page/returned": 3,
+        "/page/total": 8
+      }
+    },
+    {
+      "run": [
+        "sync",
+        "fda-cdx",
+        "--fresh"
+      ],
+      "max_bytes": 354,
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/result/rows": 9
+      }
+    }
+  ],
+  "verified": "Help byte limits use j18463 output plus fifteen percent for defaults, aliases, inherited options and examples; higher existing limits remain."
+}

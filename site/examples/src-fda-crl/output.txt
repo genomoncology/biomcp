@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "total": 1,
+  "items": [
+    {
+      "application_numbers": [
+        "NDA 219624"
+      ],
+      "letter_date": "2025-12-23",
+      "letter_type": "COMPLETE RESPONSE",
+      "approval_status": "Unapproved",
+      "company_name": "Genzyme Corporation"
+    }
+  ]
+}

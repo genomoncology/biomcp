@@ -1,0 +1,113 @@
+{
+  "method": "GET",
+  "source": "clinpgx",
+  "url": "https://api.clinpgx.org/v1/data/clinicalAnnotation?relatedChemicals.accessionId=PA451906&view=min",
+  "exchanges": [
+    {
+      "fetched": 1795737600,
+      "status": 200,
+      "content_type": "application/json",
+      "content_range": null,
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "status": "success",
+          "data": [
+            {
+              "id": 1,
+              "accessionId": "PA166134655",
+              "location": {
+                "id": 1,
+                "rsid": "rs12777823"
+              },
+              "levelOfEvidence": {
+                "id": 1,
+                "term": "1A"
+              },
+              "relatedChemicals": [
+                {
+                  "id": "PA451906",
+                  "name": "warfarin"
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "accessionId": "PA100002",
+              "location": {
+                "id": 2,
+                "rsid": "rs1002",
+                "genes": [
+                  {
+                    "id": "PA100500",
+                    "symbol": "CYP2C9"
+                  }
+                ]
+              },
+              "levelOfEvidence": {
+                "id": 1,
+                "term": "1A"
+              },
+              "relatedChemicals": [
+                {
+                  "id": "PA451906",
+                  "name": "warfarin"
+                }
+              ]
+            },
+            {
+              "id": 3,
+              "accessionId": "PA100003",
+              "location": {
+                "id": 3,
+                "rsid": "rs1003",
+                "genes": [
+                  {
+                    "id": "PA100500",
+                    "symbol": "CYP2C9"
+                  }
+                ]
+              },
+              "levelOfEvidence": {
+                "id": 1,
+                "term": "1A"
+              },
+              "relatedChemicals": [
+                {
+                  "id": "PA451906",
+                  "name": "warfarin"
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "accessionId": "PA100005",
+              "location": {
+                "id": 5,
+                "rsid": "rs1005",
+                "genes": [
+                  {
+                    "id": "PA100500",
+                    "symbol": "CYP2C9"
+                  }
+                ]
+              },
+              "levelOfEvidence": {
+                "id": 1,
+                "term": "3"
+              },
+              "relatedChemicals": [
+                {
+                  "id": "PA451906",
+                  "name": "warfarin"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

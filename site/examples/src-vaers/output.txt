@@ -1,0 +1,152 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "vaers",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "vaccine": {
+    "code": "MMR",
+    "label": "MEASLES, MUMPS AND RUBELLA VIRUS VACCINE, LIVE"
+  },
+  "scope": {
+    "variable": {
+      "code": "D8.V12",
+      "display-code": "F",
+      "label": "State / Territory",
+      "type": "default=00,geo=state",
+      "use-finder": "false"
+    },
+    "value": {
+      "code": "00",
+      "label": "The United States/Territories/Unknown"
+    }
+  },
+  "grouping": {
+    "code": "D8.V13-level2"
+  },
+  "dataset": {
+    "agreement-required": "true",
+    "code": "D8",
+    "family": "VAERS",
+    "label": "The Vaccine Adverse Event Reporting System (VAERS)",
+    "totals": "true",
+    "validatorFamily": "",
+    "vintage": "11/25/2026"
+  },
+  "measures": [
+    {
+      "code": "D8.M1",
+      "datatype": "int",
+      "isdefault": "true",
+      "label": "Events Reported",
+      "type": "count"
+    },
+    {
+      "code": "D8.M2",
+      "datatype": "double",
+      "isdefault": "true",
+      "label": "Percent",
+      "type": "percent"
+    }
+  ],
+  "measure_metadata": [
+    {
+      "code": "D8.M1",
+      "max": "270,017",
+      "maxNtNz": "19,452",
+      "maxNtWz": "19,452",
+      "maxWtNz": "270,017",
+      "min": "1",
+      "minNtNz": "1",
+      "minNtWz": "1",
+      "minWtNz": "1"
+    },
+    {
+      "code": "D8.M2",
+      "max": "320.46",
+      "maxNtNz": "23.09",
+      "maxNtWz": "23.09",
+      "maxWtNz": "320.46",
+      "min": "0.00",
+      "minNtNz": "0.00",
+      "minNtWz": "0.00",
+      "minWtNz": "0.00"
+    }
+  ],
+  "report_total": "84,258",
+  "footer": {
+    "label": {
+      "c": "1"
+    },
+    "reports": {
+      "dt": "270,017"
+    },
+    "percent": {
+      "dt": "320.46%"
+    }
+  },
+  "rows": [
+    {
+      "label": {
+        "l": "ABASIA"
+      },
+      "reports": {
+        "v": "179"
+      },
+      "percent": {
+        "v": "0.21%"
+      }
+    },
+    {
+      "label": {
+        "l": "ABDOMEN SCAN NORMAL"
+      },
+      "reports": {
+        "v": "1"
+      },
+      "percent": {
+        "v": "0.00%"
+      }
+    }
+  ],
+  "notices": [
+    {
+      "kind": "message",
+      "text": "VAERS data in CDC WONDER are updated every month.  Hence, results for the same query can change from month to month."
+    },
+    {
+      "kind": "message",
+      "text": "These results are for 84,258 total events."
+    },
+    {
+      "kind": "message",
+      "text": "Rows with zero Events Reported are hidden. Use Quick Options above to show zero rows."
+    },
+    {
+      "kind": "footnotes",
+      "text": "Note:"
+    },
+    {
+      "kind": "footnotes",
+      "text": "Submitting a report to VAERS does not mean that\n    healthcare personnel or the vaccine caused or contributed to\n    the adverse event (possible side effect)."
+    },
+    {
+      "kind": "caveats",
+      "text": "<p>  \n                                VAERS accepts reports of adverse events and reactions that occur following vaccination. Healthcare providers, vaccine manufacturers, \n                                and the public can submit reports to VAERS. While very important in monitoring vaccine safety, VAERS reports alone cannot be used to \n                                determine if a vaccine caused or contributed to an adverse event or illness. The reports may contain information that is incomplete, \n                                inaccurate, coincidental, or unverifiable. Most reports to VAERS are voluntary, which means they are subject to biases. This creates \n                                specific limitations on how the data can be used scientifically. Data from VAERS reports should always be interpreted with these \n                                limitations in mind. \n                                </p>  \n                                <p>  \n                                The strengths of VAERS are that it is national in scope and can quickly provide an early warning of a safety problem with a vaccine. \n                                As part of CDC and FDA's multi-system approach to post-licensure vaccine safety monitoring, VAERS is designed to rapidly detect \n                                unusual or unexpected patterns of adverse events, also known as \"safety signals.\" If a safety signal is found in VAERS, further \n                                studies can be done in safety systems such as the CDC's Vaccine Safety Datalink (VSD) or the Clinical Immunization Safety \n                                Assessment (CISA) project. These systems do not have the same limitations as VAERS, and can better assess health risks and \n                                possible connections between adverse events and a vaccine. \n                                </p> \n                                <p>\n                                Key considerations and limitations of VAERS data:\n                                <ul><li>\n                                Vaccine providers are encouraged to report any clinically significant health problem following vaccination to VAERS, \n                                whether or not they believe the vaccine was the cause.\n                                </li><li>\n                                Reports may include incomplete, inaccurate, coincidental and unverified information. \n                                </li><li>\n                                The number of reports alone cannot be interpreted or used to reach conclusions about the existence, severity, frequency, \n                                or rates of problems associated with vaccines.\n                                </li><li>\n                                VAERS data are limited to vaccine adverse event reports received between 1990 and the most recent date for which data are available.\n                                </li><li>\n                                VAERS data do not represent all known safety information for a vaccine and should be interpreted in the context of other \n                                scientific information.\n                                </li></ul>\n                                </p>"
+    },
+    {
+      "kind": "caveats",
+      "text": "Some items may have more than 1 occurrence in any single event report, \n                                such as Symptoms, Vaccine Products,  Manufacturers, and Event Categories.\n                                If data are grouped by any of these items, then\n                                the number in the Events Reported column may exceed the total number of unique events.\n                                If percentages are shown, then the associated percentage of total unique event reports will exceed 100% in such cases.\n                                For example, the number of Symptoms mentioned is likely to exceed the number of events reported,\n                                because many reports include more than 1 Symptom. \n                                When more than 1 Symptom occurs in a single report, then the percentage of Symptoms to unique events is more than 100%.\n                                <a href=\"/wonder/help/vaers.html#Suppress\" target=\"WONDER_Help\" onclick=\"setfocus('WONDER_Help')\">More information.</a>"
+    },
+    {
+      "kind": "caveats",
+      "text": "Data contains VAERS reports processed as\n        of 11/25/2026. The VAERS data in WONDER\n        are updated monthly, yet the VAERS system receives\n        continuous updates including revisions and new reports for\n        preceding time periods. Duplicate event reports and/or\n        reports determined to be false are removed from VAERS.\n        <a href=\"/wonder/help/vaers.html#Reporting\" target=\"WONDER_Help\" onclick=\"setfocus('WONDER_Help')\">More information.</a>"
+    }
+  ],
+  "interpretation": "Counts are VAERS reports, not people. Reports do not show that a vaccine caused an event and cannot measure risk or compare vaccine safety. A report may mention several symptoms and several vaccines. Each table retains its own source total and percentages."
+}

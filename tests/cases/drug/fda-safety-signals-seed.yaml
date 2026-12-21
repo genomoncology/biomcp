@@ -1,0 +1,46 @@
+{
+  "feature": "drug-fda-safety-signals",
+  "story": "The first offline read can search the shipped FDA quarterly lists by product or quarter, and bounds the collection date of the shipped archive inventory it used.",
+  "live_check": "local-only shipped snapshot",
+  "steps": [
+    {
+      "run": [
+        "--offline",
+        "search",
+        "drug",
+        "ocrelizumab",
+        "--source",
+        "fda-safety-signals",
+        "--limit",
+        "2"
+      ],
+      "expect": {
+        "/result/seed_date": "2026-11-21",
+        "/result/items/0/quarter": "April - June 2026",
+        "/result/items/0/signal": "Pneumonitis",
+        "/result/items/0/url": "https://www.fda.gov/drugs/fda-adverse-event-monitoring-system-aems/april-june-2026-new-safety-information-or-potential-signals-serious-risks-identified-fda-adverse",
+        "/result/items/1/signal": "Serum sickness",
+        "/sources/0/copies/0/origin": "bundled",
+        "/sources/0/copies/0/captured_by": "2026-12-02",
+        "/sources/0/copies/0": {"omits": ["captured"]},
+        "/sources/0/state": "stale"
+      }
+    },
+    {
+      "run": [
+        "--offline",
+        "search",
+        "drug",
+        "April - June 2023",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/quarter": "April - June 2023",
+        "/result/unread_quarters": 0,
+        "/sources/0/state": "stale"
+      }
+    }
+  ]
+}

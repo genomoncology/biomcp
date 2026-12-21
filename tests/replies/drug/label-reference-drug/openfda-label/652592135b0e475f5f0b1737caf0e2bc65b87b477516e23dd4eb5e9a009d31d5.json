@@ -1,0 +1,3063 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22bupropion%22%20OR%20openfda.generic_name%3A%22bupropion%22&limit=50&sort=effective_time%3Adesc&skip=50",
+  "exchanges": [
+    {
+      "fetched": 1796742696,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 1104,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 50,
+              "limit": 50,
+              "total": 251
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260716",
+              "id": "98589086-9e0e-4672-8a2b-f69c10b96bac",
+              "openfda": {
+                "application_number": [
+                  "ANDA077715"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride XL"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Actavis Pharma, Inc."
+                ],
+                "product_ndc": [
+                  "0591-3331"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541"
+                ],
+                "spl_id": [
+                  "98589086-9e0e-4672-8a2b-f69c10b96bac"
+                ],
+                "spl_set_id": [
+                  "a1e768fd-c28f-4b49-822d-ccc315b4099c"
+                ],
+                "package_ndc": [
+                  "0591-3331-30",
+                  "0591-3331-19",
+                  "0591-3331-05"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0305913331303"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "a1e768fd-c28f-4b49-822d-ccc315b4099c",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride XL Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION SILICON DIOXIDE ETHYLCELLULOSES HYDROXYPROPYL CELLULOSE (1600000 WAMW) METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER CELLULOSE, MICROCRYSTALLINE STEARIC ACID TALC TITANIUM DIOXIDE TRIETHYL CITRATE HYPROMELLOSE 2910 (6 MPA.S) FERROSOFERRIC OXIDE PROPYLENE GLYCOL white to off-white WPI;3331"
+              ],
+              "version": "42",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies ( 14.1 )] . 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies ( 14.2 )] ."
+              ]
+            },
+            {
+              "effective_time": "20260714",
+              "id": "5e0af71c-ee29-4550-84d5-fde1e1352d47",
+              "openfda": {
+                "application_number": [
+                  "ANDA090693"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride XL"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Lupin Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68180-319",
+                  "68180-320"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541",
+                  "993557"
+                ],
+                "spl_id": [
+                  "5e0af71c-ee29-4550-84d5-fde1e1352d47"
+                ],
+                "spl_set_id": [
+                  "1af14d2e-c64d-44b7-a402-8869e8e30661"
+                ],
+                "package_ndc": [
+                  "68180-319-06",
+                  "68180-319-09",
+                  "68180-319-02",
+                  "68180-320-06",
+                  "68180-320-09",
+                  "68180-320-02"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "1af14d2e-c64d-44b7-a402-8869e8e30661",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride XL Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION AMMONIA CYSTEINE HYDROCHLORIDE DIBUTYL SEBACATE ETHYLCELLULOSES FERROSOFERRIC OXIDE GLYCERYL BEHENATE/EICOSADIOATE HYDROXYPROPYL CELLULOSE, LOW SUBSTITUTED METHACRYLIC ACID-ETHYL ACRYLATE COPOLYMER (1:1) TYPE A POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE PROPYLENE GLYCOL SHELLAC SILICA DIMETHYL SILYLATE SILICON DIOXIDE TRIETHYL CITRATE off-white to pale yellow L015 Bupropion Hydrochloride XL Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION AMMONIA CYSTEINE HYDROCHLORIDE DIBUTYL SEBACATE ETHYLCELLULOSES FERROSOFERRIC OXIDE GLYCERYL BEHENATE/EICOSADIOATE HYDROXYPROPYL CELLULOSE, LOW SUBSTITUTED METHACRYLIC ACID-ETHYL ACRYLATE COPOLYMER (1:1) TYPE A POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE PROPYLENE GLYCOL SHELLAC SILICA DIMETHYL SILYLATE SILICON DIOXIDE TRIETHYL CITRATE off-white to pale yellow L016"
+              ],
+              "version": "24",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablet (XL) is an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see CLINICAL STUDIES ( 14.1 )]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see CLINICAL STUDIES ( 14.2 )]."
+              ]
+            },
+            {
+              "effective_time": "20260714",
+              "id": "e185776d-c520-4058-ba0a-c2971c04df39",
+              "openfda": {
+                "application_number": [
+                  "ANDA210015"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride XL"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-6961"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "e185776d-c520-4058-ba0a-c2971c04df39"
+                ],
+                "spl_set_id": [
+                  "9aa3753f-1a0e-4faa-995f-67e29b320737"
+                ],
+                "package_ndc": [
+                  "50090-6961-1",
+                  "50090-6961-0"
+                ],
+                "original_packager_product_ndc": [
+                  "42806-416"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "9aa3753f-1a0e-4faa-995f-67e29b320737",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride XL bupropion hydrochloride ETHYLCELLULOSE, UNSPECIFIED METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL 1450 POLYETHYLENE GLYCOL 3350 POVIDONE, UNSPECIFIED SILICON DIOXIDE TRIETHYL CITRATE TITANIUM DIOXIDE TALC LECITHIN, SOYBEAN SHELLAC FERROSOFERRIC OXIDE CYSTEINE HYDROCHLORIDE MAGNESIUM STEARATE BUPROPION HYDROCHLORIDE BUPROPION white to pale yellow YH;101"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: \u2022 treatment of major depressive disorder (MDD) ( 1.1 ) \u2022 prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [ see Clinical Studies (14.1) ] . 1.2 Seasonal Affective Disorde (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260714",
+              "id": "f7275665-ce86-4b8e-9d38-47c8f79e7fb3",
+              "openfda": {
+                "application_number": [
+                  "ANDA210015"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride XL"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-6962"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "f7275665-ce86-4b8e-9d38-47c8f79e7fb3"
+                ],
+                "spl_set_id": [
+                  "b2e6c30f-a33c-4854-ab19-bc9f65880374"
+                ],
+                "package_ndc": [
+                  "50090-6962-0"
+                ],
+                "original_packager_product_ndc": [
+                  "42806-416"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "b2e6c30f-a33c-4854-ab19-bc9f65880374",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride XL bupropion hydrochloride ETHYLCELLULOSE, UNSPECIFIED METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL 1450 POLYETHYLENE GLYCOL 3350 POVIDONE, UNSPECIFIED SILICON DIOXIDE TRIETHYL CITRATE TITANIUM DIOXIDE TALC LECITHIN, SOYBEAN SHELLAC FERROSOFERRIC OXIDE CYSTEINE HYDROCHLORIDE MAGNESIUM STEARATE BUPROPION HYDROCHLORIDE BUPROPION white to pale yellow YH;101"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: \u2022 treatment of major depressive disorder (MDD) ( 1.1 ) \u2022 prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [ see Clinical Studies (14.1) ] . 1.2 Seasonal Affective Disorde (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260710",
+              "id": "6a9ad5a3-18e0-4c86-b05e-df5f066c1900",
+              "openfda": {
+                "application_number": [
+                  "ANDA211020"
+                ],
+                "brand_name": [
+                  "bupropion hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-3153"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541"
+                ],
+                "spl_id": [
+                  "6a9ad5a3-18e0-4c86-b05e-df5f066c1900"
+                ],
+                "spl_set_id": [
+                  "a613cfd3-1aa1-49c5-b742-b105c97d73f1"
+                ],
+                "package_ndc": [
+                  "71335-3153-1",
+                  "71335-3153-2",
+                  "71335-3153-3",
+                  "71335-3153-4",
+                  "71335-3153-5"
+                ],
+                "original_packager_product_ndc": [
+                  "16571-862"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "a613cfd3-1aa1-49c5-b742-b105c97d73f1",
+              "spl_product_data_elements": [
+                "bupropion hydrochloride bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION ETHYLCELLULOSE (100 MPA.S) GLYCERYL DIBEHENATE HYDROCHLORIC ACID MAGNESIUM STEARATE METHYLENE CHLORIDE POLYETHYLENE GLYCOL 1450 POVIDONE K90 SILICON DIOXIDE TRIETHYL CITRATE HYPROMELLOSE, UNSPECIFIED TRIACETIN TALC SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL AMMONIA METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A TITANIUM DIOXIDE FERRIC OXIDE RED biconvex coated 188 Image"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies ( 14.1 )] . 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies ( 14.2 )]."
+              ]
+            },
+            {
+              "effective_time": "20260707",
+              "id": "5604ea96-6036-45b7-e063-6294a90a646e",
+              "openfda": {
+                "application_number": [
+                  "ANDA216800"
+                ],
+                "brand_name": [
+                  "Bupropion hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Coupler LLC"
+                ],
+                "product_ndc": [
+                  "67046-1273"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993518"
+                ],
+                "spl_id": [
+                  "5604ea96-6036-45b7-e063-6294a90a646e"
+                ],
+                "spl_set_id": [
+                  "5604eb14-bab4-4f06-e063-6294a90a6920"
+                ],
+                "package_ndc": [
+                  "67046-1273-3"
+                ],
+                "original_packager_product_ndc": [
+                  "31722-067"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "5604eb14-bab4-4f06-e063-6294a90a6920",
+              "spl_product_data_elements": [
+                "Bupropion hydrochloride Bupropion hydrochloride SILICON DIOXIDE HYDROCHLORIC ACID MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 8000 POLYSORBATE 80 SODIUM STEARYL FUMARATE TITANIUM DIOXIDE HYPROMELLOSE 2910 (50 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) HYPROMELLOSE 2910 (6 MPA.S) FD&C BLUE NO. 1 D&C YELLOW NO. 10 ALUMINUM LAKE BUPROPION HYDROCHLORIDE BUPROPION Round biconvex bevel edged V149"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies (14)] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies (14) ]. Bupropion hydrochloride extended-release tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260701",
+              "id": "ffdb8658-29a7-49e8-adab-50a88bc3f85d",
+              "openfda": {
+                "application_number": [
+                  "ANDA077285"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Actavis Pharma, Inc."
+                ],
+                "product_ndc": [
+                  "45963-142"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "ffdb8658-29a7-49e8-adab-50a88bc3f85d"
+                ],
+                "spl_set_id": [
+                  "df923448-4f81-47af-8e55-f7359746b05f"
+                ],
+                "package_ndc": [
+                  "45963-142-30",
+                  "45963-142-90",
+                  "45963-142-05"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0345963142306"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "df923448-4f81-47af-8e55-f7359746b05f",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION COPOVIDONE K25-31 HYDROXYPROPYL CELLULOSE (1600000 WAMW) SILICON DIOXIDE MAGNESIUM STEARATE POLYVINYL ALCOHOL, UNSPECIFIED TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED TALC METHACRYLIC ACID TRIETHYL CITRATE SODIUM BICARBONATE SODIUM LAURYL SULFATE POVIDONE, UNSPECIFIED off-white 142"
+              ],
+              "version": "37",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies ( 14.1 )]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies ( 14.2 )]."
+              ]
+            },
+            {
+              "effective_time": "20260625",
+              "id": "55139006-65c9-ea37-e063-6394a90a8273",
+              "openfda": {
+                "application_number": [
+                  "ANDA076143"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "St. Mary's Medical Park Pharmacy"
+                ],
+                "product_ndc": [
+                  "60760-781"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993687"
+                ],
+                "spl_id": [
+                  "55139006-65c9-ea37-e063-6394a90a8273"
+                ],
+                "spl_set_id": [
+                  "362504fd-2f0a-c097-e063-6394a90ac0fc"
+                ],
+                "package_ndc": [
+                  "60760-781-30"
+                ],
+                "original_packager_product_ndc": [
+                  "60505-0157"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "362504fd-2f0a-c097-e063-6394a90ac0fc",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride Bupropion Hydrochloride SILICON DIOXIDE CROSPOVIDONE (120 .MU.M) D&C RED NO. 7 FUMARIC ACID HYDROXYPROPYL CELLULOSE (1600000 WAMW) HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHYLCELLULOSE (100 MPA.S) POLYETHYLENE GLYCOL 8000 TITANIUM DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION APO;BUP;100"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion hydrochloride tablets in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )]. Bupropion hydrochloride tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260624",
+              "id": "55052886-2e59-0b6c-e063-6394a90a36dd",
+              "openfda": {
+                "application_number": [
+                  "ANDA079095"
+                ],
+                "brand_name": [
+                  "BuPROPion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "American Health Packaging"
+                ],
+                "product_ndc": [
+                  "68084-697",
+                  "68084-708"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503",
+                  "993518"
+                ],
+                "spl_id": [
+                  "55052886-2e59-0b6c-e063-6394a90a36dd"
+                ],
+                "spl_set_id": [
+                  "1af890f7-1db8-4dd2-bf66-2b1e0c93a3d8"
+                ],
+                "package_ndc": [
+                  "68084-697-11",
+                  "68084-697-01",
+                  "68084-708-95",
+                  "68084-708-25"
+                ],
+                "original_packager_product_ndc": [
+                  "0591-3540",
+                  "0591-3541"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "1af890f7-1db8-4dd2-bf66-2b1e0c93a3d8",
+              "spl_product_data_elements": [
+                "BuPROPion Hydrochloride bupropion hydrochloride MICROCRYSTALLINE CELLULOSE SILICON DIOXIDE STEARIC ACID MAGNESIUM STEARATE LACTOSE MONOHYDRATE TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED BUPROPION HYDROCHLORIDE BUPROPION HYDROXYPROPYL CELLULOSE (1600000 WAMW) off-white WPI;858 BuPROPion Hydrochloride bupropion hydrochloride HYDROXYPROPYL CELLULOSE (1600000 WAMW) MICROCRYSTALLINE CELLULOSE SILICON DIOXIDE STEARIC ACID MAGNESIUM STEARATE LACTOSE MONOHYDRATE TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED BUPROPION HYDROCHLORIDE BUPROPION off-white WPI;839"
+              ],
+              "version": "12",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM ) . The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies (14) ]. The efficacy of bupropion in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies (14) ]. Bupropion hydrochloride extended-release tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260624",
+              "id": "55020cef-5efb-78af-e063-6394a90a7730",
+              "openfda": {
+                "application_number": [
+                  "ANDA076143"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "American Health Packaging"
+                ],
+                "product_ndc": [
+                  "60687-340",
+                  "60687-351"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993687",
+                  "993691"
+                ],
+                "spl_id": [
+                  "55020cef-5efb-78af-e063-6394a90a7730"
+                ],
+                "spl_set_id": [
+                  "88c980c8-aaa8-4378-9ac2-24d588640caa"
+                ],
+                "package_ndc": [
+                  "60687-340-11",
+                  "60687-340-01",
+                  "60687-351-11",
+                  "60687-351-01"
+                ],
+                "original_packager_product_ndc": [
+                  "68001-308",
+                  "68001-309"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "88c980c8-aaa8-4378-9ac2-24d588640caa",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride Bupropion Hydrochloride SILICON DIOXIDE CROSPOVIDONE (120 .MU.M) FD&C YELLOW NO. 6 FUMARIC ACID HYDROXYPROPYL CELLULOSE (1600000 WAMW) HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHYLCELLULOSE (100 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION APO;BU;75 Bupropion Hydrochloride Bupropion Hydrochloride CROSPOVIDONE (120 .MU.M) D&C RED NO. 7 FUMARIC ACID HYDROXYPROPYL CELLULOSE (1600000 WAMW) HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHYLCELLULOSE (100 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE SILICON DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION APO;BUP;100"
+              ],
+              "version": "10",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion hydrochloride tablets in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [ see Clinical Studies (14) ]. Bupropion hydrochloride tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260622",
+              "id": "54d84ce4-7fd5-7baf-e063-6294a90acd3e",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-3787"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503"
+                ],
+                "spl_id": [
+                  "54d84ce4-7fd5-7baf-e063-6294a90acd3e"
+                ],
+                "spl_set_id": [
+                  "c76f2f9f-3999-4bdd-8ec3-e0066318d378"
+                ],
+                "package_ndc": [
+                  "70518-3787-0",
+                  "70518-3787-1"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-174"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "c76f2f9f-3999-4bdd-8ec3-e0066318d378",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE FD&C BLUE NO. 1 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION SG;174 biconvex"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260619",
+              "id": "549ef654-60b6-05bb-e063-6294a90a22b8",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Northwind Health Company, LLC"
+                ],
+                "product_ndc": [
+                  "82868-019"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993518"
+                ],
+                "spl_id": [
+                  "549ef654-60b6-05bb-e063-6294a90a22b8"
+                ],
+                "spl_set_id": [
+                  "0865f8cf-1d7f-0e67-e063-6294a90a2f4d"
+                ],
+                "package_ndc": [
+                  "82868-019-90",
+                  "82868-019-96",
+                  "82868-019-60",
+                  "82868-019-30"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-175"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "0865f8cf-1d7f-0e67-e063-6294a90a2f4d",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride TITANIUM DIOXIDE FD&C BLUE NO. 2 FD&C RED NO. 40 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 BUPROPION HYDROCHLORIDE BUPROPION SG;175 biconvex"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260612",
+              "id": "5410649a-9081-bc25-e063-6394a90a7025",
+              "openfda": {
+                "application_number": [
+                  "ANDA210015"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride XL"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "REMEDYREPACK INC."
+                ],
+                "product_ndc": [
+                  "70518-4014"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "5410649a-9081-bc25-e063-6394a90a7025"
+                ],
+                "spl_set_id": [
+                  "02275c51-6b3e-434a-bdb5-99135e73f1a4"
+                ],
+                "package_ndc": [
+                  "70518-4014-0",
+                  "70518-4014-1"
+                ],
+                "original_packager_product_ndc": [
+                  "42806-416"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "02275c51-6b3e-434a-bdb5-99135e73f1a4",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride XL bupropion hydrochloride ETHYLCELLULOSE, UNSPECIFIED METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A POLYVINYL ALCOHOL POLYETHYLENE GLYCOL 1450 POLYETHYLENE GLYCOL 3350 POVIDONE SILICON DIOXIDE TRIETHYL CITRATE TITANIUM DIOXIDE TALC LECITHIN, SOYBEAN SHELLAC FERROSOFERRIC OXIDE CYSTEINE HYDROCHLORIDE MAGNESIUM STEARATE BUPROPION HYDROCHLORIDE BUPROPION white to pale yellow YH;101"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: \u2022 treatment of major depressive disorder (MDD) ( 1.1 ) \u2022 prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [ see Clinical Studies (14.1) ] . 1.2 Seasonal Affective Disorde (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260611",
+              "id": "2f585b80-562d-4ca7-ac1f-85a87579a6ef",
+              "openfda": {
+                "application_number": [
+                  "ANDA216800"
+                ],
+                "brand_name": [
+                  "Bupropion hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2496"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503"
+                ],
+                "spl_id": [
+                  "2f585b80-562d-4ca7-ac1f-85a87579a6ef"
+                ],
+                "spl_set_id": [
+                  "350336bf-57b1-4d2f-bf25-956bb6023c07"
+                ],
+                "package_ndc": [
+                  "71335-2496-1",
+                  "71335-2496-2",
+                  "71335-2496-3",
+                  "71335-2496-4",
+                  "71335-2496-5",
+                  "71335-2496-6"
+                ],
+                "original_packager_product_ndc": [
+                  "31722-066"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "350336bf-57b1-4d2f-bf25-956bb6023c07",
+              "spl_product_data_elements": [
+                "Bupropion hydrochloride Bupropion hydrochloride SILICON DIOXIDE HYDROCHLORIC ACID MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 8000 POLYSORBATE 80 SODIUM STEARYL FUMARATE TITANIUM DIOXIDE HYPROMELLOSE 2910 (50 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) HYPROMELLOSE 2910 (6 MPA.S) FD&C RED NO. 40 BUPROPION HYDROCHLORIDE BUPROPION Round biconvex bevel edged V148 bupropionhclstructure bupropionhcllogo bupropionhcllogo"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies (14)] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies (14) ]. Bupropion hydrochloride extended-release tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260611",
+              "id": "6c94f0d8-1b25-4963-9368-2a632fa8348c",
+              "openfda": {
+                "application_number": [
+                  "ANDA210497"
+                ],
+                "brand_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-1214"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "6c94f0d8-1b25-4963-9368-2a632fa8348c"
+                ],
+                "spl_set_id": [
+                  "82bcdd72-9146-4c8d-a8aa-f92015864605"
+                ],
+                "package_ndc": [
+                  "71335-1214-1",
+                  "71335-1214-2",
+                  "71335-1214-3",
+                  "71335-1214-4",
+                  "71335-1214-5",
+                  "71335-1214-6"
+                ],
+                "original_packager_product_ndc": [
+                  "16729-444"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "82bcdd72-9146-4c8d-a8aa-f92015864605",
+              "spl_product_data_elements": [
+                "BUPROPION HYDROCHLORIDE BUPROPION HYDROCHLORIDE POVIDONE K90 CYSTEINE HYDROCHLORIDE SILICON DIOXIDE GLYCERYL DIBEHENATE MAGNESIUM STEARATE ETHYLCELLULOSE, UNSPECIFIED POLYETHYLENE GLYCOL 1450 HYDRATED SILICA TRIETHYL CITRATE METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL BUPROPION HYDROCHLORIDE BUPROPION creamy-white to pale yellow GS2 Wellbutrin Chemical Structure"
+              ],
+              "version": "104",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260610",
+              "id": "ad9bfc16-be7f-4476-be28-8e7f2f4f3f73",
+              "openfda": {
+                "application_number": [
+                  "ANDA216800"
+                ],
+                "brand_name": [
+                  "Bupropion hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2457"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993518"
+                ],
+                "spl_id": [
+                  "ad9bfc16-be7f-4476-be28-8e7f2f4f3f73"
+                ],
+                "spl_set_id": [
+                  "4c9a5dc3-bebe-431a-b550-ce46c6c6b01e"
+                ],
+                "package_ndc": [
+                  "71335-2457-9",
+                  "71335-2457-1",
+                  "71335-2457-2",
+                  "71335-2457-3",
+                  "71335-2457-4",
+                  "71335-2457-5",
+                  "71335-2457-6",
+                  "71335-2457-7",
+                  "71335-2457-8"
+                ],
+                "original_packager_product_ndc": [
+                  "31722-067"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "4c9a5dc3-bebe-431a-b550-ce46c6c6b01e",
+              "spl_product_data_elements": [
+                "Bupropion hydrochloride Bupropion hydrochloride SILICON DIOXIDE HYDROCHLORIC ACID MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 8000 POLYSORBATE 80 SODIUM STEARYL FUMARATE TITANIUM DIOXIDE HYPROMELLOSE 2910 (50 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) HYPROMELLOSE 2910 (6 MPA.S) FD&C BLUE NO. 1 D&C YELLOW NO. 10 ALUMINUM LAKE BUPROPION HYDROCHLORIDE BUPROPION Round biconvex bevel edged V149 bupropionhclstructure bupropionhcllogo bupropionhcllogo"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies (14)] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies (14) ]. Bupropion hydrochloride extended-release tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260610",
+              "id": "575bd8c5-3558-46c6-9fe9-8ea30c5316ca",
+              "openfda": {
+                "application_number": [
+                  "ANDA216800"
+                ],
+                "brand_name": [
+                  "Bupropion hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2400"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993536"
+                ],
+                "spl_id": [
+                  "575bd8c5-3558-46c6-9fe9-8ea30c5316ca"
+                ],
+                "spl_set_id": [
+                  "5c111cf0-0199-4a4d-8138-81579af4c14d"
+                ],
+                "package_ndc": [
+                  "71335-2400-1",
+                  "71335-2400-2",
+                  "71335-2400-3",
+                  "71335-2400-4",
+                  "71335-2400-5",
+                  "71335-2400-6"
+                ],
+                "original_packager_product_ndc": [
+                  "31722-068"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "5c111cf0-0199-4a4d-8138-81579af4c14d",
+              "spl_product_data_elements": [
+                "Bupropion hydrochloride Bupropion hydrochloride SILICON DIOXIDE HYDROCHLORIC ACID MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE D&C YELLOW NO. 10 ALUMINUM LAKE POLYSORBATE 80 SODIUM STEARYL FUMARATE TITANIUM DIOXIDE HYPROMELLOSE 2910 (50 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL 8000 BUPROPION HYDROCHLORIDE BUPROPION V150 Round biconvex bevel edged bupropionhclstructure bupropionhcllogo bupropionhcllogo"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies (14)] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies (14) ]. Bupropion hydrochloride extended-release tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260610",
+              "id": "233593e1-c277-44ca-9caf-97331accf105",
+              "openfda": {
+                "application_number": [
+                  "ANDA207479"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride (XL)"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2312"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "233593e1-c277-44ca-9caf-97331accf105"
+                ],
+                "spl_set_id": [
+                  "8499470a-8d01-4348-b67b-8f49728031cb"
+                ],
+                "package_ndc": [
+                  "71335-2312-1",
+                  "71335-2312-2",
+                  "71335-2312-3",
+                  "71335-2312-4",
+                  "71335-2312-5",
+                  "71335-2312-6"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-145"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "8499470a-8d01-4348-b67b-8f49728031cb",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride (XL) bupropion hydrochloride SILICON DIOXIDE COPOVIDONE K25-31 HYDROCHLORIC ACID HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POLYVINYL ALCOHOL, UNSPECIFIED TALC TRIETHYL CITRATE BUPROPION HYDROCHLORIDE BUPROPION pale yellow 145 modified capsule shape, biconvex bupropion hydrochloride chemical structure"
+              ],
+              "version": "103",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260610",
+              "id": "12d8178a-effc-4b53-b907-c909c80faab8",
+              "openfda": {
+                "application_number": [
+                  "ANDA210015"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride XL"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2378"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541"
+                ],
+                "spl_id": [
+                  "12d8178a-effc-4b53-b907-c909c80faab8"
+                ],
+                "spl_set_id": [
+                  "eb25adb1-9841-42ce-aa22-718fb0fba5dd"
+                ],
+                "package_ndc": [
+                  "71335-2378-1",
+                  "71335-2378-2",
+                  "71335-2378-3",
+                  "71335-2378-4",
+                  "71335-2378-5"
+                ],
+                "original_packager_product_ndc": [
+                  "42806-414"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "eb25adb1-9841-42ce-aa22-718fb0fba5dd",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride XL bupropion hydrochloride ETHYLCELLULOSE, UNSPECIFIED METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL 1450 POLYETHYLENE GLYCOL 3350 POVIDONE, UNSPECIFIED SILICON DIOXIDE TRIETHYL CITRATE TITANIUM DIOXIDE TALC LECITHIN, SOYBEAN FERROSOFERRIC OXIDE SHELLAC CYSTEINE HYDROCHLORIDE MAGNESIUM STEARATE PROPYLENE GLYCOL BUPROPION HYDROCHLORIDE BUPROPION white to pale yellow YH;102 bupropion-structure"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: \u2022 treatment of major depressive disorder (MDD) ( 1.1 ) \u2022 prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [ see Clinical Studies (14.1) ] . 1.2 Seasonal Affective Disorde (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260608",
+              "id": "53c449a7-09df-89b6-e063-6394a90ad459",
+              "openfda": {
+                "application_number": [
+                  "ANDA206975"
+                ],
+                "brand_name": [
+                  "bupropion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "PD-Rx Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "43063-994"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993687"
+                ],
+                "spl_id": [
+                  "53c449a7-09df-89b6-e063-6394a90ad459"
+                ],
+                "spl_set_id": [
+                  "434aacf8-87f1-44fc-a66b-92ae0022de0e"
+                ],
+                "package_ndc": [
+                  "43063-994-30"
+                ],
+                "original_packager_product_ndc": [
+                  "23155-192"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "434aacf8-87f1-44fc-a66b-92ae0022de0e",
+              "spl_product_data_elements": [
+                "bupropion Hydrochloride bupropion Hydrochloride CELLULOSE, MICROCRYSTALLINE HYDROXYPROPYL CELLULOSE (1600000 WAMW) STARCH, CORN POTASSIUM CHLORIDE HYPROMELLOSES STEARIC ACID POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE TRIACETIN FD&C RED NO. 40 ALUMINUM LAKE BUPROPION HYDROCHLORIDE BUPROPION 192"
+              ],
+              "version": "19",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 ) Bupropion hydrochloride tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion hydrochloride tablets in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14) ]."
+              ]
+            },
+            {
+              "effective_time": "20260608",
+              "id": "53c20efd-0b10-4cf8-e063-6294a90aed0f",
+              "openfda": {
+                "application_number": [
+                  "ANDA215568"
+                ],
+                "brand_name": [
+                  "Bupropion hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Unit Dose Solutions, Inc."
+                ],
+                "product_ndc": [
+                  "87441-014"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "53c20efd-0b10-4cf8-e063-6294a90aed0f"
+                ],
+                "spl_set_id": [
+                  "53c192ca-ac51-cb87-e063-6394a90a6c08"
+                ],
+                "package_ndc": [
+                  "87441-014-01"
+                ],
+                "original_packager_product_ndc": [
+                  "68001-614"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "53c192ca-ac51-cb87-e063-6394a90a6c08",
+              "spl_product_data_elements": [
+                "Bupropion hydrochloride Bupropion hydrochloride POVIDONE K90 TRIETHYL CITRATE ALCOHOL ETHYLCELLULOSE (100 MPA.S) FERROSOFERRIC OXIDE GLYCERYL DIBEHENATE HYPROMELLOSES ISOPROPYL ALCOHOL METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER POLYETHYLENE GLYCOL 1450 POLYVINYL ALCOHOL POVIDONE K30 PROPYLENE GLYCOL SILICON DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION creamy-white to pale yellow G;785"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies ( 14.1 )]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies ( 14.2 ) ]."
+              ]
+            },
+            {
+              "effective_time": "20260608",
+              "id": "8dcb5650-9350-4637-8b8b-83e6f3e8e42a",
+              "openfda": {
+                "application_number": [
+                  "ANDA202304"
+                ],
+                "brand_name": [
+                  "bupropion hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Major Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "0904-7099",
+                  "0904-7465"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503",
+                  "993518"
+                ],
+                "spl_id": [
+                  "8dcb5650-9350-4637-8b8b-83e6f3e8e42a"
+                ],
+                "spl_set_id": [
+                  "67b6bcf8-0e7c-4e74-ad72-54f1bd6e65ad"
+                ],
+                "package_ndc": [
+                  "0904-7099-61",
+                  "0904-7465-61"
+                ],
+                "original_packager_product_ndc": [
+                  "43547-288",
+                  "43547-289"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "67b6bcf8-0e7c-4e74-ad72-54f1bd6e65ad",
+              "spl_product_data_elements": [
+                "bupropion hydrochloride SR Bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE TALC TITANIUM DIOXIDE FD&C BLUE NO. 2 ALUMINUM LAKE INDIGOTINDISULFONATE SODIUM S;522 bupropion hydrochloride SR bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE TALC TITANIUM DIOXIDE FD&C BLUE NO. 2 ALUMINUM LAKE INDIGOTINDISULFONATE SODIUM FD&C RED NO. 40 ALUMINUM LAKE S;525"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release (SR) tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies (14) ] . The efficacy of bupropion hydrochloride extended-release (SR) tablets in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies (14) ] . Bupropion hydrochloride extended-release (SR) tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260603",
+              "id": "6127b24e-261c-4b64-8423-ebe583676abe",
+              "openfda": {
+                "application_number": [
+                  "ANDA218567"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride (SR)"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Macleods Pharmaceuticals Limited"
+                ],
+                "product_ndc": [
+                  "33342-526",
+                  "33342-527",
+                  "33342-528"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503",
+                  "993518",
+                  "993536"
+                ],
+                "spl_id": [
+                  "6127b24e-261c-4b64-8423-ebe583676abe"
+                ],
+                "spl_set_id": [
+                  "6127b24e-261c-4b64-8423-ebe583676abe"
+                ],
+                "package_ndc": [
+                  "33342-526-09",
+                  "33342-526-11",
+                  "33342-526-15",
+                  "33342-527-10",
+                  "33342-527-11",
+                  "33342-527-15",
+                  "33342-528-09",
+                  "33342-528-11"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0333342526151",
+                  "0333342527158",
+                  "0333342528094",
+                  "0333342527103",
+                  "0333342526090",
+                  "0333342527110",
+                  "0333342528117",
+                  "0333342526113"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "6127b24e-261c-4b64-8423-ebe583676abe",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride (SR) Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CELLULOSE, MICROCRYSTALLINE HYPROMELLOSE 2910 (4000 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) MAGNESIUM STEARATE TITANIUM DIOXIDE FD&C BLUE NO. 1 CYSTEINE HYDROCHLORIDE POLYVINYL ALCOHOL TALC ETHYLCELLULOSE, UNSPECIFIED Circular T45 Bupropion Hydrochloride (SR) Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CELLULOSE, MICROCRYSTALLINE HYPROMELLOSE 2910 (4000 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) MAGNESIUM STEARATE TITANIUM DIOXIDE FD&C BLUE NO. 2 CYSTEINE HYDROCHLORIDE POLYVINYL ALCOHOL TALC FD&C RED NO. 40 ETHYLCELLULOSE, UNSPECIFIED Circular T46 Bupropion Hydrochloride (SR) Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CELLULOSE, MICROCRYSTALLINE HYPROMELLOSE 2910 (4000 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) MAGNESIUM STEARATE TITANIUM DIOXIDE FD&C RED NO. 40 CYSTEINE HYDROCHLORIDE POLYVINYL ALCOHOL TALC ETHYLCELLULOSE, UNSPECIFIED Light Pink Circular T47"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4- week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )]. The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )]. Bupropion hydrochloride extended-release tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260601",
+              "id": "361893cf-be64-4b2c-a70e-e3ba68e69309",
+              "openfda": {
+                "application_number": [
+                  "NDA022108"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrobromide"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROBROMIDE"
+                ],
+                "manufacturer_name": [
+                  "Oceanside Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "68682-580",
+                  "68682-581",
+                  "68682-582"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROBROMIDE"
+                ],
+                "rxcui": [
+                  "993550",
+                  "993567",
+                  "993681"
+                ],
+                "spl_id": [
+                  "361893cf-be64-4b2c-a70e-e3ba68e69309"
+                ],
+                "spl_set_id": [
+                  "3ec04240-baef-44d7-8d73-a181171eec43"
+                ],
+                "package_ndc": [
+                  "68682-580-30",
+                  "68682-581-30",
+                  "68682-582-30"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "E70G3G5863"
+                ]
+              },
+              "set_id": "3ec04240-baef-44d7-8d73-a181171eec43",
+              "spl_product_data_elements": [
+                "Bupropion Hydrobromide Bupropion Hydrobromide GLYCERYL DIBEHENATE DIBUTYL SEBACATE CARNAUBA WAX ETHYLCELLULOSE, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED CROSPOVIDONE, UNSPECIFIED BUPROPION HYDROBROMIDE BUPROPION white to off-white BR;174 Bupropion Hydrobromide Bupropion Hydrobromide GLYCERYL DIBEHENATE DIBUTYL SEBACATE CARNAUBA WAX ETHYLCELLULOSE, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED CROSPOVIDONE, UNSPECIFIED BUPROPION HYDROBROMIDE BUPROPION white to off-white BR;348 Bupropion Hydrobromide Bupropion Hydrobromide GLYCERYL DIBEHENATE DIBUTYL SEBACATE ETHYLCELLULOSE, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED CROSPOVIDONE, UNSPECIFIED BUPROPION HYDROBROMIDE BUPROPION white to off-white BR;522"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion Hydrobromide Extended-Release Tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD) and seasonal affective disorder (SAD). Periodically reevaluate long-term usefulness for the individual patient. ( 1 ) 1.1 Major Depressive Disorder Bupropion Hydrobromide Extended-Release Tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder Bupropion Hydrobromide Extended-Release Tablets are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260528",
+              "id": "94959d3f-e8ae-437a-8c68-0ee726574ee3",
+              "openfda": {
+                "application_number": [
+                  "ANDA207479"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride (XL)"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-1526"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541"
+                ],
+                "spl_id": [
+                  "94959d3f-e8ae-437a-8c68-0ee726574ee3"
+                ],
+                "spl_set_id": [
+                  "cefaaa17-f79a-4ba6-8f97-a59f60e07b75"
+                ],
+                "package_ndc": [
+                  "72162-1526-3",
+                  "72162-1526-5"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-144"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "cefaaa17-f79a-4ba6-8f97-a59f60e07b75",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride (XL) bupropion hydrochloride SILICON DIOXIDE COPOVIDONE K25-31 HYDROCHLORIC ACID HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POLYVINYL ALCOHOL, UNSPECIFIED TALC TRIETHYL CITRATE BUPROPION HYDROCHLORIDE BUPROPION pale yellow 144 biconvex bupropion hydrochloride chemical structure"
+              ],
+              "version": "105",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260526",
+              "id": "52ba2f12-8363-cea1-e063-6394a90a5ae6",
+              "openfda": {
+                "application_number": [
+                  "ANDA079095"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "PD-Rx Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "43063-913"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993518"
+                ],
+                "spl_id": [
+                  "52ba2f12-8363-cea1-e063-6394a90a5ae6"
+                ],
+                "spl_set_id": [
+                  "f58ce435-b124-4519-98d8-de2d00f61b01"
+                ],
+                "package_ndc": [
+                  "43063-913-30"
+                ],
+                "original_packager_product_ndc": [
+                  "0591-3541"
+                ],
+                "upc": [
+                  "0343063913307"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "f58ce435-b124-4519-98d8-de2d00f61b01",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride HYDROXYPROPYL CELLULOSE (1600000 WAMW) MICROCRYSTALLINE CELLULOSE SILICON DIOXIDE STEARIC ACID MAGNESIUM STEARATE LACTOSE MONOHYDRATE TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED BUPROPION HYDROCHLORIDE BUPROPION white to off-white WPI;839"
+              ],
+              "version": "59",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM ) . The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . Bupropion hydrochloride extended-release tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260522",
+              "id": "5ebb33d8-62a9-496a-8205-40b77db9538f",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-1984"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993536"
+                ],
+                "spl_id": [
+                  "5ebb33d8-62a9-496a-8205-40b77db9538f"
+                ],
+                "spl_set_id": [
+                  "6701af43-bf7d-45c4-a331-a18d16bd68f7"
+                ],
+                "package_ndc": [
+                  "71335-1984-1",
+                  "71335-1984-2",
+                  "71335-1984-3",
+                  "71335-1984-4",
+                  "71335-1984-5",
+                  "71335-1984-6"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-176"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "6701af43-bf7d-45c4-a331-a18d16bd68f7",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE FD&C RED NO. 40 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION SG;176 biconvex Chemical Structure"
+              ],
+              "version": "105",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) is indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260515",
+              "id": "6e0637b4-c749-42c9-83c2-259d306d173c",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-1866"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503"
+                ],
+                "spl_id": [
+                  "6e0637b4-c749-42c9-83c2-259d306d173c"
+                ],
+                "spl_set_id": [
+                  "21be6b3b-add3-43e7-af93-30350aefc89e"
+                ],
+                "package_ndc": [
+                  "71335-1866-1",
+                  "71335-1866-2",
+                  "71335-1866-3",
+                  "71335-1866-4",
+                  "71335-1866-5",
+                  "71335-1866-6"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-174"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "21be6b3b-add3-43e7-af93-30350aefc89e",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE FD&C BLUE NO. 1 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION SG;174 biconvex Chemical Structure"
+              ],
+              "version": "105",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) is indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260514",
+              "id": "9b7aad7e-214e-42a2-a5e8-f839b063282d",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-1702"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993518"
+                ],
+                "spl_id": [
+                  "9b7aad7e-214e-42a2-a5e8-f839b063282d"
+                ],
+                "spl_set_id": [
+                  "a72db723-df4b-4bf4-9bdc-05ae82058696"
+                ],
+                "package_ndc": [
+                  "71335-1702-1",
+                  "71335-1702-2",
+                  "71335-1702-3",
+                  "71335-1702-4",
+                  "71335-1702-5",
+                  "71335-1702-6",
+                  "71335-1702-7",
+                  "71335-1702-8",
+                  "71335-1702-9"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-175"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "a72db723-df4b-4bf4-9bdc-05ae82058696",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride TITANIUM DIOXIDE FD&C BLUE NO. 2 FD&C RED NO. 40 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 SG;175 biconvex Chemical Structure"
+              ],
+              "version": "108",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) is indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260506",
+              "id": "512b04bd-05a3-d993-e063-6394a90aa993",
+              "openfda": {
+                "application_number": [
+                  "ANDA090693"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride XL"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Coupler LLC"
+                ],
+                "product_ndc": [
+                  "67046-0699"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541"
+                ],
+                "spl_id": [
+                  "512b04bd-05a3-d993-e063-6394a90aa993"
+                ],
+                "spl_set_id": [
+                  "512b0ed3-db7d-b273-e063-6394a90a25cc"
+                ],
+                "package_ndc": [
+                  "67046-0699-3"
+                ],
+                "original_packager_product_ndc": [
+                  "68180-319"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "512b0ed3-db7d-b273-e063-6394a90a25cc",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride XL Bupropion Hydrochloride AMMONIA CYSTEINE HYDROCHLORIDE DIBUTYL SEBACATE ETHYLCELLULOSES FERROSOFERRIC OXIDE GLYCERYL BEHENATE/EICOSADIOATE HYDROXYPROPYL CELLULOSE, LOW SUBSTITUTED METHACRYLIC ACID-ETHYL ACRYLATE COPOLYMER (1:1) TYPE A POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE PROPYLENE GLYCOL SHELLAC SILICA DIMETHYL SILYLATE SILICON DIOXIDE TRIETHYL CITRATE BUPROPION HYDROCHLORIDE BUPROPION off-white to pale yellow L015"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablet (XL) is an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see CLINICAL STUDIES ( 14.1 )]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see CLINICAL STUDIES ( 14.2 )]."
+              ]
+            },
+            {
+              "effective_time": "20260430",
+              "id": "6aa98609-238e-480b-bbc8-879b379edd24",
+              "openfda": {
+                "application_number": [
+                  "ANDA211020"
+                ],
+                "brand_name": [
+                  "bupropion hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Rising Pharma Holdings, Inc."
+                ],
+                "product_ndc": [
+                  "16571-862",
+                  "16571-863"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541",
+                  "993557"
+                ],
+                "spl_id": [
+                  "6aa98609-238e-480b-bbc8-879b379edd24"
+                ],
+                "spl_set_id": [
+                  "e4f4d3fa-ddf6-4125-8486-8157efc095c1"
+                ],
+                "package_ndc": [
+                  "16571-862-03",
+                  "16571-862-09",
+                  "16571-862-50",
+                  "16571-862-10",
+                  "16571-862-12",
+                  "16571-863-03",
+                  "16571-863-09",
+                  "16571-863-50",
+                  "16571-863-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0316571862030"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "e4f4d3fa-ddf6-4125-8486-8157efc095c1",
+              "spl_product_data_elements": [
+                "bupropion hydrochloride bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION ETHYLCELLULOSE (100 MPA.S) GLYCERYL DIBEHENATE HYDROCHLORIC ACID MAGNESIUM STEARATE METHYLENE CHLORIDE POLYETHYLENE GLYCOL 1450 POVIDONE K90 SILICON DIOXIDE TRIETHYL CITRATE HYPROMELLOSE, UNSPECIFIED TRIACETIN TALC SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL AMMONIA METHACRYLIC ACID-ETHYL ACRYLATE COPOLYMER (1:1) TYPE A TITANIUM DIOXIDE FERRIC OXIDE RED biconvex coated 188 bupropion hydrochloride bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION ETHYLCELLULOSE (100 MPA.S) GLYCERYL DIBEHENATE HYDROCHLORIC ACID MAGNESIUM STEARATE METHYLENE CHLORIDE POLYETHYLENE GLYCOL 1450 POVIDONE K90 SILICON DIOXIDE TRIETHYL CITRATE HYPROMELLOSE, UNSPECIFIED TRIACETIN TALC SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL AMMONIA METHACRYLIC ACID-ETHYL ACRYLATE COPOLYMER (1:1) TYPE A TITANIUM DIOXIDE FERRIC OXIDE RED biconvex coated 189"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies ( 14.1 )] . 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies ( 14.2 )]."
+              ]
+            },
+            {
+              "effective_time": "20260427",
+              "id": "50711d02-b548-fde6-e063-6394a90a371c",
+              "openfda": {
+                "application_number": [
+                  "ANDA206975"
+                ],
+                "brand_name": [
+                  "bupropion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Coupler LLC"
+                ],
+                "product_ndc": [
+                  "67046-1672"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993687"
+                ],
+                "spl_id": [
+                  "50711d02-b548-fde6-e063-6394a90a371c"
+                ],
+                "spl_set_id": [
+                  "507112bd-a082-e85a-e063-6294a90ab2ac"
+                ],
+                "package_ndc": [
+                  "67046-1672-3"
+                ],
+                "original_packager_product_ndc": [
+                  "23155-192"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "507112bd-a082-e85a-e063-6294a90ab2ac",
+              "spl_product_data_elements": [
+                "bupropion Hydrochloride bupropion Hydrochloride CELLULOSE, MICROCRYSTALLINE HYDROXYPROPYL CELLULOSE (1600000 WAMW) STARCH, CORN POTASSIUM CHLORIDE HYPROMELLOSES STEARIC ACID POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE TRIACETIN FD&C RED NO. 40 ALUMINUM LAKE BUPROPION HYDROCHLORIDE BUPROPION 192"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 ) Bupropion hydrochloride tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion hydrochloride tablets in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14) ]."
+              ]
+            },
+            {
+              "effective_time": "20260424",
+              "id": "50384619-607a-5db0-e063-6294a90ae205",
+              "openfda": {
+                "application_number": [
+                  "ANDA076143"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Coupler LLC"
+                ],
+                "product_ndc": [
+                  "67046-0872"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993691"
+                ],
+                "spl_id": [
+                  "50384619-607a-5db0-e063-6294a90ae205"
+                ],
+                "spl_set_id": [
+                  "5038440c-1f32-715a-e063-6294a90a889d"
+                ],
+                "package_ndc": [
+                  "67046-0872-3"
+                ],
+                "original_packager_product_ndc": [
+                  "68001-308"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "5038440c-1f32-715a-e063-6294a90a889d",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride Bupropion Hydrochloride CROSPOVIDONE (15 MPA.S AT 5%) FD&C YELLOW NO. 6 FUMARIC ACID HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHYLCELLULOSE (100 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE HYDROXYPROPYL CELLULOSE (1600000 WAMW) SILICON DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION APO;BU;75"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion hydrochloride tablets in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )]. Bupropion hydrochloride tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260424",
+              "id": "41c75db0-5079-451b-8d9d-3bc64dcd7f0c",
+              "openfda": {
+                "application_number": [
+                  "ANDA076143"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Cardinal Health 107, LLC"
+                ],
+                "product_ndc": [
+                  "55154-8180"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993691"
+                ],
+                "spl_id": [
+                  "41c75db0-5079-451b-8d9d-3bc64dcd7f0c"
+                ],
+                "spl_set_id": [
+                  "64934ca2-5655-45a2-9016-ad65b5abf5d3"
+                ],
+                "package_ndc": [
+                  "55154-8180-0"
+                ],
+                "original_packager_product_ndc": [
+                  "60687-340"
+                ],
+                "upc": [
+                  "0055154818001"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "64934ca2-5655-45a2-9016-ad65b5abf5d3",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION SILICON DIOXIDE CROSPOVIDONE (120 .MU.M) FD&C YELLOW NO. 6 ALUMINUM LAKE FUMARIC ACID HYDROXYPROPYL CELLULOSE (1600000 WAMW) HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHYLCELLULOSE (100 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE APO;BU;75"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion hydrochloride tablets in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [ see Clinical Studies (14) ]. Bupropion hydrochloride tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260422",
+              "id": "500b524c-53eb-26fe-e063-6394a90a8da7",
+              "openfda": {
+                "application_number": [
+                  "ANDA217898"
+                ],
+                "brand_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Camber Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "31722-487",
+                  "31722-488"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541",
+                  "993557"
+                ],
+                "spl_id": [
+                  "500b524c-53eb-26fe-e063-6394a90a8da7"
+                ],
+                "spl_set_id": [
+                  "c71f18b7-36a3-4489-96b4-e8fbec4f73a1"
+                ],
+                "package_ndc": [
+                  "31722-487-30",
+                  "31722-487-90",
+                  "31722-487-05",
+                  "31722-488-30",
+                  "31722-488-90",
+                  "31722-488-05"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0331722488303"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "c71f18b7-36a3-4489-96b4-e8fbec4f73a1",
+              "spl_product_data_elements": [
+                "BUPROPION HYDROCHLORIDE BUPROPION HYDROCHLORIDE ETHYLCELLULOSE (100 MPA.S) GLYCERYL DIBEHENATE HYPROMELLOSE 2910 (6 MPA.S) METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER MICROCRYSTALLINE CELLULOSE 102 POLYETHYLENE GLYCOL 1450 POVIDONE K90 TITANIUM DIOXIDE TRIETHYL CITRATE SILICON DIOXIDE SODIUM STEARYL FUMARATE SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL AMMONIA FD&C BLUE NO. 2 POLYETHYLENE GLYCOL 6000 BUPROPION HYDROCHLORIDE BUPROPION bevel edged biconvex V171 BUPROPION HYDROCHLORIDE BUPROPION HYDROCHLORIDE ETHYLCELLULOSE (100 MPA.S) GLYCERYL DIBEHENATE HYPROMELLOSE 2910 (6 MPA.S) METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER MICROCRYSTALLINE CELLULOSE 102 POLYETHYLENE GLYCOL 1450 POVIDONE K90 TITANIUM DIOXIDE TRIETHYL CITRATE SILICON DIOXIDE SODIUM STEARYL FUMARATE SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL AMMONIA FERRIC OXIDE RED FERRIC OXIDE YELLOW TALC POLYETHYLENE GLYCOL 8000 BUPROPION HYDROCHLORIDE BUPROPION Peach bevel edged biconvex V172"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: \u2022 treatment of major depressive disorder (MDD) ( 1.1 ) \u2022 prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies ( 14.1 )]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies ( 14.2 )]."
+              ]
+            },
+            {
+              "effective_time": "20260421",
+              "id": "50036e03-a443-a430-e063-6394a90a72c7",
+              "openfda": {
+                "application_number": [
+                  "ANDA211347"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Epic Pharma, LLC"
+                ],
+                "product_ndc": [
+                  "42806-424",
+                  "42806-425",
+                  "42806-426"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503",
+                  "993518",
+                  "993536"
+                ],
+                "spl_id": [
+                  "50036e03-a443-a430-e063-6394a90a72c7"
+                ],
+                "spl_set_id": [
+                  "f8ad76a2-9f75-4660-973d-34402f314e9c"
+                ],
+                "package_ndc": [
+                  "42806-424-60",
+                  "42806-424-01",
+                  "42806-424-05",
+                  "42806-425-60",
+                  "42806-425-01",
+                  "42806-425-52",
+                  "42806-425-05",
+                  "42806-426-60",
+                  "42806-426-01",
+                  "42806-426-05"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0342806426050",
+                  "0342806426012",
+                  "0342806425053",
+                  "0342806425015",
+                  "0342806424056",
+                  "0342806424605",
+                  "0342806426609",
+                  "0342806424018"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "f8ad76a2-9f75-4660-973d-34402f314e9c",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride SILICON DIOXIDE HYDROXYPROPYL CELLULOSE, UNSPECIFIED CYSTEINE HYDROCHLORIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 3350 POLYVINYL ALCOHOL TITANIUM DIOXIDE POVIDONE TALC FD&C BLUE NO. 1 FD&C BLUE NO. 2 BUPROPION HYDROCHLORIDE BUPROPION light blue YH;133 Bupropion Hydrochloride SR bupropion hydrochloride SILICON DIOXIDE HYDROXYPROPYL CELLULOSE, UNSPECIFIED CYSTEINE HYDROCHLORIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 3350 POLYVINYL ALCOHOL TITANIUM DIOXIDE FD&C RED NO. 40 FD&C BLUE NO. 2 TALC POVIDONE BUPROPION HYDROCHLORIDE BUPROPION YH;177 Bupropion Hydrochloride SR bupropion hydrochloride SILICON DIOXIDE HYDROXYPROPYL CELLULOSE, UNSPECIFIED CYSTEINE HYDROCHLORIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 3350 POLYVINYL ALCOHOL TITANIUM DIOXIDE FD&C RED NO. 40 TALC POVIDONE BUPROPION HYDROCHLORIDE BUPROPION YH;132"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion Hydrochloride Extended-Release Tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of Bupropion Hydrochloride Extended-Release Tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . Bupropion Hydrochloride Extended-Release Tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260409",
+              "id": "a59c8fd5-e469-45ac-9a55-a37049894452",
+              "openfda": {
+                "application_number": [
+                  "ANDA207479"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride (XL)"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-8476"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "a59c8fd5-e469-45ac-9a55-a37049894452"
+                ],
+                "spl_set_id": [
+                  "96e78f74-fad0-4ae1-9e68-55e4c6ab2d60"
+                ],
+                "package_ndc": [
+                  "63629-8476-1"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-145"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "96e78f74-fad0-4ae1-9e68-55e4c6ab2d60",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride (XL) bupropion hydrochloride SILICON DIOXIDE COPOVIDONE K25-31 HYDROCHLORIC ACID HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POLYVINYL ALCOHOL, UNSPECIFIED TALC TRIETHYL CITRATE BUPROPION HYDROCHLORIDE BUPROPION pale yellow 145 modified capsule shape, biconvex bupropion hydrochloride chemical structure"
+              ],
+              "version": "105",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260408",
+              "id": "bfffed2f-273f-4f60-bd38-03486c73cfdd",
+              "openfda": {
+                "application_number": [
+                  "ANDA207479"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride (XL)"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-8474"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541"
+                ],
+                "spl_id": [
+                  "bfffed2f-273f-4f60-bd38-03486c73cfdd"
+                ],
+                "spl_set_id": [
+                  "03b1b0a9-0aa2-4039-acce-68ca54abaae4"
+                ],
+                "package_ndc": [
+                  "63629-8474-1"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-144"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "03b1b0a9-0aa2-4039-acce-68ca54abaae4",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride (XL) bupropion hydrochloride SILICON DIOXIDE COPOVIDONE K25-31 HYDROCHLORIC ACID HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POLYVINYL ALCOHOL, UNSPECIFIED TALC TRIETHYL CITRATE BUPROPION HYDROCHLORIDE BUPROPION pale yellow 144 biconvex bupropion hydrochloride chemical structure"
+              ],
+              "version": "104",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260408",
+              "id": "fb604f37-45d9-4fe0-bce9-24bb6a045a14",
+              "openfda": {
+                "application_number": [
+                  "ANDA207479"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride (XL)"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-8475"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "fb604f37-45d9-4fe0-bce9-24bb6a045a14"
+                ],
+                "spl_set_id": [
+                  "a5417808-f767-48fc-9f5d-c1aeee4e57c3"
+                ],
+                "package_ndc": [
+                  "63629-8475-1"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-145"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "a5417808-f767-48fc-9f5d-c1aeee4e57c3",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride (XL) bupropion hydrochloride SILICON DIOXIDE COPOVIDONE K25-31 HYDROCHLORIC ACID HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POLYVINYL ALCOHOL, UNSPECIFIED TALC TRIETHYL CITRATE BUPROPION HYDROCHLORIDE BUPROPION pale yellow 145 modified capsule shape, biconvex bupropion hydrochloride chemical structure"
+              ],
+              "version": "104",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260408",
+              "id": "65d48687-93f5-4f18-9365-c68c9b58be23",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-8473"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993518"
+                ],
+                "spl_id": [
+                  "65d48687-93f5-4f18-9365-c68c9b58be23"
+                ],
+                "spl_set_id": [
+                  "c37bb183-f272-4cae-96e1-7042c1dd7bcf"
+                ],
+                "package_ndc": [
+                  "63629-8473-1"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-175"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "c37bb183-f272-4cae-96e1-7042c1dd7bcf",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride TITANIUM DIOXIDE FD&C BLUE NO. 2 FD&C RED NO. 40 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE BUPROPION HYDROCHLORIDE BUPROPION COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 SG;175 biconvex Chemical Structure"
+              ],
+              "version": "105",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) is indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260331",
+              "id": "9424dd2e-19ad-4f3d-b533-ba504a18ff77",
+              "openfda": {
+                "application_number": [
+                  "ANDA202304"
+                ],
+                "brand_name": [
+                  "bupropion hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Solco Healthcare US LLC"
+                ],
+                "product_ndc": [
+                  "43547-288",
+                  "43547-289",
+                  "43547-290"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503",
+                  "993518",
+                  "993536"
+                ],
+                "spl_id": [
+                  "9424dd2e-19ad-4f3d-b533-ba504a18ff77"
+                ],
+                "spl_set_id": [
+                  "39b2d509-1281-4464-9cf1-a94bbc18b84b"
+                ],
+                "package_ndc": [
+                  "43547-288-06",
+                  "43547-288-09",
+                  "43547-288-10",
+                  "43547-288-50",
+                  "43547-289-06",
+                  "43547-289-09",
+                  "43547-289-10",
+                  "43547-289-25",
+                  "43547-289-50",
+                  "43547-290-06",
+                  "43547-290-09",
+                  "43547-290-10",
+                  "43547-290-50"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0343547290061"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "39b2d509-1281-4464-9cf1-a94bbc18b84b",
+              "spl_product_data_elements": [
+                "bupropion hydrochloride SR Bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CYSTEINE HYDROCHLORIDE FD&C BLUE NO. 2 HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE TALC TITANIUM DIOXIDE S;522 bupropion hydrochloride SR bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CYSTEINE HYDROCHLORIDE FD&C BLUE NO. 2 FD&C RED NO. 40 HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE TALC TITANIUM DIOXIDE S;525 bupropion hydrochloride SR bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CYSTEINE HYDROCHLORIDE FERRIC OXIDE RED FERROSOFERRIC OXIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE TALC TITANIUM DIOXIDE S;527"
+              ],
+              "version": "16",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release (SR) tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies (14) ] . The efficacy of bupropion hydrochloride extended-release (SR) tablets in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies (14) ] . Bupropion hydrochloride extended-release (SR) tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260331",
+              "id": "50e8778b-87dc-49dc-985b-b2b9f05d5b1a",
+              "openfda": {
+                "application_number": [
+                  "ANDA207479"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride (XL)"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-1527"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993557"
+                ],
+                "spl_id": [
+                  "50e8778b-87dc-49dc-985b-b2b9f05d5b1a"
+                ],
+                "spl_set_id": [
+                  "a7553281-be90-47e3-8d2b-b027f6d18d3a"
+                ],
+                "package_ndc": [
+                  "72162-1527-3",
+                  "72162-1527-5"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-145"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "a7553281-be90-47e3-8d2b-b027f6d18d3a",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride (XL) bupropion hydrochloride SILICON DIOXIDE COPOVIDONE K25-31 HYDROCHLORIC ACID HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METHACRYLIC ACID - ETHYL ACRYLATE COPOLYMER (1:1) TYPE A MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POLYVINYL ALCOHOL, UNSPECIFIED TALC TRIETHYL CITRATE BUPROPION HYDROCHLORIDE BUPROPION pale yellow 145 modified capsule shape, biconvex bupropion hydrochloride chemical structure"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: treatment of major depressive disorder (MDD) ( 1.1 ) prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260331",
+              "id": "9a931a03-f88e-4e1b-bce0-646b76b3a68e",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-1529"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993518"
+                ],
+                "spl_id": [
+                  "9a931a03-f88e-4e1b-bce0-646b76b3a68e"
+                ],
+                "spl_set_id": [
+                  "fd153957-ff74-4134-8545-cdc0e5619906"
+                ],
+                "package_ndc": [
+                  "72162-1529-5"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-175"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "fd153957-ff74-4134-8545-cdc0e5619906",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride TITANIUM DIOXIDE FD&C BLUE NO. 2 FD&C RED NO. 40 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 BUPROPION HYDROCHLORIDE BUPROPION SG;175 biconvex Chemical Structure"
+              ],
+              "version": "104",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260326",
+              "id": "4e183a64-3647-4b92-9f51-767c7ab69e41",
+              "openfda": {
+                "application_number": [
+                  "ANDA216800"
+                ],
+                "brand_name": [
+                  "Bupropion hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7349"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503"
+                ],
+                "spl_id": [
+                  "4e183a64-3647-4b92-9f51-767c7ab69e41"
+                ],
+                "spl_set_id": [
+                  "30c5b97c-b19d-4d27-bb1a-ab19b7dfccaa"
+                ],
+                "package_ndc": [
+                  "50090-7349-0"
+                ],
+                "original_packager_product_ndc": [
+                  "31722-066"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "30c5b97c-b19d-4d27-bb1a-ab19b7dfccaa",
+              "spl_product_data_elements": [
+                "Bupropion hydrochloride Bupropion hydrochloride SILICA HYDROCHLORIC ACID MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 8000 PEG-20 SORBITAN OLEATE SODIUM STEARYL FUMARATE TITANIUM DIOXIDE HYPROMELLOSE 2910 (50 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) HYPROMELLOSE 2910 (6 MPA.S) RED 40 BUPROPION HYDROCHLORIDE BUPROPION Round biconvex bevel edged V148"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies (14)] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies (14) ]. Bupropion hydrochloride extended-release tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260326",
+              "id": "b7ffab2d-0ec5-4669-8f6a-d40cf1add983",
+              "openfda": {
+                "application_number": [
+                  "ANDA206975"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "MAJOR PHARMACEUTICALS"
+                ],
+                "product_ndc": [
+                  "0904-7529",
+                  "0904-7530"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993687",
+                  "993691"
+                ],
+                "spl_id": [
+                  "b7ffab2d-0ec5-4669-8f6a-d40cf1add983"
+                ],
+                "spl_set_id": [
+                  "3c6b5ab4-9671-4fcd-8b4c-7f230dcfe6c9"
+                ],
+                "package_ndc": [
+                  "0904-7529-60",
+                  "0904-7530-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0309047530601",
+                  "0309047529605"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "3c6b5ab4-9671-4fcd-8b4c-7f230dcfe6c9",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CELLULOSE, MICROCRYSTALLINE HYDROXYPROPYL CELLULOSE (1600000 WAMW) STARCH, CORN POTASSIUM CHLORIDE HYPROMELLOSES STEARIC ACID POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE TRIACETIN FD&C YELLOW NO. 6 D&C YELLOW NO. 10 191 Bupropion Hydrochloride Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CELLULOSE, MICROCRYSTALLINE HYDROXYPROPYL CELLULOSE (1600000 WAMW) STARCH, CORN POTASSIUM CHLORIDE HYPROMELLOSES STEARIC ACID POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE TRIACETIN FD&C RED NO. 40 192"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 ) Bupropion hydrochloride tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion hydrochloride tablets in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14) ]."
+              ]
+            },
+            {
+              "effective_time": "20260323",
+              "id": "fe9c69c0-3a09-4dbe-b79f-f695468cbd1b",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Preferred Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68788-7793"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993536"
+                ],
+                "spl_id": [
+                  "fe9c69c0-3a09-4dbe-b79f-f695468cbd1b"
+                ],
+                "spl_set_id": [
+                  "c0445fea-108f-4e00-a2ae-ebbdf2719947"
+                ],
+                "package_ndc": [
+                  "68788-7793-2",
+                  "68788-7793-3",
+                  "68788-7793-6",
+                  "68788-7793-9",
+                  "68788-7793-1",
+                  "68788-7793-8"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-176"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "c0445fea-108f-4e00-a2ae-ebbdf2719947",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE FD&C RED NO. 40 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE biconvex SG;176"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . \u2022 Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260323",
+              "id": "4daf04dc-4a68-9ce5-e063-6294a90a7033",
+              "openfda": {
+                "application_number": [
+                  "ANDA216800"
+                ],
+                "brand_name": [
+                  "Bupropion hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Camber Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "31722-066",
+                  "31722-067",
+                  "31722-068"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503",
+                  "993518",
+                  "993536"
+                ],
+                "spl_id": [
+                  "4daf04dc-4a68-9ce5-e063-6294a90a7033"
+                ],
+                "spl_set_id": [
+                  "f69b322b-93ab-407a-bf25-fe13c6896ca6"
+                ],
+                "package_ndc": [
+                  "31722-067-60",
+                  "31722-067-01",
+                  "31722-067-05",
+                  "31722-067-25",
+                  "31722-067-90",
+                  "31722-066-60",
+                  "31722-066-01",
+                  "31722-066-05",
+                  "31722-068-60",
+                  "31722-068-01",
+                  "31722-068-90",
+                  "31722-068-05"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "f69b322b-93ab-407a-bf25-fe13c6896ca6",
+              "spl_product_data_elements": [
+                "Bupropion hydrochloride Bupropion hydrochloride SILICON DIOXIDE HYDROCHLORIC ACID MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 8000 POLYSORBATE 80 SODIUM STEARYL FUMARATE TITANIUM DIOXIDE HYPROMELLOSE 2910 (50 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) HYPROMELLOSE 2910 (6 MPA.S) FD&C BLUE NO. 1 D&C YELLOW NO. 10 ALUMINUM LAKE BUPROPION HYDROCHLORIDE BUPROPION Round biconvex bevel edged V149 Bupropion hydrochloride Bupropion hydrochloride SILICON DIOXIDE HYDROCHLORIC ACID MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 8000 POLYSORBATE 80 SODIUM STEARYL FUMARATE TITANIUM DIOXIDE HYPROMELLOSE 2910 (50 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) HYPROMELLOSE 2910 (6 MPA.S) FD&C RED NO. 40 BUPROPION HYDROCHLORIDE BUPROPION Round biconvex bevel edged V148 Bupropion hydrochloride Bupropion hydrochloride SILICON DIOXIDE HYDROCHLORIC ACID MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE D&C YELLOW NO. 10 ALUMINUM LAKE POLYSORBATE 80 SODIUM STEARYL FUMARATE TITANIUM DIOXIDE HYPROMELLOSE 2910 (50 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL 8000 BUPROPION HYDROCHLORIDE BUPROPION Round biconvex bevel edged V150"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies (14)] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies (14) ]. Bupropion hydrochloride extended-release tablets (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260320",
+              "id": "9dcdbb58-8617-4384-b60e-44483c1d63c2",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Preferred Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68788-7807"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993518"
+                ],
+                "spl_id": [
+                  "9dcdbb58-8617-4384-b60e-44483c1d63c2"
+                ],
+                "spl_set_id": [
+                  "0b33fb1f-a7f0-4ab7-a882-eca2d2c77afa"
+                ],
+                "package_ndc": [
+                  "68788-7807-2",
+                  "68788-7807-3",
+                  "68788-7807-6",
+                  "68788-7807-9",
+                  "68788-7807-1",
+                  "68788-7807-8"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-175"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "0b33fb1f-a7f0-4ab7-a882-eca2d2c77afa",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE FD&C BLUE NO. 2 FD&C RED NO. 40 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE biconvex SG;175"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . \u2022 Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260320",
+              "id": "7592d5b6-97f7-4c5b-ae4d-684725f1f139",
+              "openfda": {
+                "application_number": [
+                  "ANDA210497"
+                ],
+                "brand_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Preferred Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "68788-7786"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541"
+                ],
+                "spl_id": [
+                  "7592d5b6-97f7-4c5b-ae4d-684725f1f139"
+                ],
+                "spl_set_id": [
+                  "42e228a2-25b3-44a6-8da7-6616ca44ac7f"
+                ],
+                "package_ndc": [
+                  "68788-7786-3",
+                  "68788-7786-6",
+                  "68788-7786-9",
+                  "68788-7786-1",
+                  "68788-7786-8"
+                ],
+                "original_packager_product_ndc": [
+                  "16729-443"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "42e228a2-25b3-44a6-8da7-6616ca44ac7f",
+              "spl_product_data_elements": [
+                "BUPROPION HYDROCHLORIDE BUPROPION HYDROCHLORIDE POVIDONE K90 CYSTEINE HYDROCHLORIDE SILICON DIOXIDE GLYCERYL DIBEHENATE MAGNESIUM STEARATE ETHYLCELLULOSE, UNSPECIFIED POLYETHYLENE GLYCOL 1450 HYDRATED SILICA TRIETHYL CITRATE METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL BUPROPION HYDROCHLORIDE BUPROPION creamy-white to pale yellow GS1"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (XL) are an aminoketone antidepressant, indicated for: \u2022 treatment of major depressive disorder (MDD) ( 1.1 ) \u2022 prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder (SAD) Bupropion hydrochloride extended-release tablets (XL) are indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets (XL) in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [see Clinical Studies (14.2) ]."
+              ]
+            },
+            {
+              "effective_time": "20260320",
+              "id": "2159d25f-763b-4915-87a2-fae61b1fa771",
+              "openfda": {
+                "application_number": [
+                  "ANDA205794"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Preferred Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68788-7819"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503"
+                ],
+                "spl_id": [
+                  "2159d25f-763b-4915-87a2-fae61b1fa771"
+                ],
+                "spl_set_id": [
+                  "d1d1ed19-e111-4652-a0d4-9406e6f73e9f"
+                ],
+                "package_ndc": [
+                  "68788-7819-3",
+                  "68788-7819-6",
+                  "68788-7819-9"
+                ],
+                "original_packager_product_ndc": [
+                  "50228-174"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "d1d1ed19-e111-4652-a0d4-9406e6f73e9f",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride SR bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION COPOVIDONE K25-31 CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE FD&C BLUE NO. 1 DEXTROSE, UNSPECIFIED FORM ALCOHOL ACACIA PROPYLENE GLYCOL SILICON DIOXIDE biconvex SG;174"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride extended-release tablets (SR) are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of bupropion hydrochloride extended-release tablets (SR) in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo-controlled trial [see Clinical Studies ( 14 )] . \u2022 Bupropion hydrochloride extended-release tablets, (SR) are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

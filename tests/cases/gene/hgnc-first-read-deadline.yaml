@@ -1,0 +1,34 @@
+feature: gene-bundle
+story: A cold gene search or get that runs out of time offers HGNC sync first. Following it makes the gene available offline.
+live_check: Replays the existing gene/main HGNC capture. The complete-set exchange took 3,839 ms, longer than this case's 1-second command budget.
+replay: gene/main
+config:
+  command_timeout_seconds: 1
+steps:
+  - run: [get, gene, KRAS]
+    exit: 4
+    is_error: true
+    expect:
+      /status: failed
+      /sources/0/reason: deadline-exceeded
+      /sources/0/notices/0/message: The bundle read ran out of time at its command or source time limit.
+      /next/0/args: [sync, hgnc]
+      /next/*/kind: [sync]
+  - run: [search, gene, KRAS]
+    exit: 4
+    is_error: true
+    expect:
+      /status: failed
+      /sources/0/reason: deadline-exceeded
+      /sources/0/notices/0/message: The bundle read ran out of time at its command or source time limit.
+      /next/0/args: [sync, hgnc]
+      /next/*/kind: [sync]
+  - follow: sync
+    expect:
+      /status: complete
+      /result/rows: 176
+  - run: [search, gene, KRAS]
+    offline: true
+    expect:
+      /status: complete
+      /result/items/0/hgnc_id: "HGNC:6407"

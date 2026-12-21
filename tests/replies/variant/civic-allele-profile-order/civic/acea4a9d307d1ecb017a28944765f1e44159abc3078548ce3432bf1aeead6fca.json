@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "5677b9330b8d0f4af4735029571f448ff33b469ec397c3d48a4d380c9518e06b"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795975018,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 79,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":4324,"name":"BRCA1 M1775K","rawName":"#VID4401","link":"/molecular-profiles/4324","isComplex":false,"variants":[{"id":4401,"name":"M1775K","link":"/variants/4401","feature":{"id":6,"name":"BRCA1","featureType":"GENE","featureInstance":{}},"alleleRegistryId":null,"hgvsDescriptions":[]}],"evidenceItems":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":11135,"status":"SUBMITTED","evidenceType":"FUNCTIONAL","evidenceLevel":"D","evidenceDirection":"SUPPORTS","significance":"LOSS_OF_FUNCTION","disease":null,"therapies":[],"therapyInteractionType":null,"source":{"citationId":"20516115","sourceType":"PUBMED"}}]},"assertions":{"totalCount":0,"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[]}}]}}}
+      }
+    }
+  ]
+}

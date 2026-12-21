@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "d99505e90acd445eb3d0feba4d35f836d5b79454bc994fdf9b0cebd3b985d2bf"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795967309,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 206,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":0,"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[]}}}
+      }
+    }
+  ]
+}

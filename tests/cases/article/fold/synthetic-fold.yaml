@@ -1,0 +1,23 @@
+{
+  "live_check": "synthetic response case",
+  "feature": "article-fold",
+  "story": "Synthetic metadata preserves native ranks before duplicate suppression and stable page walks",
+  "replay": "article/fold/synthetic-fold",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "article",
+        "AKT1",
+        "--source",
+        "pubmed,pubmed"
+      ],
+      "exit": 2,
+      "max_bytes": 418,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    }
+  ],
+  "verified": "The synthetic Europe PMC-only page now measures869bytes with the approved citation-order step; its bounds add15percent. Synthetic pages have no0.9baseline. The empty fully-filtered synthetic page measures769bytes and its bounds also add15percent."
+}

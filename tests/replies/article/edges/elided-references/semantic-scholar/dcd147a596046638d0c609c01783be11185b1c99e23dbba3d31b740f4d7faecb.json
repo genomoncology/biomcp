@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "semantic-scholar",
+  "url": "https://api.semanticscholar.org/graph/v1/paper/DOI%3A10.1038%2Fnature05933/references?limit=1000&fields=contexts%2Cintents%2CisInfluential%2CexternalIds%2Ctitle%2Cyear",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": null,
+          "citingPaperInfo": {
+            "openAccessPdf": {
+              "disclaimer": "Notice: The following paper fields have been elided by the publisher: {'references'}."
+            }
+          }
+        }
+      },
+      "delay_ms": 0
+    }
+  ]
+}

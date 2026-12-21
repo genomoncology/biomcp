@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs3064744&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796779109,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 81,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":6,"max_score":2.3899727,"hits":[{"_id":"chr2:g.233760235TA[6]","_score":2.3899727,"chrom":"2","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"UGT1A10"},{"symbol":"UGT1A8"},{"symbol":"UGT1A7"},{"symbol":"UGT1A6"},{"symbol":"UGT1A5"},{"symbol":"UGT1A9"},{"symbol":"UGT1A4"},{"symbol":"UGT1A1"},{"symbol":"UGT1A3"}],"rsid":"rs3064744"}},{"_id":"chr2:g.233760235TA[11]","_score":2.3890266,"chrom":"2","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"UGT1A10"},{"symbol":"UGT1A8"},{"symbol":"UGT1A7"},{"symbol":"UGT1A6"},{"symbol":"UGT1A5"},{"symbol":"UGT1A9"},{"symbol":"UGT1A4"},{"symbol":"UGT1A1"},{"symbol":"UGT1A3"}],"rsid":"rs3064744"}},{"_id":"chr2:g.233760235TA[10]","_score":2.319664,"chrom":"2","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"UGT1A10"},{"symbol":"UGT1A8"},{"symbol":"UGT1A7"},{"symbol":"UGT1A6"},{"symbol":"UGT1A5"},{"symbol":"UGT1A9"},{"symbol":"UGT1A4"},{"symbol":"UGT1A1"},{"symbol":"UGT1A3"}],"rsid":"rs3064744"}},{"_id":"chr2:g.233760235TA[9]","_score":2.319664,"chrom":"2","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"UGT1A10"},{"symbol":"UGT1A8"},{"symbol":"UGT1A7"},{"symbol":"UGT1A6"},{"symbol":"UGT1A5"},{"symbol":"UGT1A9"},{"symbol":"UGT1A4"},{"symbol":"UGT1A1"},{"symbol":"UGT1A3"}],"rsid":"rs3064744"}},{"_id":"chr2:g.233760235TA[5]","_score":2.318344,"chrom":"2","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"UGT1A10"},{"symbol":"UGT1A8"},{"symbol":"UGT1A7"},{"symbol":"UGT1A6"},{"symbol":"UGT1A5"},{"symbol":"UGT1A9"},{"symbol":"UGT1A4"},{"symbol":"UGT1A1"},{"symbol":"UGT1A3"}],"rsid":"rs3064744"}},{"_id":"chr2:g.233760235TA[8]","_score":2.318344,"chrom":"2","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"UGT1A10"},{"symbol":"UGT1A8"},{"symbol":"UGT1A7"},{"symbol":"UGT1A6"},{"symbol":"UGT1A5"},{"symbol":"UGT1A9"},{"symbol":"UGT1A4"},{"symbol":"UGT1A1"},{"symbol":"UGT1A3"}],"rsid":"rs3064744"}}]}
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+---
+title: KRAS G12C source records in six BioMCP commands
+description: Six BioMCP 1.0 commands gather the identifiers, ClinVar record, FDA applications, trial counts and review articles for KRAS G12C, each from its own source.
+goal: Show a researcher how BioMCP 1.0 assembles source records for one variant across registries, and where each answer stops.
+reader: A cancer researcher or agent builder who tracks a variant across databases
+kind: blog
+verified: 2026-10-27
+date: 2026-10-27
+author: Ian Maurer
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+
+KRAS G12C sits in at least five databases that matter: ClinVar, Drugs@FDA, ClinicalTrials.gov, PubMed and the variant aggregators. Each has its own identifiers and its own idea of a query. This walk-through follows it with BioMCP <Fact k="version" />, and every command ran when this page was built.
+
+The goal is a researcher's map of the records, not advice about anyone's care. Every step says which source answered.
+
+## 1. Pin the identity
+
+Start from the gene and protein change. The search returns the identifiers other sources share, and the exact command for the next step:
+
+<Example id="blog-kras-variant" />
+
+That `next` command is the point. The agent never builds an HGVS string by hand. It copies one.
+
+## 2. Read ClinVar
+
+<Example id="blog-kras-clinvar" />
+
+Three rows, three domains: germline pathogenicity, somatic clinical impact and oncogenicity. ClinVar keeps them separate, and so does BioMCP. Collapsing them into one word would lose exactly the context a reviewer needs.
+
+## 3. Find the FDA applications
+
+Drugs@FDA returns an application number for each of the two KRAS G12C inhibitors I searched:
+
+<Example id="blog-kras-fda" />
+
+From here, `get drug NDA214665 approvals --source drugsfda` gives the submission history, and the openFDA label search gives each label heading. The [drugs guide](/drugs-and-safety/) walks that path with vemurafenib.
+
+## 4. Count trials two ways
+
+Here is the step people skip. Search the variant text, then search the gene:
+
+<Example id="blog-kras-trials" />
+
+The gene search finds more recruiting trials than the variant search. Some name "KRAS mutation" without G12C. Some name the drug and not the variant. Search both the gene and the variant to cover different registry wording. [Find clinical trials by condition, gene or variant](/how-to/find-trials/#make-a-screen-complete) lists the steps for a complete screen.
+
+## 5. Read the reviews
+
+<Example id="blog-kras-reviews" />
+
+`--type review` uses PubMed's own publication type. Add `--sort date` for the most recently added PubMed records, or `--sort citations` for the most cited.
+
+## 6. Keep the receipts
+
+Every reply above carried a `sources` list with the source and its state. Find publisher terms in the [source reference](/reference/data-sources/). That is what makes the result checkable. When a source fails, the reply says so and BioMCP does not quietly ask another one. I would rather an agent report "ClinicalTrials.gov timed out" than hand me a list from somewhere else.
+
+## What this does not do
+
+It does not rank the drugs, judge which trial fits a patient, or read the eligibility criteria for you. It gets the records and keeps them traceable. That boundary is deliberate.
+
+Try it yourself from the [quickstart](/getting-started/first-query/). [Look up a variant](/how-to/annotate-variants/) shows the same steps for BRAF V600E.

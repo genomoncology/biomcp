@@ -1,0 +1,105 @@
+{
+  "method": "GET",
+  "source": "variantvalidator",
+  "url": "https://rest.variantvalidator.org/VariantValidator/variantvalidator_ensembl/GRCh38/ENST00000397752.8%3Ac.3028G%3EA/all?content-type=application%2Fjson",
+  "exchanges": [
+    {
+      "fetched": 1797685158,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 868,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "ENST00000397752.8:c.3028G>A": {
+            "alt_genomic_loci": [],
+            "annotations": {
+              "chromosome": "7",
+              "db_xref": {
+                "CCDS": null,
+                "ensemblgene": "ENSG00000105976",
+                "hgnc": "HGNC:7029",
+                "ncbigene": null,
+                "select": "MANE"
+              },
+              "ensembl_select": true,
+              "mane_plus_clinical": false,
+              "mane_select": true,
+              "map": "7q31.2",
+              "note": "MET proto-oncogene, receptor tyrosine kinase",
+              "refseq_select": false,
+              "variant": "202"
+            },
+            "gene_ids": {
+              "ccds_ids": [
+                "CCDS43636",
+                "CCDS47689"
+              ],
+              "ensembl_gene_id": "ENSG00000105976",
+              "entrez_gene_id": "4233",
+              "hgnc_id": "HGNC:7029",
+              "omim_id": [
+                "164860"
+              ],
+              "ucsc_id": "uc003vij.4"
+            },
+            "gene_symbol": "MET",
+            "genome_context_intronic_sequence": "",
+            "hgvs_lrg_transcript_variant": "",
+            "hgvs_lrg_variant": "",
+            "hgvs_predicted_protein_consequence": {
+              "lrg_slr": "",
+              "lrg_tlr": "",
+              "slr": "ENSP00000380860.3:p.(D1010N)",
+              "tlr": "ENSP00000380860.3:p.(Asp1010Asn)"
+            },
+            "hgvs_refseqgene_variant": "",
+            "hgvs_transcript_variant": "ENST00000397752.8:c.3028G>A",
+            "lovd_corrections": null,
+            "lovd_messages": null,
+            "primary_assembly_loci": {
+              "grch38": {
+                "hgvs_genomic_description": "NC_000007.14:g.116771989G>A",
+                "vcf": {
+                  "alt": "A",
+                  "chr": "7",
+                  "pos": "116771989",
+                  "ref": "G"
+                }
+              },
+              "hg38": {
+                "hgvs_genomic_description": "NC_000007.14:g.116771989G>A",
+                "vcf": {
+                  "alt": "A",
+                  "chr": "chr7",
+                  "pos": "116771989",
+                  "ref": "G"
+                }
+              }
+            },
+            "reference_sequence_records": {
+              "protein": "https://www.ensembl.org/Homo_sapiens/Transcript/ProteinSummary?db=core;p=ENSP00000380860.3",
+              "transcript": "https://www.ensembl.org/Homo_sapiens/Transcript/Summary?db=core;t=ENST00000397752.8"
+            },
+            "refseqgene_context_intronic_sequence": "",
+            "rna_variant_descriptions": null,
+            "selected_assembly": "GRCh38",
+            "submitted_variant": "ENST00000397752.8:c.3028G>A",
+            "transcript_description": "MET-202",
+            "validation_warnings": [],
+            "variant_exonic_positions": null
+          },
+          "flag": "gene_variant",
+          "metadata": {
+            "variantvalidator_hgvs_version": "4.0.0",
+            "variantvalidator_version": "4.0.1.dev7+gbdab9c72f",
+            "vvdb_version": "vvdb_2025_3",
+            "vvseqrepo_db": "VV_SR_2025_02/master",
+            "vvta_version": "vvta_2025_02"
+          }
+        }
+      }
+    }
+  ]
+}

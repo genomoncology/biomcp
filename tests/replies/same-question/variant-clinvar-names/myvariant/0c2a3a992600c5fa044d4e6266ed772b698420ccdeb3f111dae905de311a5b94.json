@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/variant/chr17%3Ag.41276047_41276048del?fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann&assembly=hg19",
+  "exchanges": [
+    {
+      "fetched": 1796780719,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 108,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"chr17:g.41276047_41276048del","_version":2,"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"7270","position":"299"},"cds":{"length":"5655","position":"66"},"effect":"frameshift_variant","feature_id":"NM_007300.3","feature_type":"transcript","gene_id":"BRCA1","genename":"BRCA1","hgvs_c":"c.66_67del","hgvs_p":"p.Glu23fs","protein":{"length":"1884","position":"22"},"putative_impact":"HIGH","rank":"2","total":"24","transcript_biotype":"protein_coding"},{"cdna":{"length":"3682","position":"86"},"cds":{"length":"2280","position":"66"},"effect":"frameshift_variant","feature_id":"NM_007298.3","feature_type":"transcript","gene_id":"BRCA1","genename":"BRCA1","hgvs_c":"c.66_67del","hgvs_p":"p.Glu23fs","protein":{"length":"759","position":"22"},"putative_impact":"HIGH","rank":"1","total":"22","transcript_biotype":"protein_coding"},{"cdna":{"length":"3783","position":"261"},"cds":{"length":"2100","position":"66"},"effect":"frameshift_variant","feature_id":"NM_007299.3","feature_type":"transcript","gene_id":"BRCA1","genename":"BRCA1","hgvs_c":"c.66_67del","hgvs_p":"p.Glu23fs","protein":{"length":"699","position":"22"},"putative_impact":"HIGH","rank":"2","total":"22","transcript_biotype":"protein_coding"},{"cdna":{"length":"7207","position":"299"},"cds":{"length":"5592","position":"66"},"effect":"frameshift_variant","feature_id":"NM_007294.3","feature_type":"transcript","gene_id":"BRCA1","genename":"BRCA1","hgvs_c":"c.66_67del","hgvs_p":"p.Glu23fs","protein":{"length":"1863","position":"22"},"putative_impact":"HIGH","rank":"2","total":"23","transcript_biotype":"protein_coding"},{"distance_to_feature":"17504","effect":"5_prime_UTR_variant","feature_id":"NM_007297.3","feature_type":"transcript","gene_id":"BRCA1","genename":"BRCA1","hgvs_c":"c.-22_-21del","putative_impact":"MODIFIER","rank":"2","total":"22","transcript_biotype":"protein_coding"},{"distance_to_feature":"1527","effect":"upstream_gene_variant","feature_id":"NR_003108.2","feature_type":"transcript","gene_id":"NBR2","genename":"NBR2","hgvs_c":"n.-1527_-1526del","putative_impact":"MODIFIER","transcript_biotype":"pseudogene"},{"distance_to_feature":"1527","effect":"upstream_gene_variant","feature_id":"NR_138145.1","feature_type":"transcript","gene_id":"NBR2","genename":"NBR2","hgvs_c":"n.-1527_-1526del","putative_impact":"MODIFIER","transcript_biotype":"pseudogene"},{"effect":"non_coding_transcript_exon_variant","feature_id":"NR_027676.1","feature_type":"transcript","gene_id":"BRCA1","genename":"BRCA1","hgvs_c":"n.227_228del","putative_impact":"MODIFIER","rank":"2","total":"23","transcript_biotype":"pseudogene"}]}}
+      }
+    }
+  ]
+}

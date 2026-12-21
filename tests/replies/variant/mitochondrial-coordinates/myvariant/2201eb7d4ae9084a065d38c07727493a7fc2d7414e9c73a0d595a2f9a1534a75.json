@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/variant/chrMT%3Ag.8993T%3EG?fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796100994,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 325,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"chrMT:g.8993T>G","_version":2,"chrom":"MT","clingen":{"caid":"CA250380"},"clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":9641},"hg38":{"end":8993,"start":8993},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"effect":"intergenic_region","feature_id":"RNR2-END","feature_type":"intergenic_region","gene_id":"RNR2-END","genename":"RNR2-END","hgvs_c":"n.8993T>G","putative_impact":"MODIFIER"}}}
+      }
+    }
+  ]
+}

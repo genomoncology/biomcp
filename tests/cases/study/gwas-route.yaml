@@ -1,0 +1,18 @@
+feature: study-get
+live_check: synthetic GWAS Catalog study reply
+story: A GWAS accession given to get study offers the exact get gwas call, which reads the study.
+replay: gwas/synthetic
+steps:
+  - run: [get, study, GCST000035]
+    exit: 1
+    expect:
+      /status: absent
+      "": {omits: [sources]}
+      /next/0/kind: pivot
+      /next/0/args/0: get
+      /next/0/args/1: gwas
+      /next/0/args/2: GCST000035
+  - follow: pivot
+    expect:
+      /status: complete
+      /result/id: GCST000035

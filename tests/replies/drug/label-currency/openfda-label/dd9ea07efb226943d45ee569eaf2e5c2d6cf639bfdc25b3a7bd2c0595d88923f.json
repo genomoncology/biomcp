@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22NDA213721%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796230266,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 329,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "dd9ea07efb226943d45ee569eaf2e5c2d6cf639bfdc25b3a7bd2c0595d88923f-0.bin"
+      }
+    }
+  ]
+}

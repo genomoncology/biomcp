@@ -1,0 +1,18 @@
+{
+  "live_check": "public",
+  "feature": "gene-bundle",
+  "story": "HGNC synchronization imports approved and withdrawn identities for offline resolution",
+  "replay": "gene/main",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "hgnc"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/rows": 176
+      }
+    }
+  ]
+}

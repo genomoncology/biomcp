@@ -1,0 +1,116 @@
+---
+title: How BioMCP works
+description: The BioMCP 1.0 command grammar explained, with search, get, sections, relation commands, typed next commands, pages and explicit sources.
+goal: The reader can predict the command for a new question from the grammar, and knows how BioMCP picks a source.
+reader: A BioMCP user or agent builder who finished the quickstart
+kind: explanation
+verified: 2026-12-08
+---
+import Example from '../../../components/Example.astro';
+import EnvelopeTable from '../../../components/EnvelopeTable.astro';
+import Fact from '../../../components/Fact.astro';
+
+How do you ask BioMCP <Fact k="version" /> for something new without reading every reference page? You use one grammar. Every data command has the same shape, every reply says what to run next, and every reply names the sources that answered it. A source you name with `--source` answers for itself; when BioMCP falls back to another source on its own, the reply says so.
+
+## The short answer
+
+```text
+biomcp search ENTITY [filters]          find records
+biomcp get ENTITY ID [section...]       read one record, then more of it
+biomcp ENTITY RELATION ID               read a related collection
+```
+
+Read the reply's `next` list and run what it offers. That is the whole loop.
+
+## Entities
+
+An entity is a kind of record. BioMCP <Fact k="version" /> has <Fact k="counts.entities" />: <Fact k="entity_names" />. The [entities reference](/reference/entities/) lists each one's commands and sections.
+
+## Search finds, get reads
+
+`search` takes words or filters and returns a page of short rows. `get` takes an exact identifier or a name and returns one record. A search row carries the identifier you pass to `get`.
+
+An identifier works in the spellings people type. Letter case, spaces around it, a redundant `PMID:` or `doi:` prefix and an ontology's web spelling, such as `MONDO_0005105`, all read the same record as the usual form:
+
+<Example id="id-spellings" />
+
+## Sections disclose more
+
+A record comes back small on purpose. A section word after the identifier adds one named part, such as `constraint` for a gene or `eligibility` for a trial. Several words fetch several parts, and `all` fetches every section's first page. Look up a section by its name in the reply. The displayed order can differ from the requested order.
+
+This keeps replies short for agents. An agent reads the card, then asks for the one part it needs. The [quickstart](/getting-started/first-query/#4-ask-for-a-section) shows a section in use.
+
+## Ask for less, or for several sections
+
+Name several sections in one `get` to read them in one reply. Each part names its section and keeps its own paging, and the record's identity is stated once:
+
+<Example id="grammar-sections" />
+
+`--fields` keeps only the row fields you name. On a search it trims each row; on a `get` with a section, or on a relation command, it trims that section's rows. Each row keeps its identifier and required fields, and a dotted name such as `a.b` picks one value inside a field. Page commands keep the choice. Each command's help lists the field names it accepts, and a name it does not know is refused with the list. In typed MCP mode, pass the names as a `fields` list.
+
+<Example id="grammar-fields" />
+
+## Relation commands read collections
+
+Some collections belong to a record but are too large for a section. These have their own command: the entity, a relation word and the identifier. The InterPro domains of the BRAF protein are one:
+
+<Example id="grammar-relation" />
+
+Other relation commands include `article citations`, `pathway genes`, `variant population` and `trial document`.
+
+## Next commands
+
+When a reply offers follow-up commands, it includes them in `next`. A reply with no steps can omit the field. Each step has a `kind`:
+
+<EnvelopeTable field="kind" />
+
+A variant search returns the exact command that reads its one match:
+
+<Example id="grammar-search" />
+
+Copy `args` to run a suggested lookup. BioMCP offers up to five `disambiguate` steps. For other rows, use the ID in the result.
+
+## Pages and pools
+
+Long collections come in pages. A page reply states how many rows it returned and the total, and its `next` command carries the offset and a pool identifier:
+
+<Example id="grammar-page" />
+
+A **pool** is the stored result collection that keeps page boundaries stable. Some sources use a [continuation](/concepts/glossary/#continuation). Copy the next command to preserve the offset or token and the original filters. When a pool expires, BioMCP returns exit code 3 and a command to restart the search.
+
+## Sources are explicit
+
+Most entities have a default source. `search pgx` and `search diagnostic` require `--source`. For commands that accept `--source`, use it to choose the publisher to ask. When you name a source, BioMCP never asks a different source to answer in its place when the one you chose fails or finds nothing. It reports the failure instead. The reply lists every source the command called, with its state:
+
+<Example id="grammar-source" />
+
+Europe PMC ran the search: its entry carries the search `count`. PubMed appears because BioMCP asks it for the title, journal and date of each returned PMID that came back without them. PubMed did not search, and it has no `count`. A source listed this way does a named job for the source you chose; it never answers in that source's place.
+
+Some sections read a fixed source, such as gnomAD for gene constraint. The [sources reference](/reference/data-sources/) lists which commands reach each source.
+
+## When BioMCP falls back
+
+A few lookups have a fallback, and each one says so in the reply:
+
+- **A drug name without `--source`.** `get drug NAME` with no section reads MyChem.info. When MyChem.info is turned off or fails, BioMCP reads the drug from ChEMBL instead, lists ChEMBL in `sources` and adds a notice to MyChem.info's entry. A MyChem.info failure also makes the reply `partial`. With `--source mychem`, there is no fallback.
+- **Another name for the same drug.** When a drug name finds nothing in the source you chose, BioMCP can look up the names MyChem.info, openFDA labels or ChEMBL state for that drug and ask your source again under one of them. Your source still gives the answer, and the reply says which name found it and where that name came from. [Look up drugs](/drugs-and-safety/#how-a-drug-name-is-resolved) shows this.
+- **A label for a brand.** When no FDA label carries the brand you typed, `get drug NAME label` reads a label whose brand begins with it, such as WELLBUTRIN XL for Wellbutrin, or the label of the ingredient Drugs@FDA lists for the brand. The reply's `name_resolution` says which. [Read a drug's FDA label](/drugs-and-safety/labels/#3-look-up-a-label-by-name) shows it.
+- **Search words that name a drug.** Trial, article and several FDA searches also search the other names a drug source states for the drug. A source notice lists the names searched; `--exact-term` turns this off.
+
+## What BioMCP does not do
+
+Some source searches expand drug names or variant spellings. Where supported, `--exact-term` keeps the terms you supply. BioMCP returns source-ranked rows and leaves eligibility judgments to the reader.
+
+## A worked case
+
+Question: which recruiting trials mention BRAF V600E in melanoma, and what does one require?
+
+1. `biomcp search trial --condition melanoma --variant "BRAF V600E" --status RECRUITING` returns NCT identifiers.
+2. `biomcp get trial NCT06887088` reads one record.
+3. `biomcp get trial NCT06887088 eligibility` adds its eligibility text.
+
+[Find clinical trials by condition, gene or variant](/how-to/find-trials/) runs these commands with their output.
+
+## Read next
+
+[Results](/results/) explains the reply envelope, statuses and source outcomes. The generated [command reference](/reference/commands/) lists every command.

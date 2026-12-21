@@ -1,0 +1,141 @@
+{
+  "live_check": "local-only expired pool and invalid argument refusals; every step exits before source access",
+  "feature": "pathway-reactome",
+  "story": "Invalid selectors fail before I/O and genuine source absence never triggers a replacement search.",
+  "replay": "pathway/native",
+  "steps": [
+    {
+      "run": [
+        "pathway",
+        "events",
+        "WP100"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/valid_values/0": "Human Reactome pathway ID (R-HSA-\u2026).",
+        "/next/*/kind": {
+          "excludes": "fresh"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pathway",
+        "WP100",
+        "events"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/valid_values/0": "Exact human Reactome or WikiPathways identity without version suffixes. Events need an R-HSA ID."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pathway",
+        "MAPK signaling",
+        "--pool",
+        "00000000000000000000000000000000"
+      ],
+      "exit": 3,
+      "is_error": true,
+      "expect": {
+        "/error/code": "pool.expired",
+        "/next/0/kind": "restart"
+      },
+      "max_bytes": 227
+    },
+    {
+      "run": [
+        "search",
+        "pathway",
+        "text",
+        "--top-level"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "max_bytes": 577,
+      "is_error": true
+    },
+    {
+      "run": [
+        "search",
+        "pathway",
+        "text",
+        "--limit",
+        "0"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "max_bytes": 463,
+      "is_error": true
+    },
+    {
+      "run": [
+        "get",
+        "pathway",
+        "R-HSA-5693579",
+        "genes",
+        "events"
+      ],
+      "mcp": [
+        "get",
+        "pathway",
+        "R-HSA-5693579",
+        "genes",
+        "events"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/message": "get pathway allows only one section. Use all for the first pages of genes and events. Page each section separately.",
+        "/next/0/args": [
+          "get",
+          "pathway",
+          "R-HSA-5693579",
+          "all"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pathway",
+        "R-HSA-5693579",
+        "genes",
+        "events",
+        "--limit",
+        "5"
+      ],
+      "mcp": [
+        "get",
+        "pathway",
+        "R-HSA-5693579",
+        "genes",
+        "events",
+        "--limit",
+        "5"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/message": "get pathway allows only one section. Use all for the first pages of genes and events. Page each section separately.",
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "pathway",
+            "R-HSA-5693579",
+            "all"
+          ]
+        }
+      }
+    }
+  ]
+}

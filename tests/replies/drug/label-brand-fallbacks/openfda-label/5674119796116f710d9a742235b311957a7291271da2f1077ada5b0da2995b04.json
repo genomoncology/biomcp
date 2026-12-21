@@ -1,0 +1,438 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Lamisil%22%20OR%20openfda.generic_name%3A%22Lamisil%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796742709,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 333,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 7
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20251212",
+              "id": "21f1bf77-4338-4b75-b513-80a0d98a722a",
+              "openfda": {
+                "application_number": [
+                  "NDA021124"
+                ],
+                "brand_name": [
+                  "Lamisil AT"
+                ],
+                "generic_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Karo Healthcare Inc."
+                ],
+                "product_ndc": [
+                  "84485-3605"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "992535",
+                  "992536"
+                ],
+                "spl_id": [
+                  "21f1bf77-4338-4b75-b513-80a0d98a722a"
+                ],
+                "spl_set_id": [
+                  "21f1bf77-4338-4b75-b513-80a0d98a722a"
+                ],
+                "package_ndc": [
+                  "84485-3605-4"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "012C11ZU6G"
+                ]
+              },
+              "set_id": "21f1bf77-4338-4b75-b513-80a0d98a722a",
+              "spl_product_data_elements": [
+                "Lamisil AT terbinafine hydrochloride TERBINAFINE HYDROCHLORIDE TERBINAFINE WATER ALCOHOL PROPYLENE GLYCOL POLYOXYL 20 CETOSTEARYL ETHER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Uses \u2022 cures most athlete\u2019s foot (tinea pedis) between the toes. Effectiveness on the bottom or sides of foot is unknown. \u2022 cures most jock itch (tinea cruris) and ringworm (tinea corporis) \u2022 relieves itching, burning, cracking and scaling which accompany these conditions"
+              ]
+            },
+            {
+              "effective_time": "20251212",
+              "id": "d3e75665-e2d4-47d9-baaa-93817b5fbf00",
+              "openfda": {
+                "application_number": [
+                  "NDA021124"
+                ],
+                "brand_name": [
+                  "Lamisil AT"
+                ],
+                "generic_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Karo Healthcare Inc."
+                ],
+                "product_ndc": [
+                  "84485-3606"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "992535",
+                  "992536"
+                ],
+                "spl_id": [
+                  "d3e75665-e2d4-47d9-baaa-93817b5fbf00"
+                ],
+                "spl_set_id": [
+                  "d3e75665-e2d4-47d9-baaa-93817b5fbf00"
+                ],
+                "package_ndc": [
+                  "84485-3606-4"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "012C11ZU6G"
+                ]
+              },
+              "set_id": "d3e75665-e2d4-47d9-baaa-93817b5fbf00",
+              "spl_product_data_elements": [
+                "Lamisil AT terbinafine hydrochloride TERBINAFINE HYDROCHLORIDE TERBINAFINE WATER ALCOHOL PROPYLENE GLYCOL POLYOXYL 20 CETOSTEARYL ETHER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Uses \u2022 cures most jock itch (tinea cruris) \u2022 relieves itching, burning, cracking and scaling which accompany this condition"
+              ]
+            },
+            {
+              "effective_time": "20251118",
+              "id": "43e44bcd-a7df-399e-e063-6394a90a65a3",
+              "openfda": {
+                "application_number": [
+                  "NDA020980"
+                ],
+                "brand_name": [
+                  "Lamisil AT Cream"
+                ],
+                "generic_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Voyant Beauty Inc."
+                ],
+                "product_ndc": [
+                  "61047-120"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "992528",
+                  "992530"
+                ],
+                "spl_id": [
+                  "43e44bcd-a7df-399e-e063-6394a90a65a3"
+                ],
+                "spl_set_id": [
+                  "9dea4789-bf1c-1577-e053-2a95a90a5381"
+                ],
+                "package_ndc": [
+                  "61047-120-01",
+                  "61047-120-02",
+                  "61047-120-03"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300673998308",
+                  "0300673998421"
+                ],
+                "unii": [
+                  "012C11ZU6G"
+                ]
+              },
+              "set_id": "9dea4789-bf1c-1577-e053-2a95a90a5381",
+              "spl_product_data_elements": [
+                "Lamisil AT Cream Terbinafine Hydrochloride CETYL PALMITATE ISOPROPYL MYRISTATE WATER SODIUM HYDROXIDE SORBITAN MONOSTEARATE TERBINAFINE HYDROCHLORIDE TERBINAFINE CETYL ALCOHOL POLYSORBATE 60 STEARYL ALCOHOL BENZYL ALCOHOL"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "Uses - cure most jock itch (tinea cruris) and ringworm (tinea corporis) - relieves itching, burning, cracking andf scaling which accompany this condition"
+              ]
+            },
+            {
+              "effective_time": "20251002",
+              "id": "1aa5e03a-432b-4154-ab6e-6dbce7a67109",
+              "openfda": {
+                "application_number": [
+                  "NDA020980"
+                ],
+                "brand_name": [
+                  "Lamisil AT Cream"
+                ],
+                "generic_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Karo Healthcare Inc."
+                ],
+                "product_ndc": [
+                  "84485-4030"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "992528",
+                  "992530"
+                ],
+                "spl_id": [
+                  "1aa5e03a-432b-4154-ab6e-6dbce7a67109"
+                ],
+                "spl_set_id": [
+                  "1aa5e03a-432b-4154-ab6e-6dbce7a67109"
+                ],
+                "package_ndc": [
+                  "84485-4030-1"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "012C11ZU6G"
+                ]
+              },
+              "set_id": "1aa5e03a-432b-4154-ab6e-6dbce7a67109",
+              "spl_product_data_elements": [
+                "Lamisil AT Cream Terbinafine Hydrochloride CETYL ALCOHOL POLYSORBATE 60 STEARYL ALCOHOL BENZYL ALCOHOL CETYL PALMITATE ISOPROPYL MYRISTATE WATER SODIUM HYDROXIDE SORBITAN MONOSTEARATE TERBINAFINE HYDROCHLORIDE TERBINAFINE"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Uses \u2022 cures most athlete's foot (tinea pedis) \u2022 cures most jock itch (tinea cruris) and ringworm (tinea corporis) \u2022 relieves itching, burning, cracking and scaling which accompany these conditions"
+              ]
+            },
+            {
+              "effective_time": "20250917",
+              "id": "3f018131-adda-6d1b-e063-6394a90a09f5",
+              "openfda": {
+                "application_number": [
+                  "NDA020980"
+                ],
+                "brand_name": [
+                  "LAMISIL AT TERBINAFINE HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Voyant Beauty, Inc."
+                ],
+                "product_ndc": [
+                  "61047-139"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "992528",
+                  "992530"
+                ],
+                "spl_id": [
+                  "3f018131-adda-6d1b-e063-6394a90a09f5"
+                ],
+                "spl_set_id": [
+                  "1fd313ad-a3d9-6c86-e063-6394a90a7ae4"
+                ],
+                "package_ndc": [
+                  "61047-139-01",
+                  "61047-139-02"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "012C11ZU6G"
+                ]
+              },
+              "set_id": "1fd313ad-a3d9-6c86-e063-6394a90a7ae4",
+              "spl_product_data_elements": [
+                "LAMISIL AT TERBINAFINE HYDROCHLORIDE Terbinafine hydrochloride SORBITAN MONOSTEARATE BENZYL ALCOHOL POLYSORBATE 60 STEARYL ALCOHOL WATER CETYL ALCOHOL SODIUM HYDROXIDE ISOPROPYL MYRISTATE TERBINAFINE HYDROCHLORIDE TERBINAFINE CETYL PALMITATE"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "- cures most athlete's foot (tinea pedis) - cure most jock itch (tinea cruris) and ringworm (tinea corporis) - relieves itching, burning, cracking andf scaling which accompany this condition"
+              ]
+            },
+            {
+              "effective_time": "20250109",
+              "id": "dc1dfa6d-7d6d-43cf-a25a-8497e3430bcd",
+              "openfda": {
+                "application_number": [
+                  "NDA020980"
+                ],
+                "brand_name": [
+                  "Lamisil AT Cream"
+                ],
+                "generic_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Karo Healthcare Inc."
+                ],
+                "product_ndc": [
+                  "84485-3607"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "992528",
+                  "992530"
+                ],
+                "spl_id": [
+                  "dc1dfa6d-7d6d-43cf-a25a-8497e3430bcd"
+                ],
+                "spl_set_id": [
+                  "0f59271d-997f-4dcc-aae3-900b53df1c95"
+                ],
+                "package_ndc": [
+                  "84485-3607-1"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "012C11ZU6G"
+                ]
+              },
+              "set_id": "0f59271d-997f-4dcc-aae3-900b53df1c95",
+              "spl_product_data_elements": [
+                "Lamisil AT Cream Terbinafine Hydrochloride TERBINAFINE HYDROCHLORIDE TERBINAFINE CETYL ALCOHOL POLYSORBATE 60 STEARYL ALCOHOL BENZYL ALCOHOL CETYL PALMITATE ISOPROPYL MYRISTATE WATER SODIUM HYDROXIDE SORBITAN MONOSTEARATE Carton Tube"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Uses cures most jock itch (tinea cruris) relieves itching, burning, cracking and scaling which accompany these conditions"
+              ]
+            },
+            {
+              "effective_time": "20250109",
+              "id": "58726dc3-45ee-4543-8863-3949940fb64e",
+              "openfda": {
+                "application_number": [
+                  "NDA020980"
+                ],
+                "brand_name": [
+                  "Lamisil AT Cream"
+                ],
+                "generic_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Karo Healthcare Inc."
+                ],
+                "product_ndc": [
+                  "84485-3748"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "992528",
+                  "992530"
+                ],
+                "spl_id": [
+                  "58726dc3-45ee-4543-8863-3949940fb64e"
+                ],
+                "spl_set_id": [
+                  "7f8434c2-60c9-4aeb-b0b8-f69107e74609"
+                ],
+                "package_ndc": [
+                  "84485-3748-3"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "012C11ZU6G"
+                ]
+              },
+              "set_id": "7f8434c2-60c9-4aeb-b0b8-f69107e74609",
+              "spl_product_data_elements": [
+                "Lamisil AT Cream Terbinafine Hydrochloride CETYL ALCOHOL POLYSORBATE 60 STEARYL ALCOHOL BENZYL ALCOHOL CETYL PALMITATE ISOPROPYL MYRISTATE WATER SODIUM HYDROXIDE SORBITAN MONOSTEARATE TERBINAFINE HYDROCHLORIDE TERBINAFINE Vertical Carton Label Horizontal Carton"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "Uses cures most athlete's foot (tinea pedis) cures most jock itch (tinea cruris) and ringworm (tinea corporis) relieves itching, burning, cracking and scaling which accompany these conditions"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

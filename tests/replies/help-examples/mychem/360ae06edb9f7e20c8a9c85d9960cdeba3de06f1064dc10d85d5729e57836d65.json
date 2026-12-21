@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22nivolumab%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22nivolumab%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1796714770,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 142,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":1,"max_score":26.92773,"hits":[{"_id":"CHEMBL2108738","_score":26.92773,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL2108738","molecule_synonyms":[{"molecule_synonym":"BMS-936558","syn_type":"RESEARCH_CODE","synonyms":"BMS-936558"},{"molecule_synonym":"BMS-986298","syn_type":"RESEARCH_CODE","synonyms":"BMS-986298"},{"molecule_synonym":"MDX-1106","syn_type":"RESEARCH_CODE","synonyms":"MDX-1106"},{"molecule_synonym":"MDX1106","syn_type":"RESEARCH_CODE","synonyms":"MDX1106"},{"molecule_synonym":"Nivolumab","syn_type":"ATC","synonyms":"NIVOLUMAB"},{"molecule_synonym":"Nivolumab","syn_type":"BNF","synonyms":"NIVOLUMAB"},{"molecule_synonym":"Nivolumab","syn_type":"EMA","synonyms":"NIVOLUMAB"},{"molecule_synonym":"Nivolumab","syn_type":"FDA","synonyms":"NIVOLUMAB"},{"molecule_synonym":"Nivolumab","syn_type":"INN","synonyms":"NIVOLUMAB"},{"molecule_synonym":"Nivolumab","syn_type":"JAN","synonyms":"NIVOLUMAB"},{"molecule_synonym":"Nivolumab","syn_type":"MERCK_INDEX","synonyms":"NIVOLUMAB"},{"molecule_synonym":"Nivolumab","syn_type":"OTHER","synonyms":"NIVOLUMAB"},{"molecule_synonym":"Nivolumab","syn_type":"USAN","synonyms":"NIVOLUMAB"},{"molecule_synonym":"Nivolumab bms","syn_type":"TRADE_NAME","synonyms":"NIVOLUMAB BMS"},{"molecule_synonym":"Nivolumab component of bms-986213","syn_type":"TRADE_NAME","synonyms":"NIVOLUMAB COMPONENT OF BMS-986213"},{"molecule_synonym":"Nivolumab component of opdualag","syn_type":"TRADE_NAME","synonyms":"NIVOLUMAB COMPONENT OF OPDUALAG"},{"molecule_synonym":"ONO-4538","syn_type":"RESEARCH_CODE","synonyms":"ONO-4538"},{"molecule_synonym":"Opdivo","syn_type":"TRADE_NAME","synonyms":"OPDIVO"}],"pref_name":"NIVOLUMAB"}}]}
+      }
+    }
+  ]
+}

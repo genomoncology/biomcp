@@ -1,0 +1,15 @@
+{
+  "nct_id": "NCT07751042",
+  "status": "RECRUITING",
+  "title": "Phase 1/2 Study of Intravenous Injection of STX-003 …"
+}
+{
+  "nct_id": "NCT07562841",
+  "status": "RECRUITING",
+  "title": "Au-TMP and Radiotherapy for Advanced Melanoma With A…"
+}
+{
+  "nct_id": "NCT07870265",
+  "status": "RECRUITING",
+  "title": "Detection of the BRAF V600E Mutation in Liquid Biops…"
+}

@@ -1,0 +1,32 @@
+{
+  "live_check": "Synthetic HGNC subset omits the public GO alias; recorded input grammar control only.",
+  "feature": "gene-retired",
+  "story": "Retired syntax has fixed guidance without consuming legitimate gene inputs",
+  "replay": "gene/main",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "go",
+        "diagnostics",
+        "--section",
+        "all"
+      ],
+      "expect": {
+        "/query/input": [
+          "go",
+          "diagnostics"
+        ],
+        "/query/section": [
+          "all"
+        ],
+        "/result/items/*/answer/resolution": [
+          "not-found",
+          "not-found"
+        ]
+      },
+      "exit": 1
+    }
+  ]
+}

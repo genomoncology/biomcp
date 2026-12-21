@@ -1,0 +1,44 @@
+feature: query-validation
+live_check: local-only grammar decisions before source access
+story: A recognized selector for an unsupported record type names the route gap before contacting a provider.
+steps:
+  - run: [get, variant, rs1801133, snpedia]
+    exit: 2
+    is_error: true
+    expect:
+      /error/message: BioMCP has no route for MyVariant.info SNPedia annotations.
+  - run: [get, pgx, alleles, --gene, CYP2C9, --source, cpic]
+    exit: 2
+    is_error: true
+    expect:
+      /error/message: BioMCP has no route for standalone CPIC allele records. CPIC diplotype lookup accepts a pair of alleles.
+  - run: [get, pgx, annotations, --gene, CYP2C9, --source, clinpgx, --kind, variant]
+    exit: 2
+    is_error: true
+    expect:
+      /error/message: BioMCP has no route for ClinPGx variant-kind annotations by gene.
+  - run: [get, disease, 'MESH:D006816']
+    exit: 2
+    is_error: true
+    expect:
+      /error/message: BioMCP has no route for MeSH disease IDs. Search by disease name to find a supported ID.
+  - run: [get, disease, '47', prevalence, --source, seer]
+    exit: 2
+    is_error: true
+    expect:
+      /error/message: BioMCP has no route for SEER prevalence records. SEER incidence and survival use their own sections.
+  - run: [get, article, 'PAT:US2020123456']
+    exit: 2
+    is_error: true
+    expect:
+      /error/message: BioMCP has no route for Europe PMC patents or theses.
+  - run: [get, article, 'ETH:123456']
+    exit: 2
+    is_error: true
+    expect:
+      /error/message: BioMCP has no route for Europe PMC patents or theses.
+  - run: [get, article, NBK554742]
+    exit: 2
+    is_error: true
+    expect:
+      /error/message: BioMCP has no route for NCBI Bookshelf IDs.

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/MONDO%3A0020668?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "fetched": 1796067894,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 322,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"MONDO:0020668","_version":1,"mondo":{"is_obsolete":true,"label":"obsolete spastic paraplegia 5B","mondo":"MONDO:0020668","replaced_by":"MONDO:0010047","synonym":{"related":["SPG5B"]},"xrefs":{"omim":["600146"]}}}
+      }
+    }
+  ]
+}

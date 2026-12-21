@@ -1,0 +1,64 @@
+{
+  "feature": "variant-normalization",
+  "live_check": "synthetic response-only edit of the named replay",
+  "story": "A wholly malformed equivalent-description group is refused and counted, not only noted as a field.",
+  "replay": "variant/normalization/mutalyzer-group-refused",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "mutalyzer",
+        "--hgvs",
+        "NM_004333.4:c.1799T>A"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/results/0/outcome": "unresolved",
+        "/result/results/0/total_mappings": 3,
+        "/problems/*/field": [
+          "equivalent_descriptions.g"
+        ],
+        "/incomplete/0/source": "mutalyzer",
+        "/result/results/0/mappings": {
+          "count": 2
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "normalize",
+          "normalize": {
+            "source": "mutalyzer",
+            "hgvs": "NM_004333.4:c.1799T>A",
+            "limit": 3
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/results/0/outcome": "unresolved",
+        "/result/results/0/total_mappings": 3,
+        "/problems/*/field": [
+          "equivalent_descriptions.g"
+        ],
+        "/incomplete/0/source": "mutalyzer",
+        "/result/results/0/mappings": {
+          "count": 2
+        },
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    }
+  ]
+}

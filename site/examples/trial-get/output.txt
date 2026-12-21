@@ -1,0 +1,12 @@
+{
+  "id": "NCT06887088",
+  "title": "Encorafenib and biNimetinib Followed by CEmiplimab…",
+  "status": "RECRUITING",
+  "phases": [
+    "PHASE2"
+  ],
+  "conditions": [
+    "Melanoma BRAF V600E/K Mutated",
+    "Melanoma and Brain Metastases"
+  ]
+}

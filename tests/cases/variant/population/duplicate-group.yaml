@@ -1,0 +1,108 @@
+{
+  "feature": "variant-population",
+  "live_check": "synthetic response-only edit of the named replay",
+  "story": "An ambiguous population ID refuses both occurrences while both routes preserve the allele counts.",
+  "replay": "variant-population/duplicate-group",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "population",
+        "CA123643",
+        "--detail"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 28,
+        "/result/population/data/exome/ac": 2,
+        "/problems/*/field": {
+          "includes_all_of": [
+            "exome.populations.remaining.id",
+            "dataset_version"
+          ]
+        },
+        "/incomplete/*/code": {
+          "includes": "record.declined"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "population",
+          "population": {
+            "input": "CA123643",
+            "detail": true
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/page/total": 28,
+        "/result/population/data/exome/ac": 2,
+        "/problems/*/field": {
+          "includes_all_of": [
+            "exome.populations.remaining.id",
+            "dataset_version"
+          ]
+        },
+        "/incomplete/*/code": {
+          "includes": "record.declined"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CA123643",
+        "population"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/candidates/0/sections/population/data/exome/ac": 2,
+        "/problems/*/field": {
+          "includes_all_of": [
+            "exome.populations.remaining.id",
+            "dataset_version"
+          ]
+        },
+        "/incomplete/*/code": {
+          "includes": "record.declined"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "input": "CA123643",
+            "section": [
+              "population"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/candidates/0/sections/population/data/exome/ac": 2,
+        "/problems/*/field": {
+          "includes_all_of": [
+            "exome.populations.remaining.id",
+            "dataset_version"
+          ]
+        },
+        "/incomplete/*/code": {
+          "includes": "record.declined"
+        }
+      }
+    }
+  ]
+}

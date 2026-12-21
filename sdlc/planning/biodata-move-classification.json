@@ -1,0 +1,1449 @@
+{
+ "content": {
+  "AdverseEventDrug": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "AdverseEventReaction": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "AdverseEventDevice": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "AdverseEventNarrativeItem": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "AdverseEventFaersCard": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "AdverseEventMaudeCard": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "AdverseEventHeader": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "AdverseEventPatient": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "AdverseEventReporter": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "AdverseEventUnmappedCode": {
+   "family": "adverse_event",
+   "mark": "R"
+  },
+  "VaersRow": {
+   "family": "adverse_event",
+   "mark": "M"
+  },
+  "VaersNotice": {
+   "family": "adverse_event",
+   "mark": "M"
+  },
+  "VaersScope": {
+   "family": "adverse_event",
+   "mark": "M"
+  },
+  "VaersSummary": {
+   "family": "adverse_event",
+   "mark": "M"
+  },
+  "GtrHeader": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "GtrCard": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "GtrNativeStatus": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "DiagnosticLaboratory": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "DiagnosticPmaHeader": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "DiagnosticPmaRegulatory": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "DiagnosticGeneRow": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "DiagnosticConditionRow": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "DiagnosticConditionReference": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "CompanionShared": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "CompanionLinks": {
+   "family": "diagnostic",
+   "mark": "R"
+  },
+  "GtrLabAddress": {
+   "family": "diagnostic",
+   "mark": "M"
+  },
+  "GtrLabCertification": {
+   "family": "diagnostic",
+   "mark": "M"
+  },
+  "DiagnosticClearance": {
+   "family": "diagnostic",
+   "mark": "M"
+  },
+  "DeviceRecallHeader": {
+   "family": "diagnostic",
+   "mark": "M"
+  },
+  "DeviceRecallCard": {
+   "family": "diagnostic",
+   "mark": "M"
+  },
+  "GwasAssociation": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasEffectAllele": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasCatalogAllele": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasTrait": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasStudy": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasStudySample": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasLocus": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasReportedGene": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasAncestry": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasCountry": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "GwasCatalogAlleleKind": {
+   "family": "gwas",
+   "mark": "M"
+  },
+  "ClinGenGene": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "ClinGenActionability": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "ClinGenActionabilityRow": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "ClinGenActionabilityPair": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "ClinGenGeneDosage": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "ClinGenValidity": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "ClinGenRegion": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "ClinGenRegionDosage": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "GenccSubmission": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "Constraint": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "GeneExpression": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "TissueNtpm": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "CancerPtpm": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "RnaAbundance": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "RnaUnit": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "Oncokb": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "OncokbCard": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "OncokbTranscript": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "OncokbGeneType": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "CivicGene": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "WithdrawnGene": {
+   "family": "gene",
+   "mark": "M"
+  },
+  "GeneHeader": {
+   "family": "gene",
+   "mark": "R"
+  },
+  "UnmappedAssertion": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AssertionDetail": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AssertionConditionRelationship": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AssertionCondition": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AssertionDocument": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AssertionAssessment": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AssertionKind": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AssertionDomain": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "ClinvarIncluded": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "VariantAssertion": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicNativeClaim": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicTherapy": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicMember": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicProfile": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicProfileName": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicStatement": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicCommonStatement": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicStatus": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicKind": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicSignificance": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicFeatureType": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "VariantOncokb": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "OncokbVariantRecord": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "OncokbCitation": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "HotspotRecord": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "HotspotAlternate": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "GnomadCounts": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "VariantPopulation": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CosmicRecord": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "PredictorContext": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeOntology": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeBiosample": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeTrack": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeGene": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeValue": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeScalar": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeStrand": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeOntologyType": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeBiosampleType": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeEndedness": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeDataType": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "AlphaGenomeNonfiniteKind": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "VariantTranscript": {
+   "family": "variant",
+   "mark": "M"
+  },
+  "CivicCondition": {
+   "family": "variant",
+   "mark": "R"
+  },
+  "OncokbConcept": {
+   "family": "variant",
+   "mark": "R"
+  },
+  "CosmicCoordinates": {
+   "family": "variant",
+   "mark": "R"
+  },
+  "AlphaGenomeVariant": {
+   "family": "variant",
+   "mark": "R"
+  },
+  "AlphaGenomeInterval": {
+   "family": "variant",
+   "mark": "R"
+  },
+  "RecurrenceStudy": {
+   "family": "variant",
+   "mark": "R"
+  },
+  "DiseaseSite": {
+   "family": "disease",
+   "mark": "M"
+  },
+  "OrphanetPrevalence": {
+   "family": "disease",
+   "mark": "M"
+  },
+  "OrphanetEpidemiology": {
+   "family": "disease",
+   "mark": "M"
+  },
+  "HpoGeneLink": {
+   "family": "disease",
+   "mark": "M"
+  },
+  "HpoDiseaseMatch": {
+   "family": "disease",
+   "mark": "M"
+  },
+  "DiseaseCurationGene": {
+   "family": "disease",
+   "mark": "R"
+  },
+  "DrugFdaProduct": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugFdaIngredient": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugFdaSubmission": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugFdaProperty": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugFdaDocument": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugFdaOriginalApproval": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugFdaLatestSubmission": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugRecallHeader": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugRecallCard": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugRecallClassification": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugWhoRow": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugWhoCard": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugEssentialMedicineListing": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugEssentialMedicineDecision": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugSafetyCommunication": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugSafetySignal": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugWithdrawal": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugMarket": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "LabelVersion": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "PurpleBookPresentation": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "PurpleBookProduct": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "PurpleBookReference": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "PurpleBookLicense": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DateRoleLabel": {
+   "family": "drug",
+   "mark": "M"
+  },
+  "DrugHeader": {
+   "family": "drug",
+   "mark": "R"
+  },
+  "DrugCard": {
+   "family": "drug",
+   "mark": "R"
+  },
+  "DrugIndicationRow": {
+   "family": "drug",
+   "mark": "R"
+  },
+  "DrugCivicProfile": {
+   "family": "drug",
+   "mark": "R"
+  },
+  "DrugCivicMember": {
+   "family": "drug",
+   "mark": "R"
+  },
+  "TrialPostedCard": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialEnrollment": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialResultRecord": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialPostedOutcome": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialResultGroup": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialResultDenominator": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialResultCount": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialResultClass": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialResultCategory": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialResultMeasurement": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialResultAnalysis": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialAdverseEvents": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialEventGroup": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialEvent": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialEventStats": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialParticipantFlow": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialFlowPeriod": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialFlowMilestone": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialFlowAchievement": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialFlowDrop": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialFlowReason": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialBaseline": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialBaselineMeasure": {
+   "family": "trial_ctgov",
+   "mark": "M"
+  },
+  "TrialHeader": {
+   "family": "trial_ctgov",
+   "mark": "R"
+  },
+  "TrialEligibilityPage": {
+   "family": "trial_ctgov",
+   "mark": "R"
+  },
+  "NciDisease": {
+   "family": "trial_nci",
+   "mark": "M"
+  },
+  "NciDiseaseRef": {
+   "family": "trial_nci",
+   "mark": "M"
+  },
+  "NciTrialBiomarker": {
+   "family": "trial_nci",
+   "mark": "M"
+  },
+  "NciMatchedSite": {
+   "family": "trial_nci",
+   "mark": "M"
+  },
+  "NciCriterion": {
+   "family": "trial_nci",
+   "mark": "M"
+  },
+  "NciIntervention": {
+   "family": "trial_nci",
+   "mark": "M"
+  },
+  "NciEligibilityStructured": {
+   "family": "trial_nci",
+   "mark": "M"
+  },
+  "NciTrialPhase": {
+   "family": "trial_nci",
+   "mark": "M"
+  },
+  "NciOutcome": {
+   "family": "trial_nci",
+   "mark": "R"
+  },
+  "NciArm": {
+   "family": "trial_nci",
+   "mark": "R"
+  },
+  "NciEligibility": {
+   "family": "trial_nci",
+   "mark": "R"
+  },
+  "BiomarkerHeader": {
+   "family": "nci_other_grant",
+   "mark": "M"
+  },
+  "BiomarkerCard": {
+   "family": "nci_other_grant",
+   "mark": "M"
+  },
+  "Organization": {
+   "family": "nci_other_grant",
+   "mark": "M"
+  },
+  "Grant": {
+   "family": "nci_other_grant",
+   "mark": "M"
+  },
+  "GrantInstitute": {
+   "family": "nci_other_grant",
+   "mark": "M"
+  },
+  "GrantOrganization": {
+   "family": "nci_other_grant",
+   "mark": "M"
+  },
+  "GrantInvestigator": {
+   "family": "nci_other_grant",
+   "mark": "M"
+  },
+  "OrganizationCoordinates": {
+   "family": "nci_other_grant",
+   "mark": "R"
+  },
+  "Indexing": {
+   "family": "article",
+   "mark": "M"
+  },
+  "Tldr": {
+   "family": "article",
+   "mark": "M"
+  },
+  "Citations": {
+   "family": "article",
+   "mark": "M"
+  },
+  "AnnotatedEntity": {
+   "family": "article",
+   "mark": "M"
+  },
+  "FigureCaption": {
+   "family": "article",
+   "mark": "M"
+  },
+  "SupplementFile": {
+   "family": "article",
+   "mark": "M"
+  },
+  "LitVarCandidate": {
+   "family": "article",
+   "mark": "M"
+  },
+  "ArticleSentence": {
+   "family": "article",
+   "mark": "M"
+  },
+  "PdfLink": {
+   "family": "article",
+   "mark": "M"
+  },
+  "OpenAccessStatus": {
+   "family": "article",
+   "mark": "M"
+  },
+  "CitationIntent": {
+   "family": "article",
+   "mark": "M"
+  },
+  "AnnotationKind": {
+   "family": "article",
+   "mark": "M"
+  },
+  "ArticleKey": {
+   "family": "article",
+   "mark": "R"
+  },
+  "ArticleItem": {
+   "family": "article",
+   "mark": "R"
+  },
+  "ProteinInteraction": {
+   "family": "protein",
+   "mark": "M"
+  },
+  "InteractionEvidence": {
+   "family": "protein",
+   "mark": "M"
+  },
+  "ProteinChemblTarget": {
+   "family": "protein",
+   "mark": "M"
+  },
+  "PathwayHeader": {
+   "family": "pathway",
+   "mark": "R"
+  },
+  "PhenotypeMatch": {
+   "family": "phenotype",
+   "mark": "M"
+  },
+  "PhenotypeBestMatch": {
+   "family": "phenotype",
+   "mark": "M"
+  },
+  "PhenotypeMatchMethod": {
+   "family": "phenotype",
+   "mark": "M"
+  },
+  "PhenotypeMatchTerm": {
+   "family": "phenotype",
+   "mark": "R"
+  },
+  "PhenotypeAncestor": {
+   "family": "phenotype",
+   "mark": "R"
+  },
+  "CellLineChemblRecord": {
+   "family": "cell_line",
+   "mark": "M"
+  },
+  "CellLineHeader": {
+   "family": "cell_line",
+   "mark": "R"
+  },
+  "CellLineRelease": {
+   "family": "cell_line",
+   "mark": "R"
+  },
+  "CellLineCard": {
+   "family": "cell_line",
+   "mark": "R"
+  },
+  "StudyMutation": {
+   "family": "study",
+   "mark": "M"
+  },
+  "StudySample": {
+   "family": "study",
+   "mark": "M"
+  },
+  "StudyStructuralVariant": {
+   "family": "study",
+   "mark": "M"
+  },
+  "StudyCopyNumber": {
+   "family": "study",
+   "mark": "M"
+  }
+ },
+ "wrappers": {
+  "reply card, page, section or computed aggregate": [
+   "VariantComponent",
+   "VariantPredictors",
+   "VariantConservation",
+   "VariantCosmic",
+   "ComponentTerms",
+   "ComponentUpload",
+   "ComponentLabel",
+   "Article",
+   "ArticleHeader",
+   "PhenotypeTermCard",
+   "PhenotypeMatches",
+   "PgxHeader",
+   "PgxSearchHeader",
+   "PgxPageInfo",
+   "PgxPhenotypeRows",
+   "PgxDiscovery",
+   "PgxRecommendations",
+   "PgxCard",
+   "PgxDiplotype",
+   "PgxAnnotations",
+   "PgxAnnotationIdentity",
+   "PgxAnnotation",
+   "CappedPage",
+   "CellLinePage",
+   "CellLineVariationMatch",
+   "CellLineSections",
+   "CellLineNames",
+   "CellLineXrefs",
+   "CellLineVariants",
+   "CellLineIdentityPage",
+   "CellLineChembl",
+   "CellLineAssayCount",
+   "CellLineFilteredPage",
+   "VariantHotspots",
+   "ArticleSections",
+   "TrialCards",
+   "TrialCardItem",
+   "TrialItemFailure",
+   "TrialSections",
+   "TrialEligibilityAgeScope",
+   "TrialEligibilityArm",
+   "TrialRecords",
+   "TrialArmRecord",
+   "TrialLocationsPage",
+   "TrialSite",
+   "TrialContactRecord",
+   "TrialConditionResolution",
+   "DiseaseHeader",
+   "DiseaseCard",
+   "DiseaseAssociationItem",
+   "DiseaseSynonymItem",
+   "OrphadataExportAttributions",
+   "DiseaseXrefItem",
+   "VariantNormalization",
+   "NormalizationResult",
+   "TranscriptFit",
+   "NormalizationField",
+   "NormalizationMessage",
+   "VariantRecurrence",
+   "RecurrenceTerms",
+   "NciTrial",
+   "NciTrialPage",
+   "NciTrialCards",
+   "NciTrialItem",
+   "NciTrialSections",
+   "NciEligibilityPage",
+   "NciArmRecord",
+   "NciTextPage",
+   "AlphaGenomeScorerPage",
+   "VariantAlphaGenome",
+   "CompanionDiagnosticRow",
+   "CompanionOwned",
+   "TextPart",
+   "FullText",
+   "TextHit",
+   "ArticleTextResult",
+   "TextContent",
+   "ArticleSaved",
+   "VariantCard",
+   "VariantHeader",
+   "VariantSections",
+   "VariantPage",
+   "VariantSearchExclusions",
+   "DiseaseCuration",
+   "DiseaseCurationCoverage",
+   "DiseaseValidity",
+   "ArticleResolution",
+   "ArticleMatch",
+   "ArticleCardItem",
+   "ArticleCards",
+   "VariantAssertions",
+   "GrantPage",
+   "TrialPage",
+   "TrialSiteCounts",
+   "TrialSiteCount",
+   "TrialParameter",
+   "TrialDocumentSaved",
+   "TrialDocumentText",
+   "TrialDocumentHit",
+   "TrialDocumentReadResult",
+   "TrialDocumentResult",
+   "TrialDocumentSaveQuery",
+   "VariantGwas",
+   "VariantPopulationResult",
+   "PathwayPageInfo",
+   "PathwayPage",
+   "PathwayCard",
+   "PathwayGenes",
+   "PathwayGeneCount",
+   "PathwayLeftOut",
+   "PathwayNamespaceCount",
+   "WikiPathwaysCatalogReceipt",
+   "WikiPathwaysSync",
+   "VariantCivic",
+   "CivicClaimPage",
+   "OrganizationPage",
+   "DiagnosticCandidate",
+   "DiagnosticCard",
+   "DiagnosticRegulatoryFragment",
+   "DiagnosticPmaCard",
+   "DiagnosticSummary",
+   "HpoTermMatch",
+   "Match",
+   "GeneIdentity",
+   "GeneResolution",
+   "VariantGetQuery",
+   "DiagnosticProductCodeCount",
+   "DiagnosticProductCodeCounts",
+   "GeneItem",
+   "GeneCards",
+   "GenePage",
+   "SyncQuery",
+   "SyncResult",
+   "GeneSections",
+   "WithheldArticleText",
+   "ArticlePage",
+   "ArticleEdgePage",
+   "BiomarkerPage",
+   "BiomarkerResult",
+   "Supplements",
+   "SheetRow",
+   "FirstSheetRow",
+   "CellFragment",
+   "SheetInfo",
+   "SupplementContent",
+   "ArticleSupplementResult",
+   "EvidenceContext",
+   "EvidenceParagraph",
+   "CitationContexts",
+   "CitationParagraphs",
+   "ArticleEvidenceResult",
+   "ArticleRecommendations",
+   "PdfSaved",
+   "ArticlePdfResult",
+   "Capped",
+   "ClinVarGeneCounts",
+   "ClinVarGermlineCounts",
+   "ClinVarReviewCounts",
+   "ClinGenActionabilityContext",
+   "GenccGene",
+   "DrugIndications",
+   "DrugIndicationsPart",
+   "PurpleBookDesignationCount",
+   "DrugPurpleBookProducts",
+   "DrugSafetyMatch",
+   "DrugSafetyCommunicationPage",
+   "DrugSafetyCommunicationCard",
+   "DrugPage",
+   "DrugRecords",
+   "DrugLabelFragment",
+   "DrugLabelText",
+   "DrugLabel",
+   "DrugTargets",
+   "DrugRegulatoryContext",
+   "DrugCivic",
+   "DrugApprovals",
+   "DrugRegulatory",
+   "DrugInteractions",
+   "DrugLevelCount",
+   "DrugXrefs",
+   "DrugNameResolution",
+   "DrugEssentialMedicines",
+   "DrugPurpleBookPage",
+   "DrugFdaSupplementPurpose",
+   "DrugFdaCandidate",
+   "DrugFdaPage",
+   "DrugSections",
+   "DrugSectionPart",
+   "DrugSectionReply",
+   "DrugXrefsPart",
+   "DrugTargetsPart",
+   "DrugCivicPart",
+   "DrugLabelPart",
+   "DrugApprovalsPart",
+   "DrugRegulatoryPart",
+   "DrugInteractionsPart",
+   "DrugLabelMatches",
+   "DrugLabelExcerpt",
+   "DrugRecallPage",
+   "DrugSafetySignalPage",
+   "DrugWithdrawalPage",
+   "DrugWhoPage",
+   "DrugWhoGet",
+   "DrugMarketsGet",
+   "DrugMarkets",
+   "DrugLabelHistory",
+   "LabelVersionMatch",
+   "DrugCivicStreams",
+   "DrugCivicPage",
+   "DrugCivicClaim",
+   "DrugOncokbLookup",
+   "StudySnapshot",
+   "StudyPage",
+   "StudyCard",
+   "StudyFiles",
+   "StudySamples",
+   "StudyMutations",
+   "StudyStructuralVariants",
+   "AuthorPage",
+   "AuthorLiterature",
+   "AuthorPublication",
+   "AuthorCards",
+   "AuthorCardItem",
+   "OrcidWorks",
+   "AdverseEventPage",
+   "AdverseEventRecords",
+   "AdverseEventIdentifierRecords",
+   "AdverseEventIdentifiers",
+   "AdverseEventIdentityCounts",
+   "AdverseEventReactionCount",
+   "AdverseEventReceivedCount",
+   "AdverseEventReactionCounts",
+   "GwasPage",
+   "GwasAssociationCard",
+   "GwasLoci",
+   "GwasAncestries",
+   "GwasPageQuery",
+   "GwasStudyPage",
+   "GwasStudyRow",
+   "ProteinDomains",
+   "ProteinComplexes",
+   "ProteinCard",
+   "ProteinCardItem",
+   "ProteinSections",
+   "ProteinSequenceResult",
+   "ProteinFunctionResult",
+   "ProteinSectionPage",
+   "ProteinInteractions",
+   "ProteinChembl",
+   "ProteinFeatures",
+   "ProteinFeatureRow",
+   "ProteinFeaturePage"
+  ],
+  "request, selector or research tool": [
+   "ResearchHit",
+   "ResearchEnvelope",
+   "ResearchSearchMetadata",
+   "ResearchSearch",
+   "ResearchFetch",
+   "ArticleInput",
+   "PhenotypeSearch",
+   "PhenotypeSearchCommand",
+   "PhenotypeGet",
+   "PgxGetCommand",
+   "PgxSearch",
+   "PgxGeneSearch",
+   "PgxGet",
+   "PgxAnnotationGet",
+   "CellLineSearchCommand",
+   "CellLineInput",
+   "CellLineSearch",
+   "CellLineGet",
+   "CellLineAssayCountQuery",
+   "CopyReceipt",
+   "SourceOutcome",
+   "SourceNotice",
+   "DrugFdaSort",
+   "LabelApplicationType",
+   "DrugSearch",
+   "SearchName",
+   "DrugGetCommand",
+   "DrugGet",
+   "GetFields",
+   "DrugSource",
+   "ResolvedSearch",
+   "StudySearch",
+   "StudyGet",
+   "AuthorSearchSource",
+   "AuthorSearch",
+   "AuthorGet",
+   "AuthorPapersQuery",
+   "AssertionId",
+   "ArticlePdf",
+   "SharedSource",
+   "CivicEvidenceFilter",
+   "TrialGet",
+   "VariantRegion",
+   "MyVariantQuery",
+   "VariantSearch",
+   "SheetRows",
+   "ArticleSupplement",
+   "ArticleRecommend",
+   "VariantNormalize",
+   "VariantRecurrenceQuery",
+   "ProteinQuery",
+   "ArticleText",
+   "VariantGet",
+   "VariantGetEcho",
+   "VariantAssertionsGet",
+   "GeneInput",
+   "GrantSearch",
+   "ArticleEvidence",
+   "VariantSpellings",
+   "VariantInput",
+   "VariantNamespace",
+   "LookupInput",
+   "GetLookupInput",
+   "RecurrenceInput",
+   "TrialSearch",
+   "TrialDocumentGet",
+   "VariantPopulationQuery",
+   "VariantPopulationQueryEcho",
+   "GeneGet",
+   "Request",
+   "Rewrite",
+   "CommandSpec",
+   "ArticleGet",
+   "OrganizationSearch",
+   "ArticleEdges",
+   "EdgeSource",
+   "QueryInvalid",
+   "GeneSearch",
+   "ArticleSort",
+   "ArticleType",
+   "ArticleSearch",
+   "BiomarkerSearch",
+   "BiomarkerGet",
+   "DiseaseSearch",
+   "DiseaseSearchCommand",
+   "DiseaseId",
+   "DiseaseGet",
+   "GetFields",
+   "NumericDiseaseId",
+   "PathwaySearch",
+   "PathwayGet",
+   "DiagnosticId",
+   "DiagnosticGet",
+   "DiagnosticSearch",
+   "TrialStatusFilter",
+   "TrialPhaseFilter",
+   "AdverseEventSearchCommand",
+   "AdverseEventSearch",
+   "AdverseEventGet",
+   "GwasSearch",
+   "GwasGet",
+   "GwasSectionPage",
+   "GwasAssociationGet",
+   "GwasStudyGet",
+   "GwasSearchCommand",
+   "GwasGetCommand",
+   "ProteinInput",
+   "ProteinEntryName",
+   "ProteinSearch",
+   "ProteinGet",
+   "ProteinSequenceQuery",
+   "Source",
+   "Reason",
+   "Use",
+   "ArticleMatchKind",
+   "PhenotypeSource",
+   "PhenotypeSection",
+   "PhenotypeGroup",
+   "PhenotypeMetric",
+   "PhenotypeSearchMode",
+   "PgxSource",
+   "PgxSection",
+   "PgxAnnotationKind",
+   "PgxEvidenceLevel",
+   "PgxTotalKind",
+   "CellLineSection",
+   "SourceState",
+   "CopyOrigin",
+   "CacheProblem",
+   "DrugSection",
+   "DrugNameSelector",
+   "StudySection",
+   "AuthorPaperSection",
+   "CivicEvidenceLevel",
+   "CivicEvidenceStatus",
+   "CivicEvidenceSignificance",
+   "VariantSearchSource",
+   "VariantSearchField",
+   "NormalizationSource",
+   "RecurrenceSource",
+   "ArticleFilter",
+   "VariantResolver",
+   "VariantSection",
+   "CivicClaimKind",
+   "ClinvarRecordKind",
+   "AssertionSource",
+   "TrialSection",
+   "TrialSource",
+   "ConstraintRelease",
+   "ArticleSectionWord",
+   "ArticleSection",
+   "OrganizationSource",
+   "GeneSectionWord",
+   "GeneSection",
+   "ArticleSource",
+   "RetractionFilter",
+   "BiomarkerSource",
+   "DiseaseSection",
+   "PathwaySource",
+   "PathwaySection",
+   "DiagnosticSearchSource",
+   "DiagnosticGetSource",
+   "DiagnosticSort",
+   "DiagnosticSection",
+   "DiagnosticAggregate",
+   "TrialFilter",
+   "NciStatusFilter",
+   "SponsorType",
+   "SponsorRole",
+   "PhaseFilter",
+   "NciBiomarkerUse",
+   "AdverseEventSource",
+   "AdverseEventSerious",
+   "AdverseEventDrugRole",
+   "MaudeEventType",
+   "AdverseEventIdentifierSection",
+   "AdverseEventSection",
+   "ReportUnit",
+   "AdverseEventAggregate",
+   "GwasOrder",
+   "GwasAssociationSection",
+   "GwasStudySection",
+   "GwasCommandSection",
+   "ProteinSection"
+  ],
+  "envelope, status, problem, next step, source identity, timestamps, paging": [
+   "ReplyData",
+   "PoolInfo",
+   "PageInfo",
+   "Problem",
+   "SourceStatus",
+   "SourceStatusView",
+   "SourceRecord",
+   "Section",
+   "EmptyQuery",
+   "Envelope",
+   "SourceTimestamp",
+   "Step",
+   "Incomplete",
+   "WireMessage",
+   "NamedOption",
+   "ErrorEnvelope",
+   "SourceLocalTimestampValue",
+   "SourceTimestampValue",
+   "SourceDateTimeValue",
+   "SourceDateTime",
+   "SourceUpdated",
+   "ProblemCode",
+   "SourceTimestampTimezone",
+   "StepKind",
+   "Status"
+  ],
+  "local store, keys, health, help, schema catalog, PDF text": [
+   "Health",
+   "SourceHealth",
+   "HttpHealth",
+   "ComponentHealth",
+   "DisableGroup",
+   "DisabledComponent",
+   "ConfigurationHealth",
+   "ConfigurationNotice",
+   "HelpQuery",
+   "Help",
+   "HelpCommand",
+   "HelpArgument",
+   "HelpWord",
+   "StoreClean",
+   "StoreSize",
+   "PdfText",
+   "PdfMissing",
+   "PdfTextHit",
+   "KeyHelp",
+   "RegisteredKey",
+   "RegisteredKeys",
+   "SwitchableSource",
+   "SwitchableSources",
+   "KeyCheck",
+   "KeyCheckStatus",
+   "SchemaCatalog",
+   "SchemaEntry",
+   "UsageError",
+   "UsageArguments",
+   "SavedRef",
+   "SavedSearch",
+   "SavedListItem",
+   "SavedList",
+   "Saved",
+   "SavedSkipped",
+   "SavedSnapshotSource",
+   "SavedSnapshotRow",
+   "SavedSnapshot",
+   "ChangeSnapshot",
+   "ChangeReport",
+   "SavedNoteTarget",
+   "SavedNote",
+   "ConfigurationVariable",
+   "ConfigurationNoticeCode",
+   "LocalBundleState",
+   "BundleSize",
+   "PdfTextState",
+   "KeyState",
+   "KeyTier",
+   "ChangeState",
+   "NoteTargetKind"
+  ],
+  "BioMCP vocabulary (match class, state, unit, order)": [
+   "CosmicIdentity",
+   "SubjectQualification",
+   "NciPhaseFilter",
+   "HotspotMembership",
+   "RecurrenceGranularity",
+   "AlphaGenomeScorer",
+   "CompanionColumn",
+   "CompanionMatch",
+   "TextPartKind",
+   "VariantResolution",
+   "VariantSearchExclusionReason",
+   "PathwayTotalKind",
+   "PathwayGeneCountScope",
+   "CivicMembership",
+   "GtrNameMatch",
+   "DiagnosticRegulatoryField",
+   "DiagnosticCountUnit",
+   "DecisionReading",
+   "EdgeOrder",
+   "FileKind",
+   "EvidenceNotice",
+   "DrugNameMatch",
+   "DrugRecallCountUnit",
+   "WhoDateStatus",
+   "DrugMarketState",
+   "LabelHistorySection",
+   "LabelVersionState",
+   "DrugOncokbMissing",
+   "OrcidWorksScope",
+   "VaersSection",
+   "VaersSort",
+   "AdverseEventReactionMatch",
+   "AdverseEventReportSort"
+  ]
+ }
+}

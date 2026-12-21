@@ -1,0 +1,4 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/next
+/results/*/metadata/member_databases
+/results/*/proteins/*/entry_protein_locations

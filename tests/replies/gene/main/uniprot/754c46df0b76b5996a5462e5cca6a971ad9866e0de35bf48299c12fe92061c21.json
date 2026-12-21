@@ -1,0 +1,276 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3APDF%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1796753487,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 2,
+        "next": null
+      },
+      "delay_ms": 692,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "results": [
+            {
+              "entryType": "UniProtKB reviewed (Swiss-Prot)",
+              "primaryAccession": "Q99988",
+              "uniProtkbId": "GDF15_HUMAN",
+              "organism": {
+                "taxonId": 9606
+              },
+              "proteinDescription": {
+                "recommendedName": {
+                  "fullName": {
+                    "evidences": [
+                      {
+                        "evidenceCode": "ECO:0000303",
+                        "source": "PubMed",
+                        "id": "23468844"
+                      }
+                    ],
+                    "value": "Growth/differentiation factor 15"
+                  },
+                  "shortNames": [
+                    {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000303",
+                          "source": "PubMed",
+                          "id": "23468844"
+                        }
+                      ],
+                      "value": "GDF-15"
+                    }
+                  ]
+                },
+                "alternativeNames": [
+                  {
+                    "fullName": {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000303",
+                          "source": "PubMed",
+                          "id": "28846099"
+                        }
+                      ],
+                      "value": "Macrophage inhibitory cytokine 1"
+                    },
+                    "shortNames": [
+                      {
+                        "evidences": [
+                          {
+                            "evidenceCode": "ECO:0000303",
+                            "source": "PubMed",
+                            "id": "28846099"
+                          }
+                        ],
+                        "value": "MIC-1"
+                      }
+                    ]
+                  },
+                  {
+                    "fullName": {
+                      "value": "NSAID-activated gene 1 protein"
+                    },
+                    "shortNames": [
+                      {
+                        "value": "NAG-1"
+                      }
+                    ]
+                  },
+                  {
+                    "fullName": {
+                      "value": "NSAID-regulated gene 1 protein"
+                    },
+                    "shortNames": [
+                      {
+                        "value": "NRG-1"
+                      }
+                    ]
+                  },
+                  {
+                    "fullName": {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000303",
+                          "source": "PubMed",
+                          "id": "9375789"
+                        }
+                      ],
+                      "value": "Placental TGF-beta"
+                    }
+                  },
+                  {
+                    "fullName": {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000303",
+                          "source": "PubMed",
+                          "id": "9375789"
+                        }
+                      ],
+                      "value": "Placental bone morphogenetic protein"
+                    }
+                  },
+                  {
+                    "fullName": {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000303",
+                          "source": "PubMed",
+                          "id": "9593718"
+                        }
+                      ],
+                      "value": "Prostate differentiation factor"
+                    }
+                  }
+                ],
+                "flag": "Precursor"
+              },
+              "genes": [
+                {
+                  "geneName": {
+                    "evidences": [
+                      {
+                        "evidenceCode": "ECO:0000303",
+                        "source": "PubMed",
+                        "id": "23468844"
+                      },
+                      {
+                        "evidenceCode": "ECO:0000312",
+                        "source": "HGNC",
+                        "id": "HGNC:30142"
+                      }
+                    ],
+                    "value": "GDF15"
+                  },
+                  "synonyms": [
+                    {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000303",
+                          "source": "PubMed",
+                          "id": "28846099"
+                        }
+                      ],
+                      "value": "MIC1"
+                    },
+                    {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000303",
+                          "source": "PubMed",
+                          "id": "9593718"
+                        }
+                      ],
+                      "value": "PDF"
+                    },
+                    {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000303",
+                          "source": "PubMed",
+                          "id": "9375789"
+                        }
+                      ],
+                      "value": "PLAB"
+                    },
+                    {
+                      "value": "PTGFB"
+                    }
+                  ]
+                }
+              ],
+              "sequence": {
+                "length": 308
+              },
+              "extraAttributes": {
+                "uniParcId": "UPI000006F640"
+              }
+            },
+            {
+              "entryType": "UniProtKB reviewed (Swiss-Prot)",
+              "primaryAccession": "Q9HBH1",
+              "uniProtkbId": "DEFM_HUMAN",
+              "organism": {
+                "taxonId": 9606
+              },
+              "proteinDescription": {
+                "recommendedName": {
+                  "fullName": {
+                    "evidences": [
+                      {
+                        "evidenceCode": "ECO:0000303",
+                        "source": "PubMed",
+                        "id": "19236878"
+                      }
+                    ],
+                    "value": "Peptide deformylase, mitochondrial"
+                  },
+                  "ecNumbers": [
+                    {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000269",
+                          "source": "PubMed",
+                          "id": "19236878"
+                        }
+                      ],
+                      "value": "3.5.1.88"
+                    }
+                  ]
+                },
+                "alternativeNames": [
+                  {
+                    "fullName": {
+                      "value": "Polypeptide deformylase"
+                    }
+                  }
+                ],
+                "flag": "Precursor"
+              },
+              "genes": [
+                {
+                  "geneName": {
+                    "evidences": [
+                      {
+                        "evidenceCode": "ECO:0000303",
+                        "source": "PubMed",
+                        "id": "19236878"
+                      }
+                    ],
+                    "value": "PDF"
+                  },
+                  "synonyms": [
+                    {
+                      "evidences": [
+                        {
+                          "evidenceCode": "ECO:0000303",
+                          "source": "PubMed",
+                          "id": "11060042"
+                        }
+                      ],
+                      "value": "PDF1A"
+                    }
+                  ]
+                }
+              ],
+              "sequence": {
+                "length": 243
+              },
+              "extraAttributes": {
+                "uniParcId": "UPI000003C676"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

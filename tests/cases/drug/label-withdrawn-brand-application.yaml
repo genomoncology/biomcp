@@ -1,0 +1,123 @@
+{
+  "feature": "drug-label",
+  "live_check": "Local synthetic replay only.",
+  "story": "A withdrawn brand whose Drugs@FDA application names one active ingredient returns absent without cascading into MyChem or ChEMBL and suggests searching openFDA labels by the resolved generic name; a withdrawn combination brand keeps the typed brand name in its search hint.",
+  "verified": "Authored synthetic openFDA label, DailyMed and Drugs@FDA responses model withdrawn single-ingredient (Exkivity, NDA215310) and combination brands. The replay holds no MyChem or ChEMBL files, so any auxiliary cascade fails closed.",
+  "replay": "drug/label-withdrawn-brand-application",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Exkivity",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "": {
+          "omits": [
+            "result"
+          ]
+        },
+        "/sources/*/source": [
+          "openfda-label",
+          "drugsfda"
+        ],
+        "/sources/0/notices/*/message": {
+          "includes": "openFDA could not verify a label for \"Exkivity\". Search openFDA labels for the resolved generic name \"mobocertinib\" to find candidates, including possible combination products."
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": [
+          "search",
+          "drug",
+          "mobocertinib",
+          "--source",
+          "openfda-label"
+        ],
+        "/next/1/kind": "disambiguate",
+        "/next/1/args": [
+          "get",
+          "drug",
+          "NDA215310",
+          "--source",
+          "drugsfda"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "Exkivity",
+            "section": "label",
+            "label_section": "indications_and_usage"
+          }
+        }
+      },
+      "expect": {
+        "/status": "absent",
+        "/sources/*/source": [
+          "openfda-label",
+          "drugsfda"
+        ],
+        "/next/0/kind": "disambiguate",
+        "/next/0/arguments/search/query": "mobocertinib",
+        "/next/0/arguments/search/source": "openfda-label",
+        "/next/1/kind": "disambiguate",
+        "/next/1/arguments/get/id": "NDA215310",
+        "/next/1/arguments/get/source": "drugsfda"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Combo brand",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "": {
+          "omits": [
+            "result"
+          ]
+        },
+        "/sources/*/source": [
+          "openfda-label",
+          "drugsfda"
+        ],
+        "/sources/0/notices/*/message": {
+          "includes": "openFDA could not verify a label for \"Combo brand\". Search openFDA labels for that name to find candidates, including possible combination products."
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": [
+          "search",
+          "drug",
+          "Combo brand",
+          "--source",
+          "openfda-label"
+        ],
+        "/next/1/kind": "disambiguate",
+        "/next/1/args": [
+          "get",
+          "drug",
+          "NDA299999",
+          "--source",
+          "drugsfda"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "method": "POST",
+  "source": "semantic-scholar",
+  "url": "https://api.semanticscholar.org/recommendations/v1/papers/?limit=5&fields=externalIds%2Ctitle%2Cyear",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "2bf4e2e5e64cea43c3383d919e3d194778beb0510ace5bee10311dd3b696e1ad"
+  },
+  "exchanges": [
+    {
+      "fetched": 1792858135,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 1896,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "recommendedPapers": [
+            {
+              "paperId": "0000000000000000000000000000000000016b49",
+              "externalIds": {
+                "DOI": "10.1234/synthetic.recommendation.93001",
+                "CorpusId": 900093001,
+                "PubMed": "99300002"
+              },
+              "title": "Synthetic recommendation reference 93001",
+              "year": 2026
+            },
+            {
+              "paperId": "0000000000000000000000000000000000016b4a",
+              "externalIds": {
+                "DOI": "10.1234/SYNTHETIC.RECOMMENDATION.93002",
+                "CorpusId": 900093002,
+                "PubMed": "99300001"
+              },
+              "title": "Synthetic recommendation reference 93002",
+              "year": 2026
+            },
+            {
+              "paperId": "0000000000000000000000000000000000016b4b",
+              "externalIds": {
+                "DOI": "10.1234/synthetic.recommendation.93003",
+                "CorpusId": 900093003,
+                "PubMed": "99300003"
+              },
+              "title": "Synthetic recommendation reference 93003",
+              "year": 2026
+            },
+            {
+              "paperId": "0000000000000000000000000000000000016b4c",
+              "externalIds": {
+                "PubMedCentral": "9993004",
+                "DOI": "10.1234/synthetic.recommendation.93004",
+                "CorpusId": 900093004,
+                "PubMed": "99300004"
+              },
+              "title": "Synthetic recommendation reference 93004",
+              "year": 2026
+            },
+            {
+              "paperId": "0000000000000000000000000000000000016b4d",
+              "externalIds": {
+                "DOI": "10.1234/synthetic.recommendation.93005",
+                "CorpusId": 900093005
+              },
+              "title": "Synthetic recommendation reference 93005",
+              "year": 2026
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

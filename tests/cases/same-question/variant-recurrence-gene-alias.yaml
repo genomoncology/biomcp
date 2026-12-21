@@ -1,0 +1,98 @@
+{
+  "feature": "variant-recurrence",
+  "story": "A researcher asks how often ERBB2 S310F is seen in a cBioPortal cohort, naming the gene HER2. The cohort's gene is looked up in HGNC by the one rule every gene-taking command shares, so HER2 reads ERBB2's rows and says so; MLL2, an alias of two genes, reads none and offers each.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json; HGNC rows trimmed to the genes the case names. Before the fix, --gene HER2 was refused because only the exact symbol was looked up.",
+  "replay": "same-question/variant-recurrence-gene-alias",
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "recurrence",
+        "NC_000017.10:g.37868208C>T",
+        "--source",
+        "cbioportal",
+        "--study",
+        "msk_impact_2017",
+        "--profile",
+        "msk_impact_2017_mutations",
+        "--sample-set",
+        "msk_impact_2017_all",
+        "--limit",
+        "500",
+        "--gene",
+        "ERBB2"
+      ],
+      "expect": {
+        "/result/entrez_gene_id": "2064",
+        "/result/observed_sample_count": 49
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "recurrence",
+        "NC_000017.10:g.37868208C>T",
+        "--source",
+        "cbioportal",
+        "--study",
+        "msk_impact_2017",
+        "--profile",
+        "msk_impact_2017_mutations",
+        "--sample-set",
+        "msk_impact_2017_all",
+        "--limit",
+        "500",
+        "--gene",
+        "HER2"
+      ],
+      "expect": {
+        "/result/entrez_gene_id": "2064",
+        "/result/observed_sample_count": 49,
+        "/sources/1/source": "hgnc",
+        "/sources/1/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2."
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "recurrence",
+        "NC_000017.10:g.37868208C>T",
+        "--source",
+        "cbioportal",
+        "--study",
+        "msk_impact_2017",
+        "--profile",
+        "msk_impact_2017_mutations",
+        "--sample-set",
+        "msk_impact_2017_all",
+        "--limit",
+        "500",
+        "--gene",
+        "MLL2"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/query/gene",
+        "/sources/0/notices/0/message": "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them.",
+        "/next/0/args": [
+          "variant",
+          "recurrence",
+          "NC_000017.10:g.37868208C>T",
+          "--gene",
+          "KMT2D",
+          "--limit",
+          "500",
+          "--profile",
+          "msk_impact_2017_mutations",
+          "--sample-set",
+          "msk_impact_2017_all",
+          "--source",
+          "cbioportal",
+          "--study",
+          "msk_impact_2017"
+        ]
+      }
+    }
+  ]
+}

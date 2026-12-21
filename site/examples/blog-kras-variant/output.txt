@@ -1,0 +1,6 @@
+{
+  "ids": [
+    "rs2135806200"
+  ],
+  "next": "get variant chr12:g.25245351C>A --build GRCh38"
+}

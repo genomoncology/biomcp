@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "e942ccc44ed7be9c2cdc0552c9cd15f3f412ea9632daccd5edac9584096b4b18"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796988111,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 116,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["25578302","30000400","31381544"],"25578302":{"uid":"25578302","pubdate":"2015 Jun","epubdate":"","source":"Hautarzt","authors":[{"name":"Hoffmann K","authtype":"Author","clusterid":""},{"name":"Casetti F","authtype":"Author","clusterid":""},{"name":"Schempp C","authtype":"Author","clusterid":""}],"lastauthor":"Schempp C","title":"[Methotrexate-associated photosensitization].","sorttitle":"methotrexate associated photosensitization","volume":"66","issue":"6","pages":"459-61","lang":["ger"],"nlmuniqueid":"0372755","issn":"0017-8470","essn":"1432-1173","pubtype":["Case Reports","English Abstract","Journal Article"],"recordstatus":"PubMed - indexed for MEDLINE","pubstatus":"4","articleids":[{"idtype":"pubmed","idtypen":1,"value":"25578302"},{"idtype":"doi","idtypen":3,"value":"10.1007/s00105-014-3569-6"}],"history":[{"pubstatus":"entrez","date":"2015/01/13 06:00"},{"pubstatus":"pubmed","date":"2015/01/13 06:00"},{"pubstatus":"medline","date":"2016/03/22 06:00"}],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"Der Hautarzt; Zeitschrift fur Dermatologie, Venerologie, und verwandte Gebiete","elocationid":"doi: 10.1007/s00105-014-3569-6","doctype":"citation","srccontriblist":[],"booktitle":"","medium":"","edition":"","publisherlocation":"","publishername":"","srcdate":"","reportnumber":"","availablefromurl":"","locationlabel":"","doccontriblist":[],"docdate":"","bookname":"","chapter":"","sortpubdate":"2015/06/01 00:00","sortfirstauthor":"Hoffmann K","vernaculartitle":"Photosensibilisierung durch Methotrexat."},"30000400":{"uid":"30000400","pubdate":"2006","epubdate":"","source":"","authors":[],"lastauthor":"","title":"Methotrexate.","sorttitle":"methotrexate","volume":"","issue":"","pages":"","lang":["eng"],"nlmuniqueid":"","issn":"","essn":"","pubtype":["Review"],"recordstatus":"PubMed","pubstatus":"ppublish","articleids":[{"idtype":"bookaccession","idtypen":8,"value":"NBK501341"},{"idtype":"pubmed","idtypen":1,"value":"30000400"}],"history":[],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"","elocationid":"","doctype":"chapter","srccontriblist":[],"booktitle":"Drugs and Lactation Database (LactMed®)","medium":"Internet","edition":"","publisherlocation":"Bethesda (MD)","publishername":"National Institute of Child Health and Human Development","srcdate":"2006-","reportnumber":"","availablefromurl":"http://www.ncbi.nlm.nih.gov/books/NBK501341/","locationlabel":"","doccontriblist":[],"docdate":"2026 Mar 15","bookname":"lactmed","chapter":"LM466","sortpubdate":"2026/03/15 00:00","sortfirstauthor":"","vernaculartitle":""},"31381544":{"uid":"31381544","pubdate":"2019 Jun 17","epubdate":"","source":"Med Lett Drugs Ther","authors":[],"lastauthor":"","title":"Drugs for psoriasis.","sorttitle":"drugs for psoriasis","volume":"61","issue":"1574","pages":"89-96","lang":["eng"],"nlmuniqueid":"2985240R","issn":"0025-732X","essn":"1523-2859","pubtype":["Journal Article","Review"],"recordstatus":"PubMed - indexed for MEDLINE","pubstatus":"4","articleids":[{"idtype":"pubmed","idtypen":1,"value":"31381544"}],"history":[{"pubstatus":"entrez","date":"2019/08/06 06:00"},{"pubstatus":"pubmed","date":"2019/08/06 06:00"},{"pubstatus":"medline","date":"2019/11/09 06:00"}],"references":[],"attributes":[],"pmcrefcount":"","fulljournalname":"The Medical letter on drugs and therapeutics","elocationid":"","doctype":"citation","srccontriblist":[],"booktitle":"","medium":"","edition":"","publisherlocation":"","publishername":"","srcdate":"","reportnumber":"","availablefromurl":"","locationlabel":"","doccontriblist":[],"docdate":"","bookname":"","chapter":"","sortpubdate":"2019/06/17 00:00","sortfirstauthor":"","vernaculartitle":""}}}
+      }
+    }
+  ]
+}

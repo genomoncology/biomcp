@@ -1,0 +1,63 @@
+---
+title: Orphadata (orphadata)
+description: "How BioMCP 1.0.0 uses Orphadata: what it reads, an example, the
+  key, the use group, terms and limits."
+goal: Find what BioMCP reads from Orphadata, which commands reach it, its key,
+  its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: orphadata
+kind: reference
+verified: 2026-12-08
+---
+
+import Example from '../../../components/Example.astro';
+
+Read Orphanet disorder records and prevalence. A [bundle](/local-data/) is a local copy of the source that `biomcp sync orphadata` downloads. Replies and `--disable-sources` use the name `orphadata`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `orphadata` |
+| Use group | `attribution` |
+| Terms | CC BY 4.0; cite Orphadata. BioMCP uses Orphanet/Orphadata data; its results may not truly reflect that data, and Orphanet is not responsible for their quality |
+| Terms page | [https://www.orphadata.com/legal-notice/](https://www.orphadata.com/legal-notice/) |
+| Key | None. |
+| Local bundle | [`biomcp sync orphadata`](/reference/commands/sync/#arguments) |
+
+## Example
+
+<Example id="src-orphadata" />
+
+## Commands
+
+Pick this source with `--source orphadata` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp get disease`](/reference/commands/get-disease/) | Reads a disease concept or cancer site, with optional sections supported by the source. |
+
+## Limits
+
+Sync an up-to-date copy before reading when the stored copy needs refresh.
+
+## Cautions
+
+### Prevalence
+
+`get disease ORPHA:699029` uses the Orphadata disorder catalog when MyDisease finds no MONDO mapping, and `get disease ORPHA:119 xrefs --source orphadata` reads Orphanet's OMIM mappings with their published relation and release date. A stored copy installed with `biomcp sync orphadata --xrefs` answers first; when the file is not stored, BioMCP reads the single disorder from Orphadata's API (`api.orphadata.com`) without downloading the full product 1 file. If MyDisease returns an unusable record, the Orphadata card is partial and lists the MyDisease failure. Read the prevalence section directly with `get disease ORPHA:699029 prevalence`.
+
+`get disease MONDO:0016512 prevalence --source orphadata` reads Orphanet's prevalence estimates, average age of onset and type of inheritance from a local copy of two Orphadata files, `en_product9_prev.xml` and `en_product9_ages.xml`. Run `sync orphadata` to install or refresh them; a live first read fetches a missing copy under `auto_sync_max_bytes`, reads never refresh a stored copy, and offline and replay never fetch.
+
+A MONDO or DOID concept reaches Orphanet only through the Orphanet cross-references MONDO states for it, which the reply lists under `links`; BioMCP adds no name or ontology matching. A MONDO Orphanet link can name a related or broader Orphanet [entity](/concepts/progressive-disclosure/), such as a clinical subtype, so each item carries Orphanet's own label and disorder type. A concept without an Orphanet link returns no rows and marks `orphadata` skipped with `no-join-id`. `Orphanet:2322` reads one disorder directly.
+
+Each estimate keeps Orphanet's type, qualification, class, mean value, geography, source text and validation status as published, with PubMed IDs taken from the source text. The mean value is per 100,000 people for a value-and-class estimate and a count for cases or families; a class-only estimate has no value. BioMCP neither [pools](/concepts/glossary/#pool) nor ranks estimates. The reply records the file release date and version.
+
+Orphadata Science data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); every file and API reply states the licence, and BioMCP refuses any reply that states another. When you reuse it, cite it as Orphadata's [FAQ](https://sciences.orphadata.com/faq/) asks: "Orphadata Science: Free access data from Orphanet. © INSERM 1999. Available on https://sciences.orphadata.com/ . Data version [date of data version]", using the release date in the reply. Orphadata's [legal notice](https://www.orphadata.com/legal-notice/) also asks that an AI tool or service offered to others state that it uses Orphanet/Orphadata data, that its results may not truly reflect that data, and that Orphanet is not responsible for their quality.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources orphadata`, or add `"orphadata"` to `disable_sources` in `config.json`. Use the source name to exclude it; this terms category is not a disable group. See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for Orphadata is [Look up diseases, phenotypes and GWAS associations](/diseases-and-phenotypes/). [Data sources](/sources/) lists every source.

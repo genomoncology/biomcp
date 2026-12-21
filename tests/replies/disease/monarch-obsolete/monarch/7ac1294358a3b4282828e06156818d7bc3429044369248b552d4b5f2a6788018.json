@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "monarch",
+  "url": "https://api-v3.monarchinitiative.org/v3/api/entity/MONDO%3A0002125",
+  "exchanges": [
+    {
+      "fetched": 1796095338,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 103,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"id":"MONDO:0002125","category":"biolink:Disease","name":"obsolete status epilepticus","description":"OBSOLETE. A life-threatening situation in which the brain is in a continuous state of seizure.","xref":["DOID:1824","EFO:0008526","MESH:D013226","NCIT:C85079","SCTID:230456007","icd11.foundation:906174792"],"synonym":["GCSE","SE","generalised convulsive status epilepticus","generalized convulsive status epilepticus","grand mal status"],"exact_synonym":["grand mal status"],"broad_synonym":null,"narrow_synonym":null,"related_synonym":["GCSE","SE","generalised convulsive status epilepticus","generalized convulsive status epilepticus"],"deprecated":true,"in_taxon":null,"in_taxon_label":null,"iri":null,"same_as":null,"subsets":["doid_rare","ncit_rare","otar"],"file_source":"phenio_nodes","provided_by":"phenio_nodes","full_name":null,"symbol":null,"has_gene":null,"type":null,"has_attribute":null,"has_biological_sex":null,"synonyms":null,"namespace":"MONDO","has_phenotype":null,"has_phenotype_label":null,"has_phenotype_count":0,"has_phenotype_closure":null,"has_phenotype_closure_label":null,"has_descendant":null,"has_descendant_label":null,"has_descendant_count":1,"uri":"http://purl.obolibrary.org/obo/MONDO_0002125","inheritance":null,"causal_gene":[],"causes_disease":null,"node_relationships":[],"mappings":[{"id":"SCTID:230456007","url":"http://identifiers.org/snomedct/230456007"},{"id":"MESH:D013226","url":"http://identifiers.org/mesh/D013226"},{"id":"EFO:0008526","url":"http://identifiers.org/efo/0008526"},{"id":"DOID:1824","url":"http://purl.obolibrary.org/obo/DOID_1824"},{"id":"NCIT:C85079","url":"http://purl.obolibrary.org/obo/NCIT_C85079"},{"id":"icd11.foundation:906174792","url":null}],"external_links":[{"id":"DOID:1824","url":"http://purl.obolibrary.org/obo/DOID_1824"},{"id":"EFO:0008526","url":"http://identifiers.org/efo/0008526"},{"id":"MESH:D013226","url":"http://identifiers.org/mesh/D013226"},{"id":"NCIT:C85079","url":"http://purl.obolibrary.org/obo/NCIT_C85079"},{"id":"SCTID:230456007","url":"http://identifiers.org/snomedct/230456007"},{"id":"icd11.foundation:906174792","url":null}],"provided_by_link":{"id":"phenio","url":"https://monarch-app.monarchinitiative.org/Sources/phenio/"},"association_counts":[],"cross_species_term_clique":null,"node_hierarchy":{"super_classes":[],"sub_classes":[]}}
+      }
+    }
+  ]
+}

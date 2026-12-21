@@ -1,0 +1,45 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Coumadin",
+  "exchanges": [
+    {
+      "fetched": 1796742710,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 124,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 4,
+              "published_date": "Mar 15, 2013",
+              "title": "COUMADIN (WARFARIN SODIUM) TABLET [PHYSICIANS TOTAL CARE, INC.]",
+              "setid": "91fa852c-b43d-4a55-983b-74aa6827125d"
+            },
+            {
+              "spl_version": 2,
+              "published_date": "Aug 15, 2012",
+              "title": "COUMADIN (WARFARIN SODIUM) TABLET [APHENA PHARMA SOLUTIONS - TENNESSEE, INC.]",
+              "setid": "ba41b963-ec4a-4421-ac93-26654876a6be"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 07, 2026 11:07:36PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Coumadin",
+            "next_page_url": "null",
+            "total_elements": 2,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

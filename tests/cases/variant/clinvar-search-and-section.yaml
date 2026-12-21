@@ -1,0 +1,59 @@
+feature: variant-search
+story: ClinVar coding searches and the clinvar section name each variant and keep its classifications apart by type using one summary request per page
+replay: variant/clinvar-search-and-section
+live_check: public
+verified: Recorded live ClinVar ESearch, ESummary and EFetch VCV replies for MET c.3028G>A (983225) and TP53 c.524G>A (951578, 12374) on 2026-12-19 with HGNC subset rows.
+steps:
+  - run: [search, variant, --gene, MET, --coding, "c.3028G>A"]
+    expect:
+      /status: complete
+      /page/total: 1
+      /page/returned: 1
+      /result/items/0/identity/ids: ["clinvar:983225", VCV000983225]
+      /result/items/0/label: "NM_000245.4(MET):c.3028G>A (p.Asp1010Asn)"
+      /result/items/0/classifications: {count: 2}
+      /result/items/0/classifications/0/domain: germline
+      /result/items/0/classifications/0/classification: "Uncertain significance"
+      /result/items/0/classifications/0/review_status: "criteria provided, single submitter"
+      /result/items/0/classifications/0/evaluated: "2022-03-30"
+      /result/items/0/classifications/1/domain: somatic_clinical_impact
+      /result/items/0/classifications/1/classification: "Tier II - Potential"
+      /result/items/0/classifications/1/review_status: "criteria provided, single submitter"
+      /result/items/0/classifications/1/evaluated: "2025-02-14"
+      /next/0/args:
+        equals: [get, variant, "clinvar:983225"]
+  - run: [get, variant, "clinvar:983225", clinvar]
+    expect:
+      /status: complete
+      /result/candidates/0/label: "NM_000245.4(MET):c.3028G>A (p.Asp1010Asn)"
+      /result/candidates/0/sections/clinvar/state: data
+      /result/candidates/0/sections/clinvar/data/label: "NM_000245.4(MET):c.3028G>A (p.Asp1010Asn)"
+      /result/candidates/0/sections/clinvar/data/assertions/0/domain: germline
+      /result/candidates/0/sections/clinvar/data/assertions/1/domain: somatic_clinical_impact
+  - run: [variant, assertions, "clinvar:983225", --source, clinvar]
+    expect:
+      /status: complete
+      /result/label: "NM_000245.4(MET):c.3028G>A (p.Asp1010Asn)"
+      /result/assertions/0/domain: germline
+      /result/assertions/1/domain: somatic_clinical_impact
+  - run: [search, variant, --gene, TP53, --coding, "c.524G>A"]
+    expect:
+      /status: complete
+      /page/total: 2
+      /page/returned: 2
+      /result/items: {count: 2}
+      /result/items/0/identity/ids: ["clinvar:951578", VCV000951578]
+      /result/items/0/label: "NM_000546.6(TP53):c.1001G>A (p.Gly334Glu)"
+      /result/items/0/classifications: {count: 1}
+      /result/items/0/classifications/0/domain: germline
+      /result/items/0/classifications/0/classification: "Uncertain significance"
+      /result/items/1/identity/ids: ["clinvar:12374", VCV000012374]
+      /result/items/1/label: "NM_000546.6(TP53):c.524G>A (p.Arg175His)"
+      /result/items/1/classifications: {count: 3}
+      /result/items/1/classifications/0/domain: germline
+      /result/items/1/classifications/0/classification: Pathogenic
+      /result/items/1/classifications/0/review_status: "reviewed by expert panel"
+      /result/items/1/classifications/1/domain: somatic_clinical_impact
+      /result/items/1/classifications/1/classification: "Tier I - Strong"
+      /result/items/1/classifications/2/domain: oncogenicity
+      /result/items/1/classifications/2/classification: Oncogenic

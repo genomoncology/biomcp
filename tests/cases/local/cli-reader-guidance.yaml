@@ -1,0 +1,36 @@
+feature: query-validation
+live_check: Local option and section refusals require no source reads.
+story: A reader can recover from an outline save, conflicting text selectors, a list limit on body text or multiple cell-line sections.
+steps:
+  - run: [get, article, "28944238", fulltext, --save, paper.md]
+    exit: 2
+    expect:
+      /error/option: --save
+      /next/0/args: [article, text, "28944238", --save, paper.md]
+  - run: [get, article, "28944238", text, --save=paper.md, --find=x]
+    exit: 2
+    expect:
+      /error/option: --find
+      /error/message: error.option cannot be combined as given; valid_values lists the conflicting options
+      /error/valid_values: [--find, --save]
+      /next/0/args: [help, article, text]
+  - run: [article, text, "28944238", --offset, "14", --limit, "1"]
+    exit: 2
+    expect:
+      /error/option: --limit
+      /error/valid_values: {includes_all_of: [--part, --offset]}
+      /error/message: "Use --part N for one body part. Use --offset only with --find or --variant to page matches. Article text does not take --limit."
+      /next/0/args: [help, article, text]
+  - run: [article, text, "28944238", --offset, "14"]
+    exit: 2
+    expect:
+      /error/option: --offset
+      /error/valid_values: [--find, --variant]
+      /next/0/args: [help, article, text]
+  - run: [get, cell-line, CVCL_2119, names, identity, variants]
+    exit: 2
+    expect:
+      /error/option: section
+      /error/message: "get cell-line allows only one section per call. Choose one from valid_values or use all for the first pages."
+      /error/valid_values: {includes_all_of: [names, identity, variants, xrefs, chembl, all]}
+      /next/0/args: [help, get, cell-line]

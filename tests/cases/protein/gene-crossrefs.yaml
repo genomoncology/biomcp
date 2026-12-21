@@ -1,0 +1,40 @@
+{
+  "live_check": "synthetic exact cross-references",
+  "feature": "protein-search",
+  "story": "Exact HGNC cross-references preserve all protein candidates and never repair an alias",
+  "replay": "protein/synthetic",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "protein",
+        "EGFR"
+      ],
+      "expect": {
+        "/result/items/0/header/protein/accession": "P00533"
+      },
+      "max_bytes": 1298
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "CDKN2A",
+        "--disable-sources",
+        "uniprot"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/next/*/args/4": [
+          "P42771",
+          "P42771",
+          "Q8N726",
+          "Q8N726"
+        ]
+      },
+      "max_bytes": 1500
+    }
+  ]
+}

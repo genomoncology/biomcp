@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&filter.advanced=%28%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22qqzx%20unregistered%20condition%22%29%20OR%20%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22Qqzx%20Unregistered%20Condition%22%29%20OR%20%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22Qqzx%20unregistered%20condition%22%29%29&pageSize=1&query.cond=%28qqzx%20unregistered%20condition%29%20OR%20%28Qqzx%20Unregistered%20Condition%29%20OR%20%28Qqzx%20unregistered%20condition%29",
+  "exchanges": [
+    {
+      "fetched": 1796777619,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 49,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":0,"studies":[
+
+]}
+      }
+    }
+  ]
+}

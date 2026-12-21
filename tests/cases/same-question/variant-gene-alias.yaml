@@ -1,0 +1,90 @@
+{
+  "feature": "variant-search",
+  "story": "A clinician asks for HER2 S310F, the same variant as ERBB2 S310F. MyVariant knows the gene only as ERBB2, so a change that finds nothing under the typed gene is searched again under the symbol HGNC gives it, and the reply says HER2 is an alias of ERBB2.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54967); HGNC rows trimmed to the genes the case names. Before the fix, the sweep in pm job j54943 got found for ERBB2 S310F but absent for HER2 S310F, and 1 vs 0 search rows.",
+  "replay": "same-question/variant-gene-alias",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "ERBB2 S310F"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/resolution": "resolved",
+        "/result/candidates/0/record/id": "chr17:g.39711955C>T"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "HER2 S310F"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/resolution": "resolved",
+        "/result/candidates/0/record/id": "chr17:g.39711955C>T",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "ERBB2",
+        "--protein",
+        "S310F"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/0/record/id": "chr17:g.39711955C>T"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "HER2",
+        "--protein",
+        "S310F"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/0/record/id": "chr17:g.39711955C>T",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2."
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "HER2 S310F"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/resolution": "resolved",
+        "/result/candidates/0/record/id": "chr17:g.39711955C>T",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2."
+      }
+    }
+  ]
+}

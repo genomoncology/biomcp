@@ -1,0 +1,373 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "drug-label-history",
+  "story": "A label-history call refused before any source is read names every cause in one refusal: --offset without --every-version on a --find search is refused with that cause and the same call reading every version from that offset; a --label-section that label-history does not read is refused with the eight sections it reads and the call that reads that section from the label, with --offset also named when given on a search (1081, 1586, 1596).",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA022363",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "warnings_and_cautions",
+        "--find",
+        "myasthenia",
+        "--offset",
+        "10"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--offset",
+        "/error/message": "--offset needs --every-version: label-history pages only while it reads every version; add --every-version, or drop --offset (also spelled --section-offset)",
+        "/next/0/args": {
+          "includes_all_of": [
+            "--every-version",
+            "10"
+          ]
+        },
+        "/next/0/options/--limit": "<1-10>",
+        "/error": {
+          "omits": [
+            "valid_values"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "NDA022363",
+            "section": "label-history",
+            "source": "drugsfda",
+            "label_section": "warnings_and_cautions",
+            "find": "myasthenia",
+            "section_offset": 10
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--section-offset",
+        "/next/0/arguments/get/every_version": true,
+        "/next/0/options/section_limit": "<1-10>"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA020702",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "clinical_pharmacology",
+        "--find",
+        "fold"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "label-history reads only the label sections in valid_values; give --label-section one of them, or read another section with: get drug <NAME> label --label-section NAME",
+        "/error/valid_values": [
+          "boxed_warning",
+          "indications_and_usage",
+          "dosage_forms_and_strengths",
+          "contraindications",
+          "warnings_and_cautions",
+          "adverse_reactions",
+          "drug_interactions",
+          "use_in_specific_populations"
+        ],
+        "/next/0/args": {
+          "includes_all_of": [
+            "label",
+            "--label-section",
+            "clinical_pharmacology",
+            "NDA020702"
+          ],
+          "excludes": "label-history"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA022363",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--find",
+        "myasthenia",
+        "--offset",
+        "10"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--offset",
+        "/error/message": "--offset needs --every-version: label-history pages only while it reads every version; add --every-version, or drop --offset (also spelled --section-offset)",
+        "/next/0/args": {
+          "includes_all_of": [
+            "--every-version",
+            "10"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA020702",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "clinical_pharmacology",
+        "--find",
+        "fold",
+        "--offset",
+        "10"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--offset",
+        "/error/message": "--offset needs --every-version, and label-history reads only the label sections in valid_values; add --every-version and give --label-section one of them, or read another section with: get drug <NAME> label --label-section NAME",
+        "/error/valid_values": [
+          "boxed_warning",
+          "indications_and_usage",
+          "dosage_forms_and_strengths",
+          "contraindications",
+          "warnings_and_cautions",
+          "adverse_reactions",
+          "drug_interactions",
+          "use_in_specific_populations"
+        ],
+        "/next/0/args": {
+          "includes_all_of": [
+            "label",
+            "--label-section",
+            "clinical_pharmacology"
+          ],
+          "excludes": "label-history"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA022363",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "clinical_pharmacology",
+        "--offset",
+        "10"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/option": "--label-section",
+        "/error/message": "label-history reads only the label sections in valid_values; give --label-section one of them, or read another section with: get drug <NAME> label --label-section NAME",
+        "/error/valid_values": [
+          "boxed_warning",
+          "indications_and_usage",
+          "dosage_forms_and_strengths",
+          "contraindications",
+          "warnings_and_cautions",
+          "adverse_reactions",
+          "drug_interactions",
+          "use_in_specific_populations"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "keytruda",
+        "approvals",
+        "markets",
+        "--source",
+        "drugsfda"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/valid_values": [
+          "approvals",
+          "label-history"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "keytruda",
+            "source": "drugsfda",
+            "section": [
+              "approvals",
+              "markets"
+            ]
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/valid_values": [
+          "approvals",
+          "label-history"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "keytruda",
+        "--source",
+        "drugsfda",
+        "--section",
+        "bogus"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/valid_values": [
+          "approvals",
+          "label-history"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "keytruda",
+            "source": "drugsfda",
+            "section": [
+              "bogus"
+            ]
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/valid_values": [
+          "approvals",
+          "label-history"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA020702",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "14",
+        "--find",
+        "survival"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "label-history reads only the label sections in valid_values; give --label-section one of them, or read another section with: get drug <NAME> label --label-section NAME",
+        "/error/valid_values": [
+          "boxed_warning",
+          "indications_and_usage",
+          "dosage_forms_and_strengths",
+          "contraindications",
+          "warnings_and_cautions",
+          "adverse_reactions",
+          "drug_interactions",
+          "use_in_specific_populations"
+        ],
+        "/next/0/args": {
+          "includes_all_of": [
+            "label",
+            "--label-section",
+            "clinical_studies",
+            "NDA020702"
+          ],
+          "excludes": "label-history"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "NDA020702",
+            "source": "drugsfda",
+            "section": "label-history",
+            "label_section": "14",
+            "find": "survival"
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/valid_values": [
+          "boxed_warning",
+          "indications_and_usage",
+          "dosage_forms_and_strengths",
+          "contraindications",
+          "warnings_and_cautions",
+          "adverse_reactions",
+          "drug_interactions",
+          "use_in_specific_populations"
+        ],
+        "/next/0/arguments/get/label_section": "clinical_studies"
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

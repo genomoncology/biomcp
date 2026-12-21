@@ -1,0 +1,107 @@
+{
+  "feature": "drug-label-history",
+  "story": "Aimovig's SUPPL 26 is an upper bound for Raynaud. Instructions for Use are excluded. The page that stops at the bound says the limit was reduced and why it stopped (1434).",
+  "live_check": "public",
+  "replay": "drug/label-history-aimovig",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "BLA761077",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "warnings_and_precautions",
+        "--find",
+        "Raynaud"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "BLA761077",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "warnings_and_precautions",
+        "--find",
+        "Raynaud"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/section": "warnings_and_cautions",
+        "/result/versions": 12,
+        "/result/first/submission": "SUPPL 26",
+        "/result/first/approved": "2025-03-21",
+        "/result/first/state": "match",
+        "/result/before/submission": "SUPPL 15",
+        "/result/before/approved": "2022-10-03",
+        "/result/before/state": "no-match",
+        "/result/read/7/state": "not-prescribing-information",
+        "/result/read/9/state": "not-prescribing-information",
+        "/result/on_or_before": true,
+        "/result/read/0/state": "section-absent",
+        "/next/0/kind": "pivot",
+        "/next/*/kind": {
+          "excludes": "disambiguate"
+        }
+      },
+      "max_bytes": 3000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "BLA761077",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "warnings_and_precautions",
+        "--find",
+        "Raynaud",
+        "--every-version",
+        "--limit",
+        "50"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "BLA761077",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "warnings_and_precautions",
+        "--find",
+        "Raynaud",
+        "--every-version",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/result/read": {
+          "count": 10
+        },
+        "/result/method": "Read in order: versions 1–10 of 12. 10/12 opened (limit 10).",
+        "/result/stopped": true,
+        "/next/*/kind": {
+          "includes": "page"
+        },
+        "/sources/0/notices/*/message": {
+          "includes_all_of": [
+            "--section-limit 50 was reduced to 10, the most label PDFs one call opens.",
+            "Stopped at this call's limit of 10 label PDFs; 2 of 12 versions not opened."
+          ]
+        }
+      }
+    }
+  ],
+  "verified": "2026-11-19 capture in pm job j43445 with --record, label PDFs replaced by synthetic PDFs of the reader's text (tests/replies/drug/label-history-README.md). The measured live reply was 2848 bytes; the 3000-byte ceiling is the ticket's limit.",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

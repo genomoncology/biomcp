@@ -1,0 +1,39 @@
+{
+  "feature": "drug-recall",
+  "story": "A recall search for the brand Glucophage finds the same 91 FDA recalls as metformin: the brand's names include the salt metformin hydrochloride, whose molecule name metformin is searched too.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j55086). Before the fix, the sweep in pm job j54943 got 91 recalls for metformin and 82 for Glucophage.",
+  "replay": "same-question/drug-recall-names",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "metformin",
+        "--source",
+        "fda-drug-recall",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 91
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Glucophage",
+        "--source",
+        "fda-drug-recall",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 91
+      }
+    }
+  ]
+}

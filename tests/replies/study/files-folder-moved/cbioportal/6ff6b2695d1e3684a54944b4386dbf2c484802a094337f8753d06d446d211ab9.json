@@ -1,0 +1,36 @@
+{
+  "method": "GET",
+  "source": "cbioportal",
+  "url": "https://api.github.com/repos/cBioPortal/datahub/contents/",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "type": "file",
+            "html_url": "https://github.com/cBioPortal/datahub/blob/master/README.md"
+          },
+          {
+            "name": "docs",
+            "path": "docs",
+            "type": "dir",
+            "html_url": "https://github.com/cBioPortal/datahub/tree/master/docs"
+          },
+          {
+            "name": "reference_data",
+            "path": "reference_data",
+            "type": "dir",
+            "html_url": "https://github.com/cBioPortal/datahub/tree/master/reference_data"
+          }
+        ]
+      }
+    }
+  ]
+}

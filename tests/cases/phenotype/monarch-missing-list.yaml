@@ -1,0 +1,13 @@
+feature: phenotype-sections
+live_check: Synthetic Monarch term with its xref field omitted.
+story: An omitted Monarch xref field leaves the section unknown. A supplied null is Monarch's empty list.
+replay: phenotype/monarch-missing-list
+steps:
+  - run: [get, phenotype, 'HP:0000118', xrefs, --source, monarch]
+    expect:
+      /status: partial
+      /page/total: 0
+      /problems/0: {equals: {source: monarch, record: 'HP:0000118', field: xref, code: value.unknown}}
+      /sources/0/source: monarch
+      /sources/0/state: ok
+      /sources/0: {omits: [notices]}

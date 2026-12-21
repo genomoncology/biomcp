@@ -1,0 +1,42 @@
+feature: drug-label-history
+story: A decision window on label-history without --find lists label versions inside the window, both alone and beside approvals (1586).
+live_check: public
+replay: drug/label-history-versions
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, BLA761077, approvals, label-history, --decision-from, "2023-01-01", --decision-to, "2025-12-31", --section-limit, "30"]
+    expect:
+      /status: complete
+      /result/parts/0/section: approvals
+      /result/parts/1/section: label-history
+      /result/parts/1/reply/result/versions: 8
+      /result/parts/1/reply/result/history: {count: 8}
+      /result/parts/1/reply/result: {omits: [read]}
+  - run: [get, drug, BLA761077, label-history, --decision-from, "2024-01-01", --decision-to, "2025-12-31", --section-limit, "30"]
+    expect:
+      /status: complete
+      /result/versions: 6
+      /result/history: {count: 6}
+      /result/history/0/date: "2025-06-30"
+      /result/history/5/date: "2024-08-06"
+      /result: {omits: [read]}
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: BLA761077, section: label-history, decision_from: "2024-01-01", decision_to: "2025-12-31", section_limit: 30}
+    expect:
+      /status: complete
+      /result/versions: 6
+      /result/history: {count: 6}
+      /result/history/0/date: "2025-06-30"
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: BLA761077, section: [approvals, label-history], decision_from: "2023-01-01", decision_to: "2025-12-31", section_limit: 30}
+    expect:
+      /status: complete
+      /result/parts/0/section: approvals
+      /result/parts/1/section: label-history
+      /result/parts/1/reply/result/versions: 8

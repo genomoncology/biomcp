@@ -1,0 +1,82 @@
+{
+  "method": "GET",
+  "source": "orphadata",
+  "url": "https://api.orphadata.com/rd-cross-referencing/orphacodes/119",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "__count": 1,
+            "__licence": {
+              "identifier": "CC-BY-4.0",
+              "link": "https://creativecommons.org/licenses/by/4.0",
+              "name": "Creative Commons Attribution 4.0 International"
+            },
+            "results": {
+              "Date": "2026-12-14 11:18:08",
+              "Disorder Group": "Disorder",
+              "DisorderDisorderAssociation": [],
+              "DisorderFlag": [
+                {
+                  "Label": "Active",
+                  "Value": null
+                }
+              ],
+              "ExternalReference": [
+                {
+                  "DisorderMappingICDRefExtCode": null,
+                  "DisorderMappingICDRefUri": null,
+                  "DisorderMappingICDRefUrl": null,
+                  "DisorderMappingICDRelation": null,
+                  "DisorderMappingRelation": "E (Exact mapping: the two concepts are equivalent)",
+                  "DisorderMappingValidationStatus": "Validated",
+                  "Reference": "604286",
+                  "Source": "OMIM"
+                },
+                {
+                  "DisorderMappingICDRefExtCode": null,
+                  "DisorderMappingICDRefUri": null,
+                  "DisorderMappingICDRefUrl": null,
+                  "DisorderMappingICDRelation": null,
+                  "DisorderMappingRelation": "E (Exact mapping: the two concepts are equivalent)",
+                  "DisorderMappingValidationStatus": "Validated",
+                  "Reference": "0011423",
+                  "Source": "MONDO"
+                }
+              ],
+              "ORPHAcode": 119,
+              "OrphanetURL": "https://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=en&Expert=119",
+              "Preferred term": "Synthetic disorder 119",
+              "SummaryInformation": [
+                {
+                  "Definition": "Synthetic summary."
+                }
+              ],
+              "Synonym": [
+                "Synthetic alias"
+              ],
+              "Typology": "Disease"
+            }
+          },
+          "datasetCategory": {
+            "lang": "en",
+            "name": "Rare diseases and cross-referencing"
+          },
+          "parameters": {
+            "path": {
+              "ORPHAcode": 119
+            },
+            "query": {}
+          },
+          "uri": "https://api.orphadata.com/rd-cross-referencing/orphacodes/119"
+        }
+      }
+    }
+  ]
+}

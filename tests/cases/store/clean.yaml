@@ -1,0 +1,41 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "store-clean",
+  "story": "Explicit cleanup reports bounded local removal counts and help explains preserved fresh state.",
+  "steps": [
+    {
+      "run": [
+        "store",
+        "clean"
+      ],
+      "expect": {
+        "/schema": "biomcp.store-clean/5",
+        "/status": "complete",
+        "/result/replies": 0,
+        "/result/pools": 0,
+        "/result/items": 0,
+        "/result/snapshots": 0,
+        "/result/files": 0
+      },
+      "max_bytes": 250
+    },
+    {
+      "run": [
+        "help",
+        "store",
+        "clean"
+      ],
+      "expect": {
+        "/result/commands/0/command": [
+          "store",
+          "clean"
+        ],
+        "/result/commands": {
+          "count": 1
+        }
+      },
+      "max_bytes": 394
+    }
+  ],
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

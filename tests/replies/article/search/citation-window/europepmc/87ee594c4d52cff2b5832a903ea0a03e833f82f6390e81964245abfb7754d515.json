@@ -1,0 +1,44 @@
+{
+  "method": "GET",
+  "source": "europepmc",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=tebentafusp&format=json&resultType=lite&pageSize=100",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "hitCount": 3,
+          "resultList": {
+            "result": [
+              {
+                "id": "42162665",
+                "pmid": "42162665",
+                "source": "MED",
+                "title": "Synthetic shared result",
+                "isOpenAccess": "N"
+              },
+              {
+                "id": "90009998",
+                "pmid": "90009998",
+                "source": "MED",
+                "title": "Synthetic first additional result",
+                "isOpenAccess": "N"
+              },
+              {
+                "id": "90009999",
+                "pmid": "90009999",
+                "source": "MED",
+                "title": "Synthetic second additional result",
+                "isOpenAccess": "N"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

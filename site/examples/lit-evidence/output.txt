@@ -1,0 +1,5 @@
+{
+  "status": "complete",
+  "contexts": 6,
+  "first": "Mutations in the PH structural domain of AKT1(E17K) increase the binding of Akt1 to the phosphatidylinositol-3,4,5-trisphosphate (PIP3) ligand, forming new hydrogen bonds that accelerate the transfer of AKT from the cytoplasm to the cell membrane, where it is further phosphorylated (Brugge et al., 2007; Carpten et al., 2007)."
+}

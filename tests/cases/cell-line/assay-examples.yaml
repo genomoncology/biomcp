@@ -1,0 +1,38 @@
+{
+  "verified": "The native ChEMBL status and assay response in tests/fixtures/cell-line/chembl are served unchanged by the existing cell_line/chembl.rs fixture route. Nightly execution requests the public ChEMBL assay total.",
+  "live_check": "public",
+  "feature": "cell-line-identity",
+  "story": "Native assay totals remain separately requested counts through two parsed disclosure examples.",
+  "replay": "cell-line/assay-examples",
+  "steps": [
+    {
+      "run": [
+        "cell-line",
+        "assay-count",
+        "CHEMBL3706573"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/id": "CHEMBL3706573",
+        "/result/assay_count": 1408
+      },
+      "full_output_bytes": true,
+      "max_bytes": 602
+    },
+    {
+      "run": [
+        "cell-line",
+        "assay-count",
+        "CHEMBL3706573",
+        "--fresh"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/id": "CHEMBL3706573",
+        "/result/assay_count": 1408
+      },
+      "full_output_bytes": true,
+      "max_bytes": 602
+    }
+  ]
+}

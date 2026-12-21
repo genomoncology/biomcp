@@ -1,0 +1,43 @@
+{
+  "feature": "disease-ols",
+  "live_check": "public",
+  "story": "An explicit MONDO selector retains the exact publisher identity and label for the existing disease lookup.",
+  "verified": "MONDO CC BY 4.0. Original OLS get SHA256 5c6e5e0bc165f484234d1d76d4b32a67fa6b470eb80246b6903aa45edd7b9cec; search SHA256 2737622c684aa06a764c6c1b46b4660ebe8c96b70b57d833257a6a0b2caaadf7. Captured 2026-10-30; original requests, bodies and headers retained outside Git. The native MONDO/OLS body hashes and license are recorded in this case; the nightly run executes the public OLS get and search requests. The search replies were recorded again on 2026-12-09 for 1439 (terms by name, synonym and ID; exact-name terms first) and trimmed to the fields BioMCP reads; the search hash above is of the earlier capture.",
+  "replay": "disease/native-ols",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO:0007254",
+        "--source",
+        "ols",
+        "--ontology",
+        "mondo"
+      ],
+      "expect": {
+        "/result/requested_id": "MONDO:0007254",
+        "/result/returned_id": "MONDO:0007254",
+        "/result/concept/label": "breast cancer"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "breast cancer",
+        "--source",
+        "ols",
+        "--ontology",
+        "mondo",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/result/items/0/concept/id": "MONDO:0007254",
+        "/result/items/0/concept/label": "breast cancer",
+        "/page/total": 56
+      }
+    }
+  ]
+}

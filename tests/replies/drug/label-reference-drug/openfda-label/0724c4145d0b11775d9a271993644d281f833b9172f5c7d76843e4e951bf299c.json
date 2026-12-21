@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=08a65cf4-7749-4ceb-6895-8f4805e2b01f",
+  "exchanges": [
+    {
+      "fetched": 1796742703,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 444,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 1621,
+              "published_date": "Apr 14, 2026",
+              "title": "DEPAKOTE (DIVALPROEX SODIUM) TABLET, DELAYED RELEASE [ABBVIE INC.]",
+              "setid": "08a65cf4-7749-4ceb-6895-8f4805e2b01f"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 07, 2026 11:07:36PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=08a65cf4-7749-4ceb-6895-8f4805e2b01f",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

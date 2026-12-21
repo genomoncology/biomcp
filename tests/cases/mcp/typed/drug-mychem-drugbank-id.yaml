@@ -1,0 +1,32 @@
+{
+  "feature": "drug-mychem",
+  "live_check": "Recorded MyChem response for reproducing the former failure.",
+  "story": "The typed MCP drug tool refuses a DrugBank identifier with the same MyChem.info scope reply as the CLI and offers no next call.",
+  "replay": "drug/mychem-drugbank-id",
+  "steps": [
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "DB09330"
+          }
+        }
+      },
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "mychem",
+        "/sources/0/state": "skipped",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/0/message": "MyChem.info drug gets accept a drug name or a native MyChem record ID. BioMCP has no DrugBank-ID lookup route.",
+        "": {"omits": ["next", "problems"]}
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

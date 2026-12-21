@@ -1,0 +1,90 @@
+{
+  "feature": "disease-ols",
+  "live_check": "Local generated help; no provider requests.",
+  "steps": [
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": [
+          "--hpo-release",
+          "--limit",
+          "--offset",
+          "--ontology",
+          "--phenotype",
+          "--source",
+          "text"
+        ],
+        "/result/commands/0/arguments/0/description": "HPO tag (vYYYY-MM-DD). Omit for latest. Value form: string; example: --hpo-release v2026-12-09.",
+        "/result/commands/0/arguments/3/choices": [
+          "mondo",
+          "doid",
+          "ncit"
+        ],
+        "/result/commands/0/command": [
+          "search",
+          "disease"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "max_bytes": 2139,
+      "run": [
+        "help",
+        "search",
+        "disease"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": [
+          "--age-range",
+          "--classification",
+          "--dataset",
+          "id",
+          "--interval",
+          "--ontology",
+          "--period",
+          "--race",
+          "section",
+          "--section-limit",
+          "--section-offset",
+          "--sex",
+          "--source",
+          "--source-title-prefix",
+          "--submitter"
+        ],
+        "/result/commands/0/command": [
+          "get",
+          "disease"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/sections/*/word": [
+          "synonyms",
+          "xrefs",
+          "hierarchy",
+          "genes",
+          "phenotypes",
+          "incidence",
+          "survival",
+          "prevalence",
+          "gene-validity"
+        ],
+        "/result/commands/0/sections/1/description": "Source cross-references. Use --source ols for publisher-supplied target URLs.",
+        "/result/commands/0/sections/3/description": "Includes descendant diseases.",
+        "/result/commands/0/sections/4/description": "Includes descendants and negated rows.",
+        "/status": "complete"
+      },
+      "max_bytes": 3946,
+      "run": [
+        "help",
+        "get",
+        "disease"
+      ]
+    }
+  ],
+  "story": "Disease help exposes exact source selectors, independent sections and two executable examples per command.",
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review. Source outcome terms use the shared validated deduction; component terms remain counted."
+}

@@ -1,0 +1,154 @@
+{
+ "drug/label-reference-biologic": {
+  "keep": "all",
+  "commands": [
+   [
+    "get",
+    "drug",
+    "adalimumab",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ],
+   [
+    "get",
+    "drug",
+    "Humira",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-reference-drug": {
+  "keep": "all",
+  "commands": [
+   [
+    "get",
+    "drug",
+    "bupropion",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ],
+   [
+    "get",
+    "drug",
+    "divalproex sodium",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ],
+   [
+    "get",
+    "drug",
+    "Depakote",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-no-reference": {
+  "keep": "all",
+  "commands": [
+   [
+    "get",
+    "drug",
+    "valproate",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ],
+   [
+    "get",
+    "drug",
+    "valproic acid",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-brand-fallbacks": {
+  "keep": "all",
+  "commands": [
+   [
+    "get",
+    "drug",
+    "Lamisil",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ],
+   [
+    "get",
+    "drug",
+    "Coumadin",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ],
+   [
+    "get",
+    "drug",
+    "Zyban",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-section-elsewhere": {
+  "keep": "reference",
+  "commands": [
+   [
+    "get",
+    "drug",
+    "minoxidil",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-brand-prefix": {
+  "keep": "reference",
+  "commands": [
+   [
+    "get",
+    "drug",
+    "Wellbutrin",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-brand-prefix-many": {
+  "keep": "reference",
+  "commands": [
+   [
+    "get",
+    "drug",
+    "Sudafed",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ },
+ "drug/label-brand-ingredient": {
+  "keep": "reference",
+  "commands": [
+   [
+    "get",
+    "drug",
+    "Glucophage",
+    "label",
+    "--label-section",
+    "boxed_warning"
+   ]
+  ]
+ }
+}

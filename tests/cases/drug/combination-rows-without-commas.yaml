@@ -1,0 +1,24 @@
+feature: drug-name-get
+story: "A combination brand whose product rows run ingredient names together with no comma still names every ingredient: MyChem's rows for Exforge HCT read \"amlodipine valsartan and hydrochlorothiazide\" under the records of amlodipine, valsartan and hydrochlorothiazide, so the reply is partial, opens amlodipine's record and names all three, never complete on one. A run of words splits only into the own names of the records read, so a drug's name of several words stays whole: Nexlizet names bempedoic acid and Soliqua names insulin glargine."
+live_check: public
+verified: "Recorded live on 2026-12-09 with scripts/fill_replays.py --replace for 1433. On main Exforge HCT said complete on hydrochlorothiazide's record: the rows split only at \"and\", \"amlodipine valsartan\" opened no record, and the reply stayed on the record the name read had opened, with no reason."
+replay: drug/combination-rows-without-commas
+steps:
+  - run: [get, drug, Exforge HCT]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/id: HTIQEAQVCYTUBX-UHFFFAOYSA-N
+      /result/header/name_resolution/reason: 'Exforge HCT is a combination product of amlodipine, hydrochlorothiazide and valsartan, so no one drug record is its own; this is amlodipine''s record, and the alternatives open the other ingredients.'
+      /result/header/name_resolution/alternatives/0/args: [get, drug, hydrochlorothiazide]
+      /result/header/name_resolution/alternatives/1/args: [get, drug, valsartan]
+  - run: [get, drug, Nexlizet]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/name_resolution/reason: 'Nexlizet is a combination product of bempedoic acid and ezetimibe, so no one drug record is its own; this is bempedoic acid''s record, and the alternatives open the other ingredients.'
+  - run: [get, drug, Soliqua]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/name_resolution/reason: 'Soliqua is a combination product of insulin glargine and lixisenatide, so no one drug record is its own; this is insulin glargine''s record, and the alternatives open the other ingredients.'

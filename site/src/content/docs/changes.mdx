@@ -1,0 +1,41 @@
+---
+title: Changes in BioMCP 1.0
+description: What BioMCP 1.0 adds, renames and drops compared with 0.9, with links to the command map and the upgrade steps.
+goal: The reader sees what changed in 1.0 at a glance and finds the upgrade page.
+reader: A BioMCP user or evaluator checking what a release contains
+kind: reference
+verified: 2026-12-08
+sidebar:
+  label: Changes
+---
+import Fact from '../../components/Fact.astro';
+
+This page lists the changes in BioMCP <Fact k="version" />. The steps to move a 0.9 setup are on [upgrading from 0.9](/upgrade-from-0-9/), and every 0.9 command's outcome is in the [command map](/reference/upgrade-map/).
+
+## Added
+
+- One command grammar for <Fact k="counts.entities" /> [entities](/reference/entities/): `search`, `get` with sections, and [relation commands](/concepts/progressive-disclosure/). `study` is an entity of its own.
+- Suggested next calls for paging, reading another section or fixing a refusal when a next step is available.
+- [Saved work](/how-to/saved-work/) in the CLI and the typed MCP `saved` tool.
+- `biomcp key set`, `key list` and `key remove`.
+- `article pdf`, `article text` and `article supplement` with `--save`; `trial document` for posted trial PDFs.
+- `variant normalize`, `variant population`, `variant recurrence` and `variant assertions`.
+- Protein relation commands: features, domains, isoforms, complexes, complex members, structures and sequence. `pathway genes` and `pathway events`.
+- Sources including HGNC, iCite, LitSense2, Cancer Hotspots, Mutalyzer, VariantValidator, OLS, InterPro, Complex Portal, WikiPathways, ORCID, HPO, the GWAS Catalog, the FDA companion diagnostics list, and openFDA PMA and 510(k). The [sources reference](/reference/data-sources/) lists all <Fact k="counts.sources" />.
+
+## Changed
+
+- JSON is the default output. `--format md` gives Markdown.
+- The MCP server lists <Fact k="counts.mcp_tools" /> tools by default: <Fact k="mcp_tools" />. They reach <Fact k="counts.typed_mcp_tools" /> typed tools, most of them one per entity. Options list every typed tool, or the single `biomcp` tool with `search` and `fetch`; see [connect an agent](/getting-started/mcp-clients/#entity-tools).
+- `--source` is explicit and never falls back to another source.
+- `X sync` became `sync X`; `serve-http` became `serve --http ADDR --allow-host HOST`; `cache clean` became `store clean`.
+- One `config.json` holds format, disabled sources, proxy, `ca_bundle`, HTTP hosts and keys. Every source is on by default.
+
+## Removed
+
+- `discover`, `search all`, `list`, every `chart` command, study analytics, `enrich`, `update`, `uninstall`, `mcp tools`, the `cache` utilities and `cvx sync`.
+- KEGG, MedlinePlus, CVX, DGIdb, QuickGO and PharmacoDB data.
+
+## Next
+
+Upgrade with [upgrading from 0.9](/upgrade-from-0-9/). The 0.9 documentation is in the [BioMCP 0.9 documentation](/archive-0-9/) archive.

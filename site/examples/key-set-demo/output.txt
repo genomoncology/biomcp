@@ -1,0 +1,31 @@
+{
+  "source": "ncbi",
+  "config": "keys.ncbi_api_key",
+  "environment": "NCBI_API_KEY",
+  "header": "x-biomcp-key-ncbi-api-key",
+  "tier": "fallback",
+  "usage": "open",
+  "state": "stored"
+}
+{
+  "keys": {
+    "ncbi_api_key": "example-not-a-key"
+  }
+}
+-rw-------
+ncbi	NCBI_API_KEY	stored
+semantic-scholar	S2_API_KEY	none
+orcid	ORCID_ACCESS_TOKEN	none
+oncokb	ONCOKB_TOKEN	none
+alphagenome	ALPHAGENOME_API_KEY	none
+nci	NCI_API_KEY	none
+openfda	OPENFDA_API_KEY	none
+{
+  "source": "ncbi",
+  "config": "keys.ncbi_api_key",
+  "environment": "NCBI_API_KEY",
+  "header": "x-biomcp-key-ncbi-api-key",
+  "tier": "fallback",
+  "usage": "open",
+  "state": "none"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "gene": {
+    "symbol": "BRAF",
+    "hgnc_id": "HGNC:1097",
+    "name": "B-Raf proto-oncogene, serine/threonine kinase",
+    "location": "7q34"
+  },
+  "sources": [
+    {
+      "source": "hgnc",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "mygene",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "oncokb",
+      "state": "skipped",
+      "reason": "no-key"
+    }
+  ]
+}

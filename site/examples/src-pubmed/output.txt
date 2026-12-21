@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "hgnc",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "pubmed",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "pmid": "36582791",
+  "title": "Resistance mechanisms in BRAF(V600E) paediatric high-gra…"
+}
+{
+  "pmid": "22281684",
+  "title": "Unresponsiveness of colon cancer to BRAF(V600E) inhibiti…"
+}

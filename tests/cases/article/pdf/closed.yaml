@@ -1,0 +1,30 @@
+live_check: synthetic
+feature: article-pdf
+story: An article with no open PDF reports the same scope on the article card and the save route.
+replay: article/pdf/closed
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [get, article, '17611497', pdf]
+    expect: &card
+      /result/items/0/sections/pdf/state: unavailable
+      /result/items/0/sections/pdf/reason: not-open
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        get: {id: '17611497', section: pdf}
+    expect: *card
+  - run: [article, pdf, '17611497', --save, unavailable.pdf]
+    exit: 1
+    expect: &save
+      /status: absent
+      /result/file/reason: not-open
+      /sources/0/source: semantic-scholar
+      /sources/0/state: skipped
+      /sources/0/reason: not-open
+  - mcp_call:
+      name: article
+      arguments:
+        action: pdf
+        pdf: {input: '17611497', save: unavailable.pdf}
+    expect: *save

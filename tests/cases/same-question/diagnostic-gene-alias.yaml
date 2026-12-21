@@ -1,0 +1,91 @@
+{
+  "feature": "diagnostic-gtr",
+  "story": "A genetic counselor lists GTR tests for TNRC21, a previous symbol of KMT2D, for HER2 and for MLL2. By the one gene rule, TNRC21 is searched as KMT2D and says so, HER2 as ERBB2, and MLL2, a name of two genes, is partial and offers each instead of a complete zero.",
+  "live_check": "public replies cut to one gene's rows; no live provider call",
+  "verified": "Uses the KMT2D GTR rows of diagnostic/gtr-kmt2d (see that case); HGNC rows trimmed to the genes the case names, from the HGNC complete set fetched on 2026-12-09. Before 1427, search diagnostic --source gtr --gene TNRC21 or MLL2 was complete with 0 tests (KMT2D 211).",
+  "replay": "diagnostic/gtr-kmt2d",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "gtr"
+      ],
+      "max_bytes": 200,
+      "expect": {
+        "/result/rows": 617
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--gene",
+        "KMT2D",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 211
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--gene",
+        "TNRC21",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "TNRC21 is a previous HGNC symbol of KMT2D; this answer is for KMT2D.",
+        "/page/total": 211
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--gene",
+        "HER2",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2.",
+        "/page/total": 0
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--gene",
+        "MLL2",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/query/gene",
+        "/incomplete/0/source": "hgnc",
+        "/sources/0/notices/0/message": "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them.",
+        "/next/0/kind": "disambiguate",
+        "/next/1/kind": "disambiguate"
+      }
+    }
+  ]
+}

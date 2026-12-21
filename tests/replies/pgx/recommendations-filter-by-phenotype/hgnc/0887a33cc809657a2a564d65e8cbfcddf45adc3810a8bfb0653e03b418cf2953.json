@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796764980,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5916,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:2621\tCYP2C19\tcytochrome P450 family 2 subfamily C member 19\tprotein-coding gene\tgene with protein product\tApproved\t10q23.33\t\"P450IIC19|CPCJ\"\t\tCYP2C\t\"cytochrome P450, subfamily IIC (mephenytoin 4-hydroxylase), polypeptide 19|cytochrome P450, family 2, subfamily C, polypeptide 19\"\tCytochrome P450 family 2\t1001\t1992-04-06\t\t2015-12-09\t2026-06-10\t1557\tENSG00000165841\tOTTHUMG00000018799\tuc010qnz.3\tM61854\tNM_000769\tCCDS7436\tP33261\t\"2009263|8530044\"\t\"MGI:103238|MGI:1306806|MGI:1306818|MGI:1306819|MGI:2147497\"\tRGD:619934\t\"PharmVar Human Cytochrome P450 (CYP) Allele Nomenclature|https://www.pharmvar.org/gene/CYP2C19|LRG_584|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_584.xml\"\t\t124020\t\t\t\t\t241960\t\t\t\t\tHGNC:2621\t\t\t\t\t1.14.14.51\t\t\t\t\tHGNC:2621\t\"ENST00000371321.9|NM_000769.4\"\t\nHGNC:4932\tHLA-B\tmajor histocompatibility complex, class I, B\tprotein-coding gene\tgene with protein product\tApproved\t6p21.33\t\t\tAS\tankylosing spondylitis\t\"Histocompatibility complex|C1-set domain containing|MicroRNA protein coding host genes\"\t\"588|591|1691\"\t2001-06-22\t\t\t2023-01-20\t3106\tENSG00000234745\tOTTHUMG00000031153\tuc011imz.3\tM15470\tNM_005514\tCCDS34394\tP01889\t3459708\t\"MGI:95896|MGI:95904|MGI:95912|MGI:95914|MGI:95915|MGI:95928|MGI:95929|MGI:95931|MGI:95933|MGI:95935|MGI:95936|MGI:95937|MGI:95957|MGI:1276522|MGI:1276525|MGI:1276527\"\t\tIMGT/HLA Database|http://www.ebi.ac.uk/imgt/hla/\t\t142830\t\t\t\t\t122422\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:4932\t\"ENST00000412585.7|NM_005514.8\"\t\n"
+      }
+    }
+  ]
+}

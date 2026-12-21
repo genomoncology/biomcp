@@ -1,0 +1,9 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/Info/Author
+/Info/CreationDate
+/Info/Creator
+/Info/Keywords
+/Info/ModDate
+/Info/Producer
+/Info/Subject
+/Info/Title

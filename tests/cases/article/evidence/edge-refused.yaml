@@ -1,0 +1,60 @@
+{
+  "feature": "article-evidence",
+  "story": "An unreadable reference leaves the citation unresolved and offers the citing paper’s full text.",
+  "live_check": "Synthetic response replay.",
+  "replay": "article/evidence/edge-refused",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "33123537",
+        "17611497"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/semantic_scholar/data/complete": true,
+        "/result/semantic_scholar/data/notice": "unresolved-reference",
+        "/result/semantic_scholar/data/contexts/total": 0,
+        "/problems/*/field": {
+          "includes": "paper_id"
+        },
+        "/next/*/args": {
+          "includes": [
+            "article",
+            "citation-evidence",
+            "33123537",
+            "17611497",
+            "--fulltext"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "citation_evidence",
+          "citation_evidence": {
+            "citing": "33123537",
+            "cited": "17611497"
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/semantic_scholar/data/complete": true,
+        "/result/semantic_scholar/data/notice": "unresolved-reference",
+        "/result/semantic_scholar/data/contexts/total": 0,
+        "/problems/*/field": {
+          "includes": "paper_id"
+        },
+        "/next/0/kind": "section",
+        "/next/0/arguments/citation_evidence/fulltext": true
+      }
+    }
+  ]
+}

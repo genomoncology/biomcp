@@ -1,0 +1,18 @@
+feature: drug-name-search
+story: "A label search whose name lookup runs out of time after MyChem's phrase read says partial with the reason and lists each lookup source once, MyChem with the record read that did not finish, never one source as both answered and skipped."
+live_check: "Replays replies recorded live for apixaban (drug/label-widened-names). Replay keeps MyChem's published pace of one read a second, so a 1-second lookup budget lets the phrase read finish while the record read after it hits the deadline."
+verified: "On main the reply said partial with MyChem's row ok; under five parallel calls in one server it listed MyChem and ChEMBL each once ok and once skipped (ticket 1436). Recorded first for Pepaxto, then Janumet after ticket 1442 cut Pepaxto to two reads; switched to apixaban under drug_name_lookup_seconds=1 after ticket 1582 made Janumet resolve its combination product names from its first MyChem phrase read without falling back through metformin."
+replay: drug/label-widened-names
+config:
+  drug_name_lookup_seconds: 1
+steps:
+  - run: [search, drug, apixaban, --source, openfda-label, --limit, "3"]
+    expect:
+      /status: partial
+      /sources/*/source: {unique: true}
+      /sources/0/source: openfda-label
+      /sources/0/notices/*/message: {includes: "one label query, exact names first; name lookup ran out of time; other names from the typed name's own source; skipped non-ascii: apixabán"}
+      /incomplete/0/source: openfda-label
+      /sources/1/source: mychem
+      /sources/1/state: skipped
+      /sources/1/reason: deadline-exceeded

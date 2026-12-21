@@ -1,0 +1,24 @@
+{
+  "live_check": "public",
+  "feature": "trial-sites",
+  "story": "Registry site records preserve native order, attached contacts and independent overall status",
+  "replay": "trial/get/NCT02987543",
+  "verified": "Dated original registry snapshot recorded by actual CLI under 0082. Public registry text. Complete page walker compares source fields and all records; synthetic response-only tests prove contact attachment and status independence when source omits them. Ceiling is the largest measured complete page plus 15 percent. T18 remains below the comparable released 6581-byte sites output; no comparable contacts or empty-sites baseline was captured. tests/replies/trial/get/README.md identifies unchanged public registry GET replies. Local TLS delivered those bodies to the recorder; ordinary public trial section commands check them nightly.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT02987543",
+        "contacts"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/input": "NCT02987543",
+        "/result/items/0/sections/contacts/state": "data",
+        "/result/items/0/card/status": "COMPLETED"
+      },
+      "max_bytes": 3281
+    }
+  ]
+}

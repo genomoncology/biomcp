@@ -1,0 +1,43 @@
+feature: agent-skill
+live_check: Local help and shipped skill; no provider requests.
+story: The entry points show source-specific short calls with paging and evidence limits.
+steps:
+  - run: [--format, md, help, drug]
+    expect:
+      "":
+        includes_all_of:
+          - '--mechanism-of-action "Janus kinase" --limit 3 --fields name,application_numbers,matched_sentence'
+  - run: [--format, md, help, trial]
+    expect:
+      "":
+        includes_all_of:
+          - '--limit 2'
+          - 'Follow next'
+          - 'trial document NCT01467466 SAP_001.pdf --find "Wald chi-square p-value"'
+  - run: [--format, md, help, disease]
+    expect:
+      "":
+        includes_all_of:
+          - 'get disease "VPS13A-related" gene-validity --source clingen --source-title-prefix'
+          - 'disease equivalence'
+  - run: [--format, md, help, diagnostic]
+    expect:
+      "":
+        includes_all_of:
+          - '--drug-application NDA219042'
+          - '--regimen-partner'
+  - run: [--format, md, help, article]
+    expect:
+      "":
+        includes_all_of: ['article text 28944238', 'get article 28944238 text']
+  - run: [--format, md, skill, render]
+    expect:
+      "":
+        includes_all_of:
+          - '--mechanism-of-action "Janus kinase" --limit 3 --fields name,application_numbers,matched_sentence'
+          - '--drug-application NDA219042'
+          - 'get disease "VPS13A-related" gene-validity --source clingen --source-title-prefix'
+          - 'article text 28944238'
+          - 'get article 28944238 text'
+          - '--section-only'
+          - 'publisher retry'

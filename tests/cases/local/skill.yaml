@@ -1,0 +1,109 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "agent-skill",
+  "story": "Local guidance renders its released text and reports each explicit installation state.",
+  "steps": [
+    {
+      "run": [
+        "skill",
+        "list"
+      ],
+      "stdout": "# BioMCP Worked Examples\n\n01-treatment-lookup: Find published evidence for a treatment question\n02-symptom-phenotype: Look up a stated symptom term\n03-gene-disease-orientation: Read gene\u2013disease source assessments\n04-article-follow-up: Follow an article through its sources\n05-variant-pathogenicity: Inspect native variant assertions\n06-drug-regulatory: Read an exact regulatory medicine record\n07-gene-function-localization: Inspect protein features after gene resolution\n08-mechanism-pathway: Read an identified pathway record\n09-trial-recruitment: Screen registry records in explicit stages\n10-pharmacogene-cumulative: Read separate pharmacogenomics tables\n11-disease-locus-mapping: Find genes in a stated cytoband\n12-cellular-process-regulation: Inspect pathway membership and events\n13-mutation-catalog: Inspect candidates at an explicit genomic position\n14-syndrome-disambiguation: Resolve an ambiguous gene name before disease review\n15-negative-evidence: Distinguish empty from unavailable source sections\n16-normalize-to-codes: Keep normalization services independent\n17-exact-variant-literature: Search literature with an explicit variant term\n18-trial-sites-nearby: List a trial's nearest sites with only the columns needed\n"
+    },
+    {
+      "run": [
+        "--format",
+        "md",
+        "skill",
+        "render"
+      ],
+      "expect": {
+        "": {
+          "includes_all_of": [
+            "`biomcp get ENTITY ID [SECTION...]`",
+            "Variant accepts `--query 'BRAF V600E'` (typed `query`).",
+            "PGx, biomarker, organization and diagnostic search by flags.",
+            "Run the command first. Follow refusal guidance and next steps.",
+            "Read help if stuck. Use listed fields.",
+            "Resolve docs_url against https://biomcp.org/reference/commands/.",
+            "`biomcp skill list` shows this version’s examples.",
+            "Run `biomcp sync gnomad-constraint-v4.0` on a fresh store.",
+            "Group sections after the ID in one get when supported.",
+            "Stop paging at `total`.",
+            "Check it before reporting counts or completeness.",
+            "--source ddinter --partner",
+            "search diagnostic --source fda-510k|fda-pma|fda-device-recall",
+            "search phenotype TEXT",
+            "search disease --source hpo --phenotype HP:… --phenotype HP:…",
+            "search disease --source seer",
+            "get disease SITE survival|incidence --source seer --dataset CODE",
+            "`--interval CODE` for survival",
+            "`--period CODE` for incidence",
+            "search article --author \"Surname AB\" --sort date|citations",
+            "article citation-evidence CITING CITED --fulltext",
+            "search pgx --gene G --source cpic",
+            "--source openfda-label --label-section",
+            "Read `total` and follow `next`.",
+            "search drug --indication \"pancreatic cancer\" --source openfda-label --limit 2",
+            "biomcp search drug tazemetostat --source fda-withdrawn-approvals",
+            "JSON by default",
+            "`get drug NAME label-history` lists versions. Add `--find TEXT` to search.",
+            "search drug --source openfda-label --application-type nda,bla --mechanism-of-action",
+            "get drug NAME label --find",
+            ":14.2",
+            "search trial --intervention",
+            "--phase 3 --has-results",
+            "variant population ID --detail",
+            "--coding 'c.532G>A'",
+            "get cell-line ID [SECTION]",
+            "get diagnostic P150047 summary|supplements --source fda-pma`",
+            "get diagnostic P150047 regulatory --supplement SNNN --source fda-pma",
+            "biomcp search drug pneumonitis --source fda-safety-signals",
+            "biomcp search drug --source fda-dsc",
+            "biomcp search drug Enbrel --source purple-book --presentations",
+            "get drug NAME markets",
+            "WHO PQ rows",
+            "`variant normalize --hgvs --source`",
+            "Get pgx and diagnostic take `--source`.",
+            "--source cpic recommendations --drug-id RxNorm:195085 --phenotype \"Intermediate Metabolizer\"",
+            "Retries cannot fix `no-key`",
+            "Process exit codes:"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "skill",
+        "status",
+        "agent"
+      ],
+      "expect": {
+        "/state": "missing"
+      }
+    },
+    {
+      "run": [
+        "skill",
+        "install",
+        "agent",
+        "--force"
+      ],
+      "expect": {
+        "/status": "installed",
+        "/changed": true,
+        "/skill_status/state": "current"
+      }
+    },
+    {
+      "run": [
+        "skill",
+        "status",
+        "agent"
+      ],
+      "expect": {
+        "/state": "current"
+      }
+    }
+  ]
+}

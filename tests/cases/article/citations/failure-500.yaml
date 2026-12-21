@@ -1,0 +1,22 @@
+{
+  "live_check": "synthetic response case",
+  "feature": "article-citations",
+  "story": "Synthetic iCite failure refuses citation order, preserves its independent card section, then exposes an offline failure.",
+  "replay": "article/citations/synthetic-500",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "33123537",
+        "citations"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/card/pmid": "33123537",
+        "/result/items/0/sections/citations/state": "unavailable",
+        "/result/items/0/sections/citations/reason": "unavailable"
+      }
+    }
+  ]
+}

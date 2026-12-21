@@ -1,0 +1,153 @@
+{
+  "feature": "gene-identity",
+  "story": "A gene card keeps GRCh37 spans only on chromosomes that agree with the gene's HGNC location or GRCh38 span, keeps pseudoautosomal X and Y spans, notes chromosome conflicts once, and notes when MyGene lists several spans on the right chromosome.",
+  "live_check": "public",
+  "verified": "Recorded live from public HGNC and MyGene.info on 2026-12-19. Before 1590, CALM1 returned GRCh37 spans on chromosomes 14, 19 and 2; H3-3A returned GRCh37 spans on chromosomes 1 and 17; and H3C2 returned ten GRCh37 spans on chromosome 6 with no note.",
+  "replay": "gene/span-chromosomes",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "CALM1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "CALM1",
+        "/result/items/0/answer/gene/location": "14q32.11",
+        "/result/items/0/answer/gene/spans/*/build": [
+          "GRCh38",
+          "GRCh37"
+        ],
+        "/result/items/0/answer/gene/spans/*/chromosome": [
+          "14",
+          "14"
+        ],
+        "/sources/1/source": "mygene",
+        "/sources/1/notices/*/message": [
+          "MyGene listed 2 GRCh37 spans for CALM1 on chromosomes 19, 2 that conflict with chromosome 14 and were omitted."
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "H3-3A"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "H3-3A",
+        "/result/items/0/answer/gene/location": "1q42.12",
+        "/result/items/0/answer/gene/spans/*/build": [
+          "GRCh38",
+          "GRCh37"
+        ],
+        "/result/items/0/answer/gene/spans/*/chromosome": [
+          "1",
+          "1"
+        ],
+        "/sources/1/source": "mygene",
+        "/sources/1/notices/*/message": [
+          "MyGene listed a GRCh37 span for H3-3A on chromosome 17 that conflicts with chromosome 1 and was omitted."
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "H3C2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "H3C2",
+        "/result/items/0/answer/gene/location": "6p22.2",
+        "/result/items/0/answer/gene/spans/*/build": [
+          "GRCh38",
+          "GRCh37",
+          "GRCh37",
+          "GRCh37",
+          "GRCh37",
+          "GRCh37",
+          "GRCh37",
+          "GRCh37",
+          "GRCh37",
+          "GRCh37",
+          "GRCh37"
+        ],
+        "/result/items/0/answer/gene/spans/*/chromosome": [
+          "6",
+          "6",
+          "6",
+          "6",
+          "6",
+          "6",
+          "6",
+          "6",
+          "6",
+          "6",
+          "6"
+        ],
+        "/sources/1/source": "mygene",
+        "/sources/1/notices/*/message": [
+          "MyGene lists 10 GRCh37 spans for H3C2 on chromosome 6 with no source field distinguishing one; all are kept."
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "SHOX"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "SHOX",
+        "/result/items/0/answer/gene/location": "Xp22.33 and Yp11.32",
+        "/result/items/0/answer/gene/spans/*/build": [
+          "GRCh38",
+          "GRCh38",
+          "GRCh37"
+        ],
+        "/result/items/0/answer/gene/spans/*/chromosome": [
+          "X",
+          "Y",
+          "X"
+        ],
+        "/sources/1/source": "mygene",
+        "/sources/1": {
+          "omits": [
+            "notices"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "BRAF"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "BRAF",
+        "/result/items/0/answer/gene/location": "7q34",
+        "/result/items/0/answer/gene/spans/*/build": [
+          "GRCh38",
+          "GRCh37"
+        ],
+        "/result/items/0/answer/gene/spans/*/chromosome": [
+          "7",
+          "7"
+        ],
+        "/sources/1/source": "mygene",
+        "/sources/1": {
+          "omits": [
+            "notices"
+          ]
+        }
+      }
+    }
+  ]
+}

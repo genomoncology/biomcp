@@ -1,0 +1,100 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22NDA215256%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797600812,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20240423",
+              "id": "58b8887c-a572-4a74-ad0b-1049d388e206",
+              "openfda": {
+                "application_number": [
+                  "NDA215256"
+                ],
+                "brand_name": [
+                  "WEGOVY"
+                ],
+                "generic_name": [
+                  "SEMAGLUTIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-5824"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "SUBCUTANEOUS"
+                ],
+                "substance_name": [
+                  "SEMAGLUTIDE"
+                ],
+                "rxcui": [
+                  "2553501",
+                  "2553506"
+                ],
+                "spl_id": [
+                  "58b8887c-a572-4a74-ad0b-1049d388e206"
+                ],
+                "spl_set_id": [
+                  "f5e548d0-cc79-4c34-a3f5-e20a5b8b6564"
+                ],
+                "package_ndc": [
+                  "50090-5824-0"
+                ],
+                "original_packager_product_ndc": [
+                  "0169-4525"
+                ],
+                "nui": [
+                  "N0000178480",
+                  "M0160181",
+                  "N0000020058"
+                ],
+                "pharm_class_epc": [
+                  "GLP-1 Receptor Agonist [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Glucagon-Like Peptide 1 [CS]"
+                ],
+                "pharm_class_moa": [
+                  "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+                ],
+                "unii": [
+                  "53AXN4NNHX"
+                ]
+              },
+              "set_id": "f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+              "spl_product_data_elements": [
+                "WEGOVY semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE WATER HYDROCHLORIC ACID SODIUM HYDROXIDE"
+              ],
+              "version": "6"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

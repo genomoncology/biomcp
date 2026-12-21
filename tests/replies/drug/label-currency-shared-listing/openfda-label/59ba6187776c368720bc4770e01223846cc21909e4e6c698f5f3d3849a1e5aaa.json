@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Cladribine",
+  "exchanges": [
+    {
+      "fetched": 1796776445,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 110,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data": [{"spl_version": 3, "published_date": "Nov 30, 2026", "title": "CLADRIBINE INJECTION, SOLUTION [HISUN PHARMACEUTICALS USA, INC.]", "setid": "f538cba9-001a-4a21-e053-2a95a90a00ec"}, {"spl_version": 7, "published_date": "Nov 02, 2026", "title": "CLADRIBINE INJECTION, SOLUTION [HISUN PHARMACEUTICALS USA, INC.]", "setid": "71c39b37-33b5-42e1-bf4f-93ff751cc7fe"}, {"spl_version": 2, "published_date": "Jun 22, 2026", "title": "CLADRIBINE TABLET [SANDOZ INC.]", "setid": "e0b363cb-db83-44d6-89d0-1f7176be7459"}, {"spl_version": 4, "published_date": "Jun 10, 2026", "title": "CLADRIBINE TABLET [APOTEX CORP.]", "setid": "407c52d5-6498-7da5-da35-acc9ca73ced3"}, {"spl_version": 10, "published_date": "May 29, 2026", "title": "MAVENCLAD (CLADRIBINE) TABLET [EMD SERONO, INC.]", "setid": "9c75e30a-a410-40f1-b653-04d532bd9144"}, {"spl_version": 2, "published_date": "Dec 02, 2025", "title": "CLADRIBINE TABLET [GENVION CORPORATION]", "setid": "f1d650a5-4205-720b-f39b-4213277b6612"}, {"spl_version": 6, "published_date": "Oct 14, 2024", "title": "CLADRIBINE (CLADRIBINE) INJECTION [FRESENIUS KABI USA, LLC]", "setid": "a2592a9b-bca6-4a5a-89c2-855a0634d5fe"}, {"spl_version": 5, "published_date": "Apr 20, 2023", "title": "CLADRIBINE INJECTION [HIKMA PHARMACEUTICALS USA INC.]", "setid": "5736aecc-cc1d-47dd-86c0-5fb2e9d70f61"}], "metadata": {"db_published_date": "Dec 07, 2026 11:07:36PM EST", "elements_per_page": 100, "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Cladribine", "next_page_url": "null", "total_elements": 8, "total_pages": 1, "current_page": 1, "previous_page": "null", "previous_page_url": "null", "next_page": "null"}}
+      }
+    }
+  ]
+}

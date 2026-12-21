@@ -1,0 +1,21 @@
+feature: gene-pathways
+story: UBC's Reactome section offers a step to the page after the pathways shown on the gene card.
+verified: >-
+  Recorded live from HGNC, MyGene.info and Reactome in job j50782. The HGNC complete-set
+  reply retains its header and the unchanged UBC row. The Reactome mapping contains
+  205 distinct pathways.
+replay: gene/pathways-ubc
+steps:
+- run: [get, gene, UBC, pathways]
+  expect:
+    /status: complete
+    /result/items/0/sections/pathways/data/total: 205
+    /result/items/0/sections/pathways/data/items: {count: 25}
+    /result/items/0/sections/pathways/data/items/24/id: R-HSA-180534
+- follow: page
+  expect:
+    /status: complete
+    /result/page/offset: 25
+    /result/page/returned: 25
+    /result/page/total: 205
+    /result/items/0/id/id: R-HSA-180585

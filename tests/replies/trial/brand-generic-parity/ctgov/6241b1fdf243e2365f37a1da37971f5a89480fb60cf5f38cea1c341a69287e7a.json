@@ -1,0 +1,78 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&pageSize=1&query.intr=%28%28%22Kayshild%22%20OR%20%22NN-9535%22%20OR%20%22NN9535%22%20OR%20%22NNC0480%200389%22%20OR%20%22Ozempic%22%20OR%20%22Ozempic%20%28injectable%20semaglutide%29%22%20OR%20%22Rybelsus%22%20OR%20%22Rybelsus%20%28oral%20semaglutide%29%22%20OR%20%22Semaglutide%22%20OR%20%22S%C3%A9maglutide%22%20OR%20%22Wegovy%22%29%29",
+  "exchanges": [
+    {
+      "fetched": 1797684894,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 131,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 838,
+          "studies": [
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT05078255",
+                  "briefTitle": "The Separate and Combined Effects of Long-term GIP and GLP-1 Receptor Activation in Patients with Type 2 Diabetes",
+                  "officialTitle": "The Separate and Combined Effects of Long-term GIP and GLP-1 Receptor Activation in Patients with Type 2 Diabetes"
+                },
+                "statusModule": {
+                  "overallStatus": "COMPLETED",
+                  "startDateStruct": {
+                    "date": "2022-01-27",
+                    "type": "ACTUAL"
+                  },
+                  "primaryCompletionDateStruct": {
+                    "date": "2025-01-06",
+                    "type": "ACTUAL"
+                  },
+                  "lastUpdatePostDateStruct": {
+                    "date": "2025-03-14"
+                  }
+                },
+                "sponsorCollaboratorsModule": {
+                  "leadSponsor": {
+                    "name": "Asger Lund, MD"
+                  }
+                },
+                "conditionsModule": {
+                  "conditions": [
+                    "Type 2 Diabetes",
+                    "Obesity"
+                  ]
+                },
+                "designModule": {
+                  "phases": [
+                    "NA"
+                  ]
+                },
+                "armsInterventionsModule": {
+                  "interventions": [
+                    {
+                      "name": "Semaglutide 1.34 MG/ML [Ozempic]"
+                    },
+                    {
+                      "name": "Glucose-dependent insulinotropic polypeptide (GIP)"
+                    },
+                    {
+                      "name": "Semaglutide 1.34 mg/ml placebo"
+                    },
+                    {
+                      "name": "GIP placebo"
+                    }
+                  ]
+                }
+              },
+              "hasResults": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

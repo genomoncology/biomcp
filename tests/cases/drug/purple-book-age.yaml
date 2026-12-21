@@ -1,0 +1,31 @@
+{
+  "feature": "drug-purple-book",
+  "story": "January is two calendar months after the November FDA roster, including the change of year.",
+  "live_check": "The Purple Book reads only the bundled or manually imported snapshot. Replay pins the calendar.",
+  "replay": "drug/purple-book-january-clock",
+  "steps": [
+    {
+      "run": ["search", "drug", "Enbrel", "--source", "purple-book"],
+      "mcp": ["search", "drug", "Enbrel", "--source", "purple-book"],
+      "expect": {
+        "/result/release_month": "November 2026",
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Enbrel",
+        "--source",
+        "purple-book",
+        "--presentations"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 7,
+        "/result/items/4/license_type": "351(k) Interchangeable"
+      }
+    }
+  ]
+}

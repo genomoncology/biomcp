@@ -1,0 +1,35 @@
+feature: article-get
+story: A typed article get resolves the requested article even when an inactive search object contains defaults or a real query.
+live_check: synthetic response case
+replay: article/get/synthetic-derived
+config:
+  mcp_tool_mode: typed
+steps:
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        search:
+          query: ""
+          author: null
+          source: pubmed
+          sort: rank
+          limit: 10
+          offset: 0
+          exact_term: false
+        get:
+          id: "33123537"
+    expect:
+      /result/items/0/answer/resolution: resolved
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        search:
+          query: AKT1
+        get:
+          id: "33123537"
+    offline: true
+    expect:
+      /result/items/0/answer/resolution: resolved
+      /result/items/0/answer/card/pmid: "33123537"

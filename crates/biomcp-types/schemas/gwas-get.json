@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "GwasCommandSection": {
+      "description": "Native context section grammar.",
+      "enum": [
+        "loci",
+        "associations",
+        "ancestries"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Native association loci.",
+        " Native study association pages.",
+        " Native study ancestry rows."
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.gwas-get/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source association or study and native context. Reports no personal risk, causal variant or gene, or clinical interpretation of a statistic.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Qualified association ID or exact GCST study accession.",
+      "x-positional": 0
+    },
+    "section": {
+      "$ref": "#/$defs/GwasCommandSection",
+      "description": "Association loci or study associations and ancestries; help get gwas",
+      "x-positional": 1,
+      "x-section-rule": "Association loci or study associations and ancestries."
+    },
+    "section_limit": {
+      "description": "Maximum native relation rows.",
+      "format": "uint32",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "section_offset": {
+      "description": "Native relation row offset.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "snapshot": {
+      "$ref": "#/$defs/Text",
+      "description": "Retained ancestry reply for a local page."
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "GwasGetCommand",
+  "type": "object"
+}

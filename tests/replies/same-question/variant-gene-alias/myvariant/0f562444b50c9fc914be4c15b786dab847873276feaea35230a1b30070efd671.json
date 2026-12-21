@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=snpeff.ann.genename%3AERBB2%20AND%20snpeff.ann.hgvs_p%3A%28%22S310F%22%20OR%20%22Ser310Phe%22%20OR%20%22p.S310F%22%20OR%20%22p.Ser310Phe%22%29&size=10&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Cchrom%2Chg19%2Chg38%2Csnpeff.ann&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796419677,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 272,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":3,"total":1,"max_score":26.788647,"hits":[{"_id":"chr17:g.39711955C>T","_score":26.788647,"chrom":"17","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"ERBB2"},"rsid":"rs1057519816"},"hg38":{"end":39711955,"start":39711955},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"4647","position":"1190"},"cds":{"length":"3768","position":"929"},"effect":"missense_variant","feature_id":"NM_004448.3","feature_type":"transcript","gene_id":"ERBB2","genename":"ERBB2","hgvs_c":"c.929C>T","hgvs_p":"p.Ser310Phe","protein":{"length":"1255","position":"310"},"putative_impact":"MODERATE","rank":"8","total":"27","transcript_biotype":"protein_coding"},{"cdna":{"length":"2561","position":"1415"},"cds":{"length":"1812","position":"839"},"effect":"missense_variant","feature_id":"NM_001289938.1","feature_type":"transcript","gene_id":"ERBB2","genename":"ERBB2","hgvs_c":"c.839C>T","hgvs_p":"p.Ser280Phe","protein":{"length":"603","position":"280"},"putative_impact":"MODERATE","rank":"11","total":"18","transcript_biotype":"protein_coding"},{"cdna":{"length":"4872","position":"1415"},"cds":{"length":"3678","position":"839"},"effect":"missense_variant","feature_id":"NM_001005862.2","feature_type":"transcript","gene_id":"ERBB2","genename":"ERBB2","hgvs_c":"c.839C>T","hgvs_p":"p.Ser280Phe","protein":{"length":"1225","position":"280"},"putative_impact":"MODERATE","rank":"11","total":"30","transcript_biotype":"protein_coding"},{"cdna":{"length":"4923","position":"1466"},"cds":{"length":"3723","position":"884"},"effect":"missense_variant","feature_id":"NM_001289936.1","feature_type":"transcript","gene_id":"ERBB2","genename":"ERBB2","hgvs_c":"c.884C>T","hgvs_p":"p.Ser295Phe","protein":{"length":"1240","position":"295"},"putative_impact":"MODERATE","rank":"12","total":"31","transcript_biotype":"protein_coding"},{"cdna":{"length":"4394","position":"1190"},"cds":{"length":"3168","position":"929"},"effect":"missense_variant","feature_id":"NM_001289937.1","feature_type":"transcript","gene_id":"ERBB2","genename":"ERBB2","hgvs_c":"c.929C>T","hgvs_p":"p.Ser310Phe","protein":{"length":"1055","position":"310"},"putative_impact":"MODERATE","rank":"8","total":"26","transcript_biotype":"protein_coding"},{"effect":"non_coding_transcript_exon_variant","feature_id":"NR_110535.1","feature_type":"transcript","gene_id":"ERBB2","genename":"ERBB2","hgvs_c":"n.1253C>T","putative_impact":"MODIFIER","rank":"8","total":"27","transcript_biotype":"pseudogene"}]}}]}
+      }
+    }
+  ]
+}

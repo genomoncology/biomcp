@@ -1,0 +1,78 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id=CHEMBL203&limit=2&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685545,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 5102,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "mechanisms": [
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 4,
+              "mec_id": 241,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "setid=e0fa4bca-f245-4d92-ae29-b0c630a315c2",
+                  "ref_type": "DailyMed",
+                  "ref_url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=e0fa4bca-f245-4d92-ae29-b0c630a315c2"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL1201827",
+              "parent_molecule_chembl_id": "CHEMBL1201827",
+              "record_id": 1390843,
+              "selectivity_comment": null,
+              "site_id": null,
+              "target_chembl_id": "CHEMBL203",
+              "variant_sequence": null
+            },
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 4,
+              "mec_id": 242,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "setid=8bc6397e-4bd8-4d37-a007-a327e4da34d9",
+                  "ref_type": "DailyMed",
+                  "ref_url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8bc6397e-4bd8-4d37-a007-a327e4da34d9"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL1201577",
+              "parent_molecule_chembl_id": "CHEMBL1201577",
+              "record_id": 1344036,
+              "selectivity_comment": null,
+              "site_id": null,
+              "target_chembl_id": "CHEMBL203",
+              "variant_sequence": null
+            }
+          ],
+          "page_meta": {
+            "limit": 2,
+            "next": "/chembl/api/data/mechanism.json?limit=2&offset=2&target_chembl_id=CHEMBL203",
+            "offset": 0,
+            "previous": null,
+            "total_count": 90
+          }
+        }
+      }
+    }
+  ]
+}

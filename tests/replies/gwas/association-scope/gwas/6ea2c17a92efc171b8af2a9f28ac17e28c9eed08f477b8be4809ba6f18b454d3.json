@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "gwas",
+  "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/62069681",
+  "exchanges": [
+    {
+      "fetched": 1796092339,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 492,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"association_id":62069681,"risk_frequency":"NR","pvalue_description":"","pvalue_mantissa":1,"pvalue_exponent":-9,"multi_snp_haplotype":false,"snp_interaction":true,"range":"-","beta":"-","p_value":1.0E-9,"efo_traits":[{"efo_id":"EFO_0006797","efo_trait":"neurofibrillary tangles measurement"}],"reported_trait":["Neurofibrillary tangles (SNP x SNP interaction)"],"accession_id":"GCST010343","locations":["1:191380484","6:32614112"],"mapped_genes":["HLA-DQA1","HLA-DRB1","LINC01680","LINC02770"],"bg_efo_traits":[],"pubmed_id":"32450446","first_author":"Wang H","snp_effect_allele":["rs1246726-?","rs4530903-?"],"snp_allele":[{"rs_id":"rs4530903","effect_allele":"?"},{"rs_id":"rs1246726","effect_allele":"?"}],"_links":{"self":{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/associations/62069681"},"loci":{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/associations/62069681/loci"},"snp":[{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs4530903"},{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs1246726"}]}}
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "cbioportal",
+  "url": "https://www.cbioportal.org/api/molecular-profiles/msk_impact_2017_mutations",
+  "exchanges": [
+    {
+      "fetched": 1796714717,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 94,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"molecularProfileId":"msk_impact_2017_mutations","studyId":"msk_impact_2017","molecularAlterationType":"MUTATION_EXTENDED","datatype":"MAF","name":"Mutations (MSK-IMPACT)","description":"Targeted sequencing of various tumor types via MSK-IMPACT on Illumina HiSeq sequencers.","showProfileInAnalysisTab":true,"study":{"studyId":"msk_impact_2017","cancerTypeId":"mixed","name":"MSK-IMPACT Clinical Sequencing Cohort (MSK, Nat Med 2017)","description":"Targeted sequencing of 10,000 clinical cases using the MSK-IMPACT assay","publicStudy":true,"pmid":"28481359","citation":"Zehir et al. Nat Med 2017","groups":"PUBLIC","status":1,"importDate":"2026-07-28 17:54:40","referenceGenome":"hg19","readPermission":true},"patientLevel":false}
+      }
+    }
+  ]
+}

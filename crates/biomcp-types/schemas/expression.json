@@ -1,0 +1,70 @@
+{
+  "$defs": {
+    "ExpressionSyntax": {
+      "description": "Published syntax label for a source-preserved expression; cytogenetic text has no checked form and stays unchecked notation.",
+      "enum": [
+        "hgvs.g",
+        "hgvs.c",
+        "hgvs.n",
+        "hgvs.r",
+        "hgvs.p",
+        "hgvs.m",
+        "hgvs.o",
+        "spdi",
+        "gnomad",
+        "vcf"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " HGVS genomic description.",
+        " HGVS coding description.",
+        " HGVS noncoding transcript description.",
+        " HGVS RNA description.",
+        " HGVS protein description.",
+        " HGVS mitochondrial description.",
+        " HGVS circular genomic description.",
+        " NCBI SPDI interbase description.",
+        " gnomAD chromosome-position-reference-alternate identifier.",
+        " Padded VCF chromosome-position-reference-alternate text."
+      ],
+      "x-enum-open": true
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.expression/4",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Source expression checked for its reference and syntax only, without a full parser or normalization.",
+  "properties": {
+    "syntax": {
+      "$ref": "#/$defs/ExpressionSyntax",
+      "description": "Notation used to write the expression."
+    },
+    "syntax_version": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Version of the notation when stated by the source."
+    },
+    "value": {
+      "$ref": "#/$defs/Text",
+      "description": "Original expression text."
+    }
+  },
+  "required": [
+    "syntax",
+    "value"
+  ],
+  "title": "Expression",
+  "type": "object"
+}

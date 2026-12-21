@@ -1,0 +1,285 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22apixaban%22%20OR%20patient.drug.openfda.brand_name%3A%22apixaban%22%20OR%20patient.drug.medicinalproduct%3A%22apixaban%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Eliquis%22%20OR%20patient.drug.openfda.brand_name%3A%22Eliquis%22%20OR%20patient.drug.medicinalproduct%3A%22Eliquis%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22apixabanum%22%20OR%20patient.drug.openfda.brand_name%3A%22apixabanum%22%20OR%20patient.drug.medicinalproduct%3A%22apixabanum%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22BMS%20562247%22%20OR%20patient.drug.openfda.brand_name%3A%22BMS%20562247%22%20OR%20patient.drug.medicinalproduct%3A%22BMS%20562247%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22BMS-562247%22%20OR%20patient.drug.openfda.brand_name%3A%22BMS-562247%22%20OR%20patient.drug.medicinalproduct%3A%22BMS-562247%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22BMS-562247-01%22%20OR%20patient.drug.openfda.brand_name%3A%22BMS-562247-01%22%20OR%20patient.drug.medicinalproduct%3A%22BMS-562247-01%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Apixaban%20accord%22%20OR%20patient.drug.openfda.brand_name%3A%22Apixaban%20accord%22%20OR%20patient.drug.medicinalproduct%3A%22Apixaban%20accord%22%29%29&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796744978,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 345,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 282309
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "27325190",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20261010",
+      "reporttype": "1",
+      "serious": "2",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "2",
+      "receivedateformat": "102",
+      "receivedate": "20260930",
+      "receiptdateformat": "102",
+      "receiptdate": "20260930",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "US-BRISTOL-MYERS SQUIBB COMPANY-2026-109851",
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "6",
+        "senderorganization": "BRISTOL-MYERS SQUIBB COMPANY"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "82",
+        "patientonsetageunit": "801",
+        "patientagegroup": "6",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Off label use",
+            "reactionoutcome": "6"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "ELIQUIS",
+            "drugauthorizationnumb": "202155",
+            "drugstructuredosagenumb": "1",
+            "drugstructuredosageunit": "032",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "0.5",
+            "drugintervaldosagedefinition": "804",
+            "drugdosageform": "Film-coated tablet",
+            "drugadministrationroute": "048",
+            "drugindication": "Product used for unknown indication",
+            "actiondrug": "5",
+            "drugrecurreadministration": "3",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "APIXABAN"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA202155"
+              ],
+              "brand_name": [
+                "ELIQUIS",
+                "ELIQUIS 30-DAY STARTER PACK"
+              ],
+              "generic_name": [
+                "APIXABAN"
+              ],
+              "manufacturer_name": [
+                "E.R. Squibb & Sons, L.L.C."
+              ],
+              "product_ndc": [
+                "0003-0893",
+                "0003-0894",
+                "0003-3764",
+                "0003-1028",
+                "0003-0898"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "APIXABAN"
+              ],
+              "rxcui": [
+                "1364435",
+                "1364441",
+                "1364445",
+                "1364447",
+                "1992427",
+                "1992428",
+                "2749579",
+                "2749583",
+                "2749685",
+                "2749689",
+                "2749694",
+                "2749695",
+                "2749697",
+                "2749698",
+                "2749699",
+                "2749700"
+              ],
+              "spl_id": [
+                "188961fc-00f8-4848-a611-c3c85764baf8"
+              ],
+              "spl_set_id": [
+                "e9481622-7cc6-418a-acb6-c5450daae9b0"
+              ],
+              "package_ndc": [
+                "0003-0893-21",
+                "0003-0893-31",
+                "0003-0893-91",
+                "0003-0894-21",
+                "0003-0894-70",
+                "0003-0894-31",
+                "0003-0894-91",
+                "0003-3764-74",
+                "0003-1028-28",
+                "0003-1028-84",
+                "0003-1028-12",
+                "0003-0898-28"
+              ],
+              "nui": [
+                "N0000175637",
+                "N0000175635"
+              ],
+              "pharm_class_epc": [
+                "Factor Xa Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Factor Xa Inhibitors [MoA]"
+              ],
+              "unii": [
+                "3Z9Y7UWC1J"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "ELIQUIS",
+            "drugauthorizationnumb": "202155",
+            "drugstructuredosagenumb": "5",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "2",
+            "drugintervaldosagedefinition": "804",
+            "drugdosageform": "Film-coated tablet",
+            "drugadministrationroute": "048",
+            "actiondrug": "5",
+            "drugrecurreadministration": "3",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "APIXABAN"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA202155"
+              ],
+              "brand_name": [
+                "ELIQUIS",
+                "ELIQUIS 30-DAY STARTER PACK"
+              ],
+              "generic_name": [
+                "APIXABAN"
+              ],
+              "manufacturer_name": [
+                "E.R. Squibb & Sons, L.L.C."
+              ],
+              "product_ndc": [
+                "0003-0893",
+                "0003-0894",
+                "0003-3764",
+                "0003-1028",
+                "0003-0898"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "APIXABAN"
+              ],
+              "rxcui": [
+                "1364435",
+                "1364441",
+                "1364445",
+                "1364447",
+                "1992427",
+                "1992428",
+                "2749579",
+                "2749583",
+                "2749685",
+                "2749689",
+                "2749694",
+                "2749695",
+                "2749697",
+                "2749698",
+                "2749699",
+                "2749700"
+              ],
+              "spl_id": [
+                "188961fc-00f8-4848-a611-c3c85764baf8"
+              ],
+              "spl_set_id": [
+                "e9481622-7cc6-418a-acb6-c5450daae9b0"
+              ],
+              "package_ndc": [
+                "0003-0893-21",
+                "0003-0893-31",
+                "0003-0893-91",
+                "0003-0894-21",
+                "0003-0894-70",
+                "0003-0894-31",
+                "0003-0894-91",
+                "0003-3764-74",
+                "0003-1028-28",
+                "0003-1028-84",
+                "0003-1028-12",
+                "0003-0898-28"
+              ],
+              "nui": [
+                "N0000175637",
+                "N0000175635"
+              ],
+              "pharm_class_epc": [
+                "Factor Xa Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Factor Xa Inhibitors [MoA]"
+              ],
+              "unii": [
+                "3Z9Y7UWC1J"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20260928"
+        }
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

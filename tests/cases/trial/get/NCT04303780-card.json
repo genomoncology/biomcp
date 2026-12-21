@@ -1,0 +1,60 @@
+{
+  "id": {
+    "namespace": "nct",
+    "id": "NCT04303780"
+  },
+  "secondary_ids": [
+    {
+      "namespace": "org_study_id",
+      "id": "20190009"
+    },
+    {
+      "namespace": "CTIS (EU)",
+      "id": "2023-508214-42-00",
+      "id_type": "OTHER"
+    },
+    {
+      "namespace": "NIH",
+      "id": "2023",
+      "id_type": "NIH"
+    }
+  ],
+  "title": "Study to Compare AMG 510 \"Proposed INN Sotorasib\" With Docetaxel in Non Small Cell Lung Cancer (NSCLC) (CodeBreak 200).",
+  "official_title": "A Phase 3 Multicenter, Randomized, Open Label, Active-controlled, Study of AMG 510 Versus Docetaxel for the Treatment of Previously Treated Locally Advanced and Unresectable or Metastatic NSCLC Subjects With Mutated KRAS p.G12C",
+  "status": "COMPLETED",
+  "phases": [
+    "PHASE3"
+  ],
+  "primary_purpose": "TREATMENT",
+  "study_type": "INTERVENTIONAL",
+  "conditions": [
+    "KRAS p, G12c Mutated /Advanced Metastatic NSCLC"
+  ],
+  "interventions": [
+    "AMG 510",
+    "Docetaxel"
+  ],
+  "sponsor": "Amgen",
+  "start": {
+    "date": "2020-06-04",
+    "kind": "ACTUAL"
+  },
+  "primary_completion": {
+    "date": "2022-08-02",
+    "kind": "ACTUAL"
+  },
+  "completion": {
+    "date": "2026-06-24",
+    "kind": "ACTUAL"
+  },
+  "updated": "2026-07-22",
+  "has_results": true,
+  "brief_summary": "A Phase 3 Study to Compare AMG 510 with Docetaxel in Non Small Cell Lung Cancer (NSCLC) subjects with KRAS p. G12c mutation",
+  "url": "https://clinicaltrials.gov/study/NCT04303780",
+  "updated_kind": "ACTUAL",
+  "results_first_posted": "2023-05-10",
+  "enrollment": {
+    "count": 345,
+    "kind": "ACTUAL"
+  }
+}

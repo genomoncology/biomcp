@@ -1,0 +1,34 @@
+feature: adverse-event-search
+story: An over-cap FAERS suspect search reports its candidate total and gives the newest receipt-date window that fits, whose call returns reports.
+live_check: Recorded Brukinsa and zanubrutinib suspect-role receipt-date searches.
+replay: adverse-event/faers-suspect-cap
+steps:
+  - run: [search, adverse-event, Brukinsa, --drug-role, suspect]
+    expect:
+      /status: partial
+      /sources/0/source: faers
+      /sources/0/count: 4583
+      /sources/0/notices/*/message:
+        includes_all_of:
+          - "FAERS returned 4583 candidates. This suspect-role search is too broad because BioMCP can check at most 100 candidate reports."
+          - "The newest window that fits the candidate cap is receipt dates 2026-09-03 to 2026-09-30, with 97 candidate reports."
+      /next/0/kind: configure
+      /next/0/args: {includes_all_of: [Brukinsa, --drug-role, suspect, --received-from, --received-to]}
+      "": {omits: [result, page]}
+  - follow: configure
+    expect:
+      /status: complete
+      /query/received_from: "2026-09-03"
+      /query/received_to: "2026-09-30"
+      /page/returned: 5
+      /page/total: 86
+  - run: [search, adverse-event, Brukinsa, --drug-role, suspect, --received-from, "2026-09-01", --received-to, "2026-09-10", --limit, "100"]
+    expect:
+      /status: complete
+      /page/returned: 34
+      /page/total: 34
+  - run: [search, adverse-event, zanubrutinib, --drug-role, suspect, --received-from, "2026-09-01", --received-to, "2026-09-10", --limit, "100"]
+    expect:
+      /status: complete
+      /page/returned: 34
+      /page/total: 34

@@ -1,0 +1,53 @@
+{
+  "feature": "id-spellings",
+  "story": "An NCBI Gene ID written with its namespace, as Monarch and NCBI write it (NCBIGene:673, ENTREZ:673, GeneID:673), opens the same gene as the bare number 673.",
+  "live_check": "public",
+  "verified": "Replays the gene/main recording. Before the fix, the sweep in pm job j59112 got TP53 for 7157 but absent for NCBIGene:7157 and ENTREZ:7157.",
+  "replay": "gene/main",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "673"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:1097"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "NCBIGene:673"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:1097"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "ENTREZ:673"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:1097"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "GeneID:673"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:1097"
+      }
+    }
+  ]
+}

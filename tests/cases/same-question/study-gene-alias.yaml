@@ -1,0 +1,64 @@
+{
+  "feature": "study-rows",
+  "story": "A researcher reads ERBB2 mutations in the TCGA breast cancer study as HER2. By the one gene rule, the study is read under ERBB2 and the reply says so; MLL2, a name of two genes, is partial and offers each, never absent as if no such gene existed.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/fill_replays.py; HGNC rows trimmed to the genes the case names. Before 1427, get study ... --gene MLL2 was absent, exit 1; HGNC was asked only after cBioPortal found nothing.",
+  "replay": "same-question/study-gene-alias",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "study",
+        "brca_tcga_pan_can_atlas_2018",
+        "mutations",
+        "--gene",
+        "ERBB2",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/total": 33
+      }
+    },
+    {
+      "run": [
+        "get",
+        "study",
+        "brca_tcga_pan_can_atlas_2018",
+        "mutations",
+        "--gene",
+        "HER2",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2.",
+        "/result/total": 33
+      }
+    },
+    {
+      "run": [
+        "get",
+        "study",
+        "brca_tcga_pan_can_atlas_2018",
+        "mutations",
+        "--gene",
+        "MLL2",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/0/message": "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them.",
+        "/next/0/kind": "disambiguate",
+        "/next/1/kind": "disambiguate",
+        "/incomplete/*/at": {
+          "includes": "/query/gene"
+        }
+      }
+    }
+  ]
+}

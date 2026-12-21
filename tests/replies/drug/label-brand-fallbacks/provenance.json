@@ -1,0 +1,242 @@
+{
+ "projection": "openFDA label name pages keep only effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage of each label; every other reply, meta and request identity are the original live reply's. sha256 is of the original body as canonical JSON.",
+ "job": "j58425",
+ "retrieved": "2026-12-08",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "drugsfda/4dc73fe7635f89c9c68de84102320743fdd855766c2a562e1262fee4ca96f34f.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA020711%22&limit=1",
+   "sha256": "9985c66d93c14e52bc649dcc4560700c291cecc4e58ae31decb327762613e365",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/65db8f4b1a3b23620f163daf7ccd5b1b6c1b10af35a58995c58734ada223b51f.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22Coumadin%22%20OR%20products.active_ingredients.name%3A%22Coumadin%22&limit=50",
+   "sha256": "930ce5409f323431adc8a9ae7eb19d02917c9a3302f94add1b75161b67c3fd85",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/7bc5a91dac085b0b3e004070b45e84ccb895daae651b7f4cad60c807bc13c2e1.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22Zyban%22%20OR%20products.active_ingredients.name%3A%22Zyban%22&limit=50",
+   "sha256": "a7f01303b2e9c5e053dda27ed5498b24c9304358983911501b70cfbea2046bf4",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/ac7bb091d699944122767b5aeaccd9c1847726a1f3659f9a164eceee30f6c505.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA075491%22%20OR%20%22ANDA075584%22%20OR%20%22ANDA075932%22%20OR%20%22ANDA076143%22%20OR%20%22ANDA076711%22%20OR%20%22ANDA077285%22%20OR%20%22ANDA077415%22%20OR%20%22ANDA077715%22%20OR%20%22ANDA078866%22%20OR%20%22ANDA079094%22%20OR%20%22ANDA079095%22%20OR%20%22ANDA090325%22%20OR%20%22ANDA090693%22%20OR%20%22ANDA200695%22%20OR%20%22ANDA202304%22%20OR%20%22ANDA203013%22%20OR%20%22ANDA205794%22%20OR%20%22ANDA206122%22%20OR%20%22ANDA206556%22%20OR%20%22ANDA206674%22%20OR%20%22ANDA206975%22%20OR%20%22ANDA207224%22%20OR%20%22ANDA207389%22%20OR%20%22ANDA207479%22%20OR%20%22ANDA208606%22%20OR%20%22ANDA208652%22%20OR%20%22ANDA210015%22%20OR%20%22ANDA210081%22%20OR%20%22ANDA210497%22%20OR%20%22ANDA211020%22%20OR%20%22ANDA211200%22%20OR%20%22ANDA211347%22%20OR%20%22ANDA215568%22%20OR%20%22ANDA216051%22%20OR%20%22ANDA216766%22%20OR%20%22ANDA216800%22%20OR%20%22ANDA217898%22%20OR%20%22ANDA218385%22%20OR%20%22ANDA218567%22%20OR%20%22ANDA220529%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "drugsfda/af19e1a319361fb069a5d31d4536db2aa1042032f26727e974eb2437021b0923.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22NDA020358%22%20OR%20%22NDA021515%22%20OR%20%22NDA022497%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "36a8aec29b3f03e57341c94f9e5ff7af767daa2b7e5ac25f846e256c02a51455",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/da86ba07d303665bc4c5b5ce4d0143bb89814ec227c3ac9732a2304c127cc5ee.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA009218%22&limit=1",
+   "sha256": "744daf2cbfaac7857b2f576dacf5319cb9d9d7377906eb40842169ae1c4a648a",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/df8208565bcee03a3b4a0e1e723b14a18d350f3c6487d4a79f91af25aecc6013.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA040301%22%20OR%20%22ANDA040416%22%20OR%20%22ANDA040616%22%20OR%20%22ANDA090935%22%20OR%20%22ANDA202202%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "drugsfda/f144c5b14e75765a3f07a986f9369445a7dcbb9a0059248e845104516da0656a.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22NDA020980%22%20OR%20%22NDA021124%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "4f258724436414a52e43ad4ccf886db3e4a8ef266b61567771fbfc76dca20cbe",
+   "status": 200
+  },
+  {
+   "file": "mychem/08c4a67ad4bc838ae4421dbf3f3d2ad5d7bf7412dcba0e94a4801ee5905be4d3.json",
+   "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22Coumadin%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Coumadin%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+   "sha256": "42d133c64b6526ea554ccd9f41a11e5c41392d551347f849db5d5de06a0e1035",
+   "status": 200
+  },
+  {
+   "file": "mychem/10a585bf4ed46d081a140ecc1afc02a4a96a42f0ec28689e8ee05ffcb06efeba.json",
+   "url": "https://mychem.info/v1/query?q=Coumadin&size=50&from=0&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+   "sha256": "43d7e5ff642bcce4aa06698b225a738dd9b02a68f3c712e5ecb3a162b3fae80b",
+   "status": 200
+  },
+  {
+   "file": "mychem/c3f337d86d5a913f4bccce15b1d1bbc5946dfa2a9795c1cc989197c64579fa7c.json",
+   "url": "https://mychem.info/v1/query?q=Zyban&size=50&from=0&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+   "sha256": "2c86b71cbaaae3ef9efa17413d3ffe972468c0e56d6d8f179fc948e2648dbff4",
+   "status": 200
+  },
+  {
+   "file": "mychem/d45a6757cc5b9638165021cd76eb49d72170cc29492a28ed85be68a5ed1fc714.json",
+   "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22Zyban%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Zyban%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+   "sha256": "2b9c2a8a2807abec4458de2db75c4d4f59debb71d22913f4b7705e823cdb0ef2",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/039a7349a0bbbcfb3bc12d6274e0ab04a00f9aad0700f7da15a5bae76d58d9ca.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Zyban",
+   "sha256": "1e5463092b6edcbe603ccbf7c4e24c9404bf5f07f1feb5be8c86aa16759394f6",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/1432b1998b509f9a2dc982c0e91b04535b524f23708b405c00924b96eafa3b96.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22BUPROPION%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22BUPROPION%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "ccacf69b68414ed9ef28d3f3dd51fa4d3d9fb9cc764bcfabc1aed7f0e5212e9b",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/2a55dc0c99b1d35dbb4f633ef49e0d3b5ba534111b66d2a245b05bf44b011d64.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA020711",
+   "sha256": "522e4f20de8e7bcf72814b61acde3cbb462b6a78a608b241eaf206737394bd3b",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/2a55fa57c894a302e33bad3e6eee480f0e9768c8ef12079ee4728b72192568cf.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Coumadin",
+   "sha256": "3f70330a932bc672abbd3c3c41d068dd20c3333726b54c771a17403c9b81cc1a",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/2fabcf5ab70b1869cd82b6c5bc280618435d558777dce69736f5b35c4cb065f2.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2221f1bf77-4338-4b75-b513-80a0d98a722a%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "51e653f01b16c1ba7891ba17c949128fd712a3006ebd0b9fd36583837ee7b124",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/3385538e0e0298f80c57d87eeaadbdeb6545a152e9878a42049f5a9f42cf0dca.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22BUPROPION%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22BUPROPION%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=150",
+   "sha256": "cca19a144a171c50229c20990e05fa2e20825442a47f866cfc861e04a52f442f",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/367f65dda4ee693220c3d59c9dfe648cab4b1d5c2ca1d5c4f75414d99d0e4abb.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22a435da9d-f6e8-4ddc-897d-8cd2bf777b21%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "dc784414e158388f039c1f68923dbc4891ff27183565a26b27b373db553440b9",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/3cf4e9a8db9dbbb0325cc1b836532c016ed1f2b525dc2b9d334015a77970bc58.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22NDA009218%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "openfda-label/5674119796116f710d9a742235b311957a7291271da2f1077ada5b0da2995b04.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Lamisil%22%20OR%20openfda.generic_name%3A%22Lamisil%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "9f2ec982515a43ad3563fc81cad613494fd717b17579d2820d9775753bfebb7c",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/5b64d6bd2643175b20f11a6f0dc9fc4680111ea8ac358af3f6b7c11e4fa75de2.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Coumadin%22%20OR%20openfda.generic_name%3A%22Coumadin%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "openfda-label/60cfa0d636cb5103f46c05d3e160f7a453abf8e78dcbae82d3c729c191fbbeca.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=21f1bf77-4338-4b75-b513-80a0d98a722a",
+   "sha256": "8feb8cc47acea5ccb51408114e899ba4126502e4a792a6e3368a815e85f52dc8",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/81eba3ef7309a4a595f031902f32a58d127298d58e2cd6ae4c6556c18a5b10c3.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22NDA020711%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "openfda-label/827be0b72d4c14dbb4a01c36461be00afe8f8270b6591536aeee2229213428a7.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+   "sha256": "ab058f453e6bbad0f0408047e481e6d627be89095717e640e547ad8b3eca2ae9",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/8b99fac13a4e565d94846b042c1cc4399d7a25d74a4d509d31befaa671bd9927.json",
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22Lamisil%22%20OR%20openfda.generic_name%3A%22Lamisil%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "openfda-label/991e68698daab700ff0a2d2d0cdee97c41b7aa5b4fdeaf3e7d50241b7faeb22e.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=a435da9d-f6e8-4ddc-897d-8cd2bf777b21",
+   "sha256": "e0fb5392a344c81807c24aa76dadb08f7b79175c45276db875c2dd0b76e123a1",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/a5d85d9bc238fa0b23a37b118aae08324ff07892c02ae2f4457b7f65d71af1a3.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2219a69a72-ac5d-45d5-a94d-a5aaecbe4730%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "f1a5b6e3bc8f8bb7f3f691a7673e782297e84bd29c3ddea86bcfddccd551c693",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/adb384b28460524fa62fcdc2d76f7c0f69eda6c8cc92bd6c430a4f9510092077.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22BUPROPION%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22BUPROPION%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=200",
+   "sha256": "290d8511585a2f295a814e76f63f0601eadd657d26b88e893308ea86e8d0374f",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/b211504240fd2862ddd916aabfe1da520d958e9e1cda2c5f59585e44555ce566.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22WARFARIN%20SODIUM%22%20OR%20openfda.generic_name%3A%22WARFARIN%20SODIUM%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "4add4d108ba1770817ef93d5d56307e10e71c5d7590be950855d9119e6531764",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/b996c71cb6032083b200561f35af3e2bf41f334f309e716ed16f22664fa73290.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Zyban%22%20OR%20openfda.generic_name%3A%22Zyban%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "openfda-label/c8d7fcdebb58a16d6df2f6e9f6ad21f2e9dfaeb996e90a7fee1c466798d6ef62.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA009218",
+   "sha256": "5c1011a00d869275e6a83452580d4bf13481bcce0d7e208c080644210214e574",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/d2db202e94f6a0a00216b21169699108fd1ccecaf4dedd95b8c8572ba5d89f65.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22BUPROPION%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22BUPROPION%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "400f10614fdca787281c6a38055d2fb95b58966342a632105900ce16ae56492f",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/db485212f4b6c3c220fed3508c840d9658d30807aee1f92a592819e3842903d3.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22BUPROPION%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22BUPROPION%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "84e88d4da2539933081a58230628f52342bbf4094eb4fa6b525646132e967877",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/ea394628280eee4c9fa5a956086fd5f26aa3f3da34f4c1759d083c3b2a2b6375.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22WARFARIN%20SODIUM%22%20OR%20openfda.generic_name%3A%22WARFARIN%20SODIUM%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "91503e47280ec6fb9a0e7fdce469eaef387e1e8ef2eb13b9c6e32b47094a8533",
+   "status": 200
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22cbc8c074-f080-4489-a5ae-207b5fadeba3%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "33c044aae5ae9675e2841a7f334d71cdcc2f91eed8f6aaafe9c5cd756fbef4d0",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58765",
+   "note": "label read the label rule opens, fetched live for this folder"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%228ad881e0-ca41-42ad-9d7d-eb85b3a30af0%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "797050ab48ebd1c91b7351289cd427ed7393ba2889f3ae26ccf7ea656e1247cc",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58765",
+   "note": "label read the label rule opens, fetched live for this folder"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%229dea4789-bf1c-1577-e053-2a95a90a5381%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "d597deb39fd0e5c9d9d116b2a0be0661754c76c747f321b5f2ca39309cde4dbb",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58765",
+   "note": "label read the label rule opens, fetched live for this folder"
+  }
+ ]
+}

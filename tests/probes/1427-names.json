@@ -1,0 +1,3355 @@
+{
+ "cell.erbb3": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "ERBB3",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "HER3",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.erbb4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "ERBB4",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "HER4",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.cd274": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "CD274",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "PD-L1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.ms4a1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "MS4A1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "CD20",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.tp53": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "TP53",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "p53",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.kras": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "KRAS",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "KRAS2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.egfr": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "EGFR",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "ERBB1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.ctla4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "CTLA4",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "CD152",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.cdkn1a": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "CDKN1A",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "WAF1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.brca2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "BRCA2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "FANCD1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.pten": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "PTEN",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "MMAC1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.alk": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "ALK",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "CD246",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.met": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "MET",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "HGFR",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.ntrk1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "NTRK1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "TRKA",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.fgfr2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "FGFR2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "KGFR",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.nkx2-1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "NKX2-1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "TTF-1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.stk11": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "STK11",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "LKB1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.smad4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "SMAD4",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "DPC4",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.kit": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "KIT",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "CD117",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.pdgfra": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "PDGFRA",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "CD140A",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.jak2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "JAK2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "JTK10",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.flt3": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "FLT3",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "CD135",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.npm1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "NPM1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "B23",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.palb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "PALB2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "FANCN",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.rad51c": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "RAD51C",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "FANCO",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.arid1a": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "ARID1A",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "BAF250a",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.mlh1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "MLH1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "HNPCC2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.myc": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "MYC",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "c-Myc",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "study.erbb3": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "ERBB3",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "HER3",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.erbb4": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "ERBB4",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "HER4",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.cd274": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "CD274",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "PD-L1",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.ms4a1": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "MS4A1",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "CD20",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.tp53": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "TP53",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "p53",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.kras": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "KRAS",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "KRAS2",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.egfr": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "EGFR",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "ERBB1",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.ctla4": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "CTLA4",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "CD152",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.cdkn1a": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "CDKN1A",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "WAF1",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.brca2": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "BRCA2",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "FANCD1",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.pten": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "PTEN",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "MMAC1",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.alk": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "ALK",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "CD246",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.met": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "MET",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "HGFR",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.ntrk1": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "NTRK1",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "TRKA",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.fgfr2": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "FGFR2",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "KGFR",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.nkx2-1": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "NKX2-1",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "TTF-1",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.stk11": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "STK11",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "LKB1",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.smad4": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "SMAD4",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "DPC4",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.kit": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "KIT",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "CD117",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.pdgfra": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "PDGFRA",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "CD140A",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.jak2": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "JAK2",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "JTK10",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.flt3": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "FLT3",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "CD135",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.npm1": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "NPM1",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "B23",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.palb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "PALB2",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "FANCN",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.rad51c": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "RAD51C",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "FANCO",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.arid1a": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "ARID1A",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "BAF250a",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.mlh1": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "MLH1",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "HNPCC2",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.myc": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "MYC",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "c-Myc",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "protein.erbb3": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "ERBB3",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "HER3",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.erbb4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "ERBB4",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "HER4",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.cd274": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "CD274",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "PD-L1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.ms4a1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "MS4A1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "CD20",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.tp53": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "TP53",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "p53",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.kras": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "KRAS",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "KRAS2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.egfr": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "EGFR",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "ERBB1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.ctla4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "CTLA4",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "CD152",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.cdkn1a": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "CDKN1A",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "WAF1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.brca2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "BRCA2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "FANCD1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.pten": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "PTEN",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "MMAC1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.alk": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "ALK",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "CD246",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.met": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "MET",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "HGFR",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.ntrk1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "NTRK1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "TRKA",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.fgfr2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "FGFR2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "KGFR",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.nkx2-1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "NKX2-1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "TTF-1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.stk11": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "STK11",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "LKB1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.smad4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "SMAD4",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "DPC4",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.kit": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "KIT",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "CD117",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.pdgfra": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "PDGFRA",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "CD140A",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.jak2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "JAK2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "JTK10",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.flt3": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "FLT3",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "CD135",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.npm1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "NPM1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "B23",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.palb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "PALB2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "FANCN",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.rad51c": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "RAD51C",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "FANCO",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.arid1a": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "ARID1A",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "BAF250a",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.mlh1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "MLH1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "HNPCC2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.myc": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "MYC",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "c-Myc",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.erbb3": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "ERBB3",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "HER3",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.erbb4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "ERBB4",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "HER4",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.cd274": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "CD274",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "PD-L1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.ms4a1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "MS4A1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "CD20",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.tp53": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "TP53",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "p53",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.kras": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "KRAS",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "KRAS2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.egfr": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "EGFR",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "ERBB1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.ctla4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "CTLA4",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "CD152",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.cdkn1a": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "CDKN1A",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "WAF1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.brca2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "BRCA2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "FANCD1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.pten": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "PTEN",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "MMAC1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.alk": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "ALK",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "CD246",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.met": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "MET",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "HGFR",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.ntrk1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "NTRK1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "TRKA",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.fgfr2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "FGFR2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "KGFR",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.nkx2-1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "NKX2-1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "TTF-1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.stk11": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "STK11",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "LKB1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.smad4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "SMAD4",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "DPC4",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.kit": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "KIT",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "CD117",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.pdgfra": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "PDGFRA",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "CD140A",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.jak2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "JAK2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "JTK10",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.flt3": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "FLT3",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "CD135",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.npm1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "NPM1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "B23",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.palb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "PALB2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "FANCN",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.rad51c": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "RAD51C",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "FANCO",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.arid1a": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "ARID1A",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "BAF250a",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.mlh1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "MLH1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "HNPCC2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.myc": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "MYC",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "c-Myc",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pgx.cpic.slco1b1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "SLCO1B1",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "OATP1B1",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.slco1b1": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "SLCO1B1",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "OATP1B1",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.dpyd": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "DPYD",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "DHPDHASE",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.dpyd": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "DPYD",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "DHPDHASE",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.cyp2d6": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "CYP2D6",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "P450-DB1",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.cyp2d6": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "CYP2D6",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "P450-DB1",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.nudt15": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "NUDT15",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "MTH2",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.nudt15": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "NUDT15",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "MTH2",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.ifnl3": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "IFNL3",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "IL28B",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.ifnl3": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "IFNL3",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "IL28B",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.abcg2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "ABCG2",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "BCRP",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.abcg2": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "ABCG2",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "BCRP",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.nat2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "NAT2",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "AAC2",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.nat2": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "NAT2",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "AAC2",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.cftr": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "CFTR",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "ABCC7",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.cftr": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "CFTR",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "ABCC7",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.cyp3a4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "CYP3A4",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "CYP3A3",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.cyp3a4": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "CYP3A4",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "CYP3A3",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.cyp2c9": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "CYP2C9",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "CYP2C10",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.cyp2c9": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "CYP2C9",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "CYP2C10",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.ryr1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "RYR1",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "MHS",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.ryr1": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "RYR1",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "MHS",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.cpic.gba1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "GBA1",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "GBA",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.clinpgx.gba1": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "GBA1",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "annotations",
+    "--gene",
+    "GBA",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "several.cell": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "BRCC1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "TP2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "NEU",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "HOKPP",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "MLL2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "TAZ",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "NRF2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "PD1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "several.study": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "BRCC1",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "TP2",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "NEU",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "HOKPP",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "MLL2",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "TAZ",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "NRF2",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "PD1",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "several.protein": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "BRCC1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "TP2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "NEU",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "HOKPP",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "MLL2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "TAZ",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "NRF2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "PD1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "several.pathway": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "BRCC1",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "TP2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "NEU",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "HOKPP",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "MLL2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "TAZ",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "NRF2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "PD1",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "several.pgx": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "BRCC1",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "TP2",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "NEU",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "HOKPP",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "MLL2",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "TAZ",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "NRF2",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "PD1",
+    "--source",
+    "cpic"
+   ]
+  ]
+ }
+}

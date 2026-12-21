@@ -1,0 +1,40 @@
+feature: disease-seer
+live_check: public
+story: Incidence and survival refuse a site code outside SEER Explorer's cancer-site catalog and point to the catalog.
+replay: disease/seer-unknown-site
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, disease, "999", incidence, --source, seer, --dataset, "4", --period, "5"]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/state: skipped
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/*/message:
+        includes: The requested site code is outside the SEER Explorer cancer-site catalog used for incidence and survival.
+      /next/*/kind: [disambiguate]
+      /next/0/args: [search, disease, --limit, "50", --source, seer]
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /sources/0/state: ok
+  - run: [get, disease, "999", survival, --source, seer, --dataset, "4", --interval, "5"]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/state: skipped
+      /sources/0/reason: out-of-scope
+      /next/*/kind: [disambiguate]
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: "999", section: incidence, source: seer, dataset: "4", period: "5"}
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/state: skipped
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/*/message:
+        includes: The requested site code is outside the SEER Explorer cancer-site catalog used for incidence and survival.
+      /next/*/kind: [disambiguate]

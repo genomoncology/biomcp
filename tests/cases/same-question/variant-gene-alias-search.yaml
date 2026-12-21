@@ -1,0 +1,232 @@
+{
+  "feature": "variant-search",
+  "story": "A clinician asks ClinVar for HER2 variants, the same gene as ERBB2. Every variant search looks its gene up in HGNC first, by the one rule every gene-taking command shares: one gene is searched under its approved symbol and the reply says so; an alias HGNC gives to several genes, such as MLL2 or p16, is partial and offers the same search for each candidate, for variant search and get variant alike.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json; HGNC rows trimmed to the genes the case names; the ClinVar replies for HER2 as typed are kept from an earlier recording so the case also replays the old path. Before the fix, HER2 and MLL2 were complete with 0 ClinVar records (ERBB2 850, KMT2D 7,936), p16 A148T complete 0 and get variant \"p16 A148T\" absent.",
+  "replay": "same-question/variant-gene-alias-search",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "ERBB2",
+        "--source",
+        "clinvar",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 850,
+        "/result/items/*/record/id": [
+          "VCV005040303",
+          "VCV004935042",
+          "VCV004935041"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "HER2",
+        "--source",
+        "clinvar",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 850,
+        "/result/items/*/record/id": [
+          "VCV005040303",
+          "VCV004935042",
+          "VCV004935041"
+        ],
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "her2",
+        "--source",
+        "clinvar",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 850,
+        "/result/items/*/record/id": [
+          "VCV005040303",
+          "VCV004935042",
+          "VCV004935041"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "gene": "HER2",
+            "source": "clinvar",
+            "limit": 3
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 850,
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "KMT2D",
+        "--source",
+        "clinvar",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 7936
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "MLL2",
+        "--source",
+        "clinvar",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/incomplete/0/at": "/query/gene",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them.",
+        "/next/0/args": [
+          "search",
+          "variant",
+          "--gene",
+          "KMT2D",
+          "--limit",
+          "3",
+          "--source",
+          "clinvar"
+        ],
+        "/next/1/args": [
+          "search",
+          "variant",
+          "--gene",
+          "KMT2B",
+          "--limit",
+          "3",
+          "--source",
+          "clinvar"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "CDKN2A",
+        "--protein",
+        "A148T"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/0/record/id": "chr9:g.21970917C>T"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "p16",
+        "--protein",
+        "A148T"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/0/message": "p16 names 2 HGNC genes: CDKN2A, H3P10; ask again with one of them.",
+        "/next/0/args": [
+          "search",
+          "variant",
+          "--gene",
+          "CDKN2A",
+          "--protein",
+          "A148T"
+        ],
+        "/next/1/args": [
+          "search",
+          "variant",
+          "--gene",
+          "H3P10",
+          "--protein",
+          "A148T"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CDKN2A A148T"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/result/candidates/0/record/id": "chr9:g.21970917C>T"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "p16 A148T"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/resolution": "candidates",
+        "/incomplete/0/at": "/result/resolution",
+        "/sources/0/notices/0/message": "p16 names 2 HGNC genes: CDKN2A, H3P10; ask again with one of them.",
+        "/next/0/args": [
+          "get",
+          "variant",
+          "CDKN2A A148T"
+        ],
+        "/next/1/args": [
+          "get",
+          "variant",
+          "H3P10 A148T"
+        ]
+      }
+    }
+  ]
+}

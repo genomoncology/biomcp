@@ -1,0 +1,44 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele?hgvs=NP_000029.2%3Ap.Ile1307Lys&fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1796159088,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 105,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "@id": "http://reg.genome.network/allele/PA114555",
+          "externalRecords": {
+            "ClinVarVariations": [
+              {
+                "@id": "http://www.ncbi.nlm.nih.gov/clinvar/variation/822",
+                "RCV": [
+                  "RCV000000864",
+                  "RCV000000865",
+                  "RCV000020088",
+                  "RCV000034388",
+                  "RCV000120049",
+                  "RCV000115087",
+                  "RCV000210085",
+                  "RCV000238802",
+                  "RCV000722046",
+                  "RCV001195214",
+                  "RCV001554302",
+                  "RCV001824556",
+                  "RCV001535784",
+                  "RCV003650351"
+                ],
+                "variationId": 822
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

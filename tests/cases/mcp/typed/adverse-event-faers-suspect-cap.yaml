@@ -1,0 +1,28 @@
+feature: adverse-event-search
+story: The typed MCP adverse_event tool returns a runnable receipt-date search after a FAERS suspect-role cap.
+live_check: Recorded Brukinsa suspect-role receipt-date searches.
+replay: adverse-event/faers-suspect-cap
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - mcp_call:
+      name: adverse_event
+      arguments:
+        action: search
+        search:
+          query: Brukinsa
+          drug_role: suspect
+    expect:
+      /status: partial
+      /sources/0/count: 4583
+      /next/0/kind: configure
+      /next/0/name: adverse_event
+      /next/0/arguments/search/query: Brukinsa
+      /next/0/arguments/search/drug_role: suspect
+      /next/0/arguments/search/received_from: "2026-09-03"
+      /next/0/arguments/search/received_to: "2026-09-30"
+  - follow: configure
+    expect:
+      /status: complete
+      /page/total: 86

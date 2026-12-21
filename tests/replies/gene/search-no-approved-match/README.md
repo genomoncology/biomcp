@@ -1,0 +1,1 @@
+Recorded with `biomcp --record` in job j51471. The full approved HGNC TSV contained no RN7SL232P match. This replay retains its first HTTP 200 exchange with the header and one unrelated row (BRAF). The CLI's live first read exhausted its budget while loading the full bundle. The replay keeps the recorded exchange timing and exercises lookup in the trimmed bundle.

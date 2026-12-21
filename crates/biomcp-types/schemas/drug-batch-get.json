@@ -1,0 +1,325 @@
+{
+  "$defs": {
+    "CivicClaimKind": {
+      "description": "CIViC native claim collection.",
+      "enum": [
+        "evidence",
+        "assertions"
+      ],
+      "type": "string"
+    },
+    "CivicEvidenceLevel": {
+      "description": "Native CIViC evidence level.",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "type": "string"
+    },
+    "CivicEvidenceSignificance": {
+      "description": "Native CIViC evidence significance, from the live EvidenceSignificance enum.",
+      "enum": [
+        "sensitivityresponse",
+        "resistance",
+        "better_outcome",
+        "poor_outcome",
+        "positive",
+        "negative",
+        "na",
+        "adverse_response",
+        "pathogenic",
+        "likely_pathogenic",
+        "benign",
+        "likely_benign",
+        "uncertain_significance",
+        "reduced_sensitivity",
+        "gain_of_function",
+        "loss_of_function",
+        "unaltered_function",
+        "neomorphic",
+        "unknown",
+        "dominant_negative",
+        "predisposition",
+        "protectiveness",
+        "oncogenicity",
+        "likely_oncogenic"
+      ],
+      "type": "string"
+    },
+    "CivicEvidenceStatus": {
+      "description": "Native CIViC evidence review status.",
+      "enum": [
+        "accepted",
+        "submitted",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "DrugSection": {
+      "description": "Explicit drug disclosures; identity cards never expand into these sections.",
+      "enum": [
+        "xrefs",
+        "targets",
+        "indications",
+        "civic",
+        "label",
+        "approvals",
+        "label-history",
+        "regulatory",
+        "interactions",
+        "markets",
+        "essential-medicines"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Paged identity cross-references and product links. MyChem includes ChEMBL ATC codes.",
+        " Native target and mechanism relations.",
+        " Native indication wording.",
+        " Native CIViC therapy evidence and profile context.",
+        " Exact label heading, application numbers and recent major changes.",
+        " Native application and product history rows.",
+        " Drugs@FDA and DailyMed label versions newest first; add --find to search label PDFs.",
+        " Source-scoped regulator events.",
+        " DDInter partners and levels (default five per page). `levels` counts pairs across all pages. For management and mechanism text, follow `next` to the openFDA drug_interactions label field.",
+        " One row per market (Drugs@FDA, EMA, WHO prequalification). Use --source for one market.",
+        " eEML listings: core or complementary, section, indication, date added, therapeutic alternatives and Expert Committee text (default five per page)."
+      ]
+    },
+    "DrugSource": {
+      "description": "A supported drug data source.",
+      "enum": [
+        "who-pq",
+        "fda-drug-recall",
+        "fda-crl",
+        "mychem",
+        "chembl",
+        "opentargets",
+        "civic",
+        "openfda-label",
+        "drugsfda",
+        "ema",
+        "ddinter",
+        "who-eml",
+        "fda-dsc",
+        "fda-safety-signals",
+        "fda-withdrawn-approvals",
+        "purple-book"
+      ],
+      "type": "string"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.drug-batch-get/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Retrieve 2–20 drugs in caller order with bounded reply bytes and pagination.",
+  "properties": {
+    "civic_cursor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Single-drug CIViC cursor; rejected on multi-drug batches."
+    },
+    "civic_kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CivicClaimKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "CIViC collection. Evidence or assertions. Only with --source civic."
+    },
+    "civic_profile": {
+      "description": "Single-drug CIViC molecular profile; rejected on multi-drug batches.",
+      "format": "uint64",
+      "maximum": 2147483647,
+      "minimum": 1,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "decision_from": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "From YYYY[-MM[-DD]], inclusive. Approvals or label-history."
+    },
+    "decision_to": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "To YYYY[-MM[-DD]], inclusive. Approvals or label-history."
+    },
+    "document_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Single-application FDA letter PDF ID; rejected on multi-drug batches."
+    },
+    "every_version": {
+      "description": "All label-history versions; omit for binary-halving.",
+      "type": "boolean"
+    },
+    "evidence_level": {
+      "description": "A–E\nNative CIViC evidence levels; repeat to include several levels.\nOnly with --source civic on get drug, and the civic section on get variant.",
+      "items": {
+        "$ref": "#/$defs/CivicEvidenceLevel"
+      },
+      "type": "array"
+    },
+    "evidence_significance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CivicEvidenceSignificance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Significance\nNative CIViC evidence significance, such as resistance or sensitivityresponse.\nOnly with --source civic on get drug, and the civic section on get variant."
+    },
+    "evidence_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CivicEvidenceStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Status\nDefaults to accepted and submitted. Also filters assertions.\nOnly with --source civic on get drug, and the civic section on get variant."
+    },
+    "find": {
+      "description": "Exact label text. Repeat for OR. Only with section label or label-history.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "maxItems": 5,
+      "type": "array"
+    },
+    "input": {
+      "description": "2–20 published source-native identifiers or complete brand or generic names in caller order.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "maxItems": 20,
+      "minItems": 2,
+      "type": "array",
+      "x-positional": 0
+    },
+    "label_section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers), comma-separated. Only with section label or label-history.",
+      "x-comma-separated": true
+    },
+    "partner": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Interaction partner. Only with section interactions."
+    },
+    "product_number": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Single-application product number; rejected on multi-drug batches."
+    },
+    "section": {
+      "description": "Named disclosures of the selected source; empty means identity only.",
+      "items": {
+        "$ref": "#/$defs/DrugSection"
+      },
+      "type": "array",
+      "x-trailing-section": true
+    },
+    "section_limit": {
+      "description": "Page size per item's requested section.",
+      "format": "uint32",
+      "maximum": 200,
+      "minimum": 1,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "section_offset": {
+      "description": "Single-item section offset; rejected on multi-drug batches.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrugSource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source inferred from an unambiguous requested section; otherwise MyChem. Omitted for all-markets reads."
+    }
+  },
+  "required": [
+    "input"
+  ],
+  "title": "DrugBatchGet",
+  "type": "object"
+}

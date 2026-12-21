@@ -1,0 +1,89 @@
+{
+  "verified": "tests/replies/drug/label-brand-fallbacks provenance.json records the live openFDA and Drugs@FDA replies of 2026-12-08 (job j58425) and their body hashes; the Purple Book reference designations come from the bundled October 2026 snapshot.",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "Brands no label carries whole keep their fallbacks under the label rule: Lamisil reads a label whose brand begins with it, the first by application number of the two Lamisil AT reference products; Coumadin lists its two DailyMed sets rather than guessing another label; and Zyban reads the label chosen for the ingredient its Drugs@FDA application lists, saying so and marking the reply partial.",
+  "replay": "drug/label-brand-fallbacks",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Lamisil",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/result/identity/name_resolution/reason": "no label carries this name as a whole brand or generic name; 7 labels carry a brand name that begins with it: LAMISIL AT CREAM, LAMISIL AT, LAMISIL AT TERBINAFINE HYDROCHLORIDE; chose Lamisil AT Cream (9dea4789-bf1c-1577-e053-2a95a90a5381) of 7 labels: 7 carry a brand name that begins with the asked name; 7 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; the name matches 2 FDA reference products: Lamisil AT Cream (NDA020980, TOPICAL, set 9dea4789-bf1c-1577-e053-2a95a90a5381); Lamisil AT (NDA021124, TOPICAL, set 21f1bf77-4338-4b75-b513-80a0d98a722a); the first by application number is shown, as one of several; 5 of the 5 labels of its application are from the original packager; it has the most recent effective date, 2025-11-18",
+        "/result/identity/id": "9dea4789-bf1c-1577-e053-2a95a90a5381",
+        "/incomplete/0/at": "/result/identity/name_resolution/reason"
+      },
+      "max_bytes": 3800
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Coumadin",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/schema": "biomcp.drug-page/9",
+        "/page/total": 2,
+        "/result/items/*/id": [
+          "91fa852c-b43d-4a55-983b-74aa6827125d",
+          "ba41b963-ec4a-4421-ac93-26654876a6be"
+        ]
+      },
+      "max_bytes": 2400
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Zyban",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/result/identity/name_resolution/reason": "No openFDA label carries the name Zyban, and none carries its Drugs@FDA application NDA020711. That application lists Zyban with the ingredient BUPROPION HYDROCHLORIDE, so this is the label chosen for that ingredient, as `get drug \"BUPROPION HYDROCHLORIDE\" label` gives; it is not Zyban's own label. Among its labels: chose WELLBUTRIN SR (cbc8c074-f080-4489-a5ae-207b5fadeba3) of 238 labels: 238 carry the asked name as their own brand or generic name; 3 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; the name matches 3 FDA reference products: WELLBUTRIN SR (NDA020358, ORAL, set cbc8c074-f080-4489-a5ae-207b5fadeba3); WELLBUTRIN XL (NDA021515, ORAL, set a435da9d-f6e8-4ddc-897d-8cd2bf777b21); Forfivo XL (NDA022497, ORAL, set 80b01182-dc94-4990-8ebb-55c306d7e536); the first by application number is shown, as one of several",
+        "/result/identity/id": "cbc8c074-f080-4489-a5ae-207b5fadeba3",
+        "/incomplete/0/at": "/result/identity/name_resolution/reason"
+      },
+      "max_bytes": 5400
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Zyban",
+        "label",
+        "--label-section",
+        "boxed_warning,contraindications"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/result/identity/id": "cbc8c074-f080-4489-a5ae-207b5fadeba3",
+        "/result/parts": {
+          "count": 2
+        },
+        "/incomplete": {
+          "count": 2
+        },
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/incomplete/1/at": "/result/identity/name_resolution/reason"
+      }
+    }
+  ]
+}

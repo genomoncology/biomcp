@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "1b168212bc3b7aa1717fb503ea31fab5847555d639b6829fc90d9f21aa4c93c8"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795974744,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 201,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":1181,"name":"KRAS R164Q (exon 5b)"}]}}}
+      }
+    }
+  ]
+}

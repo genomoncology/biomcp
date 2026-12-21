@@ -1,0 +1,2 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/_embedded/terms/*/obo_xref/*/url/href

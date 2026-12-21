@@ -1,0 +1,35 @@
+{
+  "method": "GET",
+  "source": "fda-pma",
+  "url": "https://api.fda.gov/device/pma.json?limit=2&skip=0&sort=decision_date%3Adesc&search=applicant%3A%22Example%22",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "results": {
+              "skip": 0,
+              "limit": 2,
+              "total": 3
+            }
+          },
+          "results": [
+            {
+              "pma_number": "H140006",
+              "supplement_number": ""
+            },
+            {
+              "pma_number": "P000001",
+              "supplement_number": "",
+              "trade_name": "Example PMA device"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

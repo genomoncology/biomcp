@@ -1,0 +1,39 @@
+{
+  "feature": "protein-identity",
+  "story": "P2RY12, the clopidogrel target, is a gene symbol shaped like a UniProt accession. When UniProt holds no entry under it, protein features reads it as the gene, by the one HGNC rule, and pages the same 64 features as Q9H244.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/same_question_sweep.py --record tests/probes/1417-cases.json (pm job j59142). Before the fix, the sweep in pm job j59112 got 64 features for Q9H244 and absent for P2RY12.",
+  "replay": "same-question/protein-features-symbol",
+  "steps": [
+    {
+      "run": [
+        "protein",
+        "features",
+        "Q9H244",
+        "--limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 64
+      }
+    },
+    {
+      "run": [
+        "protein",
+        "features",
+        "P2RY12",
+        "--limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 64,
+        "/result/attribution/record": "Q9H244",
+        "/sources/*/notices/*/message": {
+          "includes": "P2RY12 is an HGNC gene symbol, not a UniProt accession; this answer is for the gene's protein Q9H244."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/Info/Author
+/Info/Company
+/Info/ContentTypeId
+/Info/CreationDate
+/Info/Creator
+/Info/ItemRetentionFormula
+/Info/ModDate
+/Info/Producer
+/Info/SourceModified
+/Info/TaxKeyword
+/Info/Title
+/Info/_NewReviewCycle
+/Info/_dlc_DocId
+/Info/_dlc_DocIdItemGuid
+/Info/_dlc_DocIdUrl
+/Info/_dlc_policyId

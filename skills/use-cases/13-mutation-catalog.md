@@ -1,17 +1,21 @@
-# Pattern: Mutation catalog for one gene and disease
+# Inspect candidates at an explicit genomic position
 
-Use this when the question asks for mutations in one gene that are linked to a named disease or phenotype.
+## Question
 
-```bash
-biomcp get gene PLN
-biomcp search variant -g PLN --limit 10
-biomcp search variant -g PLN --hgvsp L39X --limit 5
-biomcp search article -g PLN -d cardiomyopathy --type review --limit 10
+Which source variant records overlap this stated region and assembly?
+
+## 1. Retrieve and inspect
+
+```sh
+biomcp search variant --region chr7:55259515-55259515 --build GRCh37 --limit 2
 ```
 
-Interpretation:
-- Start with the gene card so the symbol and disease context are grounded.
-- Use broad variant search to find candidate changes before asking about one protein change.
-- In an exact result, treat `transcript_annotations` as paired SnpEff explanations. A `matched` tuple can differ from the `displayed` tuple because the independent dbNSFP identity facts retained the row; neither role selects a clinically preferred transcript or proves equivalence.
-- Use disease-anchored reviews to separate causal mutations from unrelated polymorphisms.
-- Avoid presenting the result as exhaustive unless the evidence source itself is comprehensive.
+Typed tool: `variant` `{"action":"search","search":{"region":"chr7:55259515-55259515","build":"GRCh37","limit":2}}`.
+
+Read the echoed one-based inclusive region and assembly, source query and every candidate representation. Different alternate alleles can share an rsID.
+
+## Next
+
+Follow returned pages and explicit variant record commands. Preserve assembly and reference-qualified expressions. Candidates do not rank pathogenicity.
+
+Read response status, problems and source terms at every step. Live replies can change.

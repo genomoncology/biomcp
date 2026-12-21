@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "litsense",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "pubmed",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "pmid": "33663128",
+  "sentence": "As no genetic testing was performed before alectinib adm…"
+}
+{
+  "pmid": "40114941",
+  "sentence": "Validation through PDOs revealed that this treatment was…"
+}

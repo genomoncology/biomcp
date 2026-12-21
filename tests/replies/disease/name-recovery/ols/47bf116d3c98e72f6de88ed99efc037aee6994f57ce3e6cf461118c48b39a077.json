@@ -1,0 +1,51 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=Huntington%20disease&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 0,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 3,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0007739",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0007739",
+        "label": "Huntington disease",
+        "obo_id": "MONDO:0007739",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_12858",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_12858",
+        "label": "Huntington's disease",
+        "obo_id": "DOID:12858",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C82342",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C82342",
+        "label": "Huntington's Disease",
+        "obo_id": "NCIT:C82342",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

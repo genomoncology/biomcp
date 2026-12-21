@@ -1,0 +1,25 @@
+{
+  "id": "Orphanet:558",
+  "label": "Marfan syndrome",
+  "disorder_type": "Disease",
+  "prevalence": [
+    {
+      "kind": "Annual incidence",
+      "class": "1-5 / 10 000",
+      "geography": "Europe",
+      "validation": "Not yet validated"
+    },
+    {
+      "kind": "Point prevalence",
+      "class": "1-5 / 10 000",
+      "geography": "Worldwide",
+      "validation": "Not yet validated"
+    },
+    {
+      "kind": "Point prevalence",
+      "class": "1-5 / 10 000",
+      "geography": "Europe",
+      "validation": "Validated"
+    }
+  ]
+}

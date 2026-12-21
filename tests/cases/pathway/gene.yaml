@@ -1,0 +1,33 @@
+{
+  "verified": "Native Reactome recording retained by the bounded discovery implementation and the existing pathway command tests; ordinary public pathway commands check these replies nightly.",
+  "live_check": "public",
+  "feature": "pathway-reactome",
+  "story": "The retained complete source relation pages locally without repeating the source walk.",
+  "replay": "pathway/native",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "pathway",
+        "--gene",
+        "HGNC:1097"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items": {
+          "count": 5
+        },
+        "/result/page/total": 16,
+        "/result/page/next_offset": 5,
+        "/result/items/*/id/id": [
+          "R-HSA-1295596",
+          "R-HSA-170968",
+          "R-HSA-170984",
+          "R-HSA-187706",
+          "R-HSA-5673000"
+        ]
+      },
+      "max_bytes": 1583
+    }
+  ]
+}

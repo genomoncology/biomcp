@@ -1,0 +1,27 @@
+feature: variant-assertions
+story: ClinVar assertions explain how to recover from an rsID with multiple allele candidates.
+replay: variant/source-scope
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - mcp_call:
+      name: variant
+      arguments:
+        action: assertions
+        assertions: {input: rs113488022, source: clinvar}
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/message: This input matched several alleles. ClinVar assertions need one ClinVar Variation ID.
+      /error/valid_values: ["clinvar:13961", "clinvar:40389"]
+      /next: {count: 2}
+      /next/0/name: variant
+      /next/0/arguments/action: assertions
+      /next/0/arguments/assertions:
+        equals: {id: "clinvar:13961", source: clinvar}
+      /next/1/name: variant
+      /next/1/arguments/action: assertions
+      /next/1/arguments/assertions:
+        equals: {id: "clinvar:40389", source: clinvar}

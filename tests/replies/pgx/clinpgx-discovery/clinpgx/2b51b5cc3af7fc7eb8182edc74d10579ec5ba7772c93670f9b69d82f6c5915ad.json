@@ -1,0 +1,45 @@
+{
+  "method": "GET",
+  "source": "clinpgx",
+  "url": "https://api.clinpgx.org/v1/data/clinicalAnnotation?relatedChemicals.name=Platinum%20compounds&view=min",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "status": "success",
+          "data": [
+            {
+              "id": 7,
+              "accessionId": "PA100007",
+              "location": {
+                "id": 2,
+                "rsid": "rs1002",
+                "genes": [
+                  {
+                    "id": "PA100500",
+                    "symbol": "CYP2C9"
+                  }
+                ]
+              },
+              "levelOfEvidence": {
+                "id": 1,
+                "term": "1A"
+              },
+              "relatedChemicals": [
+                {
+                  "id": "PA164713176",
+                  "name": "Platinum compounds"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

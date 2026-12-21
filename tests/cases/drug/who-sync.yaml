@@ -1,0 +1,71 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "drug-who-medicines",
+  "story": "Explicit WHO finished-product sync validates the complete synthetic export and can explicitly refresh it",
+  "replay": "drug/who-synthetic",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "who-pq"
+      ],
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/status": "complete",
+        "/query/source": "who-pq",
+        "/result/rows": 4,
+        "/result/bytes": 562
+      },
+      "max_bytes": 175
+    },
+    {
+      "run": [
+        "sync",
+        "who-pq",
+        "--fresh"
+      ],
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/status": "complete",
+        "/query/source": "who-pq",
+        "/result/rows": 4,
+        "/result/bytes": 562
+      },
+      "max_bytes": 175
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Trastuzumab",
+        "--source",
+        "who-pq"
+      ],
+      "expect": {
+        "/page/total": 2,
+        "/result/items/1/reference": "SYN-0002",
+        "/result/items/1/date_of_prequalification": ""
+      },
+      "max_bytes": 4000
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Trastuzumab",
+        "--source",
+        "who-pq",
+        "--prequalified-from",
+        "2019",
+        "--prequalified-to",
+        "2019"
+      ],
+      "expect": {
+        "/page/total": 1,
+        "/result/items/0/reference": "SYN-0001",
+        "/result/items/0/date_of_prequalification": "23  Dec,  2019"
+      },
+      "max_bytes": 3000
+    }
+  ]
+}

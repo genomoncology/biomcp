@@ -1,0 +1,15 @@
+## Result
+
+### Entries
+
+| Config | Environment | Header | Source | State | Tier | Usage |
+| --- | --- | --- | --- | --- | --- | --- |
+| keys.ncbi\_api\_key | NCBI\_API\_KEY | x-biomcp-key-ncbi-api-key | ncbi | none | fallback | open |
+| keys.semantic\_scholar\_api\_key | S2\_API\_KEY | x-biomcp-key-semantic-scholar-api-key | semantic-scholar | none | fallback | noncommercial |
+| keys.orcid\_access\_token | ORCID\_ACCESS\_TOKEN | x-biomcp-key-orcid-access-token | orcid | none | fallback | noncommercial |
+| keys.oncokb\_api\_key | ONCOKB\_TOKEN | x-biomcp-key-oncokb-api-key | oncokb | none | no-fallback | licensed |
+| keys.alphagenome\_api\_key | ALPHAGENOME\_API\_KEY | x-biomcp-key-alphagenome-api-key | alphagenome | none | no-fallback | licensed |
+| keys.nci\_api\_key | NCI\_API\_KEY | x-biomcp-key-nci-api-key | nci | none | fallback | open |
+| keys.openfda\_api\_key | OPENFDA\_API\_KEY | x-biomcp-key-openfda-api-key | openfda | none | fallback | open |
+
+**status:** complete

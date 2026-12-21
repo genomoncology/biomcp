@@ -1,0 +1,17 @@
+feature: drug-name-get
+story: When two different drugs share an exact MyChem name and rank across pages, the reply keeps the tie visible and lists the other drug. Rows with a shared ChEMBL ID or UNII, or the same name and no conflicting ID, do not count as rivals.
+live_check: Synthetic names and scores in MyChem reply shapes.
+replay: drug/mychem-tied-identity
+steps:
+  - run: [get, drug, Tied therapy]
+    exit: 0
+    expect:
+      /status: partial
+      /incomplete/*/at: {includes: /result/header/name_resolution/reason}
+      /sources/0/count: 100
+      /sources/0/retrieved_count: 100
+      /result/header/id: LATETHERAPYAAA-UHFFFAOYSA-N
+      /result/header/name_resolution/total: 2
+      /result/header/name_resolution/reason: MyChem returned 2 different drugs tied for this name.
+      /result/header/name_resolution/alternatives/0/args/2: LATEPBZAAAAAAA-UHFFFAOYSA-N
+    max_bytes: 9000

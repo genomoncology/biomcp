@@ -1,0 +1,20 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "9305312ad6c4ad40605e6c60f14cfd4070496ea945ca2ce1c6c85d96695d7620"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "text/xml",
+      "delay_ms": 0,
+      "body": {
+        "kind": "text",
+        "value": "<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>43035845</PMID><Article><ArticleTitle>Synthetic correction notice</ArticleTitle></Article><CommentsCorrectionsList><CommentsCorrections RefType=\"ErratumFor\"><PMID>40635220</PMID></CommentsCorrections><CommentsCorrections RefType=\"UpdateIn\"><PMID>1234</PMID></CommentsCorrections></CommentsCorrectionsList></MedlineCitation></PubmedArticle></PubmedArticleSet>"
+      }
+    }
+  ]
+}

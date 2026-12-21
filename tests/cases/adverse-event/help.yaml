@@ -1,0 +1,111 @@
+{
+  "feature": "adverse-event-search",
+  "live_check": "Help performs no source requests.",
+  "steps": [
+    {
+      "expect": {
+        "": {
+          "max_bytes": 8156
+        },
+        "/result": {
+          "sentences_once": true
+        },
+        "/result/commands": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "text",
+            "--source",
+            "--reaction",
+            "--aggregate",
+            "--serious",
+            "--received-from",
+            "--received-to",
+            "--limit",
+            "--offset",
+            "--manufacturer",
+            "--product-code",
+            "--problem",
+            "--drug",
+            "--drug-role",
+            "--name-snapshot"
+          ]
+        },
+        "/result/commands/0/command": [
+          "search",
+          "adverse-event"
+        ],
+        "/result/commands/0/description": "Search drug, device and vaccine adverse events. Sources: faers, maude, vaers.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.\nFields by --source: faers: first_received, id, serious, source, version (always kept: id, source); maude: event_type, first_received, id, source (always kept: id, source). Choose some with --fields a,b or a dotted path a.b (typed: fields list).",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/description": {
+          "includes_all_of": [
+            "MAUDE event type.\nMAUDE report event type on source event_type: malfunction, injury, death or other. Reports with an empty or \"No answer provided\" event type match no value and fall outside every event-type count. Value form: string; example: --event-type malfunction.",
+            "FAERS drug role.\nAny (default) counts all roles, including concomitant. Suspect checks whole names on suspect entries. Narrow by receipt date. Report searches only for suspect. Value form: string; example: --drug-role suspect."
+          ]
+        }
+      },
+      "max_bytes": 8156,
+      "run": [
+        "help",
+        "search",
+        "adverse-event"
+      ]
+    },
+    {
+      "expect": {
+        "": {
+          "max_bytes": 3514
+        },
+        "/result": {
+          "sentences_once": true
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "id",
+            "--source",
+            "section",
+            "--snapshot",
+            "--drug-index",
+            "--section-limit",
+            "--section-offset"
+          ]
+        },
+        "/result/commands/0/arguments/6/choices": [
+          "faers",
+          "maude"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/section_rule": "FAERS owns drugs, reactions and identifiers; MAUDE owns devices and narrative. openFDA's public FAERS data carries no case narrative; the FAERS card's case_event_date holds the case event date. Omitted means card only.",
+        "/result/commands/0/sections/*/word": [
+          "drugs",
+          "reactions",
+          "unii",
+          "rxcui",
+          "product-ndc",
+          "package-ndc",
+          "spl-id",
+          "spl-set-id",
+          "application-number",
+          "devices",
+          "narrative"
+        ],
+        "/result/commands/0/arguments/*/description": {
+          "includes": "FAERS owns drugs, reactions and identifiers; MAUDE owns… (full rule with the sections).\nForm: get adverse-event ID SECTION; not --section."
+        }
+      },
+      "max_bytes": 3514,
+      "run": [
+        "help",
+        "get",
+        "adverse-event"
+      ]
+    }
+  ],
+  "story": "Generated adverse-event help exposes native sources, filters, independent sections and two executable examples per command, and says each sentence once: lines that hold for every option sit on the command.",
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review. Examples come from parsed case run steps; the existing example check executes every example over its own replay."
+}

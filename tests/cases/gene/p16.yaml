@@ -1,0 +1,34 @@
+{
+  "live_check": "public",
+  "feature": "gene-identity",
+  "story": "p16",
+  "replay": "gene/main",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "p16"
+      ],
+      "expect": {
+        "/result/items/0/answer/resolution": "ambiguous",
+        "/result/items/0/answer/candidates/*/hgnc_id": [
+          "HGNC:1787",
+          "HGNC:43802"
+        ],
+        "/result/items/0/answer/candidates/0/symbol": "CDKN2A",
+        "/result/items/0/answer/candidates/*/match/kind": [
+          "alias",
+          "alias"
+        ],
+        "/result/items/0/answer/candidates/0": {
+          "max_tokens": 60
+        },
+        "/result/items/0/answer/candidates/1": {
+          "max_tokens": 60
+        }
+      },
+      "max_bytes": 1000
+    }
+  ]
+}

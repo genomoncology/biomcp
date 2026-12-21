@@ -1,0 +1,21 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "article-fulltext",
+  "story": "explicit-protein-change",
+  "replay": "article/fulltext/synthetic",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "text",
+        "PMC5606870",
+        "--variant",
+        "P245"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    }
+  ]
+}

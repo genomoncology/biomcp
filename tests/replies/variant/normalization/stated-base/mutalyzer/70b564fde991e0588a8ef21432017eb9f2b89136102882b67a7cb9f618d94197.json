@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mutalyzer",
+  "url": "https://mutalyzer.nl/api/normalize/NM_004333.6%3Ac.1799A%3D",
+  "exchanges": [
+    {
+      "fetched": 1797598213,
+      "status": 422,
+      "content_type": "application/json",
+      "delay_ms": 965,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"custom":{"errors":[{"code":"ESYNTAXUC","column":20,"description":"NM_004333.6:c.1799A=","details":"Unexpected character.","expecting":["'(' for an uncertainty start or before a selector ID","':' between the reference part and the coordinate system","'>' in a substitution operation","'[' for multiple variants, insertions, or repeats","a reference / selector ID","inv"],"line":1,"pos_in_stream":19,"unexpected_character":"="}],"input_description":"NM_004333.6:c.1799A="},"message":"Errors encountered. Check the 'custom' field."}
+      }
+    }
+  ]
+}

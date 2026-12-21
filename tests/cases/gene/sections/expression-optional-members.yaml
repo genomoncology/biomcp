@@ -1,0 +1,56 @@
+{
+  "feature": "gene-expression",
+  "live_check": "synthetic response-only edit of the named replay",
+  "story": "Legitimately missing additional subcellular locations leave a complete expression answer.",
+  "replay": "gene/expression",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "CLDN18",
+        "expression"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/expression/data": {
+          "omits": [
+            "subcellular_additional"
+          ]
+        },
+        "/result/items/0/sections/expression/data/subcellular_main": [
+          "Cell Junctions"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "gene",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "CLDN18",
+            "section": [
+              "expression"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/expression/data": {
+          "omits": [
+            "subcellular_additional"
+          ]
+        },
+        "/result/items/0/sections/expression/data/subcellular_main": [
+          "Cell Junctions"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "cbioportal",
+  "url": "https://www.cbioportal.org/api/studies/msk_impact_2017",
+  "exchanges": [
+    {
+      "fetched": 1796701232,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 93,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"studyId":"msk_impact_2017","cancerTypeId":"mixed","name":"MSK-IMPACT Clinical Sequencing Cohort (MSK, Nat Med 2017)","description":"Targeted sequencing of 10,000 clinical cases using the MSK-IMPACT assay","publicStudy":true,"pmid":"28481359","citation":"Zehir et al. Nat Med 2017","groups":"PUBLIC","status":1,"importDate":"2026-07-28 17:54:40","allSampleCount":10945,"sequencedSampleCount":10945,"cnaSampleCount":10945,"mrnaRnaSeqSampleCount":0,"mrnaRnaSeqV2SampleCount":0,"mrnaMicroarraySampleCount":0,"miRnaSampleCount":0,"methylationHm27SampleCount":0,"rppaSampleCount":0,"massSpectrometrySampleCount":0,"completeSampleCount":0,"referenceGenome":"hg19","treatmentCount":0,"structuralVariantCount":1667,"cancerType":{"id":"mixed","name":"Mixed Cancer Types","dedicatedColor":"Black","shortName":"MIXED","parent":"other"},"readPermission":true,"resourceCounts":[]}
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796779104,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 4540,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:18124\tP2RY12\tpurinergic receptor P2Y12\tprotein-coding gene\tgene with protein product\tApproved\t3q25.1\t\"P2Y12|SP1999|HORK3\"\t\t\tpurinergic receptor P2Y, G-protein coupled, 12\tP2Y receptors\t213\t2002-12-10\t\t2016-02-05\t2024-01-15\t64805\tENSG00000169313\tOTTHUMG00000159863\tuc003eyx.3\tAJ320495\tNM_022788\tCCDS3159\tQ9H244\t\"11502873|11104774\"\tMGI:1918089\tRGD:621681\tLRG_569|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_569.xml\t\t600515\t\t\t\t\t124046\t\t\t\t\tHGNC:18124\t\t\t\t\t\t\t\t\t\tHGNC:18124\t\"ENST00000302632.4|NM_022788.5\"\tHGNC:18124\n"
+      }
+    }
+  ]
+}

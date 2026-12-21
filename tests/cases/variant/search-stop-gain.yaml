@@ -1,0 +1,47 @@
+{
+  "feature": "variant-search",
+  "live_check": "public",
+  "replay": "variant/search/stop-gain",
+  "story": "Search and get find the FANCM stop-gain written as p.Gln1701* by SnpEff, and the missense search keeps its four spellings. A stop written with X, as in TP53 R213X, is refused with the spellings --protein reads, since sources write X both for a stop and for any change at the codon.",
+  "steps": [
+    {
+      "run": ["search", "variant", "--gene", "FANCM", "--protein", "Q1701*"],
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 1,
+        "/result/source_query": "snpeff.ann.genename:FANCM AND snpeff.ann.hgvs_p:(\"Q1701\\*\" OR \"Gln1701Ter\" OR \"p.Q1701\\*\" OR \"p.Gln1701Ter\" OR \"Gln1701\\*\" OR \"p.Gln1701\\*\")",
+        "/result/items/0/identity/ids": {"includes": "rs147021911"},
+        "/result/items/0/transcripts/0/hgvs_p": "p.Gln1701*",
+        "/result/items/0/transcripts/0/matched": true
+      }
+    },
+    {
+      "run": ["get", "variant", "FANCM Q1701*"],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/result/candidates/0/identity/ids": {"includes": "rs147021911"}
+      }
+    },
+    {
+      "run": ["search", "variant", "--gene", "FANCM", "--protein", "Q1701K", "--build", "GRCh37"],
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 1,
+        "/result/items/0/record/id": "chr14:g.45658326C>A",
+        "/result/source_query": "snpeff.ann.genename:FANCM AND snpeff.ann.hgvs_p:(\"Q1701K\" OR \"Gln1701Lys\" OR \"p.Q1701K\" OR \"p.Gln1701Lys\")"
+      }
+    },
+    {
+      "run": ["search", "variant", "--gene", "TP53", "--protein", "R213X"],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "--protein",
+        "/error/valid_values": ["A protein change in one- or three-letter residue codes, with or without p.: V600E, p.Val600Glu, R213* or R213Ter for a stop, V600= for no change. X is not read, since sources write it both for a stop and for any change."]
+      }
+    }
+  ]
+}

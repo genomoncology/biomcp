@@ -1,0 +1,33 @@
+{
+  "feature": "drug-ema",
+  "live_check": "public",
+  "story": "The typed MCP drug tool refuses an EMA veterinary reference with the same scope reply as the CLI and offers no next call.",
+  "replay": "drug/ema-veterinary",
+  "steps": [
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "EMEA/V/C/000131",
+            "source": "ema"
+          }
+        }
+      },
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "ema",
+        "/sources/0/state": "skipped",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/0/message": "EMA veterinary products are out of scope. BioMCP covers human medicines.",
+        "": {"omits": ["result", "next"]}
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

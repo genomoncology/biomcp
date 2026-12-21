@@ -1,0 +1,25 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "disease-ols",
+  "story": "Retired disease inputs return fixed recovery without source access or query rewriting.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO:0007254",
+        "genes",
+        "--source",
+        "opentargets"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.retired",
+        "/error/message": "deferred; Open Targets disease genes have no proved current section"
+      },
+      "max_bytes": 182
+    }
+  ]
+}

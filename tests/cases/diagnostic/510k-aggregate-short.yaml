@@ -1,0 +1,25 @@
+feature: device-approval-search
+story: A 510(k) search reports how many matching records its product-code groups account for and stays partial when the groups fall short.
+live_check: public
+verified: Keyless openFDA page and count replies captured by BioMCP in pm job j52865 on 2026-12-02. The two response bodies are unedited.
+replay: diagnostic/510k-aggregate-short
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [search, diagnostic, --source, fda-510k, --aggregate, product-code]
+    expect: &coverage
+      /status: partial
+      /page/total: 176830
+      /page/returned: 5
+      /result/product_code_counts/sum: 151562
+      /result/product_code_counts/sum_matches_total: false
+      /result/product_code_counts/limit_reached: true
+      /sources/0/notices/*/message:
+        includes: The returned product-code groups account for 151562 of 176830 records reported by the search.
+      /next/*/kind: {includes: page}
+  - mcp_call:
+      name: diagnostic
+      arguments:
+        action: search
+        search: {source: fda-510k, aggregate: product-code}
+    expect: *coverage

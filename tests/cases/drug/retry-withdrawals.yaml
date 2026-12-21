@@ -1,0 +1,24 @@
+{
+  "feature": "drug-fda-withdrawn-approvals",
+  "story": "A recall filter on a withdrawal search reports only the options the withdrawal list accepts.",
+  "live_check": "Input validation only",
+  "steps": [
+    {
+      "run": ["search", "drug", "--source", "fda-withdrawn-approvals", "--firm", "Example"],
+      "exit": 2,
+      "expect": {
+        "/status": "usage",
+        "/error/valid_values": ["--source", "query", "--limit", "--offset"]
+      }
+    },
+    {
+      "mcp_call": {"name": "drug", "arguments": {"action": "search", "search": {"source": "fda-withdrawn-approvals", "firm": "Example"}}},
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/valid_values": ["--source", "query", "--limit", "--offset"]
+      }
+    }
+  ],
+  "config": {"mcp_tool_mode": "typed", "mcp_typed_output_schema": true}
+}

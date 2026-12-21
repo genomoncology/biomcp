@@ -1,0 +1,97 @@
+{
+  "feature": "drug-label-history",
+  "story": "Livalo's SUPPL 22 is an upper bound for myasthenia gravis. The section can be read despite missing heading numbers. Asking for 30 versions runs the same search and gives the same answer, with a notice that the limit was reduced to 10 (1434).",
+  "live_check": "public",
+  "replay": "drug/label-history-livalo",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA022363",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "adverse_reactions",
+        "--find",
+        "myasthenia gravis"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/section": "adverse_reactions",
+        "/result/versions": 12,
+        "/result/first/submission": "SUPPL 22",
+        "/result/first/approved": "2024-03-14",
+        "/result/first/state": "match",
+        "/result/before/submission": "SUPPL 20",
+        "/result/before/approved": "2022-11-09",
+        "/result/before/state": "no-match",
+        "/result/on_or_before": true
+      },
+      "max_bytes": 3000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA022363",
+        "label-history",
+        "--source",
+        "drugsfda",
+        "--label-section",
+        "adverse_reactions",
+        "--find",
+        "myasthenia gravis",
+        "--limit",
+        "30"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/versions": 12,
+        "/result/first/submission": "SUPPL 22",
+        "/result/first/approved": "2024-03-14",
+        "/result/before/submission": "SUPPL 20",
+        "/result/on_or_before": true,
+        "/sources/0/source": "drugsfda",
+        "/sources/0/notices/*/message": {
+          "includes": "--section-limit 30 was reduced to 10, the most label PDFs one call opens."
+        }
+      },
+      "max_bytes": 3000
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "NDA022363",
+            "section": "label-history",
+            "source": "drugsfda",
+            "label_section": "adverse_reactions",
+            "find": "myasthenia gravis",
+            "section_limit": 30
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/versions": 12,
+        "/result/first/submission": "SUPPL 22",
+        "/result/first/approved": "2024-03-14",
+        "/result/before/submission": "SUPPL 20",
+        "/result/on_or_before": true,
+        "/sources/0/source": "drugsfda",
+        "/sources/0/notices/*/message": {
+          "includes": "--section-limit 30 was reduced to 10, the most label PDFs one call opens."
+        }
+      }
+    }
+  ],
+  "verified": "2026-11-19 capture in pm job j43445 with --record, label PDFs replaced by synthetic PDFs of the reader's text (tests/replies/drug/label-history-README.md). The measured live reply was 2512 bytes; the 3000-byte ceiling is the ticket's limit.",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

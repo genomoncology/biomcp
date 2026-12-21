@@ -1,0 +1,110 @@
+{
+  "feature": "cpic-pgx",
+  "story": "Executable examples preserve entirely authored synthetic CPIC source rows.",
+  "live_check": "Synthetic rows, not a native clinical-positive claim.",
+  "replay": "pgx/cpic-synthetic",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "DPYD",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/gene": "DPYD",
+        "/query/source": "cpic"
+      },
+      "max_bytes": 942,
+      "max_tokens": 236
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "DPYD",
+        "--source",
+        "cpic",
+        "--limit",
+        "1",
+        "--cpic-level",
+        "B/C"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/gene": "DPYD",
+        "/query/source": "cpic"
+      },
+      "max_bytes": 1004
+    },
+    {
+      "run": [
+        "get",
+        "pgx",
+        "--gene",
+        "DPYD",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/gene": "DPYD",
+        "/query/source": "cpic"
+      },
+      "max_bytes": 1009
+    },
+    {
+      "run": [
+        "get",
+        "pgx",
+        "--gene",
+        "DPYD",
+        "--source",
+        "cpic",
+        "diplotype",
+        "--diplotype",
+        "c.1905+1G>A (*2A)/Reference"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/gene": "DPYD",
+        "/query/source": "cpic",
+        "/result/diplotypes/0/diplotype": "c.1905+1G>A (*2A)/Reference"
+      },
+      "max_bytes": 930
+    },
+    {
+      "run": [
+        "--disable-sources",
+        "clinpgx",
+        "get",
+        "pgx",
+        "--gene",
+        "DPYD",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources": {
+          "count": 2
+        },
+        "/sources/0/source": "hgnc",
+        "/sources/1/source": "cpic",
+        "/next": {
+          "count": 2
+        },
+        "/next/0/args": {
+          "includes": "recommendations"
+        },
+        "/next/1/args": {
+          "includes": "guidelines"
+        }
+      }
+    }
+  ]
+}

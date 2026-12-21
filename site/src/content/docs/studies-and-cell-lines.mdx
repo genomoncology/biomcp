@@ -1,0 +1,75 @@
+---
+title: Look up cell lines and cancer studies
+description: Use BioMCP 1.0 to find a cell line in Cellosaurus, read its variants and ChEMBL record, count its ChEMBL assays, and search cBioPortal study metadata from a local bundle.
+goal: The reader finds a cell line's Cellosaurus accession, reads its sections, and searches cBioPortal study metadata after synchronizing it.
+reader: A lab researcher or agent builder choosing a cell line or a public cancer study
+kind: how-to
+verified: 2026-10-27
+---
+import Example from '../../components/Example.astro';
+import Fact from '../../components/Fact.astro';
+
+BioMCP <Fact k="version" /> reads cell lines from Cellosaurus and ChEMBL, and cancer study metadata from cBioPortal. This page reads the A-375 melanoma cell line, which carries BRAF V600E, then searches cBioPortal studies.
+
+## Requirements
+
+- BioMCP installed. No key is needed.
+- cBioPortal study metadata lives in a local [bundle](/local-data/). Step 4 shows how to fetch or refresh it.
+
+## 1. Find a cell line
+
+`search cell-line` matches names as Cellosaurus writes them. Names stay literal: `A375` and `A-375` return different rows. Search the published name, `A-375`. Cellosaurus also returns the lines derived from it, such as `A-375-Luc`, and the parent line is not the first row. So this run asks for 20 rows (the most is 25) and keeps the row named exactly `A-375`:
+
+<Example id="cellline-search" />
+
+The first column is the Cellosaurus accession, `CVCL_0132`.
+
+## 2. Read the cell line
+
+`get cell-line` takes a Cellosaurus accession:
+
+<Example id="cellline-get" />
+
+The `variants` section lists Cellosaurus's variation rows. Here `jq` keeps the BRAF row:
+
+<Example id="cellline-variants" />
+
+See the [get cell-line sections](/reference/commands/get-cell-line/#sections) for other views.
+
+## 3. Read the ChEMBL record and its assay count
+
+The `chembl` section returns ChEMBL's cell record for the same accession. `cell-line assay-count` takes the ChEMBL cell ID and counts assays:
+
+<Example id="cellline-chembl" />
+
+The assay count is a count of ChEMBL assays that used the cell line. It is not a count of active compounds or a measure of drug sensitivity.
+
+## 4. Search cancer studies
+
+`search study` searches the stored cBioPortal catalog by words in study IDs, names and descriptions. A live first read tries to fetch the catalog:
+
+<Example id="study-search" />
+
+If the first read cannot fetch the catalog, run `biomcp sync cbioportal-studies` and search again. Explicit sync also fetches a new copy when you need to refresh the catalog:
+
+<Example id="study-search-synced" />
+
+`get study ID` reads one study. The [get study reference](/reference/commands/get-study/#sections) lists its sections. `biomcp variant recurrence` counts samples with a variant in one study; see [Look up a variant](/how-to/annotate-variants/#other-sections).
+
+## Verify
+
+`get cell-line CVCL_0132` returns `A-375`, and its `variants` section lists BRAF `p.Val600Glu`.
+
+## Limits
+
+Cellosaurus names stay as published, and a missing field is not a negative finding. cBioPortal study terms vary by study. Check the license for the individual study before reuse. BioMCP returns metadata and file references. Request `mutations`, `samples` or `cna` to read the corresponding source rows. See [get study sections](/reference/commands/get-study/#sections) for the full list.
+
+## Related
+
+- [Entities](/reference/entities/): [cell-line](/user-guide/cell-line/), [study](/user-guide/study/)
+- Reference: [get cell-line](/reference/commands/get-cell-line/), [cell-line assay-count](/reference/commands/cell-line-assay-count/), [search study](/reference/commands/search-study/), [get study](/reference/commands/get-study/)
+- Sources: [Cellosaurus](/sources/cellosaurus/), [ChEMBL](/sources/chembl/), [cBioPortal](/sources/cbioportal/)
+
+## Next
+
+See every source and its terms in [data sources](/sources/).

@@ -1,0 +1,26 @@
+{
+ "projection": "Native identity, harmonized fields, product data and the indications section only (effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage); meta and request identity are the original live reply's.",
+ "job": "j38722",
+ "originals": [
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22rivaroxaban%22%20OR%20openfda.generic_name%3A%22rivaroxaban%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "bddd10fb65d0bc7c3752ec69460edf1966df8cae6c9ced03bb3e6b213df1d865",
+   "status": 200,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2210db92f9-2300-4a80-836b-673e1ae91610%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "c957954f7af632025e4d29a47c71169394bf73dd2c819b422326613cf3285737",
+   "status": 200,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA208334%22%20OR%20%22ANDA208534%22%20OR%20%22ANDA208544%22%20OR%20%22ANDA208546%22%20OR%20%22ANDA208555%22%20OR%20%22ANDA208557%22%20OR%20%22ANDA210301%22%20OR%20%22ANDA213114%22%20OR%20%22ANDA216995%22%20OR%20%22ANDA217810%22%20OR%20%22ANDA218117%22%20OR%20%22ANDA218445%22%20OR%20%22ANDA218502%22%20OR%20%22ANDA219332%22%20OR%20%22ANDA220874%22%20OR%20%22NDA022406%22%20OR%20%22NDA215859%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "5f78eeda4b2dd52fad1351a0d28838142ef96f378cb4e1e41527410eaa57e48e",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58507",
+   "note": "reference-drug lookup fetched live for the URL this folder's own label pages lead to"
+  }
+ ]
+}

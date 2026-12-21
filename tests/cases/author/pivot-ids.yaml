@@ -1,0 +1,14 @@
+feature: author-papers
+live_check: synthetic control
+story: Author listings offer article reads only for papers with a source-supplied PMID or PMCID; a DOI-only paper stays listed without a step.
+replay: author/pivot-ids
+steps:
+  - run: [author, papers, 'semantic-scholar:777']
+    expect:
+      /status: complete
+      /result/items/0/doi: 10.1234/doi-only
+      /result/items/1/pmcid: PMC1234567
+      /next/*/args:
+        equals:
+          - [get, article, PMC1234567]
+          - [get, article, '12345678']

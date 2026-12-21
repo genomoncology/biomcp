@@ -1,0 +1,358 @@
+{
+  "feature": "disease-ols",
+  "story": "A disease name typed as a possessive, with a straight or curly apostrophe, or with the apostrophe after a final s as in Graves' disease, gets the same terms in the same order as its plain spelling, the term with exactly that name first. Where OLS lists the named term late, as the Disease Ontology does for Alzheimer's disease, it still leads the first page, and following the next offsets at any page size reaches every row exactly once, in the same order.",
+  "live_check": "public",
+  "verified": "OLS replies recorded live on 2026-12-09 and trimmed to the fields BioMCP reads. Before the fix, the same commands on main got MONDO:0004975 first for \"Alzheimer disease\" and MONDO:0011913 (Alzheimer disease 3) first for both possessive spellings, and MONDO:0005180 against MONDO:0010820 for Parkinson.",
+  "replay": "same-question/disease-search-possessive",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "disease",
+        "Alzheimer disease",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 40,
+        "/result/items/*/concept/id": [
+          "MONDO:0004975",
+          "MONDO:0011913",
+          "MONDO:0007089",
+          "MONDO:0011743",
+          "MONDO:0014265"
+        ],
+        "/sources/0/notices": {
+          "count": 1
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Alzheimer's disease",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 40,
+        "/result/items/*/concept/id": [
+          "MONDO:0004975",
+          "MONDO:0011913",
+          "MONDO:0007089",
+          "MONDO:0011743",
+          "MONDO:0014265"
+        ],
+        "/sources/0/notices/1/message": "Searched OLS for \"Alzheimer disease\" in place of \"Alzheimer's disease\": a possessive ending or curly apostrophe is set aside, so each spelling of a name gets the same terms. A term named exactly as typed is still listed first."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Alzheimer’s disease",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 40,
+        "/result/items/*/concept/id": [
+          "MONDO:0004975",
+          "MONDO:0011913",
+          "MONDO:0007089",
+          "MONDO:0011743",
+          "MONDO:0014265"
+        ],
+        "/sources/0/notices/1/message": "Searched OLS for \"Alzheimer disease\" in place of \"Alzheimer’s disease\": a possessive ending or curly apostrophe is set aside, so each spelling of a name gets the same terms. A term named exactly as typed is still listed first."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Parkinson disease",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 50,
+        "/result/items/*/concept/id": [
+          "MONDO:0005180",
+          "MONDO:0010820",
+          "MONDO:0008199",
+          "MONDO:0011764",
+          "MONDO:0011613"
+        ],
+        "/sources/0/notices": {
+          "count": 1
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Parkinson's disease",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 50,
+        "/result/items/*/concept/id": [
+          "MONDO:0005180",
+          "MONDO:0010820",
+          "MONDO:0008199",
+          "MONDO:0011764",
+          "MONDO:0011613"
+        ],
+        "/sources/0/notices/1/message": "Searched OLS for \"Parkinson disease\" in place of \"Parkinson's disease\": a possessive ending or curly apostrophe is set aside, so each spelling of a name gets the same terms. A term named exactly as typed is still listed first."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Parkinson’s disease",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 50,
+        "/result/items/*/concept/id": [
+          "MONDO:0005180",
+          "MONDO:0010820",
+          "MONDO:0008199",
+          "MONDO:0011764",
+          "MONDO:0011613"
+        ],
+        "/sources/0/notices/1/message": "Searched OLS for \"Parkinson disease\" in place of \"Parkinson’s disease\": a possessive ending or curly apostrophe is set aside, so each spelling of a name gets the same terms. A term named exactly as typed is still listed first."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Graves disease",
+        "--limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 8,
+        "/result/items/*/concept/id": [
+          "MONDO:0005364",
+          "MONDO:0010304"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Graves' disease",
+        "--limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 8,
+        "/result/items/*/concept/id": [
+          "MONDO:0005364",
+          "MONDO:0010304"
+        ],
+        "/sources/0/notices/1/message": "Searched OLS for \"Graves disease\" in place of \"Graves' disease\": a possessive ending or curly apostrophe is set aside, so each spelling of a name gets the same terms. A term named exactly as typed is still listed first."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Alzheimer's disease",
+        "--ontology",
+        "doid",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page": {
+          "equals": {
+            "offset": 0,
+            "returned": 1,
+            "total": 19
+          }
+        },
+        "/result/items/*/concept/id": [
+          "DOID:10652",
+          "DOID:0110042",
+          "DOID:0110035",
+          "DOID:0110040",
+          "DOID:0110037",
+          "DOID:0110041",
+          "DOID:0110043",
+          "DOID:0110039",
+          "DOID:0110045",
+          "DOID:0110038",
+          "DOID:0110049",
+          "DOID:0110044",
+          "DOID:0110046",
+          "DOID:0110047",
+          "DOID:0110048",
+          "DOID:0110050",
+          "DOID:0080348",
+          "DOID:0110036",
+          "DOID:0111364"
+        ]
+      },
+      "walk": {
+        "items": "/result/items",
+        "max_pages": 25
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Alzheimer's disease",
+        "--ontology",
+        "doid",
+        "--limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page": {
+          "equals": {
+            "offset": 0,
+            "returned": 2,
+            "total": 19
+          }
+        },
+        "/result/items/*/concept/id": [
+          "DOID:10652",
+          "DOID:0110042",
+          "DOID:0110035",
+          "DOID:0110040",
+          "DOID:0110037",
+          "DOID:0110041",
+          "DOID:0110043",
+          "DOID:0110039",
+          "DOID:0110045",
+          "DOID:0110038",
+          "DOID:0110049",
+          "DOID:0110044",
+          "DOID:0110046",
+          "DOID:0110047",
+          "DOID:0110048",
+          "DOID:0110050",
+          "DOID:0080348",
+          "DOID:0110036",
+          "DOID:0111364"
+        ]
+      },
+      "walk": {
+        "items": "/result/items",
+        "max_pages": 25
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Alzheimer's disease",
+        "--ontology",
+        "doid",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page": {
+          "equals": {
+            "offset": 0,
+            "returned": 3,
+            "total": 19
+          }
+        },
+        "/result/items/*/concept/id": [
+          "DOID:10652",
+          "DOID:0110042",
+          "DOID:0110035",
+          "DOID:0110040",
+          "DOID:0110037",
+          "DOID:0110041",
+          "DOID:0110043",
+          "DOID:0110039",
+          "DOID:0110045",
+          "DOID:0110038",
+          "DOID:0110049",
+          "DOID:0110044",
+          "DOID:0110046",
+          "DOID:0110047",
+          "DOID:0110048",
+          "DOID:0110050",
+          "DOID:0080348",
+          "DOID:0110036",
+          "DOID:0111364"
+        ]
+      },
+      "walk": {
+        "items": "/result/items",
+        "max_pages": 25
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "Alzheimer's disease",
+        "--ontology",
+        "doid",
+        "--limit",
+        "7"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page": {
+          "equals": {
+            "offset": 0,
+            "returned": 7,
+            "total": 19
+          }
+        },
+        "/result/items/*/concept/id": [
+          "DOID:10652",
+          "DOID:0110042",
+          "DOID:0110035",
+          "DOID:0110040",
+          "DOID:0110037",
+          "DOID:0110041",
+          "DOID:0110043",
+          "DOID:0110039",
+          "DOID:0110045",
+          "DOID:0110038",
+          "DOID:0110049",
+          "DOID:0110044",
+          "DOID:0110046",
+          "DOID:0110047",
+          "DOID:0110048",
+          "DOID:0110050",
+          "DOID:0080348",
+          "DOID:0110036",
+          "DOID:0111364"
+        ]
+      },
+      "walk": {
+        "items": "/result/items",
+        "max_pages": 25
+      }
+    }
+  ]
+}

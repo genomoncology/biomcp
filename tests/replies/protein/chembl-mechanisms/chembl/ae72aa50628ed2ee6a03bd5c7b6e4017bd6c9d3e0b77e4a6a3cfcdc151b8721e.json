@@ -1,0 +1,83 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id=CHEMBL2337&limit=2&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685582,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 463,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "mechanisms": [
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 3,
+              "mec_id": 5726,
+              "mechanism_comment": "Noncompetitive glycine reuptake inhibitor",
+              "mechanism_of_action": "Glycine transporter 1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "22138164",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/22138164"
+                },
+                {
+                  "ref_id": "23132267",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/23132267"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL1171829",
+              "parent_molecule_chembl_id": "CHEMBL1171829",
+              "record_id": 1705255,
+              "selectivity_comment": "Selective for GlyT1. No effect on GlyT2-mediated glycine uptake",
+              "site_id": null,
+              "target_chembl_id": "CHEMBL2337",
+              "variant_sequence": null
+            },
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 2,
+              "mec_id": 8270,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Glycine transporter 1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "29499855",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/29499855"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL563251",
+              "parent_molecule_chembl_id": "CHEMBL563251",
+              "record_id": 3132421,
+              "selectivity_comment": null,
+              "site_id": null,
+              "target_chembl_id": "CHEMBL2337",
+              "variant_sequence": null
+            }
+          ],
+          "page_meta": {
+            "limit": 2,
+            "next": "/chembl/api/data/mechanism.json?limit=2&offset=2&target_chembl_id=CHEMBL2337",
+            "offset": 0,
+            "previous": null,
+            "total_count": 3
+          }
+        }
+      }
+    }
+  ]
+}

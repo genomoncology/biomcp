@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796701163,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5953,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:952\tBARD1\tBRCA1 associated RING domain 1\tprotein-coding gene\tgene with protein product\tApproved\t2q35\t\t\t\t\t\"Ring finger proteins|Ankyrin repeat domain containing|BRCA1 B complex|RING finger E3 ubiquitin protein ligases\"\t\"58|403|1335|4163\"\t1998-08-05\t\t\t2023-01-20\t580\tENSG00000138376\tOTTHUMG00000133016\tuc021vwi.2\t\tNM_000465\t\"CCDS2397|CCDS74645|CCDS74646|CCDS74647|CCDS74648\"\tQ99728\t\"8944023|9425226|15159397\"\tMGI:1328361\tRGD:621072\tLRG_297|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_297.xml\tBARD1\t601593\t\t\t\t\t201093\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:952\t\"ENST00000260947.9|NM_000465.4\"\tHGNC:952\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "feature": "author-search",
+  "live_check": "synthetic control",
+  "story": "The legacy source spelling selects canonical Semantic Scholar without altering the query",
+  "replay": "author/synthetic",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "author",
+        "Louis Williams",
+        "--source",
+        "semanticscholar"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/source": "semantic-scholar",
+        "/result/items/*/id": [
+          "semantic-scholar:901",
+          "semantic-scholar:902"
+        ]
+      },
+      "full_output_bytes": true,
+      "max_bytes": 1191
+    },
+    {
+      "run": [
+        "search",
+        "author",
+        "Louis Williams"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/source": "auto",
+        "/result/items/*/id": [
+          "semantic-scholar:901",
+          "semantic-scholar:902"
+        ]
+      },
+      "full_output_bytes": true,
+      "max_bytes": 1191
+    }
+  ]
+}

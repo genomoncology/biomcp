@@ -1,0 +1,13 @@
+feature: mcp-research
+live_check: "retained replay; no source requests"
+story: The research fetch tool takes the `article PMID` ID that research search gives a PMID row, and answers with that ID and the PubMed link.
+verified: The PM accepted ArticleIdentity as the row key on condition that every string an agent passes back stays the same; this is the fetch half of that round trip for a PMID paper.
+replay: article/get/synthetic-derived
+steps:
+  - mcp_call:
+      name: fetch
+      arguments:
+        id: article 33123537
+    expect:
+      /id: article 33123537
+      /url: https://pubmed.ncbi.nlm.nih.gov/33123537/

@@ -1,0 +1,28 @@
+feature: drug-label-mechanism
+story: Label rows without a stated name keep their set ID and explain the missing name independently of application numbers.
+live_check: Projected openFDA replies, replay only.
+verified: Recorded both openFDA pages on 2026-12-20. Kept identity, mechanism, product data and display panel fields. Omitted DailyMed currency checks.
+replay: drug/label-name-status
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [search, drug, --mechanism-of-action, Janus kinase, --source, openfda-label, --application-type, nda, --limit, "50"]
+    expect: &labels
+      /page/returned: 19
+      /result/items/0/name: Rinvoq
+      /result/items/0: {omits: [name_status]}
+      /result/items/14/id: 0fd4f3cc-409a-4609-affc-29947714461e
+      /result/items/14: {omits: [name]}
+      /result/items/14/application_type_status: not-stated
+      /result/items/14/name_status: not-stated
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search:
+          source: openfda-label
+          mechanism_of_action: Janus kinase
+          application_type: [nda]
+          limit: 50
+        fields: [name, matched_sentence]
+    expect: *labels

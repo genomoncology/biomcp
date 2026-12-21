@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "ctgov",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "nct_id": "NCT00730639",
+  "status": "COMPLETED",
+  "phases": [
+    "PHASE1"
+  ]
+}
+{
+  "nct_id": "NCT04940299",
+  "status": "TERMINATED",
+  "phases": [
+    "PHASE2"
+  ]
+}

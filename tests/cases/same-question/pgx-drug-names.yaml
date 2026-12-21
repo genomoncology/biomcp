@@ -1,0 +1,78 @@
+{
+  "feature": "cpic-pgx",
+  "story": "CPIC lists fluorouracil's pairs, DPYD among them, under one name. 5-FU and the brand Adrucil find none as typed, so their other names are tried in turn and the reply names the one CPIC lists; all three give the same five pairs.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record (pm job j57807; re-recorded in pm job j57939 after names were HTML-decoded), after 1420 changed the lookup to ask CPIC's drug list for all the drug's names at once. First recorded on 2026-12-04 (pm job j54967); before the 1405 fix, the sweep in pm job j54943 got five pairs for fluorouracil but a complete reply with zero pairs for 5-FU and Adrucil.",
+  "replay": "same-question/pgx-drug-names",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "fluorouracil",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 5,
+        "/result/items/*/pairid/id": [
+          110099,
+          110478,
+          110479,
+          110480,
+          110481
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "5-FU",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 5,
+        "/result/items/*/pairid/id": [
+          110099,
+          110478,
+          110479,
+          110480,
+          110481
+        ],
+        "/sources/*/notices/*/message": {
+          "includes": "CPIC lists no pair under \"5-FU\"; it lists this drug as \"fluorouracil\", one of the drug's other names, and these are its pairs."
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "Adrucil",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 5,
+        "/result/items/*/pairid/id": [
+          110099,
+          110478,
+          110479,
+          110480,
+          110481
+        ],
+        "/sources/*/notices/*/message": {
+          "includes": "CPIC lists no pair under \"Adrucil\"; it lists this drug as \"fluorouracil\", one of the drug's other names, and these are its pairs."
+        }
+      }
+    }
+  ]
+}

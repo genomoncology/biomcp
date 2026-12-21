@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%229dea4789-bf1c-1577-e053-2a95a90a5381%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "Lamisil AT Cream Terbinafine Hydrochloride CETYL PALMITATE ISOPROPYL MYRISTATE WATER SODIUM HYDROXIDE SORBITAN MONOSTEARATE TERBINAFINE HYDROCHLORIDE TERBINAFINE CETYL ALCOHOL POLYSORBATE 60 STEARYL ALCOHOL BENZYL ALCOHOL"
+              ],
+              "active_ingredient": [
+                "Terbinafine hydrochloride 1% Antifungal"
+              ],
+              "purpose": [
+                "Antifungal"
+              ],
+              "indications_and_usage": [
+                "Uses - cure most jock itch (tinea cruris) and ringworm (tinea corporis) - relieves itching, burning, cracking andf scaling which accompany this condition"
+              ],
+              "warnings": [
+                "Warnings For external use only Do not use - on nails or scalp - in or near the mouth or eyes - for vaginal yeast infections When using this product do not get into eyes. If eye contact occurs, rinse thoroughly with water Stop use and ask a doctor if too much irritation occurs or gets worse Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+              ],
+              "do_not_use": [
+                "Do not use - on nails or scalp - in or near the mouth or eyes - for vaginal yeast infections"
+              ],
+              "when_using": [
+                "When using this product do not get into eyes. If eye contact occurs, rinse thoroughly with water"
+              ],
+              "stop_use": [
+                "Stop use and ask a doctor if too much irritation occurs or gets worse"
+              ],
+              "keep_out_of_reach_of_children": [
+                "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+              ],
+              "dosage_and_administration": [
+                "Directions - adults and children 12 years and over: use the tip of the cap to break the seal and open the tube wash the affected skin with soap and water and dry completely before applying for athlete's foot wear well-fitting, ventilated shoes. Change shoes and socks at least once daily. between the toes only: apply twice a day (morning and night) for 1 week or as directed by a doctor on the bottom or sides of the foot: apply twice a day (morning and night) for 2 weeks or as directed by a doctor for jock itch and ringworm: apply once a day (morning or night) for 1 week or as directed by a doctor wash hands after each use - children under 12 years: ask a doctor"
+              ],
+              "other_safety_information": [
+                "Other Information - do no use if seal on tube is broken or is not visible - store at controlled room temperature 20-25C (68-77F)"
+              ],
+              "inactive_ingredient": [
+                "Inactive Ingredients benzyl alcohol, cetyl alcohol, cetyl palmitate, isopropyl myristate, polysorbate 60, purified water, sodium hydroxide, sorbitan monostearate, stearly alcohol"
+              ],
+              "questions": [
+                "Questions or comments? call 1-800-330-9876"
+              ],
+              "package_label_principal_display_panel": [
+                "12 g Tube with Carton - For Jock Itch Lamisil AT Cream Terbinafine Hydrochloride Cream 1% - Antifungal For JOCK ITCH - cures most jock itch - for effective relief of itching and burning NET WT 12 g (0.42 oz) 12g Tube Jock Itch JI_12g_Carton",
+                "12 g Tube with Carton - For Athlete's Foot Lamisil AT Cream Terbinafine Hydrochloride Cream 1% - Antifungal For Athlete's Foot Net Wt 12 g (0.42 oz) 12 g Tube Foot 12 g Carton Foot",
+                "30 g Tube with Carton - For Athlete's Foot Lamisil AT Cream Terbinafine Hydrochloride Cream 1% - Antifungal For Athlete's Foot NET WT 30 g (1 oz) 30 g Tube Foot 30 g Carton Foot"
+              ],
+              "set_id": "9dea4789-bf1c-1577-e053-2a95a90a5381",
+              "id": "43e44bcd-a7df-399e-e063-6394a90a65a3",
+              "effective_time": "20251118",
+              "version": "6",
+              "openfda": {
+                "application_number": [
+                  "NDA020980"
+                ],
+                "brand_name": [
+                  "Lamisil AT Cream"
+                ],
+                "generic_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Voyant Beauty Inc."
+                ],
+                "product_ndc": [
+                  "61047-120"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "992528",
+                  "992530"
+                ],
+                "spl_id": [
+                  "43e44bcd-a7df-399e-e063-6394a90a65a3"
+                ],
+                "spl_set_id": [
+                  "9dea4789-bf1c-1577-e053-2a95a90a5381"
+                ],
+                "package_ndc": [
+                  "61047-120-01",
+                  "61047-120-02",
+                  "61047-120-03"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300673998308",
+                  "0300673998421"
+                ],
+                "unii": [
+                  "012C11ZU6G"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

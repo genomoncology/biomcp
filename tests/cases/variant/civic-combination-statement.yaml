@@ -1,0 +1,46 @@
+{
+  "feature": "variant-civic",
+  "live_check": "public",
+  "story": "CIViC combination evidence and assertions carry both therapies and their relationship in a complete reply.",
+  "verified": "CIViC CC0 https://civicdb.org/releases/licensing. Public keyless replies captured by BioMCP on 2026-12-02 in pm job j52427.",
+  "replay": "variant/civic-combination-statement",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600E",
+        "civic",
+        "--drug",
+        "trametinib",
+        "--disease",
+        "melanoma"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/statement/attribution/record": [
+          "EID95",
+          "EID6178",
+          "AID7"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/statement/therapy_interaction_type": [
+          "COMBINATION",
+          "COMBINATION",
+          "COMBINATION"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/statement/therapies/*/label": [
+          "Dabrafenib",
+          "Trametinib"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/1/statement/therapies/*/label": [
+          "Dabrafenib",
+          "Trametinib"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/2/statement/therapies/*/label": [
+          "Trametinib",
+          "Dabrafenib"
+        ]
+      }
+    }
+  ]
+}

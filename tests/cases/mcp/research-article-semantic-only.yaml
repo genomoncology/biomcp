@@ -1,0 +1,15 @@
+feature: mcp-research
+live_check: "synthetic authored or response-edited replies; no live provider observation"
+story: A Semantic Scholar paper with no PubMed, PMC or DOI identity keeps its Semantic Scholar ID as its row key, and the research search view still gives it no fetch ID, because no `get article` command accepts that ID.
+verified: The PM accepted ArticleIdentity as the row key on condition that every string an agent passes back stays the same. The earlier key gave this row the namespace semantic-scholar and no research hit; the authored Semantic Scholar page holds a paper whose externalIds are empty.
+replay: article/edges/synthetic-window
+steps:
+  - mcp_call:
+      name: biomcp
+      arguments:
+        args: [article, citations, "23000897", --source, semantic-scholar]
+    expect:
+      /status: complete
+      /result/items/0/key:
+        equals: {semantic_scholar_id: "0000000000000000000000000000000000000001"}
+      /result/items/0: {omits: [pmid]}

@@ -1,0 +1,80 @@
+feature: protein-identity
+live_check: public
+story: A caller gets the reason an accession is outside the reviewed human collection or sees the primary entry UniProt named.
+replay: protein/accession-scope
+steps:
+- run: [get, protein, P02340]
+  exit: 2
+  is_error: true
+  expect:
+    /status: usage
+    /error/option: input
+    /error/message: This UniProt accession is non-human. BioMCP covers reviewed human proteins only.
+- run: [get, protein, A0A0A0MS99]
+  exit: 2
+  is_error: true
+  expect:
+    /status: usage
+    /error/message: This UniProt accession is unreviewed. BioMCP covers reviewed human proteins only.
+- run: [get, protein, A0A008APQ8]
+  exit: 2
+  is_error: true
+  expect:
+    /status: usage
+    /error/message: UniProt deleted this accession. BioMCP covers active reviewed human proteins only.
+- run: [get, protein, Q13290]
+  expect:
+    /status: complete
+    /result/items/0/header/protein/accession: P42126
+    /sources/0/notices/0/message: UniProt redirected secondary accession Q13290 to P42126.
+- run: [protein, features, Q13290, --type, Transit peptide, --position, "1"]
+  expect:
+    /status: complete
+    /result/items/0/feature/protein: P42126
+    /page/total: 1
+    /sources/0/notices/0/message: UniProt redirected secondary accession Q13290 to P42126.
+- run: [protein, structures, Q13290]
+  expect:
+    /status: complete
+    /result/items/0/id: 1SG4
+    /sources/0/notices/0/message: UniProt redirected secondary accession Q13290 to P42126.
+- run: [protein, isoforms, Q13290]
+  expect:
+    /status: complete
+    /result/items/0/ids/0: P42126-1
+    /sources/0/notices/0/message: UniProt redirected secondary accession Q13290 to P42126.
+- run: [protein, sequence, Q13290]
+  expect:
+    /status: complete
+    /result/sequence/accession: P42126
+    /sources/0/notices/0/message: UniProt redirected secondary accession Q13290 to P42126.
+- run: [protein, features, P02340]
+  exit: 2
+  is_error: true
+  expect:
+    /status: usage
+    /error/message: This UniProt accession is non-human. BioMCP covers reviewed human proteins only.
+    "": {omits: [next]}
+- run: [protein, structures, P02340]
+  exit: 2
+  is_error: true
+  expect:
+    /status: usage
+    /error/message: This UniProt accession is non-human. BioMCP covers reviewed human proteins only.
+    "": {omits: [next]}
+- run: [protein, isoforms, P02340]
+  exit: 2
+  is_error: true
+  expect:
+    /status: usage
+    /error/message: This UniProt accession is non-human. BioMCP covers reviewed human proteins only.
+    "": {omits: [next]}
+- run: [protein, sequence, P02340]
+  exit: 2
+  is_error: true
+  expect:
+    /status: usage
+    /error/code: usage.arguments
+    /error/option: isoform
+    /error/message: This UniProt accession is non-human. BioMCP covers reviewed human proteins only.
+    "": {omits: [next]}

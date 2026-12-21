@@ -1,0 +1,108 @@
+{
+  "feature": "drug-fda-safety-signals",
+  "story": "A first read finds shipped FDA rows. An index cached by that read lets later calls search the newly published table by product and text.",
+  "replay": "drug/fda-safety-signals",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "ocrelizumab",
+        "--source",
+        "fda-safety-signals",
+        "--limit",
+        "2"
+      ],
+      "expect": {
+        "/result/items/0/quarter": "April - June 2026",
+        "/result/items/0/signal": "Pneumonitis",
+        "/result/unread_quarters": 1,
+        "/result/seed_date": "2026-11-21"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "examplemab",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "examplemab",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "expect": {
+        "/page/total": 2,
+        "/result/items/0/product": "Drug class Example brand (examplemab)",
+        "/result/items/0/signal": "Example signal",
+        "/result/items/0/additional_information": "FDA is evaluating the need for regulatory action.",
+        "/result/items/0/quarter": "July - September 2026",
+        "/result/items/0/url": "https://www.fda.gov/drugs/fda-adverse-event-monitoring-system-aems/july-september-2026-new-safety-information",
+        "/result/items/1/quarter": "July - September 2026",
+        "/result/items/1/url": "https://www.fda.gov/drugs/fda-adverse-event-monitoring-system-aems/july-september-2026-new-safety-information",
+        "/result/items/1/signal": "Second signal",
+        "/result/caution": "The appearance of a drug or biological product on a quarterly report does not mean that FDA has concluded that the drug or biological product has the listed risk or that FDA has identified a causal relationship between the drug or biological product and the listed risk at the time the report is posted."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "second signal",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "second signal",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "expect": {
+        "/page/total": 1,
+        "/result/items/0/signal": "Second signal"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Alternate compound",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "Alternate compound",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "expect": {
+        "/page/total": 1,
+        "/result/items/0/signal": "Other signal",
+        "/result/items/0/additional_information": "Follow-up."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "pneumonitis",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 7,
+        "/result/items/0/signal": "Pneumonitis"
+      }
+    }
+  ],
+  "cache_acquired": 42
+}

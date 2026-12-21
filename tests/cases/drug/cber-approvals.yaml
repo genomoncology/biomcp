@@ -1,0 +1,119 @@
+{
+  "feature": "drug-approvals",
+  "story": "For a CBER product missing from Drugs@FDA, search and approvals both answer partial with the same coverage notice and exact Purple Book licence; a name the Purple Book does not list stays a plain zero, partial only because the drug-name source is disabled.",
+  "replay": "drug/cber-coverage",
+  "config": {
+    "disable_sources": [
+      "mychem",
+      "chembl",
+      "openfda-label"
+    ],
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Kymriah",
+        "approvals"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/source": "drugsfda",
+        "/sources/0/state": "ok",
+        "/sources/1/source": "purple-book",
+        "/sources/1/copies/0/origin": "bundled",
+        "/sources/1/copies/0/captured": "2026-11-28",
+        "/sources/1/copies/*/origin": ["bundled"],
+        "/sources/1/notices/0/message": "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125646&event=productdetails",
+        "/next/0/args": [
+          "search",
+          "drug",
+          "BLA125646",
+          "--limit",
+          "1",
+          "--source",
+          "purple-book"
+        ]
+      },
+      "max_bytes": 1600
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Kymriah",
+        "--source",
+        "drugsfda"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/result/items": [],
+        "/sources/0/source": "drugsfda",
+        "/sources/0/state": "ok",
+        "/sources/1/source": "mychem",
+        "/sources/1/reason": "disabled",
+        "/sources/2/source": "purple-book",
+        "/sources/2/copies/0/origin": "bundled",
+        "/sources/2/copies/0/captured": "2026-11-28",
+        "/sources/2/copies/*/origin": ["bundled"],
+        "/sources/2/notices/0/message": "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125646&event=productdetails",
+        "/next/0/args": [
+          "search",
+          "drug",
+          "BLA125646",
+          "--limit",
+          "1",
+          "--source",
+          "purple-book"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "Kymriah",
+            "source": "drugsfda"
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/2/source": "purple-book",
+        "/sources/2/copies/0/origin": "bundled",
+        "/sources/2/copies/0/captured": "2026-11-28",
+        "/sources/2/copies/*/origin": ["bundled"],
+        "/sources/2/notices/0/message": "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125646&event=productdetails"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "qzxvbnt",
+        "--source",
+        "drugsfda"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/source": "drugsfda",
+        "/sources/0/state": "ok",
+        "/sources/0/notices/0/message": "Publisher dataset date is unknown. An empty search without a dataset date cannot confirm how current the source is.",
+        "/sources/0/notices/1/names": ["qzxvbnt"],
+        "/sources/0/notices/1/message": "name source disabled; typed only",
+        "/sources/1/source": "mychem",
+        "/sources/*/source": {
+          "excludes": "purple-book"
+        }
+      }
+    }
+  ]
+}

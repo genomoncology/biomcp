@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&filter.advanced=%28%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22lung%20cancer%22%29%20OR%20%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22Lung%20Cancer%22%29%20OR%20%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22Lung%20cancer%22%29%29&pageSize=1&query.cond=%28lung%20cancer%29%20OR%20%28Lung%20Cancer%29%20OR%20%28Lung%20cancer%29",
+  "exchanges": [
+    {
+      "fetched": 1796777615,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 82,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":9797,"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT02500914","briefTitle":"SC-002 in Small Cell Lung Cancer and Large Cell Neuroendocrine Carcinoma","officialTitle":"A Phase 1a/1b Dose Escalation and Expansion Study of Single-agent SC-002 in Subjects With Relapsed or Refractory Small Cell Lung Cancer and Large Cell Neuroendocrine Carcinoma"},"statusModule":{"overallStatus":"TERMINATED","whyStopped":"Strategic Considerations","startDateStruct":{"date":"2015-06"},"primaryCompletionDateStruct":{"date":"2018-08-23","type":"ACTUAL"},"lastUpdatePostDateStruct":{"date":"2018-10-05"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Stemcentrx"}},"conditionsModule":{"conditions":["Small Cell Lung Cancer"]},"designModule":{"phases":["PHASE1"]},"armsInterventionsModule":{"interventions":[{"name":"SC-002"}]}},"hasResults":false}
+]}
+      }
+    }
+  ]
+}

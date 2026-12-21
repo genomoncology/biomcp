@@ -1,0 +1,227 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/product-information/darzalex-epar-product-information_en.pdf",
+  "exchanges": [
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "0d1cd01a2cea10918148efae17bdb964eeb07d82586f82bf958acd32f3676d81-0.bin"
+      }
+    }
+  ]
+}

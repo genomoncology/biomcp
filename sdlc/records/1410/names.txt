@@ -1,0 +1,30 @@
+# The 22 names the 1409 comparison found partial with MyChem failed
+Herceptin
+Opdivo
+Enbrel
+Remicade
+Rituxan
+Avastin
+Yervoy
+nivolumab
+trastuzumab
+bevacizumab
+rituximab
+adalimumab
+infliximab
+etanercept
+ipilimumab
+daratumumab
+denosumab
+filgrastim
+epoetin alfa
+blinatumomab
+tocilizumab
+ustekinumab
+# Two more names whose MyChem read failed in the same comparison
+Humira
+BMS-936558
+# Small molecules that must not change
+imatinib
+metformin
+aspirin

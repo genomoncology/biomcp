@@ -1,0 +1,25 @@
+[
+  {
+    "pmid": "23856932",
+    "section": "abstract",
+    "sentence": "Despite recent advancements in the treatment of late-stage mutant BRAF V600E/K melanomas, a major hurdle continues to be acquired resistance to BRAF inhibitors such as Vemurafenib."
+  },
+  {
+    "pmid": "33237352",
+    "section": "INTRO",
+    "sentence": "We have also demonstrated that uPAR acquires a primary importance in vemurafenib resistance in tumors harboring the BRAF V600E mutation: high levels of uPAR and EGFR are associated with a lower sensitivity to vemurafenib."
+  }
+]
+{
+  "total": 11660,
+  "items": [
+    {
+      "pmid": "37790750",
+      "title": "Kisspeptin-mediated improvement of sensitivity to BRAF inhibitors in vemurafenib-resistant melanoma cells."
+    },
+    {
+      "pmid": "40391619",
+      "title": "SDRIFE induced by vemurafenib: a case report."
+    }
+  ]
+}

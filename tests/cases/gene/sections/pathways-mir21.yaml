@@ -1,0 +1,15 @@
+live_check: public
+feature: gene-pathways
+story: MIR21 has no UniProt accession and resolves to two distinct human Reactome pathways.
+replay: gene/pathways
+steps:
+- run: [get, gene, MIR21, pathways]
+  expect:
+    /status: complete
+    /result/items/0/answer/gene/locus_group: non_coding_rna
+    /result/items/0/sections/pathways/state: data
+    /result/items/0/sections/pathways/data/total: 2
+    /result/items/0/sections/pathways/data/items/*/id: [R-HSA-9725371, R-HSA-8943723]
+    /sources/*/source: {includes: reactome}
+    /next/*/kind: {excludes: page}
+  max_bytes: 3100

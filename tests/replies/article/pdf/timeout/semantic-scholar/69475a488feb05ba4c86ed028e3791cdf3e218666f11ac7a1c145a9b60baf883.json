@@ -1,0 +1,25 @@
+{
+  "method": "GET",
+  "source": "semantic-scholar",
+  "url": "https://api.semanticscholar.org/graph/v1/paper/PMID%3A41351423?fields=openAccessPdf",
+  "exchanges": [
+    {
+      "fetched": 1792858362,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 143,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "paperId": "0000000000000000000000000000000000000009",
+          "openAccessPdf": {
+            "url": "https://example.org/synthetic/open-access.pdf",
+            "status": "GOLD",
+            "license": "CCBY"
+          }
+        }
+      }
+    }
+  ]
+}

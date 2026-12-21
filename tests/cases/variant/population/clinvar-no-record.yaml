@@ -1,0 +1,87 @@
+{
+  "feature": "variant-population",
+  "live_check": "public",
+  "story": "A confirmed gnomAD miss names the exact dataset selector and GRCh38 lookup in both variant views.",
+  "replay": "variant-population/clinvar-no-record",
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "population",
+        "rs121917919"
+      ],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/query/dataset": "gnomad_r4/4.1.0",
+        "/result/population/state": "empty",
+        "/result/population/source": "gnomad",
+        "/result/population/record/namespace": "gnomad_r4",
+        "/result/population/record/id": "2-165994236-A-G",
+        "/result/population": {
+          "omits": [
+            "data"
+          ]
+        },
+        "/sources/2/source": "gnomad",
+        "/sources/2/notices/0/kind": "request-guidance",
+        "/sources/2/notices/0/message": "gnomAD found no variant record for 2-165994236-A-G in gnomad_r4. This lookup has no measured allele frequency."
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "population",
+        "rs121917919",
+        "--format",
+        "md"
+      ],
+      "exit": 1,
+      "expect": {
+        "": {
+          "includes": "gnomad found no variant record for 2-165994236-A-G in gnomad\\_r4."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "clinvar:68552",
+        "population"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/population/state": "empty",
+        "/result/candidates/0/sections/population/source": "gnomad",
+        "/result/candidates/0/sections/population/record/namespace": "gnomad_r4",
+        "/result/candidates/0/sections/population/record/id": "2-165994236-A-G",
+        "/result/candidates/0/sections/population": {
+          "omits": [
+            "data"
+          ]
+        },
+        "/sources/2/source": "gnomad",
+        "/sources/2/notices/0/kind": "request-guidance",
+        "/sources/2/notices/0/message": "gnomAD found no variant record for 2-165994236-A-G in gnomad_r4. This lookup has no measured allele frequency."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "clinvar:68552",
+        "population",
+        "--format",
+        "md"
+      ],
+      "exit": 0,
+      "expect": {
+        "": {
+          "includes": "gnomad found no variant record for 2-165994236-A-G in gnomad\\_r4."
+        }
+      }
+    }
+  ]
+}

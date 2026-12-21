@@ -1,0 +1,49 @@
+---
+title: One search is not a trial screen
+description: Five BioMCP 1.0 searches of ClinicalTrials.gov for recruiting BRAF melanoma trials return very different counts. Here is why, and what a complete screen takes.
+goal: Show with a real run why one variant search finds fewer trials than broader registry queries, and give the steps that make a screen complete.
+reader: A researcher, trial coordinator or agent builder who screens registries for a molecular target
+kind: article
+verified: 2026-10-27
+date: 2026-10-27
+author: Ian Maurer
+---
+import Example from '../../../components/Example.astro';
+
+Ask an agent for recruiting melanoma trials for BRAF V600E and it will run one search, get a short list, and call it done. The list is real. It is also a fraction of what the registry holds about BRAF in melanoma. I ran five searches of ClinicalTrials.gov with BioMCP 1.0 to show the gap.
+
+## Five searches, one question
+
+Every search below keeps `--condition melanoma --status RECRUITING` and varies the additional filter. `--count-only` returns the registry's total without rows.
+
+<Example id="art-screen-counts" />
+
+The columns are ClinicalTrials.gov's count and the filter. The counts are from the run when this page was built, so they move as the registry changes. In this run, the `--variant "BRAF V600E"` search found the fewest trials, the gene found more, and words in the eligibility criteria found more again.
+
+## Why the counts differ
+
+The registry search can include protein spelling variants. Search separately for broader terms such as "BRAF-mutant" or a drug name. Check the reply for the terms the source searched.
+
+So the registry's text decides. A sponsor may write "BRAF V600E/K", "BRAF-mutated" or "BRAF V600 mutation", and put it in the title, the conditions, the keywords or only in the eligibility text. Each search reaches a different slice:
+
+- `--variant` searches general text and eligibility criteria, including alternate spellings. With `--gene`, it can also match the variant's codon.
+- `--gene` resolves the gene through HGNC and searches its symbol.
+- `--criteria` searches the eligibility text, where molecular requirements usually live.
+- The condition-only query returned the most candidates in this run.
+
+The broader searches also catch trials that mention BRAF for another reason, such as an exclusion criterion. More rows is not more answers. It is more candidates to read.
+
+## What a complete screen takes
+
+1. Start with the variant query, then try the gene alone and a separate eligibility text search.
+2. Follow every page of each search until the registry has no more.
+3. Read each candidate's eligibility section: `biomcp get trial NCT eligibility`.
+4. Record every query, its date, and any source that failed.
+
+A reply's `complete` status describes that one reply. It does not mean the screen is complete. [Find clinical trials by condition, gene or variant](/how-to/find-trials/#make-a-screen-complete) keeps these steps next to the commands.
+
+## What BioMCP does not decide
+
+None of this decides who is eligible for a trial. The registry text is the sponsor's, and a listing is not an enrollment recommendation. BioMCP gets the records, keeps them traceable, and leaves the judgment to people who can make it.
+
+To run these searches yourself, start with the [quickstart](/getting-started/first-query/) and then read [Find clinical trials by condition, gene or variant](/how-to/find-trials/).

@@ -1,0 +1,13 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/group/*/external-ids
+/group/*/work-summary/*/external-ids/external-id/*/external-id-url
+/group/*/work-summary/*/journal-title
+/group/*/work-summary/*/publication-date/day
+/group/*/work-summary/*/publication-date/month
+/group/*/work-summary/*/source/assertion-origin-client-id
+/group/*/work-summary/*/source/assertion-origin-name
+/group/*/work-summary/*/source/assertion-origin-orcid
+/group/*/work-summary/*/source/source-client-id
+/group/*/work-summary/*/title/subtitle
+/group/*/work-summary/*/title/translated-title
+/group/*/work-summary/*/url

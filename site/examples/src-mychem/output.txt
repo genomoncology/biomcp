@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "mychem",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "drugbank-open",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "chembl",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "drugcentral",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "gtopdb",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "unii",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "ndc",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "openfda-xref",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "id": "GPXBXXGIAQBQNI-UHFFFAOYSA-N",
+  "name": "Vemurafenib",
+  "type": "Small molecule"
+}

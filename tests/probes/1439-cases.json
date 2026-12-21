@@ -1,0 +1,68 @@
+{
+ "disease-search-possessive": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Alzheimer disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Alzheimer's disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Alzheimer’s disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Parkinson disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Parkinson's disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Parkinson’s disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease-search-unmatched-name": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "mild cognitive impairment",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "limbic-predominant age-related TDP-43 encephalopathy",
+    "--limit",
+    "5"
+   ]
+  ]
+ }
+}

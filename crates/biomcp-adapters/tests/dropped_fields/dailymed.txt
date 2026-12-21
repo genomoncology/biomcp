@@ -1,0 +1,9 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/metadata/current_url
+/metadata/db_published_date
+/metadata/elements_per_page
+/metadata/next_page
+/metadata/next_page_url
+/metadata/previous_page
+/metadata/previous_page_url
+/metadata/total_pages

@@ -1,0 +1,62 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "phenotype-identity",
+  "story": "Executable phenotype examples use isolated synthetic source replies.",
+  "replay": "phenotype/synthetic",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "phenotype",
+        "synthetic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/id": "HP:0000001"
+      },
+      "max_bytes": 1057
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0000001"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/term/definition": "Complete synthetic definition"
+      },
+      "max_bytes": 973
+    },
+    {
+      "run": [
+        "search",
+        "phenotype",
+        "synthetic",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/limit": 1,
+        "/result/items/0/id": "HP:0000001"
+      },
+      "max_bytes": 1057
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0000001",
+        "--source",
+        "monarch"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/term/source": "monarch",
+        "/result/term/description": "Complete synthetic description"
+      },
+      "max_bytes": 1458
+    }
+  ]
+}

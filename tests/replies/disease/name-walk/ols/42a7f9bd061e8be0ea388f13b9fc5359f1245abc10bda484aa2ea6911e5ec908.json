@@ -1,0 +1,474 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=lymphoma&rows=50&start=50&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 693,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 250,
+      "start": 50,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0018225",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0018225",
+        "label": "ALK-positive large B-cell lymphoma",
+        "obo_id": "MONDO:0018225",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0020324",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0020324",
+        "label": "intravascular large B-cell lymphoma",
+        "obo_id": "MONDO:0020324",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0000873",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0000873",
+        "label": "lymphoblastic lymphoma",
+        "obo_id": "MONDO:0000873",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0001888",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0001888",
+        "label": "anus lymphoma",
+        "obo_id": "MONDO:0001888",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0002035",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0002035",
+        "label": "colon lymphoma",
+        "obo_id": "MONDO:0002035",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0002166",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0002166",
+        "label": "rectum lymphoma",
+        "obo_id": "MONDO:0002166",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0017604",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0017604",
+        "label": "marginal zone lymphoma",
+        "obo_id": "MONDO:0017604",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0024656",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0024656",
+        "label": "colorectal lymphoma",
+        "obo_id": "MONDO:0024656",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0044884",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0044884",
+        "label": "tonsillar lymphoma",
+        "obo_id": "MONDO:0044884",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0001417",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0001417",
+        "label": "tracheal lymphoma",
+        "obo_id": "MONDO:0001417",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0001977",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0001977",
+        "label": "ureteral lymphoma",
+        "obo_id": "MONDO:0001977",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0003988",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0003988",
+        "label": "sternum lymphoma",
+        "obo_id": "MONDO:0003988",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0004349",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0004349",
+        "label": "retina lymphoma",
+        "obo_id": "MONDO:0004349",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0004665",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0004665",
+        "label": "nodular sclerosis classical Hodgkin lymphoma",
+        "obo_id": "MONDO:0004665",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0004699",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0004699",
+        "label": "gastrointestinal lymphoma",
+        "obo_id": "MONDO:0004699",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0006154",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0006154",
+        "label": "colon mucosa-associated lymphoid tissue lymphoma",
+        "obo_id": "MONDO:0006154",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0006223",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0006223",
+        "label": "gastric diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0006223",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0006268",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0006268",
+        "label": "liver diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0006268",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0006387",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0006387",
+        "label": "primary pulmonary diffuse large B-cell lymphoma",
+        "obo_id": "MONDO:0006387",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0006429",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0006429",
+        "label": "splenic hodgkin lymphoma",
+        "obo_id": "MONDO:0006429",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0019473",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0019473",
+        "label": "enteropathy-associated T-cell lymphoma",
+        "obo_id": "MONDO:0019473",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0019475",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0019475",
+        "label": "subcutaneous panniculitis-like T-cell lymphoma",
+        "obo_id": "MONDO:0019475",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0020644",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0020644",
+        "label": "lung non-Hodgkin lymphoma",
+        "obo_id": "MONDO:0020644",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0000432",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0000432",
+        "label": "lymphoplasmacytic lymphoma",
+        "obo_id": "MONDO:0000432",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0001472",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0001472",
+        "label": "testicular lymphoma",
+        "obo_id": "MONDO:0001472",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0002227",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0002227",
+        "label": "ovarian lymphoma",
+        "obo_id": "MONDO:0002227",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0003985",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0003985",
+        "label": "chest wall lymphoma",
+        "obo_id": "MONDO:0003985",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0006225",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0006225",
+        "label": "gastric mantle cell lymphoma",
+        "obo_id": "MONDO:0006225",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0017597",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0017597",
+        "label": "T-cell/histiocyte rich large B cell lymphoma",
+        "obo_id": "MONDO:0017597",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0017814",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0017814",
+        "label": "primary bone lymphoma",
+        "obo_id": "MONDO:0017814",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0018224",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0018224",
+        "label": "hydroa vacciniforme-like lymphoma",
+        "obo_id": "MONDO:0018224",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0018876",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0018876",
+        "label": "mantle cell lymphoma",
+        "obo_id": "MONDO:0018876",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0018908",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0018908",
+        "label": "non-Hodgkin lymphoma",
+        "obo_id": "MONDO:0018908",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0020646",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0020646",
+        "label": "ocular adnexal lymphoma",
+        "obo_id": "MONDO:0020646",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0044778",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0044778",
+        "label": "nodular lymphocyte predominant Hodgkin lymphoma",
+        "obo_id": "MONDO:0044778",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0001130",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0001130",
+        "label": "nasal cavity lymphoma",
+        "obo_id": "MONDO:0001130",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0001499",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0001499",
+        "label": "retroperitoneal lymphoma",
+        "obo_id": "MONDO:0001499",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0001892",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0001892",
+        "label": "spinal cord lymphoma",
+        "obo_id": "MONDO:0001892",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0004034",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0004034",
+        "label": "eye lymphoma",
+        "obo_id": "MONDO:0004034",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0004419",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0004419",
+        "label": "lymphoma-like variant infiltrating bladder urothelial carcinoma",
+        "obo_id": "MONDO:0004419",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0006418",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0006418",
+        "label": "small intestinal enteropathy-associated T-cell lymphoma",
+        "obo_id": "MONDO:0006418",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0017602",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0017602",
+        "label": "ALK-positive anaplastic large cell lymphoma",
+        "obo_id": "MONDO:0017602",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0017603",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0017603",
+        "label": "ALK-negative anaplastic large cell lymphoma",
+        "obo_id": "MONDO:0017603",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0044887",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0044887",
+        "label": "central nervous system non-hodgkin lymphoma",
+        "obo_id": "MONDO:0044887",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0004403",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0004403",
+        "label": "childhood precursor T-lymphoblastic lymphoma/leukemia",
+        "obo_id": "MONDO:0004403",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0009348",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0009348",
+        "label": "classic Hodgkin lymphoma",
+        "obo_id": "MONDO:0009348",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0011508",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0011508",
+        "label": "lymphoma, non-Hodgkin, familial",
+        "obo_id": "MONDO:0011508",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0018842",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0018842",
+        "label": "primary effusion lymphoma",
+        "obo_id": "MONDO:0018842",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0019465",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0019465",
+        "label": "nodal marginal zone B-cell lymphoma",
+        "obo_id": "MONDO:0019465",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0000874",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0000874",
+        "label": "T-cell childhood lymphoblastic lymphoma",
+        "obo_id": "MONDO:0000874",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+biomcp: usage.arguments: value not accepted: give error.option a value valid_values accepts Use a hostname or IP address for the non-loopback listener for --allow-host.
+{"schema":"biomcp.error/5","status":"usage","error":{"option":"--allow-host","valid_values":["a hostname or IP address for the non-loopback listener"],"code":"usage.arguments","message":"value not accepted: give error.option a value valid_values accepts"}}
+exit code 2

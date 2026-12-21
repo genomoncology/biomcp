@@ -1,0 +1,43 @@
+feature: drug-fda-safety-signals
+story: A quarter search returns its own FDA rows, with coverage scoped to that quarter.
+live_check: Synthetic FDA index and table.
+replay: drug/fda-safety-signals
+cache_acquired: 42
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [search, drug, ocrelizumab, --source, fda-safety-signals]
+    expect:
+      /result/items/0/quarter: April - June 2026
+  - run: [search, drug, July - September 2026, --source, fda-safety-signals]
+    expect: &quarter
+      /status: complete
+      /page/total: 4
+      /result/items/0/quarter: July - September 2026
+      /result/unread_quarters: 0
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search: {source: fda-safety-signals, query: Q3 2026}
+    expect: *quarter
+  - run: [search, drug, Q4 2099, --source, fda-safety-signals]
+    expect:
+      /status: complete
+      /page/total: 0
+      /result/unread_quarters: 0
+      /sources/0/notices/*/message:
+        includes: FDA has not yet published a safety-signal report for Q4 2099.
+  - run: [search, drug, Q1 2007, --source, fda-safety-signals]
+    expect: &unchecked_archive
+      /status: partial
+      /page/total: 0
+      /result/unread_quarter_ids: [Q1 2007]
+      /sources/0/notices/*/message:
+        includes: FDA's live archive was not checked for Q1 2007. Run biomcp sync fda-safety-signals from the command line to refresh the archive.
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search: {source: fda-safety-signals, query: Q1 2007}
+    expect: *unchecked_archive

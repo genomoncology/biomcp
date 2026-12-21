@@ -1,0 +1,71 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22KSGXQBZTULBEEQ-UHFFFAOYSA-N%22%20OR%20openfda.generic_name%3A%22KSGXQBZTULBEEQ-UHFFFAOYSA-N%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796707367,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 161,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    },
+    {
+      "fetched": 1796707370,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 225,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    },
+    {
+      "fetched": 1796707373,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 179,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    },
+    {
+      "fetched": 1796707376,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 159,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    }
+  ]
+}

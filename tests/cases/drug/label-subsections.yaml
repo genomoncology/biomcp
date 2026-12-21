@@ -1,0 +1,296 @@
+{
+  "feature": "drug-label",
+  "live_check": "synthetic",
+  "story": "Numbered label subsections can be selected by number or title, keeping descendants and source positions. An unknown title is reported; a repeated title is partial and lists every matching heading, over MCP and in Markdown too, and each listed heading reads by its number.",
+  "replay": "drug/label-subsections",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration:2.1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/source": "openfda-label",
+        "/result/label/data/heading": "2.1 Recommended Dosage",
+        "/result/label/data/text": "2.1 Recommended Dosage Read the instructions.2.1.1 Special Cases Read the special instructions.",
+        "/result/label/data/fragments/0/source_offset": 74,
+        "/result/label/data/fragments/1/source_part": 1
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration:dose modification"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/source": "openfda-label",
+        "/result/label/data/heading": "2.2 Dose Modification",
+        "/result/label/data/text": "2.2 Dose Modification Read the adjustment instructions."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration:2.9"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/source": "openfda-label",
+        "/result/label/state": "empty",
+        "/result/hint": "Example's label (set 11111111-1111-1111-1111-111111111111, version 1) has no subsection \"2.9\" in dosage_and_administration"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration"
+      ],
+      "expect": {
+        "/result/label/data/heading": "dosage_and_administration",
+        "/result/label/data/text": "2 DOSAGE AND ADMINISTRATION See section 2.1 for more information. ( 2.1 ) 2.1 Recommended Dosage Read the instructions.2.1.1 Special Cases Read the special instructions. 2.2 Dose Modification Read the adjustment instructions.\n2.3 Special Cases\nRead the notes."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration:2.1",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/result/label/data/total": 2,
+        "/result/label/data/remaining": 1,
+        "/result/label/data/text": "2.1 Recommended Dosage Read the instructions."
+      }
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/result/label/data/heading": "2.1 Recommended Dosage",
+        "/result/label/data/offset": 1,
+        "/result/label/data/text": "2.1.1 Special Cases Read the special instructions."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration:Special Cases"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration:Special Cases"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/label/source": "openfda-label",
+        "/result/label/state": "empty",
+        "/result/sections": {
+          "equals": [
+            "2.1.1 Special Cases",
+            "2.3 Special Cases"
+          ]
+        },
+        "/result/hint": "More than one subsection matches. Use the section name, a colon and the full heading from sections (number and title) in label_section (--label-section on the command line).",
+        "/incomplete/0": {
+          "equals": {
+            "at": "/result/sections",
+            "source": "openfda-label"
+          }
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration:Special Cases",
+        "--format",
+        "md"
+      ],
+      "expect": {
+        "": {
+          "includes_all_of": [
+            "partial",
+            "2.1.1 Special Cases",
+            "2.3 Special Cases"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration:2.3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/heading": "2.3 Special Cases"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "adverse_reactions:6.2"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/sections": {
+          "equals": [
+            "6.2 Severe",
+            "6.2 Severe",
+            "6.2 Postmarketing Experience"
+          ]
+        },
+        "/next/0/kind": "section"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "adverse_reactions:6.2 Postmarketing Experience"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/text": "6.2 Postmarketing Experience\nReported events."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "adverse_reactions:6.1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/text": "6.1 Clinical Trials\n6.2 Severe\n6.2 Severe\n6.1.1 Trial Results\nObserved events."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "clinical_studies:14.1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/sections": {
+          "equals": [
+            "14.1 First Trial",
+            "14.1 Second Trial"
+          ]
+        },
+        "/result/hint": "More than one subsection matches. Use the section name, a colon and the full heading from sections (number and title) in label_section (--label-section on the command line).",
+        "/next/0/kind": "section"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "clinical_studies:14.1 Second Trial"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/text": "14.1 Second Trial\nSecond results."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "clinical_studies:14.3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/heading": "14.3 Third Trial"
+      }
+    }
+  ]
+}

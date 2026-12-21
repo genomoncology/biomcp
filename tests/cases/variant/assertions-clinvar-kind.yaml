@@ -1,0 +1,272 @@
+{
+  "feature": "variant-identity",
+  "live_check": "public",
+  "story": "ClinVar's submitted records arrive alone, with their own total, when a caller asks for one record kind",
+  "replay": "variant/assertions/clinvar-kind",
+  "verified": "ClinVar is public NCBI data. Live efetch reply for Variation 37636 (BRCA1 R1699Q, VCV000037636.161) recorded 2026-11-16 by biomcp --record in job j42016. The reply holds 1 VCV, 13 RCV and 58 SCV rows; one SCV label maps to no common statement, its record also sits under unmapped.attribution. Rows 0 (SCV000145310, mapped) and 40 (SCV000484957, GeneReviews, not provided) carry record and submitter at the row level.",
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar",
+        "--kind",
+        "scv",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/kind": "scv",
+        "/result/total": 58,
+        "/result/page/total": 58,
+        "/result/page/returned": 50,
+        "/result/assertions/0/kind": "scv",
+        "/result/assertions/49/kind": "scv",
+        "/result/assertions/0/record": "SCV000145310",
+        "/result/assertions/0/statement/attribution/record": "SCV000145310",
+        "/result/assertions/0/submitter": "Breast Cancer Information Core (BIC) (BRCA1)",
+        "/result/assertions/40/statement_unmapped": true,
+        "/result/assertions/40/record": "SCV000484957",
+        "/result/assertions/40/unmapped/attribution/record": "SCV000484957",
+        "/result/assertions/40/submitter": "GeneReviews",
+        "/result/next/kind": "scv",
+        "/result/next/offset": 50
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar",
+        "--kind",
+        "scv",
+        "--limit",
+        "50",
+        "--offset",
+        "50"
+      ],
+      "expect": {
+        "/result/total": 58,
+        "/result/page/total": 58,
+        "/result/page/returned": 8,
+        "/result/assertions/7/kind": "scv"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar",
+        "--kind",
+        "rcv",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/result/total": 13,
+        "/result/page/total": 13,
+        "/result/assertions/0/kind": "rcv"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar"
+      ],
+      "expect": {
+        "/result/total": 72,
+        "/result/page/total": 72,
+        "/result/assertions/0/kind": "vcv"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "clinvar:37636",
+        "clinvar",
+        "--clinvar-kind",
+        "scv",
+        "--section-limit",
+        "50"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/clinvar/data/total": 58,
+        "/result/candidates/0/sections/clinvar/data/page/total": 58,
+        "/result/candidates/0/sections/clinvar/data/assertions/0/kind": "scv",
+        "/result/candidates/0/sections/clinvar/data/next/kind": "scv"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "erepo",
+        "--kind",
+        "scv"
+      ],
+      "exit": 2,
+      "expect": {
+        "/status": "usage",
+        "/error/option": "--kind"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar",
+        "--assertion",
+        "SCV000605739"
+      ],
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV000605739",
+        "/result/assertions/0/statement/citations": {
+          "equals": [
+            "22889855",
+            "18036263",
+            "21946536",
+            "14534301",
+            "28490613"
+          ]
+        },
+        "/result/assertions/0/detail/references/5": {
+          "equals": {
+            "id": "24033266",
+            "role": "method",
+            "system": "pubmed",
+            "method": "LMM Criteria"
+          }
+        }
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar",
+        "--assertion",
+        "SCV002025914"
+      ],
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV002025914",
+        "/result/assertions/0/statement": {
+          "omits": ["citations"]
+        },
+        "/result/assertions/0/detail/references": {
+          "equals": [
+            {"id": "10.3389/fgene.2022.834265", "role": "classification_support", "system": "doi", "citation_type": "general"},
+            {"id": "25741868", "role": "method", "system": "pubmed", "method": "ACMG Guidelines, 2015"},
+            {"id": "10.3389/fgene.2022.834265", "role": "cited", "system": "doi", "citation_type": "general"},
+            {"id": "10.3389/fgene.2022.834265", "role": "cited", "system": "doi", "citation_type": "general"}
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:37636",
+        "--source",
+        "clinvar",
+        "--assertion",
+        "SCV000145310"
+      ],
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV000145310",
+        "/result/assertions/0/detail/observations": {
+          "equals": [
+            {
+              "origin": "germline",
+              "species": "human",
+              "affected_status": "yes",
+              "method": "clinical testing"
+            },
+            {
+              "origin": "germline",
+              "species": "human",
+              "affected_status": "yes",
+              "method": "clinical testing"
+            },
+            {
+              "origin": "germline",
+              "species": "human",
+              "affected_status": "yes",
+              "method": "clinical testing"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": ["variant", "assertions", "clinvar:37636", "--source", "clinvar", "--assertion", "SCV000301436"],
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV000301436",
+        "/result/assertions/0/statement": {"omits": ["citations"]},
+        "/result/assertions/0/detail/references": {
+          "equals": [
+            {"id": "27495310", "role": "cited", "system": "pubmed", "citation_type": "general"}
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "assertions",
+          "assertions": {
+            "id": "clinvar:37636",
+            "source": "clinvar",
+            "assertion": "SCV000605739"
+          }
+        }
+      },
+      "expect": {
+        "/result/total": 1,
+        "/result/assertions/0/record": "SCV000605739",
+        "/result/assertions/0/statement/citations": {
+          "equals": [
+            "22889855",
+            "18036263",
+            "21946536",
+            "14534301",
+            "28490613"
+          ]
+        },
+        "/result/assertions/0/detail/references/5": {
+          "equals": {
+            "id": "24033266",
+            "role": "method",
+            "system": "pubmed",
+            "method": "LMM Criteria"
+          }
+        }
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed"
+  }
+}

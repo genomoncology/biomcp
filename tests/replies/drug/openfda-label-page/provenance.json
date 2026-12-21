@@ -1,0 +1,74 @@
+{
+  "projection": "Native identity, harmonized fields and product data only; wrapper request identities use the original native query. The chronic myeloid leukemia exact-name wrapper uses the any-letter-case exact query over the original single-case NOT_FOUND reply; openFDA returns NOT_FOUND for both.",
+  "originals": [
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22IMATINIB%22%20OR%20openfda.generic_name.exact%3A%22IMATINIB%22%20OR%20openfda.brand_name.exact%3A%22Imatinib%22%20OR%20openfda.generic_name.exact%3A%22Imatinib%22%20OR%20openfda.brand_name.exact%3A%22imatinib%22%20OR%20openfda.generic_name.exact%3A%22imatinib%22&limit=3&sort=effective_time%3Adesc",
+      "sha256": "6d066ee5ef3e75be810eeb536de704cbfeb64aebf9004b3095e06365e30a0172",
+      "status": 200,
+      "retrieved": "2026-11-11"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22IMATINIB%22%20OR%20openfda.generic_name.exact%3A%22IMATINIB%22%20OR%20openfda.brand_name.exact%3A%22Imatinib%22%20OR%20openfda.generic_name.exact%3A%22Imatinib%22%20OR%20openfda.brand_name.exact%3A%22imatinib%22%20OR%20openfda.generic_name.exact%3A%22imatinib%22&limit=10&sort=effective_time%3Adesc",
+      "sha256": "c61d4ba58ed78f8f0030d64b663f86439969a8d90f637cb4a445f9baa6aadb03",
+      "status": 200,
+      "retrieved": "2026-11-11"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22imatinib%22%20OR%20openfda.generic_name%3A%22imatinib%22%29%20AND%20NOT%20%28openfda.brand_name.exact%3A%22IMATINIB%22%20OR%20openfda.generic_name.exact%3A%22IMATINIB%22%20OR%20openfda.brand_name.exact%3A%22Imatinib%22%20OR%20openfda.generic_name.exact%3A%22Imatinib%22%20OR%20openfda.brand_name.exact%3A%22imatinib%22%20OR%20openfda.generic_name.exact%3A%22imatinib%22%29&limit=6&sort=effective_time%3Adesc",
+      "sha256": "0a84a07d66205bbfdb51da483fc4130234083f5760fe365017ebafed7ac3f407",
+      "status": 200,
+      "retrieved": "2026-11-11"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22IMATINIB%22%20OR%20openfda.generic_name.exact%3A%22IMATINIB%22%20OR%20openfda.brand_name.exact%3A%22Imatinib%22%20OR%20openfda.generic_name.exact%3A%22Imatinib%22%20OR%20openfda.brand_name.exact%3A%22imatinib%22%20OR%20openfda.generic_name.exact%3A%22imatinib%22&limit=10&sort=effective_time%3Adesc&skip=10",
+      "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "status": 404,
+      "retrieved": "2026-11-11"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22IMATINIB%22%20OR%20openfda.generic_name.exact%3A%22IMATINIB%22%20OR%20openfda.brand_name.exact%3A%22Imatinib%22%20OR%20openfda.generic_name.exact%3A%22Imatinib%22%20OR%20openfda.brand_name.exact%3A%22imatinib%22%20OR%20openfda.generic_name.exact%3A%22imatinib%22&limit=1&sort=effective_time%3Adesc",
+      "sha256": "e326a9b959dd4771c35eabc1bcbb2adba49681368e1736c51b4579cdd0e41256",
+      "status": 200,
+      "retrieved": "2026-11-11"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22imatinib%22%20OR%20openfda.generic_name%3A%22imatinib%22%29%20AND%20NOT%20%28openfda.brand_name.exact%3A%22IMATINIB%22%20OR%20openfda.generic_name.exact%3A%22IMATINIB%22%20OR%20openfda.brand_name.exact%3A%22Imatinib%22%20OR%20openfda.generic_name.exact%3A%22Imatinib%22%20OR%20openfda.brand_name.exact%3A%22imatinib%22%20OR%20openfda.generic_name.exact%3A%22imatinib%22%29&limit=10&sort=effective_time%3Adesc&skip=6",
+      "sha256": "862f50882bcb30a0255b345b55f530d60de93c730aa848b989ca709700f0a53c",
+      "status": 200,
+      "retrieved": "2026-11-11"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22IMATINIB%22%20OR%20openfda.generic_name.exact%3A%22IMATINIB%22%20OR%20openfda.brand_name.exact%3A%22Imatinib%22%20OR%20openfda.generic_name.exact%3A%22Imatinib%22%20OR%20openfda.brand_name.exact%3A%22imatinib%22%20OR%20openfda.generic_name.exact%3A%22imatinib%22&limit=10&sort=effective_time%3Adesc&skip=24",
+      "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "status": 404,
+      "retrieved": "2026-11-11"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22imatinib%22%20OR%20openfda.generic_name%3A%22imatinib%22%29%20AND%20NOT%20%28openfda.brand_name.exact%3A%22IMATINIB%22%20OR%20openfda.generic_name.exact%3A%22IMATINIB%22%20OR%20openfda.brand_name.exact%3A%22Imatinib%22%20OR%20openfda.generic_name.exact%3A%22Imatinib%22%20OR%20openfda.brand_name.exact%3A%22imatinib%22%20OR%20openfda.generic_name.exact%3A%22imatinib%22%29&limit=10&sort=effective_time%3Adesc&skip=20",
+      "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "status": 404,
+      "retrieved": "2026-11-11"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22imatinib%22%20OR%20openfda.generic_name%3A%22imatinib%22%29%20AND%20NOT%20%28openfda.brand_name.exact%3A%22IMATINIB%22%20OR%20openfda.generic_name.exact%3A%22IMATINIB%22%20OR%20openfda.brand_name.exact%3A%22Imatinib%22%20OR%20openfda.generic_name.exact%3A%22Imatinib%22%20OR%20openfda.brand_name.exact%3A%22imatinib%22%20OR%20openfda.generic_name.exact%3A%22imatinib%22%29&limit=1&sort=effective_time%3Adesc",
+      "sha256": "b0559cb807da460ae0aab74615db6b59f4e866290f81a8c9f6ee9a9bce5ecc38",
+      "status": 200,
+      "retrieved": "2026-11-11"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22chronic%20myeloid%20leukemia%22%20OR%20openfda.generic_name.exact%3A%22chronic%20myeloid%20leukemia%22&limit=10&sort=effective_time%3Adesc",
+      "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "status": 404
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22chronic%20myeloid%20leukemia%22%20OR%20openfda.generic_name%3A%22chronic%20myeloid%20leukemia%22&limit=10&sort=effective_time%3Adesc",
+      "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "status": 404
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%22chronic%20myeloid%20leukemia%22&limit=10&sort=effective_time%3Adesc",
+      "sha256": "ead0dc63e23fef63d3707ad723911e5353292e54cecddd38b6f01edb26930a2b",
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+feature: drug-name-get
+story: A default name lookup recovers through ChEMBL when MyChem's selected record is missing or has the wrong identity. An explicit MyChem lookup distinguishes a missing record from an unreadable one.
+live_check: "derived control: the MyChem key reads for 187051801 and 178101561 are edited from live recordings to a missing record and a record with another ID; live MyChem now serves both"
+replay: drug/antibody-name-recovery
+steps:
+  - run: [get, drug, pembrolizumab]
+    exit: 0
+    expect:
+      /status: partial
+      /query/source: chembl
+      /result/header/id: CHEMBL3137343
+      /result/header/name_resolution/input: pembrolizumab
+      /sources/1/source: mychem
+      /sources/1/reason: not-found
+      /sources/1/notices/0/message: 'MyChem.info could not serve record 187051801. Resolved the requested name through ChEMBL.'
+    max_bytes: 9000
+  - run: [get, drug, pembrolizumab, --source, chembl]
+    exit: 0
+    expect:
+      /status: complete
+      /result/header/id: CHEMBL3137343
+      /sources/0/source: chembl
+      /sources/0/state: ok
+    max_bytes: 9000
+  - run: [get, drug, adalimumab]
+    exit: 0
+    expect:
+      /status: partial
+      /query/source: chembl
+      /result/header/id: CHEMBL1201580
+      /result/header/name_resolution/input: adalimumab
+      /sources/1/source: mychem
+      /sources/1/reason: bad-reply
+      /sources/1/notices/0/message: 'MyChem.info could not serve record 178101561. Resolved the requested name through ChEMBL.'
+    max_bytes: 9000
+  - run: [get, drug, adalimumab, --source, chembl]
+    exit: 0
+    expect:
+      /status: complete
+      /result/header/id: CHEMBL1201580
+    max_bytes: 9000
+  - run: [get, drug, pembrolizumab, --source, mychem]
+    exit: 1
+    expect:
+      /status: absent
+      /query/input: '187051801'
+      /query/source: mychem
+      /sources/*/reason: [not-found, not-found, not-found, not-found, not-found, not-found, not-found, not-found]
+    max_bytes: 9000
+  - run: [get, drug, adalimumab, --source, mychem]
+    exit: 4
+    expect:
+      /status: failed
+      /query/input: '178101561'
+      /query/source: mychem
+      /sources/0/reason: bad-reply
+    max_bytes: 9000
+  - run: [get, drug, pembrolizumab, adalimumab]
+    exit: 0
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: partial
+      /result/items: {count: 2}
+      /result/items/*/input: [pembrolizumab, adalimumab]
+      /result/items/0/status: partial
+      /result/items/0/result/data/header/id: CHEMBL3137343
+      /result/items/1/status: partial
+      /result/items/1/result/data/header/id: CHEMBL1201580
+    max_bytes: 18432

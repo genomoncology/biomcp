@@ -1,0 +1,1332 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Neosporin%22%20OR%20openfda.generic_name%3A%22Neosporin%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796865397,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 182,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-09",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 12
+    }
+  },
+  "results": [
+    {
+      "spl_product_data_elements": [
+        "Neosporin Plus Pain Relief Clubtray Bacitracin Zinc, Neomycin Sulfate, Polymyxin B Sulfate, and Pramoxine Hydrochloride Neosporin Plus Pain Relief Bacitracin Zinc, Neomycin Sulfate, Polymyxin B Sulfate, and Pramoxine Hydrochloride NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PRAMOXINE HYDROCHLORIDE PRAMOXINE BACITRACIN ZINC BACITRACIN PETROLATUM Neosporin Plus Pain Relief Bacitracin Zinc, Neomycin Sulfate, Polymyxin B Sulfate, and Pramoxine Hydrochloride NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PRAMOXINE HYDROCHLORIDE PRAMOXINE BACITRACIN ZINC BACITRACIN PETROLATUM"
+      ],
+      "spl_unclassified_section": [
+        "Neosporin Plus Pain Relief",
+        "Drug Facts",
+        "Distributed by: JOHNSON & JOHNSON CONSUMER INC. Skillman, NJ 08558"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (500 units) First aid antibiotic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "active_ingredient_table": [
+        "<table border=\"0\" width=\"100%\"><tbody><tr><td><content styleCode=\"bold\"><content styleCode=\"italics\">Active ingredients (in each gram)</content></content></td><td><content styleCode=\"bold\"><content styleCode=\"italics\">Purpose</content></content></td></tr><tr><td>Bacitracin Zinc (500 units)</td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units)</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (500 units) First aid antibiotic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "purpose_table": [
+        "<table border=\"0\" width=\"100%\"><tbody><tr><td><content styleCode=\"bold\"><content styleCode=\"italics\">Active ingredients (in each gram)</content></content></td><td><content styleCode=\"bold\"><content styleCode=\"italics\">Purpose</content></content></td></tr><tr><td>Bacitracin Zinc (500 units)</td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units)</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Uses first aid to help prevent infection and for the temporary relief of pain in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "dosage_and_administration": [
+        "Directions adults and children 2 years of age and older: clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage children under 2 years of age: ask a doctor"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25°C (68° to 77°F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients Petrolatum"
+      ],
+      "questions": [
+        "Questions? call 800-223-0182 or 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - Kit Package Label #1 DOCTOR RECOMMENDED BRAND OINTMENT NEOSPORIN® + PAIN RELIEF Maximum Strength Pain Relief 24-Hour Infection Protection Every Cut. Every Time.® Use with BAND-AID® Brand Bandages FIRST AID ANTIBIOTIC PAIN RELIEVING OINTMENT Bacitracin Zinc-Neomycin Sulfate-Polymyxin B Sulfate-Pramoxine HCl For Home & On-the-Go! NO STING NEW WT 2.0 oz (56.7g) CONTAINS: 1 Tube - NEOSPORIN® + Pain Relief Ointment 1 oz (28.3 g) 2 Tubes – NEOSPORIN® + Pain Relief Ointment 0.5 oz (14.2 g) each Neosporin_01"
+      ],
+      "set_id": "f4545718-8643-a340-e053-2995a90a0079",
+      "id": "4d4ac333-666f-cb35-e063-6294a90a35ef",
+      "effective_time": "20260318",
+      "version": "3",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "Neosporin Plus Pain Relief Clubtray"
+        ],
+        "generic_name": [
+          "BACITRACIN ZINC, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0801"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "rxcui": [
+          "1359350"
+        ],
+        "spl_id": [
+          "4d4ac333-666f-cb35-e063-6294a90a35ef"
+        ],
+        "spl_set_id": [
+          "f4545718-8643-a340-e053-2995a90a0079"
+        ],
+        "package_ndc": [
+          "69968-0801-9",
+          "69968-0057-1",
+          "69968-0057-2"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547238151"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Neosporin Plus Lidocaine Bacitracin, Neomycin, Polymyxin B, Lidocaine LIDOCAINE LIDOCAINE PETROLATUM BACITRACIN ZINC BACITRACIN NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (500 units) First aid antibiotic Lidocaine (40 mg) External analgesic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B sulfate (10,000 units) First aid antibiotic"
+      ],
+      "active_ingredient_table": [
+        "<table width=\"60%\"><colgroup><col align=\"left\" valign=\"top\" width=\"60%\"/><col align=\"left\" valign=\"top\" width=\"40%\"/></colgroup><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc (500 units)</td><td>First aid antibiotic</td></tr><tr><td>Lidocaine (40 mg)</td><td>External analgesic</td></tr><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B sulfate (10,000 units)</td><td>First aid antibiotic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (500 units) First aid antibiotic Lidocaine (40 mg) External analgesic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B sulfate (10,000 units) First aid antibiotic"
+      ],
+      "purpose_table": [
+        "<table width=\"60%\"><colgroup><col align=\"left\" valign=\"top\" width=\"60%\"/><col align=\"left\" valign=\"top\" width=\"40%\"/></colgroup><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc (500 units)</td><td>First aid antibiotic</td></tr><tr><td>Lidocaine (40 mg)</td><td>External analgesic</td></tr><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B sulfate (10,000 units)</td><td>First aid antibiotic</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Uses first aid to help prevent infection and for the temporary relief of pain or discomfort in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body in large quantities, particularly over raw surfaces or blistered areas Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body in large quantities, particularly over raw surfaces or blistered areas"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "dosage_and_administration": [
+        "Directions adults and children 2 years of age and older: clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage children under 2 years of age: ask a doctor"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25°C (68° to 77°F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredient Petrolatum"
+      ],
+      "questions": [
+        "Questions? Call 800-223-0182 or 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 28.3 g Tube Carton #1 DOCTOR RECOMMENDED BRAND NEOSPORIN® + MAXIMUM STRENGTH LIDOCAINE With Fast-Acting Lidocaine For Pain Relief* Numbs Away the Pain 24-Hour Infection Protection NUMBING OINTMENT FIRST AID ANTIBIOTIC / PAIN RELIEVING OINTMENT Bacitracin Zinc – Lidocaine – Neomycin Sulfate – Polymyxin B Sulfate NET WT. 1 OZ (28.3 g) Neosporin"
+      ],
+      "set_id": "e450b6a1-a8da-e5db-e053-2995a90a0ef0",
+      "id": "44502ea9-e561-d454-e063-6294a90a4b10",
+      "effective_time": "20251124",
+      "version": "7",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "Neosporin Plus Lidocaine"
+        ],
+        "generic_name": [
+          "BACITRACIN, NEOMYCIN, POLYMYXIN B, LIDOCAINE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0731"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "LIDOCAINE",
+          "BACITRACIN ZINC",
+          "NEOMYCIN SULFATE",
+          "POLYMYXIN B SULFATE"
+        ],
+        "rxcui": [
+          "308498"
+        ],
+        "spl_id": [
+          "44502ea9-e561-d454-e063-6294a90a4b10"
+        ],
+        "spl_set_id": [
+          "e450b6a1-a8da-e5db-e053-2995a90a0ef0"
+        ],
+        "package_ndc": [
+          "69968-0731-1",
+          "69968-0731-2"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547353434"
+        ],
+        "nui": [
+          "N0000175682",
+          "M0000897",
+          "N0000175426",
+          "N0000175976"
+        ],
+        "pharm_class_epc": [
+          "Amide Local Anesthetic [EPC]",
+          "Antiarrhythmic [EPC]"
+        ],
+        "pharm_class_cs": [
+          "Amides [CS]"
+        ],
+        "pharm_class_pe": [
+          "Local Anesthesia [PE]"
+        ],
+        "unii": [
+          "98PI200987",
+          "89Y4M234ES",
+          "057Y626693",
+          "19371312D4"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Neosporin Lip Health Overnight Renewal Therapy Petrolatum LANOLIN PARAFFIN COCOA BUTTER MINERAL OIL VINYLPYRROLIDONE/EICOSENE COPOLYMER ETHYLHEXYL PALMITATE TITANIUM DIOXIDE TRIBEHENIN .ALPHA.-TOCOPHEROL ACETATE SORBITAN ISOSTEARATE SODIUM PYRUVATE VITAMIN A PALMITATE CORN OIL CHOLECALCIFEROL PETROLATUM PETROLATUM PALMITOYL TRIPEPTIDE-1"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredient White petrolatum 77.4%"
+      ],
+      "purpose": [
+        "Purpose Lip protectant"
+      ],
+      "indications_and_usage": [
+        "Uses helps prevent and temporarily protects and helps relieve chapped or cracked lips"
+      ],
+      "warnings": [
+        "Warnings For external use only When using this product do not get into eyes Stop use and ask a doctor if condition worsens symptoms last more than 7 days or clear up and occur again within a few days Do not use on deep or puncture wounds animal bites serious burns Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "when_using": [
+        "When using this product do not get into eyes"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if condition worsens symptoms last more than 7 days or clear up and occur again within a few days"
+      ],
+      "do_not_use": [
+        "Do not use on deep or puncture wounds animal bites serious burns"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "dosage_and_administration": [
+        "Directions apply as needed"
+      ],
+      "storage_and_handling": [
+        "Other information store between 20° to 25° C (68° - 77° F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients lanolin, paraffin, cocoa butter, mineral oil, flavor, VP/eicosene copolymer, ethylhexyl palmitate, titanium dioxide, tribehenin , vitamin E (dl-alpha tocopheryl acetate), sorbitan isostearate, sodium pyruvate, vitamin A palmitate, corn oil, cholecalciferol, palmitoyl oligopeptide"
+      ],
+      "questions": [
+        "Questions? call toll-free 800-223-0182 or 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 7.7 g Jar Blister Pack NEOSPORIN LIP HEALTH ® overnight renewal therapy ® WHITE PETROLATUM LIP PROTECTANT #1 DOCTOR RECOMMENDED BRAND ™ CLINICALLY SHOWN TO: Repair & nourish as you sleep Restore visibly healthier lips in 3 NIGHTS NET WT 0.27 oz (7.7g) Neosporin_1"
+      ],
+      "set_id": "0da54fe1-c99f-4a2d-9ee5-2dc24005096c",
+      "id": "398ce782-cdf0-bafd-e063-6394a90a0c1b",
+      "effective_time": "20250710",
+      "version": "7",
+      "openfda": {
+        "application_number": [
+          "M016"
+        ],
+        "brand_name": [
+          "Neosporin Lip Health Overnight Renewal Therapy"
+        ],
+        "generic_name": [
+          "PETROLATUM"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0208"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "PETROLATUM"
+        ],
+        "rxcui": [
+          "968668"
+        ],
+        "spl_id": [
+          "398ce782-cdf0-bafd-e063-6394a90a0c1b"
+        ],
+        "spl_set_id": [
+          "0da54fe1-c99f-4a2d-9ee5-2dc24005096c"
+        ],
+        "package_ndc": [
+          "69968-0208-1"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547238717"
+        ],
+        "unii": [
+          "4T6H12BN9U"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Neosporin Original Bacitracin Zinc, Neomycin Sulfate, and Polymyxin B Sulfate Neosporin Original Bacitracin Zinc, Neomycin Sulfate, and Polymyxin B Sulfate OLIVE OIL COCOA BUTTER SODIUM PYRUVATE ALPHA-TOCOPHEROL ACETATE NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PETROLATUM BACITRACIN ZINC BACITRACIN LEVANT COTTONSEED OIL Neosporin Original Bacitracin Zinc, Neomycin Sulfate, and Polymyxin B Sulfate BACITRACIN ZINC BACITRACIN OLIVE OIL LEVANT COTTONSEED OIL COCOA BUTTER SODIUM PYRUVATE ALPHA-TOCOPHEROL ACETATE NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PETROLATUM"
+      ],
+      "spl_unclassified_section": [
+        "Neosporin Original Ointment",
+        "Drug Facts",
+        "Distributed by: JOHNSON & JOHNSON CONSUMER INC. Skillman, NJ 08558"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Bacitracin Zinc (400 units) Neomycin Sulfate (3.5 mg) Polymyxin B sulfate (5,000 units) Purpose First aid antibiotic"
+      ],
+      "purpose": [
+        "Purpose First aid antibiotic"
+      ],
+      "indications_and_usage": [
+        "Use first aid to help prevent infection in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "dosage_and_administration": [
+        "Directions clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25°C (68° to 77° F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients Petrolatum, Gossypium Herbaceum (Cotton) Seed Oil, Olea Europaea (Olive) Fruit Oil, Theobroma Cacao (Cocoa) Seed Butter, Sodium Pyruvate, Tocopheryl Acetate"
+      ],
+      "questions": [
+        "Questions? Call Toll Free 800-223-0182 or 215-273-8755"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - Kit Package Label OINTMENT #1 DOCTOR RECOMMENDED BRAND NEOSPORIN® ORIGINAL 24-Hour Infection Protection Effective Germ Kill Formula Every Cut. Every Time. Use with BAND-AID Brand Bandages FIRST AID ANTIBIOTIC OINTMENT Bacitracin Zinc-Neomycin Sulfate-Polymyxin B Sulfate For Home & On-the-Go! NO STING NET WT 2.0 oz (56.7 g) CONTAINS: 1 Tube – NEOSPORIN® Original First Aid Antibiotic Ointment 1 oz (28.3 g) 2 Tubes – NEOSPORIN® Original First Aid Antibiotic Ointment 0.5 oz (14.2 g) each Neosporin_01"
+      ],
+      "set_id": "0ad21575-0e2d-24c2-e063-6394a90a616e",
+      "id": "2ea9d34e-408c-f8d6-e063-6394a90a72a4",
+      "effective_time": "20250221",
+      "version": "3",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "Neosporin Original"
+        ],
+        "generic_name": [
+          "BACITRACIN ZINC, NEOMYCIN SULFATE, AND POLYMYXIN B SULFATE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0843"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "rxcui": [
+          "204602"
+        ],
+        "spl_id": [
+          "2ea9d34e-408c-f8d6-e063-6394a90a72a4"
+        ],
+        "spl_set_id": [
+          "0ad21575-0e2d-24c2-e063-6394a90a616e"
+        ],
+        "package_ndc": [
+          "69968-0843-9",
+          "69968-0056-1",
+          "69968-0056-2"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547944892"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Neosporin Original Bacitracin Zinc, Neomycin Sulfate, and Polymyxin B Sulfate SODIUM PYRUVATE .ALPHA.-TOCOPHEROL ACETATE BACITRACIN ZINC BACITRACIN NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PETROLATUM LEVANT COTTONSEED OIL OLIVE OIL COCOA BUTTER"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc 400 units First aid antibiotic Neomycin Sulfate 3.5 mg First aid antibiotic Polymyxin B sulfate 5,000 units First aid antibiotic"
+      ],
+      "active_ingredient_table": [
+        "<table width=\"65%\"><col width=\"70%\" align=\"left\" valign=\"top\"/><col width=\"30%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc 400 units</td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate 3.5 mg</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B sulfate 5,000 units</td><td>First aid antibiotic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc 400 units First aid antibiotic Neomycin Sulfate 3.5 mg First aid antibiotic Polymyxin B sulfate 5,000 units First aid antibiotic"
+      ],
+      "purpose_table": [
+        "<table width=\"65%\"><col width=\"70%\" align=\"left\" valign=\"top\"/><col width=\"30%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc 400 units</td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate 3.5 mg</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B sulfate 5,000 units</td><td>First aid antibiotic</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Use first aid to help prevent infection in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "dosage_and_administration": [
+        "Directions clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25°C (68° to 77° F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients petrolatum, gossypium herbaceum (cotton) seed oil, olea europaea (olive) fruit oil, theobroma cacao (cocoa) seed butter, sodium pyruvate, tocopheryl acetate"
+      ],
+      "questions": [
+        "Questions? call toll-free 800-223-0182 or 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 0.9 g Packet Carton #1 DOCTOR RECOMMENDED BRAND Effective, Long-Lasting, Infection Protection Triple Antibiotic Protection ORIGINAL OINTMENT NEOSPORIN ® Bacitracin Zinc-Neomycin Sulfate-Polymyxin B Sulfate FIRST AID ANTIBIOTIC OINTMENT Every Cut. Every Time. ® 144 PACKETS 1/32 oz (0.9 g) each NET WT 4.5 oz (130 g) Neosporin_1a Neosporin_1b"
+      ],
+      "set_id": "f07d3bca-4312-46ed-b0c4-f886c01bd095",
+      "id": "21fa7843-fca7-30ab-e063-6294a90ad79e",
+      "effective_time": "20241114",
+      "version": "3",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "Neosporin Original"
+        ],
+        "generic_name": [
+          "BACITRACIN ZINC, NEOMYCIN SULFATE, AND POLYMYXIN B SULFATE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0634"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "BACITRACIN ZINC",
+          "NEOMYCIN SULFATE",
+          "POLYMYXIN B SULFATE"
+        ],
+        "rxcui": [
+          "204602"
+        ],
+        "spl_id": [
+          "21fa7843-fca7-30ab-e063-6294a90ad79e"
+        ],
+        "spl_set_id": [
+          "f07d3bca-4312-46ed-b0c4-f886c01bd095"
+        ],
+        "package_ndc": [
+          "69968-0634-1",
+          "69968-0634-9"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0369968063497"
+        ],
+        "unii": [
+          "89Y4M234ES",
+          "057Y626693",
+          "19371312D4"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Neosporin Plus Pain Relief First Aid Antibiotic/Pain Relieving Neomycin Sulfate, Polymyxin B Sulfate, and Pramoxine Hydrochloride METHYLPARABEN MINERAL OIL PROPYLENE GLYCOL WATER PETROLATUM SODIUM HYDROXIDE SULFURIC ACID NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PRAMOXINE HYDROCHLORIDE PRAMOXINE"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Purpose Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "active_ingredient_table": [
+        "<table width=\"65%\"><col width=\"60%\" align=\"left\" valign=\"top\"/><col width=\"40%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units)</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients (in each gram) Purpose Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "purpose_table": [
+        "<table width=\"65%\"><col width=\"60%\" align=\"left\" valign=\"top\"/><col width=\"40%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units)</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Uses first aid to help prevent infection and for the temporary relief of pain or discomfort in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "dosage_and_administration": [
+        "Directions adults and children 2 years of age and older: clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage children under 2 years of age: ask a doctor"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25°C (68° to 77°F) product may settle"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients Water, Emulsifying Wax, Mineral Oil, Petrolatum, Propylene Glycol, Methylparaben, Sulfuric acid, Sodium Hydroxide"
+      ],
+      "questions": [
+        "Questions? call 800-223-0182 or 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 28.3 g Tube Carton #1 DOCTOR RECOMMENDED BRAND NEOSPORIN ® + PAIN RELIEF Maximum Strength Pain Relief Soothing Infection Protection Fast–Absorbing Cream NO STING CREAM FIRST AID ANTIBIOTIC/PAIN RELIEVING CREAM Neomycin Sulfate-Polymyxin B Sulfate-Pramoxine HCl NET WT. 1 OZ (28.3 g) Neosporin"
+      ],
+      "set_id": "23222e54-d793-4d79-980e-550e32a95742",
+      "id": "223ce228-cc0e-5108-e063-6294a90a4aea",
+      "effective_time": "20241113",
+      "version": "7",
+      "openfda": {
+        "application_number": [
+          "M017"
+        ],
+        "brand_name": [
+          "Neosporin Plus Pain Relief First Aid Antibiotic/Pain Relieving"
+        ],
+        "generic_name": [
+          "NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0055"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "NEOMYCIN SULFATE",
+          "POLYMYXIN B SULFATE",
+          "PRAMOXINE HYDROCHLORIDE"
+        ],
+        "rxcui": [
+          "1359360"
+        ],
+        "spl_id": [
+          "223ce228-cc0e-5108-e063-6294a90a4aea"
+        ],
+        "spl_set_id": [
+          "23222e54-d793-4d79-980e-550e32a95742"
+        ],
+        "package_ndc": [
+          "69968-0055-2",
+          "69968-0055-1"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547237796"
+        ],
+        "unii": [
+          "057Y626693",
+          "19371312D4",
+          "88AYB867L5"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Neosporin Plus Pain Relief Bacitracin Zinc, Neomycin Sulfate, Polymyxin B Sulfate, and Pramoxine Hydrochloride PETROLATUM BACITRACIN ZINC BACITRACIN NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PRAMOXINE HYDROCHLORIDE PRAMOXINE"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (500 units) First aid antibiotic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "active_ingredient_table": [
+        "<table width=\"80%\"><col width=\"60%\" align=\"left\" valign=\"top\"/><col width=\"40%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc (500 units) </td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate (3.5 mg) </td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units) </td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (500 units) First aid antibiotic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "purpose_table": [
+        "<table width=\"80%\"><col width=\"60%\" align=\"left\" valign=\"top\"/><col width=\"40%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc (500 units) </td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate (3.5 mg) </td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units) </td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Uses first aid to help prevent infection and for the temporary relief of pain in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "dosage_and_administration": [
+        "Directions adults and children 2 years of age and older: clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage children under 2 years of age: ask a doctor"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25°C (68° to 77°F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredient Petrolatum"
+      ],
+      "questions": [
+        "Questions? call 800-223-0182 or 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 28.3 g Tube Carton #1 DOCTOR RECOMMENDED BRAND NEOSPORIN ® + PAIN RELIEF Maximum Strength Pain Relief 24-Hour Infection Protection Soothes Cuts, Scrapes and Burns NO STING OINTMENT FIRST AID ANTIBIOTIC/PAIN RELIEVING OINTMENT Bacitracin Zinc-Neomycin Sulfate-Polymyxin B Sulfate- Pramoxine HCl NET WT 1 oz (28.3 g) Neosporin"
+      ],
+      "set_id": "32302dcd-f3f1-408b-ae5f-e7d8b666f68f",
+      "id": "223d1366-063e-652f-e063-6394a90a66bc",
+      "effective_time": "20241113",
+      "version": "8",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "Neosporin Plus Pain Relief"
+        ],
+        "generic_name": [
+          "BACITRACIN ZINC, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0057"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "BACITRACIN ZINC",
+          "NEOMYCIN SULFATE",
+          "POLYMYXIN B SULFATE",
+          "PRAMOXINE HYDROCHLORIDE"
+        ],
+        "rxcui": [
+          "1359350"
+        ],
+        "spl_id": [
+          "223d1366-063e-652f-e063-6394a90a66bc"
+        ],
+        "spl_set_id": [
+          "32302dcd-f3f1-408b-ae5f-e7d8b666f68f"
+        ],
+        "package_ndc": [
+          "69968-0057-2",
+          "69968-0057-1"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300810746885"
+        ],
+        "unii": [
+          "89Y4M234ES",
+          "057Y626693",
+          "19371312D4",
+          "88AYB867L5"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "NEOSPORIN Plus BURN RELIEF Bacitracin Zinc, Neomycin Sulfate, Polymyxin B Sulfate, and Pramoxine Hydrochloride PETROLATUM BACITRACIN ZINC BACITRACIN NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PRAMOXINE HYDROCHLORIDE PRAMOXINE"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (500 units) First aid antibiotic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "active_ingredient_table": [
+        "<table width=\"60%\"><col width=\"60%\" align=\"left\" valign=\"top\"/><col width=\"40%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc (500 units)</td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units)</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (500 units) First aid antibiotic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "purpose_table": [
+        "<table width=\"60%\"><col width=\"60%\" align=\"left\" valign=\"top\"/><col width=\"40%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc (500 units)</td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units)</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Uses first aid to help prevent infection and for the temporary relief of pain in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "dosage_and_administration": [
+        "Directions adults and children 2 years of age and older: clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage children under 2 years of age: ask a doctor"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25°C (68° to 77°F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients Petrolatum"
+      ],
+      "questions": [
+        "Questions? call 800-223-0182 or outside the US 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 14.2 g Tube Carton #1 DOCTOR RECOMMENDED BRAND NEOSPORIN ® + BURN RELIEF Maximum Strength Pain Relief to Soothe Minor Burns 24-Hour Infection Protection Triple Antibiotic Formula NO STING OINTMENT FIRST AID ANTIBIOTIC/ PAIN RELIEVING OINTMENT Bacitracin Zinc-Neomycin Sulfate-Polymyxin B Sulfate- Pramoxine HCl NET WT. 0.5 OZ (14.2 g) Neosporin"
+      ],
+      "set_id": "3caa7fd1-bd66-427e-a6c0-1b137b205089",
+      "id": "227889ba-a5e0-4b7c-e063-6294a90a73f6",
+      "effective_time": "20241113",
+      "version": "5",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "NEOSPORIN Plus BURN RELIEF"
+        ],
+        "generic_name": [
+          "BACITRACIN ZINC, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0518"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "BACITRACIN ZINC",
+          "NEOMYCIN SULFATE",
+          "POLYMYXIN B SULFATE",
+          "PRAMOXINE HYDROCHLORIDE"
+        ],
+        "rxcui": [
+          "1359350"
+        ],
+        "spl_id": [
+          "227889ba-a5e0-4b7c-e063-6294a90a73f6"
+        ],
+        "spl_set_id": [
+          "3caa7fd1-bd66-427e-a6c0-1b137b205089"
+        ],
+        "package_ndc": [
+          "69968-0518-1"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547238366"
+        ],
+        "unii": [
+          "89Y4M234ES",
+          "057Y626693",
+          "19371312D4",
+          "88AYB867L5"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Neosporin Pain Itch Scar Bacitracin Zinc, Neomycin Sulfate, Polymyxin B Sulfate, and Pramoxine Hydrochloride LEVANT COTTONSEED OIL OLIVE OIL COCOA BUTTER .ALPHA.-TOCOPHEROL ACETATE PETROLATUM SODIUM PYRUVATE BACITRACIN ZINC BACITRACIN NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PRAMOXINE HYDROCHLORIDE PRAMOXINE"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Purpose Bacitracin 500 units First aid antibiotic Neomycin 3.5 mg First aid antibiotic Polymyxin B 10,000 units First aid antibiotic Pramoxine HCl 10 mg External analgesic"
+      ],
+      "active_ingredient_table": [
+        "<table width=\"75%\"><col width=\"60%\" align=\"left\" valign=\"top\"/><col width=\"40%\" align=\"right\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin 500 units</td><td>First aid antibiotic</td></tr><tr><td>Neomycin 3.5 mg</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B 10,000 units</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl 10 mg</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients (in each gram) Purpose Bacitracin 500 units First aid antibiotic Neomycin 3.5 mg First aid antibiotic Polymyxin B 10,000 units First aid antibiotic Pramoxine HCl 10 mg External analgesic"
+      ],
+      "purpose_table": [
+        "<table width=\"75%\"><col width=\"60%\" align=\"left\" valign=\"top\"/><col width=\"40%\" align=\"right\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin 500 units</td><td>First aid antibiotic</td></tr><tr><td>Neomycin 3.5 mg</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B 10,000 units</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl 10 mg</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Uses first aid to help prevent infection and for temporary relief of pain or discomfort in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "dosage_and_administration": [
+        "Directions adults and children 2 years of age and older: clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage children under 2 years of age: ask a doctor"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25°C (68° to 77°F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients Petrolatum, Gossypium Herbaceum (Cotton) Seed Oil, Olea Europaea (Olive) Fruit Oil, Theobroma Cacao (Cocoa) Seed Butter, Tocopheryl Acetate, Sodium Pyruvate"
+      ],
+      "questions": [
+        "Questions? call toll-free 800-223-0182 or 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 28.3 g Tube Carton #1 DOCTOR RECOMMENDED BRAND NEOSPORIN ® + PAIN + ITCH + SCAR Maximum Strength: Infection Protection, Pain and Itch Relief 24-Hour Infection Protection Minimizes the Appearance of Scars NO STING OINTMENT FIRST AID ANTIBIOTIC/PAIN RELIEVING OINTMENT Bacitracin Zinc - Neomycin Sulfate - Polymyxin B Sulfate – Pramoxine HCl NET WT 1.0 OZ (28.3 g) Neosporin"
+      ],
+      "set_id": "55392c48-b5d8-44cd-8c10-6d8668349848",
+      "id": "21702506-042e-a902-e063-6294a90acaf9",
+      "effective_time": "20241113",
+      "version": "9",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "Neosporin Pain Itch Scar"
+        ],
+        "generic_name": [
+          "BACITRACIN ZINC, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0093"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "BACITRACIN ZINC",
+          "NEOMYCIN SULFATE",
+          "POLYMYXIN B SULFATE",
+          "PRAMOXINE HYDROCHLORIDE"
+        ],
+        "rxcui": [
+          "1359350"
+        ],
+        "spl_id": [
+          "21702506-042e-a902-e063-6294a90acaf9"
+        ],
+        "spl_set_id": [
+          "55392c48-b5d8-44cd-8c10-6d8668349848"
+        ],
+        "package_ndc": [
+          "69968-0093-1",
+          "69968-0093-2"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547238090"
+        ],
+        "unii": [
+          "89Y4M234ES",
+          "057Y626693",
+          "19371312D4",
+          "88AYB867L5"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Neosporin Kids Plus Pain Relief Neomycin Sulfate, Polymyxin B Sulfate, and PRAMOXINE HYDROCHLORIDE WATER MINERAL OIL PETROLATUM PROPYLENE GLYCOL METHYLPARABEN SULFURIC ACID SODIUM HYDROXIDE NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B PRAMOXINE HYDROCHLORIDE PRAMOXINE"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Purpose Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "active_ingredient_table": [
+        "<table width=\"75%\"><col width=\"75%\" align=\"left\" valign=\"top\"/><col width=\"25%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units)</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients (in each gram) Purpose Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B Sulfate (10,000 units) First aid antibiotic Pramoxine HCl (10 mg) External analgesic"
+      ],
+      "purpose_table": [
+        "<table width=\"75%\"><col width=\"75%\" align=\"left\" valign=\"top\"/><col width=\"25%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate (10,000 units)</td><td>First aid antibiotic</td></tr><tr><td>Pramoxine HCl (10 mg)</td><td>External analgesic</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Uses first aid to help prevent infection and for the temporary relief of pain or discomfort in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse symptoms persist for more than 1 week, or clear up and occur again within a few days rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Centre right away."
+      ],
+      "dosage_and_administration": [
+        "Directions adults and children 2 years of age and older: clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage children under 2 years of age: ask a doctor"
+      ],
+      "storage_and_handling": [
+        "Other information Store at 20° to 25°C (68° to 77°F) Product may settle"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients Water, Emulsifying Wax, Mineral Oil, Petrolatum, Propylene Glycol, Methylparaben, Sulfuric acid, Sodium Hydroxide"
+      ],
+      "questions": [
+        "Questions? Call 800-223-0182 or Outside the US 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 14.2 g Tube Carton #1 DOCTOR RECOMMENDED BRAND NEOSPORIN ® for kids ages 2+ + PAIN RELIEF Maximum Strength Pain Relief and Infection Protection Soothes Cuts, Scrapes, and Burns NO STING CREAM FIRST AID ANTIBIOTIC/PAIN RELEIVING CREAM Neomycin Sulfate-Polymyxin B Sulfate-Pramoxine HCl NET WT 0.5 OZ (14.2 g) Neosporin"
+      ],
+      "set_id": "6752f0a0-2432-4d8b-8198-74ae96a68963",
+      "id": "223acc88-c8b9-6df2-e063-6394a90a99b1",
+      "effective_time": "20241113",
+      "version": "5",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "Neosporin Kids Plus Pain Relief"
+        ],
+        "generic_name": [
+          "NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0054"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "NEOMYCIN SULFATE",
+          "POLYMYXIN B SULFATE",
+          "PRAMOXINE HYDROCHLORIDE"
+        ],
+        "rxcui": [
+          "1359360"
+        ],
+        "spl_id": [
+          "223acc88-c8b9-6df2-e063-6394a90a99b1"
+        ],
+        "spl_set_id": [
+          "6752f0a0-2432-4d8b-8198-74ae96a68963"
+        ],
+        "package_ndc": [
+          "69968-0054-1"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547407403"
+        ],
+        "unii": [
+          "057Y626693",
+          "19371312D4",
+          "88AYB867L5"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Simply Neosporin First Aid Antibiotic Bacitracin Zinc and Polymyxin B Sulfate PETROLATUM BACITRACIN ZINC BACITRACIN POLYMYXIN B SULFATE POLYMYXIN B"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredient (in each gram) Purpose Bacitracin Zinc 500 units First aid antibiotic Polymyxin B Sulfate 10,000 units First aid antibiotic"
+      ],
+      "active_ingredient_table": [
+        "<table width=\"55%\"><col width=\"80%\" align=\"left\" valign=\"top\"/><col width=\"20%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredient (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc 500 units</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate 10,000 units</td><td>First aid antibiotic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredient (in each gram) Purpose Bacitracin Zinc 500 units First aid antibiotic Polymyxin B Sulfate 10,000 units First aid antibiotic"
+      ],
+      "purpose_table": [
+        "<table width=\"55%\"><col width=\"80%\" align=\"left\" valign=\"top\"/><col width=\"20%\" align=\"left\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredient (in each gram)</content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc 500 units</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B Sulfate 10,000 units</td><td>First aid antibiotic</td></tr></tbody></table>"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "indications_and_usage": [
+        "Uses first aid to help prevent infection in minor: cuts scrapes burns"
+      ],
+      "dosage_and_administration": [
+        "Directions clean the affected area apply a small amount of this product (an amount equals to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25° C (68° - 77° F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients Petrolatum"
+      ],
+      "questions": [
+        "Questions? Call 800-223-0182 or 215-273-8755 (collect)"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 14.2 g Tube Carton #1 DOCTOR RECOMMENDED BRAND SIMPLY NEOSPORIN™ MADE WITH ONLY 3 INGREDIENTS Strong Infection Protection No Sting Formula free from Parabens free from Preservatives free from Neomycin OINTMENT FIRST AID ANTIBIOTIC OINTMENT Bacitracin Zinc - Polymyxin B Sulfate NET WT. 0.5 OZ (14.2 g) Neosporin-1"
+      ],
+      "set_id": "68bfecea-095f-4d3f-b077-d86e1b9f1faa",
+      "id": "26c98f09-2db4-88dc-e063-6294a90a8c9f",
+      "effective_time": "20241113",
+      "version": "5",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "Simply Neosporin First Aid Antibiotic"
+        ],
+        "generic_name": [
+          "BACITRACIN ZINC AND POLYMYXIN B SULFATE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0612"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "BACITRACIN ZINC",
+          "POLYMYXIN B SULFATE"
+        ],
+        "rxcui": [
+          "308512"
+        ],
+        "spl_id": [
+          "26c98f09-2db4-88dc-e063-6294a90a8c9f"
+        ],
+        "spl_set_id": [
+          "68bfecea-095f-4d3f-b077-d86e1b9f1faa"
+        ],
+        "package_ndc": [
+          "69968-0612-1"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547238502"
+        ],
+        "unii": [
+          "89Y4M234ES",
+          "19371312D4"
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Neosporin Original Bacitracin Zinc, Neomycin Sulfate, and Polymyxin B Sulfate LEVANT COTTONSEED OIL OLIVE OIL COCOA BUTTER SODIUM PYRUVATE .ALPHA.-TOCOPHEROL ACETATE PETROLATUM BACITRACIN ZINC BACITRACIN NEOMYCIN SULFATE NEOMYCIN POLYMYXIN B SULFATE POLYMYXIN B"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (400 units) First aid antibiotic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B sulfate (5,000 units) First aid antibiotic"
+      ],
+      "active_ingredient_table": [
+        "<table width=\"75%\"><col width=\"70%\" align=\"left\" valign=\"top\"/><col width=\"30%\" align=\"right\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram) </content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc (400 units)</td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B sulfate (5,000 units)</td><td>First aid antibiotic</td></tr></tbody></table>"
+      ],
+      "purpose": [
+        "Active ingredients (in each gram) Purpose Bacitracin Zinc (400 units) First aid antibiotic Neomycin Sulfate (3.5 mg) First aid antibiotic Polymyxin B sulfate (5,000 units) First aid antibiotic"
+      ],
+      "purpose_table": [
+        "<table width=\"75%\"><col width=\"70%\" align=\"left\" valign=\"top\"/><col width=\"30%\" align=\"right\" valign=\"top\"/><thead><tr><th><content styleCode=\"italics\">Active ingredients (in each gram) </content></th><th><content styleCode=\"italics\">Purpose</content></th></tr></thead><tbody><tr><td>Bacitracin Zinc (400 units)</td><td>First aid antibiotic</td></tr><tr><td>Neomycin Sulfate (3.5 mg)</td><td>First aid antibiotic</td></tr><tr><td>Polymyxin B sulfate (5,000 units)</td><td>First aid antibiotic</td></tr></tbody></table>"
+      ],
+      "indications_and_usage": [
+        "Use first aid to help prevent infection in minor: cuts scrapes burns"
+      ],
+      "warnings": [
+        "Warnings For external use only. Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body Ask a doctor before use if you have deep or puncture wounds animal bites serious burns Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse rash or other allergic reaction develops Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are allergic to any of the ingredients in the eyes over large areas of the body"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have deep or puncture wounds animal bites serious burns"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if you need to use longer than 1 week condition persists or gets worse rash or other allergic reaction develops"
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "dosage_and_administration": [
+        "Directions clean the affected area apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily may be covered with a sterile bandage"
+      ],
+      "storage_and_handling": [
+        "Other information store at 20° to 25°C (68° to 77° F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients Petrolatum, Gossypium Herbaceum (Cotton) Seed Oil, Olea Europaea (olive) Fruit Oil, Theobroma Cacao (Cocoa) Seed Butter, Sodium Pyruvate, Tocopheryl Acetate"
+      ],
+      "questions": [
+        "Questions? Call Toll Free 800-223-0182 or 215-273-8755"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 28.3 g Tube Carton #1 DOCTOR RECOMMENDED BRAND NEOSPORIN ® ORIGINAL Triple Antibiotic Ointment 24-Hour Infection Protection Effective Germ Kill Formula NO STING OINTMENT FIRST AID ANTIBIOTIC OINTMENT Bacitracin Zinc-Neomycin Sulfate-Polymyxin B Sulfate NET WT 1 OZ (28.3 g) Neosporin"
+      ],
+      "set_id": "a3e6fe2e-1b74-4f22-9c7c-a00057439690",
+      "id": "223d1366-063d-652f-e063-6394a90a66bc",
+      "effective_time": "20241113",
+      "version": "6",
+      "openfda": {
+        "application_number": [
+          "M004"
+        ],
+        "brand_name": [
+          "Neosporin Original"
+        ],
+        "generic_name": [
+          "BACITRACIN ZINC, NEOMYCIN SULFATE, AND POLYMYXIN B SULFATE"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0056"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "BACITRACIN ZINC",
+          "NEOMYCIN SULFATE",
+          "POLYMYXIN B SULFATE"
+        ],
+        "rxcui": [
+          "204602"
+        ],
+        "spl_id": [
+          "223d1366-063d-652f-e063-6394a90a66bc"
+        ],
+        "spl_set_id": [
+          "a3e6fe2e-1b74-4f22-9c7c-a00057439690"
+        ],
+        "package_ndc": [
+          "69968-0056-2",
+          "69968-0056-1"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300810730877"
+        ],
+        "unii": [
+          "89Y4M234ES",
+          "057Y626693",
+          "19371312D4"
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

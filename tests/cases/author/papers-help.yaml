@@ -1,0 +1,41 @@
+{
+  "feature": "author-papers",
+  "live_check": "synthetic control",
+  "steps": [
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "id",
+            "section",
+            "--full",
+            "--limit",
+            "--offset",
+            "--pool"
+          ]
+        },
+        "/result/commands/0/command": [
+          "author",
+          "papers"
+        ],
+        "/result/commands/0/description": "List an author's research papers. Sources: orcid, semantic-scholar.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.\nFields: abstract_text, authors, citation_count, doi, external_ids, fields_of_study, header, influential_citation_count, is_open_access, open_access_pdf, paper_id, pmcid, pmid, publication_date, publication_types, reference_count, title, venue, year. Choose some with --fields a,b or a dotted path a.b (typed: fields list); always kept: header, paper_id.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/sections/*/word": [
+          "details"
+        ],
+        "/status": "complete"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 2193,
+      "run": [
+        "help",
+        "author",
+        "papers"
+      ]
+    }
+  ],
+  "story": "Paper help exposes exact provider paging",
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

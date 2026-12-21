@@ -1,0 +1,16 @@
+feature: drug-label
+story: A printed label section selects the current label route when no section is named.
+live_check: Synthetic.
+replay: drug/label-find
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, 11111111-1111-1111-1111-111111111111, --source, openfda-label, --label-section, "14"]
+    expect: &match
+      /status: complete
+      /result/label/data/heading: clinical_studies
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: [11111111-1111-1111-1111-111111111111], source: openfda-label, label_section: ["14"]}
+    expect: *match

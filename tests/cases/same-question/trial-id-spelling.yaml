@@ -1,0 +1,76 @@
+{
+  "feature": "id-spellings",
+  "story": "A trial ID typed in lower case or with surrounding spaces names the same ClinicalTrials.gov record, on the command line and through MCP.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54967); HGNC rows trimmed to the genes the case names. Before the fix, the sweep in pm job j54943 got the card for NCT04303780 but a refusal for nct04303780 and \" NCT04303780 \", also through MCP and search trial --id.",
+  "replay": "same-question/trial-id-spelling",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT04303780"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/id/id": "NCT04303780"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "trial",
+        "nct04303780"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/id/id": "NCT04303780"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "trial",
+        " NCT04303780 "
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/id/id": "NCT04303780"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--id",
+        "nct04303780",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/0/nct_id": "NCT04303780"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "trial",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "nct04303780"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/id/id": "NCT04303780"
+      }
+    }
+  ]
+}

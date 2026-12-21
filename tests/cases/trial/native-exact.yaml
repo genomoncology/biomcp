@@ -1,0 +1,26 @@
+{
+  "feature": "trial-search",
+  "live_check": "public",
+  "story": "The existing exact Snyder-Robinson condition returns the retained native zero result without broadening its words.",
+  "verified": "ClinicalTrials.gov public US government registry replies recorded live with --record on 2026-12-08 (1416), when the exact search began to cover the condition's other letter cases: the broad condition read, the exact search over the typed condition and its letter cases with native totalCount 0 and studies[], and the registry version. The 2026-10-30 capture (original body SHA256 b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8) also returned totalCount 0.",
+  "replay": "trial/native-exact",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "Snyder-Robinson syndrome",
+        "--exact-condition",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/query/exact_condition": true,
+        "/page/total": 0,
+        "/sources/0/source": "ctgov",
+        "/sources/0/state": "ok"
+      }
+    }
+  ]
+}

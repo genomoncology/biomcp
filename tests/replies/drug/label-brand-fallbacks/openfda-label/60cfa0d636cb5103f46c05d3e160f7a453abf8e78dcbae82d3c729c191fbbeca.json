@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=21f1bf77-4338-4b75-b513-80a0d98a722a",
+  "exchanges": [
+    {
+      "fetched": 1796742710,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 108,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 1,
+              "published_date": "Dec 15, 2025",
+              "title": "LAMISIL AT (TERBINAFINE HYDROCHLORIDE) SPRAY [KARO HEALTHCARE INC.]",
+              "setid": "21f1bf77-4338-4b75-b513-80a0d98a722a"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 07, 2026 11:07:36PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=21f1bf77-4338-4b75-b513-80a0d98a722a",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

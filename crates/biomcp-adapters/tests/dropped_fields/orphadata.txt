@@ -1,0 +1,6 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/JDBOR/@dbserver
+/JDBOR/DisorderList/@count
+/JDBOR/DisorderList/Disorder/@id
+/JDBOR/DisorderList/Disorder/DisorderType/Name/@lang
+/JDBOR/DisorderList/Disorder/Name/@lang

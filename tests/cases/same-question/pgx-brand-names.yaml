@@ -1,0 +1,108 @@
+{
+  "feature": "cpic-pgx",
+  "story": "A brand finds the same CPIC pairs as the generic: Plavix gives clopidogrel's two pairs, and Coumadin and Jantoven give warfarin's seven. get drug already opens one record for each of these names; pgx search takes its names from that record. The ClinPGx route is checked live by the same-question sweep, since ClinPGx replies may not be stored.",
+  "live_check": "public",
+  "verified": "Replies recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record (pm job j57807; re-recorded in pm job j57939 after names were HTML-decoded). On main (0fe3f7f80, pm job j57663) the generics gave these totals while Plavix, Coumadin and Jantoven gave a complete zero on CPIC and Plavix, Coumadin and paracetamol gave absent on ClinPGx; the case failed at step 2 there (pm job j57680).",
+  "replay": "same-question/pgx-brand-names",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "clopidogrel",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 2,
+        "/result/items/*/pairid/id": [
+          110091,
+          110318
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "Plavix",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 2,
+        "/result/items/*/pairid/id": [
+          110091,
+          110318
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "warfarin",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 7,
+        "/result/items/*/pairid/id": [
+          110148,
+          110149,
+          110150,
+          110551,
+          110552
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "Coumadin",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 7,
+        "/result/items/*/pairid/id": [
+          110148,
+          110149,
+          110150,
+          110551,
+          110552
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "Jantoven",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 7,
+        "/result/items/*/pairid/id": [
+          110148,
+          110149,
+          110150,
+          110551,
+          110552
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+---
+title: WikiPathways (wikipathways)
+description: "How BioMCP 1.0.0 uses WikiPathways: what it reads, an example, the
+  key, the use group, terms and limits."
+goal: Find what BioMCP reads from WikiPathways, which commands reach it, its
+  key, its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: wikipathways
+kind: reference
+verified: 2026-12-04
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP searches WikiPathways and reads pathway members from a local [bundle](/concepts/glossary/#bundle). A [bundle](/local-data/) is a local copy of the source that `biomcp sync wikipathways` downloads. Replies and `--disable-sources` use the name `wikipathways`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `wikipathways` |
+| Use group | `open` |
+| Terms | CC0 1.0 waiver |
+| Terms page | [https://www.wikipathways.org/help.html](https://www.wikipathways.org/help.html) |
+| Key | None. |
+| Local bundle | [`biomcp sync wikipathways`](/reference/commands/sync/#arguments) |
+
+## Example
+
+<Example id="src-wikipathways" />
+
+## Commands
+
+Pick this source with `--source wikipathways` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp search pathway`](/reference/commands/search-pathway/) | Finds human pathways in Reactome, the default, or WikiPathways. |
+
+These commands can read WikiPathways through their own options or sections. They do not take `--source wikipathways`:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp get pathway`](/reference/commands/get-pathway/) | Reads one Reactome or WikiPathways pathway, and optionally its summary, genes or events. |
+| [`biomcp pathway genes`](/reference/commands/pathway-genes/) | Lists the genes and gene products of one pathway. |
+
+## Limits
+
+BioMCP reads a local copy, current as of your last `biomcp sync wikipathways`.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources wikipathways`, or add `"wikipathways"` to `disable_sources` in `config.json`. The group `open` also excludes sources and fields in that [category](/concepts/glossary/#category). See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for WikiPathways is [Look up genes, proteins and pathways](/genes-and-proteins/). [Data sources](/sources/) lists every source.

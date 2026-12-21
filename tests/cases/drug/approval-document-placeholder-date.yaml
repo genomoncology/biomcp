@@ -1,0 +1,9 @@
+feature: drug-approvals
+live_check: recorded public FDA responses
+story: FDA dates two documents on NDA022363 1900-01-01. The reply keeps the source's value and warns that a document date can be a placeholder.
+replay: drug/label-history-never
+steps:
+  - run: [get, drug, NDA022363, approvals, --source, drugsfda, --section-limit, "1", --section-offset, "14"]
+    mcp: [get, drug, NDA022363, approvals, --source, drugsfda, --section-limit, "1", --section-offset, "14"]
+    expect:
+      /sources/0/notices/*/message: {includes: "event.dates has the date of the submission's status, such as its approval. Dates in application_docs belong to the documents. They can differ from it or be placeholders, so do not read one as the approval date."}

@@ -1,0 +1,69 @@
+---
+title: Write config.json
+description: Set BioMCP 1.0's config.json for output format, disabled sources, a company proxy, a CA bundle and HTTP allowed hosts, and recognize the error a misspelled setting causes.
+goal: The reader writes a valid config.json, configures a company proxy and certificate bundle, and fixes a file BioMCP rejects.
+reader: A BioMCP user on a company network, a commercial user turning sources off, or anyone setting a default format
+kind: how-to
+verified: 2026-12-08
+---
+import Example from '../../../../components/Example.astro';
+
+The [configuration settings reference](/reference/settings/) lists every accepted property. [Keys and configuration](/getting-started/api-keys/) explains how BioMCP locates the file and how to store keys.
+
+## Settings
+
+Write HTTP allowed hosts inside the `http` object:
+
+```json
+{
+  "http": {"allowed_hosts": ["biomcp.example.org"]}
+}
+```
+
+A commercial user's configuration, for example:
+
+```json
+{
+  "format": "md",
+  "disable_sources": ["noncommercial", "licensed"]
+}
+```
+
+## Company networks
+
+Without `proxy`, BioMCP reads proxy settings from the environment and prefers lowercase names when both forms are set. `NO_PROXY` and `no_proxy` accept hostnames, IPv4 and IPv6 addresses, IP ranges in CIDR notation, `.domain`, `*.domain`, optional ports and `*`. BioMCP refuses publisher PDF downloads when a proxy applies. A network that inspects TLS needs its root certificate in `ca_bundle`:
+
+```json
+{
+  "proxy": "http://proxy.example.com:3128",
+  "ca_bundle": "/etc/ssl/certs/company-root.pem"
+}
+```
+
+`biomcp help network proxy` and `biomcp help network ca_bundle` print the same rules.
+
+## Slow a source down
+
+Operators who share a source's limit, or who were asked to send fewer requests, can lower a source's request rate and the number of requests BioMCP sends to it at once, in `source_pacing` or for one command with `--source-pacing`. Keys are the source's pacing bucket, such as `ncbi-eutils` for PubMed and the other NCBI services. Each value can only lower the registered limits, never raise them; the [settings reference](/reference/settings/#source-pacing) lists the fields:
+
+<Example id="source-pacing" />
+
+## Give a slow source more time
+
+Each source has its own time limit for a request. When a source runs out of time, its outcome says `deadline-exceeded`, names the limit in seconds and names the setting that raises it. Set `source_timeout_seconds` to a limit in whole seconds by source name, or use `all` for every source without its own entry. A limit longer than `command_timeout_seconds` also lengthens the command's budget to match. A hosted server keeps its own deadline for each call.
+
+```json
+{"source_timeout_seconds": {"europepmc": 40, "reactome": 20}}
+```
+
+## Check the file
+
+BioMCP rejects a file with an unknown or misspelled setting. Commands that load that file stop with `local.failure` and exit code 5:
+
+<Example id="config-typo" />
+
+Check the setting named in the error against the [settings reference](/reference/settings/), then run the command again. [Fix local.failure errors](/troubleshooting/local-failure/) lists the other causes of this error.
+
+## Next
+
+Download local bundles and work offline in [local data](/local-data/).

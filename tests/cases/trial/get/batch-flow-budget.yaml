@@ -1,0 +1,203 @@
+{
+  "feature": "trial-get",
+  "story": "A seven-trial flow batch fits in one 40 KiB CLI reply while MCP keeps the 16 KiB budget under 18 KiB and continues remaining trials in caller order; batch section cards keep sponsor, enrollment and dates while trimming prose, and single-trial calls keep their full card.",
+  "live_check": "synthetic seven-trial participant flow replies",
+  "replay": "trial/get/synthetic-batch-flow",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT04184622",
+        "NCT04657003",
+        "NCT04657016",
+        "NCT04660643",
+        "NCT05412004",
+        "NCT05556512",
+        "NCT05822830",
+        "flow"
+      ],
+      "starts_within": {
+        "/page/returned": 400,
+        "/page/total": 400
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/offset": 0,
+        "/page/returned": 7,
+        "/page/total": 7,
+        "/page": {
+          "omits": [
+            "truncated"
+          ]
+        },
+        "/result/items": {
+          "count": 7
+        },
+        "/result/items/*/input": [
+          "NCT04184622",
+          "NCT04657003",
+          "NCT04657016",
+          "NCT04660643",
+          "NCT05412004",
+          "NCT05556512",
+          "NCT05822830"
+        ],
+        "/result/items/0/card/id/id": "NCT04184622",
+        "/result/items/0/card/title": "Synthetic Study 1 (SYN-FLOW-1)",
+        "/result/items/0/card/acronym": "SYN-FLOW-1",
+        "/result/items/0/card/status": "COMPLETED",
+        "/result/items/0/card/phases": [
+          "PHASE3"
+        ],
+        "/result/items/0/card/sponsor": "Synthetic Clinical Research Sponsor Inc.",
+        "/result/items/0/card/enrollment/count": 2520,
+        "/result/items/0/card/start/date": "2020-01-15",
+        "/result/items/0/card/primary_completion/date": "2022-04-01",
+        "/result/items/0/card/completion/date": "2022-05-15",
+        "/result/items/0/card/results_first_posted": "2023-01-10",
+        "/result/items/0/card/updated": "2024-06-01",
+        "/result/items/0/card": {
+          "omits": [
+            "brief_summary",
+            "official_title",
+            "conditions",
+            "interventions",
+            "secondary_ids"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "trial",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": [
+              "NCT04184622",
+              "NCT04657003",
+              "NCT04657016",
+              "NCT04660643",
+              "NCT05412004",
+              "NCT05556512",
+              "NCT05822830"
+            ],
+            "section": [
+              "flow"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/offset": 0,
+        "/page/returned": 3,
+        "/page/total": 7,
+        "/page/truncated": true,
+        "/result/items": {
+          "count": 3
+        },
+        "/result/items/*/input": [
+          "NCT04184622",
+          "NCT04657003",
+          "NCT04657016"
+        ],
+        "/result/items/0/card/id/id": "NCT04184622",
+        "/result/items/0/card/title": "Synthetic Study 1 (SYN-FLOW-1)",
+        "/result/items/0/card/acronym": "SYN-FLOW-1",
+        "/result/items/0/card/status": "COMPLETED",
+        "/result/items/0/card/phases": [
+          "PHASE3"
+        ],
+        "/result/items/0/card/sponsor": "Synthetic Clinical Research Sponsor Inc.",
+        "/result/items/0/card/enrollment/count": 2520,
+        "/result/items/0/card/start/date": "2020-01-15",
+        "/result/items/0/card/primary_completion/date": "2022-04-01",
+        "/result/items/0/card/completion/date": "2022-05-15",
+        "/result/items/0/card/results_first_posted": "2023-01-10",
+        "/result/items/0/card/updated": "2024-06-01",
+        "/result/items/0/card": {
+          "omits": [
+            "brief_summary",
+            "official_title",
+            "conditions",
+            "interventions",
+            "secondary_ids"
+          ]
+        },
+        "/result/items/*/sections/flow/data/total": [
+          7,
+          7,
+          7
+        ],
+        "/result/items/0/sections/flow/data/items/5/data/title": "SYN-FLOW-1 Treatment Period (72 Weeks)",
+        "/next/0/kind": "page",
+        "/next/0/name": "trial",
+        "/next/0/arguments/get/id": [
+          "NCT04660643",
+          "NCT05412004",
+          "NCT05556512",
+          "NCT05822830"
+        ],
+        "/sources/0/notices/*/message": {
+          "includes": "Returned 3 of 7 requested trials within the 16384-byte batch reply limit; follow the page step for the remaining 4 trials (NCT04660643, NCT05412004, NCT05556512, NCT05822830)."
+        }
+      },
+      "max_bytes": 18432
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/status": "complete",
+        "/page/offset": 0,
+        "/page/returned": 3,
+        "/page/total": 4,
+        "/page/truncated": true,
+        "/result/items": {
+          "count": 3
+        },
+        "/result/items/*/input": [
+          "NCT04660643",
+          "NCT05412004",
+          "NCT05556512"
+        ],
+        "/result/items/*/sections/flow/data/total": [
+          7,
+          7,
+          7
+        ],
+        "/next/0/kind": "page",
+        "/next/0/name": "trial",
+        "/next/0/arguments/get/id": [
+          "NCT05822830"
+        ]
+      },
+      "max_bytes": 18432
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/status": "complete",
+        "/result/items": {
+          "count": 1
+        },
+        "/result/items/0/input": "NCT05822830",
+        "/result/items/0/card/id/id": "NCT05822830",
+        "/result/items/0/card/sponsor": "Synthetic Clinical Research Sponsor Inc.",
+        "/result/items/0/card/brief_summary": "[SYN-FLOW-7] This synthetic Phase 3, randomized, double-blind, placebo-controlled, multicenter clinical study evaluates the efficacy and safety of an investigational once-weekly incretin therapy compared with placebo in adult participants across a 72-week treatment period followed by a 4-week safety follow-up period. Participants are stratified by baseline body mass index category, geographic region, and glycemic status at screening. Primary endpoints measure percent change in body weight from baseline to Week 72 and the proportion of participants achieving at least 5 percent body weight reduction. Key secondary endpoints assess cardiometabolic biomarkers, waist circumference, systolic blood pressure, fasting lipid profile, and patient-reported physical function scores. Detailed protocol prose is included in this synthetic fixture to represent typical ClinicalTrials.gov brief summaries that inflate multi-trial section-only replies when repeated across seven studies.",
+        "/result/items/0/sections/flow/data/total": 7,
+        "/result/items/0/sections/flow/data/items/5/data/title": "SYN-FLOW-7 Treatment Period (72 Weeks)",
+        "": {
+          "omits": [
+            "page"
+          ]
+        }
+      },
+      "max_bytes": 18432
+    }
+  ]
+}

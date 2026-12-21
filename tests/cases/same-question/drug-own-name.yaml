@@ -1,0 +1,80 @@
+{
+  "feature": "drug-mychem",
+  "story": "get drug hydrocortisone and get drug prednisolone each open the MyChem record that carries that name as its own. MyChem scores an ester higher for both (hydrocortisone acetate, prednisolone phosphate), so the reply says the own-name record opened ahead of the higher-scored matches and keeps them as next reads. Asking for the ester by name still opens the ester, and a salt form's name, metformin hydrochloride, still opens the base record MyChem scores highest, where its products are filed.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-07 with scripts/same_question_sweep.py --record (pm jobs j57364 before the fix and j57497 after it). Before the fix, j57364 opened Hydrocortisone acetate and Prednisolone phosphate.",
+  "replay": "same-question/drug-own-name",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "hydrocortisone"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "JYGXADMDTFJGBT-VWUMJDOOSA-N",
+        "/result/header/name": "Hydrocortisone",
+        "/result/header/name_resolution/total": 4,
+        "/result/header/name_resolution/reason": "MyChem scored 1 other drug higher for this name; this record opens because it carries the name as its own, the others as a synonym or a salt form.",
+        "/result/header/name_resolution/alternatives/0/args": [
+          "get",
+          "drug",
+          "ALEXXDVDDISNDU-JZYPGELDSA-N",
+          "--source",
+          "mychem"
+        ]
+      },
+      "max_bytes": 5000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "hydrocortisone acetate"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "ALEXXDVDDISNDU-JZYPGELDSA-N",
+        "/result/header/name": "Hydrocortisone acetate"
+      },
+      "max_bytes": 3000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "prednisolone"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "OIGNJSKKLXVSLS-VWUMJDOOSA-N",
+        "/result/header/name": "Prednisolone",
+        "/result/header/name_resolution/total": 3,
+        "/result/header/name_resolution/reason": "MyChem scored 2 other drugs higher for this name; this record opens because it carries the name as its own, the others as a synonym or a salt form.",
+        "/result/header/name_resolution/alternatives/0/args": [
+          "get",
+          "drug",
+          "JDOZJEUDSLGTLU-VWUMJDOOSA-N",
+          "--source",
+          "mychem"
+        ]
+      },
+      "max_bytes": 3500
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "metformin hydrochloride"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+        "/result/header/name": "Metformin",
+        "/result/header/name_resolution/total": 1
+      },
+      "max_bytes": 2200
+    }
+  ]
+}

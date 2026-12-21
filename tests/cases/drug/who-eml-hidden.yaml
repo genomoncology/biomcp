@@ -1,0 +1,21 @@
+feature: drug-who-eml
+story: The WHO eEML counts a hidden match for osimertinib but shows no visible listings.
+live_check: Recorded WHO search page.
+replay: drug/who-eml-hidden
+steps:
+  - run: [get, drug, osimertinib, essential-medicines, --source, who-eml]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/source: who-eml
+      /sources/0/state: ok
+      /sources/0/notices/0/message: "eEML Model List listings only. Removed medicines and rejected applications are hidden. WHO's PDF lists are binding."
+      "": {omits: [next, problems]}
+  - run: [search, drug, osimertinib, --source, who-eml]
+    expect:
+      /status: complete
+      /page/total: 0
+      /result/items: []
+      /sources/0/state: ok
+      /sources/0/notices/0/message: "eEML Model List listings only. Removed medicines and rejected applications are hidden. WHO's PDF lists are binding."
+      "": {omits: [next, problems]}

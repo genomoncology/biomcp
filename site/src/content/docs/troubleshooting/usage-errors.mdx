@@ -1,0 +1,59 @@
+---
+title: Fix BioMCP usage errors
+description: "Causes and fixes for BioMCP 1.0 usage errors: usage.arguments, usage.unknown_command and usage.retired, with exit code 2."
+goal: The reader matches a usage error to its cause, fixes the command and confirms the fix.
+reader: A BioMCP user or agent whose command stopped with an error reply
+kind: how-to
+verified: 2026-11-10
+---
+import Example from '../../../components/Example.astro';
+
+A usage error usually identifies a command or argument problem. ClinicalTrials.gov can also reject a continuation request and produce this status after a source request. The CLI writes a short message to standard error. The JSON reply on standard output identifies its [error schema](/reference/schemas/), has `status` `usage`, an `error.code` and exit code 2. Find the code you see in a heading below; each entry gives the cause, the fix and how to confirm it.
+
+<span id="usagearguments-expected-a-supported-command-with-checked-arguments"></span>
+
+## usage.arguments: a missing or invalid argument
+
+<Example id="qs-usage-error" />
+
+**Cause.** A required argument is missing, a value is outside its choices or limits, or an option does not belong to this command. Exit code 2. When available, `error.option` identifies the argument and `error.valid_values` lists accepted values or forms.
+
+**Fix.** Run the help command in the reply's `next`, or compare your command with `biomcp help search trial` (put your command's words after `help`). The help reply's `result.docs_url` names the command's page in the [command reference](/reference/commands/); resolve it against the `docs_url` of root `biomcp help`, `https://biomcp.org/reference/commands/`. Check that the identifier comes before [section words](/concepts/progressive-disclosure/) and that `--source` names a source the command lists.
+
+If the error identifies `--next-page` and says BioMCP could not verify the continuation or ClinicalTrials.gov rejected it, run the suggested `next` command in the CLI or with the `biomcp` CLI-argument tool over local stdio. It refreshes the first page with the same search filters. With a typed entity tool, on the hosted service or on a server run with `--hosted`, submit the original first-page search again. Follow the new reply's page command unchanged.
+
+**Confirm.** The command returns a reply with a `status` other than `usage`.
+
+<span id="usageschema-expected-schema-known-artifact-id"></span><span id="an-unknown-or-dropped-command"></span>
+
+## usage.unknown_command: an unknown or dropped command
+
+<Example id="ts-unknown-command" />
+
+**Cause.** A word does not identify a supported command, such as a misspelling or a command dropped since 0.9. This can happen at the root or under an existing command. Exit code 2. The reply's `next` suggests help for the closest command name, such as `help search` for `serach`, or plain `help` when no command name is close.
+
+**Fix.** Run `biomcp help` for the command list. [Upgrading from 0.9](/upgrade-from-0-9/) maps old commands to new ones.
+
+**Confirm.** The corrected command returns a reply with a `status` other than `usage`.
+
+<span id="biomcp-biomcp---help-or-biomcp--h"></span>
+
+## Show help
+
+<Example id="ts-help" />
+
+`biomcp` prints a short usage message and exits 0. `biomcp --help` and `biomcp -h` return help with status `complete` and exit code 0. `biomcp help` lists the command groups, and `biomcp help get gene` describes one command. The [command reference](/reference/commands/) has the complete generated reference.
+
+**Confirm.** `biomcp help get gene` returns status `complete`.
+
+## usage.retired: retired; use: ...
+
+<Example id="ts-retired" />
+
+**Cause.** An option or section from 0.9 that 1.0 retired or renamed.
+
+**Fix.** The message names the replacement. Here `--variant` replaces `--mutation`.
+
+## Next
+
+[Troubleshooting](/troubleshooting/) covers failed sources and other errors, and [fix local.failure](/troubleshooting/local-failure/) covers exit code 5.

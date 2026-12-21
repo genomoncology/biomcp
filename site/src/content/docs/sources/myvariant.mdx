@@ -1,0 +1,77 @@
+---
+title: MyVariant.info (myvariant)
+description: "How BioMCP 1.0.0 uses MyVariant.info: what it reads, an example,
+  the key, the use group, terms and limits."
+goal: Find what BioMCP reads from MyVariant.info, which commands reach it, its
+  key, its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: myvariant
+kind: reference
+verified: 2026-12-04
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP searches variants and reads predictor, conservation and historical COSMIC fields through MyVariant.info. Replies and `--disable-sources` use the name `myvariant`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `myvariant` |
+| Use group | `open` |
+| Terms | MyVariant.info terms and component data licenses |
+| Terms page | [https://myvariant.info/terms](https://myvariant.info/terms) |
+| Key | None. |
+
+## Example
+
+<Example id="src-myvariant" />
+
+## Commands
+
+Pick this source with `--source myvariant` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp search variant`](/reference/commands/search-variant/) | Finds variants by gene, protein change, region or another single selector. |
+
+These commands can read MyVariant.info through their own options or sections. They do not take `--source myvariant`:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp get variant`](/reference/commands/get-variant/) | Reads a variant by rsID, ClinVar ID, CAid or HGVS, and optionally sections such as ClinVar or population. |
+| [`biomcp variant population`](/reference/commands/variant-population/) | Lists gnomAD population frequency details for one variant. |
+
+## Limits
+
+MyVariant.info aggregates other databases, and its COSMIC fields are historical. BioMCP returns GRCh38 for the default MyVariant coordinate search. Check the build on each returned representation before reusing its coordinates.
+
+## Cautions
+
+### Resolver and search
+
+In variant get and population replies, `query.resolver` names the identity resolver that answered. It is omitted when no named resolver answered. The source outcomes retain failures and identify direct identity services such as MyVariant. The executable request and its continuations retain the caller's resolver selection.
+
+Gene and protein values are sent as literal text. The reply echoes the exact source query and assembly and keeps [native](/concepts/glossary/#native) candidate order and totals. Protein and raw searches send no assembly unless `--build` supplies one. Returned coordinates retain only the assembly stated by the source. Page commands keep every filter, and a page read again comes from the cache. A broad query's reply says how far the source lets one search page. No candidate becomes a chosen allele.
+
+### Historical COSMIC fragments
+
+MyVariant lookups and searches default to GRCh38. Use `search variant --source myvariant --build GRCh37` with a query for a component carried on the GRCh37 index, such as `--query '_exists_:cosmic'`.
+
+If a ClinVar ID lookup retries on GRCh37, the reply reports that index in `query.build` when no build was supplied. When the caller specified GRCh38, `query.build` keeps that choice and `query.myvariant_index` reports GRCh37.
+
+For a GRCh38 allele, `get variant` reads COSMIC and CADD predictions from MyVariant's GRCh37 index using the same allele's source-qualified GRCh37 representation. A missing representation gives `no-join-id`, and a missing annotation gives `not-found`. Prediction and conservation read dbNSFP from the allele's own index. When prediction also requests CADD, it keeps the dbNSFP answer and gives the reason for missing CADD in a source notice.
+
+Each fragment names its MyVariant parent record, preserves the component's original spellings and reports its identity as unverified. The reply shows the snapshot version, source upload date, source warning and component terms. It does not establish that the fragment and parent describe the same allele. Source frequencies retain their published values without inferred units or denominators.
+
+### Prediction and conservation components
+
+Every component is on by default. [Keys and configuration](/getting-started/api-keys/) shows how to turn sources off. Groups switch off matching component fields while other aggregator fields remain available. Naming `myvariant` switches off the entire service. These settings apply before requests and prevent disabled values from returning through cached replies or replay. Public API access grants no additional component rights. The retired `predictions` spelling names `predict` as its replacement.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources myvariant`, or add `"myvariant"` to `disable_sources` in `config.json`. The group `open` also excludes sources and fields in that [category](/concepts/glossary/#category). See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for MyVariant.info is [Look up a variant](/how-to/annotate-variants/). [Data sources](/sources/) lists every source.

@@ -1,0 +1,107 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "drug-help",
+  "story": "Drug help exposes source-scoped sections and options with two executable examples per command and bundle sync.",
+  "steps": [
+    {
+      "run": [
+        "help",
+        "search",
+        "drug"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "query",
+            "--source",
+            "--limit",
+            "--offset",
+            "--name-selector",
+            "--name-snapshot"
+          ]
+        }
+      },
+      "max_bytes": 8978,
+      "full_output_bytes": true
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "drug"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/sections/*/word": [
+          "xrefs",
+          "targets",
+          "indications",
+          "civic",
+          "label",
+          "approvals",
+          "label-history",
+          "regulatory",
+          "interactions",
+          "markets",
+          "essential-medicines"
+        ],
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "input",
+            "--source",
+            "--section",
+            "--section-limit",
+            "--section-offset",
+            "--label-section",
+            "--product-number",
+            "--civic-kind",
+            "--civic-profile",
+            "--civic-cursor"
+          ]
+        }
+      },
+      "max_bytes": 9000,
+      "full_output_bytes": true
+    },
+    {
+      "run": [
+        "help",
+        "sync",
+        "ema"
+      ],
+      "expect": {
+        "/result/commands/0/command": [
+          "sync",
+          "ema"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        }
+      },
+      "max_bytes": 381
+    },
+    {
+      "run": [
+        "help",
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/result/commands/0/command": [
+          "sync",
+          "ddinter"
+        ],
+        "/result/commands/0/examples": {
+          "count": 1
+        }
+      },
+      "max_bytes": 395
+    }
+  ],
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review. Examples are embedded from case run steps and executed with only their owning explicit sync prerequisites."
+}

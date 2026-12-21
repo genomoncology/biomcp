@@ -1,0 +1,38 @@
+{
+  "live_check": "synthetic response case",
+  "feature": "article-sections",
+  "story": "An annotation 500 failure preserves the article card and the later offline result.",
+  "replay": "article/annotations/synthetic-500",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "33123537",
+        "annotations"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/card/pmid": "33123537",
+        "/result/items/0/sections/annotations/state": "unavailable",
+        "/result/items/0/sections/annotations/reason": "unavailable",
+        "/next/0/kind": "fresh"
+      },
+      "max_bytes": 3400
+    },
+    {
+      "run": [
+        "get",
+        "article",
+        "33123537",
+        "annotations"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/sections/annotations/reason": "offline"
+      },
+      "offline": true,
+      "max_bytes": 3400
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+title: "Study entity"
+description: "The study entity in BioMCP 1.0: its commands, sections, sources and one example with melanoma."
+goal: The reader finds the commands, sections and sources for the study entity and runs one example.
+reader: A BioMCP user or agent working with study records
+kind: reference
+verified: 2026-10-27
+sidebar:
+  label: study
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+import CommandTable from '../../../components/CommandTable.astro';
+
+A cBioPortal cancer study's metadata, read from a local [bundle](/local-data/). If the first live read cannot fetch the catalog, run `biomcp sync cbioportal-studies`. The [get study reference](/reference/commands/get-study/#sections) lists the metadata and source rows you can request.
+
+## Commands
+
+<CommandTable entity="study" />
+
+## Sections of get study
+
+See [get study](/reference/commands/get-study/#sections) for supported sections, and [entities](/reference/entities/) for related commands.
+
+## Sources
+
+The [source reference](/reference/data-sources/) lists source terms and links to the commands each source supports.
+
+## Example
+
+<Example id="study-search" />
+
+This search reads metadata from the cBioPortal catalog. Follow the page command in the full reply to see more results.
+
+## Next
+
+[Studies and cell lines](/studies-and-cell-lines/) walks through these commands with more examples. All <Fact k="counts.entities" /> entities are listed in the [entities reference](/reference/entities/).

@@ -1,0 +1,105 @@
+{
+  "feature": "diagnostic-pma",
+  "story": "A PMA summary and supplement conflict offers the parent PMA's summary search, and the supplement card stays readable on its own.",
+  "live_check": "Replay only",
+  "replay": "diagnostic/pma-supplement-retry",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "P190032",
+        "summary",
+        "--source",
+        "fda-pma",
+        "--supplement",
+        "S023",
+        "--find",
+        "H1047R"
+      ],
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "diagnostic",
+            "P190032",
+            "summary",
+            "--source",
+            "fda-pma",
+            "--find",
+            "H1047R"
+          ],
+          "excludes": "S023"
+        }
+      },
+      "exit": 2
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "P190032",
+        "--source",
+        "fda-pma",
+        "--supplement",
+        "S023"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "P190032",
+        "/result/header/supplement_number": "S023"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "diagnostic",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "P190032",
+            "section": [
+              "summary"
+            ],
+            "source": "fda-pma",
+            "supplement": "S023",
+            "find": "H1047R"
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/next/0/arguments/get": {
+          "omits": [
+            "supplement"
+          ]
+        },
+        "/next/0/arguments/get/find": "H1047R"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "diagnostic",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "P190032",
+            "source": "fda-pma",
+            "supplement": "S023"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/query/id": "P190032",
+        "/result/header/supplement_number": "S023"
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "fda-device-recall",
+  "url": "https://api.fda.gov/device/recall.json?search=product_res_number.exact%3A%28%22Z-0409-2027%22%20OR%20%22Z-0287-2027%22%20OR%20%22Z-0216-2027%22%29&limit=3&skip=0",
+  "exchanges": [
+    {
+      "fetched": 1796046664,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 148,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "last_updated": "2026-11-26",
+            "results": {
+              "skip": 0,
+              "limit": 3,
+              "total": 2
+            }
+          },
+          "results": [
+            {
+              "product_res_number": "Z-0216-2027",
+              "recall_status": "Open, Classified",
+              "product_code": "LRO"
+            },
+            {
+              "product_res_number": "Z-0287-2027",
+              "recall_status": "Open, Classified",
+              "product_code": "NPU"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

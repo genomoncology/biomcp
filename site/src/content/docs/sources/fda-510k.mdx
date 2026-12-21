@@ -1,0 +1,63 @@
+---
+title: openFDA 510(k) (fda-510k)
+description: "How BioMCP 1.0.0 uses openFDA 510(k): what it reads, an example,
+  the key, the use group, terms and limits."
+goal: Find what BioMCP reads from openFDA 510(k), which commands reach it, its
+  key, its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: fda-510k
+kind: reference
+verified: 2026-12-04
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP reads one 510(k) clearance record. Replies and `--disable-sources` use the name `fda-510k`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `fda-510k` |
+| Use group | `open` |
+| Terms | openFDA terms and license; third-party exceptions |
+| Terms page | [https://open.fda.gov/terms/](https://open.fda.gov/terms/) |
+| Key | Optional; raises the rate limit. Set it with `biomcp key set openfda` or the environment variable `OPENFDA_API_KEY`. See [`help key openfda`](/reference/commands/help-key-openfda/). |
+
+## Example
+
+<Example id="src-fda-510k" />
+
+## Commands
+
+Pick this source with `--source fda-510k` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp search diagnostic`](/reference/commands/search-diagnostic/) | Finds records in one source, such as tests, device decisions, recalls or companion diagnostics. |
+| [`biomcp get diagnostic`](/reference/commands/get-diagnostic/) | Reads one diagnostic test record, and optionally one section such as its genes or conditions. |
+
+## Limits
+
+Search by device name with `--name`, or read one clearance by its K number.
+
+## Cautions
+
+### Classification names and product codes
+
+`search diagnostic --source fda-510k --classification-name "cell-free"` matches FDA's device classification name, the name of the device type its product code stands for, which openFDA adds to each 510(k) and De Novo record as `openfda.device_name`. It is not intended-use text: every device under one product code shares the name, so it finds devices of a kind, such as DEN230046 under "High Throughput Sequencing Based Tumor Profiling Test Of Circulating Cell-Free Nucleic Acids", while `--name` matches only the submitted `device_name`. The reply's `source_query` names the field. The phrase follows the same openFDA rules as `--intended-use`. PMA classification names are not searched.
+
+`search diagnostic --source fda-510k --aggregate product-code` also counts every matching 510(k) record by FDA product code with openFDA's count facet, for example `--decision-from 2024-01-01 --decision-to 2024-12-31 --aggregate product-code`. Sent with no limit, that facet returns only the 100 largest codes; BioMCP asks for openFDA's most, 1,000.
+
+`product_code_counts` lists the codes most records first; records openFDA counts under an empty code are in `without_product_code`, and `sum` adds both; `sum_matches_total` says whether that sum equals the page total, so every matching record is counted under a listed code. When `limit_reached` is true, more codes may exist: narrow the decision dates, for example one year at a time. The reply still holds the first page of records, and its next page drops the count.
+
+### Clearance records
+
+The FDA clearance record keeps the source decision fields and offers an exact companion-table selector. This read has no sections or free-text search. PMA approval, 510(k) clearance, WHO prequalification and GTR listing remain independent source facts. A listing is not authorization. No source record establishes clinical suitability by itself.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources fda-510k`, or add `"fda-510k"` to `disable_sources` in `config.json`. The group `open` also excludes sources and fields in that [category](/concepts/glossary/#category). See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for openFDA 510(k) is [Find FDA companion diagnostics for a biomarker](/how-to/companion-diagnostics/). [Data sources](/sources/) lists every source.

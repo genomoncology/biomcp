@@ -1,0 +1,35 @@
+{
+  "feature": "author-orcid",
+  "story": "Native PMID and DOI claims retain provenance",
+  "live_check": "Live ORCID check (0973): only a real record returns public works, so it names one; ORCID is noncommercial, and no reply is kept in Git.",
+  "harvest": "sdlc/planning/slices/author.md",
+  "steps": [
+    {
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0002-4299-3018",
+        "--limit",
+        "1",
+        "--offset",
+        "42"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "orcid:0000-0002-4299-3018",
+        "--limit",
+        "1",
+        "--offset",
+        "42"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 2014
+    }
+  ]
+}

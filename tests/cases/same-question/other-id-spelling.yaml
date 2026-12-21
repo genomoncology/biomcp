@@ -1,0 +1,105 @@
+{
+  "feature": "id-spellings",
+  "story": "HPO, Reactome, Cellosaurus and GWAS Catalog IDs typed in another letter case name the same records as their usual spelling.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54967); HGNC rows trimmed to the genes the case names. Before the fix, the sweep in pm job j54943 got the records for HP:0001250, R-HSA-5673001, CVCL_0004 and rs2981582 but refusals for hp:0001250, r-hsa-5673001, cvcl_0004 and RS2981582.",
+  "replay": "same-question/other-id-spelling",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "hp:0001250"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/term/returned_id": "HP:0001250",
+        "/result/term/label": "Seizure"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0001250"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/term/returned_id": "HP:0001250",
+        "/result/term/label": "Seizure"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pathway",
+        "r-hsa-5673001"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/pathway/id/id": "R-HSA-5673001"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pathway",
+        "R-HSA-5673001"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/pathway/id/id": "R-HSA-5673001"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "cell-line",
+        "cvcl_0004"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/accession": "CVCL_0004"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "cell-line",
+        "CVCL_0004"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/accession": "CVCL_0004"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "gwas",
+        "--variant",
+        "RS2981582",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 5
+      }
+    },
+    {
+      "run": [
+        "search",
+        "gwas",
+        "--variant",
+        "rs2981582",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 5
+      }
+    }
+  ]
+}

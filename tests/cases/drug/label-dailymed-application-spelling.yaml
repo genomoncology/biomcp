@@ -1,0 +1,10 @@
+feature: drug-label
+story: A DailyMed label that writes its application number in lower case, with a space or with a leading zero still answers for that application.
+live_check: Local synthetic replay only. The label is the recorded Abrysvo label with BLA125769 rewritten as bla 0125769.
+replay: drug/label-dailymed-application-spelling
+steps:
+  - run: [get, drug, BLA125769, label, --label-section, warnings_and_cautions]
+    mcp: [get, drug, BLA125769, label, --label-section, warnings_and_cautions]
+    expect:
+      /status: complete
+      /result/identity/name: Abrysvo

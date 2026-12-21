@@ -1,0 +1,42 @@
+{
+  "live_check": "synthetic: the EMA medicines reply of drug/ema-synthetic with its feed timestamp edited to a day-first form; no live provider observation",
+  "feature": "source-data-age",
+  "story": "A publisher dataset date in a form BioMCP does not read is kept as written, without an age claim",
+  "replay": "source-age/ema-date-as-written",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ema"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/rows": 7,
+        "/result/data_date": "24/10/2026 18:22"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Tibsovo",
+        "--source",
+        "ema",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/result/items/0/id": "EMEA/H/C/005936",
+        "/sources/0/notices/0/data_date": "24/10/2026 18:22",
+        "/sources/0/notices/0/message": "Publisher dataset date: 24/10/2026 18:22. This is distinct from retrieval and record event dates."
+      }
+    }
+  ],
+  "config": {
+    "disable_sources": [
+      "mychem",
+      "chembl",
+      "openfda-label"
+    ]
+  }
+}

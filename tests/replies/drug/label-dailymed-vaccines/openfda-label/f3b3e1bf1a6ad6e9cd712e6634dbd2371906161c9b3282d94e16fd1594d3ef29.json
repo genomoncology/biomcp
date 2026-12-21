@@ -1,0 +1,196 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1e50f275-002e-413f-a840-66ee3cb3740c/packaging.json",
+  "exchanges": [
+    {
+      "fetched": 1797685000,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "spl_version": 13,
+            "products": [
+              {
+                "packaging": [
+                  {
+                    "ndc": "58160-848-11",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [],
+                "parts": {
+                  "1": {
+                    "part_number": 1,
+                    "active_ingredients": [
+                      {
+                        "strength": "120 ug in 0.5mL",
+                        "name": "RECOMBINANT RESPIRATORY SYNCYTIAL VIRUS PRE-FUSION F PROTEIN ANTIGEN"
+                      }
+                    ],
+                    "packaging": [
+                      {
+                        "ndc": "58160-723-03",
+                        "package_descriptions": [
+                          "0.5 mL in 1 VIAL"
+                        ]
+                      }
+                    ],
+                    "part_name": "antigen",
+                    "part_name_generic": "respiratory syncytial virus glycoprotein F",
+                    "package_quantity": "10 VIAL",
+                    "part_code": "58160-723",
+                    "total_product_quantity": "5 mL"
+                  },
+                  "2": {
+                    "part_number": 2,
+                    "active_ingredients": [],
+                    "packaging": [
+                      {
+                        "ndc": "58160-744-03",
+                        "package_descriptions": [
+                          "0.5 mL in 1 VIAL"
+                        ]
+                      }
+                    ],
+                    "part_name": "adjuvant",
+                    "part_name_generic": "AS01",
+                    "package_quantity": "10 VIAL",
+                    "part_code": "58160-744",
+                    "total_product_quantity": "5 mL"
+                  }
+                },
+                "product_name_generic": "Respiratory Syncytial Virus Vaccine Recombinant, Adjuvanted",
+                "product_name": "Arexvy",
+                "product_code": "58160-848"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "58160-894-15",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [],
+                "parts": {
+                  "1": {
+                    "part_number": 1,
+                    "active_ingredients": [
+                      {
+                        "strength": "120 ug in 0.5mL",
+                        "name": "RECOMBINANT RESPIRATORY SYNCYTIAL VIRUS PRE-FUSION F PROTEIN ANTIGEN"
+                      }
+                    ],
+                    "packaging": [
+                      {
+                        "ndc": "58160-719-03",
+                        "package_descriptions": [
+                          "0.5 mL in 1 VIAL"
+                        ]
+                      }
+                    ],
+                    "part_name": "antigen",
+                    "part_name_generic": "respiratory syncytial virus glycoprotein F",
+                    "package_quantity": "10 VIAL",
+                    "part_code": "58160-719",
+                    "total_product_quantity": "5 mL"
+                  },
+                  "2": {
+                    "part_number": 2,
+                    "active_ingredients": [],
+                    "packaging": [
+                      {
+                        "ndc": "58160-749-07",
+                        "package_descriptions": [
+                          "0.5 mL in 1 SYRINGE"
+                        ]
+                      }
+                    ],
+                    "part_name": "adjuvant",
+                    "part_name_generic": "AS01",
+                    "package_quantity": "10 SYRINGE",
+                    "part_code": "58160-749",
+                    "total_product_quantity": "5 mL"
+                  }
+                },
+                "product_name_generic": "Respiratory Syncytial Virus Vaccine Recombinant, Adjuvanted",
+                "product_name": "Arexvy",
+                "product_code": "58160-894"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "58160-882-12",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [],
+                "parts": {
+                  "1": {
+                    "part_number": 1,
+                    "active_ingredients": [
+                      {
+                        "strength": "120 ug in 0.5mL",
+                        "name": "RECOMBINANT RESPIRATORY SYNCYTIAL VIRUS PRE-FUSION F PROTEIN ANTIGEN"
+                      }
+                    ],
+                    "packaging": [
+                      {
+                        "ndc": "58160-719-03",
+                        "package_descriptions": [
+                          "0.5 mL in 1 VIAL"
+                        ]
+                      }
+                    ],
+                    "part_name": "antigen",
+                    "part_name_generic": "respiratory syncytial virus glycoprotein F",
+                    "package_quantity": "1 VIAL",
+                    "part_code": "58160-719",
+                    "total_product_quantity": "0.5 mL"
+                  },
+                  "2": {
+                    "part_number": 2,
+                    "active_ingredients": [],
+                    "packaging": [
+                      {
+                        "ndc": "58160-749-07",
+                        "package_descriptions": [
+                          "0.5 mL in 1 SYRINGE"
+                        ]
+                      }
+                    ],
+                    "part_name": "adjuvant",
+                    "part_name_generic": "AS01",
+                    "package_quantity": "1 SYRINGE",
+                    "part_code": "58160-749",
+                    "total_product_quantity": "0.5 mL"
+                  }
+                },
+                "product_name_generic": "Respiratory Syncytial Virus Vaccine Recombinant, Adjuvanted",
+                "product_name": "Arexvy",
+                "product_code": "58160-882"
+              }
+            ],
+            "published_date": "Aug 10, 2026",
+            "title": "AREXVY (RESPIRATORY SYNCYTIAL VIRUS VACCINE RECOMBINANT, ADJUVANTED) KIT [GLAXOSMITHKLINE BIOLOGICALS SA]",
+            "setid": "1e50f275-002e-413f-a840-66ee3cb3740c"
+          },
+          "metadata": {
+            "db_published_date": "Dec 18, 2026 07:52:36PM EST",
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1e50f275-002e-413f-a840-66ee3cb3740c/packaging.json"
+          }
+        }
+      }
+    }
+  ]
+}

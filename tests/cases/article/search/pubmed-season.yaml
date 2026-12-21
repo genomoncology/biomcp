@@ -1,0 +1,12 @@
+feature: article-search
+story: A full PubTator page stays complete and can advance; a seasonal PubMed citation date retains the year.
+live_check: Recorded PubMed citation metadata and PubTator PMID sequence.
+replay: article/pubtator/pubtator-words
+steps:
+  - run: [search, article, next-generation sequencing recommendations advanced cancer ESMO, --source, pubtator, --exact-term, --no-access-lookup]
+    expect:
+      /status: complete
+      /page/total: 992
+      /next/*/kind: {includes: page}
+      /result/items/5/pmid: "34154333"
+      /result/items/5/header/date: "2021"

@@ -1,0 +1,21 @@
+{
+  "live_check": "public",
+  "feature": "gene-clingen",
+  "story": "ClinGen sync imports the validity and dosage summaries, gene dosage evidence and the region list, and sums their metadata.",
+  "replay": "gene/clingen",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "clingen"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/source": "clingen",
+        "/result/rows": 542,
+        "/result/bytes": 107885,
+        "/sources/0/source": "clingen"
+      }
+    }
+  ]
+}

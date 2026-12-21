@@ -1,0 +1,21 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/hits/*/_score
+/hits/*/chrom
+/hits/*/clingen
+/hits/*/clingen/caid
+/hits/*/clinvar
+/hits/*/clinvar/_license
+/hits/*/clinvar/variant_id
+/hits/*/dbsnp/_license
+/hits/*/hg38
+/hits/*/hg38/end
+/hits/*/hg38/start
+/hits/*/snpeff/_license
+/hits/*/snpeff/ann/*/effect
+/hits/*/snpeff/ann/*/gene_id
+/hits/*/snpeff/ann/*/putative_impact
+/hits/*/snpeff/ann/*/rank
+/hits/*/snpeff/ann/*/total
+/hits/*/snpeff/ann/*/transcript_biotype
+/max_score
+/took

@@ -1,0 +1,13 @@
+feature: disease-monarch
+live_check: public
+story: A Monarch disease phenotype page states its descendant and negated row scope and preserves a descendant's original endpoint.
+replay: disease/monarch-scope
+steps:
+  - run: [get, disease, "MONDO:0019064", phenotypes, --source, monarch, --section-limit, "4"]
+    expect:
+      /status: complete
+      /result/items/0/association/requested_id: "MONDO:0019064"
+      /result/items/*/association/object/id: ["HP:0003477", "HP:0001761", "HP:0009053", "HP:0009072"]
+      /result/items/0/association/subject/id: "MONDO:0014644"
+      /sources/0/notices/*/message:
+        includes: Monarch includes phenotype associations for descendant diseases and retains negated phenotype rows.

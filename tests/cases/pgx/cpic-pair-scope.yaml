@@ -1,0 +1,26 @@
+feature: cpic-pgx
+live_check: public
+story: A CPIC search with no matching pair states that the pair view excludes removed pairs.
+replay: pgx/cpic-pair-scope
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [search, pgx, --gene, CYP2A7P1, --source, cpic]
+    expect:
+      /status: complete
+      /result/page/total: 0
+      /sources/1/state: ok
+      /sources/1/notices/*/message:
+        includes: CPIC's pair view excludes pairs that CPIC has removed.
+      "": {omits: [next]}
+  - mcp_call:
+      name: gene
+      arguments:
+        action: pgx
+        pgx: {gene: CYP2A7P1, source: cpic}
+    expect:
+      /status: complete
+      /result/page/total: 0
+      /sources/1/copies/*/acquired: [1796095044, 1796095045]
+      /sources/1/notices/*/message:
+        includes: CPIC's pair view excludes pairs that CPIC has removed.
+      "": {omits: [next]}

@@ -1,0 +1,3051 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22sacubitril%22%20OR%20products.active_ingredients.name%3A%22sacubitril%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1796075775,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 270,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-11-27",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 18
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240709",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN",
+          "application_docs": [
+            {
+              "id": "84212",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/213719Orig1s000.pdf",
+              "date": "20251119",
+              "type": "Review"
+            }
+          ]
+        }
+      ],
+      "application_number": "ANDA213719",
+      "sponsor_name": "ZYDUS PHARMS",
+      "openfda": {
+        "application_number": [
+          "ANDA213719"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Zydus Lifesciences Limited",
+          "Zydus Pharmaceuticals USA Inc."
+        ],
+        "product_ndc": [
+          "70771-1921",
+          "70771-1922",
+          "70771-1923",
+          "70710-1272",
+          "70710-1273",
+          "70710-1274"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "f0d8c298-2823-4537-ae02-c43da2c66e67",
+          "581c1ab7-7950-4524-a47a-de378f5ee9ec"
+        ],
+        "spl_set_id": [
+          "4c871c01-0564-411f-87e2-478aa42503cf",
+          "4ed0dbe4-8752-43c5-8c28-17c9638a52d6"
+        ],
+        "package_ndc": [
+          "70771-1921-6",
+          "70771-1921-8",
+          "70771-1921-2",
+          "70771-1921-4",
+          "70771-1922-6",
+          "70771-1922-8",
+          "70771-1922-2",
+          "70771-1922-4",
+          "70771-1923-6",
+          "70771-1923-8",
+          "70771-1923-2",
+          "70771-1923-4",
+          "70710-1272-6",
+          "70710-1272-8",
+          "70710-1272-2",
+          "70710-1272-4",
+          "70710-1273-6",
+          "70710-1273-8",
+          "70710-1273-2",
+          "70710-1273-4",
+          "70710-1274-6",
+          "70710-1274-8",
+          "70710-1274-2",
+          "70710-1274-4"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20241016",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA213728",
+      "sponsor_name": "MACLEODS PHARMS",
+      "openfda": {
+        "application_number": [
+          "ANDA213728"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "XLCare Pharmaceuticals Inc",
+          "NorthStar RxLLC",
+          "Macleods Pharmaceuticals Limited"
+        ],
+        "product_ndc": [
+          "72865-310",
+          "72865-311",
+          "72865-312",
+          "72603-880",
+          "72603-881",
+          "72603-882",
+          "33342-570",
+          "33342-571",
+          "33342-572"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "c4dddf41-2e19-4fd1-8f2a-6b33a804ed40",
+          "998db1e1-3f32-4812-a64b-5a6870ef7f8f",
+          "103c39e2-f3c8-40fc-a57e-3af018fb4af4"
+        ],
+        "spl_set_id": [
+          "064a7c51-de30-4759-8210-e18438e6a187",
+          "998db1e1-3f32-4812-a64b-5a6870ef7f8f",
+          "103c39e2-f3c8-40fc-a57e-3af018fb4af4"
+        ],
+        "package_ndc": [
+          "72865-310-60",
+          "72865-310-18",
+          "72865-310-10",
+          "72865-311-60",
+          "72865-311-18",
+          "72865-311-10",
+          "72865-312-60",
+          "72865-312-18",
+          "72865-312-10",
+          "72603-880-01",
+          "72603-880-02",
+          "72603-881-01",
+          "72603-881-02",
+          "72603-882-01",
+          "72603-882-02",
+          "33342-570-09",
+          "33342-570-57",
+          "33342-571-09",
+          "33342-571-57",
+          "33342-572-09",
+          "33342-572-57"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20250716",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN",
+          "application_docs": [
+            {
+              "id": "84211",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/213748Orig1s000.pdf",
+              "date": "20251119",
+              "type": "Review"
+            }
+          ]
+        }
+      ],
+      "application_number": "ANDA213748",
+      "sponsor_name": "MSN",
+      "openfda": {
+        "application_number": [
+          "ANDA213748"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Novadoz Pharmaceuticals LLC"
+        ],
+        "product_ndc": [
+          "72205-280",
+          "72205-281",
+          "72205-282"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "a9aa33d2-4683-44df-9e18-8e9313dc79db"
+        ],
+        "spl_set_id": [
+          "44db8114-622e-41f6-96a1-447d47b0267c"
+        ],
+        "package_ndc": [
+          "72205-280-60",
+          "72205-280-18",
+          "72205-280-01",
+          "72205-280-02",
+          "72205-281-60",
+          "72205-281-18",
+          "72205-281-01",
+          "72205-281-02",
+          "72205-282-60",
+          "72205-282-18",
+          "72205-282-01",
+          "72205-282-02"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240916",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA213764",
+      "sponsor_name": "ALKEM LABS LTD",
+      "openfda": {
+        "application_number": [
+          "ANDA213764"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Ascend Laboratories, LLC",
+          "Major Pharmaceuticals"
+        ],
+        "product_ndc": [
+          "67877-707",
+          "67877-708",
+          "67877-709",
+          "67877-949",
+          "67877-950",
+          "0904-7580",
+          "0904-7581",
+          "0904-7582"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "895d8dcc-168f-41dd-b7a5-d25911b3822d",
+          "1e0bfd26-6750-468b-9812-dd017b4821dd",
+          "f2cba3db-0256-422a-a8a4-7afb3a9970d0"
+        ],
+        "spl_set_id": [
+          "98d838f6-03a9-43e9-b8dd-8882c6df1631",
+          "a0f23b69-5a1b-4aa8-8f0c-5818bd609492",
+          "f2cba3db-0256-422a-a8a4-7afb3a9970d0"
+        ],
+        "package_ndc": [
+          "67877-707-60",
+          "67877-707-51",
+          "67877-708-60",
+          "67877-708-51",
+          "67877-709-60",
+          "67877-709-51",
+          "67877-949-60",
+          "67877-949-51",
+          "67877-949-33",
+          "67877-950-60",
+          "67877-950-51",
+          "67877-950-33",
+          "0904-7580-04",
+          "0904-7581-04",
+          "0904-7582-04"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20260804",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA219946",
+      "sponsor_name": "UMEDICA",
+      "openfda": {
+        "application_number": [
+          "ANDA219946"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Umedica Laboratories USA Inc."
+        ],
+        "product_ndc": [
+          "60290-085",
+          "60290-086",
+          "60290-087"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "5e7d3d19-371a-af31-e063-6394a90a4168"
+        ],
+        "spl_set_id": [
+          "3173e592-6f28-4864-9bf0-0ef0452da3de"
+        ],
+        "package_ndc": [
+          "60290-085-01",
+          "60290-085-02",
+          "60290-085-03",
+          "60290-086-01",
+          "60290-086-02",
+          "60290-086-03",
+          "60290-087-01",
+          "60290-087-02",
+          "60290-087-03"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20260120",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA219983",
+      "sponsor_name": "SOMERSET THERAPS LLC",
+      "openfda": {
+        "application_number": [
+          "ANDA219983"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Somerset Therapeutics, LLC"
+        ],
+        "product_ndc": [
+          "70069-853",
+          "70069-854",
+          "70069-855"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "0e853a5e-9eab-4bb6-803d-fd9b97e8b550"
+        ],
+        "spl_set_id": [
+          "4f88efbb-3718-43a1-91d4-da5943ccfca1"
+        ],
+        "package_ndc": [
+          "70069-853-60",
+          "70069-853-80",
+          "70069-854-60",
+          "70069-854-80",
+          "70069-855-60",
+          "70069-855-80"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20250108",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA213808",
+      "sponsor_name": "LUPIN",
+      "openfda": {
+        "application_number": [
+          "ANDA213808"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Lupin Pharmaceuticals, Inc."
+        ],
+        "product_ndc": [
+          "70748-195",
+          "70748-196",
+          "70748-197"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "e8c2bfce-cd97-4f79-a4e7-0c9ed648d7fa"
+        ],
+        "spl_set_id": [
+          "76cbb87b-6356-4ead-af7f-faffb6e79743"
+        ],
+        "package_ndc": [
+          "70748-195-07",
+          "70748-196-07",
+          "70748-197-07"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20261120",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87786",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/207620s033;218591s003lbl.pdf",
+              "date": "20261123",
+              "type": "Label"
+            },
+            {
+              "id": "87807",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/207620Orig1s033;218591Orig1s003ltr.pdf",
+              "date": "20261123",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240412",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 3",
+          "submission_class_code_description": "Type 3 - New Dosage Form",
+          "application_docs": [
+            {
+              "id": "78136",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/218591Orig1s000,207620Orig1s025lbl.pdf",
+              "date": "20240415",
+              "type": "Label"
+            },
+            {
+              "id": "78140",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/218591Orig1s000,207620Orig1s025ltr.pdf",
+              "date": "20240701",
+              "type": "Letter"
+            },
+            {
+              "id": "79704",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/218591Orig1s000,207620Orig1s025TOC.html",
+              "date": "20240923",
+              "type": "Review"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA218591",
+      "sponsor_name": "NOVARTIS",
+      "openfda": {
+        "application_number": [
+          "NDA218591"
+        ],
+        "brand_name": [
+          "ENTRESTO"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Novartis Pharmaceuticals Corporation"
+        ],
+        "product_ndc": [
+          "0078-1231",
+          "0078-0659",
+          "0078-0777",
+          "0078-9659",
+          "0078-9777",
+          "0078-0696",
+          "0078-1238"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656346",
+          "1656349",
+          "1656351",
+          "1656354",
+          "1656356",
+          "2679793",
+          "2679797",
+          "2679800",
+          "2679802"
+        ],
+        "spl_id": [
+          "27616611-6b9c-4e50-b93b-ed29c24f9857"
+        ],
+        "spl_set_id": [
+          "000dc81d-ab91-450c-8eae-8eb74e72296f"
+        ],
+        "package_ndc": [
+          "0078-0659-20",
+          "0078-0659-67",
+          "0078-0659-61",
+          "0078-0659-35",
+          "0078-0777-20",
+          "0078-0777-67",
+          "0078-0777-61",
+          "0078-0777-35",
+          "0078-9659-50",
+          "0078-9777-50",
+          "0078-0696-20",
+          "0078-0696-67",
+          "0078-0696-61",
+          "0078-0696-35",
+          "0078-1231-20",
+          "0078-1238-20"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "ENTRESTO SPRINKLE",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "6MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "6MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "CAPSULE, PELLETS",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "ENTRESTO SPRINKLE",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "15MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "16MG"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "CAPSULE, PELLETS",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20250716",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA213611",
+      "sponsor_name": "NOVUGEN PHARMA SDN",
+      "openfda": {
+        "application_number": [
+          "ANDA213611"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Novugen Pharma (USA) LLC"
+        ],
+        "product_ndc": [
+          "82293-040",
+          "82293-027",
+          "82293-028",
+          "82293-029"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656354",
+          "1656340",
+          "1656349"
+        ],
+        "spl_id": [
+          "3a2bdb2c-344b-6f93-e063-6294a90a41ef",
+          "4d34c331-a1f9-937a-e063-6294a90a66b7"
+        ],
+        "spl_set_id": [
+          "ec37696b-eaac-4c74-9328-94857ce998e5",
+          "747eeb5c-ac2f-474f-b6d2-0586d12653a6"
+        ],
+        "package_ndc": [
+          "82293-040-10",
+          "82293-040-20",
+          "82293-040-31",
+          "82293-040-30",
+          "82293-027-10",
+          "82293-027-20",
+          "82293-027-31",
+          "82293-027-30",
+          "82293-028-10",
+          "82293-028-20",
+          "82293-028-31",
+          "82293-028-30",
+          "82293-029-10",
+          "82293-029-20",
+          "82293-029-31",
+          "82293-029-30"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240822",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA213604",
+      "sponsor_name": "TORRENT",
+      "openfda": {
+        "application_number": [
+          "ANDA213604"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Torrent Pharmaceuticals Limited"
+        ],
+        "product_ndc": [
+          "13668-634",
+          "13668-635",
+          "13668-746",
+          "13668-636",
+          "13668-747"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "3876b6f1-ea3c-4aa1-a1ee-876e32efc629"
+        ],
+        "spl_set_id": [
+          "59b7a07a-96ee-44b1-8dae-2b42169aa2c5"
+        ],
+        "package_ndc": [
+          "13668-634-60",
+          "13668-634-33",
+          "13668-634-05",
+          "13668-634-71",
+          "13668-634-74",
+          "13668-635-60",
+          "13668-635-33",
+          "13668-635-05",
+          "13668-635-71",
+          "13668-635-74",
+          "13668-746-60",
+          "13668-746-33",
+          "13668-746-05",
+          "13668-746-71",
+          "13668-746-74",
+          "13668-636-60",
+          "13668-636-33",
+          "13668-636-05",
+          "13668-636-71",
+          "13668-636-74",
+          "13668-747-60",
+          "13668-747-33",
+          "13668-747-05",
+          "13668-747-71",
+          "13668-747-74"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240528",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN",
+          "application_docs": [
+            {
+              "id": "78590",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/213605Orig1s000ltr.pdf",
+              "date": "20240531",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "ANDA213605",
+      "sponsor_name": "CRYSTAL",
+      "openfda": {
+        "application_number": [
+          "ANDA213605"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Amneal Pharmaceuticals NY LLC",
+          "AvKARE"
+        ],
+        "product_ndc": [
+          "69238-2731",
+          "69238-2732",
+          "69238-2733",
+          "73190-017",
+          "73190-018",
+          "73190-019"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "fc1d1a2c-611d-4238-b421-49f3887e880c",
+          "43bcdbd9-c823-cb91-e063-6294a90ac963"
+        ],
+        "spl_set_id": [
+          "e4011f11-2035-4f32-8df6-b1580c2a6e2a",
+          "43bcdbc7-a635-bb4e-e063-6294a90a990f"
+        ],
+        "package_ndc": [
+          "69238-2731-1",
+          "69238-2731-2",
+          "69238-2732-1",
+          "69238-2732-2",
+          "69238-2733-1",
+          "69238-2733-2",
+          "73190-017-18",
+          "73190-017-60",
+          "73190-018-18",
+          "73190-018-60",
+          "73190-019-18",
+          "73190-019-60"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "33",
+          "submission_status": "AP",
+          "submission_status_date": "20261120",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87785",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/207620s033;218591s003lbl.pdf",
+              "date": "20261123",
+              "type": "Label"
+            },
+            {
+              "id": "87806",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/207620Orig1s033;218591Orig1s003ltr.pdf",
+              "date": "20261123",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "25",
+          "submission_status": "AP",
+          "submission_status_date": "20240412",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "78135",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/218591Orig1s000,207620Orig1s025lbl.pdf",
+              "date": "20240701",
+              "type": "Label"
+            },
+            {
+              "id": "78141",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/218591Orig1s000,207620Orig1s025ltr.pdf",
+              "date": "20240415",
+              "type": "Letter"
+            },
+            {
+              "id": "79705",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/218591Orig1s000,207620Orig1s025TOC.html",
+              "date": "20240923",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "20171122",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "50478",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/207620s008lbl.pdf",
+              "date": "20171124",
+              "type": "Label"
+            },
+            {
+              "id": "50507",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/207620Orig1s008ltr.pdf",
+              "date": "20171127",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20150707",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 1/4",
+          "submission_class_code_description": "Type 1 - New Molecular Entity and Type 4 - New Combination",
+          "application_docs": [
+            {
+              "id": "44961",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/207620Orig1s000SumR.pdf",
+              "date": "20150814",
+              "type": "Summary Review"
+            },
+            {
+              "id": "64072",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/N207620_sacubitril-valsartan_Orig_WR_0.pdf",
+              "date": "19000101",
+              "type": "Pediatric Written Request"
+            },
+            {
+              "id": "64073",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/N207620_sacubitril-valsartan_Amend_1.pdf",
+              "date": "19000101",
+              "type": "Pediatric Amendment 1"
+            },
+            {
+              "id": "19967",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/207620Orig1s000lbl.pdf",
+              "date": "20150707",
+              "type": "Label"
+            },
+            {
+              "id": "23038",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/207620Orig1s000TOC.html",
+              "date": "20150814",
+              "type": "Review"
+            },
+            {
+              "id": "32858",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/207620Orig1s000ltr.pdf",
+              "date": "20150707",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "13",
+          "submission_status": "AP",
+          "submission_status_date": "20191001",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "60190",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/207620s013lbl.pdf",
+              "date": "20191002",
+              "type": "Label"
+            },
+            {
+              "id": "60197",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/207620Orig1s013ltr.pdf",
+              "date": "20191002",
+              "type": "Letter"
+            },
+            {
+              "id": "63191",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/510_207620S13 sacubitril-valsartan clinical bpca.pdf",
+              "date": "19000101",
+              "type": "Pediatric Medical Review"
+            },
+            {
+              "id": "63192",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/511_207620S13 sacubitril-valsartan clinpharm bpca_0.pdf",
+              "date": "19000101",
+              "type": "Pediatric Clinical Pharmacology Review"
+            },
+            {
+              "id": "63193",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/512_207620S13 sacubitril-valsartan statistical bpca.pdf",
+              "date": "19000101",
+              "type": "Pediatric Statistical Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20161221",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20160511",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "18",
+          "submission_status": "AP",
+          "submission_status_date": "20210216",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "66231",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/207620s018lbl.pdf",
+              "date": "20210216",
+              "type": "Label"
+            },
+            {
+              "id": "66254",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/207620Orig1s018ltr.pdf",
+              "date": "20210217",
+              "type": "Letter"
+            },
+            {
+              "id": "66839",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2021/207620Orig1s018.pdf",
+              "date": "20210323",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "24",
+          "submission_status": "AP",
+          "submission_status_date": "20231018",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "76872",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/207620Orig1s024lbl.pdf",
+              "date": "20231215",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20160212",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        }
+      ],
+      "application_number": "NDA207620",
+      "sponsor_name": "NOVARTIS PHARMS CORP",
+      "openfda": {
+        "application_number": [
+          "NDA207620"
+        ],
+        "brand_name": [
+          "ENTRESTO"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Novartis Pharmaceuticals Corporation"
+        ],
+        "product_ndc": [
+          "0078-0659",
+          "0078-0777",
+          "0078-9659",
+          "0078-9777",
+          "0078-0696",
+          "0078-1231",
+          "0078-1238"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656346",
+          "1656349",
+          "1656351",
+          "1656354",
+          "1656356",
+          "2679793",
+          "2679797",
+          "2679800",
+          "2679802"
+        ],
+        "spl_id": [
+          "27616611-6b9c-4e50-b93b-ed29c24f9857"
+        ],
+        "spl_set_id": [
+          "000dc81d-ab91-450c-8eae-8eb74e72296f"
+        ],
+        "package_ndc": [
+          "0078-0659-20",
+          "0078-0659-67",
+          "0078-0659-61",
+          "0078-0659-35",
+          "0078-0777-20",
+          "0078-0777-67",
+          "0078-0777-61",
+          "0078-0777-35",
+          "0078-9659-50",
+          "0078-9777-50",
+          "0078-0696-20",
+          "0078-0696-67",
+          "0078-0696-61",
+          "0078-0696-35",
+          "0078-1231-20",
+          "0078-1238-20"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "Yes",
+          "brand_name": "ENTRESTO",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "ENTRESTO",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "ENTRESTO",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20250113",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA213627",
+      "sponsor_name": "DR REDDYS",
+      "openfda": {
+        "application_number": [
+          "ANDA213627"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Dr. Reddy's Laboratories Inc."
+        ],
+        "product_ndc": [
+          "43598-643",
+          "43598-644",
+          "43598-645"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "2745b697-4155-c757-7e40-826bf72e469d"
+        ],
+        "spl_set_id": [
+          "f4789255-b59b-544b-bbbe-2edd07da6079"
+        ],
+        "package_ndc": [
+          "43598-643-60",
+          "43598-643-18",
+          "43598-644-60",
+          "43598-644-18",
+          "43598-645-60",
+          "43598-645-18"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20260902",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA213631",
+      "sponsor_name": "AUROBINDO PHARMA LTD",
+      "openfda": {
+        "application_number": [
+          "ANDA213631"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Aurobindo Pharma Limited"
+        ],
+        "product_ndc": [
+          "84386-081",
+          "84386-082",
+          "84386-083"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "ccfa182e-8a23-42e1-9062-be2655c96208"
+        ],
+        "spl_set_id": [
+          "ccfa182e-8a23-42e1-9062-be2655c96208"
+        ],
+        "package_ndc": [
+          "84386-081-60",
+          "84386-081-18",
+          "84386-081-10",
+          "84386-081-78",
+          "84386-082-60",
+          "84386-082-18",
+          "84386-082-10",
+          "84386-082-78",
+          "84386-083-60",
+          "84386-083-18",
+          "84386-083-10",
+          "84386-083-78"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20250717",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA213668",
+      "sponsor_name": "HETERO LABS LTD III",
+      "openfda": {
+        "application_number": [
+          "ANDA213668"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Camber Pharmaceuticals, Inc."
+        ],
+        "product_ndc": [
+          "31722-673",
+          "31722-674",
+          "31722-675"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "3a93c356-cfa8-4c31-e063-6394a90a536a"
+        ],
+        "spl_set_id": [
+          "65a3e298-279d-4498-a7be-5f9ee5bc77d8"
+        ],
+        "package_ndc": [
+          "31722-673-60",
+          "31722-673-18",
+          "31722-674-60",
+          "31722-674-18",
+          "31722-675-60",
+          "31722-675-18"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240528",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN",
+          "application_docs": [
+            {
+              "id": "78591",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/213676Orig1s000ltr.pdf",
+              "date": "20240531",
+              "type": "Letter"
+            },
+            {
+              "id": "84213",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/213676Orig1s000.pdf",
+              "date": "20251119",
+              "type": "Review"
+            }
+          ]
+        }
+      ],
+      "application_number": "ANDA213676",
+      "sponsor_name": "LAURUS",
+      "openfda": {
+        "application_number": [
+          "ANDA213676"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Laurus Labs Limited",
+          "ANI Pharmaceuticals, Inc."
+        ],
+        "product_ndc": [
+          "42385-930",
+          "42385-931",
+          "42385-932",
+          "70954-975",
+          "70954-976",
+          "70954-977"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "b47b5c7e-1c20-429c-9560-07f5f06cdce3",
+          "fb8d85f8-7a85-422b-82f0-2a4f5d296b07"
+        ],
+        "spl_set_id": [
+          "b47b5c7e-1c20-429c-9560-07f5f06cdce3",
+          "a1fa7066-8ab4-47e3-a701-6c5170700d11"
+        ],
+        "package_ndc": [
+          "42385-930-30",
+          "42385-930-60",
+          "42385-930-18",
+          "42385-930-10",
+          "42385-930-68",
+          "42385-930-17",
+          "42385-930-72",
+          "42385-931-30",
+          "42385-931-60",
+          "42385-931-18",
+          "42385-931-10",
+          "42385-931-68",
+          "42385-931-17",
+          "42385-931-72",
+          "42385-932-30",
+          "42385-932-60",
+          "42385-932-18",
+          "42385-932-10",
+          "42385-932-68",
+          "42385-932-17",
+          "42385-932-72",
+          "70954-975-20",
+          "70954-975-30",
+          "70954-975-50",
+          "70954-976-20",
+          "70954-976-30",
+          "70954-976-50",
+          "70954-977-20",
+          "70954-977-30",
+          "70954-977-50"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240528",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN",
+          "application_docs": [
+            {
+              "id": "78779",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/213682Orig1s000ltr.pdf",
+              "date": "20240530",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "ANDA213682",
+      "sponsor_name": "ALEMBIC",
+      "openfda": {
+        "application_number": [
+          "ANDA213682"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Golden State Medical Supply, Inc.",
+          "Alembic Pharmaceuticals Limited",
+          "Alembic Pharmaceuticals Inc."
+        ],
+        "product_ndc": [
+          "51407-935",
+          "51407-936",
+          "51407-937",
+          "46708-556",
+          "46708-557",
+          "46708-558",
+          "62332-556",
+          "62332-557",
+          "62332-558"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "8290ae4c-0d1e-47f6-8029-ddc1c0bd6f6d",
+          "e4716fc9-5f73-4303-8a4e-e8f9129b6e2d",
+          "3b7867cd-b65b-47b7-a000-f31f04a564aa"
+        ],
+        "spl_set_id": [
+          "8290ae4c-0d1e-47f6-8029-ddc1c0bd6f6d",
+          "e4716fc9-5f73-4303-8a4e-e8f9129b6e2d",
+          "5928f174-83e5-4c74-b15a-138338a70295"
+        ],
+        "package_ndc": [
+          "51407-935-10",
+          "51407-936-10",
+          "51407-937-10",
+          "46708-556-60",
+          "46708-556-45",
+          "46708-556-91",
+          "46708-556-10",
+          "46708-557-60",
+          "46708-557-45",
+          "46708-557-91",
+          "46708-557-10",
+          "46708-558-60",
+          "46708-558-45",
+          "46708-558-91",
+          "46708-558-10",
+          "62332-556-60",
+          "62332-556-45",
+          "62332-556-91",
+          "62332-556-10",
+          "62332-557-60",
+          "62332-557-45",
+          "62332-557-91",
+          "62332-557-10",
+          "62332-558-60",
+          "62332-558-45",
+          "62332-558-91",
+          "62332-558-10"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240830",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA213680",
+      "sponsor_name": "BIOCON PHARMA",
+      "openfda": {
+        "application_number": [
+          "ANDA213680"
+        ],
+        "brand_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "generic_name": [
+          "SACUBITRIL AND VALSARTAN"
+        ],
+        "manufacturer_name": [
+          "Biocon Pharma Inc."
+        ],
+        "product_ndc": [
+          "70377-031",
+          "70377-032",
+          "70377-033"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "SACUBITRIL",
+          "VALSARTAN"
+        ],
+        "rxcui": [
+          "1656340",
+          "1656349",
+          "1656354"
+        ],
+        "spl_id": [
+          "646f3b67-93b9-d084-fafc-40f726e960c2"
+        ],
+        "spl_set_id": [
+          "7de9b8e0-195a-b59e-7bbf-3e95c4096af9"
+        ],
+        "package_ndc": [
+          "70377-031-11",
+          "70377-031-12",
+          "70377-031-13",
+          "70377-031-14",
+          "70377-032-11",
+          "70377-032-12",
+          "70377-032-13",
+          "70377-032-14",
+          "70377-033-11",
+          "70377-033-12",
+          "70377-033-13",
+          "70377-033-14"
+        ],
+        "nui": [
+          "N0000000070",
+          "N0000175561"
+        ],
+        "pharm_class_moa": [
+          "Angiotensin 2 Receptor Antagonists [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Angiotensin 2 Receptor Blocker [EPC]"
+        ],
+        "unii": [
+          "17ERJ0MKGI",
+          "80M03YXJ7I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "97MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "103MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "24MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "26MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "SACUBITRIL AND VALSARTAN",
+          "active_ingredients": [
+            {
+              "name": "SACUBITRIL",
+              "strength": "49MG"
+            },
+            {
+              "name": "VALSARTAN",
+              "strength": "51MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

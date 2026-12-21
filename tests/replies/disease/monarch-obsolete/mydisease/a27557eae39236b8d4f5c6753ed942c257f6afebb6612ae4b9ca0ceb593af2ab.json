@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/MONDO%3A0002125?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "fetched": 1796095336,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 319,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"MONDO:0002125","_version":1,"disease_ontology":{"_license":"https://github.com/DiseaseOntology/HumanDiseaseOntology/blob/master/DO_LICENSE.txt","ancestors":["DOID:331","DOID:863","DOID:4","DOID:936","DOID:7","DOID:1826"],"children":[],"def":"","descendants":[],"doid":"DOID:1824","name":"status epilepticus","parents":["DOID:1826"],"synonyms":{"exact":["Grand mal status"]},"xrefs":{"gard":"10191","mesh":"D013226","ncit":"C85079","snomedct_us_2025_09_01":"155039002","umls_cui":"C0038220"}},"mondo":{"consider":["HP:0002133"],"definition":"OBSOLETE. A life-threatening situation in which the brain is in a continuous state of seizure. [NCIT:P378]","is_obsolete":true,"label":"obsolete status epilepticus","mondo":"MONDO:0002125","synonym":{"exact":["grand mal status"],"related":["GCSE","generalised convulsive status epilepticus","generalized convulsive status epilepticus","SE"]},"xrefs":{"doid":["DOID:1824"],"efo":["EFO:0008526"],"icd11":["foundation:906174792"],"mesh":["D013226"],"ncit":["C85079"],"sctid":["230456007"]}}}
+      }
+    }
+  ]
+}

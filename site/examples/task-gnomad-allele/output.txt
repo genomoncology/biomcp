@@ -1,0 +1,5 @@
+rs7903146 clinvar:7413 CA118786	GRCh38	chr10:g.112998590C>T
+rs7903146 clinvar:1692994	GRCh38	chr10:g.112998590C>G
+outcome: resolved
+@id	http://reg.genome.network/allele/CA118786
+genomicAlleles.GRCh38.hgvs	NC_000010.11:g.112998590C>T

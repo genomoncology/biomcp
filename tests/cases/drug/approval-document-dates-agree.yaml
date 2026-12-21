@@ -1,0 +1,9 @@
+feature: drug-approvals
+live_check: recorded public FDA responses
+story: A page whose documents all carry the decision date gets no note about document dates.
+replay: drug/label-history-omitted-section
+steps:
+  - run: [get, drug, BLA761377, approvals, --source, drugsfda]
+    expect:
+      /status: complete
+      /sources/0/notices: {count: 1}

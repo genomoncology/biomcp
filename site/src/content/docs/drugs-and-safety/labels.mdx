@@ -1,0 +1,66 @@
+---
+title: Read a drug's FDA label
+description: Use BioMCP 1.0 to find a drug's openFDA label by brand name, list the label's headings, read one heading's text as the label prints it, and see how a label is chosen by name.
+goal: The reader finds a drug's openFDA label, lists its headings, reads the text of one heading, and knows how BioMCP chooses a label for a name.
+reader: A researcher, pharmacist or agent builder who needs the text of an FDA drug label
+kind: how-to
+verified: 2026-12-18
+---
+import Example from '../../../components/Example.astro';
+
+BioMCP reads FDA drug labels from openFDA with `--source openfda-label`: a search finds the label by brand name, and `get drug SET_ID label --label-section HEADING` reads one heading. The example is ZELBORAF, the brand of vemurafenib.
+
+## Requirements
+
+- BioMCP installed and `jq` to run the filtered examples below. No key is needed. An openFDA key raises openFDA's rate limit; see [keys and configuration](/getting-started/api-keys/).
+
+## 1. Find the label and list its headings
+
+Search openFDA labels by brand name, then read the label card. Its `next` list offers a few heading commands. To see all headings, call `biomcp get drug SET_ID label --source openfda-label` with the ID from the search.
+
+<Example id="drug-label" />
+
+The first line gives the label set ID, its name and the identity level `spl_set`. The name search tries the supplied name and can use other source-listed names automatically. `--exact-term` keeps the search to the typed name. The source notice explains what was searched. An `--indication` phrase is matched as written.
+
+## 2. Read one heading
+
+Each heading is one command. The text stays as the label prints it:
+
+<Example id="drug-label-text" />
+
+The filter prints the label's revision date, the length of the heading's text and its first sentence. Drop the `jq` filter to see the whole reply.
+
+## 3. Look up a label by name
+
+`get drug NAME label` reads a label without a set ID. A generic name often matches hundreds of labels, so BioMCP shows one by a written rule and says which step chose it. The rule uses only facts the sources state, in this order:
+
+1. A label whose own brand or generic name equals the name you typed.
+2. The FDA reference product: an application Drugs@FDA marks as the Orange Book Reference Listed Drug or, for a biologic, the Purple Book's reference product.
+3. The label from the original packager, before a repackager's copy.
+4. The newest effective date.
+
+No route, indication or product preference enters the rule. When several reference products, or several labels with the same date, are left, the reply is `partial`: it shows the first by application number or set ID as one of several, and `name_resolution.alternatives` reads the others. The reply's `name_resolution.ranking` states the rule, and `name_resolution.reason` says how many labels matched at each step. `route` lists the routes openFDA states for the label, such as `TOPICAL` or `ORAL`.
+
+When the label shown lacks the heading you asked for, the reply is also `partial`. Its `hint` says how many of the other labels under the name carry that heading, and `next` reads the first of them:
+
+<Example id="label-by-name" status="partial" />
+
+All 279 labels carry minoxidil as their own name, and three of them are FDA reference products, so the reply shows the first by application number and says it is one of several. That label's route is `TOPICAL`, and it has no `boxed_warning` section; 26 of the 279 labels under the name have one. The two `incomplete` entries point at the reason and at the empty `label`. Run a `next` command to read a label that has the section, or pick a label from `name_resolution.alternatives`.
+
+When no label carries a brand name whole, BioMCP reads the labels whose brand begins with it, or the label of the ingredient Drugs@FDA lists for the brand, and applies the same rule to them. The reason says so. The reply is `partial`, and its `incomplete` entry points at that reason, because the label read carries a longer brand than the one you typed. Here two reference products begin with Wellbutrin, and the first by application number is shown:
+
+<Example id="label-brand-prefix" status="partial" />
+
+To read one exact label, use its set ID as in step 2.
+
+## Verify
+
+The heading list includes `indications_and_usage`. The section read above starts with `1 INDICATIONS AND USAGE`.
+
+## Limits
+
+A label is the FDA-approved text as openFDA serves it. BioMCP returns it unchanged and does not summarize it or turn it into a treatment recommendation.
+
+## Next
+
+[List a drug's interaction partners](/drugs-and-safety/interactions/) reads DDInter, and [look up drugs](/drugs-and-safety/) covers identity, targets and the approval record.

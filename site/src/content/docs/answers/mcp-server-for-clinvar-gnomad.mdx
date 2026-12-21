@@ -1,0 +1,56 @@
+---
+title: Is there an MCP server for ClinVar and gnomAD?
+description: Connect BioMCP to an MCP client and look up ClinVar classifications
+  and gnomAD population counts from that client.
+goal: "Answer: Is there an MCP server for ClinVar and gnomAD?"
+reader: Someone who searched for this question
+kind: answer
+verified: 2026-12-18
+sidebar:
+  hidden: true
+pagefind: true
+---
+
+import Example from '../../../components/Example.astro';
+import ExampleFile from '../../../components/ExampleFile.astro';
+
+BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Yes, BioMCP 1.0 provides an MCP server whose `variant` tool reads both ClinVar classifications and gnomAD population counts in one request. Register the server in your client using `biomcp mcp-config`, then invoke `variant` through `call_tool`. This stdio exchange asks for ClinVar variation-level classifications and gnomAD v4 exome counts for BRAF V600E (`clinvar:13961`).
+
+## Command
+
+The example reads `messages.json`:
+
+<ExampleFile id="a-clinvar-gnomad-mcp" file="messages.json" />
+
+<Example id="a-clinvar-gnomad-mcp" />
+
+## Reading the output
+
+| Field | In this run | Meaning |
+| --- | --- | --- |
+| `domain` | `germline` | The ClinVar classification domain: `germline`, `somatic_clinical_impact` or `oncogenicity`. |
+| `label` | `Conflicting classifications of pathogen…` | ClinVar's aggregate classification label for that domain, kept verbatim. |
+| `dataset` | `gnomad_r4` | The gnomAD dataset queried (`gnomad_r4` on GRCh38). |
+| `ac` | `2` | Number of times gnomAD observed the allele in exomes. |
+| `an` | `1460618` | Total number of allele copies gnomAD examined at that site in exomes. |
+
+## Why it works
+
+Requesting the `clinvar` and `population` sections on `variant` with `action: "get"` queries ClinVar and gnomAD together for one unambiguous allele. ClinVar keeps germline pathogenicity, somatic clinical impact and oncogenicity separate, while gnomAD returns raw exome and genome allele counts for GRCh38 short variants. For submitted ClinVar records, call `variant` with `action: "assertions"`; for gnomAD ancestry groups, call `action: "population"` with `detail: true`; for gene-level pLI and LOEUF scores, request the `constraint` section on `gene`.
+
+## Limits
+
+ClinVar classifications belong to ClinVar and its submitters on the date evaluated; BioMCP never resolves conflicting classifications. gnomAD counts describe only the people sequenced in that release, and a missing record is not a zero frequency. BioMCP leaves exome and genome counts separate and computes no allele frequency itself. Mitochondrial, structural, copy-number and tandem-repeat variants are outside the gnomAD lookup.
+
+## Read next
+
+- [Look up a variant](/how-to/annotate-variants/)
+- [MCP server tools](/reference/mcp-server/)
+- [How to use the MCP](/getting-started/use-the-mcp/)
+- [Connect an agent](/getting-started/mcp-clients/)
+- [Get the ClinVar classification of a variant](/how-to/clinvar-classification/)
+- [Get gnomAD allele counts for a variant](/how-to/gnomad-frequency/)
+- [ClinVar (clinvar)](/sources/clinvar/)
+- [gnomAD (gnomad)](/sources/gnomad/)
+
+Verified on 2026-12-18 with BioMCP 1.0.0.

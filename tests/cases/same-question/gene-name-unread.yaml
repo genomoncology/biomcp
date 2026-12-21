@@ -1,0 +1,39 @@
+{
+  "feature": "gene-identity",
+  "story": "A clinician asks for HER1, a name HGNC does not list, while UniProt is down, so whether HER1 is another name of a gene cannot be checked. By the one gene rule a lookup that failed leaves the answer partial: get gene does not call HER1 absent, and variant search does not call ClinVar's zero for HER1 as typed complete.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json (pm job j58963); the UniProt gene-name search for HER1 is set to fail with 503 by hand. Before the 1421 review, get gene HER1 was absent and variant search for HER1 complete with 0 records.",
+  "replay": "same-question/gene-name-unread",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "HER1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/resolution": "not-found"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "HER1",
+        "--source",
+        "clinvar",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/incomplete/*/at": {
+          "includes": "/query/gene"
+        }
+      }
+    }
+  ]
+}

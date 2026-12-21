@@ -1,0 +1,22 @@
+feature: trial-get
+story: During a publisher Retry-After wait, the CLI and typed MCP report the delay and offer no immediate retry for the batch.
+live_check: authored HTTP refusal pair for deterministic Retry-After
+replay: trial/get/synthetic-publisher-wait
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, trial, NCT02578680, NCT01811710]
+    expect: &waiting
+      /status: partial
+      /sources/0/reason: rate-limited
+      /sources/0/notices/0/retry_after_seconds: 300
+      /result/items/0/failure/reason: rate-limited
+      /result/items/1/status: absent
+      "": {omits: [next]}
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get:
+          input: [NCT02578680, NCT01811710]
+    expect: *waiting

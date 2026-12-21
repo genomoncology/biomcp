@@ -1,0 +1,19 @@
+feature: phenotype-associations
+story: A native association page that supplies zero of three advertised rows is partial.
+live_check: Response-only variant of phenotype/direct-associations.
+replay: phenotype/short-native-associations
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, phenotype, "HP:0001250", genes, --source, monarch]
+    expect: &short
+      /status: partial
+      /page/offset: 0
+      /page/returned: 0
+      /page/total: 3
+  - mcp_call:
+      name: phenotype
+      arguments:
+        action: get
+        get: {id: "HP:0001250", section: genes, source: monarch}
+    expect: *short

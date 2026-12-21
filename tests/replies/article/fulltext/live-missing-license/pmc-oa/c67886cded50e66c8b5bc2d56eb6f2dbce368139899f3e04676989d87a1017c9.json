@@ -1,0 +1,37 @@
+{
+  "method": "GET",
+  "source": "pmc-oa",
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8385469.1/PMC8385469.1.json",
+  "exchanges": [
+    {
+      "fetched": 1796238990,
+      "status": 200,
+      "content_type": "binary/octet-stream",
+      "delay_ms": 149,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "pmcid": "PMC8385469",
+          "version": 1,
+          "pmid": 34183431,
+          "doi": "10.2337/dc21-0300",
+          "mid": null,
+          "title": "Efficacy and Safety of Dapagliflozin by Baseline Glycemic Status: A Prespecified Analysis From the DAPA-CKD Trial",
+          "citation": "Diabetes Care. 2021 Jun 28;44(8):1894\u20137. doi: 10.2337/dc21-0300",
+          "is_pmc_openaccess": true,
+          "is_manuscript": false,
+          "is_historical_ocr": false,
+          "is_retracted": false,
+          "license_code": null,
+          "xml_url": "s3://pmc-oa-opendata/PMC8385469.1/PMC8385469.1.xml?md5=01b24897f302d45bde806f7cb516f432",
+          "text_url": "s3://pmc-oa-opendata/PMC8385469.1/PMC8385469.1.txt?md5=fc9f84b1e2c30d8d35ab4cf0568dd252",
+          "pdf_url": "s3://pmc-oa-opendata/PMC8385469.1/PMC8385469.1.pdf?md5=93a7237ff199492704dfce01aa26a31e",
+          "media_urls": [
+            "s3://pmc-oa-opendata/PMC8385469.1/dc210300f1.jpg?md5=980f6ee0a50e168d3f599d22820cb059"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele/CA250380?fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1796100995,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 132,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "@id": "http://reg.genome.network/allele/CA250380",
+  "communityStandardTitle": [
+    "NC_012920.1:m.8993T>G"
+  ],
+  "externalRecords": {
+    "ClinVarVariations": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/clinvar/variation/9641",
+        "RCV": [
+          "RCV000010273",
+          "RCV000010274",
+          "RCV000191106",
+          "RCV000224643",
+          "RCV000414771",
+          "RCV000495419",
+          "RCV000754646",
+          "RCV001376274",
+          "RCV001542706",
+          "RCV002285006"
+        ],
+        "variationId": 9641
+      }
+    ],
+    "dbSNP": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/snp/199476133",
+        "rs": 199476133
+      }
+    ]
+  },
+  "genomicAlleles": [
+    {
+      "chromosome": "MT",
+      "coordinates": [
+        {
+          "allele": "G",
+          "end": 8993,
+          "referenceAllele": "T",
+          "start": 8992
+        }
+      ],
+      "hgvs": [
+        "NC_012920.1:m.8993T>G",
+        "J01415.2:m.8993T>G"
+      ],
+      "referenceGenome": "GRCh38",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000433"
+    }
+  ]
+}
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "result": {
+    "rows": 244,
+    "bytes": 180996,
+    "downloaded_bytes": 180996
+  },
+  "sources": [
+    {
+      "source": "fda-cdx",
+      "use": "open",
+      "state": "ok"
+    }
+  ]
+}

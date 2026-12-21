@@ -1,0 +1,5386 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date%3A%5B20261209%20TO%2020261213%5D&limit=250&sort=application_number%3Aasc",
+  "exchanges": [
+    {
+      "fetched": 1797599475,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 356,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-16",
+    "results": {
+      "skip": 0,
+      "limit": 250,
+      "total": 17
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20261209",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20260430",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN"
+        }
+      ],
+      "application_number": "ANDA207694",
+      "sponsor_name": "LUPIN",
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "GLYCEROL PHENYLBUTYRATE",
+          "active_ingredients": [
+            {
+              "name": "GLYCEROL PHENYLBUTYRATE",
+              "strength": "1.1GM/ML"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "LIQUID",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AA"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20230928",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "75603",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761204s000lbl.pdf",
+              "date": "20230929",
+              "type": "Label"
+            },
+            {
+              "id": "75618",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/761204Orig1s000ltr.pdf",
+              "date": "20231030",
+              "type": "Letter"
+            },
+            {
+              "id": "75991",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/761204Orig1s000TOC.html",
+              "date": "20231031",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20240725",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "79216",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761204Orig1s004ltr.pdf",
+              "date": "20240726",
+              "type": "Letter"
+            },
+            {
+              "id": "79238",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761204s004lbl.pdf",
+              "date": "20240729",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "20261211",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87990",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761204Orig1s015ltr.pdf",
+              "date": "20261215",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "BLA761204",
+      "sponsor_name": "AMICUS THERAP US",
+      "openfda": {
+        "application_number": [
+          "BLA761204"
+        ],
+        "brand_name": [
+          "POMBILITI ATGA"
+        ],
+        "generic_name": [
+          "CIPAGLUCOSIDASE ALFA-ATGA"
+        ],
+        "manufacturer_name": [
+          "AMICUS THERAPEUTICS US, LLC"
+        ],
+        "product_ndc": [
+          "71904-200"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "CIPAGLUCOSIDASE ALFA"
+        ],
+        "rxcui": [
+          "2667440",
+          "2667446"
+        ],
+        "spl_id": [
+          "5d85b45c-1ab9-41f2-b917-2e62606fb132"
+        ],
+        "spl_set_id": [
+          "d77aa596-910d-516b-e053-2995a90a0839"
+        ],
+        "package_ndc": [
+          "71904-200-01",
+          "71904-200-02",
+          "71904-200-03"
+        ],
+        "unii": [
+          "4SED7F4BSG"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "POMBILITI",
+          "active_ingredients": [
+            {
+              "name": "CIPAGLUCOSIDASE ALFA-ATGA",
+              "strength": "105MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20251128",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN",
+          "application_docs": [
+            {
+              "id": "84343",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761212Orig1s000ltr.pdf",
+              "date": "20251201",
+              "type": "Letter"
+            },
+            {
+              "id": "85272",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/761212Orig1s000TOC.html",
+              "date": "20260305",
+              "type": "Review"
+            },
+            {
+              "id": "85273",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/761212Orig1s000TOC.html",
+              "date": "20260305",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "7",
+          "submission_status": "AP",
+          "submission_status_date": "20261211",
+          "review_priority": "N/A",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87975",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761212Orig1s007ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "BLA761212",
+      "sponsor_name": "LUPIN LTD",
+      "openfda": {
+        "application_number": [
+          "BLA761212"
+        ],
+        "brand_name": [
+          "ARMLUPEG"
+        ],
+        "generic_name": [
+          "PEGFILGRASTIM-UNNE"
+        ],
+        "manufacturer_name": [
+          "Lupin Pharmaceuticals, Inc."
+        ],
+        "product_ndc": [
+          "70748-273"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "SUBCUTANEOUS"
+        ],
+        "substance_name": [
+          "PEGFILGRASTIM"
+        ],
+        "rxcui": [
+          "2737548",
+          "2737555"
+        ],
+        "spl_id": [
+          "78db760d-9070-450f-8245-bd72e0e54d7a"
+        ],
+        "spl_set_id": [
+          "c48fe1a7-63d7-4dce-bb53-a913cb0ade83"
+        ],
+        "package_ndc": [
+          "70748-273-01"
+        ],
+        "nui": [
+          "M0024696",
+          "N0000009451",
+          "N0000175666"
+        ],
+        "pharm_class_cs": [
+          "Granulocyte Colony-Stimulating Factor [CS]"
+        ],
+        "pharm_class_pe": [
+          "Increased Myeloid Cell Production [PE]"
+        ],
+        "pharm_class_epc": [
+          "Leukocyte Growth Factor [EPC]"
+        ],
+        "unii": [
+          "3A58010674"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "ARMLUPEG",
+          "active_ingredients": [
+            {
+              "name": "PEGFILGRASTIM-UNNE",
+              "strength": "6MG/0.6ML"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTION",
+          "route": "SOLUTION",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "7",
+          "submission_status": "AP",
+          "submission_status_date": "20261211",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87991",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761228Orig1s007ltr.pdf",
+              "date": "20261215",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20240627",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "78930",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761228s003lbl.pdf",
+              "date": "20240628",
+              "type": "Label"
+            },
+            {
+              "id": "78932",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761228Orig1s003ltr.pdf",
+              "date": "20240628",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20220125",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "69977",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761228s000lbl.pdf",
+              "date": "20220126",
+              "type": "Label"
+            },
+            {
+              "id": "69983",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/761228Orig1s000ltr.pdf",
+              "date": "20220127",
+              "type": "Letter"
+            },
+            {
+              "id": "70238",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/761228Orig1s000TOC.html",
+              "date": "20220223",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20221129",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "72751",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/761228Orig1s002ltr.pdf",
+              "date": "20221130",
+              "type": "Letter"
+            },
+            {
+              "id": "72762",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761228s002lbl.pdf",
+              "date": "20221201",
+              "type": "Label"
+            }
+          ]
+        }
+      ],
+      "application_number": "BLA761228",
+      "sponsor_name": "IMMUNOCORE LTD",
+      "openfda": {
+        "application_number": [
+          "BLA761228"
+        ],
+        "brand_name": [
+          "KIMMTRAK"
+        ],
+        "generic_name": [
+          "TEBENTAFUSP"
+        ],
+        "manufacturer_name": [
+          "Immunocore Commercial LLC"
+        ],
+        "product_ndc": [
+          "80446-401"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "TEBENTAFUSP"
+        ],
+        "rxcui": [
+          "2590748",
+          "2590754"
+        ],
+        "spl_id": [
+          "6da26ba2-92a2-4c0f-b733-946f25c71338"
+        ],
+        "spl_set_id": [
+          "24a49f57-d2fc-4ffe-9eb1-fe0460c6b067"
+        ],
+        "package_ndc": [
+          "80446-401-01"
+        ],
+        "nui": [
+          "N0000193989",
+          "N0000193994",
+          "N0000175617",
+          "N0000175618"
+        ],
+        "pharm_class_epc": [
+          "Bispecific gp100 Peptide-HLA-directed CD3 T Cell Engager [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Glycoprotein 100 Peptide-Human Leukocyte Antigen-directed Antibody Interactions [MoA]",
+          "CD3-directed Antibody Interactions [MoA]",
+          "CD3 Receptor Agonists [MoA]"
+        ],
+        "unii": [
+          "N658GY6L3E"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "KIMMTRAK",
+          "active_ingredients": [
+            {
+              "name": "TEBENTAFUSP-TEBN",
+              "strength": "100MCG/0.5ML"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "18",
+          "submission_status": "AP",
+          "submission_status_date": "20260305",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "85292",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761291Orig1s018ltr.pdf",
+              "date": "20260309",
+              "type": "Letter"
+            },
+            {
+              "id": "85345",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761291s018lbl.pdf",
+              "date": "20260312",
+              "type": "Label"
+            },
+            {
+              "id": "85354",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/0761291s018lbl.pdf#page=37",
+              "date": "20260305",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "20241122",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "78978",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761291Orig1s007,761342Orig1s005ltr.pdf",
+              "date": "20240705",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "7",
+          "submission_status": "AP",
+          "submission_status_date": "20240702",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "22",
+          "submission_status": "AP",
+          "submission_status_date": "20261210",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "application_docs": [
+            {
+              "id": "87978",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761291Orig1s022ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20231116",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "76657",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/761291Orig1s005ltr.pdf",
+              "date": "20231124",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20240220",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "77587",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761291Orig1s003ltr.pdf",
+              "date": "20240221",
+              "type": "Letter"
+            },
+            {
+              "id": "77591",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761291s003lbl.pdf",
+              "date": "20240221",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "19",
+          "submission_status": "AP",
+          "submission_status_date": "20261210",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87976",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761291Orig1s019ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "17",
+          "submission_status": "AP",
+          "submission_status_date": "20260506",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "85850",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761291Orig1s017, 761342Orig1s019ltr.pdf",
+              "date": "20260508",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "20240528",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "78571",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761291Orig1s008ltr.pdf",
+              "date": "20240529",
+              "type": "Letter"
+            },
+            {
+              "id": "78585",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761291s008lbl.pdf",
+              "date": "20240530",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20221025",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "72465",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761291s000lbl.pdf",
+              "date": "20221026",
+              "type": "Label"
+            },
+            {
+              "id": "72481",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/761291Orig1s000ltr.pdf",
+              "date": "20221027",
+              "type": "Letter"
+            },
+            {
+              "id": "72683",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/761291Orig1s000TOC.html",
+              "date": "20221123",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "20251002",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "83657",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761291Orig1s015ltr.pdf",
+              "date": "20251003",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "13",
+          "submission_status": "AP",
+          "submission_status_date": "20250819",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "83160",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761291Orig1s013ltr.pdf",
+              "date": "20250820",
+              "type": "Letter"
+            },
+            {
+              "id": "83164",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761291s013lbl.pdf",
+              "date": "20250821",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20230809",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "75031",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/761291Orig1s004ltr.pdf",
+              "date": "20230810",
+              "type": "Letter"
+            },
+            {
+              "id": "75038",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761291s004lbl.pdf",
+              "date": "20230810",
+              "type": "Label"
+            },
+            {
+              "id": "75591",
+              "url": "https://www.accessdata.fda.gov/scripts/cder/rems/index.cfm?event=IndvRemsDetails.page&REMS=415",
+              "date": "20230928",
+              "type": "REMS"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "20241202",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "80485",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761291Orig1s011,761342Orig1s012ltr.pdf",
+              "date": "20241203",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "BLA761291",
+      "sponsor_name": "JANSSEN BIOTECH",
+      "openfda": {
+        "application_number": [
+          "BLA761291"
+        ],
+        "brand_name": [
+          "TECVAYLI"
+        ],
+        "generic_name": [
+          "TECLISTAMAB-CQYV"
+        ],
+        "manufacturer_name": [
+          "Janssen Biotech, Inc."
+        ],
+        "product_ndc": [
+          "57894-449",
+          "57894-450"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "SUBCUTANEOUS"
+        ],
+        "substance_name": [
+          "TECLISTAMAB"
+        ],
+        "spl_id": [
+          "5b81826c-078c-4480-bab2-69720bc99a12"
+        ],
+        "spl_set_id": [
+          "54e0f974-ccee-44ea-9254-40e9883cee1e"
+        ],
+        "package_ndc": [
+          "57894-449-01",
+          "57894-450-01"
+        ],
+        "unii": [
+          "54534MX6Z9"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "TECVAYLI",
+          "active_ingredients": [
+            {
+              "name": "TECLISTAMAB-CQYV",
+              "strength": "30MG/3ML(10MG/ML)"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "TECVAYLI",
+          "active_ingredients": [
+            {
+              "name": "TECLISTAMAB-CQYV",
+              "strength": "153MG/1.7ML(90MG/ML)"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "20250819",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "83161",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761342Orig1s015ltr.pdf",
+              "date": "20250820",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20240220",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "77589",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761342Orig1s004ltr.pdf",
+              "date": "20240221",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "16",
+          "submission_status": "AP",
+          "submission_status_date": "20251002",
+          "review_priority": "N/A",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "83653",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761342s016lbl.pdf",
+              "date": "20251003",
+              "type": "Label"
+            },
+            {
+              "id": "83654",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761342s016lbl.pdf#page=30",
+              "date": "20251003",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "83658",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761342Orig1s016ltr.pdf",
+              "date": "20251003",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "22",
+          "submission_status": "AP",
+          "submission_status_date": "20261210",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "application_docs": [
+            {
+              "id": "87984",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761342Orig1s022ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "20",
+          "submission_status": "AP",
+          "submission_status_date": "20260305",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "85293",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761342Orig1s020ltr.pdf",
+              "date": "20260309",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "12",
+          "submission_status": "AP",
+          "submission_status_date": "20241202",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "80486",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761291Orig1s011,761342Orig1s012ltr.pdf",
+              "date": "20241203",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20230809",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "75025",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761342s000lbl.pdf",
+              "date": "20230810",
+              "type": "Label"
+            },
+            {
+              "id": "75026",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/761342Orig1s000ltr.pdf",
+              "date": "20230810",
+              "type": "Letter"
+            },
+            {
+              "id": "75357",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/761342Orig1s000TOC.html",
+              "date": "20230907",
+              "type": "Review"
+            },
+            {
+              "id": "75589",
+              "url": "https://www.accessdata.fda.gov/scripts/cder/rems/index.cfm?event=IndvRemsDetails.page&REMS=415",
+              "date": "20230928",
+              "type": "REMS"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20240702",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "78979",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761291Orig1s007,761342Orig1s005ltr.pdf",
+              "date": "20240705",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "19",
+          "submission_status": "AP",
+          "submission_status_date": "20260506",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "85851",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761291Orig1s017, 761342Orig1s019ltr.pdf",
+              "date": "20260508",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20231116",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "76656",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/761342Orig1s001ltr.pdf",
+              "date": "20231124",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "23",
+          "submission_status": "TA",
+          "submission_status_date": "20260805",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy"
+        }
+      ],
+      "application_number": "BLA761342",
+      "sponsor_name": "JANSSEN BIOTECH",
+      "openfda": {
+        "application_number": [
+          "BLA761342"
+        ],
+        "brand_name": [
+          "TALVEY"
+        ],
+        "generic_name": [
+          "TALQUETAMAB-TGVS"
+        ],
+        "manufacturer_name": [
+          "Janssen Biotech, Inc."
+        ],
+        "product_ndc": [
+          "57894-469",
+          "57894-470"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "SUBCUTANEOUS"
+        ],
+        "substance_name": [
+          "TALQUETAMAB"
+        ],
+        "spl_id": [
+          "71529f93-667f-4562-9cd6-21570ce0ba18"
+        ],
+        "spl_set_id": [
+          "9001355e-003d-4d4e-b4ce-337e0fd14952"
+        ],
+        "package_ndc": [
+          "57894-469-01",
+          "57894-470-01"
+        ],
+        "unii": [
+          "4W3KFI3TN3"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "TALVEY",
+          "active_ingredients": [
+            {
+              "name": "TALQUETAMAB-TGVS",
+              "strength": "40MG/ML"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "TALVEY",
+          "active_ingredients": [
+            {
+              "name": "TALQUETAMAB-TGVS",
+              "strength": "3MG/1.5ML(2MG/ML)"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240628",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 2",
+          "submission_class_code_description": "Type 2 - New Active Ingredient",
+          "application_docs": [
+            {
+              "id": "78940",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373Orig1s001;761425Orig1s001lbl.pdf",
+              "date": "20250822",
+              "type": "Label"
+            },
+            {
+              "id": "78952",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761373Orig1s000;761425Orig1s000correctedltr.pdf",
+              "date": "20240708",
+              "type": "Letter"
+            },
+            {
+              "id": "80920",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/761373Orig1s000,761425Orig1s000TOC.html",
+              "date": "20250205",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20250313",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "81591",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373s003,761425s003lbl.pdf",
+              "date": "20250317",
+              "type": "Label"
+            },
+            {
+              "id": "81605",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761373Orig1s003, 761425Orig1s003ltr.pdf",
+              "date": "20250317",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20250627",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "83162",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761373Orig1s001;761425Orig1s001ltr.pdf",
+              "date": "20250820",
+              "type": "Letter"
+            },
+            {
+              "id": "83176",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373Orig1s001;761425Orig1s001lbl.pdf",
+              "date": "20250825",
+              "type": "Label"
+            },
+            {
+              "id": "83357",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/761373Orig1Orig2s001,761425Orig1Orig2s001CrossR.pdf",
+              "date": "20250917",
+              "type": "Summary Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "20251118",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "84223",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761373Orig1s006;761425Orig1s005ltr.pdf",
+              "date": "20251119",
+              "type": "Letter"
+            },
+            {
+              "id": "84229",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373s006,761425s005lbl.pdf",
+              "date": "20251119",
+              "type": "Label"
+            },
+            {
+              "id": "84230",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373s006,761425s005lbl.pdf#page=36",
+              "date": "20251119",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20250430",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 2",
+          "submission_class_code_description": "Type 2 - New Active Ingredient",
+          "application_docs": [
+            {
+              "id": "82155",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761373Orig2s000; 761425Orig2s000ltr.pdf",
+              "date": "20250505",
+              "type": "Letter"
+            },
+            {
+              "id": "82277",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373Orig2s000,761425Orig2s000lbl.pdf",
+              "date": "20250430",
+              "type": "Label"
+            },
+            {
+              "id": "83992",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/761373Orig2s000,761425Orig2s000TOC.html",
+              "date": "20251030",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "12",
+          "submission_status": "AP",
+          "submission_status_date": "20261209",
+          "review_priority": "N/A",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87968",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761373Orig1s012,761425Orig1s011ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20250430",
+          "review_priority": "N/A",
+          "submission_class_code": "S",
+          "submission_class_code_description": "Supplement",
+          "application_docs": [
+            {
+              "id": "82154",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761373Orig1s004ltr.pdf",
+              "date": "20250505",
+              "type": "Letter"
+            },
+            {
+              "id": "82281",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373s004lbl.pdf",
+              "date": "20250430",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20241220",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "80717",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761373Orig1s002,761425Orig1s002ltr.pdf",
+              "date": "20241226",
+              "type": "Letter"
+            },
+            {
+              "id": "80733",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761373s002,761425s002lbl.pdf",
+              "date": "20241226",
+              "type": "Label"
+            }
+          ]
+        }
+      ],
+      "application_number": "BLA761373",
+      "sponsor_name": "SAMSUNG BIOEPIS CO LTD",
+      "openfda": {
+        "application_number": [
+          "BLA761373"
+        ],
+        "brand_name": [
+          "USTEKINUMAB-TTWE",
+          "PYZCHIVA"
+        ],
+        "generic_name": [
+          "USTEKINUMAB-TTWE"
+        ],
+        "manufacturer_name": [
+          "Quallent Pharmaceuticals Health LLC",
+          "SANDOZ INC",
+          "Cordavis Limited"
+        ],
+        "product_ndc": [
+          "82009-160",
+          "82009-161",
+          "82009-162",
+          "82009-163",
+          "61314-651",
+          "61314-652",
+          "61314-654",
+          "83457-651",
+          "83457-652"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "SUBCUTANEOUS"
+        ],
+        "substance_name": [
+          "USTEKINUMAB"
+        ],
+        "rxcui": [
+          "2705557",
+          "2705568",
+          "2705575",
+          "2713885",
+          "2705564",
+          "2705573",
+          "2705576",
+          "2713887",
+          "2720512",
+          "2720516",
+          "2721430",
+          "2721431"
+        ],
+        "spl_id": [
+          "cb6d8d30-9458-42ed-8aee-2aae13f4760b",
+          "3a55c426-ac56-4cc3-b231-7364fbee12c4",
+          "d56ad790-9d1a-46e3-b0c4-7e2c7c172157"
+        ],
+        "spl_set_id": [
+          "2b34392a-ecf6-41bd-8706-d4e9f0b25da8",
+          "e8a14922-7902-4d9f-8ba5-d91dccffed29",
+          "f356501d-1347-4557-a252-c2d9f1b2dcb2"
+        ],
+        "package_ndc": [
+          "82009-160-11",
+          "82009-161-94",
+          "82009-162-11",
+          "82009-163-94",
+          "61314-651-01",
+          "61314-651-94",
+          "61314-652-01",
+          "61314-654-94",
+          "83457-651-01",
+          "83457-651-96",
+          "83457-652-01",
+          "83457-652-96"
+        ],
+        "nui": [
+          "N0000192797",
+          "N0000192796",
+          "N0000192799",
+          "N0000192798"
+        ],
+        "pharm_class_epc": [
+          "Interleukin-12 Antagonist [EPC]",
+          "Interleukin-23 Antagonist [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Interleukin-12 Antagonists [MoA]",
+          "Interleukin-23 Antagonists [MoA]"
+        ],
+        "unii": [
+          "FU77B4U5Z0"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "PYZCHIVA",
+          "active_ingredients": [
+            {
+              "name": "USTEKINUMAB-TTWE",
+              "strength": "45MG/0.5ML"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "PYZCHIVA",
+          "active_ingredients": [
+            {
+              "name": "USTEKINUMAB-TTWE",
+              "strength": "90MG/ML"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20241220",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "80718",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761373Orig1s001;761425Orig1s001ltr.pdf",
+              "date": "20241226",
+              "type": "Letter"
+            },
+            {
+              "id": "83177",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373Orig1s001;761425Orig1s001lbl.pdf",
+              "date": "20250825",
+              "type": "Label"
+            },
+            {
+              "id": "83358",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/761373Orig1Orig2s001,761425Orig1Orig2s001CrossR.pdf",
+              "date": "20250917",
+              "type": "Summary Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "20261209",
+          "review_priority": "N/A",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87969",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761373Orig1s012,761425Orig1s011ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20250430",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 3",
+          "submission_class_code_description": "Type 3 - New Dosage Form",
+          "application_docs": [
+            {
+              "id": "82156",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761373Orig2s000; 761425Orig2s000ltr.pdf",
+              "date": "20250822",
+              "type": "Letter"
+            },
+            {
+              "id": "82280",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373Orig2s000,761425Orig2s000lbl.pdf",
+              "date": "20250430",
+              "type": "Label"
+            },
+            {
+              "id": "83993",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/761373Orig2s000,761425Orig2s000TOC.html",
+              "date": "20251030",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20241220",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "80735",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761373s002,761425s002lbl.pdf",
+              "date": "20241226",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240628",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 3",
+          "submission_class_code_description": "Type 3 - New Dosage Form",
+          "application_docs": [
+            {
+              "id": "78953",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/761373Orig1s000;761425Orig1s000correctedltr.pdf",
+              "date": "20240708",
+              "type": "Letter"
+            },
+            {
+              "id": "78970",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373Orig1s001;761425Orig1s001lbl.pdf",
+              "date": "20250822",
+              "type": "Label"
+            },
+            {
+              "id": "80921",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/761373Orig1s000,761425Orig1s000TOC.html",
+              "date": "20250205",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20251118",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "84224",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/761373Orig1s006;761425Orig1s005ltr.pdf",
+              "date": "20251119",
+              "type": "Letter"
+            },
+            {
+              "id": "84231",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373s006,761425s005lbl.pdf",
+              "date": "20251119",
+              "type": "Label"
+            },
+            {
+              "id": "84232",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373s006,761425s005lbl.pdf#page=36",
+              "date": "20251119",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20250313",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "81593",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761373s003,761425s003lbl.pdf",
+              "date": "20250317",
+              "type": "Label"
+            },
+            {
+              "id": "81606",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/761373Orig1s003, 761425Orig1s003ltr.pdf",
+              "date": "20250317",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "BLA761425",
+      "sponsor_name": "SAMSUNG BIOEPIS CO LTD",
+      "openfda": {
+        "application_number": [
+          "BLA761425"
+        ],
+        "brand_name": [
+          "USTEKINUMAB-TTWE",
+          "PYZCHIVA"
+        ],
+        "generic_name": [
+          "USTEKINUMAB-TTWE"
+        ],
+        "manufacturer_name": [
+          "Quallent Pharmaceuticals Health LLC",
+          "SANDOZ INC"
+        ],
+        "product_ndc": [
+          "82009-163",
+          "82009-160",
+          "82009-161",
+          "82009-162",
+          "61314-654",
+          "61314-651",
+          "61314-652"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "USTEKINUMAB"
+        ],
+        "rxcui": [
+          "2705557",
+          "2705568",
+          "2705575",
+          "2713885",
+          "2705564",
+          "2705573",
+          "2705576",
+          "2713887"
+        ],
+        "spl_id": [
+          "cb6d8d30-9458-42ed-8aee-2aae13f4760b",
+          "3a55c426-ac56-4cc3-b231-7364fbee12c4"
+        ],
+        "spl_set_id": [
+          "2b34392a-ecf6-41bd-8706-d4e9f0b25da8",
+          "e8a14922-7902-4d9f-8ba5-d91dccffed29"
+        ],
+        "package_ndc": [
+          "82009-160-11",
+          "82009-161-94",
+          "82009-162-11",
+          "82009-163-94",
+          "61314-651-01",
+          "61314-651-94",
+          "61314-652-01",
+          "61314-654-94"
+        ],
+        "nui": [
+          "N0000192797",
+          "N0000192796",
+          "N0000192799",
+          "N0000192798"
+        ],
+        "pharm_class_epc": [
+          "Interleukin-12 Antagonist [EPC]",
+          "Interleukin-23 Antagonist [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Interleukin-12 Antagonists [MoA]",
+          "Interleukin-23 Antagonists [MoA]"
+        ],
+        "unii": [
+          "FU77B4U5Z0"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "PYZCHIVA",
+          "active_ingredients": [
+            {
+              "name": "USTEKINUMAB-TTWE",
+              "strength": "130MG/26ML(5MG/ML)"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "INJECTABLE",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "19800716",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "38",
+          "submission_status": "AP",
+          "submission_status_date": "19911231",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "7",
+          "submission_status": "AP",
+          "submission_status_date": "19791009",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "19790608",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "28",
+          "submission_status": "AP",
+          "submission_status_date": "19841017",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "42",
+          "submission_status": "AP",
+          "submission_status_date": "19970623",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "19780929",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "34",
+          "submission_status": "AP",
+          "submission_status_date": "19890309",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "26",
+          "submission_status": "AP",
+          "submission_status_date": "19840409",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "19780323",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "18",
+          "submission_status": "AP",
+          "submission_status_date": "19821105",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "30",
+          "submission_status": "AP",
+          "submission_status_date": "19850916",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "22",
+          "submission_status": "AP",
+          "submission_status_date": "19850517",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "14",
+          "submission_status": "AP",
+          "submission_status_date": "19830124",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "19780208",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 5",
+          "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "20",
+          "submission_status": "AP",
+          "submission_status_date": "19850621",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "12",
+          "submission_status": "AP",
+          "submission_status_date": "19810930",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "10",
+          "submission_status": "AP",
+          "submission_status_date": "19800806",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "47",
+          "submission_status": "AP",
+          "submission_status_date": "20061016",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "61",
+          "submission_status": "AP",
+          "submission_status_date": "20261210",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87972",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/017464Orig1s061ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "39",
+          "submission_status": "AP",
+          "submission_status_date": "19911202",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "19800212",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "45",
+          "submission_status": "AP",
+          "submission_status_date": "20040213",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "37",
+          "submission_status": "AP",
+          "submission_status_date": "19900911",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "19791016",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "29",
+          "submission_status": "AP",
+          "submission_status_date": "19841016",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "43",
+          "submission_status": "AP",
+          "submission_status_date": "20030529",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "19780926",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "27",
+          "submission_status": "AP",
+          "submission_status_date": "19850403",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "41",
+          "submission_status": "AP",
+          "submission_status_date": "19950808",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "19780929",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "33",
+          "submission_status": "AP",
+          "submission_status_date": "19860124",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "25",
+          "submission_status": "AP",
+          "submission_status_date": "19850415",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "17",
+          "submission_status": "AP",
+          "submission_status_date": "19820913",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "31",
+          "submission_status": "AP",
+          "submission_status_date": "19850802",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "23",
+          "submission_status": "AP",
+          "submission_status_date": "19830930",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "19811026",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "21",
+          "submission_status": "AP",
+          "submission_status_date": "19860218",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "13",
+          "submission_status": "AP",
+          "submission_status_date": "19810930",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "19801024",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        }
+      ],
+      "application_number": "NDA017464",
+      "sponsor_name": "B BRAUN",
+      "openfda": {
+        "application_number": [
+          "NDA017464"
+        ],
+        "brand_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-1800"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "1807630",
+          "1807631",
+          "1807632"
+        ],
+        "spl_id": [
+          "7d4ee37f-5016-422c-9f66-e675ae22c46a"
+        ],
+        "spl_set_id": [
+          "cc14fafd-3dcd-4fc8-bdbd-6f355c375768"
+        ],
+        "package_ndc": [
+          "0264-1800-36",
+          "0264-1800-31",
+          "0264-1800-32"
+        ],
+        "unii": [
+          "451W47IQ8X"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "SODIUM CHLORIDE 0.9% IN PLASTIC CONTAINER",
+          "active_ingredients": [
+            {
+              "name": "SODIUM CHLORIDE",
+              "strength": "900MG/100ML"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription",
+          "te_code": "AP"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "19991214",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "41609",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/99/020717_S001_PROVIGIL_TABS_AP.pdf",
+              "date": "20070411",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "10",
+          "submission_status": "AP",
+          "submission_status_date": "20031110",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "37",
+          "submission_status": "AP",
+          "submission_status_date": "20150115",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "25626",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/020717Orig1s037,s038ltr.pdf",
+              "date": "20150120",
+              "type": "Letter"
+            },
+            {
+              "id": "35216",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/020717s037s038lbl.pdf",
+              "date": "20150120",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "41",
+          "submission_status": "AP",
+          "submission_status_date": "20120113",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "application_docs": [
+            {
+              "id": "3194",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/020717s040,s041,021875s016,s017ltr.pdf",
+              "date": "20120119",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "17",
+          "submission_status": "AP",
+          "submission_status_date": "20060308",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "20040123",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "13281",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2004/20717se1-008_provigil_lbl.pdf",
+              "date": "20040203",
+              "type": "Label"
+            },
+            {
+              "id": "3189",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/20717se1-008ltr.pdf",
+              "date": "20040202",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "23",
+          "submission_status": "AP",
+          "submission_status_date": "20061213",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "19981224",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "41608",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020717A_Provigil.html",
+              "date": "19981224",
+              "type": "Review"
+            },
+            {
+              "id": "52054",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/020717s21_modafinil_Provigil-MedRev.pdf",
+              "date": "19000101",
+              "type": "Pediatric Medical Review"
+            },
+            {
+              "id": "52055",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/020717_modafinil_Provigil_WR.pdf",
+              "date": "19000101",
+              "type": "Pediatric Written Request"
+            },
+            {
+              "id": "52056",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/020717s21_modafinil_Provigil-ClinPharmRev.pdf",
+              "date": "19000101",
+              "type": "Pediatric Clinical Pharmacology Review"
+            },
+            {
+              "id": "52057",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/020717s021_modafinil_Provigil-statistical review.pdf",
+              "date": "19000101",
+              "type": "Pediatric Statistical Review"
+            },
+            {
+              "id": "13280",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/1998/20717lbl.pdf",
+              "date": "19981224",
+              "type": "Label"
+            },
+            {
+              "id": "25622",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/1998/20717ltr.pdf",
+              "date": "19981224",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "20050126",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "20030416",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "3188",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20717scp006ltr.pdf",
+              "date": "20030529",
+              "type": "Letter"
+            },
+            {
+              "id": "41612",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2003/020717_S006_PROVIGIL_TABS.pdf",
+              "date": "20070924",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "13",
+          "submission_status": "AP",
+          "submission_status_date": "20070817",
+          "submission_class_code": "S",
+          "submission_class_code_description": "Supplement",
+          "application_docs": [
+            {
+              "id": "35213",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2007/020717s020s013s018lbl.pdf",
+              "date": "20070821",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20011105",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "41611",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2001/020717_S004_PROVIGIL_TABS_AP.pdf",
+              "date": "20070411",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "20040622",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20000517",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "41610",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2000/020717_S002_PROVIGIL_TABS_AP.pdf",
+              "date": "20070411",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "38",
+          "submission_status": "AP",
+          "submission_status_date": "20150115",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "13285",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/020717s037s038lbl.pdf",
+              "date": "20150120",
+              "type": "Label"
+            },
+            {
+              "id": "3192",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/020717Orig1s037,s038ltr.pdf",
+              "date": "20150120",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "36",
+          "submission_status": "AP",
+          "submission_status_date": "20101021",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "43675",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/020717s030s034s036MedGuide.pdf",
+              "date": "20101025",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "13284",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/020717s030s034s036lbl.pdf",
+              "date": "20101025",
+              "type": "Label"
+            },
+            {
+              "id": "25625",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/020717s030,s034,s036ltr.pdf",
+              "date": "20101025",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "50",
+          "submission_status": "AP",
+          "submission_status_date": "20261209",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87965",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/020717Orig1s050ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "42",
+          "submission_status": "AP",
+          "submission_status_date": "20140424",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "34",
+          "submission_status": "AP",
+          "submission_status_date": "20101021",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "13283",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/020717s030s034s036lbl.pdf",
+              "date": "20101025",
+              "type": "Label"
+            },
+            {
+              "id": "23180",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/020717s030s034s036MedGuide.pdf",
+              "date": "20101025",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "3191",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/020717s030,s034,s036ltr.pdf",
+              "date": "20101025",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "40",
+          "submission_status": "AP",
+          "submission_status_date": "20120113",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "3193",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/020717s040,s041,021875s016,s017ltr.pdf",
+              "date": "20120119",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "18",
+          "submission_status": "AP",
+          "submission_status_date": "20070817",
+          "submission_class_code": "S",
+          "submission_class_code_description": "Supplement",
+          "application_docs": [
+            {
+              "id": "35214",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2007/020717s020s013s018lbl.pdf",
+              "date": "20070821",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "20030729",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "20875",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2003/020717_S009_PROVIGIL_TABS.pdf",
+              "date": "20070924",
+              "type": "Review"
+            },
+            {
+              "id": "3190",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20717scf009ltr.pdf",
+              "date": "20030815",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "24",
+          "submission_status": "AP",
+          "submission_status_date": "20070615",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "16",
+          "submission_status": "AP",
+          "submission_status_date": "20050308",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "30",
+          "submission_status": "AP",
+          "submission_status_date": "20101021",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "43674",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/020717s030s034s036MedGuide.pdf",
+              "date": "20101025",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "25624",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/020717s030,s034,s036ltr.pdf",
+              "date": "20101025",
+              "type": "Letter"
+            },
+            {
+              "id": "35215",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/020717s030s034s036lbl.pdf",
+              "date": "20101025",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "22",
+          "submission_status": "AP",
+          "submission_status_date": "20060807",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "14",
+          "submission_status": "AP",
+          "submission_status_date": "20041027",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20040123",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "20",
+          "submission_status": "AP",
+          "submission_status_date": "20070817",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "13282",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2007/020717s020s013s018lbl.pdf",
+              "date": "20070821",
+              "type": "Label"
+            },
+            {
+              "id": "25623",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2007/020717s020ltr.pdf",
+              "date": "20070822",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "12",
+          "submission_status": "AP",
+          "submission_status_date": "20040406",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20000919",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "20874",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2000/020717_S003_PROVIGIL_TABS_AP.pdf",
+              "date": "20070411",
+              "type": "Review"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA020717",
+      "sponsor_name": "NUVO PHARMS",
+      "openfda": {
+        "application_number": [
+          "NDA020717"
+        ],
+        "brand_name": [
+          "MODAFINIL",
+          "PROVIGIL"
+        ],
+        "generic_name": [
+          "MODAFINIL"
+        ],
+        "manufacturer_name": [
+          "CIMA LABS INC.",
+          "Cephalon, LLC",
+          "Apotex Corp"
+        ],
+        "product_ndc": [
+          "55253-801",
+          "55253-802",
+          "63459-201",
+          "63459-101",
+          "60505-4851",
+          "60505-4852"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "MODAFINIL"
+        ],
+        "rxcui": [
+          "205324",
+          "260218",
+          "213471",
+          "226426"
+        ],
+        "spl_id": [
+          "428b6de2-f791-43db-a186-d19312a348fd",
+          "a505a386-c2a1-4a32-9523-b33b1528fb48",
+          "d266a658-e0e2-54db-f94d-4f40f708fb42"
+        ],
+        "spl_set_id": [
+          "9f3b0bd2-72a3-411f-aeec-b533373f1a97",
+          "e16c26ad-7bc2-d155-3a5d-da83ad6492c8",
+          "0391f182-1958-9fef-a944-53b229ce99e7"
+        ],
+        "package_ndc": [
+          "55253-801-30",
+          "55253-801-90",
+          "55253-802-30",
+          "55253-802-90",
+          "63459-101-01",
+          "63459-101-30",
+          "63459-201-01",
+          "63459-201-30",
+          "60505-4851-3",
+          "60505-4852-3"
+        ],
+        "nui": [
+          "N0000175729",
+          "N0000175651",
+          "N0000175769"
+        ],
+        "pharm_class_pe": [
+          "Central Nervous System Stimulation [PE]",
+          "Increased Sympathetic Activity [PE]"
+        ],
+        "pharm_class_epc": [
+          "Sympathomimetic-like Agent [EPC]"
+        ],
+        "unii": [
+          "R3UK8X3U3D"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "PROVIGIL",
+          "active_ingredients": [
+            {
+              "name": "MODAFINIL",
+              "strength": "200MG"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "PROVIGIL",
+          "active_ingredients": [
+            {
+              "name": "MODAFINIL",
+              "strength": "100MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20030212",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "26949",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/21163slr005ltr.pdf",
+              "date": "20040607",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "28",
+          "submission_status": "AP",
+          "submission_status_date": "20131203",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20010626",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "26",
+          "submission_status": "AP",
+          "submission_status_date": "20130713",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "32",
+          "submission_status": "AP",
+          "submission_status_date": "20160317",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "36251",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/021163s032,021559s025lbl.pdf",
+              "date": "20160322",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "16",
+          "submission_status": "AP",
+          "submission_status_date": "20081205",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "26950",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2008/021163s016ltr.pdf",
+              "date": "20081211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "30",
+          "submission_status": "AP",
+          "submission_status_date": "20151002",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "14",
+          "submission_status": "AP",
+          "submission_status_date": "20060822",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20000518",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 5",
+          "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+          "application_docs": [
+            {
+              "id": "14539",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2000/21163lbl.pdf",
+              "date": "20000518",
+              "type": "Label"
+            },
+            {
+              "id": "21483",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2000/21-163_Multi-12.html",
+              "date": "20040328",
+              "type": "Review"
+            },
+            {
+              "id": "26948",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2000/21163ltr.pdf",
+              "date": "20000518",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "57",
+          "submission_status": "AP",
+          "submission_status_date": "20261209",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87966",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/021163Orig1s057ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "45",
+          "submission_status": "AP",
+          "submission_status_date": "20241106",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "80177",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/021163Orig1s045;021265Orig1s044lbl.pdf",
+              "date": "20250204",
+              "type": "Label"
+            },
+            {
+              "id": "80180",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/021163Orig1s045; 021265Orig1s044ltr.pdf",
+              "date": "20241107",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "29",
+          "submission_status": "AP",
+          "submission_status_date": "20140904",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20020709",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20010613",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "25",
+          "submission_status": "AP",
+          "submission_status_date": "20130904",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "31",
+          "submission_status": "AP",
+          "submission_status_date": "20151026",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "20040917",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "4512",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/21163s011ltr.pdf",
+              "date": "20040917",
+              "type": "Letter"
+            },
+            {
+              "id": "14540",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2004/21163s011lbl.pdf",
+              "date": "20040917",
+              "type": "Label"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA021163",
+      "sponsor_name": "SANDOZ CANADA INC",
+      "openfda": {
+        "application_number": [
+          "NDA021163"
+        ],
+        "brand_name": [
+          "INFUVITE ADULT"
+        ],
+        "generic_name": [
+          "MULTIPLE VITAMINS INJECTION"
+        ],
+        "manufacturer_name": [
+          "Sandoz Inc"
+        ],
+        "product_ndc": [
+          "54643-5649",
+          "54643-5650"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "rxcui": [
+          "1304559",
+          "1304564"
+        ],
+        "spl_id": [
+          "5cd4a682-f5e5-42fe-9151-8ecc77fe7464"
+        ],
+        "spl_set_id": [
+          "14c7bfc5-07e8-400f-b8ff-5e4794dd2805"
+        ],
+        "package_ndc": [
+          "54643-5649-1",
+          "54643-5657-1",
+          "54643-5659-1",
+          "54643-5650-2",
+          "54643-5661-2",
+          "54643-5663-2"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "INFUVITE ADULT",
+          "active_ingredients": [
+            {
+              "name": "ALPHA-TOCOPHEROL ACETATE",
+              "strength": "2 IU/ML"
+            },
+            {
+              "name": "ASCORBIC ACID",
+              "strength": "40MG/ML"
+            },
+            {
+              "name": "BIOTIN",
+              "strength": "12MCG/ML"
+            },
+            {
+              "name": "CHOLECALCIFEROL",
+              "strength": "40 IU/ML"
+            },
+            {
+              "name": "CYANOCOBALAMIN",
+              "strength": "1MCG/ML"
+            },
+            {
+              "name": "DEXPANTHENOL",
+              "strength": "3MG/ML"
+            },
+            {
+              "name": "FOLIC ACID",
+              "strength": "120MCG/ML"
+            },
+            {
+              "name": "NIACINAMIDE",
+              "strength": "8MG/ML"
+            },
+            {
+              "name": "PYRIDOXINE HYDROCHLORIDE",
+              "strength": "1.2MG/ML"
+            },
+            {
+              "name": "RIBOFLAVIN 5'-PHOSPHATE SODIUM",
+              "strength": "0.72MG/ML"
+            },
+            {
+              "name": "THIAMINE HYDROCHLORIDE",
+              "strength": "1.2MG/ML"
+            },
+            {
+              "name": "VITAMIN A PALMITATE",
+              "strength": "660 IU/ML"
+            },
+            {
+              "name": "VITAMIN K",
+              "strength": "30MCG/ML"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "INTRAVENOUS",
+          "marketing_status": "Prescription",
+          "te_code": "AP"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "INFUVITE ADULT",
+          "active_ingredients": [
+            {
+              "name": "ALPHA-TOCOPHEROL ACETATE",
+              "strength": "2 IU/ML"
+            },
+            {
+              "name": "ASCORBIC ACID",
+              "strength": "40MG/ML"
+            },
+            {
+              "name": "BIOTIN",
+              "strength": "12MCG/ML"
+            },
+            {
+              "name": "CHOLECALCIFEROL",
+              "strength": "40 IU/ML"
+            },
+            {
+              "name": "CYANOCOBALAMIN",
+              "strength": "1MCG/ML"
+            },
+            {
+              "name": "DEXPANTHENOL",
+              "strength": "3MG/ML"
+            },
+            {
+              "name": "FOLIC ACID",
+              "strength": "120MCG/ML"
+            },
+            {
+              "name": "NIACINAMIDE",
+              "strength": "8MG/ML"
+            },
+            {
+              "name": "PYRIDOXINE HYDROCHLORIDE",
+              "strength": "1.2MG/ML"
+            },
+            {
+              "name": "RIBOFLAVIN 5'-PHOSPHATE SODIUM",
+              "strength": "0.72MG/ML"
+            },
+            {
+              "name": "THIAMINE HYDROCHLORIDE",
+              "strength": "1.2MG/ML"
+            },
+            {
+              "name": "VITAMIN A PALMITATE",
+              "strength": "660 IU/ML"
+            },
+            {
+              "name": "VITAMIN K",
+              "strength": "0.03MG/ML"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "INTRAVENOUS",
+          "marketing_status": "Prescription",
+          "te_code": "AP"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "19",
+          "submission_status": "AP",
+          "submission_status_date": "20130823",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "17",
+          "submission_status": "AP",
+          "submission_status_date": "20120113",
+          "review_priority": "N/A",
+          "submission_class_code": "REMS",
+          "submission_class_code_description": "REMS",
+          "application_docs": [
+            {
+              "id": "6357",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/020717s040,s041,021875s016,s017ltr.pdf",
+              "date": "20120119",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "23",
+          "submission_status": "AP",
+          "submission_status_date": "20170207",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "47134",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/021875s023lbl.pdf",
+              "date": "20170207",
+              "type": "Label"
+            },
+            {
+              "id": "47154",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/021875Orig1s023ltr.pdf",
+              "date": "20170209",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "20101021",
+          "review_priority": "UNKNOWN",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "16500",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/021875s005s008s015lbl.pdf",
+              "date": "20101025",
+              "type": "Label"
+            },
+            {
+              "id": "28754",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/021875s005,s008,s015ltr.pdf",
+              "date": "20101025",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "21",
+          "submission_status": "AP",
+          "submission_status_date": "20150416",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "6358",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/021875Orig1s021ltr.pdf",
+              "date": "20150417",
+              "type": "Letter"
+            },
+            {
+              "id": "16501",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021875s021lbledt.pdf",
+              "date": "20150416",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "20101021",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "16499",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/021875s005s008s015lbl.pdf",
+              "date": "20101025",
+              "type": "Label"
+            },
+            {
+              "id": "28753",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/021875s005,s008,s015ltr.pdf",
+              "date": "20101025",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "28",
+          "submission_status": "AP",
+          "submission_status_date": "20261209",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87967",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/021875Orig1s028ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "20090326",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "28752",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/021875s006ltr.pdf",
+              "date": "20090401",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "18",
+          "submission_status": "AP",
+          "submission_status_date": "20130405",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "16",
+          "submission_status": "AP",
+          "submission_status_date": "20120113",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "28755",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/020717s040,s041,021875s016,s017ltr.pdf",
+              "date": "20120119",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "20",
+          "submission_status": "AP",
+          "submission_status_date": "20150209",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "12",
+          "submission_status": "AP",
+          "submission_status_date": "20130628",
+          "review_priority": "UNKNOWN",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "6356",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2013/021875Orig1s012ltr.pdf",
+              "date": "20130702",
+              "type": "Letter"
+            },
+            {
+              "id": "37802",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2013/021875s012lbl.pdf",
+              "date": "20130715",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20070615",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 5",
+          "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+          "application_docs": [
+            {
+              "id": "21852",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2007/021875_nuvigil_toc.html",
+              "date": "20090305",
+              "type": "Review"
+            },
+            {
+              "id": "23307",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/021875s005s008s015MedGuide.pdf",
+              "date": "20130726",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "28750",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2007/021875s000ltr.pdf",
+              "date": "20070705",
+              "type": "Letter"
+            },
+            {
+              "id": "37801",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2007/021875lbl.pdf",
+              "date": "20070627",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20101021",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "16498",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/021875s005s008s015lbl.pdf",
+              "date": "20101025",
+              "type": "Label"
+            },
+            {
+              "id": "28751",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/021875s005,s008,s015ltr.pdf",
+              "date": "20101025",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA021875",
+      "sponsor_name": "NUVO PHARMS",
+      "openfda": {
+        "application_number": [
+          "NDA021875"
+        ],
+        "brand_name": [
+          "NUVIGIL",
+          "ARMODAFINIL"
+        ],
+        "generic_name": [
+          "ARMODAFINIL"
+        ],
+        "manufacturer_name": [
+          "Cephalon, LLC",
+          "Teva Pharmaceuticals USA, Inc.",
+          "Sandoz Inc",
+          "Apotex Corp."
+        ],
+        "product_ndc": [
+          "63459-215",
+          "63459-205",
+          "63459-220",
+          "63459-225",
+          "0093-3090",
+          "0093-3092",
+          "0093-3093",
+          "0093-3094",
+          "0781-8029",
+          "0781-8037",
+          "0781-8045",
+          "0781-8053",
+          "60505-4846",
+          "60505-4847",
+          "60505-4849",
+          "60505-4850"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "ARMODAFINIL"
+        ],
+        "rxcui": [
+          "724859",
+          "724861",
+          "724863",
+          "805659",
+          "805661",
+          "805663",
+          "861960",
+          "861962"
+        ],
+        "spl_id": [
+          "a70488d7-57ea-446e-89c2-87b0ecc90023",
+          "ca66f83d-4d17-4516-9163-abdb19872555",
+          "dea0ad34-a35f-42ba-a6b6-dea58a16868f",
+          "66d6b9e0-42ec-7088-3b1a-bd673ebcf0fd"
+        ],
+        "spl_set_id": [
+          "d878aed0-ddbf-8fa1-abf7-d3e480260845",
+          "b3cac300-c3d2-4189-a410-2aaf3773c090",
+          "a3341ec8-1ad4-49e2-922b-13d1b30c8c1d",
+          "a69631d0-1263-769e-b232-4ab9160e0fa3"
+        ],
+        "package_ndc": [
+          "63459-205-30",
+          "63459-215-07",
+          "63459-215-35",
+          "63459-215-30",
+          "63459-220-07",
+          "63459-220-35",
+          "63459-220-30",
+          "63459-225-07",
+          "63459-225-35",
+          "63459-225-30",
+          "0093-3090-56",
+          "0093-3092-56",
+          "0093-3093-56",
+          "0093-3094-56",
+          "0781-8029-31",
+          "0781-8037-31",
+          "0781-8045-31",
+          "0781-8053-31",
+          "60505-4846-3",
+          "60505-4847-3",
+          "60505-4849-3",
+          "60505-4850-3"
+        ],
+        "unii": [
+          "V63XWA605I"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "Yes",
+          "brand_name": "NUVIGIL",
+          "active_ingredients": [
+            {
+              "name": "ARMODAFINIL",
+              "strength": "150MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "NUVIGIL",
+          "active_ingredients": [
+            {
+              "name": "ARMODAFINIL",
+              "strength": "50MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "004",
+          "reference_drug": "Yes",
+          "brand_name": "NUVIGIL",
+          "active_ingredients": [
+            {
+              "name": "ARMODAFINIL",
+              "strength": "250MG"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "NUVIGIL",
+          "active_ingredients": [
+            {
+              "name": "ARMODAFINIL",
+              "strength": "100MG **Federal Register determination that product was not discontinued or withdrawn for safety or effectiveness reasons**"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Discontinued"
+        },
+        {
+          "product_number": "005",
+          "reference_drug": "Yes",
+          "brand_name": "NUVIGIL",
+          "active_ingredients": [
+            {
+              "name": "ARMODAFINIL",
+              "strength": "200MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "26",
+          "submission_status": "AP",
+          "submission_status_date": "20211022",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "69087",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/208573Orig1s026ltr.pdf",
+              "date": "20211025",
+              "type": "Letter"
+            },
+            {
+              "id": "69108",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/208573s026lbl.pdf",
+              "date": "20211025",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "18",
+          "submission_status": "AP",
+          "submission_status_date": "20200529",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "63385",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/208573Orig1s018replacementltr.pdf",
+              "date": "20200602",
+              "type": "Letter"
+            },
+            {
+              "id": "63395",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/208573s018lbl.pdf",
+              "date": "20200602",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "32",
+          "submission_status": "AP",
+          "submission_status_date": "20260520",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "86002",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/208573s032lblCorrected.pdf",
+              "date": "20260521",
+              "type": "Label"
+            },
+            {
+              "id": "86012",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/208573s032lblCorrected.pdf#page=52",
+              "date": "20260522",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "86023",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/208573Orig1s032ltr.pdf",
+              "date": "20260526",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "24",
+          "submission_status": "AP",
+          "submission_status_date": "20211004",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "68876",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/208573s024lbl.pdf",
+              "date": "20211005",
+              "type": "Label"
+            },
+            {
+              "id": "68892",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/208573Orig1s024ltr.pdf",
+              "date": "20211006",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20180608",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "54479",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/208573s004s005lbl.pdf",
+              "date": "20180608",
+              "type": "Label"
+            },
+            {
+              "id": "54590",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/208573Orig1s004s005ltr.pdf",
+              "date": "20180614",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "14",
+          "submission_status": "AP",
+          "submission_status_date": "20190725",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "59466",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/208573Orig1s011,s014,s015ltr.pdf",
+              "date": "20190726",
+              "type": "Letter"
+            },
+            {
+              "id": "59486",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/208573s011s014s015lbl.pdf",
+              "date": "20190729",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "20",
+          "submission_status": "AP",
+          "submission_status_date": "20201016",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "64929",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/208573s020s021lbl.pdf",
+              "date": "20201016",
+              "type": "Label"
+            },
+            {
+              "id": "64940",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/208573Orig1s020, s021ltr.pdf",
+              "date": "20201020",
+              "type": "Letter"
+            },
+            {
+              "id": "65545",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2020/208573Orig1s020, s021.pdf",
+              "date": "20201209",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "10",
+          "submission_status": "AP",
+          "submission_status_date": "20180907",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "55427",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/208573Orig1s007s010lblrpl.pdf",
+              "date": "20200714",
+              "type": "Label"
+            },
+            {
+              "id": "55447",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/208573Orig1s007s010Ltr.pdf",
+              "date": "20180912",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "27",
+          "submission_status": "AP",
+          "submission_status_date": "20220615",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "71337",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/208573Orig1s027ltr.pdf",
+              "date": "20220616",
+              "type": "Letter"
+            },
+            {
+              "id": "71341",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/208573s027lbl.pdf",
+              "date": "20220616",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "20181121",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "56530",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/208573s009lbl.pdf",
+              "date": "20181121",
+              "type": "Label"
+            },
+            {
+              "id": "56719",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/208573Orig1s009ltr.pdf",
+              "date": "20181212",
+              "type": "Letter"
+            },
+            {
+              "id": "86164",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/208573Orig1s009.pdf",
+              "date": "20260608",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20160411",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "43550",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/208573Orig1s000TOC.html",
+              "date": "20160519",
+              "type": "Review"
+            },
+            {
+              "id": "19998",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/208573s000lbl.pdf",
+              "date": "20160411",
+              "type": "Label"
+            },
+            {
+              "id": "24536",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/208573Orig1s000SumR.pdf",
+              "date": "20160519",
+              "type": "Summary Review"
+            },
+            {
+              "id": "32912",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2016/208573Orig1s000ltr.pdf",
+              "date": "20160411",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "33",
+          "submission_status": "AP",
+          "submission_status_date": "20261211",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87974",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/208573Orig1s033ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "7",
+          "submission_status": "AP",
+          "submission_status_date": "20180907",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "55428",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/208573Orig1s007s010lblrpl.pdf",
+              "date": "20200714",
+              "type": "Label"
+            },
+            {
+              "id": "55446",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/208573Orig1s007s010Ltr.pdf",
+              "date": "20180912",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "17",
+          "submission_status": "AP",
+          "submission_status_date": "20200612",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "63563",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/208573Orig1s017ltr.pdf",
+              "date": "20200615",
+              "type": "Letter"
+            },
+            {
+              "id": "63710",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/208573Orig1s017Lbl.pdf",
+              "date": "20200626",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "31",
+          "submission_status": "AP",
+          "submission_status_date": "20260219",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "85099",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/208573Orig1s031ltr.pdf",
+              "date": "20260223",
+              "type": "Letter"
+            },
+            {
+              "id": "85129",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/208573s031lbl.pdf",
+              "date": "20260224",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "23",
+          "submission_status": "AP",
+          "submission_status_date": "20201119",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "65296",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/208573Orig1s023ltr.pdf",
+              "date": "20201120",
+              "type": "Letter"
+            },
+            {
+              "id": "65302",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/208573s023lbl.pdf",
+              "date": "20201123",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20180608",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "54480",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/208573s004s005lbl.pdf",
+              "date": "20180608",
+              "type": "Label"
+            },
+            {
+              "id": "54591",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/208573Orig1s004s005ltr.pdf",
+              "date": "20180614",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "20190725",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "59467",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/208573Orig1s011,s014,s015ltr.pdf",
+              "date": "20190726",
+              "type": "Letter"
+            },
+            {
+              "id": "59485",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/208573s011s014s015lbl.pdf",
+              "date": "20190729",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "21",
+          "submission_status": "AP",
+          "submission_status_date": "20201016",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "64931",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/208573s020s021lbl.pdf",
+              "date": "20201016",
+              "type": "Label"
+            },
+            {
+              "id": "64941",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/208573Orig1s020, s021ltr.pdf",
+              "date": "20201020",
+              "type": "Letter"
+            },
+            {
+              "id": "65544",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2020/208573Orig1s020, s021.pdf",
+              "date": "20201209",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20171220",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "50852",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/208573s003lbl.pdf",
+              "date": "20171226",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "13",
+          "submission_status": "AP",
+          "submission_status_date": "20190515",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "58734",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/208573s013lbl.pdf",
+              "date": "20190515",
+              "type": "Label"
+            },
+            {
+              "id": "58750",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/208573Orig1s013ltr.pdf",
+              "date": "20190516",
+              "type": "Letter"
+            },
+            {
+              "id": "60159",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/208573Orig1s013TOC.html",
+              "date": "20190930",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "20190725",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "59465",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/208573Orig1s011,s014,s015ltr.pdf",
+              "date": "20190726",
+              "type": "Letter"
+            },
+            {
+              "id": "59487",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/208573s011s014s015lbl.pdf",
+              "date": "20190729",
+              "type": "Label"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA208573",
+      "sponsor_name": "ABBVIE",
+      "openfda": {
+        "application_number": [
+          "NDA208573"
+        ],
+        "brand_name": [
+          "VENCLEXTA"
+        ],
+        "generic_name": [
+          "VENETOCLAX"
+        ],
+        "manufacturer_name": [
+          "AbbVie Inc."
+        ],
+        "product_ndc": [
+          "0074-0561",
+          "0074-0579",
+          "0074-0576",
+          "0074-0566"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "VENETOCLAX"
+        ],
+        "rxcui": [
+          "1747561",
+          "1747567",
+          "1747572",
+          "1747574",
+          "1747575",
+          "1747577",
+          "1747579",
+          "1747580"
+        ],
+        "spl_id": [
+          "041583af-d744-4cdf-8502-e8d812a1089e"
+        ],
+        "spl_set_id": [
+          "b118a40d-6b56-cee3-10f6-ded821a97018"
+        ],
+        "package_ndc": [
+          "0074-0579-28",
+          "0074-0576-22",
+          "0074-0576-11",
+          "0074-0576-34",
+          "0074-0576-30",
+          "0074-0561-14",
+          "0074-0561-11",
+          "0074-0566-07",
+          "0074-0566-11"
+        ],
+        "nui": [
+          "N0000192515",
+          "N0000009176",
+          "N0000185503"
+        ],
+        "pharm_class_epc": [
+          "BCL-2 Inhibitor [EPC]"
+        ],
+        "pharm_class_pe": [
+          "Increased Cellular Death [PE]"
+        ],
+        "pharm_class_moa": [
+          "P-Glycoprotein Inhibitors [MoA]"
+        ],
+        "unii": [
+          "N54AIC43PW"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "Yes",
+          "brand_name": "VENCLEXTA",
+          "active_ingredients": [
+            {
+              "name": "VENETOCLAX",
+              "strength": "100MG"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "VENCLEXTA",
+          "active_ingredients": [
+            {
+              "name": "VENETOCLAX",
+              "strength": "10MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "VENCLEXTA",
+          "active_ingredients": [
+            {
+              "name": "VENETOCLAX",
+              "strength": "50MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "20261211",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87985",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215211Orig1s006ltr.pdf",
+              "date": "20261215",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20240725",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "79217",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/215211Orig1s002ltr.pdf",
+              "date": "20240726",
+              "type": "Letter"
+            },
+            {
+              "id": "79239",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215211s002lbl.pdf",
+              "date": "20240729",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20230928",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 5",
+          "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "75601",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215211s000lbl.pdf",
+              "date": "20230928",
+              "type": "Label"
+            },
+            {
+              "id": "75620",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/215211Orig1s000ltr.pdf",
+              "date": "20230929",
+              "type": "Letter"
+            },
+            {
+              "id": "75990",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/215211Orig1s000TOC.html",
+              "date": "20231031",
+              "type": "Review"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA215211",
+      "sponsor_name": "AMICUS THERAP US",
+      "openfda": {
+        "application_number": [
+          "NDA215211"
+        ],
+        "brand_name": [
+          "OPFOLDA"
+        ],
+        "generic_name": [
+          "MIGLUSTAT"
+        ],
+        "manufacturer_name": [
+          "AMICUS THERAPEUTICS US, LLC"
+        ],
+        "product_ndc": [
+          "71904-300"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "MIGLUSTAT"
+        ],
+        "rxcui": [
+          "2667426",
+          "2667432"
+        ],
+        "spl_id": [
+          "82a91fa0-6c38-452c-a5d0-2c2f7355f540"
+        ],
+        "spl_set_id": [
+          "d7c38298-37db-5a80-e053-2995a90aee40"
+        ],
+        "package_ndc": [
+          "71904-300-01",
+          "71904-300-02",
+          "71904-300-03"
+        ],
+        "nui": [
+          "N0000175783",
+          "N0000020019",
+          "N0000194077",
+          "N0000194078"
+        ],
+        "pharm_class_epc": [
+          "Glucosylceramide Synthase Inhibitor [EPC]",
+          "Enzyme Stabilizer [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Glucosylceramide Synthase Inhibitors [MoA]",
+          "Enzyme Stabilizers [MoA]"
+        ],
+        "unii": [
+          "ADN3S497AZ"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "OPFOLDA",
+          "active_ingredients": [
+            {
+              "name": "MIGLUSTAT",
+              "strength": "65MG"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "CAPSULE",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20240726",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 5",
+          "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+          "application_docs": [
+            {
+              "id": "79241",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/216352Orig1s000ltr.pdf",
+              "date": "20240729",
+              "type": "Letter"
+            },
+            {
+              "id": "79248",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/216352s000lbl.pdf",
+              "date": "20240729",
+              "type": "Label"
+            },
+            {
+              "id": "82434",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/216352Orig1s000TOC.html",
+              "date": "20250602",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20261211",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87986",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/216352Orig1s002ltr.pdf",
+              "date": "20261215",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20250122",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "81003",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/216352s001lbl.pdf",
+              "date": "20250205",
+              "type": "Label"
+            },
+            {
+              "id": "81100",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/216352Orig1s001ltr.pdf",
+              "date": "20250206",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA216352",
+      "sponsor_name": "LUYE INNOMIND PHARMA",
+      "openfda": {
+        "application_number": [
+          "NDA216352"
+        ],
+        "brand_name": [
+          "ERZOFRI EXTENDED-RELEASE"
+        ],
+        "generic_name": [
+          "PALIPERIDONE PALMITATE"
+        ],
+        "manufacturer_name": [
+          "Shandong Luye Pharmaceutical Co., Ltd."
+        ],
+        "product_ndc": [
+          "72526-105",
+          "72526-106",
+          "72526-107",
+          "72526-108",
+          "72526-109",
+          "72526-110"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAMUSCULAR"
+        ],
+        "substance_name": [
+          "PALIPERIDONE PALMITATE"
+        ],
+        "rxcui": [
+          "858048",
+          "858052",
+          "858054",
+          "858056",
+          "858073",
+          "2699342",
+          "2699348",
+          "2699350",
+          "2699351",
+          "2699352",
+          "2699353",
+          "2699354"
+        ],
+        "spl_id": [
+          "4c9a70a9-b1b5-b462-e063-6294a90adefd"
+        ],
+        "spl_set_id": [
+          "492bf9dd-868e-421a-92db-8cca8973aac1"
+        ],
+        "package_ndc": [
+          "72526-105-11",
+          "72526-106-11",
+          "72526-107-11",
+          "72526-108-11",
+          "72526-109-11",
+          "72526-110-11",
+          "72526-110-21"
+        ],
+        "unii": [
+          "R8P8USM8FR"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "003",
+          "reference_drug": "Yes",
+          "brand_name": "ERZOFRI",
+          "active_ingredients": [
+            {
+              "name": "PALIPERIDONE PALMITATE",
+              "strength": "117MG/0.75ML (117MG/0.75ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SUSPENSION, EXTENDED RELEASE",
+          "route": "INTRAMUSCULAR",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "ERZOFRI",
+          "active_ingredients": [
+            {
+              "name": "PALIPERIDONE PALMITATE",
+              "strength": "39MG/0.25ML (39MG/0.25ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SUSPENSION, EXTENDED RELEASE",
+          "route": "INTRAMUSCULAR",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "006",
+          "reference_drug": "Yes",
+          "brand_name": "ERZOFRI",
+          "active_ingredients": [
+            {
+              "name": "PALIPERIDONE PALMITATE",
+              "strength": "351MG/2.25ML (156MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SUSPENSION, EXTENDED RELEASE",
+          "route": "INTRAMUSCULAR",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "004",
+          "reference_drug": "Yes",
+          "brand_name": "ERZOFRI",
+          "active_ingredients": [
+            {
+              "name": "PALIPERIDONE PALMITATE",
+              "strength": "156MG/ML (156MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SUSPENSION, EXTENDED RELEASE",
+          "route": "INTRAMUSCULAR",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "ERZOFRI",
+          "active_ingredients": [
+            {
+              "name": "PALIPERIDONE PALMITATE",
+              "strength": "78MG/0.5ML (78MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SUSPENSION, EXTENDED RELEASE",
+          "route": "INTRAMUSCULAR",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "005",
+          "reference_drug": "Yes",
+          "brand_name": "ERZOFRI",
+          "active_ingredients": [
+            {
+              "name": "PALIPERIDONE PALMITATE",
+              "strength": "234MG/1.5ML (156MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SUSPENSION, EXTENDED RELEASE",
+          "route": "INTRAMUSCULAR",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20250723",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "application_docs": [
+            {
+              "id": "82922",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/219155Orig1s000ltr.pdf",
+              "date": "20250725",
+              "type": "Letter"
+            },
+            {
+              "id": "82931",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/219155s000lbl.pdf",
+              "date": "20250725",
+              "type": "Label"
+            },
+            {
+              "id": "83179",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/219155Orig1s000TOC.html",
+              "date": "20250825",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20261210",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87980",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/219155Orig1s003;219155Orig1s005ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20261210",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87981",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/219155Orig1s003;219155Orig1s005ltr.pdf",
+              "date": "20261211",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20260630",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "86426",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/219155Orig1s004ltr.pdf",
+              "date": "20260702",
+              "type": "Letter"
+            },
+            {
+              "id": "86509",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/219155s004lbl.pdf",
+              "date": "20260710",
+              "type": "Label"
+            },
+            {
+              "id": "86510",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/219155s004lbl.pdf#page=14",
+              "date": "20260710",
+              "type": "Medication Guide"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA219155",
+      "sponsor_name": "LEO PHARMA AS",
+      "openfda": {
+        "application_number": [
+          "NDA219155"
+        ],
+        "brand_name": [
+          "ANZUPGO"
+        ],
+        "generic_name": [
+          "DELGOCITINIB"
+        ],
+        "manufacturer_name": [
+          "LEO Pharma, Inc"
+        ],
+        "product_ndc": [
+          "50222-280"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "DELGOCITINIB"
+        ],
+        "rxcui": [
+          "2721167",
+          "2721172"
+        ],
+        "spl_id": [
+          "b9b700de-082b-4a74-82de-f5d177e95a4d"
+        ],
+        "spl_set_id": [
+          "a59bf36e-6f04-4b47-b385-8040c95f040c"
+        ],
+        "package_ndc": [
+          "50222-280-91",
+          "50222-280-30",
+          "50222-280-99"
+        ],
+        "nui": [
+          "N0000190858",
+          "N0000190857"
+        ],
+        "pharm_class_epc": [
+          "Janus Kinase Inhibitor [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Janus Kinase Inhibitors [MoA]"
+        ],
+        "unii": [
+          "9L0Q8KK220"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "ANZUPGO",
+          "active_ingredients": [
+            {
+              "name": "DELGOCITINIB",
+              "strength": "2%"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "CREAM",
+          "route": "TOPICAL",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20260804",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "86808",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s003lbl.pdf",
+              "date": "20260804",
+              "type": "Label"
+            },
+            {
+              "id": "86810",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s003lbl.pdf#page=24",
+              "date": "20260804",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20260401",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "application_docs": [
+            {
+              "id": "85635",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934Orig1s000lbl.pdf",
+              "date": "20260402",
+              "type": "Label"
+            },
+            {
+              "id": "85636",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s000ltr.pdf",
+              "date": "20260402",
+              "type": "Letter"
+            },
+            {
+              "id": "85914",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/220934Orig1s000TOC.html",
+              "date": "20260515",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "20261211",
+          "review_priority": "N/A",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87989",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s002, s008ltr.pdf",
+              "date": "20261215",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20261211",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87988",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s002, s008ltr.pdf",
+              "date": "20261215",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA220934",
+      "sponsor_name": "ELI LILLY AND CO",
+      "openfda": {
+        "application_number": [
+          "NDA220934"
+        ],
+        "brand_name": [
+          "FOUNDAYO"
+        ],
+        "generic_name": [
+          "ORFORGLIPRON"
+        ],
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "product_ndc": [
+          "0002-4178",
+          "0002-4503",
+          "0002-4794",
+          "0002-4803",
+          "0002-4839",
+          "0002-4953"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "ORFORGLIPRON CALCIUM"
+        ],
+        "rxcui": [
+          "2739844",
+          "2739850",
+          "2739852",
+          "2739854",
+          "2739856",
+          "2739858",
+          "2739860",
+          "2739862",
+          "2739864",
+          "2739866",
+          "2739868",
+          "2739870"
+        ],
+        "spl_id": [
+          "ebe44919-a00d-4ea1-a511-18e6a87da34c"
+        ],
+        "spl_set_id": [
+          "8ac446c5-feba-474f-a103-23facb9b5c62"
+        ],
+        "package_ndc": [
+          "0002-4178-01",
+          "0002-4178-31",
+          "0002-4178-62",
+          "0002-4503-01",
+          "0002-4503-31",
+          "0002-4794-01",
+          "0002-4794-31",
+          "0002-4803-01",
+          "0002-4803-31",
+          "0002-4839-01",
+          "0002-4839-31",
+          "0002-4953-01",
+          "0002-4953-31"
+        ],
+        "unii": [
+          "VI5M9OZV2X"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 2.5MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "005",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 14.5MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 5.5MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 0.8MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "006",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 17.2MG BASE"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "004",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 9MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        }
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

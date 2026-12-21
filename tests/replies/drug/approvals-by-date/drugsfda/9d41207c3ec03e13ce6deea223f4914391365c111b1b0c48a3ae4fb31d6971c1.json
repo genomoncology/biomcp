@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date%3A%5B20261212%20TO%2020261213%5D&limit=250&sort=application_number%3Aasc",
+  "exchanges": [
+    {
+      "fetched": 1797599476,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 423,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    }
+  ]
+}

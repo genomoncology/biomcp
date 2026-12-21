@@ -1,0 +1,117 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/product-information/damaged-doc-epar-product-information_en.pdf",
+  "exchanges": [
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "32b3675c54d73c31b3fa72c20535729ac3a78fd0176018f7ca00a06e7e6071dc-0.bin"
+      }
+    }
+  ]
+}

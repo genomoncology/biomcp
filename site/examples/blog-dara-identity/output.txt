@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "sources": [
+    "mychem",
+    "drugbank-open",
+    "chembl",
+    "drugcentral",
+    "gtopdb",
+    "unii",
+    "ndc",
+    "openfda-xref"
+  ],
+  "drug": {
+    "id": "FVICRBSEYSHKFY-JYQNNKODSA-N",
+    "name": "Daraxonrasib",
+    "type": "synthetic organic"
+  }
+}

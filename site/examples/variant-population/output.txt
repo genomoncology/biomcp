@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "car",
+      "state": "ok"
+    },
+    {
+      "source": "gnomad",
+      "state": "ok"
+    }
+  ],
+  "problems": [
+    "car representations.build",
+    "car representations.expression",
+    "gnomad joint.dataset_version"
+  ],
+  "dataset": "gnomad_r4",
+  "exome": {
+    "data_type": "exomes",
+    "ac": 2,
+    "an": 1460618,
+    "release": "4.1.0"
+  }
+}

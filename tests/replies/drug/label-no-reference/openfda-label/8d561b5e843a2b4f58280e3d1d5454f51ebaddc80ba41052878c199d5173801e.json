@@ -1,0 +1,322 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22valproate%22%20OR%20openfda.generic_name%3A%22valproate%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796742706,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 1413,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 5
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260312",
+              "id": "26ef4322-135d-47fc-9521-48c871ecf9a2",
+              "openfda": {
+                "application_number": [
+                  "ANDA076295"
+                ],
+                "brand_name": [
+                  "Valproate Sodium"
+                ],
+                "generic_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Sagent Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "25021-797"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "rxcui": [
+                  "1099648"
+                ],
+                "spl_id": [
+                  "26ef4322-135d-47fc-9521-48c871ecf9a2"
+                ],
+                "spl_set_id": [
+                  "8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad"
+                ],
+                "package_ndc": [
+                  "25021-797-05"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "5VOM6GYJ0D"
+                ]
+              },
+              "set_id": "8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad",
+              "spl_product_data_elements": [
+                "Valproate Sodium Valproate Sodium Valproate Sodium Valproic Acid Edetate Disodium Sodium Hydroxide Hydrochloric Acid Water"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproate Sodium Injection is indicated as an intravenous alternative in patients in whom oral administration of valproate products is temporarily not feasible in the following conditions: Monotherapy and adjunctive therapy of complex partial seizures and simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproate Sodium Injection is indicated as an intravenous alternative in patients for whom oral administration of valproate products is temporarily not feasible in the following conditions: Valproate Sodium Injection is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproate Sodium Injection is also indicated for use as sole and adjunctive therapy in the treatment of patients with simple and complex absence seizures, and adjunctively in patients with multiple seizure types that include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ) , Use in Specific Populations ( 8.1 ) , and Patient Counseling Information ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20241215",
+              "id": "f09a2148-edd9-4918-8359-7554ed263d3a",
+              "openfda": {
+                "application_number": [
+                  "ANDA076539"
+                ],
+                "brand_name": [
+                  "Valproate Sodium"
+                ],
+                "generic_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Fresenius Kabi USA, LLC"
+                ],
+                "product_ndc": [
+                  "63323-494"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "rxcui": [
+                  "1099648"
+                ],
+                "spl_id": [
+                  "f09a2148-edd9-4918-8359-7554ed263d3a"
+                ],
+                "spl_set_id": [
+                  "3dfb6da1-f66a-4618-9f74-d2d6c16c0b58"
+                ],
+                "package_ndc": [
+                  "63323-494-41",
+                  "63323-494-16"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0363323494414"
+                ],
+                "unii": [
+                  "5VOM6GYJ0D"
+                ]
+              },
+              "set_id": "3dfb6da1-f66a-4618-9f74-d2d6c16c0b58",
+              "spl_product_data_elements": [
+                "Valproate Sodium VALPROATE SODIUM EDETATE DISODIUM SODIUM HYDROXIDE HYDROCHLORIC ACID VALPROATE SODIUM VALPROIC ACID"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproate sodium injection is indicated as an intravenous alternative in patients in whom oral administration of valproate products is temporarily not feasible in the following conditions: \u2022 Monotherapy and adjunctive therapy of complex partial seizures and simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproate sodium injection is indicated as an intravenous alternative in patients for whom oral administration of valproate products is temporarily not feasible in the following conditions: Valproate sodium injection is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproate sodium injection is also indicated for use as sole and adjunctive therapy in the treatment of patients with simple and complex absence seizures, and adjunctively in patients with multiple seizure types that include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20241024",
+              "id": "fff889dc-6006-43c2-be57-01b2a5724b26",
+              "openfda": {
+                "application_number": [
+                  "ANDA076539"
+                ],
+                "brand_name": [
+                  "Valproate Sodium"
+                ],
+                "generic_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Fresenius Kabi USA, LLC"
+                ],
+                "product_ndc": [
+                  "63323-494"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "rxcui": [
+                  "1099648"
+                ],
+                "spl_id": [
+                  "fff889dc-6006-43c2-be57-01b2a5724b26"
+                ],
+                "spl_set_id": [
+                  "c572ece7-03d3-4c2a-aeb5-61f2023b28ea"
+                ],
+                "package_ndc": [
+                  "63323-494-01",
+                  "63323-494-05"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "5VOM6GYJ0D"
+                ]
+              },
+              "set_id": "c572ece7-03d3-4c2a-aeb5-61f2023b28ea",
+              "spl_product_data_elements": [
+                "Valproate Sodium VALPROATE SODIUM VALPROATE SODIUM VALPROIC ACID EDETATE DISODIUM SODIUM HYDROXIDE HYDROCHLORIC ACID WATER"
+              ],
+              "version": "11",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproate sodium injection is indicated as an intravenous alternative in patients in whom oral administration of valproate products is temporarily not feasible in the following conditions: \u2022 Monotherapy and adjunctive therapy of complex partial seizures and simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproate sodium injection is indicated as an intravenous alternative in patients for whom oral administration of valproate products is temporarily not feasible in the following conditions: Valproate sodium injection is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproate sodium injection is also indicated for use as sole and adjunctive therapy in the treatment of patients with simple and complex absence seizures, and adjunctively in patients with multiple seizure types that include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See Warnings and Precautions ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ), Use in Specific Populations ( 8.1 ), and Patient Counseling Information ( 17 )] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 )] ."
+              ]
+            },
+            {
+              "effective_time": "20231206",
+              "id": "0610e50d-6447-4a0e-bc36-dc0bffa95c7d",
+              "openfda": {
+                "application_number": [
+                  "ANDA078523"
+                ],
+                "brand_name": [
+                  "Valproate Sodium"
+                ],
+                "generic_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Hikma Pharmaceuticals USA Inc."
+                ],
+                "product_ndc": [
+                  "0143-9785"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "rxcui": [
+                  "1099648"
+                ],
+                "spl_id": [
+                  "0610e50d-6447-4a0e-bc36-dc0bffa95c7d"
+                ],
+                "spl_set_id": [
+                  "bcf57b31-4811-4104-82b3-46fb91a53ee0"
+                ],
+                "package_ndc": [
+                  "0143-9785-01",
+                  "0143-9785-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "5VOM6GYJ0D"
+                ]
+              },
+              "set_id": "bcf57b31-4811-4104-82b3-46fb91a53ee0",
+              "spl_product_data_elements": [
+                "Valproate Sodium Valproate Sodium VALPROATE SODIUM VALPROIC ACID EDETATE DISODIUM SODIUM HYDROXIDE HYDROCHLORIC ACID"
+              ],
+              "version": "13",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproate Sodium Injection is indicated as an intravenous alternative in patients in whom oral administration of valproate products is temporarily not feasible in the following conditions: Monotherapy and adjunctive therapy of complex partial seizures and simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproate Sodium Injection is indicated as an intravenous alternative in patients for whom oral administration of valproate products is temporarily not feasible in the following conditions: Valproate Sodium Injection is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproate Sodium Injection is also indicated for use as sole and adjunctive therapy in the treatment of patients with simple and complex absence seizures, and adjunctively in patients with multiple seizure types that include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See WARNINGS AND PRECAUTIONS ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see WARNINGS AND PRECAUTIONS ( 5.2 , 5.3 , 5.4 ) , USE IN SPECIFIC POPULATIONS ( 8.1 ) , and PATIENT COUNSELING INFORMATION ( 17 ) ]. For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see CONTRAINIDICATIONS (4) ]."
+              ]
+            },
+            {
+              "effective_time": "20231120",
+              "id": "4b1e2230-e7d4-470f-9ec5-99d03e80e897",
+              "openfda": {
+                "application_number": [
+                  "ANDA078523"
+                ],
+                "brand_name": [
+                  "Valproate Sodium"
+                ],
+                "generic_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "manufacturer_name": [
+                  "Hikma Pharmaceuticals USA Inc."
+                ],
+                "product_ndc": [
+                  "0143-9637"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "VALPROATE SODIUM"
+                ],
+                "rxcui": [
+                  "1099648"
+                ],
+                "spl_id": [
+                  "4b1e2230-e7d4-470f-9ec5-99d03e80e897"
+                ],
+                "spl_set_id": [
+                  "7a687b2f-246d-4736-a20c-92421c263268"
+                ],
+                "package_ndc": [
+                  "0143-9637-01",
+                  "0143-9637-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0301439637103"
+                ],
+                "unii": [
+                  "5VOM6GYJ0D"
+                ]
+              },
+              "set_id": "7a687b2f-246d-4736-a20c-92421c263268",
+              "spl_product_data_elements": [
+                "Valproate Sodium Valproate Sodium VALPROATE SODIUM VALPROIC ACID EDETATE DISODIUM WATER SODIUM HYDROXIDE HYDROCHLORIC ACID"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Valproate Sodium Injection is indicated as an intravenous alternative in patients in whom oral administration of valproate products is temporarily not feasible in the following conditions: Monotherapy and adjunctive therapy of complex partial seizures and simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Valproate Sodium Injection is indicated as an intravenous alternative in patients for whom oral administration of valproate products is temporarily not feasible in the following conditions: Valproate Sodium Injection is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Valproate Sodium Injection is also indicated for use as sole and adjunctive therapy in the treatment of patients with simple and complex absence seizures, and adjunctively in patients with multiple seizure types that include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. See WARNINGS AND PRECAUTIONS ( 5.1 ) for statement regarding fatal hepatic dysfunction. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see WARNINGS AND PRECAUTIONS ( 5.2 , 5.3 , 5.4 ), USE IN SPECIFIC POPULATIONS ( 8.1 ), and PATIENT COUNSELING INFORMATION ( 17 )]. For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see CONTRAINIDICATIONS ( 4 )]."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

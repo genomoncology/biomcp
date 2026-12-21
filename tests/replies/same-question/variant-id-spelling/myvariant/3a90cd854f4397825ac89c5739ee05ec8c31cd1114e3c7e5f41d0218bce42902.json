@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=snpeff.ann.genename%3ABRAF%20AND%20snpeff.ann.hgvs_p%3A%28%22V600E%22%20OR%20%22Val600Glu%22%20OR%20%22p.V600E%22%20OR%20%22p.Val600Glu%22%29&size=10&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Cchrom%2Chg19%2Chg38%2Csnpeff.ann&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796419678,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 267,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":2,"max_score":27.8388,"hits":[{"_id":"chr7:g.140753335_140753336delinsTT","_score":27.8388,"chrom":"7","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"BRAF"},"rsid":"rs121913377"},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"cdna":{"length":"2946","position":"1861"},"cds":{"length":"2301","position":"1799"},"effect":"missense_variant","feature_id":"NM_004333.4","feature_type":"transcript","gene_id":"BRAF","genename":"BRAF","hgvs_c":"c.1799_1800delinsAA","hgvs_p":"p.Val600Glu","protein":{"length":"766","position":"600"},"putative_impact":"MODERATE","rank":"15","total":"18","transcript_biotype":"protein_coding"}}},{"_id":"chr7:g.140753336A>T","_score":27.524542,"chrom":"7","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":13961},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"BRAF"},"rsid":"rs113488022"},"hg38":{"end":140753336,"start":140753336},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"cdna":{"length":"2946","position":"1860"},"cds":{"length":"2301","position":"1799"},"effect":"missense_variant","feature_id":"NM_004333.4","feature_type":"transcript","gene_id":"BRAF","genename":"BRAF","hgvs_c":"c.1799T>A","hgvs_p":"p.Val600Glu","protein":{"length":"766","position":"600"},"putative_impact":"MODERATE","rank":"15","total":"18","transcript_biotype":"protein_coding"}}}]}
+      }
+    }
+  ]
+}

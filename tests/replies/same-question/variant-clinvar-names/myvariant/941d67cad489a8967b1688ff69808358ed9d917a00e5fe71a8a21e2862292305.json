@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=clinvar.variant_id%3A4290&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796804123,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 73,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":3,"total":1,"max_score":1.0,"hits":[{"_id":"chr1:g.155235843T>C","_score":1.0,"chrom":"1","clingen":{"caid":"CA116767"},"clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":4290},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"GBA"},"rsid":"rs76763715"},"hg38":{"end":155235843,"start":155235843},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"2324","position":"1392"},"cds":{"length":"1611","position":"1226"},"effect":"missense_variant","feature_id":"NM_000157.3","feature_type":"transcript","gene_id":"GBA","genename":"GBA","hgvs_c":"c.1226A>G","hgvs_p":"p.Asn409Ser","protein":{"length":"536","position":"409"},"putative_impact":"MODERATE","rank":"9","total":"11","transcript_biotype":"protein_coding"},{"cdna":{"length":"2174","position":"1242"},"cds":{"length":"1464","position":"1079"},"effect":"missense_variant","feature_id":"NM_001171812.1","feature_type":"transcript","gene_id":"GBA","genename":"GBA","hgvs_c":"c.1079A>G","hgvs_p":"p.Asn360Ser","protein":{"length":"487","position":"360"},"putative_impact":"MODERATE","rank":"8","total":"10","transcript_biotype":"protein_coding"},{"cdna":{"length":"2583","position":"1651"},"cds":{"length":"1611","position":"1226"},"effect":"missense_variant","feature_id":"NM_001005741.2","feature_type":"transcript","gene_id":"GBA","genename":"GBA","hgvs_c":"c.1226A>G","hgvs_p":"p.Asn409Ser","protein":{"length":"536","position":"409"},"putative_impact":"MODERATE","rank":"10","total":"12","transcript_biotype":"protein_coding"},{"cdna":{"length":"2564","position":"1632"},"cds":{"length":"1611","position":"1226"},"effect":"missense_variant","feature_id":"NM_001005742.2","feature_type":"transcript","gene_id":"GBA","genename":"GBA","hgvs_c":"c.1226A>G","hgvs_p":"p.Asn409Ser","protein":{"length":"536","position":"409"},"putative_impact":"MODERATE","rank":"10","total":"12","transcript_biotype":"protein_coding"},{"cdna":{"length":"2400","position":"1468"},"cds":{"length":"1350","position":"965"},"effect":"missense_variant","feature_id":"NM_001171811.1","feature_type":"transcript","gene_id":"GBA","genename":"GBA","hgvs_c":"c.965A>G","hgvs_p":"p.Asn322Ser","protein":{"length":"449","position":"322"},"putative_impact":"MODERATE","rank":"8","total":"10","transcript_biotype":"protein_coding"}]}}]}
+      }
+    }
+  ]
+}

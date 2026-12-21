@@ -1,0 +1,26 @@
+{
+  "method": "GET",
+  "source": "clinpgx",
+  "url": "https://api.clinpgx.org/v1/data/clinicalAnnotation?location.genes.symbol=NOTAREALGENE&view=min",
+  "exchanges": [
+    {
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "status": "fail",
+          "data": {
+            "errors": [
+              {
+                "message": "No results matching criteria."
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

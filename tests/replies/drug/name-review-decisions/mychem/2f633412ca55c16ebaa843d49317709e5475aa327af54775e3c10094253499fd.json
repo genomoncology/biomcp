@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/B72HH48FLU?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796751712,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 92,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"B72HH48FLU","_version":1,"drugbank":{"_license":"https://bit.ly/3Hikpvm","id":"DB00065","name":"Infliximab","synonyms":["IMMUNOGLOBULIN G (HUMAN-MOUSE MONOCLONAL CA2 HEAVY CHAIN ANTI-HUMAN TUMOR NECROSIS FACTOR), DISULFIDE WITH HUMAN-MOUSE MONOCLONAL CA2 LIGHT CHAIN, DIMER","Infliximab","Infliximab (genetical recombination)","Infliximab-abda","Infliximab-axxq","Infliximab-dyyb","Infliximab-qbtx"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","id":"4974","synonyms":["INFLIXIMAB-QBTX","inflectra","infliximab","remicade","infliximab-dyyb"],"xrefs":{"chebi":"CHEBI:749571","chembl_id":"CHEMBL1201581","drugbank_id":"DB00065","inn_id":"7602","iuphar_ligand_id":"5004","kegg_drug":"D02598","mesh_descriptor_ui":"D000069285","mmsl":["11846","230325","33395","33397","353325","7489","d04342"],"nddf":["007640","016773","017837"],"nui":"N0000148580","pubchem_cid":[],"rxnorm":"1790539","snomedct_us":["108675009","386891004"],"umlscui":"C0666743","unii":"B72HH48FLU","vandf":["4021126","4036143"],"vuid":"4021126"}},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"INFLIXIMAB","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C1789","rxcui":"191831","unii":"B72HH48FLU"}}
+      }
+    }
+  ]
+}

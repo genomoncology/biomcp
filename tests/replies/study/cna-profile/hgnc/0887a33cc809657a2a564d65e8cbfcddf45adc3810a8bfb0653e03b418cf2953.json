@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796764980,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5916,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:9186\tPOLQ\tDNA polymerase theta\tprotein-coding gene\tgene with protein product\tApproved\t3q13.33\tPOLH\t\t\t\"polymerase (DNA directed), theta|polymerase (DNA) theta\"\tDNA polymerases\t535\t1999-04-15\t\t2016-07-11\t2023-01-20\t10721\tENSG00000051341\tOTTHUMG00000159396\tuc003eee.5\tAF052573\tNM_199420\tCCDS33833\tO75417\t10395804\tMGI:2155399\tRGD:1309795\t\tPOLQ\t604419\t\t\t\t\t\t\t\t\t\tHGNC:9186\t\t\t\t\t2.7.7.7\t\t\t\t\tHGNC:9186\t\"ENST00000264233.6|NM_199420.4\"\t\n"
+      }
+    }
+  ]
+}

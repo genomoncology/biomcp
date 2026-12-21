@@ -1,0 +1,55 @@
+{
+  "feature": "article-get",
+  "live_check": "local-only argument validation with offline mode; no source requests",
+  "story": "A refused article ID names, as its valid value, only the ID forms that command takes: the reader names no DOI, whether the ID was a DOI or malformed, citations name no Europe PMC preprint ID, and get names all four forms.",
+  "steps": [
+    {
+      "run": ["article", "text", "10.64898/2026.09.05.749365"],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "input",
+        "/error/valid_values": ["A PubMed ID such as 39214094, a PMC ID such as PMC5606870, or a Europe PMC preprint ID such as PPR1295425."]
+      }
+    },
+    {
+      "run": ["article", "text", "PMC 5606870"],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "input",
+        "/error/valid_values": ["A PubMed ID such as 39214094, a PMC ID such as PMC5606870, or a Europe PMC preprint ID such as PPR1295425."]
+      }
+    },
+    {
+      "run": ["article", "citations", "PPR1295425"],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "pmid",
+        "/error/valid_values": ["PMID, PMC or DOI; iCite accepts only a PMID."]
+      }
+    },
+    {
+      "run": ["get", "article", "PMID 39214094"],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "input",
+        "/error/valid_values": ["PubMed IDs, PMC IDs, DOIs or Europe PMC preprint IDs, in input order."]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2139 @@
+{
+  "$defs": {
+    "Accession": {
+      "description": "A reference sequence accession: RefSeq or Ensembl with its version, or LRG.",
+      "pattern": "^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENS[GTP][0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$",
+      "type": "string"
+    },
+    "AcmgAmp2015Code": {
+      "description": "Variant classification code from the 2015 ACMG/AMP guidelines.",
+      "enum": [
+        "pathogenic",
+        "likely_pathogenic",
+        "uncertain_significance",
+        "likely_benign",
+        "benign"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "The evidence supports a disease-causing effect in the stated condition.",
+        "The evidence favors a disease-causing effect but does not reach the pathogenic classification.",
+        "Available evidence cannot establish a disease-causing or benign effect.",
+        "The evidence favors a benign effect but does not reach the benign classification.",
+        "The evidence supports that the variant does not cause the stated condition."
+      ]
+    },
+    "AmpAscoCap2017LevelCode": {
+      "description": "Evidence level code from the 2017 AMP/ASCO/CAP guidelines.",
+      "enum": [
+        "level_a",
+        "level_b",
+        "level_c",
+        "level_d"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Supported by an FDA approval or included in professional practice guidelines.",
+        "Supported by adequately powered studies and agreement among experts.",
+        "Supported by investigational use, approval in another tumor type, or several small studies with some consensus.",
+        "Supported by preclinical research or a few case reports without expert consensus."
+      ]
+    },
+    "AmpAscoCap2017TierCode": {
+      "description": "Tier code from the 2017 AMP/ASCO/CAP guidelines.",
+      "enum": [
+        "tier_i",
+        "tier_ii",
+        "tier_iii",
+        "tier_iv"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Strong clinical significance for treatment, diagnosis or prognosis, supported by level A or B evidence.",
+        "Potential clinical significance for treatment, diagnosis or prognosis, supported by level C or D evidence.",
+        "The available evidence leaves the variant's clinical significance uncertain.",
+        "The evidence supports a benign or likely benign classification."
+      ]
+    },
+    "Attribution": {
+      "description": "Provenance for one source record.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher approved the record, with its supplied calendar precision."
+        },
+        "evaluated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the claim was evaluated by the source, with its supplied calendar precision."
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the record was made public, with its supplied calendar precision."
+        },
+        "record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the record in which the publisher made the assertion."
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Release of the publisher's dataset that contained this record."
+        },
+        "source": {
+          "$ref": "#/$defs/Text",
+          "description": "Source responsible for the claim."
+        },
+        "submitter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source submitter or panel."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "URL for the published record that supports this attribution.",
+          "format": "uri"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version identifier assigned to the particular source record."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "Build": {
+      "description": "The assembly stated by the source; no default is inferred.",
+      "enum": [
+        "GRCh37",
+        "GRCh38"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Genome Reference Consortium human build 37.",
+        " Genome Reference Consortium human build 38."
+      ],
+      "x-enum-open": true
+    },
+    "Category": {
+      "description": "A source gene-level category.",
+      "enum": [
+        "amplification",
+        "deletion",
+        "fusion",
+        "exon_mutation",
+        "oncogenic_mutation",
+        "residue"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "A stated gene amplification.",
+        "A stated gene deletion.",
+        "A stated gene fusion.",
+        "An exon-scoped molecular change.",
+        "A source category of oncogenic mutations, without classifying a member.",
+        "Every variant at a stated protein site."
+      ]
+    },
+    "Chromosome": {
+      "description": "A primary chromosome in the caller's reference build.",
+      "pattern": "^([1-9]|1[0-9]|2[0-2]|X|Y|MT)$",
+      "type": "string"
+    },
+    "CivicEvidenceLevelCode": {
+      "description": "Evidence level code used by CIViC.",
+      "enum": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "A clinically validated association, such as one supporting regulatory approval or a practice guideline.",
+        "An association supported by a clinical study more informative than a series of individual cases.",
+        "An association documented in one or more individual patient case reports.",
+        "A direct association observed in preclinical work, such as an experiment in a model system.",
+        "An association inferred indirectly from results that did not directly test the claim."
+      ]
+    },
+    "ClinVarAlleleId": {
+      "description": " An allele identifier inside a ClinVar record, not a variant identifier.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "ClinVarVariationId": {
+      "description": " A ClinVar variation record, which may represent a compound.",
+      "pattern": "^clinvar:(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "ClingenCgcVicc2022Code": {
+      "description": "Somatic variant classification code from the 2022 ClinGen/CGC/VICC guidelines.",
+      "enum": [
+        "oncogenic",
+        "likely_oncogenic",
+        "uncertain_significance",
+        "likely_benign",
+        "benign"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "The evidence meets the framework's threshold for a cancer-promoting effect.",
+        "The evidence favors a cancer-promoting effect below the framework's oncogenic threshold.",
+        "The framework's evidence does not establish a cancer-promoting or benign effect.",
+        "The evidence favors a benign effect below the framework's benign threshold.",
+        "The evidence meets the framework's threshold for a benign somatic effect."
+      ]
+    },
+    "ClingenDosageScoreCode": {
+      "description": "Dosage sensitivity score code used by ClinGen.",
+      "enum": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "30",
+        "40"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "No published evidence supports a phenotype caused by losing or gaining a copy, as scored.",
+        "Little evidence supports the effect of the copy loss or gain being scored.",
+        "Emerging evidence supports the effect of the copy loss or gain being scored.",
+        "Sufficient evidence supports the effect of the copy loss or gain being scored.",
+        "The gene is associated with an autosomal recessive phenotype.",
+        "Evidence argues against a phenotype caused by the copy loss or gain being scored."
+      ]
+    },
+    "ClingenGeneValidity2017Code": {
+      "description": "Gene-disease validity classification code used by ClinGen.",
+      "enum": [
+        "definitive",
+        "strong",
+        "moderate",
+        "limited",
+        "disputed",
+        "refuted",
+        "no_known_disease_relationship"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Strong evidence for the gene-disease relationship has been replicated over time.",
+        "Substantial genetic and supporting evidence connects the gene and disease.",
+        "Several lines of evidence support the relationship without reaching the strong category.",
+        "Some evidence supports the relationship, but the evidence base is small.",
+        "Contradictory evidence calls the reported gene-disease relationship into question.",
+        "Contradictory evidence outweighs support for the reported gene-disease relationship.",
+        "ClinGen has found no convincing reported evidence connecting the gene and disease."
+      ]
+    },
+    "ClingenLowPenetrance2024Code": {
+      "description": "Variant classification code from the 2024 ClinGen guidance on low penetrance and risk alleles.",
+      "enum": [
+        "pathogenic_low_penetrance",
+        "likely_pathogenic_low_penetrance",
+        "established_risk_allele",
+        "likely_risk_allele",
+        "uncertain_risk_allele"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "A disease-causing variant that manifests in only a fraction of carriers.",
+        "A variant likely to cause disease, with disease manifesting in only a fraction of carriers.",
+        "Association studies provide strong evidence that the allele increases disease risk.",
+        "Association studies support an increase in disease risk with intermediate confidence.",
+        "Some evidence links the allele to increased disease risk, with low confidence in the association."
+      ]
+    },
+    "ClinvarAlleleOriginCode": {
+      "description": "Checked ClinVar allele origin codes.",
+      "enum": [
+        "germline",
+        "somatic",
+        "de_novo",
+        "inherited",
+        "maternal",
+        "paternal",
+        "biparental",
+        "uniparental",
+        "not_provided",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "ClinvarClassificationCode": {
+      "enum": [
+        "germline",
+        "somatic_clinical_impact",
+        "oncogenicity"
+      ],
+      "type": "string"
+    },
+    "ClinvarHaplotypeKind": {
+      "enum": [
+        "Haplotype"
+      ],
+      "type": "string"
+    },
+    "ClinvarHaplotypeMember": {
+      "description": "One variant or allele listed by ClinVar as a member of a haplotype.",
+      "properties": {
+        "allele_id": {
+          "$ref": "#/$defs/ClinVarAlleleId",
+          "description": "ClinVar Allele ID for this member, in decimal digits."
+        },
+        "id": {
+          "$ref": "#/$defs/ClinVarVariationId",
+          "description": "ClinVar Variation ID for this member, in decimal digits."
+        }
+      },
+      "required": [
+        "id",
+        "allele_id"
+      ],
+      "type": "object"
+    },
+    "ClinvarReviewStatusCode": {
+      "description": "Checked ClinVar review status codes.",
+      "enum": [
+        "practice_guideline",
+        "expert_panel",
+        "criteria_provided_multiple_submitters_no_conflicts",
+        "criteria_provided_conflicting_classifications",
+        "criteria_provided_multiple_submitters",
+        "criteria_provided_single_submitter",
+        "no_assertion_criteria_provided",
+        "no_classification_provided",
+        "no_classification_for_the_individual_variant"
+      ],
+      "type": "string"
+    },
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "Direction": {
+      "description": "Assessment direction stated by the source.",
+      "enum": [
+        "supports",
+        "disputes",
+        "neutral"
+      ],
+      "type": "string",
+      "x-enum-open": true
+    },
+    "EnsemblGeneId": {
+      "description": " A human Ensembl gene stable identifier with a separately retained version.",
+      "pattern": "^ENSG[0-9]{11}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?$",
+      "type": "string"
+    },
+    "FrameworkCode": {
+      "description": "A code in one explicitly named source framework.",
+      "oneOf": [
+        {
+          "description": "ClinVar publisher review status.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ClinvarReviewStatusCode",
+              "description": "ClinVar publisher review status."
+            },
+            "system": {
+              "const": "clinvar_review_status",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `clinvar_review_status`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinVar publisher allele origin.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ClinvarAlleleOriginCode",
+              "description": "ClinVar publisher allele origin."
+            },
+            "system": {
+              "const": "clinvar_allele_origin",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `clinvar_allele_origin`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "OncoKB classification of the alteration's effect on cancer development.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/OncokbOncogenicityCode",
+              "description": "OncoKB classification of the alteration's effect on cancer development."
+            },
+            "system": {
+              "const": "oncokb_oncogenicity",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `oncokb_oncogenicity`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "OncoKB level for therapeutic sensitivity, resistance, diagnosis or prognosis.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/OncokbLevelCode",
+              "description": "OncoKB level for therapeutic sensitivity, resistance, diagnosis or prognosis."
+            },
+            "system": {
+              "const": "oncokb_level",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `oncokb_level`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "CIViC category describing the kind of study or inference backing the claim.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/CivicEvidenceLevelCode",
+              "description": "CIViC category describing the kind of study or inference backing the claim."
+            },
+            "system": {
+              "const": "civic_evidence_level",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `civic_evidence_level`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "2015 ACMG/AMP classification of a variant's role in a Mendelian condition.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/AcmgAmp2015Code",
+              "description": "2015 ACMG/AMP classification of a variant's role in a Mendelian condition."
+            },
+            "system": {
+              "const": "acmg_amp_2015",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `acmg_amp_2015`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinGen category for a low-penetrance variant or a disease risk allele.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ClingenLowPenetrance2024Code",
+              "description": "ClinGen category for a low-penetrance variant or a disease risk allele."
+            },
+            "system": {
+              "const": "clingen_low_penetrance_2024",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `clingen_low_penetrance_2024`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "2017 AMP/ASCO/CAP tier for a somatic variant's clinical significance.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/AmpAscoCap2017TierCode",
+              "description": "2017 AMP/ASCO/CAP tier for a somatic variant's clinical significance."
+            },
+            "system": {
+              "const": "amp_asco_cap_2017_tier",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `amp_asco_cap_2017_tier`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "2017 AMP/ASCO/CAP evidence level underlying the somatic interpretation.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/AmpAscoCap2017LevelCode",
+              "description": "2017 AMP/ASCO/CAP evidence level underlying the somatic interpretation."
+            },
+            "system": {
+              "const": "amp_asco_cap_2017_level",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `amp_asco_cap_2017_level`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinGen, CGC and VICC classification of whether a somatic variant promotes cancer.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ClingenCgcVicc2022Code",
+              "description": "ClinGen, CGC and VICC classification of whether a somatic variant promotes cancer."
+            },
+            "system": {
+              "const": "clingen_cgc_vicc_2022",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `clingen_cgc_vicc_2022`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Kind of assessment submitted to ClinVar, such as germline pathogenicity.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ClinvarClassificationCode",
+              "description": "Kind of assessment submitted to ClinVar, such as germline pathogenicity."
+            },
+            "system": {
+              "const": "clinvar_classification_type",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `clinvar_classification_type`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Sequence Ontology consequence or edit.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/SoCode",
+              "description": "Sequence Ontology consequence or edit."
+            },
+            "system": {
+              "const": "so",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `so`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "HPO mode of inheritance.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/HpoInheritanceCode",
+              "description": "HPO mode of inheritance."
+            },
+            "system": {
+              "const": "hpo",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `hpo`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinGen assessment of the evidence linking a gene to a condition.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ClingenGeneValidity2017Code",
+              "description": "ClinGen assessment of the evidence linking a gene to a condition."
+            },
+            "system": {
+              "const": "clingen_gene_validity_2017",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `clingen_gene_validity_2017`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinGen evidence score for the effect of losing or gaining a gene copy.",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ClingenDosageScoreCode",
+              "description": "ClinGen evidence score for the effect of losing or gaining a gene copy."
+            },
+            "system": {
+              "const": "clingen_dosage_score",
+              "description": "Selects which vocabulary defines the reported code. This branch uses `clingen_dosage_score`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "system",
+            "code"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "GeneRef": {
+      "description": "A source-stated gene reference; its label never implies an identifier.",
+      "properties": {
+        "ensembl_gene_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EnsemblGeneId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ensembl gene identifier with an `ENSG` prefix."
+        },
+        "hgnc_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HgncId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC gene identifier in `HGNC:<number>` form."
+        },
+        "label": {
+          "$ref": "#/$defs/Text",
+          "description": "Gene label supplied by the source."
+        },
+        "ncbi_gene_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NcbiGeneId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Positive numeric NCBI Gene identifier."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "GenomicInterval": {
+      "description": "An assembly-qualified zero-based half-open source interval.",
+      "properties": {
+        "build": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Build"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated assembly, omitted when absent."
+        },
+        "chromosome": {
+          "$ref": "#/$defs/Chromosome",
+          "description": "Canonical primary chromosome."
+        },
+        "span": {
+          "$ref": "#/$defs/Span0",
+          "description": "Checked zero-based half-open bounds; an empty span remains valid."
+        },
+        "strand": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Strand"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated strand, if available."
+        }
+      },
+      "required": [
+        "chromosome",
+        "span"
+      ],
+      "type": "object"
+    },
+    "HgncId": {
+      "description": "An HGNC identifier with canonical namespace and positive numeric value.",
+      "pattern": "^HGNC:(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "HgvsText": {
+      "description": "Reference-qualified notation with its original text, without a molecular parse.",
+      "pattern": "^(?!(?:[NX]P_[0-9]{6}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|[NX]P_(?!000)[0-9]{9}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENSP[0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))p0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))(?:\\([^)]*\\))?:[gcnrmo]\\.)(?![^:()]+\\((?:[NX]P_[0-9]{6}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|[NX]P_(?!000)[0-9]{9}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENSP[0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))p0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))\\):[gcnrmo]\\.)(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENS[GTP][0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)(?:\\((?:(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|ENS[GTP][0-9]{11}\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)|[A-Za-z][A-Za-z0-9._/@-]{0,254})\\))?:(?:[gcnrpmo]\\.[\\x21-\\x7e]*[0-9][\\x21-\\x7e]*|[pr]\\.(?:\\?|\\(\\?\\)|=|\\(=\\))|r\\.(?:spl\\??|\\(spl\\?\\)))$",
+      "type": "string"
+    },
+    "HpoInheritanceCode": {
+      "description": "Mode of inheritance identified by a Human Phenotype Ontology accession.",
+      "enum": [
+        "HP:0000006",
+        "HP:0000007",
+        "HP:0001417",
+        "HP:0001427",
+        "HP:0032113"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Autosomal dominant inheritance.",
+        "Autosomal recessive inheritance.",
+        "X-linked inheritance.",
+        "Mitochondrial inheritance.",
+        "Semidominant inheritance."
+      ]
+    },
+    "Method": {
+      "additionalProperties": false,
+      "description": "Source-stated method or guideline.",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/Text",
+          "description": "Source method label."
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source method version."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "NcbiGeneId": {
+      "description": "A positive NCBI Gene identifier in canonical decimal text.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "OncokbLevelCode": {
+      "description": "Evidence level code used by OncoKB.",
+      "enum": [
+        "level_1",
+        "level_2",
+        "level_3a",
+        "level_3b",
+        "level_4",
+        "level_r1",
+        "level_r2",
+        "level_dx1",
+        "level_dx2",
+        "level_dx3",
+        "level_px1",
+        "level_px2",
+        "level_px3"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "The FDA recognizes the biomarker as predicting response to an approved therapy for this indication.",
+        "Professional guidelines recommend the biomarker to predict response to an FDA-approved therapy for this indication.",
+        "Compelling clinical data support the biomarker as a predictor of drug response in this indication.",
+        "The biomarker predicts response to an approved or investigational drug in a different indication.",
+        "Compelling biological data support the biomarker as a predictor of drug response.",
+        "A standard-of-care biomarker predicts resistance to an FDA-approved therapy for this indication.",
+        "Compelling clinical evidence supports an investigational biomarker for drug resistance.",
+        "The FDA or professional guidelines recognize this biomarker as required to diagnose the disease.",
+        "The FDA or professional guidelines recognize this biomarker as supporting the diagnosis.",
+        "Clinical evidence suggests that the biomarker may help diagnose the disease.",
+        "The FDA or professional guidelines recognize a prognostic association supported by adequately powered studies.",
+        "The FDA or professional guidelines recognize a prognostic association supported by one or more small studies.",
+        "Adequately powered clinical studies support the biomarker's prognostic association."
+      ]
+    },
+    "OncokbOncogenicityCode": {
+      "description": "Oncogenicity code used by OncoKB.",
+      "enum": [
+        "oncogenic",
+        "likely_oncogenic",
+        "likely_neutral",
+        "inconclusive",
+        "resistance",
+        "unknown"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "OncoKB classifies the alteration as having a cancer-promoting effect.",
+        "OncoKB considers a cancer-promoting effect likely given the available evidence.",
+        "OncoKB considers the alteration likely to lack an oncogenic effect.",
+        "Available evidence does not establish an oncogenic or neutral effect.",
+        "OncoKB records an association with resistance to therapy.",
+        "OncoKB has not assigned an oncogenic effect."
+      ]
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Pmid": {
+      "description": "Positive PubMed identifier.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "Position1": {
+      "description": "A positive one-based position, without an assembly or biological meaning.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Predicate": {
+      "description": "Relationship between the subject and object of a VA-Spec 1.1 proposition.",
+      "enum": [
+        "is_causal_for",
+        "is_oncogenic_for",
+        "has_clinical_significance_for",
+        "predicts_sensitivity_to",
+        "predicts_resistance_to",
+        "is_diagnostic_inclusion_criterion_for",
+        "is_diagnostic_exclusion_criterion_for",
+        "associated_with_better_outcome_for",
+        "associated_with_worse_outcome_for",
+        "impacts_function_of"
+      ],
+      "type": "string",
+      "x-enum-open": true
+    },
+    "ProfileExpression": {
+      "description": "Exact source text together with its parsed Boolean tree.",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Text",
+          "description": "Original Boolean expression from CIViC's `rawName`."
+        },
+        "tree": {
+          "$ref": "#/$defs/ProfileNode",
+          "description": "Parsed tree of variant references and Boolean operators."
+        }
+      },
+      "required": [
+        "source",
+        "tree"
+      ],
+      "type": "object"
+    },
+    "ProfileNode": {
+      "description": "Source-stated Boolean relations. No node implies same-allele phase.",
+      "oneOf": [
+        {
+          "description": "One variant referenced by the Boolean expression.",
+          "properties": {
+            "operator": {
+              "const": "member",
+              "description": "Selects how the variant references in this expression are combined. This branch uses `member`.",
+              "type": "string"
+            },
+            "record": {
+              "$ref": "#/$defs/Curie",
+              "description": "Variant identifier used in the expression, in prefix:local form."
+            }
+          },
+          "required": [
+            "operator",
+            "record"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Every operand is required by the source expression.",
+          "properties": {
+            "operands": {
+              "description": "Source operands in expression order.",
+              "items": {
+                "$ref": "#/$defs/ProfileNode"
+              },
+              "type": "array"
+            },
+            "operator": {
+              "const": "and",
+              "description": "Selects how the variant references in this expression are combined. This branch uses `and`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operator",
+            "operands"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Alternatives in the source expression.",
+          "properties": {
+            "operands": {
+              "description": "Source alternatives in expression order.",
+              "items": {
+                "$ref": "#/$defs/ProfileNode"
+              },
+              "type": "array"
+            },
+            "operator": {
+              "const": "or",
+              "description": "Selects how the variant references in this expression are combined. This branch uses `or`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operator",
+            "operands"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Source negation of one member.",
+          "properties": {
+            "operand": {
+              "$ref": "#/$defs/ProfileNode",
+              "description": "Negated source member."
+            },
+            "operator": {
+              "const": "not",
+              "description": "Selects how the variant references in this expression are combined. This branch uses `not`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operator",
+            "operand"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Proposition": {
+      "description": "Domain of a source claim.",
+      "enum": [
+        "pathogenicity",
+        "oncogenicity",
+        "clinical_significance",
+        "therapeutic_response",
+        "diagnostic",
+        "prognostic",
+        "functional_impact",
+        "gene_disease_validity",
+        "haploinsufficiency",
+        "triplosensitivity",
+        "gene_role"
+      ],
+      "type": "string",
+      "x-enum-open": true
+    },
+    "ProteinSite": {
+      "additionalProperties": false,
+      "description": "A residue or residue interval, without a variant assertion.",
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position1"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Last one-based residue, if a range."
+        },
+        "gene": {
+          "$ref": "#/$defs/SymbolGeneRef",
+          "description": "Source gene identity."
+        },
+        "position": {
+          "$ref": "#/$defs/Position1",
+          "description": "First one-based residue."
+        },
+        "protein": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Accession"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source protein accession."
+        },
+        "residue": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source residue label, if stated."
+        },
+        "transcript": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TranscriptReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source transcript, with version status kept."
+        }
+      },
+      "required": [
+        "gene",
+        "position"
+      ],
+      "type": "object"
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Region": {
+      "additionalProperties": false,
+      "description": "A numbered exon or intron with its stated total.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/RegionKind",
+          "description": "Whether the numbered region is an exon or an intron."
+        },
+        "number": {
+          "$ref": "#/$defs/Position1",
+          "description": "One-based position of the region in the stated series."
+        },
+        "total": {
+          "$ref": "#/$defs/Position1",
+          "description": "Total number of exons or introns in the stated series."
+        }
+      },
+      "required": [
+        "kind",
+        "number",
+        "total"
+      ],
+      "type": "object"
+    },
+    "RegionKind": {
+      "description": "An exon or intron in a source transcript annotation.",
+      "enum": [
+        "exon",
+        "intron"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Exon in transcript order.",
+        "Intron in transcript order."
+      ]
+    },
+    "SoCode": {
+      "enum": [
+        "SO:0001819",
+        "SO:0001624",
+        "SO:0001574",
+        "SO:0001575",
+        "SO:0001630",
+        "SO:0001627",
+        "SO:0001623",
+        "SO:0001587",
+        "SO:0001583",
+        "SO:0001822",
+        "SO:0001821",
+        "SO:0001589",
+        "SO:0001578",
+        "SO:0001619",
+        "SO:1000002",
+        "SO:0000159",
+        "SO:0000667",
+        "SO:1000035",
+        "SO:1000036",
+        "SO:1000032",
+        "SO:0002073"
+      ],
+      "type": "string"
+    },
+    "SourceConcept": {
+      "description": "One source concept with its optional ontology identifier.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Curie"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated concept identifier."
+        },
+        "label": {
+          "$ref": "#/$defs/Text",
+          "description": "Name used for the concept in the source, which can be supplied without an identifier."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "Span0": {
+      "description": "A zero-based half-open span with ordered bounds; empty spans are valid.",
+      "properties": {
+        "end": {
+          "description": "Zero-based interbase end offset, excluded from the span.",
+          "format": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "start": {
+          "description": "Zero-based interbase start offset, included in the span.",
+          "format": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "Strand": {
+      "description": "Source-stated forward or reverse strand.",
+      "enum": [
+        "+",
+        "-"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Forward strand.",
+        " Reverse strand."
+      ],
+      "x-enum-open": true
+    },
+    "Subject": {
+      "oneOf": [
+        {
+          "properties": {
+            "category": {
+              "$ref": "#/$defs/Category",
+              "description": "Kind of gene-level change named by the source."
+            },
+            "edit": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/FrameworkCode"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sequence Ontology code for the stated exon edit."
+            },
+            "gene": {
+              "$ref": "#/$defs/GeneRef",
+              "description": "Gene named by the source."
+            },
+            "label": {
+              "$ref": "#/$defs/Text",
+              "description": "Original label for the gene-level change."
+            },
+            "level": {
+              "const": "categorical",
+              "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `categorical`.",
+              "type": "string"
+            },
+            "partner": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/GeneRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Other gene in a stated fusion."
+            },
+            "region": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Region"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Numbered exon or intron named by the source."
+            },
+            "site": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ProteinSite"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Protein site named by the source."
+            }
+          },
+          "required": [
+            "level",
+            "gene",
+            "category",
+            "label"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Exact allele identifier or reference-qualified notation.",
+          "properties": {
+            "hgvs": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/HgvsText"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "HGVS expression identifying the allele with its stated reference sequence."
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/VariantId"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identifier assigned to this allele by its publisher."
+            },
+            "level": {
+              "const": "allele",
+              "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `allele`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "level"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Protein-level assertion, without genomic conversion.",
+          "properties": {
+            "gene": {
+              "$ref": "#/$defs/GeneRef",
+              "description": "Gene named in the protein-level assertion."
+            },
+            "hgvs": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/HgvsText"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "HGVS expression for the change at the protein level."
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Text"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Label supplied for the protein change when giving the assertion."
+            },
+            "level": {
+              "const": "protein",
+              "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `protein`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "level",
+            "gene"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "ClinVar haplotype and the full list of member identifiers it supplies.",
+          "properties": {
+            "accession": {
+              "$ref": "#/$defs/VcvId",
+              "description": "ClinVar variation accession beginning with VCV, without the version suffix."
+            },
+            "id": {
+              "$ref": "#/$defs/ClinVarVariationId",
+              "description": "ClinVar Variation ID for the haplotype record, in decimal digits."
+            },
+            "kind": {
+              "$ref": "#/$defs/ClinvarHaplotypeKind",
+              "description": "Record kind identifying a ClinVar haplotype."
+            },
+            "level": {
+              "const": "haplotype",
+              "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `haplotype`.",
+              "type": "string"
+            },
+            "members": {
+              "description": "All listed haplotype members in the order supplied by ClinVar.",
+              "items": {
+                "$ref": "#/$defs/ClinvarHaplotypeMember"
+              },
+              "type": "array"
+            },
+            "number_of_chromosomes": {
+              "$ref": "#/$defs/Text",
+              "description": "Reported chromosome count as text from ClinVar's `NumberOfChromosomes`."
+            },
+            "version": {
+              "$ref": "#/$defs/Text",
+              "description": "Version suffix published for the ClinVar accession."
+            }
+          },
+          "required": [
+            "level",
+            "kind",
+            "id",
+            "accession",
+            "version",
+            "number_of_chromosomes",
+            "members"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Variant identified by its publisher, with any additional representations that publisher supplies.",
+          "properties": {
+            "feature": {
+              "$ref": "#/$defs/Text",
+              "description": "Source label for the variant feature."
+            },
+            "feature_record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Curie"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Source feature identifier in prefix:local form, when given separately."
+            },
+            "forms": {
+              "description": "Allele or protein forms stated by the source.",
+              "items": {
+                "oneOf": [
+                  {
+                    "properties": {
+                      "hgvs": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/HgvsText"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "HGVS expression identifying the allele with its stated reference sequence."
+                      },
+                      "id": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/VariantId"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Identifier assigned to this allele by its publisher."
+                      },
+                      "level": {
+                        "const": "allele",
+                        "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `allele`.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "level"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "gene": {
+                        "$ref": "#/$defs/GeneRef",
+                        "description": "Gene named in the protein-level assertion."
+                      },
+                      "hgvs": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/HgvsText"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "HGVS expression for the change at the protein level."
+                      },
+                      "label": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/Text"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Label supplied for the protein change when giving the assertion."
+                      },
+                      "level": {
+                        "const": "protein",
+                        "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `protein`.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "level",
+                      "gene"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "level": {
+              "const": "source",
+              "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `source`.",
+              "type": "string"
+            },
+            "record": {
+              "$ref": "#/$defs/Curie",
+              "description": "Source variant identifier in prefix:local form."
+            }
+          },
+          "required": [
+            "level",
+            "record",
+            "feature"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Compound source profile, without inferred allele identity or phase.",
+          "properties": {
+            "expression": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ProfileExpression"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exact source expression and checked member relations."
+            },
+            "label": {
+              "$ref": "#/$defs/Text",
+              "description": "Exact display label that the publisher gives the compound profile."
+            },
+            "level": {
+              "const": "profile",
+              "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `profile`.",
+              "type": "string"
+            },
+            "members": {
+              "description": "Variants listed as members, in the publisher's order.",
+              "items": {
+                "oneOf": [
+                  {
+                    "properties": {
+                      "hgvs": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/HgvsText"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "HGVS expression identifying the allele with its stated reference sequence."
+                      },
+                      "id": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/VariantId"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Identifier assigned to this allele by its publisher."
+                      },
+                      "level": {
+                        "const": "allele",
+                        "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `allele`.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "level"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "gene": {
+                        "$ref": "#/$defs/GeneRef",
+                        "description": "Gene named in the protein-level assertion."
+                      },
+                      "hgvs": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/HgvsText"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "HGVS expression for the change at the protein level."
+                      },
+                      "label": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/Text"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Label supplied for the protein change when giving the assertion."
+                      },
+                      "level": {
+                        "const": "protein",
+                        "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `protein`.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "level",
+                      "gene"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "feature": {
+                        "$ref": "#/$defs/Text",
+                        "description": "Source label for the variant feature."
+                      },
+                      "feature_record": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/Curie"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Source feature identifier in prefix:local form, when given separately."
+                      },
+                      "forms": {
+                        "description": "Allele or protein forms stated by the source.",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "properties": {
+                                "hgvs": {
+                                  "anyOf": [
+                                    {
+                                      "$ref": "#/$defs/HgvsText"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "HGVS expression identifying the allele with its stated reference sequence."
+                                },
+                                "id": {
+                                  "anyOf": [
+                                    {
+                                      "$ref": "#/$defs/VariantId"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Identifier assigned to this allele by its publisher."
+                                },
+                                "level": {
+                                  "const": "allele",
+                                  "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `allele`.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "level"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
+                                "gene": {
+                                  "$ref": "#/$defs/GeneRef",
+                                  "description": "Gene named in the protein-level assertion."
+                                },
+                                "hgvs": {
+                                  "anyOf": [
+                                    {
+                                      "$ref": "#/$defs/HgvsText"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "HGVS expression for the change at the protein level."
+                                },
+                                "label": {
+                                  "anyOf": [
+                                    {
+                                      "$ref": "#/$defs/Text"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Label supplied for the protein change when giving the assertion."
+                                },
+                                "level": {
+                                  "const": "protein",
+                                  "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `protein`.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "level",
+                                "gene"
+                              ],
+                              "type": "object"
+                            }
+                          ]
+                        },
+                        "type": "array"
+                      },
+                      "level": {
+                        "const": "source",
+                        "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `source`.",
+                        "type": "string"
+                      },
+                      "record": {
+                        "$ref": "#/$defs/Curie",
+                        "description": "Source variant identifier in prefix:local form."
+                      }
+                    },
+                    "required": [
+                      "level",
+                      "record",
+                      "feature"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "record": {
+              "$ref": "#/$defs/Text",
+              "description": "Identifier of the compound variant profile assigned by its source."
+            }
+          },
+          "required": [
+            "level",
+            "record",
+            "label"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ensembl_gene_id": {
+              "anyOf": [
+                {
+                  "pattern": "^ENSG[0-9]{11}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Unversioned Ensembl gene accession in `ENSG` followed by eleven digits."
+            },
+            "hgnc_id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/HgncId"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "HGNC identifier in `HGNC:<number>` form."
+            },
+            "label": {
+              "$ref": "#/$defs/GeneSymbol",
+              "description": "Gene symbol supplied by the source."
+            },
+            "level": {
+              "const": "gene",
+              "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `gene`.",
+              "type": "string"
+            },
+            "ncbi_gene_id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NcbiGeneId"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Positive numeric NCBI Gene identifier."
+            }
+          },
+          "required": [
+            "level",
+            "label"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "interval": {
+              "$ref": "#/$defs/GenomicInterval",
+              "description": "Stated genomic interval on an explicit reference build."
+            },
+            "label": {
+              "$ref": "#/$defs/Text",
+              "description": "Source label for the region."
+            },
+            "level": {
+              "const": "region",
+              "description": "Selects which kind of variant or genomic subject this object describes. This branch uses `region`.",
+              "type": "string"
+            },
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Text"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Source identifier for the region."
+            }
+          },
+          "required": [
+            "level",
+            "interval",
+            "label"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SymbolGeneRef": {
+      "additionalProperties": false,
+      "description": "One gene label and the publisher identifiers known for it.",
+      "properties": {
+        "ensembl_gene_id": {
+          "anyOf": [
+            {
+              "pattern": "^ENSG[0-9]{11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Unversioned Ensembl gene accession in `ENSG` followed by eleven digits."
+        },
+        "hgnc_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HgncId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC gene identifier in `HGNC:<number>` form."
+        },
+        "label": {
+          "$ref": "#/$defs/GeneSymbol",
+          "description": "Gene symbol supplied by the source."
+        },
+        "ncbi_gene_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NcbiGeneId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Positive numeric NCBI Gene identifier."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "Term": {
+      "description": "A source label with explicitly supported codings in source order.",
+      "properties": {
+        "codings": {
+          "description": "Published vocabulary codes that the source explicitly associates with the label.",
+          "items": {
+            "$ref": "#/$defs/FrameworkCode"
+          },
+          "type": "array"
+        },
+        "label": {
+          "$ref": "#/$defs/Text",
+          "description": "Display wording used for the assessment or category in the source."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "TranscriptReference": {
+      "description": "A RefSeq (NM_, NR_, XM_, XR_) or Ensembl (ENST) transcript with or without its version, or an LRG transcript, which has no version.",
+      "pattern": "^(?:(?:N[MR]|X[MR])_(?:[0-9]{6}|(?!000)[0-9]{9})(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|ENST[0-9]{11}(?:\\.(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0}))?|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))t0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))$",
+      "type": "string"
+    },
+    "VariantId": {
+      "description": "Published variant-level identifiers, with each identifier's level retained.",
+      "pattern": "(^rs(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0})$|^CA(?=[0-9]{6,}(?:[^0-9]|$))(?:(?=[0-9]{6}(?:[^0-9]|$))0*(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0})|(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0}))$|^PA(?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0})$|^VCV(?!000000000)[0-9]{9}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?$|^clinvar:(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$|^COS[VMN](?:18446744073709551615|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0})$|^ga4gh:VA\\.[A-Za-z0-9_-]{32}$)",
+      "type": "string"
+    },
+    "VcvId": {
+      "description": " A ClinVar variation accession, possibly a haplotype or compound.",
+      "pattern": "^VCV(?!000000000)[0-9]{9}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?$",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.statement/8",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source claim, kept in its own framework and context.",
+  "properties": {
+    "allele_origin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Term"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Origin of the subject as stated in the record, such as germline or somatic."
+    },
+    "attribution": {
+      "$ref": "#/$defs/Attribution",
+      "description": "One source record and its provenance."
+    },
+    "citations": {
+      "description": "PubMed identifiers cited in support of this statement.",
+      "items": {
+        "$ref": "#/$defs/Pmid"
+      },
+      "type": "array"
+    },
+    "classification": {
+      "$ref": "#/$defs/Term",
+      "description": "Whole source classification label."
+    },
+    "condition": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceConcept"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source disease or tumor context."
+    },
+    "criteria": {
+      "description": "Source criterion labels in source order.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "criteria_not_met": {
+      "description": "Criteria assessed and not met.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "direction": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Direction"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source-stated assessment direction."
+    },
+    "gene_context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GeneRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Gene to which the publisher limits this assessment."
+    },
+    "method": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Method"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Method the publisher used to make or evaluate the claim."
+    },
+    "mode_of_inheritance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Term"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Pattern of inheritance associated with the claim's condition."
+    },
+    "predicate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Predicate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Relationship the publisher asserts between the subject and its context."
+    },
+    "proposition": {
+      "$ref": "#/$defs/Proposition",
+      "description": "Kind of claim, such as disease causality or drug response."
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Term"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publication or review state assigned by the source."
+    },
+    "strength": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Term"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source evidence level or review status."
+    },
+    "subject": {
+      "$ref": "#/$defs/Subject",
+      "description": "Source-owned subject reference."
+    },
+    "therapies": {
+      "description": "Therapies named in the statement, in the publisher's order.",
+      "items": {
+        "$ref": "#/$defs/SourceConcept"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "subject",
+    "proposition",
+    "classification",
+    "attribution"
+  ],
+  "title": "Statement",
+  "type": "object"
+}

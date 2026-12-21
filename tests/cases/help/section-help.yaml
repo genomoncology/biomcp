@@ -1,0 +1,237 @@
+{
+  "feature": "schema-discovery",
+  "live_check": "local-only generated help and parser refusals; no source requests",
+  "story": "Help on one get section answers with that section, the options its sources take and an example that reads it; a wrong section or extra word is refused with a help command that works, and no suggestion repeats help.",
+  "steps": [
+    {
+      "run": [
+        "help",
+        "get",
+        "drug",
+        "approvals"
+      ],
+      "mcp": [
+        "help",
+        "get",
+        "drug",
+        "approvals"
+      ],
+      "max_bytes": 5700,
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/status": "complete",
+        "/result/commands/*/command": [
+          [
+            "get",
+            "drug"
+          ]
+        ],
+        "/result/commands/0/sections/*/word": [
+          "approvals"
+        ],
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "input",
+            "--source",
+            "--decision-from",
+            "--decision-to",
+            "--product-number",
+            "--document-id",
+            "--section-limit",
+            "--section-offset"
+          ]
+        },
+        "/result/commands/0/arguments/*/description": {
+          "includes": "FDA Letter PDF ID only (not Label PDFs). Use label-history for Label PDFs. Limits: 25 MiB, 100 pages and 6144 escaped bytes per fragment. Reports scans without text.\nOnly with --source drugsfda. Only with section approvals. Value form: string; example: --document-id 64255. List IDs and types with --fields=application_docs.id,application_docs.type."
+        },
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/examples/0": {
+          "includes_all_of": [
+            "approvals"
+          ]
+        },
+        "/result/commands/0/description": "get drug approvals. Sources: drugsfda.\nListed choices accept any letter case; replies use their listed spelling."
+      }
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "drug",
+        "approvals"
+      ],
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "excludes": "--label-section"
+        }
+      }
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "drug",
+        "approvals"
+      ],
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "excludes": "--civic-kind"
+        }
+      }
+    },
+    {
+      "run": [
+        "help",
+        "drug",
+        "approvals"
+      ],
+      "mcp": [
+        "help",
+        "drug",
+        "approvals"
+      ],
+      "max_bytes": 4090,
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/status": "complete",
+        "/result/commands/*/command": [
+          [
+            "get",
+            "drug"
+          ]
+        ],
+        "/result/commands/0/sections/*/word": [
+          "approvals"
+        ],
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "--decision-from",
+            "--decision-to",
+            "--product-number",
+            "--document-id"
+          ],
+          "excludes": "--find"
+        },
+        "/result/commands/0/examples/0": {
+          "includes_all_of": [
+            "approvals"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "drug",
+        "approval"
+      ],
+      "exit": 2,
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.arguments",
+        "/error/valid_values": {
+          "includes": "approvals"
+        },
+        "/next/0/args": [
+          "help",
+          "get",
+          "drug"
+        ]
+      }
+    },
+    {
+      "run": [
+        "help",
+        "drug",
+        "approvals",
+        "extra"
+      ],
+      "exit": 2,
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/next/0/args": [
+          "help",
+          "drug"
+        ],
+        "/error/valid_values": {
+          "includes": "approvals"
+        }
+      }
+    },
+    {
+      "run": [
+        "help",
+        "drgu",
+        "approvals"
+      ],
+      "exit": 2,
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.unknown_command",
+        "/next/0/args": [
+          "help",
+          "drug"
+        ]
+      }
+    },
+    {
+      "run": [
+        "hepl"
+      ],
+      "exit": 2,
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.unknown_command",
+        "/next/0/args": [
+          "help"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "help"
+      ],
+      "exit": 2,
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/next/0/args": [
+          "help",
+          "get"
+        ]
+      }
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "help"
+      ],
+      "exit": 2,
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/next/0/args": [
+          "help",
+          "get"
+        ]
+      }
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "diagnostic",
+        "regulatory"
+      ],
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/result/commands/0/sections/*/word": [
+          "regulatory"
+        ]
+      }
+    }
+  ]
+}

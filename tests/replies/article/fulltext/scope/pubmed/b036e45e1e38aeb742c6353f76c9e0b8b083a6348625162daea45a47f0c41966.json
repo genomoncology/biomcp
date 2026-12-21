@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "b99d06e6ee18332784eaa564e430aa61b8712665d0bdc0a86c50befd3c92676b"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796093705,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 208,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["38376333"],"38376333":{"uid":"38376333","pubdate":"2023 Oct 1","epubdate":"2022 Apr 27","source":"J Cancer Res Ther","authors":[{"name":"Pai UKN","authtype":"Author","clusterid":""},{"name":"Pillai S","authtype":"Author","clusterid":""},{"name":"Arunkumar NR","authtype":"Author","clusterid":""}],"lastauthor":"Arunkumar NR","title":"A rare synchronous presentation of primary malignant melanoma in cervix and vagina.","sorttitle":"rare synchronous presentation of primary malignant melanoma in cervix and vagina","volume":"19","issue":"7","pages":"2108-2110","lang":["eng"],"nlmuniqueid":"101249598","issn":"","essn":"1998-4138","pubtype":["Case Reports","Journal Article"],"recordstatus":"PubMed - indexed for MEDLINE","pubstatus":"256","articleids":[{"idtype":"pubmed","idtypen":1,"value":"38376333"},{"idtype":"doi","idtypen":3,"value":"10.4103/jcrt.jcrt_1309_21"},{"idtype":"pii","idtypen":4,"value":"01363817-202319070-00068"}],"history":[{"pubstatus":"received","date":"2021/08/06 00:00"},{"pubstatus":"accepted","date":"2021/09/21 00:00"},{"pubstatus":"medline","date":"2024/02/21 11:22"},{"pubstatus":"pubmed","date":"2024/02/20 12:51"},{"pubstatus":"entrez","date":"2024/02/20 09:33"}],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"Journal of cancer research and therapeutics","elocationid":"doi: 10.4103/jcrt.jcrt_1309_21","doctype":"citation","srccontriblist":[],"booktitle":"","medium":"","edition":"","publisherlocation":"","publishername":"","srcdate":"","reportnumber":"","availablefromurl":"","locationlabel":"","doccontriblist":[],"docdate":"","bookname":"","chapter":"","sortpubdate":"2023/10/01 00:00","sortfirstauthor":"Pai UKN","vernaculartitle":""}}}
+      }
+    }
+  ]
+}

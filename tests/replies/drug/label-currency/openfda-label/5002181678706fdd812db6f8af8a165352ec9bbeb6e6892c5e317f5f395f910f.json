@@ -1,0 +1,62 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/16edd46e-28b8-f06d-e063-6394a90ae31b/packaging.json",
+  "exchanges": [
+    {
+      "fetched": 1797610245,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "spl_version": 9,
+            "products": [
+              {
+                "packaging": [
+                  {
+                    "ndc": "71332-006-12",
+                    "package_descriptions": [
+                      "120  in 1 BOTTLE"
+                    ]
+                  },
+                  {
+                    "ndc": "71332-006-60",
+                    "package_descriptions": [
+                      "60  in 1 BOTTLE"
+                    ]
+                  },
+                  {
+                    "ndc": "71332-006-90",
+                    "package_descriptions": [
+                      "90  in 1 BOTTLE"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "100 mg",
+                    "name": "PRALSETINIB"
+                  }
+                ],
+                "product_name_generic": "Pralsetinib",
+                "product_name": "Gavreto",
+                "product_code": "71332-006"
+              }
+            ],
+            "published_date": "Nov 23, 2026",
+            "title": "GAVRETO (PRALSETINIB) CAPSULE [RIGEL PHARMACEUTICALS, INC.]",
+            "setid": "16edd46e-28b8-f06d-e063-6394a90ae31b"
+          },
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/16edd46e-28b8-f06d-e063-6394a90ae31b/packaging.json"
+          }
+        }
+      }
+    }
+  ]
+}

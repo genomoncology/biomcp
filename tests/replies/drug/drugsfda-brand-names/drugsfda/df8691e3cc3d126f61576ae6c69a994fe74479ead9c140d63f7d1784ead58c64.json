@@ -1,0 +1,660 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22Stalevo%22%20OR%20products.active_ingredients.name%3A%22Stalevo%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1796760415,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 382,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-08",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "32",
+          "submission_status": "AP",
+          "submission_status_date": "20140214",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "16",
+          "submission_status": "AP",
+          "submission_status_date": "20080829",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "37049",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2008/021485s016lbl.pdf",
+              "date": "20080829",
+              "type": "Label"
+            },
+            {
+              "id": "5514",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2008/021485s016ltr.pdf",
+              "date": "20080903",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "30",
+          "submission_status": "AP",
+          "submission_status_date": "20140116",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "20",
+          "submission_status": "AP",
+          "submission_status_date": "20101011",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "5516",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/020796s015,021485s020ltr.pdf",
+              "date": "20101013",
+              "type": "Letter"
+            },
+            {
+              "id": "15580",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/021485s20lbl.pdf",
+              "date": "20101011",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "12",
+          "submission_status": "AP",
+          "submission_status_date": "20090202",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "37047",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021485s008, s012lbl.pdf",
+              "date": "20090204",
+              "type": "Label"
+            },
+            {
+              "id": "37048",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021485s008, s012lbl.pdf",
+              "date": "20090323",
+              "type": "Label"
+            },
+            {
+              "id": "5512",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/021485s008,s012(2)ltr.pdf",
+              "date": "20090305",
+              "type": "Letter"
+            },
+            {
+              "id": "5513",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/021485s008,s012ltr(corrected).pdf",
+              "date": "20090203",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "20090202",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "15577",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021485s008, s012lbl.pdf",
+              "date": "20090204",
+              "type": "Label"
+            },
+            {
+              "id": "15578",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021485s008, s012lbl.pdf",
+              "date": "20090323",
+              "type": "Label"
+            },
+            {
+              "id": "27907",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/021485s008,s012(2)ltr.pdf",
+              "date": "20090305",
+              "type": "Letter"
+            },
+            {
+              "id": "27908",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/021485s008,s012ltr(corrected).pdf",
+              "date": "20090203",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "29",
+          "submission_status": "AP",
+          "submission_status_date": "20140718",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "5517",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/021485Orig1s028,s029ltr.pdf",
+              "date": "20140724",
+              "type": "Letter"
+            },
+            {
+              "id": "37052",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/021485s028s029lbl.pdf",
+              "date": "20140723",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "35",
+          "submission_status": "AP",
+          "submission_status_date": "20160218",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "15582",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/021485s033lbl.pdf",
+              "date": "20160223",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "33",
+          "submission_status": "AP",
+          "submission_status_date": "20160222",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "5518",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2016/020796Orig1s026,021485Orig1s033ltr.pdf",
+              "date": "20160224",
+              "type": "Letter"
+            },
+            {
+              "id": "15581",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/021485s033lbl.pdf",
+              "date": "20160225",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "25",
+          "submission_status": "AP",
+          "submission_status_date": "20130405",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "17",
+          "submission_status": "AP",
+          "submission_status_date": "20080926",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "5515",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2008/021485s017ltr.pdf",
+              "date": "20081001",
+              "type": "Letter"
+            },
+            {
+              "id": "37050",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2008/021485s017lbl.pdf",
+              "date": "20081003",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "20070802",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "15579",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2007/021485s011lbl.pdf",
+              "date": "20070803",
+              "type": "Label"
+            },
+            {
+              "id": "27909",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2007/0214855s011ltr.pdf",
+              "date": "20070807",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "48",
+          "submission_status": "AP",
+          "submission_status_date": "20260319",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "85445",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/021485Orig1s048ltr.pdf",
+              "date": "20260323",
+              "type": "Letter"
+            },
+            {
+              "id": "85497",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021485s048lbl.pdf",
+              "date": "20260324",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "38",
+          "submission_status": "AP",
+          "submission_status_date": "20180921",
+          "review_priority": "STANDARD",
+          "submission_class_code": "UNKNOWN",
+          "application_docs": [
+            {
+              "id": "55736",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/021485Orig1s038ltr.pdf",
+              "date": "20181001",
+              "type": "Letter"
+            },
+            {
+              "id": "55930",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/021485Orig1s038lbl.pdf",
+              "date": "20181015",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "36",
+          "submission_status": "AP",
+          "submission_status_date": "20160225",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20030611",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 4",
+          "submission_class_code_description": "Type 4 - New Combination",
+          "application_docs": [
+            {
+              "id": "44127",
+              "url": "http://www.fda.gov/Drugs/DrugSafety/PostmarketDrugSafetyInformationforPatientsandProviders/ucm206513.htm",
+              "date": "20100809",
+              "type": "Other Important Information from FDA"
+            },
+            {
+              "id": "5511",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/21485ltr.pdf",
+              "date": "20030622",
+              "type": "Letter"
+            },
+            {
+              "id": "15576",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/21485_stalevo_lbl.pdf",
+              "date": "20030622",
+              "type": "Label"
+            },
+            {
+              "id": "21686",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2003/21-485_Stalevo.html",
+              "date": "20040324",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "28",
+          "submission_status": "AP",
+          "submission_status_date": "20140718",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "27910",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/021485Orig1s028,s029ltr.pdf",
+              "date": "20140724",
+              "type": "Letter"
+            },
+            {
+              "id": "37051",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/021485s028s029lbl.pdf",
+              "date": "20140723",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "42",
+          "submission_status": "AP",
+          "submission_status_date": "20191230",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "61482",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/021485Orig1s042ltr.pdf",
+              "date": "20191231",
+              "type": "Letter"
+            },
+            {
+              "id": "61518",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/021485s042lbl.pdf",
+              "date": "20200106",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "34",
+          "submission_status": "AP",
+          "submission_status_date": "20160129",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        }
+      ],
+      "application_number": "NDA021485",
+      "sponsor_name": "ORION PHARMA",
+      "openfda": {
+        "application_number": [
+          "NDA021485"
+        ],
+        "brand_name": [
+          "CARBIDOPA, LEVODOPA, AND ENTACAPONE"
+        ],
+        "generic_name": [
+          "CARBIDOPA, LEVODOPA, AND ENTACAPONE"
+        ],
+        "manufacturer_name": [
+          "Sandoz Inc"
+        ],
+        "product_ndc": [
+          "0781-5613",
+          "0781-5669",
+          "0781-5654",
+          "0781-5641",
+          "0781-5637",
+          "0781-5625"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "CARBIDOPA",
+          "LEVODOPA",
+          "ENTACAPONE"
+        ],
+        "rxcui": [
+          "403850",
+          "403851",
+          "403852",
+          "730988",
+          "810083",
+          "810090"
+        ],
+        "spl_id": [
+          "2176ea25-da6b-47b2-a081-b3da614df0a0"
+        ],
+        "spl_set_id": [
+          "9c16c0e0-3b97-486b-b7d5-579f5853e2c5"
+        ],
+        "package_ndc": [
+          "0781-5669-01",
+          "0781-5654-01",
+          "0781-5641-01",
+          "0781-5637-01",
+          "0781-5625-01",
+          "0781-5613-01"
+        ],
+        "nui": [
+          "N0000193220",
+          "M0370111",
+          "N0000175756",
+          "N0000175757",
+          "N0000175754",
+          "N0000175755"
+        ],
+        "pharm_class_epc": [
+          "Aromatic Amino Acid [EPC]",
+          "Catechol-O-Methyltransferase Inhibitor [EPC]",
+          "Aromatic Amino Acid Decarboxylation Inhibitor [EPC]"
+        ],
+        "pharm_class_cs": [
+          "Amino Acids, Aromatic [CS]"
+        ],
+        "pharm_class_moa": [
+          "Catechol O-Methyltransferase Inhibitors [MoA]",
+          "DOPA Decarboxylase Inhibitors [MoA]"
+        ],
+        "unii": [
+          "46627O600J",
+          "4975G9NM6T",
+          "MNX7R8C5VO"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "005",
+          "reference_drug": "Yes",
+          "brand_name": "STALEVO 75",
+          "active_ingredients": [
+            {
+              "name": "CARBIDOPA",
+              "strength": "18.75MG"
+            },
+            {
+              "name": "ENTACAPONE",
+              "strength": "200MG"
+            },
+            {
+              "name": "LEVODOPA",
+              "strength": "75MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "Yes",
+          "brand_name": "STALEVO 150",
+          "active_ingredients": [
+            {
+              "name": "CARBIDOPA",
+              "strength": "37.5MG"
+            },
+            {
+              "name": "ENTACAPONE",
+              "strength": "200MG"
+            },
+            {
+              "name": "LEVODOPA",
+              "strength": "150MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "STALEVO 50",
+          "active_ingredients": [
+            {
+              "name": "CARBIDOPA",
+              "strength": "12.5MG"
+            },
+            {
+              "name": "ENTACAPONE",
+              "strength": "200MG"
+            },
+            {
+              "name": "LEVODOPA",
+              "strength": "50MG"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "006",
+          "reference_drug": "Yes",
+          "brand_name": "STALEVO 125",
+          "active_ingredients": [
+            {
+              "name": "CARBIDOPA",
+              "strength": "31.25MG"
+            },
+            {
+              "name": "ENTACAPONE",
+              "strength": "200MG"
+            },
+            {
+              "name": "LEVODOPA",
+              "strength": "125MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "004",
+          "reference_drug": "Yes",
+          "brand_name": "STALEVO 200",
+          "active_ingredients": [
+            {
+              "name": "CARBIDOPA",
+              "strength": "50MG"
+            },
+            {
+              "name": "ENTACAPONE",
+              "strength": "200MG"
+            },
+            {
+              "name": "LEVODOPA",
+              "strength": "200MG"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "STALEVO 100",
+          "active_ingredients": [
+            {
+              "name": "CARBIDOPA",
+              "strength": "25MG"
+            },
+            {
+              "name": "ENTACAPONE",
+              "strength": "200MG"
+            },
+            {
+              "name": "LEVODOPA",
+              "strength": "100MG"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription",
+          "te_code": "AB"
+        }
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

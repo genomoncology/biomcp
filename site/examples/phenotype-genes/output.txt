@@ -1,0 +1,4 @@
+total: 2631
+AMT	biolink:has_phenotype	Seizure
+AQP2	biolink:has_phenotype	Seizure
+ERCC6	biolink:has_phenotype	Seizure

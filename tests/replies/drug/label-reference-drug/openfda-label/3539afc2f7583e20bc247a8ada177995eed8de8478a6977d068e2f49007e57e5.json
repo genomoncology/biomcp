@@ -1,0 +1,88 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22bupropion%22%20OR%20openfda.generic_name%3A%22bupropion%22&limit=50&sort=effective_time%3Adesc&skip=250",
+  "exchanges": [
+    {
+      "fetched": 1796742696,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 343,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 250,
+              "limit": 50,
+              "total": 251
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20181018",
+              "id": "98de55f8-557e-4e9a-b959-03ac0945da0f",
+              "openfda": {
+                "application_number": [
+                  "ANDA076143"
+                ],
+                "brand_name": [
+                  "Bupropion Hydrochloride"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Aphena Pharma Solutions - Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "71610-164"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993687"
+                ],
+                "spl_id": [
+                  "98de55f8-557e-4e9a-b959-03ac0945da0f"
+                ],
+                "spl_set_id": [
+                  "7d81ed30-ddf7-431a-84f8-6c630cf2b977"
+                ],
+                "package_ndc": [
+                  "71610-164-83"
+                ],
+                "original_packager_product_ndc": [
+                  "60505-0157"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              },
+              "set_id": "7d81ed30-ddf7-431a-84f8-6c630cf2b977",
+              "spl_product_data_elements": [
+                "Bupropion Hydrochloride Bupropion Hydrochloride BUPROPION HYDROCHLORIDE BUPROPION SILICON DIOXIDE CROSPOVIDONE D&C RED NO. 7 FUMARIC ACID HYDROXYPROPYL CELLULOSE (1600000 WAMW) HYPROMELLOSES MAGNESIUM STEARATE METHYLCELLULOSE (100 CPS) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE APO;BUP;100 structure"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupropion hydrochloride tablets are indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion hydrochloride tablets in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )]. Bupropion hydrochloride tablets are an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

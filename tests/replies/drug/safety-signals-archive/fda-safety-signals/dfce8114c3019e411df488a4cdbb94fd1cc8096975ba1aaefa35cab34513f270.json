@@ -1,0 +1,16 @@
+{
+  "method": "GET",
+  "source": "fda-safety-signals",
+  "url": "https://www.fda.gov/drugs/fda-adverse-event-monitoring-system-aems/example-current-report",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "text/html",
+      "delay_ms": 0,
+      "body": {
+        "kind": "text",
+        "value": "<table><tr><th>Product Name</th><th>Potential Signal</th><th>Additional Information</th></tr>\n<tr><td>Active medicine</td><td>Active signal</td><td>Follow-up.</td></tr></table>"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "feature": "drug-fda-safety-signals",
+  "story": "A second matching FDA signals table is accounted for.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "drug/fda-signal-table-refused",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "Q2 2026",
+        "--source",
+        "fda-safety-signals"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/problems/*/code": {
+          "includes": "record.declined"
+        },
+        "/page/total": 1
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "Q2 2026",
+            "source": "fda-safety-signals"
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/problems/*/code": {
+          "includes": "record.declined"
+        },
+        "/page/total": 1
+      }
+    }
+  ],
+  "cache_acquired": 42
+}

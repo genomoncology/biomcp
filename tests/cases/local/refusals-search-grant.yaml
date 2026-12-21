@@ -1,0 +1,42 @@
+live_check: "local-only command help, validation or stored-state behavior; no recorded source replies"
+feature: query-validation
+story: Each public command refuses an unsupported argument before it reads a source.
+steps:
+- run:
+  - search
+  - grant
+  - --unrecognized-argument
+  exit: 2
+  expect:
+    /error/code: usage.arguments
+- run:
+  - help
+  - search
+  - grant
+  - --unrecognized-argument
+  exit: 2
+  expect:
+    /error/code: usage.arguments
+- run:
+  - help
+  - search
+  - grant
+  expect:
+    /status: complete
+    /result/commands/0/command: [search, grant]
+    /result/commands/0/arguments/*/description:
+      includes_all_of:
+      - 'Ten award rows by default, one to 100. Value form: integer; example: --limit 3.'
+      - "Award rows to skip in RePORTER's order; RePORTER pages at most 15,000 deep. Value form: integer; example: --offset 68."
+- run:
+  - help
+  - grant
+  - --unrecognized-argument
+  exit: 2
+  expect:
+    /error/code: usage.arguments
+- run:
+  - help
+  - grant
+  expect:
+    /status: complete

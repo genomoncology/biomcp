@@ -1,0 +1,243 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22Inflectra%22%20OR%20products.active_ingredients.name%3A%22Inflectra%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1796751712,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 325,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-07",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "18",
+          "submission_status": "AP",
+          "submission_status_date": "20210617",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "67882",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/125544s018lbl.pdf",
+              "date": "20210624",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20160405",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 2",
+          "submission_class_code_description": "Type 2 - New Active Ingredient",
+          "application_docs": [
+            {
+              "id": "51172",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/125544 StatReview.pdf",
+              "date": "19000101",
+              "type": "Pediatric Statistical Review"
+            },
+            {
+              "id": "51173",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/125544 Clinical Review-05 04 2015.pdf",
+              "date": "19000101",
+              "type": "Pediatric Medical Review"
+            },
+            {
+              "id": "51174",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/125544 Clinical Review Addendum Memo 03.11.2016.pdf",
+              "date": "19000101",
+              "type": "Pediatric Addendum"
+            },
+            {
+              "id": "18933",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/125544s000lbl.pdf",
+              "date": "20160405",
+              "type": "Label"
+            },
+            {
+              "id": "22822",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/125544Orig1s000TOC.html",
+              "date": "20160627",
+              "type": "Review"
+            },
+            {
+              "id": "31992",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2016/125544Orig1s000ltr.pdf",
+              "date": "20160405",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "20190618",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "59120",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/125544Orig1s009ltr.pdf",
+              "date": "20190619",
+              "type": "Letter"
+            },
+            {
+              "id": "59140",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/125544s009lbl.pdf",
+              "date": "20190620",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "55",
+          "submission_status": "AP",
+          "submission_status_date": "20250903",
+          "submission_class_code": "BIOSIMILAR",
+          "application_docs": [
+            {
+              "id": "83278",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/125544Orig1s055ltr.pdf",
+              "date": "20250904",
+              "type": "Letter"
+            },
+            {
+              "id": "83298",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/125544s055lbl.pdf",
+              "date": "20250905",
+              "type": "Label"
+            },
+            {
+              "id": "83299",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/125544s055lbl.pdf#page=61",
+              "date": "20250905",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "20180727",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "55046",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/125544Orig1s008Ltr.pdf",
+              "date": "20180730",
+              "type": "Letter"
+            },
+            {
+              "id": "57921",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/125544s008lbl.pdf",
+              "date": "20190307",
+              "type": "Label"
+            }
+          ]
+        }
+      ],
+      "application_number": "BLA125544",
+      "sponsor_name": "CELLTRION INC",
+      "openfda": {
+        "application_number": [
+          "BLA125544"
+        ],
+        "brand_name": [
+          "INFLECTRA"
+        ],
+        "generic_name": [
+          "INFLIXIMAB-DYYB"
+        ],
+        "manufacturer_name": [
+          "Pfizer Laboratories Div Pfizer Inc"
+        ],
+        "product_ndc": [
+          "0069-0809"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "INFLIXIMAB"
+        ],
+        "rxcui": [
+          "1790541",
+          "1790546"
+        ],
+        "spl_id": [
+          "bccbbf83-8205-4db5-a721-4769b1afaf52"
+        ],
+        "spl_set_id": [
+          "37eaca10-d812-48bc-8b8e-b836bfa9968f"
+        ],
+        "package_ndc": [
+          "0069-0809-01"
+        ],
+        "nui": [
+          "N0000175610",
+          "N0000175451"
+        ],
+        "pharm_class_epc": [
+          "Tumor Necrosis Factor Blocker [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Tumor Necrosis Factor Receptor Blocking Activity [MoA]"
+        ],
+        "unii": [
+          "B72HH48FLU"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "TBD",
+          "brand_name": "INFLECTRA",
+          "active_ingredients": [
+            {
+              "name": "INFLIXIMAB-DYYB",
+              "strength": "100MG"
+            }
+          ],
+          "dosage_form": "INJECTABLE",
+          "route": "INJECTION",
+          "marketing_status": "Prescription"
+        }
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

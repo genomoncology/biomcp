@@ -1,0 +1,28 @@
+feature: trial-search
+story: An exact-condition search also covers the typed condition in lower, title and sentence case and every other letter case that trials found by the broader condition search register, so the same condition typed in another case finds the same trials and says which spellings it added; with no registered spelling, its zero says why.
+live_check: public
+verified: BioMCP recorded the broad and exact ClinicalTrials.gov searches live.
+replay: trial/exact-condition-letter-case
+steps:
+  - run: [search, trial, --condition, breast cancer, --exact-condition, --count-only]
+    expect:
+      /status: complete
+      /page/total: 13707
+      /sources/0/notices/*/message: {includes: "--exact-condition matches the registered condition in its letter case. BioMCP also searched \"Breast Cancer\", \"Breast cancer\"."}
+  - run: [search, trial, --condition, Breast Cancer, --exact-condition, --count-only]
+    expect:
+      /status: complete
+      /page/total: 13707
+  - run: [search, trial, --condition, lung cancer, --exact-condition, --count-only]
+    expect:
+      /status: complete
+      /page/total: 9797
+  - run: [search, trial, --condition, Lung Cancer, --exact-condition, --count-only]
+    expect:
+      /status: complete
+      /page/total: 9797
+  - run: [search, trial, --condition, qqzx unregistered condition, --exact-condition, --count-only]
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/notices/*/message: {includes: "--exact-condition matches the registered condition in its letter case. No trial registers the condition in the typed letter case or in another that trials found by the broader condition search register. Search without --exact-condition to use the registry's broader match."}

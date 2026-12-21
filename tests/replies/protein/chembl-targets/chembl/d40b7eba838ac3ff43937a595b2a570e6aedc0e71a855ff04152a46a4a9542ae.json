@@ -1,0 +1,248 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id__in=CHEMBL3105%2CCHEMBL6025&limit=1000&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797685497,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 7951,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "mechanisms": [
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 4,
+              "mec_id": 5790,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Poly [ADP-ribose] polymerase-1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "23881923",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/23881923"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL3137320",
+              "parent_molecule_chembl_id": "CHEMBL3137320",
+              "record_id": 1976750,
+              "selectivity_comment": "Potent PARP1/2 inhibitor (PARP1 IC50 = 0.57 nmol/L). PARP1 Ki=1.2 nmol/L. PARP2 Ki= 0.85 nmol/L.",
+              "site_id": null,
+              "target_chembl_id": "CHEMBL3105",
+              "variant_sequence": null
+            },
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 4,
+              "mec_id": 5844,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Poly [ADP-ribose] polymerase-1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "23881923",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/23881923"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL3137318",
+              "parent_molecule_chembl_id": "CHEMBL3137320",
+              "record_id": 1976743,
+              "selectivity_comment": null,
+              "site_id": null,
+              "target_chembl_id": "CHEMBL3105",
+              "variant_sequence": null
+            },
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 4,
+              "mec_id": 5922,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Poly [ADP-ribose] polymerase-1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "label/2017/208447lbl.pdf",
+                  "ref_type": "FDA",
+                  "ref_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/208447lbl.pdf"
+                },
+                {
+                  "ref_id": "19873981",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/19873981"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL1094636",
+              "parent_molecule_chembl_id": "CHEMBL1094636",
+              "record_id": 1702665,
+              "selectivity_comment": "IC(50) inhibition PARP1 (3.8 nM) ",
+              "site_id": null,
+              "target_chembl_id": "CHEMBL3105",
+              "variant_sequence": null
+            },
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 4,
+              "mec_id": 7425,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Poly [ADP-ribose] polymerase-1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "label/2017/208447lbl.pdf",
+                  "ref_type": "FDA",
+                  "ref_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/208447lbl.pdf"
+                },
+                {
+                  "ref_id": "19873981",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/19873981"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL3989922",
+              "parent_molecule_chembl_id": "CHEMBL1094636",
+              "record_id": 2973278,
+              "selectivity_comment": "IC(50) inhibition PARP1 (3.8 nM) ",
+              "site_id": null,
+              "target_chembl_id": "CHEMBL3105",
+              "variant_sequence": null
+            },
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 2,
+              "mec_id": 7823,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Poly [ADP-ribose] polymerase-1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "26513298",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/26513298"
+                },
+                {
+                  "ref_id": "32523090",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/32523090"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL3644587",
+              "parent_molecule_chembl_id": "CHEMBL3644587",
+              "record_id": 3132582,
+              "selectivity_comment": null,
+              "site_id": null,
+              "target_chembl_id": "CHEMBL3105",
+              "variant_sequence": null
+            },
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 3,
+              "mec_id": 8363,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Poly [ADP-ribose] polymerase-1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "32652442",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/32652442"
+                },
+                {
+                  "ref_id": "33264017",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/33264017"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL4112930",
+              "parent_molecule_chembl_id": "CHEMBL4112930",
+              "record_id": 3132631,
+              "selectivity_comment": null,
+              "site_id": null,
+              "target_chembl_id": "CHEMBL3105",
+              "variant_sequence": null
+            },
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 2,
+              "mec_id": 9318,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Poly [ADP-ribose] polymerase-1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "29383691",
+                  "ref_type": "PubMed",
+                  "ref_url": "https://pubmed.ncbi.nlm.nih.gov/29383691/"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL5314421",
+              "parent_molecule_chembl_id": "CHEMBL3649803",
+              "record_id": 3133666,
+              "selectivity_comment": null,
+              "site_id": null,
+              "target_chembl_id": "CHEMBL3105",
+              "variant_sequence": null
+            },
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 2,
+              "mec_id": 9319,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Poly [ADP-ribose] polymerase-1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "34167572",
+                  "ref_type": "PubMed",
+                  "ref_url": "https://pubmed.ncbi.nlm.nih.gov/34167572/"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL4802152",
+              "parent_molecule_chembl_id": "CHEMBL4802152",
+              "record_id": 3589928,
+              "selectivity_comment": null,
+              "site_id": null,
+              "target_chembl_id": "CHEMBL3105",
+              "variant_sequence": null
+            }
+          ],
+          "page_meta": {
+            "limit": 1000,
+            "next": null,
+            "offset": 0,
+            "previous": null,
+            "total_count": 8
+          }
+        }
+      }
+    }
+  ]
+}

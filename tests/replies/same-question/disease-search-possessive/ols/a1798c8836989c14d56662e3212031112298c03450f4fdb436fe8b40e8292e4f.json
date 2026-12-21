@@ -1,0 +1,42 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=Graves%20disease&rows=2&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 0,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 8,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0005364",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0005364",
+        "label": "Graves disease",
+        "obo_id": "MONDO:0005364",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0010304",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0010304",
+        "label": "Graves disease, susceptibility to, X-linked 1",
+        "obo_id": "MONDO:0010304",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

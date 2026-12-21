@@ -1,0 +1,204 @@
+{
+  "$defs": {
+    "Attribution": {
+      "description": "Provenance for one source record.",
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the publisher approved the record, with its supplied calendar precision."
+        },
+        "evaluated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the claim was evaluated by the source, with its supplied calendar precision."
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date the record was made public, with its supplied calendar precision."
+        },
+        "record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the record in which the publisher made the assertion."
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Release of the publisher's dataset that contained this record."
+        },
+        "source": {
+          "$ref": "#/$defs/Text",
+          "description": "Source responsible for the claim."
+        },
+        "submitter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source submitter or panel."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "URL for the published record that supports this attribution.",
+          "format": "uri"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version identifier assigned to the particular source record."
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "DrugId": {
+      "description": "A published native drug record identifier, without a consumer source prefix.",
+      "pattern": "^(?:[A-Z][A-Z0-9_.-]*:)?[A-Za-z0-9][A-Za-z0-9_.-]*(/[A-Za-z0-9_.-]+)*$",
+      "type": "string"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-label-reference/5",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One independently identified label set and revision.",
+  "properties": {
+    "attribution": {
+      "$ref": "#/$defs/Attribution",
+      "description": "Label provenance."
+    },
+    "id": {
+      "$ref": "#/$defs/DrugId",
+      "description": "Published identifier for the label set or individual label record."
+    },
+    "revised": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source-stated revision date."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Web address of the specific drug label.",
+      "format": "uri"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Revision identifier for this version of the drug label."
+    }
+  },
+  "required": [
+    "id",
+    "attribution"
+  ],
+  "title": "DrugLabelReference",
+  "type": "object"
+}

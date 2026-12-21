@@ -1,0 +1,26 @@
+{
+  "method": "GET",
+  "source": "clinpgx",
+  "url": "https://api.clinpgx.org/v1/data/clinicalAnnotation?location.fingerprint=rs999999999&view=min",
+  "exchanges": [
+    {
+      "status": 404,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "status": "fail",
+          "data": {
+            "errors": [
+              {
+                "message": "HTTP 404 Not Found"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

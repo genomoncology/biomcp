@@ -1,0 +1,63 @@
+{
+  "feature": "trial-nci",
+  "live_check": "missing nightly NCI user-owned API key; the synthetic reply uses an isolated replay key",
+  "story": "A new or missing NCI value never drops a record or loses NCI's text. The synthetic reply gives one outcome a new collection code and another none, the arm a new type, the structured eligibility a new sex and the trial a new phase; every outcome is kept, the new values stay as published, and the arm and outcome sections stay tables in Markdown.",
+  "replay": "trial/nci/unlisted-codes",
+  "config": {
+    "keys": {
+      "nci_api_key": "synthetic-nci-replay"
+    }
+  },
+  "verified": "Synthetic edit of the 2026-10-24 NCI public-tier reply for NCT05136196; the five changed values are listed in the NCI replies README.",
+  "steps": [
+    {
+      "run": ["get", "trial", "NCT05136196", "--source", "nci"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/phases": ["SYNTHETIC_PHASE"],
+        "": {"omits": ["problems"]}
+      }
+    },
+    {
+      "run": ["get", "trial", "NCT05136196", "outcomes", "--source", "nci"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/outcomes/data/total": 8,
+        "/result/items/0/sections/outcomes/data/items/0/kind_code": "SYNTHETIC_NEW_COLLECTION",
+        "/result/items/0/sections/outcomes/data/items/0/measure": "Additional markers of response or resistance",
+        "/result/items/0/sections/outcomes/data/items/0": {"omits": ["kind"]},
+        "/result/items/0/sections/outcomes/data/items/1": {"omits": ["kind", "kind_code"]},
+        "/result/items/0/sections/outcomes/data/items/1/measure": "Biomarker results turnaround time",
+        "/result/items/0/sections/outcomes/data/items/2/kind": "secondary"
+      }
+    },
+    {
+      "run": ["get", "trial", "NCT05136196", "arms", "--source", "nci"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/arms/data/items/0/data/unlisted_kind": "SYNTHETIC_ARM_TYPE",
+        "/result/items/0/sections/arms/data/items/0/data": {"omits": ["kind"]}
+      }
+    },
+    {
+      "run": ["get", "trial", "NCT05136196", "eligibility", "--source", "nci"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/eligibility/data/structured/unlisted_sex": "SYNTHETIC_SEX",
+        "/result/items/0/sections/eligibility/data/structured": {"omits": ["sex"]}
+      }
+    },
+    {
+      "run": ["get", "trial", "NCT05136196", "outcomes", "--source", "nci", "--format", "md"],
+      "expect": {
+        "": {"includes": "| Kind code |"}
+      }
+    },
+    {
+      "run": ["get", "trial", "NCT05136196", "arms", "--source", "nci", "--format", "md"],
+      "expect": {
+        "": {"includes": "| Unlisted kind |"}
+      }
+    }
+  ]
+}

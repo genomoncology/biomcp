@@ -1,0 +1,72 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "e6f4f534082879f0939b5b05a6bc47c7db3f6e678c135d39310324b15f41185f"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795967312,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 202,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "assertions": {
+              "totalCount": 2,
+              "nodes": [
+                {
+                  "id": 9101291,
+                  "status": "ACCEPTED",
+                  "significance": "SENSITIVITYRESPONSE",
+                  "disease": {
+                    "name": "Solid Tumor",
+                    "doid": null
+                  },
+                  "therapies": [
+                    {
+                      "name": "Pembrolizumab"
+                    }
+                  ],
+                  "therapyInteractionType": null,
+                  "assertionType": "PREDICTIVE",
+                  "assertionDirection": "SUPPORTS",
+                  "ampLevel": "TIER_I_LEVEL_A",
+                  "variantOrigin": "SOMATIC"
+                },
+                {
+                  "id": 9101292,
+                  "status": "ACCEPTED",
+                  "significance": "SENSITIVITYRESPONSE",
+                  "disease": {
+                    "name": "Solid Tumor",
+                    "doid": null
+                  },
+                  "therapies": [
+                    {
+                      "name": "Pembrolizumab"
+                    }
+                  ],
+                  "therapyInteractionType": null,
+                  "assertionType": "PREDICTIVE",
+                  "assertionDirection": "NA",
+                  "ampLevel": "TIER_I_LEVEL_A",
+                  "variantOrigin": "SOMATIC"
+                }
+              ],
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": null
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

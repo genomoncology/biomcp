@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "6a9cdeb514696395653cddce15117ed799cb93a21f8f90c2778f1e376e2a63a8"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795967312,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 92,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"variants":{"totalCount":3,"pageInfo":{"hasNextPage":false,"endCursor":"Mw"},"nodes":[{"id":12,"name":"V600E","link":"/variants/12","feature":{"id":5,"name":"BRAF"},"alleleRegistryId":"CA123643","hgvsDescriptions":["NM_004333.4:c.1799T\u003eA","NP_004324.2:p.Val600Glu","NC_000007.13:g.140453136A\u003eT","ENST00000288602.6:c.1799T\u003eA","NC_000007.14:g.140753336A\u003eT","ENSP00000493543.1:p.Val600Glu","ENSP00000496776.1:p.Val640Glu"]},{"id":704,"name":"V600E+V600K","link":"/variants/704","feature":{"id":5,"name":"BRAF"},"alleleRegistryId":null,"hgvsDescriptions":[]},{"id":3512,"name":"p61BRAF(V600E)","link":"/variants/3512","feature":{"id":5,"name":"BRAF"},"alleleRegistryId":null,"hgvsDescriptions":[]}]}}}
+      }
+    }
+  ]
+}

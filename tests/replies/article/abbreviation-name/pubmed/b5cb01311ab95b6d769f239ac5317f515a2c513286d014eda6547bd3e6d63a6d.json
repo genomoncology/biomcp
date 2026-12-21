@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "a5cd25783607fc186f09743f31adb362885e48c18dea561ebd202a2f0921492b"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796988118,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 98,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["31971718","35951886","35951887"],"31971718":{"uid":"31971718","pubdate":"2024 Jan","epubdate":"","source":"","authors":[{"name":"Conermann T","authtype":"Author","clusterid":""},{"name":"Christian D","authtype":"Author","clusterid":""}],"lastauthor":"Christian D","title":"Carisoprodol.","sorttitle":"carisoprodol","volume":"","issue":"","pages":"","lang":["eng"],"nlmuniqueid":"","issn":"","essn":"","pubtype":["Study Guide"],"recordstatus":"PubMed","pubstatus":"ppublish","articleids":[{"idtype":"bookaccession","idtypen":8,"value":"NBK553077"},{"idtype":"pubmed","idtypen":1,"value":"31971718"}],"history":[],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"","elocationid":"","doctype":"chapter","srccontriblist":[],"booktitle":"StatPearls","medium":"Internet","edition":"","publisherlocation":"Treasure Island (FL)","publishername":"StatPearls Publishing","srcdate":"2024 Jan-","reportnumber":"","availablefromurl":"http://www.ncbi.nlm.nih.gov/books/NBK553077/","locationlabel":"","doccontriblist":[{"name":"Conermann T","authtype":"Author","clusterid":""},{"name":"Christian D","authtype":"Author","clusterid":""}],"docdate":"2024 May 2","bookname":"statpearls","chapter":"article-18952","sortpubdate":"2024/05/02 00:00","sortfirstauthor":"Conermann T","vernaculartitle":""},"35951886":{"uid":"35951886","pubdate":"1994","epubdate":"","source":"","authors":[],"lastauthor":"","title":"Carisoprodol.","sorttitle":"carisoprodol","volume":"","issue":"","pages":"","lang":["eng"],"nlmuniqueid":"","issn":"","essn":"","pubtype":["Review"],"recordstatus":"PubMed","pubstatus":"ppublish","articleids":[{"idtype":"bookaccession","idtypen":8,"value":"NBK582623"},{"idtype":"pubmed","idtypen":1,"value":"35951886"}],"history":[],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"","elocationid":"","doctype":"chapter","srccontriblist":[],"booktitle":"MotherToBaby | Fact Sheets","medium":"Internet","edition":"","publisherlocation":"Brentwood (TN)","publishername":"Organization of Teratology Information Specialists (OTIS)","srcdate":"1994-","reportnumber":"","availablefromurl":"http://www.ncbi.nlm.nih.gov/books/NBK582623/","locationlabel":"","doccontriblist":[],"docdate":"2024 Apr","bookname":"mtb","chapter":"carisoprodol-en","sortpubdate":"2024/04/01 00:00","sortfirstauthor":"","vernaculartitle":""},"35951887":{"uid":"35951887","pubdate":"1994","epubdate":"","source":"","authors":[],"lastauthor":"","title":"Carisoprodol.","sorttitle":"carisoprodol","volume":"","issue":"","pages":"","lang":["eng"],"nlmuniqueid":"","issn":"","essn":"","pubtype":["Review"],"recordstatus":"PubMed","pubstatus":"ppublish","articleids":[{"idtype":"bookaccession","idtypen":8,"value":"NBK582624"},{"idtype":"pubmed","idtypen":1,"value":"35951887"}],"history":[],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"","elocationid":"","doctype":"chapter","srccontriblist":[],"booktitle":"MotherToBaby | Fact Sheets","medium":"Internet","edition":"","publisherlocation":"Brentwood (TN)","publishername":"Organization of Teratology Information Specialists (OTIS)","srcdate":"1994-","reportnumber":"","availablefromurl":"http://www.ncbi.nlm.nih.gov/books/NBK582624/","locationlabel":"","doccontriblist":[],"docdate":"2022","bookname":"mtb","chapter":"carisoprodol-sp","sortpubdate":"2022/01/01 00:00","sortfirstauthor":"","vernaculartitle":""}}}
+      }
+    }
+  ]
+}

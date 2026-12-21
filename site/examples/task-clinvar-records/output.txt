@@ -1,0 +1,6 @@
+total: 88
+this page: rcv 40, scv 7, vcv 3
+SCV000784606	germline	Pathogenic	2015-05-07
+SCV000061601	germline	Pathogenic	2009-05-29
+SCV001424772	germline	Likely pathogenic
+SCV001550994	germline	Uncertain significance

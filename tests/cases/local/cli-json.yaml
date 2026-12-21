@@ -1,0 +1,14 @@
+feature: schema-discovery
+live_check: Local CLI presentation and option parsing.
+story: The CLI accepts --json before or after a command and still rejects unknown flags.
+steps:
+  - run: [--json, help, search, drug]
+    expect:
+      /query/command: [search, drug]
+  - run: [--format, md, search, drug, --source, drugsfda, --help, --json]
+    expect:
+      "": {includes: "Help covers all sources"}
+  - run: [get, gene, BRAF, --json, --json-typo]
+    exit: 2
+    expect:
+      /error/option: --json-typo

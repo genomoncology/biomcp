@@ -1,0 +1,111 @@
+{
+  "feature": "variant-identity",
+  "replay": "variant/id-forms",
+  "live_check": "recorded identity matrix with synthetic unrelated-source routing; exclude from live calls",
+  "story": "delins VCF coordinates retain their complete reference for CAR validation and reach each variant command or its named-forms refusal.",
+  "steps": [
+    {
+      "run": [
+        "--disable-sources",
+        "myvariant",
+        "get",
+        "variant",
+        "7-55174774-AATTAAGAGAAGCAACATC-T"
+      ],
+      "expect": {
+        "/result/resolution": "resolved",
+        "/result/candidates/0/identity/ids/0": "CA180574"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "population",
+        "7-55174774-AATTAAGAGAAGCAACATC-T"
+      ],
+      "exit": 4,
+      "expect": {
+        "/status": "failed",
+        "/result/population/state": "unavailable",
+        "/result/population/reason": "no-join-id",
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      },
+      "mcp": [
+        "variant",
+        "population",
+        "7-55174774-AATTAAGAGAAGCAACATC-T"
+      ],
+      "is_error": true
+    },
+    {
+      "run": [
+        "variant",
+        "recurrence",
+        "7-55174774-AATTAAGAGAAGCAACATC-T",
+        "--source",
+        "cbioportal",
+        "--gene",
+        "BRAF",
+        "--study",
+        "msk_impact_2017",
+        "--profile",
+        "msk_impact_2017_mutations",
+        "--sample-set",
+        "msk_impact_2017_all",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/result/examined_rows": 3,
+        "/result/observed_sample_count": 0
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "mutalyzer",
+        "--hgvs",
+        "7-55174774-AATTAAGAGAAGCAACATC-T"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/message": "normalization accepts reference-qualified HGVS, or chromosome genomic HGVS with CAR and --build; convert rsIDs, clinvar:N, VCV accessions and genomic coordinates with get variant <ID> first"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "7-55174774-AATTAAGAGAAGCAACATC-T",
+        "--source",
+        "erepo"
+      ],
+      "expect": {
+        "/status": "absent"
+      },
+      "exit": 1
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--query",
+        "7-55174774-AATTAAGAGAAGCAACATC-T",
+        "--source",
+        "myvariant",
+        "--build",
+        "GRCh37"
+      ],
+      "expect": {
+        "/result/source_query": "7-55174774-AATTAAGAGAAGCAACATC-T",
+        "/page/total": 0
+      }
+    }
+  ]
+}

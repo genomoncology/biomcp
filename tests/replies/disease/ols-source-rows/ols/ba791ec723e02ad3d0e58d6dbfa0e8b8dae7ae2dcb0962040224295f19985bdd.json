@@ -1,0 +1,33 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=SLC6A1&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 0,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 1,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://identifiers.org/hgnc/11042",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "11042",
+        "label": "SLC6A1",
+        "obo_id": "11042",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

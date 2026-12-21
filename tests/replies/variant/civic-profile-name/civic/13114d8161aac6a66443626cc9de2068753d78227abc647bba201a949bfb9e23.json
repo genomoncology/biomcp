@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "71fd30d97bd31fbab917f7e00d166d4773dd30cc6e6c44006b02f07e5940bf1d"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795980281,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 192,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":5175,"name":"BRAF V600E AND MSI Low","rawName":"#VID12 AND #VID4985","link":"/molecular-profiles/5175","isComplex":true,"variants":[{"id":12,"name":"V600E","link":"/variants/12","feature":{"id":5,"name":"BRAF","featureType":"GENE","featureInstance":{}},"alleleRegistryId":"CA123643","hgvsDescriptions":["NM_004333.4:c.1799T\u003eA","NP_004324.2:p.Val600Glu","NC_000007.13:g.140453136A\u003eT","ENST00000288602.6:c.1799T\u003eA","NC_000007.14:g.140753336A\u003eT","ENSP00000493543.1:p.Val600Glu","ENSP00000496776.1:p.Val640Glu"]},{"id":4985,"name":"Low","link":"/variants/4985","feature":{"id":61746,"name":"MSI","featureType":"FACTOR","featureInstance":{"ncitId":"C36318"}}}],"evidenceItems":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":12072,"status":"ACCEPTED","evidenceType":"PROGNOSTIC","evidenceLevel":"B","evidenceDirection":"SUPPORTS","significance":"POOR_OUTCOME","disease":{"name":"Colon Carcinoma","doid":"1520"},"therapies":[],"therapyInteractionType":null,"source":{"citationId":"28040692","sourceType":"PUBMED"}}]},"assertions":{"totalCount":0,"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[]}}]}}}
+      }
+    }
+  ]
+}

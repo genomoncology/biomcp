@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "total": 1,
+  "searched": 44,
+  "items": [
+    {
+      "id": "f1ac22c4-1d8a-47f8-8612-589abcf0bcf5",
+      "title": "FDA requires Boxed Warning about serious mental health side effects for asthma and allergy drug montelukast (Singulair); advises restricting use for allergic rhinitis",
+      "date": "2020-03-04",
+      "issued": "2020-03-04",
+      "updated": "2020-03-13",
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+      "page_read": true
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "live_check": "synthetic authored replies in the WHO PQ export's shape; no live provider observation",
+  "feature": "drug-who-medicines",
+  "story": "Each WHO PQ row reads its Date of Prequalification as an ISO date beside WHO's own text, and a blank date cell says WHO published no date rather than inventing one.",
+  "replay": "drug/who-pq-dates-read",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "who-pq"
+      ],
+      "expect": {
+        "/result/rows": 29
+      },
+      "max_bytes": 500
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "who-pq",
+        "dolutegravir",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 13,
+        "/result/items/0/reference": "SYN ALT 0201 LISTING",
+        "/result/items/0/date_of_prequalification": "",
+        "/result/items/0/prequalified_on_status": "not-published",
+        "/result/items/0": {
+          "omits": [
+            "prequalified_on"
+          ]
+        },
+        "/result/items/6/reference": "SYN201",
+        "/result/items/6/date_of_prequalification": "22  Sep,  2013",
+        "/result/items/6/prequalified_on": "2013-09-22",
+        "/result/items/6": {
+          "omits": [
+            "prequalified_on_status"
+          ]
+        },
+        "/result/items/5/reference": "SYN202",
+        "/result/items/5/prequalified_on": "2017-11-09"
+      },
+      "max_bytes": 40000
+    }
+  ]
+}

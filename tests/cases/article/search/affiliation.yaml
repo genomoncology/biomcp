@@ -1,0 +1,94 @@
+{
+  "live_check": "public",
+  "feature": "article-search",
+  "story": "An MSL counting one institution's papers on a topic filters by affiliation, so PubMed and Europe PMC each search their own affiliation field for the whole institution name and report their own total, instead of the agent tallying the first ten affiliations of every paper by hand.",
+  "replay": "article/search/affiliation",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "article",
+        "KRAS G12C",
+        "--affiliation",
+        "Dana-Farber Cancer Institute",
+        "--since",
+        "2023",
+        "--until",
+        "2025",
+        "--exact-term",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "pubmed",
+        "/sources/0/term": "KRAS G12C AND \"Dana-Farber Cancer Institute\"[ad] AND 2023:2025[dp]",
+        "/sources/0/count": 28,
+        "/page/total": 28,
+        "/result/items/*/key/pmid": {
+          "equals": [
+            "38589574",
+            "36546659",
+            "38402609"
+          ]
+        },
+        "/next/0/args": {
+          "includes": "Dana-Farber Cancer Institute"
+        }
+      },
+      "max_bytes": 2947
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "KRAS G12C",
+        "--affiliation",
+        "Dana-Farber Cancer Institute",
+        "--since",
+        "2023",
+        "--until",
+        "2025",
+        "--exact-term",
+        "--source",
+        "europepmc",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "europepmc",
+        "/sources/0/term": "KRAS G12C AND AFF:\"Dana-Farber Cancer Institute\" AND FIRST_PDATE:[2023 TO 2025]",
+        "/sources/0/count": 91,
+        "/result/items/*/key/pmid": {
+          "equals": [
+            "41325754",
+            "40293709",
+            "41086055"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "KRAS G12C",
+        "--affiliation",
+        "Dana-Farber",
+        "--source",
+        "semantic-scholar"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.unsupported_filter",
+        "/error/source": "semantic-scholar",
+        "/error/option": "--affiliation"
+      }
+    }
+  ],
+  "verified": "Recorded live by BioMCP's --record on 2026-11-16: PubMed esearch and esummary in pm job j42026, Europe PMC search and the PubMed summaries for its rows in pm job j42038. PubMed translated the term to \"Dana-Farber Cancer Institute\"[Affiliation] and counted 28; Europe PMC's hitCount was 91, matching a curl of the same URL that day. The PubMed ceiling is the measured 2,210-byte page plus 15 percent. Semantic Scholar has no affiliation filter, so BioMCP refuses before any request.",
+  "harvest": "biomed-agent-bench msl persona: institution concentration of KRAS G12C literature"
+}

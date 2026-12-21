@@ -1,0 +1,45 @@
+---
+title: Which gene and alleles does an rsID belong to?
+description: Run `biomcp get variant RSID`. An rsID can name several alternate
+  alleles, so BioMCP returns one candidate per allele, each with its gene, its
+  other identifiers and its genomic HGVS. This BioMCP 1.0 run shows the three
+  alleles MyVariant.info records for rs113488022 in BRAF.
+goal: "Answer: Which gene and alleles does an rsID belong to?"
+reader: Someone who searched for this question
+kind: answer
+verified: 2026-12-09
+sidebar:
+  hidden: true
+pagefind: true
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Run `biomcp get variant RSID`. An rsID can name several alternate alleles, so BioMCP returns one candidate per allele, each with its gene, its other identifiers and its genomic HGVS. This BioMCP 1.0 run shows the three alleles MyVariant.info records for rs113488022 in BRAF.
+
+## Command
+
+<Example id="a-rsid-gene" />
+
+## Reading the output
+
+| Field | In this run | Meaning |
+| --- | --- | --- |
+| `ids` | `["rs113488022","CA16602736"]` | The identifiers of one candidate allele: the rsID, a ClinGen allele ID when available, and a separate ClinVar ID when ClinVar has the allele. |
+| `genes` | `["BRAF"]` | The gene the allele lies in. |
+| `hgvs` | `["chr7:g.140753336A>G"]` | The allele's genomic HGVS on GRCh38 (chr7). |
+
+## Why it works
+
+dbSNP rsIDs name a position and can cover more than one change. BioMCP keeps every source candidate and does not pick one. The candidate whose ClinVar ID is `clinvar:13961` is the A>T change that encodes BRAF V600E; Its chromosome position in the reply is on GRCh38.
+
+## Limits
+
+This reply reports genomic HGVS on GRCh38. Check each representation’s build before using a coordinate elsewhere. An rsID absent from MyVariant.info returns no candidates, which is not proof it does not exist.
+
+## Read next
+
+- [Look up a variant](/how-to/annotate-variants/)
+- [biomcp get variant](/reference/commands/get-variant/)
+
+Verified on 2026-12-09 with BioMCP 1.0.0.

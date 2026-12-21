@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/COCFEDIXXNGUNL-RFKWWTKHSA-N?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796844637,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 125,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"COCFEDIXXNGUNL-RFKWWTKHSA-N","_version":1,"drugbank":{"_license":"https://bit.ly/3Hikpvm","id":"DB00047","name":"Insulin glargine","synonyms":["Insulin glargine","Insulin glargine (rDNA origin)","Insulin glargine recombinant","insulin glargine-yfgn","Insulina glargina"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","id":"4901","synonyms":["soliqua","insulin glargine","insulin glargine (genetical recombination)","insulin glargine (rDNA origin)","insulin glargine recombinant","lantus","lantus solostar","toujeo"],"xrefs":{"chebi":["CHEBI:749436","CHEBI:5931"],"chembl_id":"CHEMBL1201497","drugbank_id":["DB00047","DB00030"],"inn_id":["7548","5186"],"inxight drugs":"2ZM8CX04RZ","iuphar_ligand_id":"7572","kegg_drug":"D03250","mesh_descriptor_ui":"D000069036","mmsl":["31949","350503","4885","4886","8888","d00262","d04369","d04538"],"nddf":["000869","000870","006518","009131","009132"],"nui":"N0000179736","pubchem_cid":["118984454","118984375"],"rxnorm":"1604540","snomedct_us":["126210001","126212009","411529005","417423002","420609005","96367001"],"umlscui":["C0907402","C0795635"],"unii":"2ZM8CX04RZ","vandf":["4017559","4017569","4019786","4021223"],"vuid":"4021223"}},"gtopdb":{"_license":"https://www.guidetopharmacology.org/download.jsp","chembl_id":"CHEMBL1201497","ligand_id":"7572","name":"insulin glargine","synonyms":"HOE-901|HOE901|Lantus&reg;","type":"peptide","xrefs":{"cas":"160337-95-1","pubchem_cid":"44146714","pubchem_sid":"223365908"}},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"INSULIN GLARGINE","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C47564","rxcui":"274783","unii":"2ZM8CX04RZ"}}
+      }
+    }
+  ]
+}

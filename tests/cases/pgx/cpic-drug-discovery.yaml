@@ -1,0 +1,24 @@
+feature: cpic-pgx
+story: Find all seven CPIC pair genes for warfarin and keep the original fetch time when repeating the search offline.
+live_check: public
+verified: Recorded from CPIC by BioMCP on 2026-11-28.
+replay: pgx/cpic-drug-discovery
+steps:
+  - run: [search, pgx, --drug, warfarin, --source, cpic, --limit, '7']
+    expect:
+      /status: complete
+      /result/header/drug: warfarin
+      /result/page/returned: 7
+      /result/page/total: 7
+      /result/page/total_kind: source
+      /result/items/*/genesymbol: [CYP2C9, CYP4F2, VKORC1, CALU, GGCX, PROC, PROS1]
+      /sources/0/copies/*/origin: [archive]
+      /sources/0/copies/0/acquired: 1795845983
+  - run: [search, pgx, --drug, warfarin, --source, cpic, --limit, '7']
+    offline: true
+    expect:
+      /status: complete
+      /result/page/returned: 7
+      /sources/0/copies/0/origin: cache
+      /sources/0/copies/0/acquired: 1795845983
+      /sources/0/copies/*/origin: [cache]

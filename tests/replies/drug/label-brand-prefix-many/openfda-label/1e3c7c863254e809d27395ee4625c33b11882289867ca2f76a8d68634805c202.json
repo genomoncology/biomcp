@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=537e1a0d-820d-c3f7-e063-6294a90a56ea",
+  "exchanges": [
+    {
+      "fetched": 1796710138,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 296,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data": [{"spl_version": 1, "published_date": "Jun 11, 2026", "title": "SUDAFED SINUS CONGESTION PLUS COLD SEVERE DAY (ACETAMINOPHEN, PSEUDOEPHEDRINE) TABLET, FILM COATED [KENVUE BRANDS LLC]", "setid": "537e1a0d-820d-c3f7-e063-6294a90a56ea"}], "metadata": {"db_published_date": "Dec 07, 2026 11:07:36PM EST", "elements_per_page": 100, "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=537e1a0d-820d-c3f7-e063-6294a90a56ea", "next_page_url": "null", "total_elements": 1, "total_pages": 1, "current_page": 1, "previous_page": "null", "previous_page_url": "null", "next_page": "null"}}
+      }
+    }
+  ]
+}

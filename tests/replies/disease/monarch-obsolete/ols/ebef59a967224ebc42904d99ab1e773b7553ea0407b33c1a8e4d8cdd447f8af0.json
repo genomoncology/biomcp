@@ -1,0 +1,219 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms?obo_id=MONDO%3A0010047",
+  "exchanges": [
+    {
+      "fetched": 1796095338,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 420,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "_embedded" : {
+    "terms" : [ {
+      "iri" : "http://purl.obolibrary.org/obo/MONDO_0010047",
+      "lang" : "en",
+      "description" : [ "A form of hereditary spastic paraplegia characterized by either a pure phenotype of slowly progressive spastic paraplegia of the lower extremities with bladder dysfunction and pes cavus or a complex presentation with additional manifestations including cerebellar signs, nystagmus, distal or generalized muscle atrophy and cognitive impairment. Age of onset is highly variable, ranging from early childhood to adulthood. White matter hyperintensity and cerebellar and spinal cord atrophy may be noted, on brain magnetic resonance imaging, in some patients.", "OMIM obsoleted 600146 and moved it to 270800 so I merged these - smb." ],
+      "synonyms" : [ "hereditary spastic paraplegia type 5A", "spastic paraplegia 5A, autosomal recessive", "spastic paraplegia type 5B, recessive", "CYP7B1 pure or complex autosomal recessive spastic paraplegia", "SPG5A", "autosomal recessive spastic paraplegia type 5A", "autosomal recessive spastic paraplegia", "pure or complex autosomal recessive spastic paraplegia caused by mutation in CYP7B1", "spastic paraplegia 5A", "spastic paraplegia type 5A" ],
+      "annotation" : {
+        "curated content resource" : [ "https://www.malacards.org/card/spastic_paraplegia_5a_autosomal_recessive" ],
+        "database_cross_reference" : [ "DOID:0110810", "GARD:0004926", "MEDGEN:376521", "OMIM:270800", "Orphanet:100986", "SCTID:763373005", "UMLS:C1849115" ],
+        "has exact match" : [ "http://identifiers.org/medgen/376521", "http://identifiers.org/snomedct/763373005", "http://linkedlifedata.com/resource/umls/id/C1849115", "http://purl.obolibrary.org/obo/DOID_0110810", "http://www.orpha.net/ORDO/Orphanet_100986", "https://omim.org/entry/270800" ],
+        "id" : [ "MONDO:0010047" ]
+      },
+      "label" : "hereditary spastic paraplegia 5A",
+      "ontology_name" : "mondo",
+      "ontology_prefix" : "MONDO",
+      "ontology_iri" : "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+      "is_obsolete" : false,
+      "term_replaced_by" : null,
+      "is_defining_ontology" : true,
+      "has_children" : false,
+      "is_root" : false,
+      "short_form" : "MONDO_0010047",
+      "obo_id" : "MONDO:0010047",
+      "in_subset" : [ "doid_rare", "gard_rare", "nord_rare", "ordo_disorder", "orphanet_rare", "otar", "rare" ],
+      "obo_definition_citation" : [ {
+        "definition" : "A form of hereditary spastic paraplegia characterized by either a pure phenotype of slowly progressive spastic paraplegia of the lower extremities with bladder dysfunction and pes cavus or a complex presentation with additional manifestations including cerebellar signs, nystagmus, distal or generalized muscle atrophy and cognitive impairment. Age of onset is highly variable, ranging from early childhood to adulthood. White matter hyperintensity and cerebellar and spinal cord atrophy may be noted, on brain magnetic resonance imaging, in some patients.",
+        "oboXrefs" : [ {
+          "database" : "Orphanet",
+          "id" : "100986",
+          "description" : null,
+          "url" : "http://www.orpha.net/ORDO/Orphanet_100986"
+        } ]
+      } ],
+      "obo_xref" : [ {
+        "database" : "DOID",
+        "id" : "0110810",
+        "description" : "MONDO:equivalentTo",
+        "url" : "http://purl.obolibrary.org/obo/DOID_0110810"
+      }, {
+        "database" : "GARD",
+        "id" : "0004926",
+        "description" : "MONDO:GARD",
+        "url" : "https://rarediseases.info.nih.gov/?gard_id=0004926"
+      }, {
+        "database" : "MEDGEN",
+        "id" : "376521",
+        "description" : "MONDO:equivalentTo",
+        "url" : "https://www.ncbi.nlm.nih.gov/medgen/376521"
+      }, {
+        "database" : "OMIM",
+        "id" : "270800",
+        "description" : "Orphanet:100986/e",
+        "url" : "https://omim.org/entry/270800"
+      }, {
+        "database" : "Orphanet",
+        "id" : "100986",
+        "description" : "OMIM:270800",
+        "url" : "http://www.orpha.net/ORDO/Orphanet_100986"
+      }, {
+        "database" : "SCTID",
+        "id" : "763373005",
+        "description" : "MONDO:equivalentTo",
+        "url" : "http://purl.bioontology.org/ontology/SNOMEDCT/763373005"
+      }, {
+        "database" : "UMLS",
+        "id" : "C1849115",
+        "description" : "MONDO:equivalentTo",
+        "url" : "https://uts.nlm.nih.gov/uts/umls/concept/C1849115"
+      } ],
+      "obo_synonym" : [ {
+        "name" : "CYP7B1 pure or complex autosomal recessive spastic paraplegia",
+        "scope" : "hasExactSynonym",
+        "type" : null,
+        "xrefs" : [ {
+          "database" : "MONDO",
+          "id" : "design_pattern",
+          "description" : null,
+          "url" : null
+        }, {
+          "database" : "MONDO",
+          "id" : "patterns/disease_series_by_gene",
+          "description" : null,
+          "url" : null
+        } ]
+      }, {
+        "name" : "SPG5A",
+        "scope" : "hasExactSynonym",
+        "type" : "abbreviation",
+        "xrefs" : [ {
+          "database" : "DOID",
+          "id" : "0110810",
+          "description" : null,
+          "url" : "http://purl.obolibrary.org/obo/DOID_0110810"
+        }, {
+          "database" : "OMIM",
+          "id" : "270800",
+          "description" : null,
+          "url" : "https://omim.org/entry/270800"
+        }, {
+          "database" : "Orphanet",
+          "id" : "100986",
+          "description" : null,
+          "url" : "http://www.orpha.net/ORDO/Orphanet_100986"
+        } ]
+      }, {
+        "name" : "autosomal recessive spastic paraplegia type 5A",
+        "scope" : "hasExactSynonym",
+        "type" : null,
+        "xrefs" : [ {
+          "database" : "DOID",
+          "id" : "0110810",
+          "description" : null,
+          "url" : "http://purl.obolibrary.org/obo/DOID_0110810"
+        }, {
+          "database" : "Orphanet",
+          "id" : "100986",
+          "description" : null,
+          "url" : "http://www.orpha.net/ORDO/Orphanet_100986"
+        } ]
+      }, {
+        "name" : "pure or complex autosomal recessive spastic paraplegia caused by mutation in CYP7B1",
+        "scope" : "hasExactSynonym",
+        "type" : null,
+        "xrefs" : [ {
+          "database" : "MONDO",
+          "id" : "design_pattern",
+          "description" : null,
+          "url" : null
+        } ]
+      }, {
+        "name" : "autosomal recessive spastic paraplegia",
+        "scope" : "hasRelatedSynonym",
+        "type" : null,
+        "xrefs" : [ {
+          "database" : "GARD",
+          "id" : "0004926",
+          "description" : null,
+          "url" : "https://rarediseases.info.nih.gov/?gard_id=0004926"
+        } ]
+      }, {
+        "name" : "spastic paraplegia 5A",
+        "scope" : "hasRelatedSynonym",
+        "type" : null,
+        "xrefs" : [ {
+          "database" : "GARD",
+          "id" : "0004926",
+          "description" : null,
+          "url" : "https://rarediseases.info.nih.gov/?gard_id=0004926"
+        } ]
+      }, {
+        "name" : "spastic paraplegia type 5A",
+        "scope" : "hasRelatedSynonym",
+        "type" : null,
+        "xrefs" : [ {
+          "database" : "GARD",
+          "id" : "0004926",
+          "description" : null,
+          "url" : "https://rarediseases.info.nih.gov/?gard_id=0004926"
+        } ]
+      } ],
+      "is_preferred_root" : false,
+      "_links" : {
+        "self" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0010047?lang=en"
+        },
+        "parents" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0010047/parents"
+        },
+        "ancestors" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0010047/ancestors"
+        },
+        "hierarchicalParents" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0010047/hierarchicalParents"
+        },
+        "hierarchicalAncestors" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0010047/hierarchicalAncestors"
+        },
+        "jstree" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0010047/jstree"
+        },
+        "graph" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0010047/graph"
+        },
+        "has_material_basis_in_germline_mutation_in" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0010047/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FRO_0004003"
+        }
+      }
+    } ]
+  },
+  "_links" : {
+    "self" : {
+      "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms?obo_id=MONDO%3A0010047"
+    }
+  },
+  "page" : {
+    "size" : 1,
+    "totalElements" : 1,
+    "totalPages" : 1,
+    "number" : 0
+  }
+}
+      }
+    }
+  ]
+}

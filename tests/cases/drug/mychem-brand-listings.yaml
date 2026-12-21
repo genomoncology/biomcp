@@ -1,0 +1,24 @@
+feature: drug-name-get
+story: "A brand MyChem names only in the product rows it files under each ingredient's record, where no row matches the brand as one ingredient's name, still opens: Excedrin Migraine and Excedrin PM say partial, open their first ingredient's record and name every ingredient the rows give, never absent. A brand no source lists stays absent."
+live_check: public
+verified: "Recorded live on 2026-12-09 with scripts/fill_replays.py --replace for 1428. On main both Excedrin names were absent: MyChem's three hits for Excedrin Migraine are the acetaminophen, aspirin and caffeine records, and the brand check read product rows only from hits that matched the name, which these rows never do on one ingredient's record."
+replay: drug/mychem-brand-listings
+steps:
+  - run: [get, drug, Excedrin Migraine]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/id: RZVAJINKPMORJF-UHFFFAOYSA-N
+      /result/header/name_resolution/reason: 'Excedrin Migraine is a combination product of acetaminophen, aspirin and caffeine, so no one drug record is its own; this is acetaminophen''s record, and the alternatives open the other ingredients.'
+      /result/header/name_resolution/alternatives/0/args: [get, drug, aspirin]
+      /result/header/name_resolution/alternatives/1/args: [get, drug, caffeine]
+  - run: [get, drug, Excedrin PM]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/id: RZVAJINKPMORJF-UHFFFAOYSA-N
+      /result/header/name_resolution/reason: 'Excedrin PM is a combination product of acetaminophen, aspirin and diphenhydramine, so no one drug record is its own; this is acetaminophen''s record, and the alternatives open the other ingredients.'
+  - run: [get, drug, Zorblatrex]
+    exit: 1
+    expect:
+      /status: absent

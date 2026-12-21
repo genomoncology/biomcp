@@ -1,0 +1,1 @@
+The request identities come from the existing ClinicalTrials.gov trial detail captures. The HTTP 429 and 404 replies are authored to make one batch item retryable and the other permanent. The required replay delay is zero. No capture timestamps are present.

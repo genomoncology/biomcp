@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "icite",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "pubmed",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "pmid": "35402264",
+  "cited_by": 701,
+  "title": "PI3K/Akt/mTOR Pathway and Its Role in Cancer Thera…"
+}
+{
+  "pmid": "34175443",
+  "cited_by": 670,
+  "title": "Attacking the PI3K/Akt/mTOR signaling pathway for …"
+}

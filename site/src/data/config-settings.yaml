@@ -1,0 +1,44 @@
+article_access_lookup: Look up available full text and article access information.
+auto_sync_max_bytes: Largest missing bundle a first live read may download.
+auto_sync_retry_seconds: Wait between automatic download attempts after a failure.
+ca_bundle: PEM file of extra trust certificates. See [network settings](/getting-started/api-keys/config-file/#company-networks).
+command_timeout_seconds: Overall command deadline, in seconds.
+disable_sources: Source names or supported use groups to exclude. See [source exclusions](/sources/#turn-sources-off).
+drug_approvals_limit: Default page size for drug approval records, from 1 to 50.
+drug_batch_bytes: Total item bytes allowed in one multi-drug get reply.
+drug_label_bytes: Total bytes allowed for drug label text in one reply.
+drug_name_lookup_seconds: Longest a search spends finding which drug a typed name means and its other names, in seconds. A lookup that runs out of time makes the reply `partial`.
+drug_search_name_limit: Maximum names to consider when widening a drug search.
+format: Default CLI reply format. The `--format` flag overrides it.
+hosted_bundle_refresh: Enable scheduled bundle refreshes on a hosted server.
+hosted_bundle_refresh_interval_seconds: Override each hosted bundle's scheduled refresh interval.
+hosted_bundle_recheck_seconds: Check for a missing hosted bundle at this interval.
+hosted_max_use: Highest reviewed source use category admitted in hosted mode.
+http.allowed_hosts: Host header allowlist inside the `http` object. See [HTTP setup](/getting-started/remote-http/#3-listen-beyond-loopback).
+http_max_calls: Maximum concurrent HTTP calls.
+http_max_connections: Maximum concurrent HTTP connections.
+keys: Source keys by configured provider name. Use [key set](/reference/commands/key-set/) to write them.
+mcp_catalog: List the two compact tools or the full tool catalog in typed mode.
+mcp_compact_research_tools: Add `search` and `fetch` to the compact MCP tool list.
+mcp_max_calls: Maximum calls executing concurrently over stdio.
+mcp_queue_max_calls: Maximum queued stdio calls.
+mcp_queue_wait_seconds: How long a queued stdio call may wait.
+mcp_reply_form: Where the MCP response carries its JSON reply. See [MCP reply form](/reference/mcp-server/#mcp-reply-form).
+mcp_skills: Expose the BioMCP skill through MCP discovery and resources.
+mcp_tool_mode: Typed tools, or the single `biomcp` tool with `search` and `fetch`. See [MCP tool modes](/reference/mcp-server/#tool-modes).
+mcp_typed_definition_bytes: Maximum total bytes of advertised typed definitions.
+mcp_typed_enum_limit: Largest choice list included inline in typed definitions.
+mcp_typed_output_schema: Include output schemas in on-demand typed definitions.
+mcp_typed_tool_limit: Maximum number of typed tool definitions in the full catalog.
+ncbi_email: Email address identifying requests to NCBI E-utilities.
+pdf_max_reads: Maximum concurrent PDF readers.
+pdf_memory_limit_mib: Memory cap for one PDF reader in MiB.
+pdf_slot_wait_seconds: How long a PDF read can wait for a slot.
+proxy: Explicit HTTP or HTTPS proxy. See [network settings](/getting-started/api-keys/config-file/#company-networks).
+reply_cache_max_bytes: Byte budget for cached replies.
+source_data_max_age_days: Maximum publisher-data age used by the store.
+source_pacing: Source-specific limits for request rate, keyed rate and concurrent requests.
+source_timeout_seconds: Each source's request time limit, in seconds, by source name; `all` sets every source without its own entry. See [command deadlines](/getting-started/api-keys/config-file/#give-a-slow-source-more-time).
+sync_timeout_seconds: Time budget for a bundle sync, in seconds.
+transcript_fit_seconds: Per-request budget for VariantValidator transcript fitting, in seconds.
+trial_batch_bytes: Total item bytes allowed in one multi-trial get reply.

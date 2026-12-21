@@ -1,0 +1,28 @@
+feature: disease-monarch
+story: A retired Monarch entity with a nonempty association page offers its replacement, on the command line and typed MCP.
+verified: The entity and replacement are recorded replies. The positive association page is synthetic.
+replay: disease/monarch-retired-associations
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [get, disease, "MONDO:0020668", phenotypes, --source, monarch]
+    expect:
+      /status: partial
+      /sources/0/notices/*/message:
+        includes: Monarch marks MONDO:0020668 obsolete. OLS names MONDO:0010047 as its replacement.
+      /next/0/kind: disambiguate
+      "": {omits: [page]}
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: "MONDO:0020668", section: phenotypes, source: monarch}
+    expect:
+      /status: partial
+      /sources/0/notices/*/message:
+        includes: Monarch marks MONDO:0020668 obsolete. OLS names MONDO:0010047 as its replacement.
+      /next/0/kind: disambiguate
+      /next/0/name: disease
+      /next/0/arguments/get/id: "MONDO:0010047"
+      "": {omits: [page]}

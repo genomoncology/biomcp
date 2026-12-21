@@ -1,0 +1,267 @@
+{
+  "feature": "drug-approvals",
+  "story": "Batch get drug fetches multiple FDA applications in caller order across CLI and typed MCP with exact parity to scalar lookups, honest mixed success/absent/failed status, and clear usage refusals for oversized lists or single-item options.",
+  "live_check": "synthetic Drugs@FDA batch replies",
+  "replay": "drug/batch-drugsfda",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": ["get", "drug", "NDA203214", "approvals", "--source", "drugsfda"],
+      "mcp": ["get", "drug", "NDA203214", "approvals", "--source", "drugsfda"],
+      "expect": {
+        "/schema": "biomcp.drug-approvals/10",
+        "/status": "complete",
+        "/query/input": "NDA203214",
+        "/result/identity/id": "NDA203214",
+        "/result/products/0/brand_name": "SYNDRUGA",
+        "/result/approvals/data/total": 2
+      }
+    },
+    {
+      "run": ["get", "drug", "NDA203214", "NDA215310", "--source", "drugsfda"],
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "complete",
+        "/query/input": ["NDA203214", "NDA215310"],
+        "/result/items": {"count": 2},
+        "/result/items/*/input": ["NDA203214", "NDA215310"],
+        "/result/items/*/status": ["complete", "complete"],
+        "/result/items/0/result/kind": "card",
+        "/result/items/0/result/data/header/id": "NDA203214",
+        "/result/items/0/result/data/header/source": "drugsfda",
+        "/result/items/0/result/data/available_sections": ["approvals"],
+        "/result/items/1/result/kind": "card",
+        "/result/items/1/result/data/header/id": "NDA215310",
+        "/result/items/1/result/data/header/source": "drugsfda",
+        "/result/items/1/result/data/available_sections": ["approvals"]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": ["NDA203214", "NDA215310"],
+            "source": "drugsfda"
+          }
+        }
+      },
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "complete",
+        "/query/input": ["NDA203214", "NDA215310"],
+        "/result/items": {"count": 2},
+        "/result/items/*/input": ["NDA203214", "NDA215310"],
+        "/result/items/*/status": ["complete", "complete"],
+        "/result/items/0/result/kind": "card",
+        "/result/items/0/result/data/header/id": "NDA203214",
+        "/result/items/0/result/data/header/source": "drugsfda",
+        "/result/items/0/result/data/available_sections": ["approvals"],
+        "/result/items/1/result/kind": "card",
+        "/result/items/1/result/data/header/id": "NDA215310",
+        "/result/items/1/result/data/header/source": "drugsfda",
+        "/result/items/1/result/data/available_sections": ["approvals"]
+      }
+    },
+    {
+      "run": ["get", "drug", "NDA203214,NDA215310", "approvals"],
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "complete",
+        "/query/input": ["NDA203214", "NDA215310"],
+        "/query/source": "drugsfda",
+        "/query/section": ["approvals"],
+        "/result/items": {"count": 2},
+        "/result/items/*/input": ["NDA203214", "NDA215310"],
+        "/result/items/0/result/kind": "approvals",
+        "/result/items/0/result/data/identity/id": "NDA203214",
+        "/result/items/0/result/data/products/0/brand_name": "SYNDRUGA",
+        "/result/items/0/result/data/approvals/data/total": 2,
+        "/result/items/1/result/kind": "approvals",
+        "/result/items/1/result/data/identity/id": "NDA215310",
+        "/result/items/1/result/data/products/0/brand_name": "SYNDRUGB",
+        "/result/items/1/result/data/approvals/data/total": 2
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": ["NDA203214", "NDA215310"],
+            "section": ["approvals"]
+          }
+        }
+      },
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "complete",
+        "/query/input": ["NDA203214", "NDA215310"],
+        "/query/source": "drugsfda",
+        "/query/section": ["approvals"],
+        "/result/items": {"count": 2},
+        "/result/items/*/input": ["NDA203214", "NDA215310"],
+        "/result/items/0/result/kind": "approvals",
+        "/result/items/0/result/data/identity/id": "NDA203214",
+        "/result/items/0/result/data/products/0/brand_name": "SYNDRUGA",
+        "/result/items/0/result/data/approvals/data/total": 2,
+        "/result/items/1/result/kind": "approvals",
+        "/result/items/1/result/data/identity/id": "NDA215310",
+        "/result/items/1/result/data/products/0/brand_name": "SYNDRUGB",
+        "/result/items/1/result/data/approvals/data/total": 2
+      }
+    },
+    {
+      "run": ["get", "drug", "NDA203214", "NDA999999", "NDA888888", "--source", "drugsfda"],
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "partial",
+        "/absent": ["NDA999999"],
+        "/result/items": {"count": 3},
+        "/result/items/*/input": ["NDA203214", "NDA999999", "NDA888888"],
+        "/result/items/*/status": ["complete", "absent", "failed"],
+        "/result/items/0/result/data/header/id": "NDA203214",
+        "/result/items/1": {"omits": ["result"]},
+        "/result/items/2": {"omits": ["result"]},
+        "/result/items/2/sources/0/state": "failed"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": ["NDA203214", "NDA999999", "NDA888888"],
+            "source": "drugsfda"
+          }
+        }
+      },
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "partial",
+        "/absent": ["NDA999999"],
+        "/result/items": {"count": 3},
+        "/result/items/*/input": ["NDA203214", "NDA999999", "NDA888888"],
+        "/result/items/*/status": ["complete", "absent", "failed"],
+        "/result/items/0/result/data/header/id": "NDA203214",
+        "/result/items/1": {"omits": ["result"]},
+        "/result/items/2": {"omits": ["result"]},
+        "/result/items/2/sources/0/state": "failed"
+      }
+    },
+    {
+      "run": [
+        "get", "drug",
+        "NDA203214", "NDA215310",
+        "approvals",
+        "--source", "drugsfda",
+        "--document-id", "123456"
+      ],
+      "offline": true,
+      "exit": 2,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": []
+          }
+        }
+      },
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "get", "drug",
+        "NDA000001", "NDA000002", "NDA000003", "NDA000004", "NDA000005",
+        "NDA000006", "NDA000007", "NDA000008", "NDA000009", "NDA000010",
+        "NDA000011", "NDA000012", "NDA000013", "NDA000014", "NDA000015",
+        "NDA000016", "NDA000017", "NDA000018", "NDA000019", "NDA000020",
+        "NDA000021",
+        "--source", "drugsfda"
+      ],
+      "offline": true,
+      "exit": 2,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "input"
+      }
+    },
+    {
+      "run": [
+        "get", "drug",
+        "NDA203214", "NDA999999",
+        "--source", "drugsfda"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "complete",
+        "/absent": ["NDA999999"],
+        "/result/items/*/status": ["complete", "absent"]
+      }
+    },
+    {
+      "run": [
+        "get", "drug",
+        "NDA203214", "NDA215310",
+        "approvals",
+        "--fields", "submission_number"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "complete",
+        "/fields": ["submission_number"],
+        "/result/items/0/result/data/approvals/data/records/0": {
+          "omits": ["application_docs"]
+        },
+        "/result/items/1/result/data/approvals/data/records/0": {
+          "omits": ["application_docs"]
+        }
+      }
+    },
+    {
+      "run": [
+        "get", "drug",
+        "NDA203214", "NDA777777", "NDA215310",
+        "--source", "drugsfda"
+      ],
+      "expect": {
+        "/schema": "biomcp.drug-batch/1",
+        "/status": "partial",
+        "/page/offset": 0,
+        "/page/returned": 1,
+        "/page/total": 3,
+        "/page/truncated": true,
+        "/result/items": {"count": 1},
+        "/result/items/*/input": ["NDA203214"],
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "rate-limited",
+        "/incomplete/0/at": "/sources/0",
+        "/next/0/kind": "page",
+        "/next/0/args": [
+          "get", "drug",
+          "NDA777777", "NDA215310",
+          "--source", "drugsfda"
+        ]
+      }
+    }
+  ]
+}

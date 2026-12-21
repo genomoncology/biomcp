@@ -1,0 +1,33 @@
+feature: drug-name-search
+story: "An article search for abacavir leaves out MyChem's abbreviation \"ABC\", which PubMed measured mostly naming other things, names it with its reason, and searches abacavir's other names, so the reply counts abacavir's articles; a search for methotrexate keeps \"MTX\", which PubMed measured mostly naming methotrexate; a search for cyclosporine leaves out DrugBank's mixed-case \"CsA\" and keeps \"CyA\", and a search for carisoprodol leaves out ChEMBL's brand \"Soma\", by the same measure."
+live_check: "Replays replies recorded live on 2026-12-11 with scripts/fill_replays.py --replace (ticket 1473)."
+verified: "On main the abacavir search sent \"ABC\"[All Fields] to PubMed among abacavir's names and replied complete with 84,363 articles (ticket 1465); the branch finds 2,953. Main sends that name, for which this replay holds no reply, so the case fails on main (replay-miss). Main also sent cyclosporine's \"CsA\" (33,370 PubMed articles, 11,593 naming cyclosporine) and carisoprodol's \"Soma\" (18,579 articles, 90 naming carisoprodol), since the rule read only names in capitals (ticket 1473)."
+replay: article/abbreviation-name
+steps:
+  - run: [search, article, abacavir, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 2953
+      /sources/0/source: mychem
+      /sources/0/notices/0/names: {excludes: "ABC", includes: "Ziagen"}
+      /sources/0/notices/0/message: "Searched the names stated by mychem record MCGSCOLBFJQGHM-SCZZXKLOSA-N. Left out 1 of 10 names: \"ABC\" (short name mostly of other things)."
+  - run: [search, article, methotrexate, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 70156
+      /sources/0/source: mychem
+      /sources/0/notices/0/names: {includes: "MTX"}
+  - run: [search, article, cyclosporine, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 65424
+      /sources/0/source: mychem
+      /sources/0/notices/0/names: {excludes: "CsA", includes: "CyA"}
+      /sources/0/notices/0/message: "Searched the names stated by mychem record PMATZTZNYRCHOR-CGLBZJNRSA-N. Left out 1 of 44 names: \"CsA\" (short name mostly of other things). Left out 13 of 44 names, past the drug_search_name_limit setting."
+  - run: [search, article, carisoprodol, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 497
+      /sources/0/source: mychem
+      /sources/0/notices/0/names: {excludes: "Soma"}
+      /sources/0/notices/0/message: "Searched the names stated by mychem record OFZCIYFFPZCNJE-UHFFFAOYSA-N. Left out 2 of 22 names: \"Rela\" (short name mostly of other things), \"Soma\" (short name mostly of other things)."

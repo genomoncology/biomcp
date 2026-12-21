@@ -1,0 +1,10 @@
+{
+  "kind": "disambiguate",
+  "args": [
+    "get",
+    "variant",
+    "chr7:g.140753336A>T",
+    "--build",
+    "GRCh38"
+  ]
+}

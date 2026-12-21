@@ -1,0 +1,54 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=CDKN2A%5BGENE%5D%20AND%20%22p.Pro3%3D%22%5BVRNM%5D&retmode=json&retmax=10&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796129579,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esearch",
+            "version": "0.3"
+          },
+          "esearchresult": {
+            "count": "7",
+            "retmax": "7",
+            "retstart": "0",
+            "idlist": [
+              "4294105",
+              "3999771",
+              "3777287",
+              "3489667",
+              "1448238",
+              "532281",
+              "389468"
+            ],
+            "translationset": [],
+            "translationstack": [
+              {
+                "term": "CDKN2A[GENE]",
+                "field": "GENE",
+                "count": "1772",
+                "explode": "N"
+              },
+              {
+                "term": "\"p0x2ePro3=\"[VRNM]",
+                "field": "VRNM",
+                "count": "685",
+                "explode": "N"
+              },
+              "AND"
+            ],
+            "querytranslation": "CDKN2A[GENE] AND \"p0x2ePro3=\"[VRNM]"
+          }
+        }
+      }
+    }
+  ]
+}

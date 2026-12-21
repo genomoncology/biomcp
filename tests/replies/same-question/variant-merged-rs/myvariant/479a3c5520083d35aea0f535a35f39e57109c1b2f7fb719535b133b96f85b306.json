@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs6025&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796779110,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 103,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":3,"total":4,"max_score":10.811867,"hits":[{"_id":"chr1:g.169549811C>A","_score":10.811867,"chrom":"1","clingen":{"caid":"CA343124115"},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"F5"},"rsid":"rs6025"},"hg38":{"end":169549811,"start":169549811},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"9179","position":"1746"},"cds":{"length":"6675","position":"1601"},"effect":"missense_variant","feature_id":"NM_000130.4","feature_type":"transcript","gene_id":"F5","genename":"F5","hgvs_c":"c.1601G>T","hgvs_p":"p.Arg534Leu","protein":{"length":"2224","position":"534"},"putative_impact":"MODERATE","rank":"10","total":"25","transcript_biotype":"protein_coding"},{"effect":"sequence_feature","feature_id":"NM_000130.4","feature_type":"cleavage-site:Cleavage","gene_id":"F5","genename":"F5","hgvs_c":"c.1601G>T","putative_impact":"LOW","rank":"10","total":"25","transcript_biotype":"protein_coding"}]}},{"_id":"chr1:g.169549811T>C","_score":8.636356,"chrom":"1","hg38":{"end":169549811,"start":169549811},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"9179","position":"1746"},"cds":{"length":"6675","position":"1601"},"effect":"synonymous_variant","feature_id":"NM_000130.4","feature_type":"transcript","gene_id":"F5","genename":"F5","hgvs_c":"c.1601A>G","hgvs_p":"p.Arg534Arg","protein":{"length":"2224","position":"534"},"putative_impact":"LOW","rank":"10","total":"25","transcript_biotype":"protein_coding"},{"effect":"sequence_feature","feature_id":"NM_000130.4","feature_type":"cleavage-site:Cleavage","gene_id":"F5","genename":"F5","hgvs_c":"c.1601A>G","putative_impact":"LOW","rank":"10","total":"25","transcript_biotype":"protein_coding"}]}},{"_id":"chr1:g.169549811C>T","_score":2.8053932,"chrom":"1","clingen":{"caid":"CA114378"},"clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":642},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"F5"},"rsid":"rs6025"},"hg38":{"end":169549811,"start":169549811},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"9179","position":"1746"},"cds":{"length":"6675","position":"1601"},"effect":"missense_variant","feature_id":"NM_000130.4","feature_type":"transcript","gene_id":"F5","genename":"F5","hgvs_c":"c.1601G>A","hgvs_p":"p.Arg534Gln","protein":{"length":"2224","position":"534"},"putative_impact":"MODERATE","rank":"10","total":"25","transcript_biotype":"protein_coding"},{"effect":"sequence_feature","feature_id":"NM_000130.4","feature_type":"cleavage-site:Cleavage","gene_id":"F5","genename":"F5","hgvs_c":"c.1601G>A","putative_impact":"LOW","rank":"10","total":"25","transcript_biotype":"protein_coding"}]}},{"_id":"chr1:g.169549811C>C","_score":2.3248634,"chrom":"1","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":226007},"hg38":{"end":169549811,"start":169549811}}]}
+      }
+    }
+  ]
+}

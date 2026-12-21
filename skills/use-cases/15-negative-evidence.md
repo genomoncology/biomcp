@@ -1,16 +1,29 @@
-# Pattern: Negative evidence and no-association checks
+# Distinguish empty from unavailable source sections
 
-Use this when the question asks whether an association exists and repeated targeted searches may support a cautious no-evidence answer.
+## Question
 
-```bash
-biomcp search article -k "\"Borna disease virus\" \"brain tumor\"" --type review --limit 5
-biomcp search disease "Borna disease" --limit 5
-biomcp search article -k "\"Borna disease virus\" glioma association" --limit 5
-biomcp search article -k "\"Notch\" CADASIL Pick prion neurodegenerative" --type review --limit 5
+What does an empty or inapplicable source section actually report?
+
+## 1. Retrieve and inspect
+
+```sh
+biomcp get gene MIR21 expression
 ```
 
-Interpretation:
-- Start with the exact co-occurrence claim before broadening terms.
-- Check disease context so a name match is not mistaken for an association.
-- Reformulate once with synonyms or disease classes, then stop if evidence remains absent.
-- Answer as "no supporting evidence found" rather than proving the association impossible.
+Typed tool: `gene` `{"action":"get","get":{"id":["MIR21"],"section":["expression"]}}`.
+
+Read the resolved gene and expression section state, source outcomes and problems. An empty section reports no returned rows for this source and request.
+
+## 2. Retrieve and inspect
+
+```sh
+biomcp get gene MIR21 pathways
+```
+
+Read the independent pathway section state. Inapplicable is distinct from a successful empty search, a disabled source and a failed request.
+
+## Next
+
+Keep each state, query and source with the observation. Do not report an empty or unavailable section as evidence that the gene lacks a biological role or a clinical association.
+
+Read response status, problems and source terms at every step. Live replies can change.

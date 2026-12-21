@@ -1,0 +1,67 @@
+{
+  "feature": "variant-normalization",
+  "live_check": "synthetic response-only edit of the named replay",
+  "story": "A refused record counts every mapping field it held toward the total.",
+  "replay": "variant/normalization/variantvalidator-refused-fields",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "variantvalidator",
+        "--hgvs",
+        "NM_004333.4:c.1799T>A",
+        "--build",
+        "GRCh38"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/results/0/outcome": "unresolved",
+        "/result/results/0/total_mappings": 4,
+        "/problems/*/field": [
+          "identity"
+        ],
+        "/incomplete/0/source": "variantvalidator",
+        "/result/results/0/mappings": {
+          "count": 1
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "normalize",
+          "normalize": {
+            "source": "variantvalidator",
+            "hgvs": "NM_004333.4:c.1799T>A",
+            "build": "GRCh38",
+            "limit": 1
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/results/0/outcome": "unresolved",
+        "/result/results/0/total_mappings": 4,
+        "/problems/*/field": [
+          "identity"
+        ],
+        "/incomplete/0/source": "variantvalidator",
+        "/result/results/0/mappings": {
+          "count": 1
+        },
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+feature: drug-label-history
+story: A label whose contents list skips a section with both neighbours found and no heading in the text treats that section as absent; when some sections of a version read and others do not, the reply answers for the sections that read and names the rest; label-history accepts a list of sections and dosage_forms_and_strengths (section 3); a requested decision window stays complete while naming omitted versions; and a CBER product points to the Purple Book as approvals does (1596).
+live_check: synthetic
+replay: drug/label-history-omitted-section
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  # 1. Label with no section 7: definite complete answer for no-match and match across all sections (CLI + MCP)
+  - run: [get, drug, BLA761435, label-history, --find, phantomterm]
+    expect:
+      /status: complete
+      /result/versions: 2
+      /result/read/0/state: no-match
+      /result/read/1/state: no-match
+      /result/sections:
+        - boxed_warning
+        - indications_and_usage
+        - dosage_forms_and_strengths
+        - contraindications
+        - warnings_and_cautions
+        - adverse_reactions
+        - drug_interactions
+        - use_in_specific_populations
+      /result/answer: "None of the 2 label versions has the text in any of the 8 supported sections."
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: BLA761435
+          section: label-history
+          find: phantomterm
+    expect:
+      /status: complete
+      /result/versions: 2
+      /result/read/0/state: no-match
+      /result/read/1/state: no-match
+      /result/sections: {count: 8}
+  - run: [get, drug, BLA761435, label-history, --find, anaphylaxis]
+    expect:
+      /status: complete
+      /result/first/submission: "SUPPL 1"
+      /result/first/approved: "2025-06-10"
+      /result/first/section: warnings_and_cautions
+      /result/before/submission: "ORIG 1"
+      /result/before/approved: "2024-03-26"
+      /result: {omits: [on_or_before]}
+
+  # 2. Unreadable section alongside readable sections: answers for those that read and names the rest (CLI + MCP)
+  - run: [get, drug, BLA761998, label-history, --find, phantomterm]
+    expect:
+      /status: partial
+      /result/read/0/state: section-not-bounded
+      /result/read/0/unread_sections: [drug_interactions]
+      /result/read/1/state: section-not-bounded
+      /result/read/1/unread_sections: [drug_interactions]
+      /result/answer: "No matching text in boxed_warning, indications_and_usage, dosage_forms_and_strengths, contraindications, warnings_and_cautions, adverse_reactions, use_in_specific_populations across the 2 label versions. Could not read drug_interactions in 2 of 2 versions."
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: BLA761998
+          section: label-history
+          find: phantomterm
+    expect:
+      /status: partial
+      /result/read/0/unread_sections: [drug_interactions]
+      /result/answer: "No matching text in boxed_warning, indications_and_usage, dosage_forms_and_strengths, contraindications, warnings_and_cautions, adverse_reactions, use_in_specific_populations across the 2 label versions. Could not read drug_interactions in 2 of 2 versions."
+  - run: [get, drug, BLA761998, label-history, --find, anaphylaxis]
+    expect:
+      /status: partial
+      /result/first/submission: "SUPPL 1"
+      /result/first/section: warnings_and_cautions
+      /result/on_or_before: true
+      /result/read/0/unread_sections: [drug_interactions]
+      /result/answer: "Text in warnings_and_cautions on or before SUPPL 1, approved 2025-08-15; it may first appear earlier. In ORIG 1, approved 2024-04-10, boxed_warning, indications_and_usage, dosage_forms_and_strengths, contraindications, warnings_and_cautions, adverse_reactions, use_in_specific_populations had no match, but BioMCP could not read drug_interactions. The label PDF link is in read."
+
+  # 3. Two sections at once (CLI + MCP, comma-separated and array)
+  - run: [get, drug, BLA761435, label-history, --label-section, "warnings_and_cautions,adverse_reactions", --find, anaphylaxis]
+    expect:
+      /status: complete
+      /result: {omits: [section, on_or_before]}
+      /result/sections: [warnings_and_cautions, adverse_reactions]
+      /result/first/submission: "SUPPL 1"
+      /result/first/section: warnings_and_cautions
+      /result/before/submission: "ORIG 1"
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: BLA761435
+          section: label-history
+          label_section: [warnings_and_cautions, adverse_reactions]
+          find: anaphylaxis
+    expect:
+      /status: complete
+      /result: {omits: [section, on_or_before]}
+      /result/sections: [warnings_and_cautions, adverse_reactions]
+      /result/first/submission: "SUPPL 1"
+      /result/first/section: warnings_and_cautions
+      /result/before/submission: "ORIG 1"
+
+  # 4. Section 3 (dosage_forms_and_strengths) by name and number (CLI + MCP)
+  - run: [get, drug, BLA761435, label-history, --label-section, dosage_forms_and_strengths, --find, syringe]
+    expect:
+      /status: complete
+      /result/section: dosage_forms_and_strengths
+      /result/first/submission: "ORIG 1"
+      /result/first/approved: "2024-03-26"
+      /result: {omits: [on_or_before]}
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: BLA761435
+          section: label-history
+          label_section: dosage_forms_and_strengths
+          find: syringe
+    expect:
+      /status: complete
+      /result/section: dosage_forms_and_strengths
+      /result/first/submission: "ORIG 1"
+  - run: [get, drug, BLA761435, label-history, --label-section, "3", --find, syringe]
+    expect:
+      /status: complete
+      /result/section: dosage_forms_and_strengths
+      /result/first/submission: "ORIG 1"
+
+  # 5. Date window stays complete and says which versions the window left out (CLI + MCP)
+  - run: [get, drug, BLA761377, label-history, --find, retinopathy, --decision-from, "2026-12-03"]
+    expect:
+      /status: complete
+      /result/versions: 1
+      /result/first/submission: "SUPPL 1"
+      /result/first/approved: "2026-12-03"
+      /result/on_or_before: true
+      /sources/0/notices/*/message:
+        includes: "Decision window (on or after 2026-12-03) left out 1 of 2 label versions: ORIG 1 (2024-05-15)."
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: BLA761377
+          section: label-history
+          find: retinopathy
+          decision_from: "2026-12-03"
+    expect:
+      /status: complete
+      /result/versions: 1
+      /result/first/submission: "SUPPL 1"
+      /result/on_or_before: true
+      /sources/0/notices/*/message:
+        includes: "Decision window (on or after 2026-12-03) left out 1 of 2 label versions: ORIG 1 (2024-05-15)."
+
+  # 6. CBER product Altuviiio points to the Purple Book as approvals does (CLI + MCP)
+  - run: [get, drug, Altuviiio, label-history]
+    expect:
+      /status: partial
+      /sources/0/source: drugsfda
+      /sources/1/source: purple-book
+      /sources/1/notices/0/message: "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125771&event=productdetails"
+      /next/0/args: [search, drug, BLA125771, --limit, "1", --source, purple-book]
+      /sources/*/source:
+        excludes: mychem
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: Altuviiio
+          section: label-history
+    expect:
+      /status: partial
+      /sources/0/source: drugsfda
+      /sources/1/source: purple-book
+      /sources/1/notices/0/message: "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125771&event=productdetails"
+      /next/0/arguments/search/query: BLA125771
+      /next/0/arguments/search/source: purple-book
+      /sources/*/source:
+        excludes: mychem

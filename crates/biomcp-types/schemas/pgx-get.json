@@ -1,0 +1,210 @@
+{
+  "$defs": {
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "PgxAnnotationKind": {
+      "description": "Independent ClinPGx collection kinds, never merged.",
+      "enum": [
+        "clinical",
+        "guideline",
+        "label"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Clinical annotation min tier.",
+        " Guideline references.",
+        " Label references."
+      ]
+    },
+    "PgxDiplotypeExpression": {
+      "description": "Unchanged declared source diplotype expression; no allele sorting, phase or score calculation.",
+      "pattern": "[^\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+      "type": "string"
+    },
+    "PgxEvidenceLevel": {
+      "description": "ClinPGx clinical annotation evidence level.",
+      "enum": [
+        "1A",
+        "1B",
+        "2A",
+        "2B",
+        "3",
+        "4"
+      ],
+      "type": "string"
+    },
+    "PgxSection": {
+      "description": "One independent named section.",
+      "enum": [
+        "recommendations",
+        "guidelines",
+        "diplotype",
+        "annotations"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Complete native recommendation contexts.",
+        " Native guideline references.",
+        " Declared source diplotype lookup.",
+        " One ClinPGx annotation kind."
+      ]
+    },
+    "PgxSource": {
+      "description": "Explicit independent source.",
+      "enum": [
+        "cpic",
+        "clinpgx"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " CPIC source-native records.",
+        " ClinPGx annotation records."
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.pgx-get/3",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "PGx card or section. No phenotype, phase or dose is calculated.",
+  "properties": {
+    "diplotype": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PgxDiplotypeExpression"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Unchanged declared expression required for the diplotype section only.",
+      "x-required-component": "cpic"
+    },
+    "drug": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Drug name for ClinPGx clinical annotations.",
+      "x-required-component": "clinpgx"
+    },
+    "drug_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Curie"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Exact published CPIC drug key; recommendations only.",
+      "x-required-component": "cpic"
+    },
+    "gene": {
+      "$ref": "#/$defs/GeneSymbol",
+      "description": "Explicit source gene symbol."
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PgxAnnotationKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "One ClinPGx collection; clinical is the default only on annotations.",
+      "x-required-component": "clinpgx"
+    },
+    "level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PgxEvidenceLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Evidence level for ClinPGx clinical annotations.",
+      "x-required-component": "clinpgx"
+    },
+    "phenotype": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Exact CPIC phenotype for the gene, such as Poor Metabolizer; recommendations with --drug-id only.",
+      "x-required-component": "cpic"
+    },
+    "section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PgxSection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "One named section; omitted means the CPIC gene card.",
+      "x-positional": 0
+    },
+    "section_limit": {
+      "description": "Rows per page: three clinical, five elsewhere.",
+      "format": "uint32",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "section_offset": {
+      "default": 0,
+      "description": "Offset within the selected section.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Retained collection for local continuation.",
+      "x-required-component": "clinpgx"
+    },
+    "source": {
+      "$ref": "#/$defs/PgxSource",
+      "description": "Required source, checked against the section."
+    }
+  },
+  "required": [
+    "gene",
+    "source"
+  ],
+  "title": "PgxGet",
+  "type": "object"
+}

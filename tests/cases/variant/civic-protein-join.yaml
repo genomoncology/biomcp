@@ -1,0 +1,45 @@
+{
+  "feature": "variant-civic",
+  "live_check": "public",
+  "story": "An allele that CIViC does not register joins the CIViC variant stating the same protein change on the same transcript, marked as a protein-level match, while the exact allele keeps its exact profile. When neither join finds a profile, the empty section names the CAid searched.",
+  "verified": "CIViC CC0 https://civicdb.org/releases/licensing and MyVariant public replies recorded 2026-11-12 with biomcp --record for rs2128958701 (EGFR c.2390G>C and c.2390G>A). CIViC registers EGFR C797S under CA16602785 (c.2389T>A). No clinical meaning is inferred. The bare CA367578899 step posts the same profile request directly; its reply holds no profile. The list of every profile holding the allele, which orders the section's profiles, was recorded 2026-11-29 by biomcp --record in pm job j49961.",
+  "replay": "variant/civic-protein-join",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs2128958701",
+        "civic"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "411",
+        "/result/candidates/0/sections/civic/data/profiles/0/membership": "protein",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID964",
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/next/input": "CA16602785",
+        "/result/candidates/1/sections/civic/data/profiles/0/record/id": "1482",
+        "/result/candidates/1/sections/civic/data/profiles/0/membership": "exact"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CA367578899",
+        "civic",
+        "--disable-sources",
+        "myvariant"
+      ],
+      "expect": {
+        "/result/candidates/0/sections/civic/state": "empty",
+        "/result/candidates/0/sections/civic/record/id": "CA367578899",
+        "/problems/*/field": {
+          "includes": "hgvs_p"
+        },
+        "/problems/*/code": {
+          "includes": "value.unknown"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{"source":"hgnc","state":"ok","copies":null}
+{"source":"cpic","state":"ok","copies":[{"origin":"live","acquired":1796844307}]}
+{"source":"openfda-label","state":"ok","dates":["Publisher dataset date: 2026-12-09. This is distinct from retrieval and record event dates."]}
+{"source":"mychem","state":"ok","dates":[]}
+{"source":"drugbank-open","state":"ok","dates":[]}
+{"source":"chembl","state":"ok","dates":[]}
+{"source":"drugcentral","state":"ok","dates":[]}
+{"source":"gtopdb","state":"ok","dates":[]}
+{"source":"unii","state":"ok","dates":[]}
+{"source":"ndc","state":"ok","dates":[]}
+{"source":"openfda-xref","state":"ok","dates":[]}

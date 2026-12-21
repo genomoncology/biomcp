@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&pageSize=1&query.cond=%28melanoma%29%20OR%20%28lung%20cancer%29&query.intr=%28%28%22Keytruda%22%20OR%20%22Lambrolizumab%22%20OR%20%22MK-3475%22%20OR%20%22pembrolizumab%22%20OR%20%22PEMBROLIZUMAB%20COMPONENT%20OF%20KEYLYNK-010%22%20OR%20%22Pembrolizumab%20component%20of%20mk%207684a%22%20OR%20%22Pembrolizumab%20component%20of%20mk-1308a%22%20OR%20%22SCH-900475%22%29%29%20OR%20%28%28%22BMS-936558%22%20OR%20%22BMS-986298%22%20OR%20%22MDX-1106%22%20OR%20%22MDX1106%22%20OR%20%22nivolumab%22%20OR%20%22Nivolumab%20bms%22%20OR%20%22Nivolumab%20component%20of%20bms-986213%22%20OR%20%22Nivolumab%20component%20of%20opdualag%22%20OR%20%22ONO-4538%22%20OR%20%22Opdivo%22%29%29&query.term=%28survival%29%20OR%20%28quality%20of%20life%29",
+  "exchanges": [
+    {
+      "fetched": 1796714774,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 552,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":1295,"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT03996473","briefTitle":"Study to Test the Safety and How Radium-223 Dichloride an Alpha Particle-emitting Radioactive Agent Works in Combination With Pembrolizumab an Immune Checkpoint Inhibitor in Patients With Stage IV Non-small Cell Lung Cancer With Bone Metastases","officialTitle":"An Open-label, Multicenter, Phase 1/2 Study of Radium-223 Dichloride in Combination With Pembrolizumab in Participants With Stage IV Non-small Cell Lung Cancer"},"statusModule":{"overallStatus":"TERMINATED","whyStopped":"LPLV reached on 30Jan2023. Study was closed early for feasibility reasons related to enrollment of first line IO naïve patients. Safety data is consistent with the known safety profile of both drugs and no new safety issues have been observed","startDateStruct":{"date":"2020-03-06","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2021-04-14","type":"ACTUAL"},"lastUpdatePostDateStruct":{"date":"2024-10-10"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Bayer"}},"conditionsModule":{"conditions":["Carcinoma, Non-Small-Cell Lung"]},"designModule":{"phases":["PHASE1"]},"armsInterventionsModule":{"interventions":[{"name":"Radium-223 dichloride (Xofigo, BAY 88-8223)"},{"name":"Pembrolizumab"}]}},"hasResults":true}
+],"nextPageToken":"ZVNj7o2Elu8o3lp9WIql577umpOQJJxpbPGp"}
+      }
+    }
+  ]
+}

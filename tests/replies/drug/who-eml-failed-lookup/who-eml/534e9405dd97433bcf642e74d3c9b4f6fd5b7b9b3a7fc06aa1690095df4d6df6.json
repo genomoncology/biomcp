@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "who-eml",
+  "url": "https://list.essentialmeds.org/?query=lopinavir%2Fritonavir",
+  "exchanges": [
+    {
+      "fetched": 1796046393,
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "delay_ms": 399,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "534e9405dd97433bcf642e74d3c9b4f6fd5b7b9b3a7fc06aa1690095df4d6df6-0.bin"
+      }
+    }
+  ]
+}

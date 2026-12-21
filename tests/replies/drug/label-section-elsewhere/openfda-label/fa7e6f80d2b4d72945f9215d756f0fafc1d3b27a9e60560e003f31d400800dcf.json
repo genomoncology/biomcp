@@ -1,0 +1,149 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22ccaecec5-5348-4b24-9190-5464c50f6d80%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796699600,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 137,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-07",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "spl_product_data_elements": [
+        "Mens Rogaine Extra Strength Unscented Minoxidil MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+      ],
+      "spl_unclassified_section": [
+        "Drug Facts",
+        "Distributed by: Kenvue Brands LLC Summit, NJ 07901"
+      ],
+      "active_ingredient": [
+        "Active ingredient Minoxidil 5% w/v"
+      ],
+      "purpose": [
+        "Purpose Hair regrowth treatment for men"
+      ],
+      "indications_and_usage": [
+        "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of carton)"
+      ],
+      "warnings": [
+        "Warnings For external use only. For use by men only. Flammable: Keep away from fire or flame Do not use if you are a woman your amount of hair loss is different than that shown on the side of this carton or your hair loss is on the front of the scalp. 5% minoxidil topical solution is not intended for frontal baldness or receding hairline. you have no family history of hair loss your hair loss is sudden and/or patchy you do not know the reason for your hair loss you are under 18 years of age. Do not use on babies and children. your scalp is red, inflamed, infected, irritated, or painful you use other medicines on the scalp Ask a doctor before use if you have heart disease When using this product do not apply on other parts of the body avoid contact with the eyes. In case of accidental contact, rinse eyes with large amounts of cool tap water. some people have experienced changes in hair color and/or texture it takes time to regrow hair. Results may occur at 2 months with twice a day usage. For some men, you may need to use this product for at least 4 months before you see results. the amount of hair regrowth is different for each person. This product will not work for all men. Stop use and ask a doctor if chest pain, rapid heartbeat, faintness, or dizziness occurs sudden, unexplained weight gain occurs your hands or feet swell scalp irritation or redness occurs unwanted facial hair growth occurs you do not see hair regrowth in 4 months May be harmful if used when pregnant or breast-feeding. Keep out of reach of children and pets . If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "do_not_use": [
+        "Do not use if you are a woman your amount of hair loss is different than that shown on the side of this carton or your hair loss is on the front of the scalp. 5% minoxidil topical solution is not intended for frontal baldness or receding hairline. you have no family history of hair loss your hair loss is sudden and/or patchy you do not know the reason for your hair loss you are under 18 years of age. Do not use on babies and children. your scalp is red, inflamed, infected, irritated, or painful you use other medicines on the scalp"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have heart disease"
+      ],
+      "when_using": [
+        "When using this product do not apply on other parts of the body avoid contact with the eyes. In case of accidental contact, rinse eyes with large amounts of cool tap water. some people have experienced changes in hair color and/or texture it takes time to regrow hair. Results may occur at 2 months with twice a day usage. For some men, you may need to use this product for at least 4 months before you see results. the amount of hair regrowth is different for each person. This product will not work for all men."
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if chest pain, rapid heartbeat, faintness, or dizziness occurs sudden, unexplained weight gain occurs your hands or feet swell scalp irritation or redness occurs unwanted facial hair growth occurs you do not see hair regrowth in 4 months"
+      ],
+      "pregnancy_or_breast_feeding": [
+        "May be harmful if used when pregnant or breast-feeding."
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children and pets . If swallowed, get medical help or contact a Poison Control Center right away."
+      ],
+      "dosage_and_administration": [
+        "Directions apply one mL with dropper 2 times a day directly onto the scalp in the hair loss area using more or more often will not improve results continued use is necessary to increase and keep your hair regrowth, or hair loss will begin again"
+      ],
+      "storage_and_handling": [
+        "Other information see hair loss pictures on side of this carton before use, read all information on carton and enclosed booklet keep the carton. It contains important information. hair regrowth has not been shown to last longer than 48 weeks in large clinical trials with continuous treatment with 5% minoxidil topical solution for men In clinical studies with mostly white men aged 18-49 years with moderate degrees of hair loss, 5% minoxidil topical solution for men provided more hair regrowth than 2% minoxidil topical solution store at controlled room temperature 20º to 25º C (68º to 77º F)"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients alcohol, propylene glycol, purified water"
+      ],
+      "questions": [
+        "Questions? call toll-free 800-764-2463 or 215-273-8755 ( collect ) visit www.rogaine.com"
+      ],
+      "package_label_principal_display_panel": [
+        "PRINCIPAL DISPLAY PANEL - 60 mL Bottle in Carton Label #1 DERMATOLOGIST RECOMMENDED BRAND MEN'S Rogaine ® EXTRA STRENGTH 5% Minoxidil Topical Solution Hair Regrowth Treatment REACTIVATES HAIR FOLLICLES TO STIMULATE REGROWTH Topical Solution CLINICALLY PROVEN TO HELP REGROW HAIR UNSCENTED Not For Use By Women One Month Supply. One 60 mL (2 FL OZ) Bottle Rogaine_1"
+      ],
+      "set_id": "ccaecec5-5348-4b24-9190-5464c50f6d80",
+      "id": "5fd72f72-2416-bce7-e063-6394a90a4142",
+      "effective_time": "20261109",
+      "version": "6",
+      "openfda": {
+        "application_number": [
+          "NDA020834"
+        ],
+        "brand_name": [
+          "Mens Rogaine Extra Strength Unscented"
+        ],
+        "generic_name": [
+          "MINOXIDIL"
+        ],
+        "manufacturer_name": [
+          "Kenvue Brands LLC"
+        ],
+        "product_ndc": [
+          "69968-0089"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "TOPICAL"
+        ],
+        "substance_name": [
+          "MINOXIDIL"
+        ],
+        "rxcui": [
+          "311724",
+          "809031"
+        ],
+        "spl_id": [
+          "5fd72f72-2416-bce7-e063-6394a90a4142"
+        ],
+        "spl_set_id": [
+          "ccaecec5-5348-4b24-9190-5464c50f6d80"
+        ],
+        "package_ndc": [
+          "69968-0089-1",
+          "69968-0089-3"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0312547700207"
+        ],
+        "nui": [
+          "N0000175379",
+          "N0000175564"
+        ],
+        "pharm_class_pe": [
+          "Arteriolar Vasodilation [PE]"
+        ],
+        "pharm_class_epc": [
+          "Arteriolar Vasodilator [EPC]"
+        ],
+        "unii": [
+          "5965120SH1"
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

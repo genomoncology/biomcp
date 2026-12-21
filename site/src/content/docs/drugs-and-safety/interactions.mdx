@@ -1,0 +1,33 @@
+---
+title: List a drug's interaction partners
+description: Use BioMCP 1.0 to list a drug's interaction partners and DDInter's interaction level from a local DDInter bundle, and page through the rest.
+goal: The reader synchronizes DDInter, lists a drug's interaction partners with their levels, and pages through them.
+reader: A researcher, pharmacist or agent builder who needs DDInter's interaction records for a drug
+kind: how-to
+verified: 2026-12-18
+---
+import Example from '../../../components/Example.astro';
+
+BioMCP reads drug-drug interactions from DDInter, a local [bundle](/local-data/), with the `interactions` section of `get drug --source ddinter`. The example is vemurafenib, DDInter's `DDInter1925`.
+
+## Requirements
+
+- BioMCP installed and `jq` to run the filtered example below. No key is needed.
+- DDInter reads a local bundle. A live first read tries to download it, but can time out at the request limit; run `biomcp sync ddinter` first so the bundle is already on disk.
+- **Noncommercial terms:** DDInter is in the `noncommercial` [use group](/sources/#use-groups) under CC BY-NC-SA 4.0 ([DDInter terms](https://ddinter.scbdd.com/terms/)). For commercial use, exclude `noncommercial` (or `ddinter`) with `--disable-sources` or `disable_sources` in `config.json`; the hosted service leaves DDInter out.
+
+## List the partners
+
+DDInter returns partners and its interaction level, five rows per page by default. This run asks for three:
+
+<Example id="drug-interactions" />
+
+`total` is DDInter's count for this drug. `--section-limit` and `--section-offset` page the rest.
+
+## Limits
+
+The level is DDInter's own rating of each pair. BioMCP returns it as DDInter publishes it and does not judge whether an interaction matters for anyone.
+
+## Next
+
+[Search adverse event reports](/drugs-and-safety/adverse-events/) reads FAERS, MAUDE and VAERS.

@@ -1,0 +1,60 @@
+{
+  "feature": "article-semantic-sections",
+  "story": "Semantic Scholar native references retain every source row and distinguish reported empty contexts from missing fields.",
+  "verified": "Synthetic Semantic Scholar rows in the shape of the source reply: 116 rows in one source order, with anonymous row 113 and a PubMed summary hole. PubMed summaries for those rows are synthetic and keyed by their synthetic PMIDs. Context lengths match the earlier capture, so the page bounds still measure a full page.",
+  "replay": "article/edges/live",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "references",
+        "33123537",
+        "--source",
+        "semantic-scholar"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 116,
+        "/page/truncated": false,
+        "/result/order": "source-order",
+        "/result/items": {
+          "count": 116
+        },
+        "/result/items/0/pmid": "99100142",
+        "/result/items/73/pmid": "99100032",
+        "/result/items/73/intents": [
+          "background"
+        ],
+        "/result/items/73/influential": true,
+        "/result/items/73/contexts/total": 6,
+        "/result/items/73/contexts/items": {
+          "count": 1
+        },
+        "/result/items/112/header/title": "Synthetic a reference 113",
+        "/result/items/112/contexts/total": 3
+      },
+      "walk": {
+        "items": "/result/items",
+        "max_pages": 30
+      },
+      "max_bytes": 8843
+    },
+    {
+      "run": ["article", "references", "33123537", "--source", "semantic-scholar", "--offset", "100"],
+      "expect": {
+        "/status": "partial",
+        "/problems/0/record": "99100126",
+        "/incomplete/0/at": "/problems/0"
+      }
+    },
+    {
+      "run": ["article", "references", "33123537", "--source", "semantic-scholar", "--offset", "110"],
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 6,
+        "": {"omits": ["incomplete"]}
+      }
+    }
+  ],
+  "live_check": "synthetic authored or response-edited replies; no live provider observation"
+}

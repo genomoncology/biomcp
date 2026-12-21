@@ -1,0 +1,8 @@
+biomcp: offline: Inspect the source outcomes before retrying.
+{"status":"failed","sources":[{"source":"faers","state":"failed","reason":"offline"},{"source":"mychem","state":"skipped","reason":"offline"},{"source":"chembl","state":"skipped","reason":"offline"},{"source":"openfda-label","state":"skipped","reason":"offline"}],"next":[]}
+biomcp: offline: Inspect the source outcomes before retrying.
+{"status":"failed","sources":[{"source":"drugsfda","state":"failed","reason":"offline"},{"source":"mychem","state":"skipped","reason":"offline"},{"source":"chembl","state":"skipped","reason":"offline"},{"source":"openfda-label","state":"skipped","reason":"offline"}],"next":[]}
+biomcp: offline: Inspect the source outcomes before retrying.
+{"status":"failed","sources":[{"source":"reactome","state":"failed","reason":"offline"}],"next":[]}
+biomcp: offline: Try biomcp sync cbioportal-studies.
+{"status":"failed","sources":[{"source":"cbioportal","state":"failed","reason":"offline"}],"next":["sync cbioportal-studies"]}

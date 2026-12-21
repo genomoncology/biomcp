@@ -1,0 +1,87 @@
+{
+  "rust": "1.95.0",
+  "rustup": "1.28.2",
+  "python": "3.13",
+  "cargo-deny": "0.19.4",
+  "cargo-machete": "0.9.2",
+  "cargo-llvm-cov": "0.9.1",
+  "actionlint": "1.7.12",
+  "gitleaks": {
+    "version": "8.30.1",
+    "archives": {
+      "Darwin/arm64": [
+        "darwin_arm64",
+        "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5"
+      ],
+      "Darwin/x86_64": [
+        "darwin_x64",
+        "dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709"
+      ],
+      "Linux/x86_64": [
+        "linux_x64",
+        "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+      ],
+      "Linux/aarch64": [
+        "linux_arm64",
+        "e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080"
+      ]
+    }
+  },
+  "images": {
+    "manylinux-x86_64": "quay.io/pypa/manylinux_2_28_x86_64@sha256:e0adf18521ad35192df733a6c62d35df7801957d24e0470238aacecfab2188a3",
+    "manylinux-aarch64": "quay.io/pypa/manylinux_2_28_aarch64@sha256:a3e02308c822fb6ce0d12248b0c941817ba5e1a1bc9e7bb5929f29c50eaa40a9",
+    "runtime": "debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3"
+  },
+  "debian-snapshot": "20261101T000000Z",
+  "runtime-packages": [
+    "ca-certificates=20230311+deb12u1",
+    "openssl=3.0.20-1~deb12u2",
+    "libssl3=3.0.20-1~deb12u2",
+    "debconf=1.5.82"
+  ],
+  "rustup-sha256": {
+    "x86_64-unknown-linux-gnu": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c",
+    "aarch64-unknown-linux-gnu": "e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c",
+    "x86_64-apple-darwin": "9c331076f62b4d0edeae63d9d1c9442d5fe39b37b05025ec8d41c5ed35486496",
+    "aarch64-apple-darwin": "20ef5516c31b1ac2290084199ba77dbbcaa1406c45c1d978ca68558ef5964ef5",
+    "x86_64-pc-windows-msvc": "88d8258dcf6ae4f7a80c7d1088e1f36fa7025a1cfd1343731b4ee6f385121fc0"
+  },
+  "pin-sources": {
+    "images": [
+      "https://quay.io/v2/pypa/manylinux_2_28_x86_64/manifests/latest",
+      "https://quay.io/v2/pypa/manylinux_2_28_aarch64/manifests/latest",
+      "https://registry-1.docker.io/v2/library/debian/manifests/bookworm-slim"
+    ],
+    "runtime-packages": "http://snapshot.debian.org/archive/debian/{debian-snapshot}/dists/bookworm/main/binary-amd64/Packages.gz",
+    "rustup-sha256": "https://static.rust-lang.org/rustup/archive/{rustup}/{target}/rustup-init{suffix}.sha256",
+    "mcp-publisher": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.1",
+    "runtime-zlib": "http://snapshot.debian.org/archive/debian-security/{runtime-zlib.snapshot}/dists/{runtime-zlib.suite}/main/binary-{arch}/Packages.xz"
+  },
+  "cargo-about": "0.9.3",
+  "cargo-mutants": "27.1.0",
+  "mcp-publisher": {
+    "version": "v1.8.1",
+    "archives": {
+      "linux_amd64": "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc"
+    }
+  },
+  "cosign": "v3.1.4",
+  "readme-renderer": "46.0",
+  "twine": "7.0.0",
+  "uv": "0.13.5",
+  "runtime-zlib": {
+    "snapshot": "20261109T000000Z",
+    "suite": "trixie-security",
+    "package": "zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1",
+    "sha256": {
+      "amd64": "8c27c342230503b73dfde629642c3b352e87b554e06d60cf58772f236a305ceb",
+      "arm64": "0e41b3d7ad8ad7fcd36dd4d61ca91a70018478fc4af652e044f4be770784ddff"
+    }
+  },
+  "node": "22.23.4",
+  "site-packages": {
+    "@astrojs/starlight": "0.42.6",
+    "astro": "7.4.14",
+    "yaml": "2.9.1"
+  }
+}

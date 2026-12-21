@@ -1,0 +1,301 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22pembrolizumab%22%20OR%20patient.drug.openfda.brand_name%3A%22pembrolizumab%22%20OR%20patient.drug.medicinalproduct%3A%22pembrolizumab%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22GME751%22%20OR%20patient.drug.openfda.brand_name%3A%22GME751%22%20OR%20patient.drug.medicinalproduct%3A%22GME751%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22ABP%20234%22%20OR%20patient.drug.openfda.brand_name%3A%22ABP%20234%22%20OR%20patient.drug.medicinalproduct%3A%22ABP%20234%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22MK-3475%22%20OR%20patient.drug.openfda.brand_name%3A%22MK-3475%22%20OR%20patient.drug.medicinalproduct%3A%22MK-3475%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22keytruda%22%20OR%20patient.drug.openfda.brand_name%3A%22keytruda%22%20OR%20patient.drug.medicinalproduct%3A%22keytruda%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22SCH-900475%22%20OR%20patient.drug.openfda.brand_name%3A%22SCH-900475%22%20OR%20patient.drug.medicinalproduct%3A%22SCH-900475%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Lambrolizumab%22%20OR%20patient.drug.openfda.brand_name%3A%22Lambrolizumab%22%20OR%20patient.drug.medicinalproduct%3A%22Lambrolizumab%22%29%29%20AND%20patient.reaction.reactionmeddrapt%3A%22myocarditis%22%20AND%20receivedate%3A%5B20230101%20TO%2020231231%5D&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796744957,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 316,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 319
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "3",
+      "safetyreportid": "23351344",
+      "primarysourcecountry": "JP",
+      "occurcountry": "JP",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20240715",
+      "reporttype": "2",
+      "serious": "1",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20231229",
+      "receiptdateformat": "102",
+      "receiptdate": "20240505",
+      "fulfillexpeditecriteria": "1",
+      "companynumb": "JP-MSD-2312JPN003558J",
+      "duplicate": "1",
+      "reportduplicate": {
+        "duplicatesource": "MSD",
+        "duplicatenumb": "JP-MSD-2312JPN003558J"
+      },
+      "primarysource": {
+        "reportercountry": "JP",
+        "qualification": "1"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "58",
+        "patientonsetageunit": "801",
+        "patientweight": "38.9",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "27.0",
+            "reactionmeddrapt": "Hypothyroidism",
+            "reactionoutcome": "1"
+          },
+          {
+            "reactionmeddraversionpt": "27.0",
+            "reactionmeddrapt": "Immune-mediated myocarditis",
+            "reactionoutcome": "1"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "PEMBROLIZUMAB",
+            "drugauthorizationnumb": "125514",
+            "drugstructuredosagenumb": "200",
+            "drugstructuredosageunit": "003",
+            "drugcumulativedosagenumb": "200",
+            "drugcumulativedosageunit": "003",
+            "drugdosagetext": "200 MILLIGRAM",
+            "drugdosageform": "Solution for injection",
+            "drugadministrationroute": "041",
+            "drugindication": "Uterine cancer",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20230905",
+            "drugenddateformat": "102",
+            "drugenddate": "20230905",
+            "drugtreatmentduration": "1",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "1",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "PEMBROLIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA125514"
+              ],
+              "brand_name": [
+                "KEYTRUDA"
+              ],
+              "generic_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "manufacturer_name": [
+                "Merck Sharp & Dohme LLC"
+              ],
+              "product_ndc": [
+                "0006-3026",
+                "0006-3029"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "PEMBROLIZUMAB"
+              ],
+              "rxcui": [
+                "1657746",
+                "1657749",
+                "1657750",
+                "1657751"
+              ],
+              "spl_id": [
+                "2291b8ec-f403-4671-9dda-da13b1a824f8"
+              ],
+              "spl_set_id": [
+                "9333c79b-d487-4538-a9f0-71b91a02b287"
+              ],
+              "package_ndc": [
+                "0006-3029-01",
+                "0006-3029-02",
+                "0006-3026-01",
+                "0006-3026-02",
+                "0006-3026-04"
+              ],
+              "nui": [
+                "N0000191260",
+                "N0000191259"
+              ],
+              "pharm_class_epc": [
+                "Programmed Death Receptor-1 Blocking Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "DPT0O3T46P"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "LENVATINIB MESYLATE",
+            "drugstructuredosagenumb": "20",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugcumulativedosagenumb": "480",
+            "drugcumulativedosageunit": "003",
+            "drugdosagetext": "20 MILLIGRAM, QD",
+            "drugdosageform": "Capsule",
+            "drugadministrationroute": "048",
+            "drugindication": "Uterine cancer",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20230905",
+            "drugenddateformat": "102",
+            "drugenddate": "20240114",
+            "drugtreatmentduration": "132",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "4",
+            "activesubstance": {
+              "activesubstancename": "LENVATINIB MESYLATE"
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "ELIQUIS",
+            "drugstructuredosagenumb": "5",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "2",
+            "drugintervaldosageunitnumb": "1",
+            "drugintervaldosagedefinition": "804",
+            "drugdosagetext": "5 MILLIGRAM, BID",
+            "drugadministrationroute": "048",
+            "drugindication": "Thrombosis prophylaxis",
+            "drugenddateformat": "102",
+            "drugenddate": "20231215",
+            "activesubstance": {
+              "activesubstancename": "APIXABAN"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA202155"
+              ],
+              "brand_name": [
+                "ELIQUIS",
+                "ELIQUIS 30-DAY STARTER PACK"
+              ],
+              "generic_name": [
+                "APIXABAN"
+              ],
+              "manufacturer_name": [
+                "E.R. Squibb & Sons, L.L.C."
+              ],
+              "product_ndc": [
+                "0003-0893",
+                "0003-0894",
+                "0003-3764",
+                "0003-1028",
+                "0003-0898"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "APIXABAN"
+              ],
+              "rxcui": [
+                "1364435",
+                "1364441",
+                "1364445",
+                "1364447",
+                "1992427",
+                "1992428",
+                "2749579",
+                "2749583",
+                "2749685",
+                "2749689",
+                "2749694",
+                "2749695",
+                "2749697",
+                "2749698",
+                "2749699",
+                "2749700"
+              ],
+              "spl_id": [
+                "188961fc-00f8-4848-a611-c3c85764baf8"
+              ],
+              "spl_set_id": [
+                "e9481622-7cc6-418a-acb6-c5450daae9b0"
+              ],
+              "package_ndc": [
+                "0003-0893-21",
+                "0003-0893-31",
+                "0003-0893-91",
+                "0003-0894-21",
+                "0003-0894-70",
+                "0003-0894-31",
+                "0003-0894-91",
+                "0003-3764-74",
+                "0003-1028-28",
+                "0003-1028-84",
+                "0003-1028-12",
+                "0003-0898-28"
+              ],
+              "nui": [
+                "N0000175637",
+                "N0000175635"
+              ],
+              "pharm_class_epc": [
+                "Factor Xa Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Factor Xa Inhibitors [MoA]"
+              ],
+              "unii": [
+                "3Z9Y7UWC1J"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20230928"
+        }
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

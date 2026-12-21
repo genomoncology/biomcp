@@ -1,0 +1,232 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22Pradaxa%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Pradaxa%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1796746895,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 68,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "took": 7,
+          "total": 3,
+          "max_score": 6.988184,
+          "hits": [
+            {
+              "_id": "YBSJFWOBGCMAKL-UHFFFAOYSA-N",
+              "_score": 6.988184,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_chembl_id": "CHEMBL48361",
+                "molecule_synonyms": [
+                  {
+                    "molecule_synonym": "BIBR-953",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR-953"
+                  },
+                  {
+                    "molecule_synonym": "BIBR 953 ZW",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR 953 ZW"
+                  },
+                  {
+                    "molecule_synonym": "BIBR-953-ZW",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR-953-ZW"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran",
+                    "syn_type": "INN",
+                    "synonyms": "DABIGATRAN"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran",
+                    "syn_type": "MERCK_INDEX",
+                    "synonyms": "DABIGATRAN"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran",
+                    "syn_type": "OTHER",
+                    "synonyms": "DABIGATRAN"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran",
+                    "syn_type": "USAN",
+                    "synonyms": "DABIGATRAN"
+                  },
+                  {
+                    "molecule_synonym": "Pradaxa (dabigatran)",
+                    "syn_type": "OTHER",
+                    "synonyms": "PRADAXA (DABIGATRAN)"
+                  }
+                ],
+                "pref_name": "DABIGATRAN"
+              }
+            },
+            {
+              "_id": "XETBXHPXHHOLOE-UHFFFAOYSA-N",
+              "_score": 6.540249,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_chembl_id": "CHEMBL1615369",
+                "molecule_synonyms": [
+                  {
+                    "molecule_synonym": "BIBR 1048 MS",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR 1048 MS"
+                  },
+                  {
+                    "molecule_synonym": "BIBR-1048-MS",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR-1048-MS"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate accord",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "DABIGATRAN ETEXILATE ACCORD"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate leon farma",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "DABIGATRAN ETEXILATE LEON FARMA"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate mesilate",
+                    "syn_type": "EMA",
+                    "synonyms": "DABIGATRAN ETEXILATE MESILATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate mesilate",
+                    "syn_type": "OTHER",
+                    "synonyms": "DABIGATRAN ETEXILATE MESILATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate mesylate",
+                    "syn_type": "EMA",
+                    "synonyms": "DABIGATRAN ETEXILATE MESYLATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate mesylate",
+                    "syn_type": "FDA",
+                    "synonyms": "DABIGATRAN ETEXILATE MESYLATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate mesylate",
+                    "syn_type": "OTHER",
+                    "synonyms": "DABIGATRAN ETEXILATE MESYLATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate mesylate",
+                    "syn_type": "USAN",
+                    "synonyms": "DABIGATRAN ETEXILATE MESYLATE"
+                  },
+                  {
+                    "molecule_synonym": "Pradaxa",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "PRADAXA"
+                  },
+                  {
+                    "molecule_synonym": "Pradaxa (dabigatran etexilate mesylate)",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "PRADAXA (DABIGATRAN ETEXILATE MESYLATE)"
+                  }
+                ],
+                "pref_name": "DABIGATRAN ETEXILATE MESYLATE"
+              }
+            },
+            {
+              "_id": "KSGXQBZTULBEEQ-UHFFFAOYSA-N",
+              "_score": 4.396735,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_chembl_id": "CHEMBL539697",
+                "molecule_synonyms": [
+                  {
+                    "molecule_synonym": "BIBR 1048",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR 1048"
+                  },
+                  {
+                    "molecule_synonym": "BIBR-1048",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR-1048"
+                  },
+                  {
+                    "molecule_synonym": "BIBR1048",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR1048"
+                  },
+                  {
+                    "molecule_synonym": "BIBR 1048 BS RS1",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR 1048 BS RS1"
+                  },
+                  {
+                    "molecule_synonym": "BIBR-1048-BS-RS1",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BIBR-1048-BS-RS1"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate",
+                    "syn_type": "ATC",
+                    "synonyms": "DABIGATRAN ETEXILATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate",
+                    "syn_type": "BNF",
+                    "synonyms": "DABIGATRAN ETEXILATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate",
+                    "syn_type": "INN",
+                    "synonyms": "DABIGATRAN ETEXILATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate",
+                    "syn_type": "MERCK_INDEX",
+                    "synonyms": "DABIGATRAN ETEXILATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate",
+                    "syn_type": "OTHER",
+                    "synonyms": "DABIGATRAN ETEXILATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate",
+                    "syn_type": "USAN",
+                    "synonyms": "DABIGATRAN ETEXILATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilate methanesulfonate",
+                    "syn_type": "JAN",
+                    "synonyms": "DABIGATRAN ETEXILATE METHANESULFONATE"
+                  },
+                  {
+                    "molecule_synonym": "Dabigatran etexilato",
+                    "syn_type": "INN_SPANISH",
+                    "synonyms": "DABIGATRAN ETEXILATO"
+                  },
+                  {
+                    "molecule_synonym": "Pradaxa",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "PRADAXA"
+                  },
+                  {
+                    "molecule_synonym": "Prazaxa",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "PRAZAXA"
+                  }
+                ],
+                "pref_name": "DABIGATRAN ETEXILATE"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

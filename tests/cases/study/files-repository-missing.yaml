@@ -1,0 +1,11 @@
+feature: study-files
+story: A missing DataHub study directory is not an absent study when GitHub reports the DataHub repository itself missing.
+replay: study/files-repository-missing
+steps:
+  - run: [get, study, missing_datahub_study, files]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/0/source: cbioportal
+      /sources/0/state: failed
+      /sources/0/reason: bad-reply

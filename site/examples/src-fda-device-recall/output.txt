@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "total": 58,
+  "items": [
+    {
+      "identity_status": "device-recall",
+      "classification": "Class I",
+      "product_description": "Lingo Biosensor App Model/Catalog Number: 78783-01 UDI-DI code:  00357599849009 Software versions: Versions 1.6.0 through 1.12.2 Model/Catalog Number: 78782-01 UDI-DI code: 00357599850005 Software versions: Versions 1.9.0 through 1.12.2 The Lingo Glucose System is an over-the-counter (OTC) integrated Continuous Glucose Monitor (iCGM) intended to continuously measure, record, analyze and display glucose values in people 18 years and older not on insulin.",
+      "reason": "Due to two issues: 1. Security vulnerability issue. 2. Extended Signal Loss - users may experience extended signal loss, meaning their sensor loses connection with the app and does not reconnect."
+    },
+    {
+      "identity_status": "device-recall",
+      "classification": "Class I",
+      "product_description": "Libre App Model/Catalog Number: 78745-01 UDI-DI code:  00357599840006 Software versions: Versions 1.1.0 through 1.4.0 Model/Catalog Number: 78746-01 UDI-DI code: 00357599850005 Software versions: Versions 1.1.0 through 1.4.0 The FreeStyle Libre 3 Continuous Glucose Monitoring System is a real time continuous glucose monitoring (CGM) device with alarms capability indicated for the management of diabetes in persons age 4 and older. It is intended to replace blood glucose testing for diabetes treatment decisions, unless otherwise indicated.",
+      "reason": "Due to two issues: 1. Security vulnerability issue. 2. Extended Signal Loss - users may experience extended signal loss, meaning their sensor loses connection with the app and does not reconnect."
+    }
+  ]
+}

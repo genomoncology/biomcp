@@ -1,0 +1,19 @@
+live_check: "local-only help; no recorded source replies"
+feature: schema-discovery
+story: Scoped help points to the corresponding entity guide or command reference, with no placeholder description.
+steps:
+- run: [help, gene]
+  expect:
+    /result/commands/*/description: {excludes: "Describe help gene."}
+- run: [help, gene, --format, md]
+  expect:
+    '': {includes: "<https://biomcp.org/user-guide/gene/>"}
+- run: [get, gene, --help, --format=md]
+  expect:
+    '': {includes: "<https://biomcp.org/reference/commands/get-gene/>"}
+- run: [help, key, oncokb, --format, md]
+  expect:
+    '': {includes: "<https://biomcp.org/reference/commands/help-key-oncokb/>"}
+- run: [--format, md, help, saved]
+  expect:
+    '': {includes: "<https://biomcp.org/reference/commands/saved/>"}

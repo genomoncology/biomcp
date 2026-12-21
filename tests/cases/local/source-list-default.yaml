@@ -1,0 +1,7 @@
+live_check: "local-only source list; no recorded source replies"
+feature: mcp-hosted
+story: The source command lists sources when called without a subcommand.
+steps:
+- run: [source]
+  expect:
+    /result/header: x-biomcp-exclude-sources

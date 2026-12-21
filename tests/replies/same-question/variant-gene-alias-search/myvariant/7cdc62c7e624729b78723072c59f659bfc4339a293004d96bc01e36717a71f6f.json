@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=snpeff.ann.genename%3ACDKN2A%20AND%20snpeff.ann.hgvs_p%3A%28%22A148T%22%20OR%20%22Ala148Thr%22%20OR%20%22p.A148T%22%20OR%20%22p.Ala148Thr%22%29&size=10&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Cchrom%2Chg19%2Chg38%2Csnpeff.ann&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796701168,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 338,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":7,"total":1,"max_score":29.907913,"hits":[{"_id":"chr9:g.21970917C>T","_score":29.907913,"chrom":"9","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":41580},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"CDKN2A"},"rsid":"rs3731249"},"hg38":{"end":21970917,"start":21970917},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"1451","position":"748"},"cds":{"length":"504","position":"442"},"effect":"missense_variant","feature_id":"NM_001195132.1","feature_type":"transcript","gene_id":"CDKN2A","genename":"CDKN2A","hgvs_c":"c.442G>A","hgvs_p":"p.Ala148Thr","protein":{"length":"167","position":"148"},"putative_impact":"MODERATE","rank":"2","total":"4","transcript_biotype":"protein_coding"},{"cdna":{"length":"1254","position":"748"},"cds":{"length":"471","position":"442"},"effect":"missense_variant","feature_id":"NM_000077.4","feature_type":"transcript","gene_id":"CDKN2A","genename":"CDKN2A","hgvs_c":"c.442G>A","hgvs_p":"p.Ala148Thr","protein":{"length":"156","position":"148"},"putative_impact":"MODERATE","rank":"2","total":"3","transcript_biotype":"protein_coding"},{"distance_to_feature":"3560","effect":"3_prime_UTR_variant","feature_id":"NM_058197.4","feature_type":"transcript","gene_id":"CDKN2A","genename":"CDKN2A","hgvs_c":"c.*365G>A","putative_impact":"MODIFIER","rank":"2","total":"3","transcript_biotype":"protein_coding"},{"distance_to_feature":"86","effect":"3_prime_UTR_variant","feature_id":"NM_058195.3","feature_type":"transcript","gene_id":"CDKN2A","genename":"CDKN2A","hgvs_c":"c.*86G>A","putative_impact":"MODIFIER","rank":"2","total":"3","transcript_biotype":"protein_coding"},{"distance_to_feature":"3163","effect":"downstream_gene_variant","feature_id":"NR_024274.1","feature_type":"transcript","gene_id":"CDKN2A-AS1","genename":"CDKN2A-AS1","hgvs_c":"n.*3163C>T","putative_impact":"MODIFIER","transcript_biotype":"pseudogene"}]}}]}
+      }
+    }
+  ]
+}

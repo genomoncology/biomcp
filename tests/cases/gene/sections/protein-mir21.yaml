@@ -1,0 +1,28 @@
+{
+  "live_check": "public",
+  "feature": "gene-protein",
+  "story": "MIR21 rules out protein and constraint without either source",
+  "replay": "gene/constraint",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "MIR21",
+        "constraint",
+        "protein"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/locus_group": "non_coding_rna",
+        "/result/items/0/sections/constraint/state": "not-applicable",
+        "/sources/*/source": {
+          "includes": "mygene",
+          "excludes": "uniprot"
+        },
+        "/result/items/0/sections/protein/state": "not-applicable"
+      },
+      "max_bytes": 3100
+    }
+  ]
+}

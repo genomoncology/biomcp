@@ -1,0 +1,85 @@
+{
+  "feature": "disease-seer",
+  "live_check": "Synthetic local replay; no provider requests.",
+  "story": "Generated disease examples select publisher sites and explicit native statistic selectors.",
+  "replay": "disease/seer-synthetic",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "disease",
+        "--source",
+        "seer",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 1100
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "--source",
+        "seer",
+        "--limit",
+        "1",
+        "--offset",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 1000
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "47",
+        "incidence",
+        "--source",
+        "seer",
+        "--dataset",
+        "4",
+        "--period",
+        "5",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 2800
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "55",
+        "survival",
+        "--source",
+        "seer",
+        "--sex",
+        "3",
+        "--race",
+        "1",
+        "--age-range",
+        "1",
+        "--dataset",
+        "4",
+        "--interval",
+        "5",
+        "--section-limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 4200
+    }
+  ],
+  "verified": "Measured compact CLI and MCP parity in j12432; max_bytes is comparable bytes plus 15 percent, rounded up. Source outcome terms use the shared validated deduction; component terms remain counted."
+}

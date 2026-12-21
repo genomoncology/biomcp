@@ -1,0 +1,647 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22Symbicort%22%20OR%20patient.drug.openfda.brand_name%3A%22Symbicort%22%20OR%20patient.drug.medicinalproduct%3A%22Symbicort%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Budesonide%20and%20Formoterol%20Fumarate%20Dihydrate%22%20OR%20patient.drug.openfda.brand_name%3A%22Budesonide%20and%20Formoterol%20Fumarate%20Dihydrate%22%20OR%20patient.drug.medicinalproduct%3A%22Budesonide%20and%20Formoterol%20Fumarate%20Dihydrate%22%29%29&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797684870,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 415,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 100974
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "27325617",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20261008",
+      "reporttype": "1",
+      "serious": "2",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "2",
+      "receivedateformat": "102",
+      "receivedate": "20260930",
+      "receiptdateformat": "102",
+      "receiptdate": "20260930",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "US-SA-2026SA0221899",
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "6",
+        "senderorganization": "SANOFI AVENTIS"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientagegroup": "5",
+        "patientsex": "1",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Skin haemorrhage",
+            "reactionoutcome": "6"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "DUPIXENT",
+            "drugbatchnumb": "6F944A",
+            "drugauthorizationnumb": "761055",
+            "drugstructuredosagenumb": "300",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "2",
+            "drugintervaldosagedefinition": "803",
+            "drugdosagetext": "300.000MG QOW",
+            "drugindication": "Dermatitis atopic",
+            "actiondrug": "5",
+            "drugrecurreadministration": "3",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "DUPILUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA761055"
+              ],
+              "brand_name": [
+                "DUPIXENT"
+              ],
+              "generic_name": [
+                "DUPILUMAB"
+              ],
+              "manufacturer_name": [
+                "Sanofi-Aventis U.S. LLC"
+              ],
+              "product_ndc": [
+                "0024-5914",
+                "0024-5918",
+                "0024-5915",
+                "0024-5919"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS"
+              ],
+              "substance_name": [
+                "DUPILUMAB"
+              ],
+              "rxcui": [
+                "1876401",
+                "1876406",
+                "2099300",
+                "2099302",
+                "2375327",
+                "2375329",
+                "2559706",
+                "2559707"
+              ],
+              "spl_id": [
+                "06b9c64b-52b1-490b-b118-bd079e69264e"
+              ],
+              "spl_set_id": [
+                "595f437d-2729-40bb-9c62-c8ece1f82780"
+              ],
+              "package_ndc": [
+                "0024-5914-00",
+                "0024-5914-01",
+                "0024-5914-20",
+                "0024-5914-02",
+                "0024-5918-00",
+                "0024-5918-01",
+                "0024-5918-20",
+                "0024-5918-02",
+                "0024-5915-00",
+                "0024-5915-02",
+                "0024-5915-01",
+                "0024-5915-20",
+                "0024-5919-00",
+                "0024-5919-02",
+                "0024-5919-01",
+                "0024-5919-20"
+              ],
+              "nui": [
+                "N0000193342",
+                "N0000193341",
+                "M0001357"
+              ],
+              "pharm_class_epc": [
+                "Interleukin-4 Receptor alpha Antagonist [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Interleukin 4 Receptor alpha Antagonists [MoA]"
+              ],
+              "pharm_class_cs": [
+                "Antibodies, Monoclonal [CS]"
+              ],
+              "unii": [
+                "420K487FSG"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "DUPIXENT",
+            "drugauthorizationnumb": "761055",
+            "drugstructuredosagenumb": "600",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugdosagetext": "600.000MG 1X",
+            "actiondrug": "5",
+            "drugrecurreadministration": "3",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "DUPILUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA761055"
+              ],
+              "brand_name": [
+                "DUPIXENT"
+              ],
+              "generic_name": [
+                "DUPILUMAB"
+              ],
+              "manufacturer_name": [
+                "Sanofi-Aventis U.S. LLC"
+              ],
+              "product_ndc": [
+                "0024-5914",
+                "0024-5918",
+                "0024-5915",
+                "0024-5919"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS"
+              ],
+              "substance_name": [
+                "DUPILUMAB"
+              ],
+              "rxcui": [
+                "1876401",
+                "1876406",
+                "2099300",
+                "2099302",
+                "2375327",
+                "2375329",
+                "2559706",
+                "2559707"
+              ],
+              "spl_id": [
+                "06b9c64b-52b1-490b-b118-bd079e69264e"
+              ],
+              "spl_set_id": [
+                "595f437d-2729-40bb-9c62-c8ece1f82780"
+              ],
+              "package_ndc": [
+                "0024-5914-00",
+                "0024-5914-01",
+                "0024-5914-20",
+                "0024-5914-02",
+                "0024-5918-00",
+                "0024-5918-01",
+                "0024-5918-20",
+                "0024-5918-02",
+                "0024-5915-00",
+                "0024-5915-02",
+                "0024-5915-01",
+                "0024-5915-20",
+                "0024-5919-00",
+                "0024-5919-02",
+                "0024-5919-01",
+                "0024-5919-20"
+              ],
+              "nui": [
+                "N0000193342",
+                "N0000193341",
+                "M0001357"
+              ],
+              "pharm_class_epc": [
+                "Interleukin-4 Receptor alpha Antagonist [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Interleukin 4 Receptor alpha Antagonists [MoA]"
+              ],
+              "pharm_class_cs": [
+                "Antibodies, Monoclonal [CS]"
+              ],
+              "unii": [
+                "420K487FSG"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "MONTELUKAST SODIUM",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "MONTELUKAST SODIUM"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA204093",
+                "ANDA204604",
+                "ANDA090984",
+                "ANDA201515",
+                "ANDA210431",
+                "ANDA202096",
+                "ANDA202468",
+                "ANDA202843",
+                "ANDA205107",
+                "ANDA202717",
+                "ANDA203438",
+                "ANDA203328",
+                "ANDA203432",
+                "ANDA203582",
+                "ANDA213471",
+                "ANDA200405",
+                "ANDA204290",
+                "ANDA208621",
+                "ANDA205683",
+                "ANDA209012",
+                "ANDA201581",
+                "ANDA201582",
+                "NDA020830",
+                "NDA021409",
+                "NDA020829"
+              ],
+              "brand_name": [
+                "MONTELUKAST SODIUM",
+                "SINGULAIR"
+              ],
+              "generic_name": [
+                "MONTELUKAST SODIUM",
+                "MONTELUKAST"
+              ],
+              "manufacturer_name": [
+                "Camber Pharmaceuticals, Inc.",
+                "Amneal Pharmaceuticals LLC",
+                "Torrent Pharmaceuticals Limited",
+                "Rising Pharma Holdings, Inc.",
+                "Accord Healthcare Inc.",
+                "Ajanta Pharma USA Inc.",
+                "Aurobindo Pharma Limited",
+                "Macleods Pharmaceuticals Limited",
+                "Lannett Company, Inc.",
+                "Chartwell RX, LLC",
+                "Unichem Pharmaceuticals (USA), Inc.",
+                "Westminster Pharmaceuticals, LLC",
+                "Dr.Reddy's Laboratories Limited",
+                "Organon LLC"
+              ],
+              "product_ndc": [
+                "31722-727",
+                "31722-728",
+                "65162-732",
+                "13668-079",
+                "13668-080",
+                "13668-081",
+                "13668-531",
+                "57237-212",
+                "57237-213",
+                "57237-255",
+                "31722-726",
+                "65162-771",
+                "65162-772",
+                "16729-119",
+                "27241-015",
+                "27241-016",
+                "27241-017",
+                "27241-018",
+                "65862-567",
+                "65862-568",
+                "65862-574",
+                "33342-110",
+                "33342-111",
+                "59651-329",
+                "62175-204",
+                "62175-205",
+                "62135-781",
+                "62135-782",
+                "29300-220",
+                "29300-221",
+                "29300-222",
+                "69367-287",
+                "16571-100",
+                "55111-593",
+                "55111-725",
+                "55111-594",
+                "78206-170",
+                "78206-171",
+                "78206-173",
+                "78206-172"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "MONTELUKAST",
+                "MONTELUKAST SODIUM"
+              ],
+              "rxcui": [
+                "242438",
+                "311759",
+                "200224",
+                "351246",
+                "153892",
+                "153893",
+                "261367",
+                "404406"
+              ],
+              "spl_id": [
+                "c503ea71-c663-3cfc-e053-2a95a90a9aaa",
+                "c2e9ec7d-8998-4a92-8394-5da85fb91fcf",
+                "3ad1ce49-1a92-4068-9006-04fe04136a62",
+                "b17c2611-11a0-4762-a99d-3552a93b79cd",
+                "30387eb8-222d-146e-e063-6294a90a12a7",
+                "ed8a8093-3cde-44cf-9bdc-c8bc5fb9909c",
+                "d481e75b-ffed-a218-e053-2995a90a19c5",
+                "c7998daa-0220-4f57-a2b7-a2e468b10471",
+                "8c312f3c-0c7d-4253-b222-8ceb34be8377",
+                "a12af8c6-41af-4850-b725-4f8226b35b67",
+                "2fcb1880-c88e-4c82-829e-6177a07814c4",
+                "a4215d29-ef78-4b4d-9683-9dc4d35e345a",
+                "462a5e7c-f204-7e57-e063-6294a90a896e",
+                "c2311308-5e7d-44e4-91b7-5a6d653be28f",
+                "1026f850-9f36-346f-e063-6394a90a2373",
+                "c3c93ca9-9367-4426-b310-5507dd588b08",
+                "8bc013e8-5324-099d-e603-d78012b126bd",
+                "6d2d638e-9167-4f3f-a4e2-2b680d8b728e"
+              ],
+              "spl_set_id": [
+                "23964723-2df8-4d0a-a53d-8538469672f1",
+                "ccbbf0d6-efd9-4fdd-9e7b-e3d293062609",
+                "da038cf6-cfad-43a4-ab8e-d81d028d6087",
+                "49669ac0-0bb5-4576-bed5-9e85e0d76a44",
+                "97a682c2-7e00-4d07-a5ac-4436c977f842",
+                "bcd49102-a21c-4628-a322-6cdd934e7f09",
+                "6eea668f-a2fa-447f-b2d5-4c754d13d9fa",
+                "67070e4e-f755-46b3-b900-fcc1993a0546",
+                "ba42b0a9-83f1-4283-a853-f99cdd0761b9",
+                "ce512844-5220-4661-809f-56d088699c9c",
+                "9a3bfc59-0ca6-4433-abf5-41659bfe0a8f",
+                "c43d1edb-c162-4317-9a89-d84e4eff5512",
+                "5cb4298c-10b1-4d6f-95ad-4aad72daf249",
+                "9e375c07-70db-458c-9336-22a7037b0a5f",
+                "c0daaaf3-6717-4a01-e053-2995a90af2d8",
+                "75723c5a-3c9e-468a-bc65-57b4c755889a",
+                "3d4451a9-d73d-b9de-68ec-853bfeff6e4b",
+                "482dcc92-b47f-4ea6-854a-f5ac2aea7842"
+              ],
+              "package_ndc": [
+                "31722-727-30",
+                "31722-727-01",
+                "31722-727-10",
+                "31722-727-31",
+                "31722-727-32",
+                "31722-727-90",
+                "31722-728-30",
+                "31722-728-01",
+                "31722-728-10",
+                "31722-728-31",
+                "31722-728-32",
+                "31722-728-90",
+                "65162-732-03",
+                "65162-732-09",
+                "65162-732-11",
+                "13668-079-30",
+                "13668-079-05",
+                "13668-079-90",
+                "13668-080-05",
+                "13668-080-90",
+                "13668-080-30",
+                "13668-081-74",
+                "13668-081-32",
+                "13668-081-05",
+                "13668-081-90",
+                "13668-081-30",
+                "13668-531-11",
+                "13668-531-94",
+                "57237-212-30",
+                "57237-212-90",
+                "57237-213-30",
+                "57237-213-90",
+                "57237-255-30",
+                "57237-255-90",
+                "31722-726-30",
+                "31722-726-90",
+                "31722-726-01",
+                "31722-726-10",
+                "31722-726-31",
+                "31722-726-32",
+                "65162-771-03",
+                "65162-772-03",
+                "16729-119-10",
+                "16729-119-15",
+                "16729-119-17",
+                "27241-015-31",
+                "27241-016-03",
+                "27241-016-09",
+                "27241-017-03",
+                "27241-017-09",
+                "27241-018-03",
+                "27241-018-09",
+                "27241-018-90",
+                "65862-567-30",
+                "65862-567-90",
+                "65862-567-05",
+                "65862-568-30",
+                "65862-568-90",
+                "65862-568-05",
+                "65862-574-30",
+                "65862-574-90",
+                "65862-574-19",
+                "65862-574-10",
+                "65862-574-66",
+                "33342-110-07",
+                "33342-110-10",
+                "33342-110-15",
+                "33342-110-12",
+                "33342-110-39",
+                "33342-110-44",
+                "33342-111-07",
+                "33342-111-10",
+                "33342-111-15",
+                "33342-111-12",
+                "33342-111-39",
+                "33342-111-44",
+                "59651-329-05",
+                "59651-329-30",
+                "62175-204-32",
+                "62175-204-46",
+                "62175-204-43",
+                "62175-205-32",
+                "62175-205-46",
+                "62175-205-43",
+                "62135-781-30",
+                "62135-782-30",
+                "29300-220-13",
+                "29300-220-19",
+                "29300-220-01",
+                "29300-220-10",
+                "29300-221-13",
+                "29300-221-19",
+                "29300-221-10",
+                "29300-222-13",
+                "29300-222-19",
+                "29300-222-10",
+                "69367-287-09",
+                "69367-287-05",
+                "16571-100-09",
+                "16571-100-10",
+                "55111-725-30",
+                "55111-725-90",
+                "55111-725-01",
+                "55111-725-10",
+                "55111-725-79",
+                "55111-725-78",
+                "55111-593-30",
+                "55111-593-90",
+                "55111-593-05",
+                "55111-593-79",
+                "55111-593-78",
+                "55111-594-30",
+                "55111-594-90",
+                "55111-594-05",
+                "55111-594-79",
+                "55111-594-78",
+                "78206-171-01",
+                "78206-170-01",
+                "78206-173-01",
+                "78206-172-01",
+                "78206-172-02"
+              ],
+              "nui": [
+                "N0000175777",
+                "N0000000083"
+              ],
+              "pharm_class_epc": [
+                "Leukotriene Receptor Antagonist [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Leukotriene Receptor Antagonists [MoA]"
+              ],
+              "unii": [
+                "MHM278SD3E",
+                "U1O3J18SFL"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "SYMBICORT",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "BUDESONIDE\\FORMOTEROL FUMARATE DIHYDRATE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA021929"
+              ],
+              "brand_name": [
+                "SYMBICORT"
+              ],
+              "generic_name": [
+                "BUDESONIDE AND FORMOTEROL FUMARATE DIHYDRATE"
+              ],
+              "manufacturer_name": [
+                "AstraZeneca Pharmaceuticals LP"
+              ],
+              "product_ndc": [
+                "0186-0370",
+                "0186-0372"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "RESPIRATORY (INHALATION)"
+              ],
+              "substance_name": [
+                "BUDESONIDE",
+                "FORMOTEROL FUMARATE"
+              ],
+              "rxcui": [
+                "1246288",
+                "1246290",
+                "1246304",
+                "1246306",
+                "1246314",
+                "1246315",
+                "1246316",
+                "1246317"
+              ],
+              "spl_id": [
+                "1f05ded1-7d31-4cfc-8537-0e75f99ad452"
+              ],
+              "spl_set_id": [
+                "fafa4cf1-99c2-43d5-73ad-51f256de3be0"
+              ],
+              "package_ndc": [
+                "0186-0370-20",
+                "0186-0370-28",
+                "0186-0370-60",
+                "0186-0372-20",
+                "0186-0372-28",
+                "0186-0372-60"
+              ],
+              "nui": [
+                "N0000175576",
+                "N0000175450"
+              ],
+              "pharm_class_epc": [
+                "Corticosteroid [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Corticosteroid Hormone Receptor Agonists [MoA]"
+              ],
+              "unii": [
+                "W34SHF8J2K",
+                "Q3OKS62Q6X"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

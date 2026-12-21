@@ -1,0 +1,38 @@
+{
+  "live_check": "public",
+  "feature": "trial-get",
+  "story": "Exact NCT02563002 card retains the clinically reviewed study identity and whole registry summary",
+  "replay": "trial/get/NCT02563002",
+  "verified": "Source collected 2026-10-24 in trial investigation; unchanged reply delivered through local TLS to actual CLI --record. Fetch timestamp is local delivery. Ceiling is measured compact CLI bytes plus 15 percent. No eligibility inference. Section ceilings use the largest measured page plus 15 percent; FLAURA eligibility/outcomes, CodeBreaK eligibility, OlympiA outcomes, VISION eligibility and DESTINY arms stay below their comparable released 0.9 outputs. The section walker checks every character and whole record against the original response, including later pages. Card ceilings retain the stricter original bound after adding native date qualifiers; final card bytes remain below it. The all-section bound now includes native references and the document manifest, plus section-owned typed continuations; ceilings use measured output plus 15 percent. The FLAURA all response stays below its released 0.9 all response of 71851 bytes. tests/replies/trial/get/README.md identifies unchanged public registry GET replies. Local TLS delivered those bodies to the recorder; ordinary public trial get commands check them nightly.",
+  "steps": [
+    {
+      "run": ["get", "trial", "NCT02563002"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card": {"equals_file": "NCT02563002-card.json"}
+      }
+    },
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT02563002",
+        "--section",
+        "outcomes"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/id/namespace": "nct",
+        "/result/items/0/card/id/id": "NCT02563002",
+        "/result/items/0/card": {"omits": ["secondary_ids"]},
+        "/result/items/0/card/more_ids": true,
+        "/next/*/args": {"includes": ["get", "trial", "NCT02563002"]},
+        "/result/items/0/sections/outcomes/data/items/0/kind": "primary",
+        "/result/items/0/sections/outcomes/data/items/0/measure": "Progression-Free Survival (PFS) Per RECIST1.1 As Assessed by Central Imaging Vendor",
+        "/result/items/0/sections/outcomes/data/items/0/time_frame": "Up to approximately 59 months"
+      },
+      "max_bytes": 6929
+    }
+  ],
+  "harvest": "Reviewed question bank: T22"
+}

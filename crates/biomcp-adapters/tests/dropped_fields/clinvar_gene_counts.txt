@@ -1,0 +1,12 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/esearchresult/querytranslation
+/esearchresult/retmax
+/esearchresult/translationset
+/esearchresult/translationstack
+/esearchresult/translationstack/*/count
+/esearchresult/translationstack/*/explode
+/esearchresult/translationstack/*/field
+/esearchresult/translationstack/*/term
+/header
+/header/type
+/header/version

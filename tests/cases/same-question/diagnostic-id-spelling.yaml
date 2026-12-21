@@ -1,0 +1,61 @@
+{
+  "feature": "id-spellings",
+  "story": "A PMA or 510(k) number typed in lower case names the same FDA device record as its usual spelling.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54973). Before the fix, the sweep in pm job j54943 got the records for P200010 and K201090 but refusals for p200010 and k201090.",
+  "replay": "same-question/diagnostic-id-spelling",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "P200010",
+        "--source",
+        "fda-pma"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/pma_number": "P200010"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "p200010",
+        "--source",
+        "fda-pma"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/pma_number": "P200010"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "K201090",
+        "--source",
+        "fda-510k"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/k_number": "K201090"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "k201090",
+        "--source",
+        "fda-510k"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/k_number": "K201090"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=Tylenol&size=50&from=50&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+  "exchanges": [
+    {
+      "fetched": 1797684878,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 74,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":3,"total":58,"max_score":31.398224,"hits":[{"_id":"50580-475","_score":14.872297,"ndc":{"_license":"https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking","nonproprietaryname":"Acetaminophen","producttypename":"HUMAN OTC DRUG","proprietaryname":"TYLENOL"}},{"_id":"50580-491","_score":14.872297,"ndc":{"_license":"https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking","nonproprietaryname":"acetaminophen","producttypename":"HUMAN OTC DRUG","proprietaryname":"TYLENOL Extra Strength"}},{"_id":"50580-517","_score":14.872297,"ndc":{"_license":"https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking","nonproprietaryname":"Acetaminophen","producttypename":"HUMAN OTC DRUG","proprietaryname":"Childrens TYLENOL"}},{"_id":"50580-551","_score":14.872297,"ndc":{"_license":"https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking","nonproprietaryname":"Acetaminophen, Dextromethorphan hydrobromide, Chlorpheniramine Maleate","producttypename":"HUMAN OTC DRUG","proprietaryname":"EXTRA STRENGTH TYLENOL SEVERE COUGH PLUS SORE THROAT DAY/NIGHT"}},{"_id":"50580-586","_score":14.872297,"ndc":{"_license":"https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking","nonproprietaryname":"Acetaminophen and Dextromethorphan Hydrobromide","producttypename":"HUMAN OTC DRUG","proprietaryname":"Extra Strength TYLENOL Cold plus Flu Multi Symptom Day"}},{"_id":"85237-1955","_score":14.872297,"ndc":{"_license":"https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking","nonproprietaryname":"Acetaminophen, Guaifenesin, and Phenylephrine Hydrochloride","producttypename":"HUMAN OTC DRUG","proprietaryname":"Tylenol Sinus Severe"}},{"_id":"85237-2945","_score":14.872297,"ndc":{"_license":"https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking","nonproprietaryname":"acetaminophen and diphenhydramine hydrochloride","producttypename":"HUMAN OTC DRUG","proprietaryname":"Tylenol PM"}},{"_id":"C0699142","_score":14.872297}]}
+      }
+    }
+  ]
+}

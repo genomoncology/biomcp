@@ -1,0 +1,31 @@
+feature: protein-identity
+live_check: public
+story: A non-human isoform returns the canonical accession's scope refusal through the CLI and the typed protein tool, and a human isoform still returns its own sequence.
+replay: protein/isoform-scope
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [protein, sequence, Q91ZD1]
+    exit: 2
+    is_error: true
+    expect: &refusal
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: isoform
+      /error/message: This UniProt accession is non-human. BioMCP covers reviewed human proteins only.
+      "": {omits: [next]}
+  - run: [protein, sequence, Q91ZD1-2]
+    exit: 2
+    is_error: true
+    expect: *refusal
+  - mcp_call:
+      name: protein
+      arguments:
+        action: sequence
+        sequence: {isoform: Q91ZD1-2}
+    is_error: true
+    expect: *refusal
+  - run: [protein, sequence, Q8N726-2]
+    expect:
+      /status: complete
+      /result/sequence/accession: Q8N726-2
+      /result/sequence/length: 85

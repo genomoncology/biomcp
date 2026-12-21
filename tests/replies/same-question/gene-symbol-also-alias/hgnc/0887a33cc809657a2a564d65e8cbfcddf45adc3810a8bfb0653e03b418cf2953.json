@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796804477,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 4378,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:7380\tMST1\tmacrophage stimulating 1\tprotein-coding gene\tgene with protein product\tApproved\t3p21.31\t\"MSP|NF15S2\"\t\t\"D3F15S2|HGFL|DNF15S2\"\thepatocyte growth factor-like\tKringle domain containing\t3654\t1992-08-24\t\t2015-02-23\t2023-01-20\t4485\tENSG00000173531\tOTTHUMG00000155918\tuc003cxg.4\tM74178\tNM_020998\tCCDS33757\tP26927\t\"2902784|8393443\"\tMGI:96080\tRGD:3114\t\t\t142408\t\t\t\t\t367104\t\t\tS01.975\t\tHGNC:7380\t\t\t\t\t\t\t\t\t\tHGNC:7380\t\"ENST00000449682.3|NM_020998.4\"\tHGNC:7380\nHGNC:11825\tNKX2-1\tNK2 homeobox 1\tprotein-coding gene\tgene with protein product\tApproved\t14q13.3\t\"TTF-1|TTF1\"\t\t\"NKX2A|BCH|TITF1\"\t\"benign chorea|thyroid transcription factor 1\"\tNKL subclass homeoboxes and pseudogenes\t519\t1992-06-12\t2007-07-26\t2007-07-26\t2023-01-20\t7080\tENSG00000136352\tOTTHUMG00000140225\tuc059axg.1\t\tNM_003317\t\"CCDS41945|CCDS9659\"\tP43699\t1976511\tMGI:108067\tRGD:3866\t\tNKX2-1\t600635\t\t8469\t\t\t156077\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:11825\t\"ENST00000354822.7|NM_001079668.3\"\tHGNC:11825\nHGNC:11408\tSTK4\tserine/threonine kinase 4\tprotein-coding gene\tgene with protein product\tApproved\t20q13.12\t\"MST1|KRS2|YSK3\"\t\"mammalian sterile 20-like 1|yeast Ste20-like|kinase responsive to stress 2|hippo (Drosophila) homolog\"\t\t\tSTK3/STK4 kinase family\t3688\t1997-10-09\t\t\t2023-01-20\t6789\tENSG00000101109\tOTTHUMG00000033059\tuc002xnb.4\t\tNM_006282\t\"CCDS13341|CCDS86957\"\tQ13043\t\"8816758|9545236|11517310\"\tMGI:1929004\tRGD:1312035\tLRG_535|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_535.xml\t\t604965\t\t\t\t\t317798\t\t\t\t\tHGNC:11408\t\t\t\t\t2.7.11.1\t\t\t\t\tHGNC:11408\t\"ENST00000372806.8|NM_006282.5\"\tHGNC:11408\nHGNC:12397\tTTF1\ttranscription termination factor 1\tprotein-coding gene\tgene with protein product\tApproved\t9q34.13\t\t\t\ttranscription termination factor, RNA polymerase I\tMyb/SANT domain containing\t532\t1996-05-13\t\t2016-05-24\t2023-01-20\t7270\tENSG00000125482\tOTTHUMG00000020836\tuc004cbl.5\tBC050734\tNM_007344\t\"CCDS6948|CCDS75925\"\tQ15361\t7597036\tMGI:105044\tRGD:1565673\t\t\t600777\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:12397\t\"ENST00000334270.3|NM_007344.4\"\tHGNC:12397\n"
+      }
+    }
+  ]
+}

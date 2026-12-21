@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1794509238,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 4094,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:43041\tRNA5SP141\tRNA, 5S ribosomal pseudogene 141\tpseudogene\tpseudogene\tApproved\t3q22.2\t\t\tRN5S141\tRNA, 5S ribosomal 141\t\t\t2011-10-07\t2012-08-09\t2012-08-09\t2019-08-07\t100873408\tENSG00000201413\t\tuc062ocg.1\t\tNG_032870\t\t\t29180807\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:43041\t\t\nHGNC:886\tATRX\tATRX chromatin remodeler\tprotein-coding gene\tgene with protein product\tApproved\tXq21.1\t\"XH2|XNP\"\tRAD54 homolog (S. cerevisiae)\t\"RAD54|JMS|MRX52\"\t\"alpha thalassemia/mental retardation syndrome X-linked (RAD54 (S. cerevisiae) homolog)|Juberg-Marsidi syndrome|mental retardation, X-linked 52|alpha thalassemia/mental retardation syndrome X-linked\"\tSNF2 related family\t1190\t1992-11-27\t\t2019-01-18\t2023-01-20\t546\tENSG00000085224\tOTTHUMG00000022686\tuc004ecp.5\tU72937\tNM_000489\t\"CCDS14434|CCDS14435\"\tP46100\t\"7874112|1415255|8503439|8630485\"\tMGI:103067\tRGD:619795\t\"Global Variome shared LOVD|https://databases.lovd.nl/shared/genes/ATRX|The Globin Gene Server|http://lovd.bx.psu.edu/home.php?select_db=ATRX|LRG_1153|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_1153.xml\"\tATRX\t300032\t\t\t\t\t118908\t\t\t\t\t\t\t\t\t\t3.6.4.12\t\t\t\t\tHGNC:886\t\"ENST00000373344.11|NM_000489.6\"\tHGNC:886\n"
+      }
+    }
+  ]
+}

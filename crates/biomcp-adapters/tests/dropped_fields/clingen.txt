@@ -1,0 +1,3 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/GENE SYMBOL
+/SOP

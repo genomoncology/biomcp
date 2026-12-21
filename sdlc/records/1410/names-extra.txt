@@ -1,0 +1,36 @@
+# Other ordinary antibody and protein drug names, not in the ticket
+pembrolizumab
+atezolizumab
+durvalumab
+avelumab
+cemiplimab
+cetuximab
+panitumumab
+pertuzumab
+ramucirumab
+obinutuzumab
+ofatumumab
+alemtuzumab
+brentuximab vedotin
+trastuzumab emtansine
+sacituzumab govitecan
+enfortumab vedotin
+golimumab
+certolizumab pegol
+secukinumab
+omalizumab
+dupilumab
+natalizumab
+ocrelizumab
+eculizumab
+abatacept
+aflibercept
+insulin glargine
+pegfilgrastim
+darbepoetin alfa
+Keytruda
+Tecentriq
+Erbitux
+Perjeta
+Darzalex
+Prolia

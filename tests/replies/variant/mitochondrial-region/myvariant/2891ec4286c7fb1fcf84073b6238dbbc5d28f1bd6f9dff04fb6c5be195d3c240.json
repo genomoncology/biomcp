@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=chrMT%3A1000-2000&size=1&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Cchrom%2Chg19%2Chg38%2Csnpeff.ann&assembly=hg19",
+  "exchanges": [
+    {
+      "fetched": 1796099618,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 522,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":61,"total":3024,"max_score":0.0,"hits":[{"_id":"chrMT:g.1021T>C","_score":0.0,"chrom":"MT","hg19":{"end":1021,"start":1021},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"distance_to_feature":"652","effect":"upstream_gene_variant","feature_id":"NR_137295.1","feature_type":"transcript","gene_id":"RNR2","genename":"RNR2","hgvs_c":"n.-652T>C","putative_impact":"MODIFIER","transcript_biotype":"pseudogene"},{"effect":"non_coding_transcript_exon_variant","feature_id":"NR_137294.1","feature_type":"transcript","gene_id":"RNR1","genename":"RNR1","hgvs_c":"n.372T>C","putative_impact":"MODIFIER","rank":"1","total":"1","transcript_biotype":"pseudogene"}]}}]}
+      }
+    }
+  ]
+}

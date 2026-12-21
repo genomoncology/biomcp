@@ -1,0 +1,229 @@
+{
+  "feature": "drug-label",
+  "story": "When openFDA does not carry a vaccine or kit label, BioMCP reads it from DailyMed with the same section names, --find and limits, naming DailyMed as the source with set ID, version and date; when DailyMed lists several sets under one brand or license, BioMCP lists them without picking by guess.",
+  "verified": "tests/replies/drug/label-dailymed-vaccines/provenance.json records the live openFDA and DailyMed replies of 2026-12-19 with the SHA-256 of each original body.",
+  "live_check": "public",
+  "replay": "drug/label-dailymed-vaccines",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Abrysvo",
+        "label",
+        "--find",
+        "Guillain"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Abrysvo",
+        "label",
+        "--find",
+        "Guillain"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "be18292e-b1a2-4815-a0ed-003efaa6bea3",
+        "/result/identity/name": "Abrysvo",
+        "/result/identity/version": "15",
+        "/result/identity/effective_date": "2026-07-14",
+        "/result/identity/application_numbers": [
+          "BLA125769"
+        ],
+        "/result/label/source": "dailymed",
+        "/result/label/data/label/attribution/source": "dailymed",
+        "/result/label/data/label/id": "be18292e-b1a2-4815-a0ed-003efaa6bea3",
+        "/result/label/data/label/version": "15",
+        "/result/label/data/label/revised": "2026-07-14",
+        "/result/label/data/search/matched": true,
+        "/sources/*/source": {
+          "includes_all_of": [
+            "openfda-label",
+            "dailymed"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "be18292e-b1a2-4815-a0ed-003efaa6bea3",
+        "label",
+        "--label-section",
+        "warnings_and_cautions:5.1"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "be18292e-b1a2-4815-a0ed-003efaa6bea3",
+        "label",
+        "--label-section",
+        "warnings_and_cautions:5.1"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "be18292e-b1a2-4815-a0ed-003efaa6bea3",
+        "/result/label/source": "dailymed",
+        "/result/label/data/heading": "5.1 Guillain-Barré Syndrome"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "BLA125769",
+        "label",
+        "--label-section",
+        "warnings_and_cautions,adverse_reactions",
+        "--section-limit",
+        "1"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "BLA125769",
+        "label",
+        "--label-section",
+        "warnings_and_cautions,adverse_reactions",
+        "--section-limit",
+        "1"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "be18292e-b1a2-4815-a0ed-003efaa6bea3",
+        "/result/parts/0/reply/result/label/source": "dailymed",
+        "/result/parts/1/reply/result/label/source": "dailymed"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Shingrix",
+        "label",
+        "--find",
+        "Guillain"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Shingrix",
+        "label",
+        "--find",
+        "Guillain"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/schema": "biomcp.drug-page/9",
+        "/page/total": 3,
+        "/result/items/*/id": [
+          "0280849d-5c78-4a9d-8941-4eab429f6bd8",
+          "c46e8702-5680-462b-a093-0c7720f77020",
+          "e9ba0102-8cbb-4c4c-810e-292119095a8a"
+        ],
+        "/sources/*/source": {
+          "includes_all_of": [
+            "openfda-label",
+            "dailymed"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "BLA125614",
+        "label",
+        "--label-section",
+        "warnings_and_cautions,adverse_reactions"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "BLA125614",
+        "label",
+        "--label-section",
+        "warnings_and_cautions,adverse_reactions"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/schema": "biomcp.drug-page/9",
+        "/page/total": 3
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "0280849d-5c78-4a9d-8941-4eab429f6bd8",
+        "label",
+        "--find",
+        "Guillain"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "0280849d-5c78-4a9d-8941-4eab429f6bd8",
+        "label",
+        "--find",
+        "Guillain"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "0280849d-5c78-4a9d-8941-4eab429f6bd8",
+        "/result/identity/name": "Shingrix",
+        "/result/identity/version": "24",
+        "/result/identity/effective_date": "2026-08-31",
+        "/result/identity/application_numbers": [
+          "BLA125614"
+        ],
+        "/result/label/source": "dailymed",
+        "/result/label/data/label/attribution/source": "dailymed",
+        "/result/label/data/search/matched": true
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Arexvy",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Arexvy",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "1e50f275-002e-413f-a840-66ee3cb3740c",
+        "/result/identity/name": "Arexvy",
+        "/result/identity/version": "13",
+        "/result/identity/effective_date": "2026-07-27",
+        "/result/identity/application_numbers": [
+          "BLA125775"
+        ],
+        "/result/identity/route": [
+          "INTRAMUSCULAR"
+        ],
+        "/result/label/source": "dailymed",
+        "/result/label/data/label/attribution/source": "dailymed"
+      }
+    }
+  ]
+}

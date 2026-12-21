@@ -1,0 +1,57 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "658f8f1594bfe3c233a03ee504d36de105dd129a01096bcb41149b06ea102519"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 1,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "query": "801",
+            "HGNC": "1442",
+            "_id": "801",
+            "_version": 2,
+            "entrezgene": "801",
+            "genomic_pos": {
+              "chr": "14",
+              "end": 90408268,
+              "ensemblgene": "ENSG00000198668",
+              "start": 90396502,
+              "strand": 1
+            },
+            "genomic_pos_hg19": [
+              {
+                "chr": "14",
+                "end": 90874605,
+                "start": 90862846,
+                "strand": 1
+              },
+              {
+                "chr": "19",
+                "end": 47114050,
+                "start": 47104331,
+                "strand": 1
+              },
+              {
+                "chr": "2",
+                "end": 47403740,
+                "start": 47387221,
+                "strand": -1
+              }
+            ],
+            "summary": "This gene encodes one of three calmodulin proteins which are members of the EF-hand calcium-binding protein family. Calcium-induced activation of calmodulin regulates and modulates the function of cardiac ion channels. Two pseudogenes have been identified on chromosome 7 and X. Multiple transcript variants encoding different isoforms have been found for this gene.A missense mutation in the CALM1 gene has been associated with ventricular tachycardia.[provided by RefSeq, May 2020]."
+          }
+        ]
+      }
+    }
+  ]
+}

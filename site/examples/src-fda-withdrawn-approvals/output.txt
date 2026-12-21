@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "items": [
+    {
+      "drug": "Tazverik (tazemetostat)",
+      "approval_date": "1/23/2020",
+      "withdrawal_date": "6/22/2026",
+      "indication": "Treatment of adults and pediatric patients aged 16 years and older with metastatic or loca..."
+    },
+    {
+      "drug": "Tazverik (tazemetostat)",
+      "approval_date": "6/18/2020",
+      "withdrawal_date": "6/22/2026",
+      "indication": "Treatment of adult patients with relapsed or refractory (R/R) follicular lymphoma (FL) who..."
+    }
+  ]
+}

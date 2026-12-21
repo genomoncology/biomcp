@@ -1,0 +1,91 @@
+{
+  "feature": "id-spellings",
+  "story": "An rsID in upper case and a gene and protein change in lower case name the same MyVariant candidates as their usual spelling.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54967); HGNC rows trimmed to the genes the case names. Before the fix, the sweep in pm job j54943 got candidates for rs113488022, BRAF V600E and --protein V600E but refusals for RS113488022, braf v600e and --protein v600e.",
+  "replay": "same-question/variant-id-spelling",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs113488022"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 3,
+        "/result/resolution": "candidates",
+        "/result/candidates/*/record/id": [
+          "chr7:g.140753336A>G",
+          "chr7:g.140753336A>C",
+          "chr7:g.140753336A>T"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "RS113488022"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 3,
+        "/result/resolution": "candidates",
+        "/result/candidates/*/record/id": [
+          "chr7:g.140753336A>G",
+          "chr7:g.140753336A>C",
+          "chr7:g.140753336A>T"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600E"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2,
+        "/result/candidates/*/record/id": [
+          "chr7:g.140753335_140753336delinsTT",
+          "chr7:g.140753336A>T"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "braf v600e"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2,
+        "/result/candidates/*/record/id": [
+          "chr7:g.140753335_140753336delinsTT",
+          "chr7:g.140753336A>T"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BRAF",
+        "--protein",
+        "v600e"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2,
+        "/result/items/*/record/id": [
+          "chr7:g.140753335_140753336delinsTT",
+          "chr7:g.140753336A>T"
+        ]
+      }
+    }
+  ]
+}

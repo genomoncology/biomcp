@@ -1,0 +1,26 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/data/__count
+/data/__licence/link
+/data/__licence/name
+/data/results/Disorder Group
+/data/results/DisorderDisorderAssociation
+/data/results/DisorderFlag
+/data/results/DisorderFlag/*/Label
+/data/results/DisorderFlag/*/Value
+/data/results/ExternalReference/*/DisorderMappingICDRefExtCode
+/data/results/ExternalReference/*/DisorderMappingICDRefUri
+/data/results/ExternalReference/*/DisorderMappingICDRefUrl
+/data/results/ExternalReference/*/DisorderMappingICDRelation
+/data/results/ExternalReference/*/DisorderMappingValidationStatus
+/data/results/OrphanetURL
+/data/results/SummaryInformation
+/data/results/SummaryInformation/*/Definition
+/data/results/Synonym
+/datasetCategory
+/datasetCategory/lang
+/datasetCategory/name
+/parameters
+/parameters/path
+/parameters/path/ORPHAcode
+/parameters/query
+/uri

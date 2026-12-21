@@ -1,0 +1,68 @@
+feature: drug-markets
+story: A market row reports zero matches for a requested brand absent from Drugs@FDA, with a runnable follow-up for the ingredient actually searched. The ingredient and direct brand lookups each keep the FDA product's identity, status and count.
+live_check: public
+replay: drug/market-name-matches
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [get, drug, Hefiya, markets, --source, drugsfda]
+    exit: 1
+    expect:
+      /status: absent
+      /query/input: Hefiya
+      /result/markets/0/source: drugsfda
+      /result/markets/0/state: no-record
+      /result/markets/0/matches: 0
+      /result/markets/0: {omits: [record, name, holder, status, first_approval, url, choice]}
+      /next/0/kind: disambiguate
+      /next/0/args: [get, drug, ADALIMUMAB, markets, --source, drugsfda]
+    max_bytes: 3100
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/input: ADALIMUMAB
+      /result/markets/0/state: found
+      /result/markets/0/record: BLA125057
+      /result/markets/0/name: HUMIRA
+      /result/markets/0/status: [Prescription]
+      /result/markets/0/matches: 1
+    max_bytes: 2500
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: Hefiya, source: drugsfda, section: [markets]}
+    expect:
+      /status: absent
+      /query/input: Hefiya
+      /result/markets/0/source: drugsfda
+      /result/markets/0/state: no-record
+      /result/markets/0/matches: 0
+      /result/markets/0: {omits: [record, name, holder, status, first_approval, url, choice]}
+      /next/0/kind: disambiguate
+      /next/0/name: drug
+      /next/0/arguments/get/id: ADALIMUMAB
+      /next/0/arguments/get/source: drugsfda
+      /next/0/arguments/get/section: [markets]
+    max_bytes: 3300
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/input: ADALIMUMAB
+      /result/markets/0/state: found
+      /result/markets/0/record: BLA125057
+      /result/markets/0/name: HUMIRA
+      /result/markets/0/status: [Prescription]
+      /result/markets/0/matches: 1
+    max_bytes: 2500
+  - run: [get, drug, Humira, markets, --source, drugsfda]
+    expect:
+      /status: complete
+      /query/input: Humira
+      /result/markets/0/state: found
+      /result/markets/0/record: BLA125057
+      /result/markets/0/name: HUMIRA
+      /result/markets/0/status: [Prescription]
+      /result/markets/0/matches: 1
+    max_bytes: 2500

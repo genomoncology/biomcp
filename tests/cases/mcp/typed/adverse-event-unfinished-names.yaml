@@ -1,0 +1,30 @@
+{
+  "live_check": "retained replay; no source requests",
+  "feature": "mcp-parity",
+  "story": "The typed adverse_event tool marks a FAERS count partial with an incomplete entry when the drug-name lookup cannot finish.",
+  "replay": "adverse-event/faers-unfinished-names",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "mcp_call": {
+        "name": "adverse_event",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "apixaban",
+            "limit": 1
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/page/total": 69029,
+        "/sources/0/notices/*/message": {"includes": "name lookup unfinished; typed only"},
+        "/incomplete/0/source": "faers"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "feature": "phenotype-ancestors",
+  "story": "OLS counts an unreadable ancestor in the source total.",
+  "live_check": "Response-only replay using synthetic edits.",
+  "replay": "phenotype/ancestor-member-refused",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0012469",
+        "ancestors"
+      ],
+      "expect": {
+        "/page/total": 7,
+        "/page/returned": 6,
+        "/status": "partial",
+        "/problems/*/field": {
+          "includes": "directAncestor"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "phenotype",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "HP:0012469",
+            "section": "ancestors"
+          }
+        }
+      },
+      "expect": {
+        "/page/total": 7,
+        "/page/returned": 6,
+        "/status": "partial",
+        "/problems/*/field": {
+          "includes": "directAncestor"
+        }
+      }
+    }
+  ]
+}

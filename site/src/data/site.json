@@ -1,0 +1,32 @@
+{
+  "product": "BioMCP",
+  "version": "1.0.0",
+  "platforms": "Linux, macOS, Windows",
+  "platforms_detail": "Linux and macOS on x86_64 and arm64, and Windows on x86_64",
+  "repo": "https://github.com/genomoncology/biomcp",
+  "issues": "https://github.com/genomoncology/biomcp/issues",
+  "license": "MIT",
+  "python": "3.9",
+  "counts": {
+    "entities": 19,
+    "sources": 70,
+    "commands": 252,
+    "mcp_tools": 2,
+    "keys": 7,
+    "typed_mcp_tools": 18
+  },
+  "mcp_tools": "`search_tools`, which finds the tool for a task, and `call_tool`, which runs it",
+  "install": {
+    "script": "curl -fsSL https://biomcp.org/install.sh | bash",
+    "script_version": "curl -fsSL https://biomcp.org/install.sh | bash -s -- --version 1.0.0",
+    "uv": "uv tool install biomcp-cli",
+    "uv_upgrade": "uv tool upgrade biomcp-cli",
+    "pip": "pip install biomcp-cli",
+    "uvx": "uvx --from biomcp-cli biomcp serve",
+    "brew": "brew tap genomoncology/biomcp && brew install biomcp",
+    "docker": "docker run --rm -i ghcr.io/genomoncology/biomcp serve",
+    "docker_version": "docker run --rm ghcr.io/genomoncology/biomcp version",
+    "plugin": "/plugin marketplace add genomoncology/biomcp",
+    "plugin_install": "/plugin install biomcp@biomcp"
+  }
+}

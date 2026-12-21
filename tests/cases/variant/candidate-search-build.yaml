@@ -1,0 +1,23 @@
+feature: variant-identity
+story: A raw MyVariant search and a candidate follow-up find the same GRCh38 record as the default identity lookup.
+live_check: Recorded public MyVariant.info identity and exact-record search replies.
+replay: variant/candidate-search-build
+steps:
+  - run: [get, variant, rs35054928]
+    expect:
+      /query/build: GRCh38
+      /result/candidates/0/record/id: 'chr10:g.121580919del'
+  - follow: disambiguate
+    expect:
+      /query/query: '_id:"chr10\:g.121580919del"'
+      /query/source: myvariant
+      /query/build: GRCh38
+      /page/returned: 1
+      /result/items/0/record/id: 'chr10:g.121580919del'
+  - run: [search, variant, --query, '_id:"chr10\:g.121580919del"', --source, myvariant]
+    expect:
+      /query/build: GRCh38
+      /result/build: GRCh38
+      /page/returned: 1
+      /result/items/0/record/id: 'chr10:g.121580919del'
+      /result/items/0/identity/representations/0: {omits: [build]}

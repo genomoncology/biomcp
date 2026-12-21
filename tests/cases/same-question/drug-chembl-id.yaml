@@ -1,0 +1,45 @@
+{
+  "feature": "drug-mychem",
+  "story": "get drug imatinib, its ChEMBL ID CHEMBL941 and its InChIKey read the same MyChem record. MyChem serves the ChEMBL ID under the record's InChIKey, which the record's ChEMBL component states.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54967); HGNC rows trimmed to the genes the case names. Before the fix, the sweep in pm job j54943 got the record for imatinib and the InChIKey but a failed reply, bad-reply on every MyChem component, for CHEMBL941.",
+  "replay": "same-question/drug-chembl-id",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "imatinib"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+        "/result/header/name": "Imatinib"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "CHEMBL941"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+        "/result/header/name": "Imatinib"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "KTUFNOKKBVMGRW-UHFFFAOYSA-N"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+        "/result/header/name": "Imatinib"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/report/referrals-output-json-report_en.json",
+  "exchanges": [
+    {
+      "fetched": 1796714647,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 375,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "{\n \"meta\": {\n  \"total_records\": 0,\n  \"timestamp\": \"2026-12-08T06:06:14Z\"\n },\n \"data\": []\n}\n"
+      }
+    }
+  ]
+}

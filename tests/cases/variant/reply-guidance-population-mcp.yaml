@@ -1,0 +1,17 @@
+feature: variant-population
+story: The population reply discloses unknown values alongside native counts.
+replay: variant-population/joint-without-genome
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - mcp_call:
+      name: variant
+      arguments:
+        action: population
+        population: {input: CA123643}
+    expect:
+      /status: complete
+      "": {omits: [incomplete]}
+      /result/population/data/exome/ac: 2
+      /problems/*/code: [value.unknown]

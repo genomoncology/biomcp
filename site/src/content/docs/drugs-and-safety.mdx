@@ -1,0 +1,107 @@
+---
+title: Look up drugs, labels, safety reports and pharmacogenomics
+description: Use BioMCP 1.0 to find a drug in MyChem.info, ChEMBL, Drugs@FDA, EMA and other sources, read its targets and FDA approval record, and reach its label, interactions, safety reports, CPIC guidelines and companion diagnostics.
+goal: The reader finds a drug's identity in a chosen source, reads its targets and approval record, and picks the page for its label, interactions, adverse event reports, pharmacogenomic guidelines or companion diagnostics.
+reader: A researcher, pharmacist or agent builder looking up a drug's source records
+kind: how-to
+verified: 2026-12-18
+---
+import Example from '../../components/Example.astro';
+import Fact from '../../components/Fact.astro';
+
+BioMCP <Fact k="version" /> has four [entities](/reference/entities/) for drugs and their safety: `drug`, `adverse-event`, `pgx` and `diagnostic`. Each source has its own identifiers, so you search one source, take its identifier, and read that source's record. This page follows vemurafenib, a BRAF inhibitor, through its identity, targets and FDA approval record, and links a page for each further task.
+
+## Requirements
+
+- BioMCP installed and `jq` to run the filtered examples below. No key is needed. An openFDA key raises openFDA's rate limit.
+- EMA and WHO prequalification read local [bundles](/local-data/). The WHO Essential Medicines List is read live. A live first read can fetch a missing bundle. If it fails, read the source reason and follow the sync command in `next` when supplied.
+
+## 1. Search a drug
+
+MyChem.info is the default drug source:
+
+<Example id="drug-search" />
+
+`--source` picks another source from the [drug search reference](/reference/commands/search-drug/#sources). A name that works in one source can fail in another. A brand MyChem lists only as products of one ingredient, such as Keytruda, opens that ingredient's record (pembrolizumab), says why, and keeps each product as a `next` read.
+
+## 2. Read targets
+
+ChEMBL returns the target and mechanism it records:
+
+<Example id="drug-targets" />
+
+## 3. Read the FDA approval record
+
+Drugs@FDA returns the application and its products:
+
+<Example id="drug-fda" />
+
+`biomcp get drug NDA202429 approvals --source drugsfda` lists the application and product history.
+
+## How a drug name is resolved
+
+One resolver reads a typed drug name, for `get drug` and for every search that widens a drug name: a name means the record `get drug` opens for it, and trial, article, adverse event, label and other searches widen with that record's names. So acetaminophen and paracetamol, or Plavix and clopidogrel, reach the same record and the same search results.
+
+`get drug NAME` with no `--source` and no section reads MyChem.info. A name often matches several MyChem.info records: the drug, its salt forms, and records that list the name only as a synonym. BioMCP opens the record that carries the name as its own before one that only lists it as a synonym or a salt form, even when MyChem.info scores the other one higher. Among records that carry the name the same way, the higher score wins, then an exact brand. The reply's `name_resolution` gives that ranking, the number of candidates, the reason for the choice and `next` reads for the others:
+
+<Example id="drug-own-name" />
+
+MyChem.info scored another record higher for this name, but the hydrocortisone record carries the name as its own, so it opens. Give a salt form's own name, such as `hydrocortisone acetate`, to read that record.
+
+Antibodies and other biologics open the same way. Trastuzumab's MyChem.info record is keyed by its FDA substance identifier (UNII) rather than a chemical structure key, and the reply gives the record's type as the source states it. A brand that MyChem.info lists only as products of one ingredient opens that ingredient's record and says so, so Herceptin and trastuzumab give the same record:
+
+<Example id="drug-antibody" />
+
+Both names open the same record, `P188ANX8CK`, and the reply names it Trastuzumab.
+
+When MyChem.info is turned off or fails, a name read with no `--source` and no section falls back to ChEMBL. The reply lists ChEMBL as the source that answered and adds a notice to MyChem.info's entry. If MyChem.info failed rather than being turned off, the reply is `partial`. With `--source mychem` there is no fallback.
+
+<Example id="drug-chembl-fallback" />
+
+A name that is not one drug's name gets a plain answer, never a usage error:
+
+- A combination product, such as Percocet or Excedrin Migraine, is `partial`. No one drug record is the product's own, so the reply opens the first ingredient's record, names every ingredient in `name_resolution.reason`, and offers the others in `name_resolution.alternatives`.
+- A class word or a code no source names, such as `statin`, is `absent`. A source notice says which sources were asked, and `next` offers a search.
+- A name that fits several drugs is `partial` with the candidates.
+- A lookup that could not finish is `partial` with the reason, such as "name lookup ran out of time", and a search then uses the names it has. [`drug_name_lookup_seconds`](/reference/settings/) sets the limit.
+
+Other drug sources rank a typed name their own way: an exact brand before a generic, then Drugs@FDA puts NDA and BLA applications before ANDA and the earliest approval first, and EMA the earliest authorisation. A label read by name has its own rule; [read a drug's FDA label](/drugs-and-safety/labels/#3-look-up-a-label-by-name) explains it. The [get drug reference](/reference/commands/get-drug/) gives the input rules, including the salt and ester words a generic name may end with.
+
+## FDA safety signals, communications, recalls and withdrawals
+
+Four `drug` sources return FDA post-market safety records with `--source`:
+
+| Source | What it returns | Working command |
+| --- | --- | --- |
+| [FDA quarterly safety signals](/sources/fda-safety-signals/) (`fda-safety-signals`) | Potential safety signals from FDA's quarterly FAERS reports (includes a shipped snapshot) | `biomcp search drug ocrelizumab --source fda-safety-signals --limit 2` |
+| [FDA Drug Safety Communications](/sources/fda-dsc/) (`fda-dsc`) | FDA Drug Safety Communications from January 2020 onward (use `get drug ID --source fda-dsc` to read one full page) | `biomcp search drug montelukast --source fda-dsc --limit 1` |
+| [FDA drug recalls](/sources/fda-drug-recall/) (`fda-drug-recall`) | Drug recall enforcement records through openFDA | `biomcp search drug Glucophage --source fda-drug-recall --limit 2` |
+| [FDA withdrawn cancer approvals](/sources/fda-withdrawn-approvals/) (`fda-withdrawn-approvals`) | Withdrawn oncology indications with original wording and withdrawal dates (includes a shipped table) | `biomcp search drug tazemetostat --source fda-withdrawn-approvals` |
+
+## Go further with one drug
+
+| Task | Page |
+| --- | --- |
+| <span id="4-read-one-label-heading"></span>Read an FDA label heading by heading | [Read a drug's FDA label](/drugs-and-safety/labels/) |
+| <span id="5-list-interaction-partners"></span>List a drug's interaction partners from DDInter | [List a drug's interaction partners](/drugs-and-safety/interactions/) |
+| <span id="6-search-adverse-event-reports"></span>Search FAERS, MAUDE or VAERS reports | [Search adverse event reports](/drugs-and-safety/adverse-events/) |
+| <span id="7-read-pharmacogenomic-guidelines"></span>Read CPIC guidelines and ClinPGx annotations for a gene | [Find CPIC guidelines and gene-drug pairs for a gene](/how-to/pgx-guidelines/) |
+| <span id="8-find-companion-diagnostics"></span>Find FDA companion diagnostics and device records | [Find FDA companion diagnostics for a biomarker](/how-to/companion-diagnostics/) |
+
+## Verify
+
+Check the source outcomes, then confirm that Drugs@FDA lists application NDA202429.
+
+## Limits
+
+A report count is a count of reports. It does not show that a drug caused an event, and it cannot measure risk, incidence or compare drugs. An FDA quarterly safety signal names an issue under investigation, not established causality, and a withdrawn indication does not describe a drug's other indications. A label, a guideline or a companion diagnostic row is the source's text, not a treatment recommendation. BioMCP calculates no dose, phenotype or activity score.
+
+## Related
+
+- Entities: [drug](/user-guide/drug/), [adverse-event](/user-guide/adverse-event/), [pgx](/user-guide/pgx/), [diagnostic](/user-guide/diagnostic/)
+- Reference: [search drug](/reference/commands/search-drug/), [get drug](/reference/commands/get-drug/), [search adverse-event](/reference/commands/search-adverse-event/), [get pgx](/reference/commands/get-pgx/), [search diagnostic](/reference/commands/search-diagnostic/)
+- Sources: [ChEMBL](/sources/chembl/), [Drugs@FDA](/sources/drugsfda/), [openFDA labels](/sources/openfda/), [FDA quarterly safety signals](/sources/fda-safety-signals/), [FDA Drug Safety Communications](/sources/fda-dsc/), [FDA drug recalls](/sources/fda-drug-recall/), [FDA withdrawn cancer approvals](/sources/fda-withdrawn-approvals/), [DDInter](/sources/ddinter/), [FAERS](/sources/faers/), [CPIC](/sources/cpic/), [FDA companion diagnostics](/sources/fda-cdx/)
+
+## Next
+
+Look up the disease in [diseases and phenotypes](/diseases-and-phenotypes/).

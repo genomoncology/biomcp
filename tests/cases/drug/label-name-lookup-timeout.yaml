@@ -1,0 +1,19 @@
+feature: drug-label
+story: The label search completes using the typed name when optional name expansion runs out of time.
+live_check: Replays openFDA result rows and a synthetic MyChem delay.
+replay: drug/label-name-lookup-timeout
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [search, drug, apixaban, --source, openfda-label, --limit, "3"]
+    expect: &labels
+      /status: complete
+      /page/returned: 3
+      /sources/0/notices/*/message: {includes: "Name expansion timed out. Searched only the typed name."}
+      /sources/1/source: mychem
+      /sources/1/reason: deadline-exceeded
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search: {query: apixaban, source: openfda-label, limit: 3}
+    expect: *labels

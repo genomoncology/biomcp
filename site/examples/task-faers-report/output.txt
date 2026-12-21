@@ -1,0 +1,20 @@
+27195997	1	20260901
+27184681	1	20260828
+27107704	1	20260810
+{
+  "status": "complete",
+  "header": {
+    "id": "26907716",
+    "version": "1",
+    "serious": {
+      "meaning": "serious",
+      "code": "1"
+    },
+    "first_received": "20260622",
+    "source": "faers"
+  },
+  "next": [
+    "get adverse-event 26907716 drugs --snapshot 2fa8759725c2e75b…",
+    "get adverse-event 26907716 reactions --snapshot 2fa8759725c2…"
+  ]
+}

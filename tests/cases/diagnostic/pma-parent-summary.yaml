@@ -1,0 +1,27 @@
+feature: diagnostic-pma
+story: A supplement summary refusal offers the same text search on its parent PMA.
+live_check: Local validation before source access.
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, diagnostic, P170019, summary, --source, fda-pma, --supplement, S062, --find, tissue]
+    exit: 2
+    expect:
+      /error/code: usage.arguments
+      /next/0/args:
+        includes_all_of: [get, diagnostic, P170019, summary, --source, fda-pma, --find, tissue]
+        excludes: --supplement
+  - mcp_call:
+      name: diagnostic
+      arguments:
+        action: get
+        get: {id: P170019, source: fda-pma, supplement: S062, section: summary, find: tissue}
+    is_error: true
+    expect:
+      /error/code: usage.arguments
+      /next/0/name: diagnostic
+      /next/0/arguments/get: {omits: [supplement]}
+      /next/0/arguments/get/id: P170019
+      /next/0/arguments/get/source: fda-pma
+      /next/0/arguments/get/section: summary
+      /next/0/arguments/get/find: tissue

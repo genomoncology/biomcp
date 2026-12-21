@@ -1,0 +1,82 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=spl_product_data_elements%3A%22Ozempic%22%20AND%20NOT%20_exists_%3Aopenfda.brand_name%20AND%20NOT%20_exists_%3Aopenfda.generic_name&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797600824,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 5
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260601",
+              "id": "12f15944-a280-494d-9cd1-1e8f93b1077e",
+              "openfda": {},
+              "set_id": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+              "spl_product_data_elements": [
+                "Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER"
+              ],
+              "version": "20"
+            },
+            {
+              "effective_time": "20260130",
+              "id": "6834044a-22f1-4f35-b846-b3448ee84c16",
+              "openfda": {},
+              "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+              "spl_product_data_elements": [
+                "OZEMPIC oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 1;5;on;one;side;and;novo;on;other;side OZEMPIC oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 4;on;one;side;and;novo;on;other;side OZEMPIC oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 9;on;one;side;and;novo;on;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MICROCRYSTALLINE CELLULOSE POVIDONE K90 MAGNESIUM STEARATE Color of a tablet is white to light yellow. 3;on;one;side;and;novo;on;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MICROCRYSTALLINE CELLULOSE POVIDONE K90 MAGNESIUM STEARATE Color of a tablet is white to light yellow. 7;on;one;side;and;novo;on;the;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MICROCRYSTALLINE CELLULOSE POVIDONE K90 MAGNESIUM STEARATE Color of a tablet is white to light yellow. 14;on;one;side;and;novo;on;the;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 1;5;on;one;side;and;novo;on;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 4;on;one;side;and;novo;on;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 9;on;one;side;and;novo;on;other;side"
+              ],
+              "version": "14"
+            },
+            {
+              "effective_time": "20220727",
+              "id": "e4caa47c-95ff-2c3f-e053-2a95a90adc83",
+              "openfda": {},
+              "set_id": "b5399d16-01c1-4315-af3c-7619fee86621",
+              "spl_product_data_elements": [
+                "Ozempic semaglutide SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER SEMAGLUTIDE SEMAGLUTIDE"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20210114",
+              "id": "c4869820-1a83-42b5-8ba0-46fa98e373fd",
+              "openfda": {},
+              "set_id": "35902e95-e00c-47ae-8f4e-ba17d41881ce",
+              "spl_product_data_elements": [
+                "Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER"
+              ],
+              "version": "1"
+            },
+            {
+              "effective_time": "20200917",
+              "id": "ef30340f-e1f2-4ee5-af80-1cb6ac71ec3c",
+              "openfda": {},
+              "set_id": "fdf509ac-7ae5-49be-9a3e-8465c76f38e1",
+              "spl_product_data_elements": [
+                "Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER"
+              ],
+              "version": "1"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "496f4dc5d4db413bf2d43635a3595131fb589c799ca13d23b5dffc57ac2e50c6"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795974743,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 75,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":1762,"name":"VHL L128R (c.383T\u003eG)","rawName":"#VID1886","link":"/molecular-profiles/1762","isComplex":false,"variants":[{"id":1886,"name":"L128R (c.383T\u003eG)","link":"/variants/1886","feature":{"id":58,"name":"VHL","featureType":"GENE","featureInstance":{}},"alleleRegistryId":"CA351753891","hgvsDescriptions":["ENST00000256474.2:c.383T\u003eG","NC_000003.11:g.10188240T\u003eG","NM_000551.3:c.383T\u003eG","NP_000542.1:p.Leu128Arg"]}],"evidenceItems":{"totalCount":2,"pageInfo":{"hasNextPage":true,"endCursor":"MQ"},"nodes":[{"id":6114,"status":"ACCEPTED","evidenceType":"PREDISPOSING","evidenceLevel":"C","evidenceDirection":"SUPPORTS","significance":"PREDISPOSITION","disease":{"name":"Von Hippel-Lindau Disease","doid":"14175"},"therapies":[],"therapyInteractionType":null,"source":{"citationId":"14722919","sourceType":"PUBMED"}}]},"assertions":{"totalCount":0,"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[]}}]}}}
+      }
+    }
+  ]
+}

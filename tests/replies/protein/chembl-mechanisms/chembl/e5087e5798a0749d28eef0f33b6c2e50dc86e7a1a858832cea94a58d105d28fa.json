@@ -1,0 +1,63 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id=CHEMBL2337&limit=2&offset=2",
+  "exchanges": [
+    {
+      "fetched": 1797685589,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 4369,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "mechanisms": [
+            {
+              "action_type": "INHIBITOR",
+              "binding_site_comment": null,
+              "direct_interaction": 1,
+              "disease_efficacy": 1,
+              "max_phase": 2,
+              "mec_id": 8506,
+              "mechanism_comment": null,
+              "mechanism_of_action": "Glycine transporter 1 inhibitor",
+              "mechanism_refs": [
+                {
+                  "ref_id": "17098748",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/17098748"
+                },
+                {
+                  "ref_id": "24424780",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/24424780"
+                },
+                {
+                  "ref_id": "28161754",
+                  "ref_type": "PubMed",
+                  "ref_url": "http://europepmc.org/abstract/MED/28161754"
+                }
+              ],
+              "molecular_mechanism": 1,
+              "molecule_chembl_id": "CHEMBL4228124",
+              "parent_molecule_chembl_id": "CHEMBL4228124",
+              "record_id": 3132516,
+              "selectivity_comment": null,
+              "site_id": null,
+              "target_chembl_id": "CHEMBL2337",
+              "variant_sequence": null
+            }
+          ],
+          "page_meta": {
+            "limit": 2,
+            "next": null,
+            "offset": 2,
+            "previous": "/chembl/api/data/mechanism.json?limit=2&offset=0&target_chembl_id=CHEMBL2337",
+            "total_count": 3
+          }
+        }
+      }
+    }
+  ]
+}

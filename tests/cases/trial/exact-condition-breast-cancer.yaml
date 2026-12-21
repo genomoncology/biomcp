@@ -1,0 +1,19 @@
+feature: trial-search
+story: A lower-case breast cancer search whose first row registers another name offers the exact-condition command with the registered spelling "Breast Cancer", and following it finds trials.
+live_check: public
+verified: BioMCP recorded the broad search and its emitted follow-up from ClinicalTrials.gov in job j50774.
+replay: trial/exact-condition-breast-cancer
+steps:
+  - run: [search, trial, --condition, breast cancer, --limit, "5"]
+    expect:
+      /status: complete
+      /result/items/0/conditions/items: [Breast Neoplasms, Mammaplasty]
+      /result/items/1/conditions/items: [Breast Cancer]
+      /sources/0/notices/*/kind:
+        includes: condition-word-mismatch
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/condition: [Breast Cancer]
+      /query/exact_condition: true
+      /page/total: 13707

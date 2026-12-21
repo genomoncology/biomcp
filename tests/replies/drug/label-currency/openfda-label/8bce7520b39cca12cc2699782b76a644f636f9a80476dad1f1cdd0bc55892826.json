@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=indications_and_usage%3A%22Exkivity%22&limit=10&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796230267,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 565,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "8bce7520b39cca12cc2699782b76a644f636f9a80476dad1f1cdd0bc55892826-0.bin"
+      }
+    }
+  ]
+}

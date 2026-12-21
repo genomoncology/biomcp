@@ -1,0 +1,105 @@
+{
+  "verified": "tests/replies/drug/label-discovery/provenance.json records the native openFDA identity and product fields and original body hashes. Local request wrappers and synthetic absences are declared there. Nightly execution checks the public label discovery and section requests. Synthetic mismatched-application and warning-section controls run in label-controls.yaml; incidental-warning text discovery runs in label-free-text.yaml. These controls do not enter live checks.",
+  "live_check": "public",
+  "feature": "drug-label",
+  "story": "Public label identities support free-text discovery and exact application search.",
+  "replay": "drug/label-discovery",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "CAVHANZA",
+        "--source",
+        "openfda-label",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/id": "98b197ea-bca4-427e-8737-97f70a3262bc",
+        "/page/returned": 1,
+        "": {
+          "omits": [
+            "problems"
+          ]
+        },
+        "/result/items/0": {
+          "omits": [
+            "matched_name"
+          ]
+        },
+        "/sources/0/notices/0/message": "Exact and word name searches found no matching product; searched label free text.",
+        "/sources/*/notices/*/message": {"includes": "Label currency wasn't checked with DailyMed."},
+        "/sources/0/term": "\"CAVHANZA\"",
+        "/result/items/0/name": "CAVHANZA"
+      },
+      "max_bytes": 2139
+    },
+    {
+      "follow": "disambiguate",
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "98b197ea-bca4-427e-8737-97f70a3262bc",
+        "/result": {
+          "omits": [
+            "alternate_names"
+          ]
+        },
+        "": {
+          "omits": [
+            "problems"
+          ]
+        },
+        "/result/header/name": "CAVHANZA"
+      },
+      "max_bytes": 2039
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "NDA220089",
+        "--source",
+        "openfda-label",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/id": "121c1cb8-6f60-4644-a775-b81c6f21d812",
+        "/page/returned": 1,
+        "": {
+          "omits": [
+            "problems"
+          ]
+        },
+        "/result/items/0/name": "PYLARIFY TRUVU"
+      },
+      "max_bytes": 1600
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "BLA761445",
+        "--source",
+        "openfda-label",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/id": "07730e8c-1340-4d30-8d71-e20f850db8da",
+        "/page/returned": 1,
+        "": {
+          "omits": [
+            "problems"
+          ]
+        },
+        "/result/items/0/name": "Sarclisa Escena"
+      },
+      "max_bytes": 1600
+    }
+  ]
+}

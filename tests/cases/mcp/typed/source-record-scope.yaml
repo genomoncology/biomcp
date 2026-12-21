@@ -1,0 +1,65 @@
+{
+  "feature": "query-validation",
+  "live_check": "exclude: local argument refusals and a local GWAS pivot; no source request",
+  "story": "Typed MCP calls that name a record type with no BioMCP route get the same stated no-route refusal as the CLI, and a GWAS accession given to study get offers the get gwas call.",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "mcp_call": {"name": "variant", "arguments": {"action": "get", "get": {"id": "rs1801133", "section": "snpedia"}}},
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/message": "BioMCP has no route for MyVariant.info SNPedia annotations."
+      }
+    },
+    {
+      "mcp_call": {"name": "disease", "arguments": {"action": "get", "get": {"id": "MESH:D006816"}}},
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/message": "BioMCP has no route for MeSH disease IDs. Search by disease name to find a supported ID."
+      }
+    },
+    {
+      "mcp_call": {"name": "disease", "arguments": {"action": "get", "get": {"id": "47", "section": "prevalence", "source": "seer"}}},
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/message": "BioMCP has no route for SEER prevalence records. SEER incidence and survival use their own sections."
+      }
+    },
+    {
+      "mcp_call": {"name": "article", "arguments": {"action": "get", "get": {"id": "PAT:US2020123456"}}},
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/message": "BioMCP has no route for Europe PMC patents or theses."
+      }
+    },
+    {
+      "mcp_call": {"name": "article", "arguments": {"action": "get", "get": {"id": "NBK554742"}}},
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/message": "BioMCP has no route for NCBI Bookshelf IDs."
+      }
+    },
+    {
+      "mcp_call": {"name": "study", "arguments": {"action": "get", "get": {"id": "GCST000035"}}},
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/next/0/kind": "pivot",
+        "/next/0/arguments/action": "gwas_get"
+      }
+    }
+  ]
+}

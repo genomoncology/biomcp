@@ -1,0 +1,54 @@
+---
+title: NCBI dbSNP (dbsnp)
+description: "How BioMCP 1.0.0 uses NCBI dbSNP: what it reads, an example, the
+  key, the use group, terms and limits."
+goal: Find what BioMCP reads from NCBI dbSNP, which commands reach it, its key,
+  its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: dbsnp
+kind: reference
+verified: 2026-12-09
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP asks dbSNP's merge history which rsID an older rsID was merged into, when the variant sources hold no record for the rsID asked. Replies and `--disable-sources` use the name `dbsnp`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `dbsnp` |
+| Use group | `open` |
+| Terms | NCBI website and data usage policies |
+| Terms page | [https://www.ncbi.nlm.nih.gov/home/about/policies/](https://www.ncbi.nlm.nih.gov/home/about/policies/) |
+| Key | Optional; raises the rate limit. Set it with `biomcp key set ncbi` or the environment variable `NCBI_API_KEY`. See [`help key ncbi`](/reference/commands/help-key-ncbi/). |
+
+## Example
+
+<Example id="src-dbsnp" />
+
+## Commands
+
+These commands can read NCBI dbSNP through their own options or sections. They do not take `--source dbsnp`:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp get variant`](/reference/commands/get-variant/) | Reads a variant by rsID, ClinVar ID, CAid or HGVS, and optionally sections such as ClinVar or population. |
+
+## Limits
+
+BioMCP reads only the merge history. Allele and frequency data come from the other variant sources. Without a key, NCBI's public rate limit applies.
+
+## Cautions
+
+### Merged rsIDs
+
+When the variant sources hold no record for an rsID, BioMCP asks dbSNP's merge history, through NCBI E-utilities, for the rsID it was merged into and answers for that one, with a notice; the reply still echoes the rsID asked. If dbSNP cannot be reached, the reply fails with a retry step rather than reading as absent.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources dbsnp`, or add `"dbsnp"` to `disable_sources` in `config.json`. The group `open` also excludes sources and fields in that [category](/concepts/glossary/#category). See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for NCBI dbSNP is [Look up a variant](/how-to/annotate-variants/). [Data sources](/sources/) lists every source.

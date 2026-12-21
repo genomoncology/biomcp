@@ -1,0 +1,2 @@
+##   query.q: dr:"CHEMBL3706573"
+##   response.numFound: 1

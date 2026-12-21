@@ -1,0 +1,48 @@
+---
+title: Fix local.failure errors
+description: "Causes and fixes for the BioMCP 1.0 local.failure error, exit code 5: a misspelled config.json setting, invalid proxy settings, an unwritable cache or a failed output write."
+goal: The reader finds which local step failed, fixes it and confirms with an offline health check.
+reader: A BioMCP user or agent whose command stopped with an error reply
+kind: how-to
+verified: 2026-12-12
+---
+import Example from '../../../components/Example.astro';
+
+`local.failure` means a step on your own machine failed, not a source: the reply has `error.code` `local.failure` and exit code 5. This page lists the causes in the order to check them.
+
+## local.failure: local configuration, cache or recording failed
+
+**Cause.** A local step failed before or after the source calls. Exit code 5. Check, in order:
+
+1. `config.json` has a misspelled or unknown setting. [Write config.json](/getting-started/api-keys/config-file/#check-the-file) shows the error.
+2. A proxy setting is invalid. BioMCP rejects malformed bypass ports and credentials in bypass entries.
+3. The cache folder is not writable, or the disk is full.
+4. The output could not be written, for example because the destination is full. BioMCP reports an output error. It exits quietly when a downstream reader closes the pipe early.
+
+**Confirm.** `biomcp --offline health` returns status `complete`. It reads the configuration, sets up the network settings and sends no request.
+
+### A sync that fails on your machine
+
+When `biomcp sync` gets its download but a step on your machine then fails, it exits with code 5, and its reply keeps the source's `failed` state and names the kind of local failure in `local_error`, such as `filesystem`, `database` or `busy`, without file paths. The [shared types reference](/reference/schemas/types/#reply_cacheproblem) lists every value. Fix that cause, such as a full disk or a cache folder another program has locked, and run the sync again. A cache folder BioMCP cannot open at all stops the command earlier, with the `local.failure` error above.
+
+<span id="no_proxy-holds-an-ipv6-address-or-a-cidr-range"></span>
+
+### Check proxy bypass rules
+
+BioMCP accepts IPv6 addresses such as `::1` and IP ranges such as `10.0.0.0/8` in `NO_PROXY`. It skips bypass entries it cannot parse and reports their positions under `result.configuration.notices` in health output. This example checks valid entries without a network request:
+
+<Example id="ts-no-proxy" />
+
+Use [help network proxy](/reference/commands/help-network-proxy/) for supported forms and [company networks](/getting-started/api-keys/config-file/#company-networks) to configure an explicit proxy.
+
+**Confirm.** `biomcp --offline health` returns status `complete`.
+
+## local.failure: another BioMCP process is using the cache. Retry shortly.
+
+**Cause.** Another BioMCP process held the cache, or was still setting up a new one, for this command's whole time budget, `command_timeout_seconds` (20 seconds by default). Several commands started at once on a new install or a slow disk can meet this. The reply has `local_error` `busy`, and nothing is wrong with your configuration.
+
+**Fix.** Run the command again in a few seconds. If it keeps happening, stop any BioMCP process that has hung, or raise `command_timeout_seconds`.
+
+## Next
+
+[Troubleshooting](/troubleshooting/) covers failed sources and usage errors.

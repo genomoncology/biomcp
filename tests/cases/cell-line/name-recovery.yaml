@@ -1,0 +1,26 @@
+feature: cell-line-identity
+live_check: public
+story: An exact cell-line read given a name offers a search that returns accessions.
+replay: cell-line/name-recovery
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, cell-line, HeLa]
+    exit: 2
+    is_error: true
+    expect:
+      /next/0/kind: configure
+  - follow: configure
+    expect: &found
+      /status: complete
+      /query/query: HeLa
+      /result/items/0/accession: CVCL_1922
+  - mcp_call:
+      name: cell_line
+      arguments:
+        action: get
+        get: {id: HeLa}
+    is_error: true
+    expect:
+      /next/0/kind: configure
+  - follow: configure
+    expect: *found

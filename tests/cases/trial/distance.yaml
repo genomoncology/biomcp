@@ -1,0 +1,89 @@
+{
+  "feature": "trial-search",
+  "live_check": "public",
+  "story": "Registry native distance search preserves captured total and native identity order; provider response from the investigation, source processing date 2026-10-23, delivered locally through the actual CLI record path.",
+  "replay": "trial/distance",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--lat",
+        "42.3601",
+        "--lon",
+        "-71.0589",
+        "--distance",
+        "50mi"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 424,
+        "/result/items/*/nct_id": {
+          "equals": [
+            "NCT05355701",
+            "NCT00094653",
+            "NCT02431572",
+            "NCT02339571",
+            "NCT05229601",
+            "NCT03075072",
+            "NCT02709889",
+            "NCT00003027",
+            "NCT02607813",
+            "NCT04007588"
+          ]
+        },
+        "/result/source_updated/value": "2026-10-23T09:00:04Z",
+        "/result/source_updated/timezone": "in-value"
+      },
+      "max_bytes": 6609
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--lat",
+        "42.3601",
+        "--lon",
+        "-71.0589",
+        "--distance",
+        "50 mi"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 424,
+        "/query/distance": "50mi",
+        "/result/items/0/nct_id": "NCT05355701"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "trial",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "condition": [
+              "melanoma"
+            ],
+            "lat": "42.3601",
+            "lon": "-71.0589",
+            "distance": "50 mi"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 424,
+        "/query/distance": "50mi",
+        "/result/items/0/nct_id": "NCT05355701"
+      }
+    }
+  ],
+  "harvest": "Required-provenance exception measured by j10455: 5362 bytes minus 2057 bytes for exact source parameters, processing timestamp, attribution, row URLs, update dates and intervention names leaves 3305 bytes; comparable 0.9 output was 4534 bytes. Preserve every required fact. Bound-continuation change adds 46 bytes for one versioned store capability replacing the 39-character source token; retain the previous measured ceiling headroom.",
+  "config": {
+    "mcp_tool_mode": "typed"
+  }
+}

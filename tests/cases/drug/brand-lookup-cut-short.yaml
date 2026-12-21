@@ -1,0 +1,13 @@
+feature: drug-name-get
+story: "A brand whose MyChem name read runs out of time is not opened through another source's reading of the brand: Lexapro's read is cut short, and the reply takes the ChEMBL record that states the name and says partial, with MyChem's time-out and the reason, instead of opening escitalopram oxalate, the ingredient Drugs@FDA lists, as complete. When the read finishes, `get drug Lexapro` opens escitalopram."
+live_check: "Replays live replies recorded on 2026-12-09 with a synthetic delay past MyChem's 15-second deadline on the Lexapro name read."
+verified: "On main the cut-short read let the Drugs@FDA brand check open escitalopram oxalate (KTGRHKOEFSJQNS-BDQAORGHSA-N) as complete, as the 1428 review's parallel sweep saw."
+replay: drug/brand-lookup-cut-short
+steps:
+  - run: [get, drug, Lexapro]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/source: chembl
+      /result/header/name_resolution/input: Lexapro
+      /sources/*/notices/*/message: {includes: "MyChem.info could not resolve the requested name. Resolved the requested name through ChEMBL."}

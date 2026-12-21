@@ -1,0 +1,1 @@
+Unchanged ClinGen Allele Registry reply for CA000301 (TP53 R213X), recorded by the product CLI on 2026-12-13. The registry names three assemblies, GRCh38, GRCh37 and NCBI36, and publishes the GenBank chromosome notations `CM000679.2:g.7674894G>A` and `CM000679.1:g.7578212G>A` beside the RefSeq ones.

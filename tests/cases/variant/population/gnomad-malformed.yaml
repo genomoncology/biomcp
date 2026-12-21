@@ -1,0 +1,35 @@
+{
+  "feature": "variant-population",
+  "live_check": "synthetic response-only failure over actual recorded request identity",
+  "story": "gnomad malformed remains unavailable and never becomes a zero or a cached success",
+  "replay": "variant-population/gnomad-malformed",
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "population",
+        "CA123643",
+        "--detail"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "": {
+          "omits": [
+            "result"
+          ]
+        },
+        "/sources/1/source": "gnomad",
+        "/sources/1/state": "failed",
+        "/sources/1/reason": "bad-reply",
+        "/sources/1": {
+          "omits": [
+            "notices"
+          ]
+        }
+      },
+      "max_bytes": 427
+    }
+  ]
+}

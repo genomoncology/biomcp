@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=Trastuzumab%20deruxtecan&size=50&from=0&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+  "exchanges": [
+    {
+      "fetched": 1796797484,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 76,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":3,"total":9,"max_score":41.44477,"hits":[{"_id":"65597-406","_score":41.44477,"ndc":{"_license":"https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking","nonproprietaryname":"fam-trastuzumab deruxtecan-nxki","producttypename":"HUMAN PRESCRIPTION DRUG","proprietaryname":"Enhertu"}},{"_id":"PLXLYXLUCNZSAA-UHFFFAOYSA-N","_score":40.856094},{"_id":"5384HK7574","_score":30.67055,"drugbank":{"_license":"https://bit.ly/3Hikpvm","name":"Trastuzumab deruxtecan","synonyms":["fam-trastuzumab deruxtecan-nxki","T- DXd","T-DXd","TDXd","Trastuzumab deruxtecan","Trastuzumab-deruxtecan"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","synonyms":["trastuzumab deruxtecan","enhertu","DS-8201a","fam-trastuzumab deruxtecan-nxki"]},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"TRASTUZUMAB DERUXTECAN","ingredient_type":"INGREDIENT SUBSTANCE","unii":"5384HK7574"}},{"_id":"404719727","_score":30.67055},{"_id":"C4726900","_score":30.67055},{"_id":"CHEBI:757286","_score":30.437786},{"_id":"404772407","_score":30.437786},{"_id":"384585505","_score":29.995728},{"_id":"CHEMBL4297844","_score":29.995728,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL4297844","molecule_synonyms":[{"molecule_synonym":"DS-8201","syn_type":"RESEARCH_CODE","synonyms":"DS-8201"},{"molecule_synonym":"DS-8201a","syn_type":"RESEARCH_CODE","synonyms":"DS-8201a"},{"molecule_synonym":"Ds-8201a","syn_type":"OTHER","synonyms":"DS-8201A"},{"molecule_synonym":"Enhertu","syn_type":"TRADE_NAME","synonyms":"Enhertu"},{"molecule_synonym":"Fam-trastuzumab deruxtecan-nxki","syn_type":"FDA","synonyms":"FAM-TRASTUZUMAB DERUXTECAN-NXKI"},{"molecule_synonym":"Trastuzumab deruxtecan","syn_type":"ATC","synonyms":"TRASTUZUMAB DERUXTECAN"},{"molecule_synonym":"Trastuzumab deruxtecan","syn_type":"EMA","synonyms":"TRASTUZUMAB DERUXTECAN"},{"molecule_synonym":"Trastuzumab deruxtecan","syn_type":"INN","synonyms":"TRASTUZUMAB DERUXTECAN"},{"molecule_synonym":"Trastuzumab deruxtecan","syn_type":"OTHER","synonyms":"TRASTUZUMAB DERUXTECAN"},{"molecule_synonym":"Trastuzumab deruxtecan","syn_type":"USAN","synonyms":"TRASTUZUMAB DERUXTECAN"},{"molecule_synonym":"Trastuzumab deruxtecan nxki","syn_type":"OTHER","synonyms":"TRASTUZUMAB DERUXTECAN NXKI"},{"molecule_synonym":"Trastuzumab deruxtecan-nxki","syn_type":"OTHER","synonyms":"TRASTUZUMAB DERUXTECAN-NXKI"}],"molecule_type":"Antibody drug conjugate","pref_name":"TRASTUZUMAB DERUXTECAN"}}]}
+      }
+    }
+  ]
+}

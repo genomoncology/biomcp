@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22Coumadin%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Coumadin%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1796713343,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 97,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":1,"max_score":5.3874674,"hits":[{"_id":"KYITYFHKDODNCQ-UHFFFAOYSA-M","_score":5.3874674,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL1200879","molecule_synonyms":[{"molecule_synonym":"Aldocumar","syn_type":"OTHER","synonyms":"ALDOCUMAR"},{"molecule_synonym":"Apo-warfarin","syn_type":"OTHER","synonyms":"APO-WARFARIN"},{"molecule_synonym":"Athrombin","syn_type":"TRADE_NAME","synonyms":"ATHROMBIN"},{"molecule_synonym":"Coumadin","syn_type":"TRADE_NAME","synonyms":"COUMADIN"},{"molecule_synonym":"Jantoven","syn_type":"TRADE_NAME","synonyms":"JANTOVEN"},{"molecule_synonym":"Marevan","syn_type":"TRADE_NAME","synonyms":"MAREVAN"},{"molecule_synonym":"Panwarfin","syn_type":"TRADE_NAME","synonyms":"PANWARFIN"},{"molecule_synonym":"Prothromadin","syn_type":"OTHER","synonyms":"PROTHROMADIN"},{"molecule_synonym":"Sodium warfarin","syn_type":"OTHER","synonyms":"SODIUM WARFARIN"},{"molecule_synonym":"Warfarin sodium","syn_type":"BNF","synonyms":"WARFARIN SODIUM"},{"molecule_synonym":"Warfarin sodium","syn_type":"FDA","synonyms":"WARFARIN SODIUM"},{"molecule_synonym":"Warfarin sodium","syn_type":"OTHER","synonyms":"WARFARIN SODIUM"},{"molecule_synonym":"Warfarin sodium","syn_type":"TRADE_NAME","synonyms":"WARFARIN SODIUM"},{"molecule_synonym":"Warfarin sodium salt","syn_type":"MERCK_INDEX","synonyms":"WARFARIN SODIUM SALT"},{"molecule_synonym":"Warfarinum natricum","syn_type":"OTHER","synonyms":"WARFARINUM NATRICUM"},{"molecule_synonym":"Zoocoumarin sodium salt","syn_type":"OTHER","synonyms":"ZOOCOUMARIN SODIUM SALT"}],"pref_name":"WARFARIN SODIUM"}}]}
+      }
+    }
+  ]
+}

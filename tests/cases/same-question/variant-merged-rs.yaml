@@ -1,0 +1,85 @@
+{
+  "feature": "variant-identity",
+  "story": "An rsID dbSNP merged into another answers for the current rsID and says what it merged into: rs4134713 into rs1801133 (MTHFR), rs8175347 into rs3064744 (UGT1A1*28), rs1801711 into rs6025 (factor V) and rs199826652 into rs113993960 (CFTR).",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/same_question_sweep.py --record tests/probes/1417-cases.json (pm job j59142). Before the fix, the sweep in pm job j59112 got absent for rs8175347 and failed for rs4134713, rs1801711 and rs199826652.",
+  "replay": "same-question/variant-merged-rs",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs4134713"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/input": "rs4134713",
+        "/result/resolution": "candidates",
+        "/result/candidates/*/record/id": [
+          "chr1:g.11796321G>C",
+          "chr1:g.11796321G>A"
+        ],
+        "/sources/0/source": "dbsnp",
+        "/sources/0/notices/0/message": "dbSNP merged rs4134713 into rs1801133; this answer is for rs1801133."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs8175347"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/input": "rs8175347",
+        "/result/resolution": "candidates",
+        "/result/candidates/*/record/id": [
+          "chr2:g.233760235TA[6]",
+          "chr2:g.233760235TA[11]",
+          "chr2:g.233760235TA[10]",
+          "chr2:g.233760235TA[9]",
+          "chr2:g.233760235TA[5]",
+          "chr2:g.233760235TA[8]"
+        ],
+        "/sources/0/source": "dbsnp",
+        "/sources/0/notices/0/message": "dbSNP merged rs8175347 into rs3064744; this answer is for rs3064744."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs1801711"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/query/input": "rs1801711",
+        "/result/resolution": "candidates",
+        "/result/candidates/*/record/id": [
+          "chr1:g.169549811C>A",
+          "chr1:g.169549811C>T"
+        ],
+        "/sources/0/source": "dbsnp",
+        "/sources/0/notices/0/message": "dbSNP merged rs1801711 into rs6025; this answer is for rs6025."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs199826652"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/query/input": "rs199826652",
+        "/result/resolution": "candidates",
+        "/result/candidates/*/record/id": [
+          "chr7:g.117559592_117559594dup",
+          "chr7:g.117559592_117559594del"
+        ],
+        "/sources/0/source": "dbsnp",
+        "/sources/0/notices/0/message": "dbSNP merged rs199826652 into rs113993960; this answer is for rs113993960."
+      }
+    }
+  ]
+}

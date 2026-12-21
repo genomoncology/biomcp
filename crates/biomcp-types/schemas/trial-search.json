@@ -1,0 +1,618 @@
+{
+  "$defs": {
+    "CtgovStudyType": {
+      "description": "ClinicalTrials.gov wire vocabulary.",
+      "enum": [
+        "INTERVENTIONAL",
+        "OBSERVATIONAL",
+        "EXPANDED_ACCESS"
+      ],
+      "type": "string"
+    },
+    "Curie": {
+      "description": "Checked prefix:local ontology identifier.",
+      "pattern": "^[A-Za-z0-9_.-]+:[^:/\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f][^:\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]*$",
+      "type": "string"
+    },
+    "GeneInput": {
+      "description": "An input classified before source resolution; aliases remain free text.",
+      "pattern": "^[\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*(?:HGNC:(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})|ENSG[0-9]{11}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})|(?!(?:[Hh][Gg][Nn][Cc]:|[Ee][Nn][Ss][Gg]))(?![0-9]+[\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*$)[^\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000](?:[\\s\\S]*[^\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000])?)[\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*$",
+      "type": "string"
+    },
+    "NciBiomarkerUse": {
+      "description": "NCI's native biomarker eligibility criterion, without clinical interpretation.",
+      "enum": [
+        "inclusion",
+        "exclusion"
+      ],
+      "type": "string"
+    },
+    "NcitId": {
+      "description": "A native NCI Thesaurus concept code.",
+      "pattern": "^C[0-9]+$",
+      "type": "string"
+    },
+    "NctId": {
+      "description": "Canonical ClinicalTrials.gov identifier.",
+      "pattern": "^NCT(?!00000000)[0-9]{8}$",
+      "type": "string"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "SponsorRole": {
+      "description": "Sponsor roles a sponsor name may match.",
+      "enum": [
+        "lead",
+        "any"
+      ],
+      "type": "string"
+    },
+    "SponsorType": {
+      "description": "Registry funding category facet.",
+      "enum": [
+        "nih",
+        "fed",
+        "industry",
+        "other"
+      ],
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "TrialPhaseFilter": {
+      "enum": [
+        "early-1",
+        "1",
+        "2",
+        "3",
+        "4",
+        "not-applicable",
+        "1/2",
+        "2/3",
+        "NA",
+        "0",
+        "I",
+        "I_II",
+        "II",
+        "II_III",
+        "III",
+        "IV"
+      ],
+      "type": "string",
+      "x-enum-by-field": {
+        "choices": {
+          "ctgov": [
+            "early-1",
+            "1",
+            "2",
+            "3",
+            "4",
+            "not-applicable",
+            "1/2",
+            "2/3"
+          ],
+          "nci": [
+            "NA",
+            "0",
+            "I",
+            "I_II",
+            "II",
+            "II_III",
+            "III",
+            "IV"
+          ]
+        },
+        "default": "ctgov",
+        "field": "source"
+      }
+    },
+    "TrialSex": {
+      "description": "Sex eligibility category supplied by the trial registry.",
+      "enum": [
+        "ALL",
+        "FEMALE",
+        "MALE"
+      ],
+      "type": "string"
+    },
+    "TrialSource": {
+      "description": "Independent trial providers; results are never folded or used as fallbacks.",
+      "enum": [
+        "ctgov",
+        "nci"
+      ],
+      "type": "string"
+    },
+    "TrialStatusFilter": {
+      "enum": [
+        "ACTIVE_NOT_RECRUITING",
+        "COMPLETED",
+        "ENROLLING_BY_INVITATION",
+        "NOT_YET_RECRUITING",
+        "RECRUITING",
+        "SUSPENDED",
+        "TERMINATED",
+        "WITHDRAWN",
+        "AVAILABLE",
+        "NO_LONGER_AVAILABLE",
+        "TEMPORARILY_NOT_AVAILABLE",
+        "APPROVED_FOR_MARKETING",
+        "WITHHELD",
+        "UNKNOWN",
+        "Active",
+        "Administratively Complete",
+        "Approved",
+        "Closed to Accrual",
+        "Closed to Accrual and Intervention",
+        "Complete",
+        "INACTIVE",
+        "Enrolling by Invitation",
+        "Temporarily Closed to Accrual",
+        "Temporarily Closed to Accrual and Intervention",
+        "Withdrawn"
+      ],
+      "type": "string",
+      "x-enum-by-field": {
+        "choices": {
+          "ctgov": [
+            "ACTIVE_NOT_RECRUITING",
+            "COMPLETED",
+            "ENROLLING_BY_INVITATION",
+            "NOT_YET_RECRUITING",
+            "RECRUITING",
+            "SUSPENDED",
+            "TERMINATED",
+            "WITHDRAWN",
+            "AVAILABLE",
+            "NO_LONGER_AVAILABLE",
+            "TEMPORARILY_NOT_AVAILABLE",
+            "APPROVED_FOR_MARKETING",
+            "WITHHELD",
+            "UNKNOWN"
+          ],
+          "nci": [
+            "Active",
+            "Administratively Complete",
+            "Approved",
+            "Closed to Accrual",
+            "Closed to Accrual and Intervention",
+            "Complete",
+            "INACTIVE",
+            "Enrolling by Invitation",
+            "Temporarily Closed to Accrual",
+            "Temporarily Closed to Accrual and Intervention",
+            "Withdrawn"
+          ]
+        },
+        "default": "ctgov",
+        "field": "source"
+      }
+    }
+  },
+  "$id": "biomcp.trial-search/6",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Search ClinicalTrials.gov or keyed NCI with native counts. NCI --facility matches exact organization names; a listed site is not necessarily enrolling.",
+  "properties": {
+    "acronym": {
+      "$ref": "#/$defs/Text",
+      "description": "Acronym.\nClinicalTrials.gov only: search the registry acronym field."
+    },
+    "age": {
+      "description": "Age in years.\nClinicalTrials.gov only; unstated source bounds count as no limit.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "arms_for": {
+      "$ref": "#/$defs/Text",
+      "description": "Arms.\nClinicalTrials.gov only. Exact intervention name or alias, ignoring case."
+    },
+    "biomarker_code": {
+      "$ref": "#/$defs/NcitId",
+      "description": "NCIt code.\nNCI only: exact biomarker in trial criteria such as C96022 (CD274 Gene, PD-L1). Does not establish positivity or eligibility."
+    },
+    "biomarker_use": {
+      "$ref": "#/$defs/NciBiomarkerUse",
+      "description": "NCI criterion; help search trial\nNCI criterion.\nFilter by NCI's native inclusion or exclusion criterion. Check each result's biomarker entry and reported problems."
+    },
+    "condition": {
+      "description": "Disease; NCI needs NCIt.\nConditions joined with OR. NCI needs NCIt codes such as C3224 (melanoma); use --condition-id for MONDO or DOID identifiers.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "maxItems": 5,
+      "type": "array"
+    },
+    "condition_id": {
+      "$ref": "#/$defs/Curie",
+      "description": "Condition ID.\nMyDisease resolves exact MONDO or DOID CURIEs. NCI also takes codes such as NCIT:C3224 (melanoma)."
+    },
+    "count_only": {
+      "description": "Total.\nSource total only; no returned study rows.",
+      "type": "boolean"
+    },
+    "country": {
+      "description": "Country label; help search trial\nCountry label.\nExact ClinicalTrials.gov country label; repeat for OR. Trials must list a site in a named country. NCI uses its native country filter.",
+      "items": {
+        "enum": [
+          "Afghanistan",
+          "Aland Islands",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+          "Angola",
+          "Anguilla",
+          "Antarctica",
+          "Antigua and Barbuda",
+          "Argentina",
+          "Armenia",
+          "Aruba",
+          "Australia",
+          "Austria",
+          "Azerbaijan",
+          "Bahrain",
+          "Bangladesh",
+          "Barbados",
+          "Belarus",
+          "Belgium",
+          "Belize",
+          "Benin",
+          "Bermuda",
+          "Bhutan",
+          "Bolivia",
+          "Bonaire, Saint Eustatius and Saba ",
+          "Bosnia and Herzegovina",
+          "Botswana",
+          "Brazil",
+          "Brunei",
+          "Bulgaria",
+          "Burkina Faso",
+          "Burma",
+          "Burundi",
+          "Cabo Verde",
+          "Cambodia",
+          "Cameroon",
+          "Canada",
+          "Cayman Islands",
+          "Central African Republic",
+          "Chad",
+          "Chile",
+          "China",
+          "Christmas Island",
+          "Colombia",
+          "Comoros",
+          "Costa Rica",
+          "Croatia",
+          "Cuba",
+          "Curacao",
+          "Cyprus",
+          "Czechia",
+          "Côte d’Ivoire",
+          "Democratic Republic of the Congo",
+          "Denmark",
+          "Djibouti",
+          "Dominica",
+          "Dominican Republic",
+          "Ecuador",
+          "Egypt",
+          "El Salvador",
+          "Equatorial Guinea",
+          "Eritrea",
+          "Estonia",
+          "Eswatini",
+          "Ethiopia",
+          "Faroe Islands",
+          "Federal Republic of Yugoslavia",
+          "Fiji",
+          "Finland",
+          "France",
+          "French Guiana",
+          "French Polynesia",
+          "French Southern and Antarctic Lands",
+          "Gabon",
+          "Georgia",
+          "Germany",
+          "Ghana",
+          "Gibraltar",
+          "Greece",
+          "Greenland",
+          "Grenada",
+          "Guadeloupe",
+          "Guam",
+          "Guatemala",
+          "Guinea",
+          "Guinea-Bissau",
+          "Guyana",
+          "Haiti",
+          "Holy See",
+          "Honduras",
+          "Hong Kong",
+          "Hungary",
+          "Iceland",
+          "India",
+          "Indonesia",
+          "Iran",
+          "Iraq",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Jamaica",
+          "Japan",
+          "Jersey",
+          "Jordan",
+          "Kazakhstan",
+          "Kenya",
+          "Kiribati",
+          "Kosovo",
+          "Kuwait",
+          "Kyrgyzstan",
+          "Laos",
+          "Latvia",
+          "Lebanon",
+          "Lesotho",
+          "Liberia",
+          "Libya",
+          "Liechtenstein",
+          "Lithuania",
+          "Luxembourg",
+          "Macau",
+          "Madagascar",
+          "Malawi",
+          "Malaysia",
+          "Maldives",
+          "Mali",
+          "Malta",
+          "Martinique",
+          "Mauritania",
+          "Mauritius",
+          "Mayotte",
+          "Mexico",
+          "Micronesia",
+          "Moldova",
+          "Monaco",
+          "Mongolia",
+          "Montenegro",
+          "Montserrat",
+          "Morocco",
+          "Mozambique",
+          "Namibia",
+          "Nepal",
+          "Netherlands",
+          "Netherlands Antilles",
+          "New Caledonia",
+          "New Zealand",
+          "Nicaragua",
+          "Niger",
+          "Nigeria",
+          "Niue",
+          "North Korea",
+          "North Macedonia",
+          "Northern Mariana Islands",
+          "Norway",
+          "Oman",
+          "Pakistan",
+          "Palestinian Territories",
+          "Panama",
+          "Papua New Guinea",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Poland",
+          "Portugal",
+          "Puerto Rico",
+          "Qatar",
+          "Republic of the Congo",
+          "Reunion",
+          "Romania",
+          "Russia",
+          "Rwanda",
+          "Saint Kitts and Nevis",
+          "Saint Lucia",
+          "Saint Martin",
+          "Saint Vincent and the Grenadines",
+          "Samoa",
+          "San Marino",
+          "Saudi Arabia",
+          "Senegal",
+          "Serbia",
+          "Serbia and Montenegro",
+          "Seychelles",
+          "Sierra Leone",
+          "Singapore",
+          "Slovakia",
+          "Slovenia",
+          "Solomon Islands",
+          "Somalia",
+          "South Africa",
+          "South Korea",
+          "South Sudan",
+          "Spain",
+          "Sri Lanka",
+          "Sudan",
+          "Suriname",
+          "Sweden",
+          "Switzerland",
+          "Syria",
+          "Taiwan",
+          "Tajikistan",
+          "Tanzania",
+          "Thailand",
+          "The Bahamas",
+          "The Gambia",
+          "Timor-Leste",
+          "Togo",
+          "Trinidad and Tobago",
+          "Tunisia",
+          "Turkey (Türkiye)",
+          "Turkmenistan",
+          "Uganda",
+          "Ukraine",
+          "United Arab Emirates",
+          "United Kingdom",
+          "United States",
+          "United States Minor Outlying Islands",
+          "Uruguay",
+          "Uzbekistan",
+          "Vanuatu",
+          "Venezuela",
+          "Vietnam",
+          "Virgin Islands",
+          "Yemen",
+          "Zambia",
+          "Zimbabwe"
+        ],
+        "type": "string"
+      },
+      "maxItems": 5,
+      "type": "array"
+    },
+    "criteria": {
+      "$ref": "#/$defs/Text",
+      "description": "Criteria text.\nClinicalTrials.gov only: search registry eligibility text with other variant spellings; no eligibility judgment."
+    },
+    "distance": {
+      "$ref": "#/$defs/Text",
+      "description": "Radius.\nClinicalTrials.gov only: supply units (mi or km)."
+    },
+    "exact_condition": {
+      "description": "Exact condition.\nRegistry match is case-sensitive; BioMCP also searches other letter cases and names them. Support is partial.",
+      "type": "boolean"
+    },
+    "exact_term": {
+      "description": "Exact terms.\nSearch typed drug names and variant text as written, without other names or spellings.",
+      "type": "boolean"
+    },
+    "facility": {
+      "$ref": "#/$defs/Text",
+      "description": "Facility.\nFacility phrase; ClinicalTrials.gov broadens after zero exact matches. NCI matches exact names. Cannot combine with radius."
+    },
+    "gene": {
+      "$ref": "#/$defs/GeneInput",
+      "description": "Gene symbol/ID.\nClinicalTrials.gov only: resolve one checked gene for registry text discovery; no eligibility judgment."
+    },
+    "has_results": {
+      "description": "Posted results.\nClinicalTrials.gov only: require posted source results. Each row carries has_results.",
+      "type": "boolean"
+    },
+    "id": {
+      "$ref": "#/$defs/NctId",
+      "description": "NCT ID.\nClinicalTrials.gov only: exact ID, combined with other filters."
+    },
+    "intervention": {
+      "description": "Intervention.\nClinicalTrials.gov only: repeat to join alternatives with OR.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "maxItems": 5,
+      "type": "array"
+    },
+    "keyword": {
+      "description": "Text; OR.\nRepeat for ClinicalTrials.gov general text alternatives joined with OR; different filters combine with AND. NCI accepts one keyword.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "maxItems": 5,
+      "type": "array"
+    },
+    "lat": {
+      "$ref": "#/$defs/Text",
+      "description": "Latitude.\nClinicalTrials.gov only: radius center latitude in degrees."
+    },
+    "limit": {
+      "default": 10,
+      "description": "Page size.\nHeaders per page; NCI applies its own lower publisher limit.",
+      "format": "uint32",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "lon": {
+      "$ref": "#/$defs/Text",
+      "description": "Longitude.\nClinicalTrials.gov only: radius center longitude in degrees."
+    },
+    "next_page": {
+      "$ref": "#/$defs/Text",
+      "description": "Page token.\nClinicalTrials.gov: follow the returned token, selectors and offset unchanged; unbound tokens need a fresh first page."
+    },
+    "official_title": {
+      "$ref": "#/$defs/Text",
+      "description": "Official title text.\nClinicalTrials.gov only: search the registry official title field."
+    },
+    "offset": {
+      "default": 0,
+      "description": "Rows to skip.\nZero-based first row. ClinicalTrials.gov reaches at most 5000 by offset, reading the live registry each time; --next-page goes deeper and keeps pages consistent.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "phase": {
+      "$ref": "#/$defs/TrialPhaseFilter",
+      "description": "Native phase; help search trial\nNative phase.\nClinicalTrials.gov: 1–4, early-1, not-applicable, 1/2, 2/3 or PHASE3-style labels. 1–3 include combined phases. NCI: NA, 0, I, I_II, II, II_III, III, IV."
+    },
+    "query": {
+      "$ref": "#/$defs/Text",
+      "description": "Trial text.\nClinicalTrials.gov general text. Total counts its matches. Use --acronym or --official-title to search those fields.",
+      "x-positional": 0
+    },
+    "sex": {
+      "$ref": "#/$defs/TrialSex",
+      "description": "Sex; help search trial\nSex.\nClinicalTrials.gov only: registry sex facet."
+    },
+    "site_count": {
+      "description": "Site count.\nClinicalTrials.gov only: instead of rows, the --limit facilities in the most matched trials, read over every page; names counted as registered, never merged.",
+      "type": "boolean"
+    },
+    "source": {
+      "$ref": "#/$defs/TrialSource",
+      "description": "clinicaltrials/nci; help search trial\nclinicaltrials/nci.\nExplicit provider; defaults to ClinicalTrials.gov and never falls back."
+    },
+    "sponsor": {
+      "$ref": "#/$defs/Text",
+      "description": "Sponsor.\nClinicalTrials.gov only. Lead name by default. Zero hits broaden. Rare lead matches may suggest a spelling."
+    },
+    "sponsor_role": {
+      "$ref": "#/$defs/SponsorRole",
+      "description": "Sponsor role; help search trial\nSponsor role.\nClinicalTrials.gov only: lead (default) or any, which adds collaborators; needs --sponsor."
+    },
+    "sponsor_type": {
+      "$ref": "#/$defs/SponsorType",
+      "description": "Funding class; help search trial\nFunding class.\nClinicalTrials.gov only: registry sponsor funding category; use --sponsor for a sponsor name."
+    },
+    "status": {
+      "$ref": "#/$defs/TrialStatusFilter",
+      "description": "Native status; help search trial\nNative status.\nExact source status. NCI: Active, Administratively Complete, Approved, Closed to Accrual, Closed to Accrual and Intervention, Complete, INACTIVE, Enrolling by Invitation, Temporarily Closed to Accrual, Temporarily Closed to Accrual and Intervention, Withdrawn. ClinicalTrials.gov uses registry labels."
+    },
+    "study_type": {
+      "$ref": "#/$defs/CtgovStudyType",
+      "description": "Study type; help search trial\nStudy type.\nClinicalTrials.gov only: exact registry study type."
+    },
+    "updated_since": {
+      "$ref": "#/$defs/PartialDate",
+      "description": "First date.\nClinicalTrials.gov only: first included registry update date."
+    },
+    "updated_until": {
+      "$ref": "#/$defs/PartialDate",
+      "description": "Last date.\nClinicalTrials.gov only: last included registry update date."
+    },
+    "variant": {
+      "$ref": "#/$defs/Text",
+      "description": "Variant text.\nClinicalTrials.gov only: general text or criteria, with other spellings, and the codon with --gene; no eligibility judgment."
+    },
+    "why_stopped": {
+      "$ref": "#/$defs/Text",
+      "description": "Stop words.\nClinicalTrials.gov only: keep trials whose registry stop reason contains every word. Each row carries why_stopped."
+    }
+  },
+  "title": "TrialSearch",
+  "type": "object"
+}

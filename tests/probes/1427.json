@@ -1,0 +1,496 @@
+{
+ "study.erbb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "ERBB2",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "HER2",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "her2",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "study.kmt2d": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "KMT2D",
+    "--section-limit",
+    "2"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018",
+    "mutations",
+    "--gene",
+    "MLL2",
+    "--section-limit",
+    "2"
+   ]
+  ]
+ },
+ "pgx.search.erbb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "ERBB2",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "HER2",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "her2",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.search.kmt2d": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "KMT2D",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "MLL2",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.get.erbb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "ERBB2",
+    "--source",
+    "cpic"
+   ],
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "HER2",
+    "--source",
+    "cpic"
+   ],
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "her2",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.get.kmt2d": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "KMT2D",
+    "--source",
+    "cpic"
+   ],
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "MLL2",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.annotations.erbb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "ERBB2",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "HER2",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "her2",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "pgx.annotations.kmt2d": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "KMT2D",
+    "--source",
+    "clinpgx"
+   ],
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "MLL2",
+    "--source",
+    "clinpgx"
+   ]
+  ]
+ },
+ "protein.search.erbb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "ERBB2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "HER2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "her2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "protein.search.kmt2d": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "protein",
+    "--gene",
+    "KMT2D",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "protein",
+    "--gene",
+    "MLL2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.search.erbb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "ERBB2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "HER2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "her2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pathway.search.kmt2d": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "KMT2D",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "pathway",
+    "--gene",
+    "MLL2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "diagnostic.gtr.erbb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "diagnostic",
+    "--source",
+    "gtr",
+    "--gene",
+    "ERBB2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "diagnostic",
+    "--source",
+    "gtr",
+    "--gene",
+    "HER2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "diagnostic",
+    "--source",
+    "gtr",
+    "--gene",
+    "her2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "diagnostic.gtr.kmt2d": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "diagnostic",
+    "--source",
+    "gtr",
+    "--gene",
+    "KMT2D",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "diagnostic",
+    "--source",
+    "gtr",
+    "--gene",
+    "MLL2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.search.erbb2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "ERBB2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "HER2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "her2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "cell.search.kmt2d": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "KMT2D",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "cell-line",
+    "--gene",
+    "MLL2",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "pgx.search.dpyd": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "DPYD",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "dpyd",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "DHP",
+    "--source",
+    "cpic"
+   ],
+   [
+    "search",
+    "pgx",
+    "--gene",
+    "DHPDHASE",
+    "--source",
+    "cpic"
+   ]
+  ]
+ },
+ "pgx.get.cyp2d6": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "CYP2D6",
+    "--source",
+    "cpic"
+   ],
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "cyp2d6",
+    "--source",
+    "cpic"
+   ],
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "CYP2DL1",
+    "--source",
+    "cpic"
+   ],
+   [
+    "get",
+    "pgx",
+    "--gene",
+    "P450-DB1",
+    "--source",
+    "cpic"
+   ]
+  ]
+ }
+}

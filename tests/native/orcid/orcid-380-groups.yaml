@@ -1,0 +1,261 @@
+{
+  "feature": "author-orcid",
+  "story": "Retained exact public ORCID names and grouped works",
+  "live_check": "Live ORCID check (0973): only a real record returns public works, so it names one; ORCID is noncommercial, and no reply is kept in Git.",
+  "harvest": "sdlc/planning/slices/author.md",
+  "steps": [
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 648,
+      "run": [
+        "get",
+        "author",
+        "orcid:0000-0002-4299-3018"
+      ],
+      "mcp": [
+        "get",
+        "author",
+        "orcid:0000-0002-4299-3018"
+      ]
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 5021,
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0002-4299-3018"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "orcid:0000-0002-4299-3018"
+      ]
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 2289,
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0002-4299-3018",
+        "--limit",
+        "1",
+        "--offset",
+        "8"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "orcid:0000-0002-4299-3018",
+        "--limit",
+        "1",
+        "--offset",
+        "8"
+      ]
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 21773,
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0002-4299-3018",
+        "--limit",
+        "25"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "orcid:0000-0002-4299-3018",
+        "--limit",
+        "25"
+      ]
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 21516,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 27105,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 24936,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 21280,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 20783,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 22023,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 27897,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 28691,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 29112,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 29124,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 26276,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 31079,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 35759,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 36162,
+      "follow": "page",
+      "offline": true
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 7939,
+      "follow": "page",
+      "offline": true
+    }
+  ]
+}

@@ -2,27 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.genomoncology/biomcp",
   "title": "BioMCP",
-  "description": "Read-only biomedical search via the biomcp-cli PyPI package.",
-  "version": "0.9.4",
+  "description": "Search biomedical source records for research. Stdio supports dataset sync and file saves.",
   "websiteUrl": "https://biomcp.org",
-  "repository": {
-    "url": "https://github.com/genomoncology/biomcp",
-    "source": "github"
-  },
-  "packages": [
-    {
-      "registryType": "pypi",
-      "identifier": "biomcp-cli",
-      "version": "0.9.4",
-      "transport": {
-        "type": "stdio"
-      },
-      "packageArguments": [
-        {
-          "type": "positional",
-          "value": "serve"
-        }
-      ]
-    }
-  ]
+  "repository": {"url": "https://github.com/genomoncology/biomcp", "source": "github"},
+  "packages": [{"registryType": "pypi", "identifier": "biomcp-cli", "runtimeHint": "uvx", "transport": {"type": "stdio"}, "packageArguments": [{"type": "positional", "value": "serve"}]}]
 }

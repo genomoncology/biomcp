@@ -1,0 +1,30 @@
+{
+  "feature": "variant-recurrence",
+  "live_check": "synthetic",
+  "story": "Explicit cohort recurrence respects source policy before identity or gene resolution",
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "recurrence",
+        "CA123643",
+        "--source",
+        "cbioportal",
+        "--gene",
+        "BRAF",
+        "--study",
+        "msk_impact_2017",
+        "--sample-set",
+        "msk_impact_2017_all",
+        "--disable-sources",
+        "cbioportal"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.arguments"
+      }
+    }
+  ]
+}

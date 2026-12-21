@@ -1,0 +1,16 @@
+feature: study-files
+story: The GitHub Contents API can report a missing DataHub directory or a missing endpoint, both with HTTP 404. A missing directory is absent only while the repository root lists the studies folder.
+replay: study/files-404
+steps:
+  - run: [get, study, missing_datahub_study, files]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/source: cbioportal
+  - run: [get, study, missing_datahub_endpoint, files]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/0/source: cbioportal
+      /sources/0/state: failed
+      /sources/0/reason: bad-reply

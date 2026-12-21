@@ -1,0 +1,1425 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22dabigatran%20etexilate%22%20OR%20openfda.generic_name%3A%22dabigatran%20etexilate%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796746885,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 631,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 22
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20261106",
+              "id": "5bd94776-2a0b-4c30-86f6-84023518fb84",
+              "openfda": {
+                "application_number": [
+                  "ANDA207961"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-8183"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037179"
+                ],
+                "spl_id": [
+                  "5bd94776-2a0b-4c30-86f6-84023518fb84"
+                ],
+                "spl_set_id": [
+                  "e7eff2fc-3fac-4ad5-985b-2b8cc28eb84a"
+                ],
+                "package_ndc": [
+                  "50090-8183-0"
+                ],
+                "original_packager_product_ndc": [
+                  "31722-621"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "e7eff2fc-3fac-4ad5-985b-2b8cc28eb84a",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate HYDROXYPROPYL CELLULOSE (1600000 WAMW) HYPROMELLOSE 2910 (5 MPA.S) SUCROSE STARCH, CORN TALC TARTARIC ACID FERRIC OXIDE RED FERRIC OXIDE YELLOW TITANIUM DIOXIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA HYPROMELLOSE, UNSPECIFIED DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE cream opaque cap and cream opaque body H;D10"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: \u2022 To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) \u2022 For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) \u2022 To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) \u2022 For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) \u2022 For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) \u2022 To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules is indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration ( 2.3 )]. 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules is indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration ( 2.3 )]."
+              ]
+            },
+            {
+              "effective_time": "20261102",
+              "id": "5f52de6a-eae0-0eac-e063-6394a90a90ac",
+              "openfda": {
+                "application_number": [
+                  "ANDA213879"
+                ],
+                "brand_name": [
+                  "DABIGATRAN"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "AvPAK"
+                ],
+                "product_ndc": [
+                  "50268-200"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045"
+                ],
+                "spl_id": [
+                  "5f52de6a-eae0-0eac-e063-6394a90a90ac"
+                ],
+                "spl_set_id": [
+                  "39ac558a-b375-f3c1-e063-6394a90aa901"
+                ],
+                "package_ndc": [
+                  "50268-200-11",
+                  "50268-200-16"
+                ],
+                "original_packager_product_ndc": [
+                  "72205-204"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "39ac558a-b375-f3c1-e063-6394a90aa901",
+              "spl_product_data_elements": [
+                "DABIGATRAN DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC MD;150"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5-10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5-10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. Pediatric use information is approved for Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s Pradaxa (dabigatran etexilate) capsules. However, due to Boehringer Ingelheim Pharmaceuticals, Inc.'s marketing exclusivity rights, this drug product is not labeled with that information."
+              ]
+            },
+            {
+              "effective_time": "20261029",
+              "id": "3c5dd539-fa6a-4f6a-abc5-d951b16a2da3",
+              "openfda": {
+                "application_number": [
+                  "ANDA213879"
+                ],
+                "brand_name": [
+                  "DABIGATRAN"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7530"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045"
+                ],
+                "spl_id": [
+                  "3c5dd539-fa6a-4f6a-abc5-d951b16a2da3"
+                ],
+                "spl_set_id": [
+                  "e4e3b992-621a-43a5-be59-eeb5083fd2b4"
+                ],
+                "package_ndc": [
+                  "50090-7530-0"
+                ],
+                "original_packager_product_ndc": [
+                  "72205-204"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "e4e3b992-621a-43a5-be59-eeb5083fd2b4",
+              "spl_product_data_elements": [
+                "DABIGATRAN DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC MD;150"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5-10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5-10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism, in adult patients who have undergone hip replacement surgery. Pediatric use information is approved for Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s Pradaxa (dabigatran etexilate) capsules. However, due to Boehringer Ingelheim Pharmaceuticals, Inc.'s marketing exclusivity rights, this drug product is not labeled with that information."
+              ]
+            },
+            {
+              "effective_time": "20261019",
+              "id": "e9879c3a-e08b-4d06-881c-380ca389cffa",
+              "openfda": {
+                "application_number": [
+                  "ANDA207961"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-8158"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045"
+                ],
+                "spl_id": [
+                  "e9879c3a-e08b-4d06-881c-380ca389cffa"
+                ],
+                "spl_set_id": [
+                  "c0379093-3e19-45ae-a616-0f24a1d255f4"
+                ],
+                "package_ndc": [
+                  "50090-8158-0"
+                ],
+                "original_packager_product_ndc": [
+                  "31722-622"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "c0379093-3e19-45ae-a616-0f24a1d255f4",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate HYDROXYPROPYL CELLULOSE (1600000 WAMW) HYPROMELLOSE 2910 (5 MPA.S) SUCROSE STARCH, CORN TALC TARTARIC ACID FERRIC OXIDE RED FERRIC OXIDE YELLOW TITANIUM DIOXIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA HYPROMELLOSE, UNSPECIFIED DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE cream opaque cap and cream opaque body H;D11"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: \u2022 To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) \u2022 For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) \u2022 To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) \u2022 For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) \u2022 For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) \u2022 To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules is indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration ( 2.3 )]. 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules is indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration ( 2.3 )]."
+              ]
+            },
+            {
+              "effective_time": "20260803",
+              "id": "d2fd635f-6c0f-4509-8c91-348c1b73ca45",
+              "openfda": {
+                "application_number": [
+                  "ANDA208040"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Ascend Laboratories, LLC"
+                ],
+                "product_ndc": [
+                  "67877-474",
+                  "67877-475",
+                  "67877-624"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179",
+                  "1723476"
+                ],
+                "spl_id": [
+                  "d2fd635f-6c0f-4509-8c91-348c1b73ca45"
+                ],
+                "spl_set_id": [
+                  "3a8ec82a-c367-40dc-9302-e1896fcb05ea"
+                ],
+                "package_ndc": [
+                  "67877-475-60",
+                  "67877-474-60",
+                  "67877-624-60",
+                  "67877-624-31"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0367877624600",
+                  "0367877474601",
+                  "0367877475608"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MICROCRYSTALLINE CELLULOSE BUTYLATED HYDROXYTOLUENE HYDROXYPROPYL CELLULOSE (90000 WAMW) CITRIC ACID MONOHYDRATE POVIDONE K25 TALC TARTARIC ACID HYPROMELLOSE PHTHALATE (24% PHTHALATE, 55 CST) POLYETHYLENE GLYCOL 600 HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE POLYVINYL ALCOHOL, UNSPECIFIED METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER SODIUM BICARBONATE FD&C RED NO. 40 FD&C BLUE NO. 1 SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE HYPROMELLOSE, UNSPECIFIED AMMONIA FD&C YELLOW NO. 6 Light navy blue opaque Light cream opaque DAB;150 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MICROCRYSTALLINE CELLULOSE BUTYLATED HYDROXYTOLUENE HYDROXYPROPYL CELLULOSE (90000 WAMW) CITRIC ACID MONOHYDRATE POVIDONE K25 TALC TARTARIC ACID HYPROMELLOSE PHTHALATE (24% PHTHALATE, 55 CST) POLYETHYLENE GLYCOL 600 HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE POLYVINYL ALCOHOL, UNSPECIFIED METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER SODIUM BICARBONATE SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE HYPROMELLOSE, UNSPECIFIED AMMONIA FD&C YELLOW NO. 6 Light cream opaque DAB;75 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MICROCRYSTALLINE CELLULOSE BUTYLATED HYDROXYTOLUENE HYDROXYPROPYL CELLULOSE (90000 WAMW) CITRIC ACID MONOHYDRATE POVIDONE K25 TALC TARTARIC ACID HYPROMELLOSE PHTHALATE (24% PHTHALATE, 55 CST) POLYETHYLENE GLYCOL 600 HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE POLYVINYL ALCOHOL, UNSPECIFIED METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER SODIUM BICARBONATE SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE HYPROMELLOSE, UNSPECIFIED FD&C BLUE NO. 1 FD&C RED NO. 40 AMMONIA Light blue opaque Dab;110"
+              ],
+              "version": "27",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran Etexilate Capsules is a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran Etexilate Capsules is indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran Etexilate Capsules is indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran Etexilate Capsules is indicated for the treatment of venous thromboembolic events (VET) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration (2.3)]. 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration (2.3)]."
+              ]
+            },
+            {
+              "effective_time": "20260715",
+              "id": "56a62694-97c0-fc7d-e063-6294a90ad22d",
+              "openfda": {
+                "application_number": [
+                  "ANDA213879"
+                ],
+                "brand_name": [
+                  "DABIGATRAN"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "American Health Packaging"
+                ],
+                "product_ndc": [
+                  "60687-963",
+                  "60687-974"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179"
+                ],
+                "spl_id": [
+                  "56a62694-97c0-fc7d-e063-6294a90ad22d"
+                ],
+                "spl_set_id": [
+                  "f7ea7e2c-ca54-4ecc-9fc7-bd3571b0ebc2"
+                ],
+                "package_ndc": [
+                  "60687-974-33",
+                  "60687-974-32",
+                  "60687-963-11",
+                  "60687-963-21"
+                ],
+                "original_packager_product_ndc": [
+                  "72205-204",
+                  "72205-202"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "f7ea7e2c-ca54-4ecc-9fc7-bd3571b0ebc2",
+              "spl_product_data_elements": [
+                "DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MD;150 DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MD;75"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation (1.1) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5-10 days (1.2) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated (1.3) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery (1.4) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5-10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism, in adult patients who have undergone hip replacement surgery. Pediatric use information is approved for Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s Pradaxa (dabigatran etexilate) capsules. However, due to Boehringer Ingelheim Pharmaceuticals, Inc.'s marketing exclusivity rights, this drug product is not labeled with that information."
+              ]
+            },
+            {
+              "effective_time": "20260713",
+              "id": "a6e65f41-054f-4c6a-dc8d-ec2fd71a6c79",
+              "openfda": {
+                "application_number": [
+                  "ANDA208070"
+                ],
+                "brand_name": [
+                  "dabigatran etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Apotex Corp."
+                ],
+                "product_ndc": [
+                  "60505-4347",
+                  "60505-4349",
+                  "60505-4348"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179",
+                  "1723476"
+                ],
+                "spl_id": [
+                  "a6e65f41-054f-4c6a-dc8d-ec2fd71a6c79"
+                ],
+                "spl_set_id": [
+                  "dd47a015-ff90-d7a7-8dcb-4e6e31a68071"
+                ],
+                "package_ndc": [
+                  "60505-4347-6",
+                  "60505-4347-2",
+                  "60505-4349-6",
+                  "60505-4349-2",
+                  "60505-4348-6",
+                  "60505-4348-2"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0360505434763",
+                  "0360505434862",
+                  "0360505434961"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "dd47a015-ff90-d7a7-8dcb-4e6e31a68071",
+              "spl_product_data_elements": [
+                "dabigatran etexilate dabigatran etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE Fumaric Acid Magnesium Stearate Mannitol Ferric Oxide Red Ferric Oxide Yellow Fd&C Blue No. 1 Titanium Dioxide Shellac Potassium Hydroxide HYPROMELLOSE, UNSPECIFIED Ferrosoferric Oxide SILICON DIOXIDE Croscarmellose Sodium AMMONIA Propylene Glycol APO;D75 dabigatran etexilate dabigatran etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE Potassium Hydroxide Fd&C Blue No. 1 Mannitol Magnesium Stearate Fumaric Acid Ferric Oxide Red Ferric Oxide Yellow Titanium Dioxide Shellac HYPROMELLOSE, UNSPECIFIED Ferrosoferric Oxide SILICON DIOXIDE Croscarmellose Sodium AMMONIA Propylene Glycol APO;D110 dabigatran etexilate dabigatran etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE Ferric Oxide Red Mannitol Fumaric Acid Potassium Hydroxide Magnesium Stearate Ferric Oxide Yellow Shellac Fd&C Blue No. 1 Titanium Dioxide HYPROMELLOSE, UNSPECIFIED Ferrosoferric Oxide SILICON DIOXIDE Croscarmellose Sodium AMMONIA Propylene Glycol APO;D150 75mg-60-carton-label.jpg 110mg-60-carton-label.jpg 150mg-60-carton-label.jpg"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration ( 2.3 )]. 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration ( 2.3 )]."
+              ]
+            },
+            {
+              "effective_time": "20260206",
+              "id": "50fb8204-a087-4f97-ab57-85773b8c0065",
+              "openfda": {
+                "application_number": [
+                  "ANDA213879"
+                ],
+                "brand_name": [
+                  "DABIGATRAN"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Novadoz Pharmaceuticals LLC"
+                ],
+                "product_ndc": [
+                  "72205-202",
+                  "72205-204",
+                  "72205-203"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179",
+                  "1723476"
+                ],
+                "spl_id": [
+                  "50fb8204-a087-4f97-ab57-85773b8c0065"
+                ],
+                "spl_set_id": [
+                  "6f79088b-b353-485a-9df4-6f5088f5bd0f"
+                ],
+                "package_ndc": [
+                  "72205-202-60",
+                  "72205-202-34",
+                  "72205-204-60",
+                  "72205-204-34",
+                  "72205-203-60",
+                  "72205-203-34"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0372205203600",
+                  "0372205204607"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "6f79088b-b353-485a-9df4-6f5088f5bd0f",
+              "spl_product_data_elements": [
+                "DABIGATRAN DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC MD;75 DABIGATRAN DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC MD;150 DABIGATRAN DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC MD;110"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5-10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5-10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism, in adult patients who have undergone hip replacement surgery. Pediatric use information is approved for Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s Pradaxa (dabigatran etexilate) capsules. However, due to Boehringer Ingelheim Pharmaceuticals, Inc.'s marketing exclusivity rights, this drug product is not labeled with that information."
+              ]
+            },
+            {
+              "effective_time": "20260113",
+              "id": "484c020e-2b6b-98c8-e063-6294a90a1a73",
+              "openfda": {
+                "application_number": [
+                  "ANDA213879"
+                ],
+                "brand_name": [
+                  "DABIGATRAN"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "AvKARE"
+                ],
+                "product_ndc": [
+                  "42291-033",
+                  "42291-034"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179"
+                ],
+                "spl_id": [
+                  "484c020e-2b6b-98c8-e063-6294a90a1a73"
+                ],
+                "spl_set_id": [
+                  "27e95caf-7938-ef8e-e063-6394a90a6a1a"
+                ],
+                "package_ndc": [
+                  "42291-034-60",
+                  "42291-033-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "27e95caf-7938-ef8e-e063-6394a90a6a1a",
+              "spl_product_data_elements": [
+                "DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MD;150 DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MD;75"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5-10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5-10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. Pediatric use information is approved for Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s Pradaxa (dabigatran etexilate) capsules. However, due to Boehringer Ingelheim Pharmaceuticals, Inc.'s marketing exclusivity rights, this drug product is not labeled with that information."
+              ]
+            },
+            {
+              "effective_time": "20251203",
+              "id": "450cc975-a89f-2a41-e063-6394a90aefcf",
+              "openfda": {
+                "application_number": [
+                  "ANDA207961"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "NorthStar RxLLC"
+                ],
+                "product_ndc": [
+                  "72603-239"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045"
+                ],
+                "spl_id": [
+                  "450cc975-a89f-2a41-e063-6394a90aefcf"
+                ],
+                "spl_set_id": [
+                  "d5937f27-88c7-4c4a-801e-4c8945008982"
+                ],
+                "package_ndc": [
+                  "72603-239-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0372603239010"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "d5937f27-88c7-4c4a-801e-4c8945008982",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE HYDROXYPROPYL CELLULOSE HYPROMELLOSE 2910 (5 MPA.S) SUCROSE STARCH, CORN TALC TARTARIC ACID FERRIC OXIDE RED FERRIC OXIDE YELLOW TITANIUM DIOXIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA HYPROMELLOSE, UNSPECIFIED cream opaque cap and cream opaque body H;D11"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: \u2022 To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) \u2022 For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) \u2022 To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) \u2022 For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) \u2022 For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) \u2022 To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules is indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration ( 2.3 )]. 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules is indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration ( 2.3 )]."
+              ]
+            },
+            {
+              "effective_time": "20251120",
+              "id": "4f8d4596-bc1a-48a1-8f6a-caf816a2037f",
+              "openfda": {
+                "application_number": [
+                  "ANDA215233"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Alembic Pharmaceuticals Limited"
+                ],
+                "product_ndc": [
+                  "46708-634",
+                  "46708-635",
+                  "46708-636"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179",
+                  "1723476"
+                ],
+                "spl_id": [
+                  "4f8d4596-bc1a-48a1-8f6a-caf816a2037f"
+                ],
+                "spl_set_id": [
+                  "13649035-a498-4e31-a7ea-8b18cedceca7"
+                ],
+                "package_ndc": [
+                  "46708-634-60",
+                  "46708-634-06",
+                  "46708-635-60",
+                  "46708-635-06",
+                  "46708-636-60",
+                  "46708-636-06",
+                  "46708-636-45"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0346708634605",
+                  "0346708636609"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "13649035-a498-4e31-a7ea-8b18cedceca7",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE TARTARIC ACID HYPROMELLOSE PHTHALATE (31% PHTHALATE, 40 CST) TALC HYDROXYPROPYL CELLULOSE, UNSPECIFIED TITANIUM DIOXIDE CARRAGEENAN HYPROMELLOSE, UNSPECIFIED SHELLAC FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE POTASSIUM CHLORIDE White opaque A;329 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE TARTARIC ACID HYPROMELLOSE PHTHALATE (31% PHTHALATE, 40 CST) TALC HYDROXYPROPYL CELLULOSE, UNSPECIFIED TITANIUM DIOXIDE CARRAGEENAN HYPROMELLOSE, UNSPECIFIED SHELLAC FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE FD&C BLUE NO. 2 POTASSIUM CHLORIDE Light blue opaque A;192 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE TARTARIC ACID HYPROMELLOSE PHTHALATE (31% PHTHALATE, 40 CST) TALC HYDROXYPROPYL CELLULOSE, UNSPECIFIED TITANIUM DIOXIDE CARRAGEENAN HYPROMELLOSE, UNSPECIFIED SHELLAC FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE FD&C BLUE NO. 2 POTASSIUM CHLORIDE Light blue opaque White opaque A;316"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: \u2022 To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) \u2022 For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) \u2022 To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) \u2022 For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) \u2022 For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) \u2022 To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult PatientsFollowing Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration (2.3)] . 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration (2.3)] ."
+              ]
+            },
+            {
+              "effective_time": "20251031",
+              "id": "7057c0da-54c3-4021-a4de-e948a7684dc2",
+              "openfda": {
+                "application_number": [
+                  "ANDA215233"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Alembic Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "62332-634",
+                  "62332-635",
+                  "62332-636"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179",
+                  "1723476"
+                ],
+                "spl_id": [
+                  "7057c0da-54c3-4021-a4de-e948a7684dc2"
+                ],
+                "spl_set_id": [
+                  "834a3c5f-b723-4bcb-a560-dc305dd0d829"
+                ],
+                "package_ndc": [
+                  "62332-634-60",
+                  "62332-634-06",
+                  "62332-635-60",
+                  "62332-635-06",
+                  "62332-636-60",
+                  "62332-636-06",
+                  "62332-636-45"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0362332636600",
+                  "0362332634606"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "834a3c5f-b723-4bcb-a560-dc305dd0d829",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE TARTARIC ACID HYPROMELLOSE PHTHALATE (31% PHTHALATE, 40 CST) TALC HYDROXYPROPYL CELLULOSE, UNSPECIFIED TITANIUM DIOXIDE CARRAGEENAN HYPROMELLOSE, UNSPECIFIED SHELLAC FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE POTASSIUM CHLORIDE White opaque A;329 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE TARTARIC ACID HYPROMELLOSE PHTHALATE (31% PHTHALATE, 40 CST) TALC HYDROXYPROPYL CELLULOSE, UNSPECIFIED TITANIUM DIOXIDE CARRAGEENAN HYPROMELLOSE, UNSPECIFIED SHELLAC FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE FD&C BLUE NO. 2 POTASSIUM CHLORIDE Light blue opaque A;192 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE TARTARIC ACID HYPROMELLOSE PHTHALATE (31% PHTHALATE, 40 CST) TALC HYDROXYPROPYL CELLULOSE, UNSPECIFIED TITANIUM DIOXIDE CARRAGEENAN HYPROMELLOSE, UNSPECIFIED SHELLAC FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE FD&C BLUE NO. 2 POTASSIUM CHLORIDE Light blue opaque White opaque A;316"
+              ],
+              "version": "13",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: \u2022 To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) \u2022 For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) \u2022 To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) \u2022 For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) \u2022 For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) \u2022 To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult PatientsFollowing Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration (2.3)] . 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration (2.3)] ."
+              ]
+            },
+            {
+              "effective_time": "20250922",
+              "id": "c9ac120f-f8a2-4be5-9060-4f90a2e1ef10",
+              "openfda": {
+                "application_number": [
+                  "ANDA208040"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7656"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037179"
+                ],
+                "spl_id": [
+                  "c9ac120f-f8a2-4be5-9060-4f90a2e1ef10"
+                ],
+                "spl_set_id": [
+                  "b31d27e9-5502-43c5-83fa-89608c014b7a"
+                ],
+                "package_ndc": [
+                  "50090-7656-0"
+                ],
+                "original_packager_product_ndc": [
+                  "67877-474"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "b31d27e9-5502-43c5-83fa-89608c014b7a",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE CELLULOSE, MICROCRYSTALLINE BUTYLATED HYDROXYTOLUENE HYDROXYPROPYL CELLULOSE (90000 WAMW) CITRIC ACID POVIDONE K25 TALC TARTARIC ACID HYPROMELLOSE PHTHALATE (24% PHTHALATE, 55 CST) PEG-12 HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE POLYVINYL ALCOHOL METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER SODIUM BICARBONATE SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE HYDROXYPROPYL METHYLCELLULOSE AMMONIA SUNSET YELLOW Light cream opaque DAB;75"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran Etexilate Capsules is a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran Etexilate Capsules is indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran Etexilate Capsules is indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. Pediatric use information is approved for Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s Pradaxa (dabigatran etexilate) capsules. However, due to Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s marketing exclusivity rights, this drug product is not labeled with that information."
+              ]
+            },
+            {
+              "effective_time": "20250919",
+              "id": "18170616-bb47-48f0-b693-17de14a3c970",
+              "openfda": {
+                "application_number": [
+                  "ANDA208040"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7657"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045"
+                ],
+                "spl_id": [
+                  "18170616-bb47-48f0-b693-17de14a3c970"
+                ],
+                "spl_set_id": [
+                  "369b945d-5bda-4773-910a-d0adef7f0f39"
+                ],
+                "package_ndc": [
+                  "50090-7657-0"
+                ],
+                "original_packager_product_ndc": [
+                  "67877-475"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "369b945d-5bda-4773-910a-d0adef7f0f39",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE CELLULOSE, MICROCRYSTALLINE BUTYLATED HYDROXYTOLUENE HYDROXYPROPYL CELLULOSE (90000 WAMW) CITRIC ACID POVIDONE K25 TALC TARTARIC ACID HYPROMELLOSE PHTHALATE (24% PHTHALATE, 55 CST) PEG-12 HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE POLYVINYL ALCOHOL METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER SODIUM BICARBONATE CURRY RED FD&C BLUE NO. 1 SUNSET YELLOW SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE HYDROXYPROPYL METHYLCELLULOSE AMMONIA Light navy blue opaque Light cream opaque DAB;150"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran Etexilate Capsules is a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran Etexilate Capsules is indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran Etexilate Capsules is indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. Pediatric use information is approved for Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s Pradaxa (dabigatran etexilate) capsules. However, due to Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s marketing exclusivity rights, this drug product is not labeled with that information."
+              ]
+            },
+            {
+              "effective_time": "20250801",
+              "id": "4b36f34b-c19b-497d-9dd6-5c50404226c5",
+              "openfda": {
+                "application_number": [
+                  "ANDA208039"
+                ],
+                "brand_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Aurobindo Pharma Limited"
+                ],
+                "product_ndc": [
+                  "59651-973",
+                  "59651-974",
+                  "59651-975"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179",
+                  "1723476"
+                ],
+                "spl_id": [
+                  "4b36f34b-c19b-497d-9dd6-5c50404226c5"
+                ],
+                "spl_set_id": [
+                  "5b196b1f-408e-4615-b980-9f822adff835"
+                ],
+                "package_ndc": [
+                  "59651-973-60",
+                  "59651-973-61",
+                  "59651-974-60",
+                  "59651-974-61",
+                  "59651-975-60",
+                  "59651-975-61"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0359651974605"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "5b196b1f-408e-4615-b980-9f822adff835",
+              "spl_product_data_elements": [
+                "DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE SILICON DIOXIDE CROSCARMELLOSE SODIUM ETHYLCELLULOSE (10 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) SOYBEAN LECITHIN LOW-SUBSTITUTED HYDROXYPROPYL CELLULOSE (11% HYDROXYPROPYL; 120000 MW) MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYVINYL ALCOHOL, UNSPECIFIED TALC TARTARIC ACID TITANIUM DIOXIDE XANTHAN GUM CARRAGEENAN FD&C YELLOW NO. 6 HYPROMELLOSE, UNSPECIFIED POTASSIUM CHLORIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC Cream Opaque DAB;75 DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE SILICON DIOXIDE CROSCARMELLOSE SODIUM ETHYLCELLULOSE (10 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) SOYBEAN LECITHIN LOW-SUBSTITUTED HYDROXYPROPYL CELLULOSE (11% HYDROXYPROPYL; 120000 MW) MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYVINYL ALCOHOL, UNSPECIFIED TALC TARTARIC ACID TITANIUM DIOXIDE XANTHAN GUM CARRAGEENAN FD&C YELLOW NO. 6 HYPROMELLOSE, UNSPECIFIED POTASSIUM CHLORIDE FD&C BLUE NO. 2 FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC Blue Opaque Cream Opaque DAB;110 DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE SILICON DIOXIDE CROSCARMELLOSE SODIUM ETHYLCELLULOSE (10 MPA.S) HYPROMELLOSE 2910 (5 MPA.S) SOYBEAN LECITHIN LOW-SUBSTITUTED HYDROXYPROPYL CELLULOSE (11% HYDROXYPROPYL; 120000 MW) MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYVINYL ALCOHOL, UNSPECIFIED TALC TARTARIC ACID TITANIUM DIOXIDE XANTHAN GUM CARRAGEENAN FD&C YELLOW NO. 6 HYPROMELLOSE, UNSPECIFIED POTASSIUM CHLORIDE FD&C BLUE NO. 2 FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC Blue Opaque Cream Opaque DAB;150"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration (2.3) ] . 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration (2.3) ] ."
+              ]
+            },
+            {
+              "effective_time": "20250730",
+              "id": "3b236998-0037-d34f-e063-6294a90a03f5",
+              "openfda": {
+                "application_number": [
+                  "ANDA207961"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Camber Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "31722-621",
+                  "31722-666",
+                  "31722-622"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179",
+                  "1723476"
+                ],
+                "spl_id": [
+                  "3b236998-0037-d34f-e063-6294a90a03f5"
+                ],
+                "spl_set_id": [
+                  "3c24e235-218b-438e-9456-42c18ff01913"
+                ],
+                "package_ndc": [
+                  "31722-621-60",
+                  "31722-621-32",
+                  "31722-666-60",
+                  "31722-666-32",
+                  "31722-622-60",
+                  "31722-622-32"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0331722621601",
+                  "0331722622608",
+                  "0331722666602"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "3c24e235-218b-438e-9456-42c18ff01913",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate HYDROXYPROPYL CELLULOSE HYPROMELLOSE 2910 (5 MPA.S) SUCROSE STARCH, CORN TALC TARTARIC ACID FERRIC OXIDE RED FERRIC OXIDE YELLOW TITANIUM DIOXIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA HYPROMELLOSE, UNSPECIFIED DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE cream opaque cap and cream opaque body H;D10 Dabigatran Etexilate Dabigatran Etexilate HYDROXYPROPYL CELLULOSE HYPROMELLOSE 2910 (5 MPA.S) SUCROSE STARCH, CORN TALC TARTARIC ACID FERRIC OXIDE RED FERRIC OXIDE YELLOW TITANIUM DIOXIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA HYPROMELLOSE, UNSPECIFIED DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE cream opaque cap and cream opaque body H;D16 Dabigatran Etexilate Dabigatran Etexilate HYDROXYPROPYL CELLULOSE HYPROMELLOSE 2910 (5 MPA.S) SUCROSE STARCH, CORN TALC TARTARIC ACID FERRIC OXIDE RED FERRIC OXIDE YELLOW TITANIUM DIOXIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA HYPROMELLOSE, UNSPECIFIED DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE cream opaque cap and cream opaque body H;D11"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: \u2022 To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) \u2022 For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) \u2022 To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) \u2022 For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) \u2022 For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) \u2022 To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules is indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration ( 2.3 )]. 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules is indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration ( 2.3 )]."
+              ]
+            },
+            {
+              "effective_time": "20250730",
+              "id": "6c6b985e-111f-4fe9-a1ca-785c450e444b",
+              "openfda": {
+                "application_number": [
+                  "ANDA208067"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Mylan Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "0378-0265",
+                  "0378-0266"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179"
+                ],
+                "spl_id": [
+                  "6c6b985e-111f-4fe9-a1ca-785c450e444b"
+                ],
+                "spl_set_id": [
+                  "baafb5be-ffe6-4755-a7ab-817b3c9b222d"
+                ],
+                "package_ndc": [
+                  "0378-0265-93",
+                  "0378-0265-91",
+                  "0378-0266-93",
+                  "0378-0266-91"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0303780266933"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "baafb5be-ffe6-4755-a7ab-817b3c9b222d",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE SILICON DIOXIDE CROSPOVIDONE, UNSPECIFIED FUMARIC ACID HYDROXYPROPYL CELLULOSE, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE TITANIUM DIOXIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA SODIUM LAURYL SULFATE white opaque MYLAN;DE;75 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE FERROSOFERRIC OXIDE SILICON DIOXIDE CROSPOVIDONE, UNSPECIFIED FUMARIC ACID HYDROXYPROPYL CELLULOSE, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE FERRIC OXIDE RED TITANIUM DIOXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA SODIUM LAURYL SULFATE light purple opaque white opaque MYLAN;DE;150"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: \u2022 To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) \u2022 For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5-10 days ( 1.2 ) \u2022 To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) \u2022 For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) \u2022 For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) \u2022 To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5-10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration (2.3) ] . 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration (2.3) ] ."
+              ]
+            },
+            {
+              "effective_time": "20250724",
+              "id": "e9e8ec3b-2d7e-31cc-6268-60e4da2236ba",
+              "openfda": {
+                "application_number": [
+                  "ANDA208048"
+                ],
+                "brand_name": [
+                  "Dabigatran etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Dr.Reddys Laboratories Inc"
+                ],
+                "product_ndc": [
+                  "43598-453",
+                  "43598-642",
+                  "43598-641"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179",
+                  "1723476"
+                ],
+                "spl_id": [
+                  "e9e8ec3b-2d7e-31cc-6268-60e4da2236ba"
+                ],
+                "spl_set_id": [
+                  "a608e019-db9a-d6fb-cd0d-cecc1351a2b1"
+                ],
+                "package_ndc": [
+                  "43598-642-60",
+                  "43598-453-60",
+                  "43598-641-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0343598641607",
+                  "0343598642604",
+                  "0343598453606"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "a608e019-db9a-d6fb-cd0d-cecc1351a2b1",
+              "spl_product_data_elements": [
+                "Dabigatran etexilate Dabigatran etexilate Dabigatran Etexilate Mesylate Dabigatran Dabigatran Etexilate ACACIA DIMETHICONE HYPROMELLOSES HYDROXYPROPYL CELLULOSE, UNSPECIFIED TALC TARTARIC ACID CARRAGEENAN POTASSIUM CHLORIDE TITANIUM DIOXIDE FERROSOFERRIC OXIDE BUTYL ALCOHOL DEHYDRATED ALCOHOL POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC 75 white opaque cap white opaque body Dabigatran etexilate Dabigatran etexilate Dabigatran Etexilate Mesylate Dabigatran Dabigatran Etexilate ACACIA DIMETHICONE HYPROMELLOSES HYDROXYPROPYL CELLULOSE, UNSPECIFIED TALC TARTARIC ACID CARRAGEENAN POTASSIUM CHLORIDE TITANIUM DIOXIDE FERROSOFERRIC OXIDE BUTYL ALCOHOL DEHYDRATED ALCOHOL POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC 110 white opaque cap white opaque body Dabigatran etexilate Dabigatran etexilate Dabigatran Etexilate Mesylate Dabigatran Dabigatran Etexilate ACACIA DIMETHICONE HYPROMELLOSES HYDROXYPROPYL CELLULOSE, UNSPECIFIED TALC TARTARIC ACID CARRAGEENAN POTASSIUM CHLORIDE TITANIUM DIOXIDE FERROSOFERRIC OXIDE BUTYL ALCOHOL DEHYDRATED ALCOHOL POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC 150 white opaque cap white opaque body structure figure2 figure1 figure3a figure3b figure5 figure4 container1 container3 container2"
+              ],
+              "version": "21",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules is a direct thrombin inhibitor indicated: \u2022 To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) \u2022 For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) \u2022 To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) \u2022 For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) \u2022 For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) \u2022 To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism, in adult patients who have undergone hip replacement surgery 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration ( 2.3 )]. 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration ( 2.3 )] ."
+              ]
+            },
+            {
+              "effective_time": "20250625",
+              "id": "ecf1aa06-c610-4fdb-a380-2e716d7e63c2",
+              "openfda": {
+                "application_number": [
+                  "NDA022512"
+                ],
+                "brand_name": [
+                  "Pradaxa"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "manufacturer_name": [
+                  "Boehringer Ingelheim Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "0597-0108",
+                  "0597-0355",
+                  "0597-0360"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037049",
+                  "1037179",
+                  "1037181",
+                  "1723476",
+                  "1723478"
+                ],
+                "spl_id": [
+                  "ecf1aa06-c610-4fdb-a380-2e716d7e63c2"
+                ],
+                "spl_set_id": [
+                  "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9"
+                ],
+                "package_ndc": [
+                  "0597-0108-54",
+                  "0597-0108-60",
+                  "0597-0355-09",
+                  "0597-0355-56",
+                  "0597-0355-53",
+                  "0597-0360-55",
+                  "0597-0360-42",
+                  "0597-0360-82"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+              "spl_product_data_elements": [
+                "Pradaxa dabigatran etexilate mesylate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE Blue R110 Pradaxa dabigatran etexilate mesylate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE R75 Pradaxa dabigatran etexilate mesylate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE R150"
+              ],
+              "version": "48",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE PRADAXA Capsules is a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5-10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients PRADAXA Capsules is indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients PRADAXA Capsules is indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5-10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients PRADAXA Capsules is indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery PRADAXA Capsules is indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients PRADAXA Capsules is indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration (2.3) ] . 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients PRADAXA Capsules is indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration (2.3) ] ."
+              ]
+            },
+            {
+              "effective_time": "20250612",
+              "id": "869fd2f3-9357-4148-8b64-0cca96dd5f75",
+              "openfda": {
+                "application_number": [
+                  "ANDA208040"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "Major Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "0904-7253",
+                  "0904-7254",
+                  "0904-7255"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179",
+                  "1723476"
+                ],
+                "spl_id": [
+                  "869fd2f3-9357-4148-8b64-0cca96dd5f75"
+                ],
+                "spl_set_id": [
+                  "b76b79ce-b7dd-4390-b40e-71ae6c477d10"
+                ],
+                "package_ndc": [
+                  "0904-7253-35",
+                  "0904-7253-04",
+                  "0904-7253-68",
+                  "0904-7254-35",
+                  "0904-7254-68",
+                  "0904-7255-35",
+                  "0904-7255-10",
+                  "0904-7255-68"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0309047253043",
+                  "0309047255108"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "b76b79ce-b7dd-4390-b40e-71ae6c477d10",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MICROCRYSTALLINE CELLULOSE BUTYLATED HYDROXYTOLUENE HYDROXYPROPYL CELLULOSE (90000 WAMW) CITRIC ACID MONOHYDRATE POVIDONE K25 TALC TARTARIC ACID HYPROMELLOSE PHTHALATE (24% PHTHALATE, 55 CST) POLYETHYLENE GLYCOL 600 HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE POLYVINYL ALCOHOL, UNSPECIFIED METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER SODIUM BICARBONATE SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE HYPROMELLOSE, UNSPECIFIED AMMONIA FD&C YELLOW NO. 6 Light cream opaque DAB;75 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MICROCRYSTALLINE CELLULOSE BUTYLATED HYDROXYTOLUENE HYDROXYPROPYL CELLULOSE (90000 WAMW) CITRIC ACID MONOHYDRATE POVIDONE K25 TALC TARTARIC ACID HYPROMELLOSE PHTHALATE (24% PHTHALATE, 55 CST) POLYETHYLENE GLYCOL 600 HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE POLYVINYL ALCOHOL, UNSPECIFIED METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER SODIUM BICARBONATE SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE HYPROMELLOSE, UNSPECIFIED FD&C BLUE NO. 1 FD&C RED NO. 40 AMMONIA Light blue opaque Dab;110 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE MICROCRYSTALLINE CELLULOSE BUTYLATED HYDROXYTOLUENE HYDROXYPROPYL CELLULOSE (90000 WAMW) CITRIC ACID MONOHYDRATE POVIDONE K25 TALC TARTARIC ACID HYPROMELLOSE PHTHALATE (24% PHTHALATE, 55 CST) POLYETHYLENE GLYCOL 600 HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE POLYVINYL ALCOHOL, UNSPECIFIED METHACRYLIC ACID AND ETHYL ACRYLATE COPOLYMER SODIUM BICARBONATE FD&C RED NO. 40 FD&C BLUE NO. 1 SHELLAC FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE HYPROMELLOSE, UNSPECIFIED AMMONIA FD&C YELLOW NO. 6 Light navy blue opaque Light cream opaque DAB;150"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran Etexilate Capsules is a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) For the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days ( 1.5 ) To reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated ( 1.6 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran Etexilate Capsules is indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran Etexilate Capsules is indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. 1.5 Treatment of Venous Thromboembolic Events in Pediatric Patients Dabigatran Etexilate Capsules is indicated for the treatment of venous thromboembolic events (VTE) in pediatric patients 8 to less than 18 years of age who have been treated with a parenteral anticoagulant for at least 5 days [see Dosage and Administration ( 2.3 )]. 1.6 Reduction in the Risk of Recurrence of Venous Thromboembolic Events in Pediatric Patients Dabigatran Etexilate Capsules is indicated to reduce the risk of recurrence of VTE in pediatric patients 8 to less than 18 years of age who have been previously treated [see Dosage and Administration ( 2.3 )]."
+              ]
+            },
+            {
+              "effective_time": "20250409",
+              "id": "2cb97cfe-43f0-43be-93ab-c115b473c6ee",
+              "openfda": {
+                "application_number": [
+                  "ANDA213879"
+                ],
+                "brand_name": [
+                  "DABIGATRAN"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7531"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037179"
+                ],
+                "spl_id": [
+                  "2cb97cfe-43f0-43be-93ab-c115b473c6ee"
+                ],
+                "spl_set_id": [
+                  "bee57f1b-ee5f-4f81-ae6f-ea65ddf9a174"
+                ],
+                "package_ndc": [
+                  "50090-7531-0"
+                ],
+                "original_packager_product_ndc": [
+                  "72205-202"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "bee57f1b-ee5f-4f81-ae6f-ea65ddf9a174",
+              "spl_product_data_elements": [
+                "DABIGATRAN DABIGATRAN ETEXILATE DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) MAGNESIUM STEARATE TALC TARTARIC ACID TITANIUM DIOXIDE FERROSOFERRIC OXIDE PROPYLENE GLYCOL POTASSIUM HYDROXIDE SHELLAC MD;75"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are a direct thrombin inhibitor indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5-10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) For the prophylaxis of DVT and PE in adult patients who have undergone hip replacement surgery ( 1.4 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5-10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. 1.4 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery Dabigatran etexilate capsules are indicated for the prophylaxis of deep vein thrombosis and pulmonary embolism in adult patients who have undergone hip replacement surgery. Pediatric use information is approved for Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s Pradaxa (dabigatran etexilate) capsules. However, due to Boehringer Ingelheim Pharmaceuticals, Inc.'s marketing exclusivity rights, this drug product is not labeled with that information."
+              ]
+            },
+            {
+              "effective_time": "20230815",
+              "id": "3f2f2d85-443a-46a1-a637-69b106156df4",
+              "openfda": {
+                "application_number": [
+                  "ANDA207961"
+                ],
+                "brand_name": [
+                  "Dabigatran Etexilate"
+                ],
+                "generic_name": [
+                  "DABIGATRAN ETEXILATE"
+                ],
+                "manufacturer_name": [
+                  "XLCare Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "72865-272",
+                  "72865-273"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DABIGATRAN ETEXILATE MESYLATE"
+                ],
+                "rxcui": [
+                  "1037045",
+                  "1037179"
+                ],
+                "spl_id": [
+                  "3f2f2d85-443a-46a1-a637-69b106156df4"
+                ],
+                "spl_set_id": [
+                  "19b3bfc1-4fcb-4eb9-a611-02c27c05c56e"
+                ],
+                "package_ndc": [
+                  "72865-272-60",
+                  "72865-273-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0372865272602",
+                  "0372865273609"
+                ],
+                "unii": [
+                  "SC7NUW5IIT"
+                ]
+              },
+              "set_id": "19b3bfc1-4fcb-4eb9-a611-02c27c05c56e",
+              "spl_product_data_elements": [
+                "Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE HYDROXYPROPYL CELLULOSE HYPROMELLOSES SUCROSE STARCH, CORN TALC TARTARIC ACID FERRIC OXIDE RED FERRIC OXIDE YELLOW TITANIUM DIOXIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA cream opaque cap and cream opaque body H;D10 Dabigatran Etexilate Dabigatran Etexilate DABIGATRAN ETEXILATE MESYLATE DABIGATRAN DABIGATRAN ETEXILATE HYDROXYPROPYL CELLULOSE HYPROMELLOSES SUCROSE STARCH, CORN TALC TARTARIC ACID FERRIC OXIDE RED FERRIC OXIDE YELLOW TITANIUM DIOXIDE FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC AMMONIA FD&C BLUE NO. 1 FD&C RED NO. 40 light blue opaque cap and cream opaque body H;D11"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Dabigatran etexilate capsules are direct thrombin inhibitors indicated: To reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation ( 1.1 ) For the treatment of deep venous thrombosis (DVT) and pulmonary embolism (PE) in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days ( 1.2 ) To reduce the risk of recurrence of DVT and PE in adult patients who have been previously treated ( 1.3 ) 1.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation. 1.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated for the treatment of deep venous thrombosis and pulmonary embolism in adult patients who have been treated with a parenteral anticoagulant for 5 to 10 days. 1.3 Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients Dabigatran etexilate capsules are indicated to reduce the risk of recurrence of deep venous thrombosis and pulmonary embolism in adult patients who have been previously treated. Pediatric use information is approved for Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s Pradaxa (dabigatran etexilate) capsules. However, due to Boehringer Ingelheim Pharmaceuticals, Inc.\u2019s marketing exclusivity rights, this drug product is not labeled with that information."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+feature: variant-identity
+live_check: synthetic response case
+story: A VariantValidator candidate keeps each primary assembly as the service names it, sets a build only for an assembly BioMCP maps chromosomes with, and keeps a genomic description that is not a checked expression as written, with no problem for either.
+replay: variant/vv-assemblies
+steps:
+  - run: [get, variant, 'NM_004333.4:c.1799T>A', --resolver, variantvalidator, --build, GRCh38, --disable-sources, myvariant]
+    expect:
+      /result/resolution: resolved
+      /result/candidates/0/identity/representations/0: {omits: [assembly, build]}
+      /result/candidates/0/identity/representations/1/assembly: grch38
+      /result/candidates/0/identity/representations/1/build: GRCh38
+      /result/candidates/0/identity/representations/2/assembly: synthetic-assembly
+      /result/candidates/0/identity/representations/2: {omits: [build]}
+      /result/candidates/0/identity/unchecked_representations:
+        equals: [{source: variantvalidator, notation: synthetic unchecked genomic description, assembly: grch37}]
+      "": {omits: [problems]}

@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "2f9098bc1d8f3f829a25bc2b92ab71984118e01ebf2e60c0692fbb1d329a7dfc"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796753908,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 294,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"4485","HGNC":"7380","_id":"4485","_version":1,"entrezgene":"4485","genomic_pos":{"chr":"3","end":49689501,"ensemblgene":"ENSG00000173531","start":49683922,"strand":-1},"genomic_pos_hg19":{"chr":"3","end":49726934,"start":49721380,"strand":-1},"summary":"The protein encoded by this gene contains four kringle domains and a serine protease domain, similar to that found in hepatic growth factor. Despite the presence of the serine protease domain, the encoded protein may not have any proteolytic activity. The receptor for this protein is RON tyrosine kinase, which upon activation stimulates ciliary motility of ciliated epithelial lung cells. This protein is secreted and cleaved to form an alpha chain and a beta chain bridged by disulfide bonds. [provided by RefSeq, Jan 2010]."}]
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "feature": "variant-search",
+  "live_check": "synthetic projection of native identity facts",
+  "replay": "variant/search/L858R",
+  "story": "The final one-row page of the EGFR L858R search retains the confirmed assembly, candidate identity and native total.",
+  "harvest": "sdlc/planning/slices/variant.md",
+  "verified": "2026-11-24; compact SnpEff identity projection retaining source chromosome and coordinate metadata. The replay page is sliced from the observed two-row source response.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "EGFR",
+        "--protein",
+        "L858R",
+        "--build",
+        "GRCh37",
+        "--limit",
+        "1",
+        "--offset",
+        "1"
+      ],
+      "max_bytes": 1448,
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query": {
+          "equals": {
+            "gene": "EGFR",
+            "protein": "L858R",
+            "limit": 1,
+            "offset": 1,
+            "build": "GRCh37"
+          }
+        },
+        "/result": {
+          "equals": {
+            "source_query": "snpeff.ann.genename:EGFR AND snpeff.ann.hgvs_p:(\"L858R\" OR \"Leu858Arg\" OR \"p.L858R\" OR \"p.Leu858Arg\")",
+            "build": "GRCh37",
+            "items": [
+              {
+                "identity": {
+                  "ids": [
+                    "rs121434568",
+                    "clinvar:16609"
+                  ],
+                  "representations": [
+                    {
+                      "source": "myvariant",
+                      "expression": {
+                        "syntax": "hgvs.g",
+                        "value": "chr7:g.55259515T>G"
+                      },
+                      "build": "GRCh37"
+                    }
+                  ],
+                  "genes": [
+                    {
+                      "label": "EGFR"
+                    }
+                  ]
+                },
+                "source": "myvariant",
+                "record": {
+                  "id": "chr7:g.55259515T>G",
+                  "namespace": "unknown"
+                },
+                "component_terms": [
+                  {
+                    "component": "clinvar",
+                    "terms": {
+                      "usage": "open",
+                      "name": "NCBI policy; submission rights remain source-specific",
+                      "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/"
+                    }
+                  }
+                ]
+              }
+            ],
+            "selector_terms": {
+              "usage": "open",
+              "name": "SnpEff MIT",
+              "url": "https://github.com/pcingola/SnpEff/blob/master/LICENSE.md"
+            }
+          }
+        },
+        "/page": {
+          "equals": {
+            "offset": 1,
+            "returned": 1,
+            "total": 2
+          }
+        },
+        "/sources/1/source": "myvariant",
+        "": {
+          "omits": [
+            "problems"
+          ]
+        }
+      }
+    }
+  ]
+}

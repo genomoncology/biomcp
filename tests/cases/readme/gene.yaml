@@ -1,0 +1,53 @@
+{
+  "live_check": "public",
+  "feature": "gene-identity",
+  "story": "Which source record identifies KRAS?",
+  "replay": "gene/main",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "KRAS"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/resolution": "resolved",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:6407",
+        "/result/items/0/answer/gene/symbol": "KRAS",
+        "/result/items/0/answer/match/kind": "symbol",
+        "/sources/*/source": {
+          "includes": "oncokb",
+          "excludes": "gnomad"
+        },
+        "/result/items/0/answer/gene/entrez_id": "3845",
+        "/result/items/0/answer/gene/ensembl_id": "ENSG00000133703",
+        "/result/items/0/answer/gene/location": "12p12.1",
+        "/result/items/0/answer/gene/previous_symbols": {
+          "includes": "KRAS2"
+        },
+        "/result/items/0/answer/match/text": "KRAS",
+        "/result/items/0/answer/gene/mane/0/refseq": "NM_004985.5",
+        "/result/items/0/answer/gene/mane/0/ensembl": "ENST00000311936.8",
+        "/sources/0/source": "hgnc",
+        "/sources/1/source": "mygene",
+        "/sources/2": {
+          "equals": {
+            "source": "oncokb",
+            "state": "skipped",
+            "reason": "disabled",
+            "use": "licensed"
+          }
+        },
+        "/result/items/0/answer/gene/mane/0/status": "select"
+      },
+      "max_bytes": 2400
+    }
+  ],
+  "config": {
+    "disable_sources": [
+      "noncommercial",
+      "licensed"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "live_check": "synthetic response case",
+  "feature": "article-citations",
+  "story": "Synthetic graph edges deduplicate before counts and retain direction in warm snapshot identities.",
+  "replay": "article/citations/synthetic-edges",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citations",
+        "1111",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/page/total": 2,
+        "/result/items/0/pmid": "3333"
+      }
+    },
+    {
+      "run": [
+        "article",
+        "references",
+        "1111",
+        "--pool",
+        "00000000000000000000000000000000"
+      ],
+      "expect": {
+        "/error/code": "pool.expired"
+      },
+      "exit": 3
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "673ea0656716a70d6b9d6e28d2b614402cfe0448adb10b3b3f45a678d2c96a33"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796804480,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 295,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"7270","HGNC":"12397","_id":"7270","_version":1,"entrezgene":"7270","genomic_pos":{"chr":"9","end":132406853,"ensemblgene":"ENSG00000125482","start":132375497,"strand":-1},"genomic_pos_hg19":{"chr":"9","end":135282209,"start":135251008,"strand":-1},"summary":"This gene encodes a transcription termination factor that is localized to the nucleolus and plays a critical role in ribosomal gene transcription. The encoded protein mediates the termination of RNA polymerase I transcription by binding to Sal box terminator elements downstream of pre-rRNA coding regions. Alternatively spliced transcript variants encoding multiple isoforms have been observed for this gene. This gene shares the symbol/alias 'TFF1' with another gene, NK2 homeobox 1, also known as thyroid transcription factor 1, which plays a role in the regulation of thyroid-specific gene expression. [provided by RefSeq, Apr 2011]."}]
+      }
+    }
+  ]
+}

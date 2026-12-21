@@ -1,0 +1,252 @@
+feature: drug-label-history
+story: Mixing approvals with label-history accepts section_limit up to 200 while applying each section's own cap; label-history alone caps section_limit at 50 with accurate valid_values and a clamped next step; held-page approvals still report 1..=200 above 200.
+live_check: Replay only
+replay: drug/label-history-xeljanz
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run:
+      - get
+      - drug
+      - NDA203214
+      - approvals
+      - label-history
+      - --source
+      - drugsfda
+      - --label-section
+      - boxed_warning
+      - --find
+      - major adverse cardiovascular
+      - --section-limit
+      - "200"
+    expect:
+      /status: partial
+      /incomplete/*/at:
+        includes: /result/parts/1/reply/result/not_opened
+      /result/parts/0/section: approvals
+      /result/parts/0/reply/page/returned: 30
+      /result/parts/0/reply/result/approvals/data/records: {count: 30}
+      /result/parts/0/reply/sources/0/notices/*/message:
+        includes: "--section-limit above 50 reads no supplement letters, so rows carry no supplement_purpose. Ask for 50 rows or fewer, or one --document-id, to read them."
+      /result/parts/1/section: label-history
+      /result/parts/1/reply/result/section: boxed_warning
+      /result/parts/1/reply/result/first/submission: SUPPL 31
+      /result/parts/1/reply/sources/0/notices/*/message:
+        includes: "--section-limit 200 was reduced to 10, the most label PDFs one call opens."
+  - run:
+      - get
+      - drug
+      - NDA203214
+      - approvals
+      - label-history
+      - --source
+      - drugsfda
+      - --label-section
+      - boxed_warning
+      - --find
+      - major adverse cardiovascular
+      - --section-limit
+      - "200"
+      - --fields
+      - submission_number
+    expect:
+      /status: partial
+      /fields: [submission_number]
+      /incomplete/*/at:
+        includes: /result/parts/1/reply/result/not_opened
+      /result/parts/0/section: approvals
+      /result/parts/0/reply/result/approvals/data/records: {count: 30}
+      /result/parts/0/reply/result/approvals/data/records/0:
+        omits: [application_docs]
+      /result/parts/1/section: label-history
+      /result/parts/1/reply/result/first/submission: SUPPL 31
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: NDA203214
+          section:
+            - approvals
+            - label-history
+          source: drugsfda
+          label_section: boxed_warning
+          find: major adverse cardiovascular
+          section_limit: 200
+    expect:
+      /status: partial
+      /incomplete/*/at:
+        includes: /result/parts/1/reply/result/not_opened
+      /result/parts/0/section: approvals
+      /result/parts/0/reply/page/returned: 30
+      /result/parts/0/reply/result/approvals/data/records: {count: 30}
+      /result/parts/1/section: label-history
+      /result/parts/1/reply/result/section: boxed_warning
+      /result/parts/1/reply/result/first/submission: SUPPL 31
+      /result/parts/1/reply/sources/0/notices/*/message:
+        includes: "--section-limit 200 was reduced to 10, the most label PDFs one call opens."
+  - run:
+      - get
+      - drug
+      - NDA022363
+      - label-history
+      - --source
+      - drugsfda
+      - --label-section
+      - adverse_reactions
+      - --find
+      - myasthenia gravis
+      - --section-limit
+      - "100"
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --section-limit
+      /error/valid_values: ["integer >= 1 <= 50"]
+      /error/message: "--section-limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200."
+      /next/0/args:
+        includes_all_of:
+          - NDA022363
+          - label-history
+          - adverse_reactions
+          - myasthenia gravis
+          - "50"
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: NDA022363
+          section: label-history
+          source: drugsfda
+          label_section: adverse_reactions
+          find: myasthenia gravis
+          section_limit: 100
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/valid_values: ["integer >= 1 <= 50"]
+      /error/message: "section_limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200."
+      /next/0/arguments/get/section: [label-history]
+      /next/0/arguments/get/section_limit: 50
+      /next/0/arguments/get/label_section: adverse_reactions
+      /next/0/arguments/get/find: [myasthenia gravis]
+  - run:
+      - get
+      - drug
+      - CHEMBL25
+      - targets
+      - --source
+      - chembl
+      - --section-limit
+      - "100"
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/option: --section-limit
+      /error/valid_values: ["integer >= 1 <= 50"]
+      /next/0/args:
+        includes_all_of:
+          - CHEMBL25
+          - targets
+          - "50"
+  - run:
+      - get
+      - drug
+      - NDA022363
+      - label-history
+      - --section-limit
+      - "100"
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/option: --section-limit
+      /error/valid_values: ["integer >= 1 <= 50"]
+      /error/message: "--section-limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200."
+      /next/0/args:
+        includes_all_of:
+          - NDA022363
+          - label-history
+          - "50"
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: NDA022363
+          section: label-history
+          section_limit: 100
+    is_error: true
+    expect:
+      /status: usage
+      /error/option: --section-limit
+      /error/valid_values: ["integer >= 1 <= 50"]
+      /error/message: "section_limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200."
+      /next/0/arguments/get:
+        equals:
+          id: NDA022363
+          section: [label-history]
+          source: drugsfda
+          section_limit: 50
+  - run:
+      - get
+      - drug
+      - NDA022363
+      - label-history
+      - --find
+      - myasthenia gravis
+      - --section-limit
+      - "100"
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/option: --section-limit
+      /error/valid_values: ["integer >= 1 <= 50"]
+      /error/message: "--section-limit for this section accepts 1 to 50 (label-history opens at most 10 label PDFs per call). Held-page sections (approvals, interactions, label, regulatory, xrefs, essential-medicines, and CIViC claims) accept up to 200."
+      /next/0/args:
+        includes_all_of:
+          - NDA022363
+          - label-history
+          - myasthenia gravis
+          - "50"
+  - run:
+      - get
+      - drug
+      - NDA203214
+      - approvals
+      - --source
+      - drugsfda
+      - --section-limit
+      - "201"
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/option: --section-limit
+      /error/valid_values: ["integer >= 1 <= 200"]
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get:
+          id: NDA203214
+          section: approvals
+          source: drugsfda
+          section_limit: 201
+    is_error: true
+    expect:
+      /status: usage
+      /error/option: --section-limit
+      /error/valid_values: ["integer >= 1 <= 200"]

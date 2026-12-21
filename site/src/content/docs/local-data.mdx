@@ -1,0 +1,66 @@
+---
+title: Local bundles, the cache and offline use
+description: How BioMCP 1.0 stores source bundles and cached replies, how to synchronize a bundle with biomcp sync, work offline with --offline, bypass the cache with --fresh, and clean the store.
+goal: The reader synchronizes the bundles they need, runs a command offline, forces a fresh request, and cleans expired cache entries.
+reader: A BioMCP user preparing a machine, working without a network, or troubleshooting stale data
+kind: how-to
+verified: 2026-12-08
+---
+import Example from '../../components/Example.astro';
+import Fact from '../../components/Fact.astro';
+
+BioMCP <Fact k="version" /> keeps two kinds of local data. Bundles are whole downloads of a source, such as HGNC or DDInter, that commands read locally. The cache holds recent replies so a repeated command answers without a request. Both live in the store in your cache folder, `~/.cache/biomcp/` on Linux.
+
+## When to synchronize
+
+A live command can download a missing bundle within the command's time limit and the size set by `auto_sync_max_bytes` (32 MiB by default). If the download is too large or takes too long, use the `sync` command in the reply's `next` list. See [sync arguments](/reference/commands/sync/#arguments) for the current bundles.
+
+HGNC and ClinGen refresh stale copies during a one-shot CLI read or a `--fresh` read. A local server can return stale rows while it refreshes those copies. Other bundles refresh through explicit `sync`. Offline mode uses the bundles already stored.
+
+## Bundle sizes
+
+A [sync reply](#1-synchronize-a-bundle) reports the imported row count and the size of the download. The store also keeps indexed records. Synchronize the bundles your commands read, and run `biomcp store clean` to remove expired data.
+
+## 1. Synchronize a bundle
+
+<Example id="sync-fda-cdx" status="complete" />
+
+The reply gives the rows and bytes stored. A sync replaces the whole bundle at once. A failed sync keeps the last usable copy. If a command cannot fetch its missing bundle, `next` can offer an explicit sync; [studies and cell lines](/studies-and-cell-lines/#4-search-cancer-studies) shows one.
+
+Local replies can return a bundle past its refresh date with state `stale`. Hosted replies give the retrieval date of the stored copy.
+
+A reply keeps three kinds of date apart. The publisher's dataset date, when the source states one, comes in a source notice. The copy BioMCP used is described in the source entry's `copies`: its `origin` is `live` for a request made for this command, `cache` for a stored reply or bundle, `bundled` for data shipped with BioMCP, or `archive` for a saved recording, with the time it was acquired. Dates inside a record, such as an evaluation date, belong to the record. The reply flags publisher data older than `source_data_max_age_days`, 365 days by default.
+
+<Example id="source-dates" />
+
+## 2. Work offline
+
+`--offline` sends no request. Bundles and cached replies still answer. A source that would need the network reports `failed` with reason `offline`:
+
+<Example id="offline" status="complete failed" />
+
+The first command answered from the HGNC bundle and a cached MyGene.info reply. The trial search had no cached reply, so its only source failed, its status is `failed`, and BioMCP exits with code 4. Offline mode never synchronizes a bundle.
+
+## 3. Force a fresh request
+
+`--fresh` skips cached replies and asks the source again. Use it when you know the source changed since your last run. The HTTP server refuses `--fresh`.
+
+## 4. Clean the store
+
+`biomcp store clean` removes expired replies, pools and snapshots, and cache files from older versions. Bundles and fresh entries stay.
+
+<Example id="store-clean" />
+
+Each count is what this run removed. The HTTP server refuses `store clean` and `sync`. [Saved searches and lists](/how-to/saved-work/) live in the data folder, not the store, so `store clean` never removes them.
+
+## Verify
+
+`biomcp sync fda-cdx` returns status `complete` with a row count, and `biomcp --offline get gene BRAF` answers after one online run.
+
+## If a sync fails
+
+The reply names the source with state `failed` and a reason. `rejected` or `proxy` usually means a network rule blocks the download host; see [troubleshooting](/troubleshooting/). The previous bundle, if any, stays in use.
+
+## Next
+
+Serve BioMCP to other clients in [run as a server](/getting-started/remote-http/).

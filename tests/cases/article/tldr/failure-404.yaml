@@ -1,0 +1,23 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "article-semantic-sections",
+  "story": "A Semantic Scholar404 stays a confirmed negative-cache result during a later offline call.",
+  "replay": "article/tldr/synthetic-404",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "33123537",
+        "tldr"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/card/pmid": "33123537",
+        "/result/items/0/sections/tldr/reason": "not-found"
+      },
+      "exit": 0
+    }
+  ],
+  "verified": "Response-only edits of the exact command capture from2026-10-24; request filenames, methods, URLs and identities are unchanged."
+}

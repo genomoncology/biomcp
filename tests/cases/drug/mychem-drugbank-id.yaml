@@ -1,0 +1,21 @@
+feature: drug-mychem
+story: A DrugBank identifier cannot select a BioMCP MyChem.info drug card or cross-references.
+live_check: Recorded MyChem response for reproducing the former failure.
+replay: drug/mychem-drugbank-id
+steps:
+  - run: [get, drug, DB09330]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/source: mychem
+      /sources/0/state: skipped
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/0/message: "MyChem.info drug gets accept a drug name or a native MyChem record ID. BioMCP has no DrugBank-ID lookup route."
+      "": {omits: [next, problems]}
+  - run: [get, drug, db09330, xrefs, --source, mychem]
+    exit: 1
+    expect:
+      /schema: biomcp.drug-xrefs/7
+      /status: absent
+      /sources/0/reason: out-of-scope
+      "": {omits: [next, problems]}

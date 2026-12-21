@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796764980,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5916,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:3689\tFGFR2\tfibroblast growth factor receptor 2\tprotein-coding gene\tgene with protein product\tApproved\t10q26.13\t\"CEK3|TK14|TK25|ECT1|K-SAM|CD332\"\t\"Crouzon syndrome|Pfeiffer syndrome\"\t\"KGFR|BEK|CFD1|JWS\"\t\"bacteria-expressed kinase|keratinocyte growth factor receptor|craniofacial dysostosis 1|Jackson-Weiss syndrome\"\t\"CD molecules|I-set domain containing|Fibroblast growth factor receptor family\"\t\"471|593|3856\"\t1991-05-09\t\t2008-08-01\t2023-03-15\t2263\tENSG00000066468\tOTTHUMG00000019175\tuc057wle.1\tAK026508\t\"NM_022976|NM_000141\"\t\"CCDS31298|CCDS44485|CCDS44486|CCDS44487|CCDS44488|CCDS44489|CCDS53584|CCDS73210|CCDS7620|CCDS81514|CCDS81515\"\tP21802\t\tMGI:95523\tRGD:2611\tLRG_994|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_994.xml\tFGFR2\t176943\t\t\t\t\t132262\t\t\t\t\tHGNC:3689\t\t\tCD332\t\t\t\t\t\t\tHGNC:3689\t\"ENST00000358487.10|NM_000141.5\"\tHGNC:3689\n"
+      }
+    }
+  ]
+}

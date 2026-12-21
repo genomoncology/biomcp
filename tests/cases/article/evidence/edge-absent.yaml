@@ -1,0 +1,53 @@
+{
+  "feature": "article-evidence",
+  "story": "A fully readable terminal references page can establish that the cited paper is absent.",
+  "live_check": "Synthetic response replay.",
+  "replay": "article/evidence/edge-absent",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "33123537",
+        "17611497"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/semantic_scholar/data/complete": true,
+        "/result/semantic_scholar/data/notice": "not-in-references",
+        "/result/semantic_scholar/data/contexts/total": 0,
+        "": {
+          "omits": [
+            "problems"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "citation_evidence",
+          "citation_evidence": {
+            "citing": "33123537",
+            "cited": "17611497"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/semantic_scholar/data/complete": true,
+        "/result/semantic_scholar/data/notice": "not-in-references",
+        "/result/semantic_scholar/data/contexts/total": 0,
+        "": {
+          "omits": [
+            "problems"
+          ]
+        }
+      }
+    }
+  ]
+}

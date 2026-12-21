@@ -1,0 +1,38 @@
+feature: drug-name-get
+story: "A plain drug name, code or class word never gets a usage error: BioMCP proxies its sources and decides nothing, so a name none of them resolves is absent, says which sources were asked and offers the source's search, and a code MyChem states only hyphenated opens its record. A typed name that joins words with \"with\" splits into ingredients only when each part is itself an ingredient, so the brand in Tylenol with Codeine is never called an ingredient."
+live_check: public
+verified: "Recorded live on 2026-12-08 with scripts/fill_replays.py for 1426. Before the fix RG7204, JNJ-54767414, statin and Excedrin PM were usage errors (exit 2), and Tylenol with Codeine opened codeine as partial and named tylenol as one of its ingredients."
+replay: drug/names-never-usage-errors
+steps:
+  - run: [get, drug, RG7204]
+    exit: 0
+    expect:
+      /status: complete
+      /result/header/id: GPXBXXGIAQBQNI-UHFFFAOYSA-N
+      /result/header/name_resolution/reason: MyChem states the code RG7204 only as RG-7204; this is its record.
+  - run: [get, drug, JNJ-54767414]
+    exit: 1
+    expect:
+      /status: absent
+      /next/0/args: [search, drug, JNJ-54767414]
+  - run: [get, drug, statin]
+    exit: 1
+    expect:
+      /status: absent
+      /next/0/args: [search, drug, statin]
+  - run: [get, drug, Excedrin PM]
+    exit: 1
+    expect:
+      /status: absent
+      /next/0/args: [search, drug, Excedrin PM]
+  - run: [get, drug, Tylenol with Codeine]
+    exit: 1
+    expect:
+      /status: absent
+      /next/0/args: [search, drug, Tylenol with Codeine]
+  - run: [get, drug, sacubitril with valsartan]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/id: PYNXFZCZUAOOQC-UTKZUKDTSA-N
+      /result/header/name_resolution/alternatives/0/args: [get, drug, valsartan]

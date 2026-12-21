@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "cbioportal",
+  "url": "https://www.cbioportal.org/api/genes/braf",
+  "exchanges": [
+    {
+      "fetched": 1796419667,
+      "status": 404,
+      "content_type": "application/json",
+      "delay_ms": 72,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"message":"Gene not found: braf"}
+      }
+    }
+  ]
+}

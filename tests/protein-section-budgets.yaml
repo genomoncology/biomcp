@@ -1,0 +1,222 @@
+{
+  "active-site": [
+    879,
+    787
+  ],
+  "brct-domains": [
+    1222,
+    1130
+  ],
+  "brct-endpoint-1642": [
+    841,
+    749
+  ],
+  "brct-endpoint-1736": [
+    841,
+    749
+  ],
+  "brct-endpoint-1756": [
+    841,
+    749
+  ],
+  "brct-endpoint-1855": [
+    841,
+    749
+  ],
+  "brct-gap": [
+    445,
+    353
+  ],
+  "card-BRAF": [
+    1212,
+    1034
+  ],
+  "card-P00533": [
+    1101,
+    1009
+  ],
+  "card-P38398-2": [
+    1129,
+    1037
+  ],
+  "card-Q9UIF7": [
+    1077,
+    985
+  ],
+  "dna-binding": [
+    859,
+    767
+  ],
+  "external-P42771": [
+    1224,
+    1132
+  ],
+  "external-Q8N726": [
+    1118,
+    1026
+  ],
+  "features-default": [
+    2490,
+    2398
+  ],
+  "get-P00533-features": [
+    3061,
+    2969
+  ],
+  "get-P00533-function": [
+    4743,
+    4651
+  ],
+  "get-P00533-isoforms": [
+    1694,
+    1602
+  ],
+  "get-P00533-sequence": [
+    2593,
+    2501
+  ],
+  "get-P00533-structures": [
+    2103,
+    2011
+  ],
+  "get-P38398-features": [
+    3086,
+    2994
+  ],
+  "get-P38398-function": [
+    3200,
+    3108
+  ],
+  "get-P38398-isoforms": [
+    1808,
+    1716
+  ],
+  "get-P38398-sequence": [
+    3246,
+    3154
+  ],
+  "get-P38398-structures": [
+    2092,
+    2000
+  ],
+  "get-Q9UIF7-features": [
+    2996,
+    2904
+  ],
+  "get-Q9UIF7-function": [
+    1472,
+    1380
+  ],
+  "get-Q9UIF7-isoforms": [
+    1719,
+    1627
+  ],
+  "get-Q9UIF7-sequence": [
+    1905,
+    1813
+  ],
+  "get-Q9UIF7-structures": [
+    1676,
+    1584
+  ],
+  "isoforms-P00533": [
+    996,
+    904
+  ],
+  "isoforms-P04637": [
+    1339,
+    1247
+  ],
+  "isoforms-Q9UIF7": [
+    1167,
+    1075
+  ],
+  "position-P00533-712": [
+    844,
+    752
+  ],
+  "position-P00533-790": [
+    844,
+    752
+  ],
+  "position-P00533-797": [
+    844,
+    752
+  ],
+  "position-P00533-858": [
+    844,
+    752
+  ],
+  "position-P00533-979": [
+    844,
+    752
+  ],
+  "position-P13569-423": [
+    847,
+    755
+  ],
+  "position-P13569-508": [
+    847,
+    755
+  ],
+  "position-P13569-646": [
+    847,
+    755
+  ],
+  "position-P15056-457": [
+    844,
+    752
+  ],
+  "position-P15056-600": [
+    844,
+    752
+  ],
+  "position-P15056-717": [
+    844,
+    752
+  ],
+  "position-P31749-108": [
+    828,
+    736
+  ],
+  "position-P31749-17": [
+    827,
+    735
+  ],
+  "position-P31749-5": [
+    826,
+    734
+  ],
+  "ring": [
+    830,
+    738
+  ],
+  "sequence-P38398": [
+    2382,
+    2290
+  ],
+  "sequence-P38398-2": [
+    374,
+    282
+  ],
+  "sequence-Q9UIF7": [
+    1064,
+    972
+  ],
+  "sequence-Q9UIF7-2": [
+    848,
+    756
+  ],
+  "structures": [
+    1536,
+    1444
+  ],
+  "walk-isoforms-P04637": [
+    1163,
+    1071
+  ],
+  "walk-isoforms-Q9UIF7": [
+    597,
+    505
+  ]
+}

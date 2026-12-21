@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/drug?select=name%2Cclinpgxid&name=imatch.%5E%28Fluorouracil%7C5FU%7C5%20FU%7C5-FU%7CCarac%7CTolak%7C5%5C.f%5C.u%5C.%7CEfudex%7CEfudix%7CAccusite%7CFluracil%7CRO-29757%7CNSC-19893%7CQueroplex%7CRO%202-9757%7CRO-2-9757%7C5-Fluracil%7CActikerall%7CFluoroplex%7CFluouracil%7C5-Fluoracil%7Cflurouracil%7CFluorouricil%7CPhthoruracil%7C5-Fluoruracil%7C5Fluorouracil%7CFluoro%20Uracil%7CFluoro-uracil%7Cfluoroblastin%29%24&order=name.asc&limit=5",
+  "exchanges": [
+    {
+      "fetched": 1796745065,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "0-0/*",
+      "delay_ms": 137,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"name":"fluorouracil","clinpgxid":"PA128406956"}]
+      }
+    }
+  ]
+}

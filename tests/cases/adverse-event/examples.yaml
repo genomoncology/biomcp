@@ -1,0 +1,55 @@
+{
+  "feature": "adverse-event-search",
+  "live_check": "Synthetic local report headers and dates; no native clinical-positive claim.",
+  "story": "A caller uses generated FAERS examples with literal text and explicit first-receipt bounds.",
+  "replay": "adverse-event/faers-synthetic",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "adverse-event",
+        "pembrolizumab"
+      ],
+      "starts_within": {
+        "/page/total": 450
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/sort": "receipt-desc",
+        "/sources/0/notices/*/kind": {"excludes": "drug-name-search"},
+        "/result/items/0/id": "100",
+        "/result/items": {
+          "count": 5
+        },
+        "/page/total": 20,
+        "/result/source_updated": "2024-09-01",
+        "": {
+          "max_bytes": 1880
+        }
+      },
+      "max_bytes": 1881
+    },
+    {
+      "run": [
+        "search",
+        "adverse-event",
+        "pembrolizumab",
+        "--received-from",
+        "2024-01-01",
+        "--received-to",
+        "2024-12-31"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/received_from": "2024-01-01",
+        "/query/received_to": "2024-12-31",
+        "/result/source_query": "(patient.drug.openfda.generic_name:\"pembrolizumab\" OR patient.drug.openfda.brand_name:\"pembrolizumab\" OR patient.drug.medicinalproduct:\"pembrolizumab\") AND receivedate:[20240101 TO 20241231]",
+        "": {
+          "max_bytes": 2035
+        }
+      },
+      "max_bytes": 2036,
+      "max_tokens": 509
+    }
+  ]
+}

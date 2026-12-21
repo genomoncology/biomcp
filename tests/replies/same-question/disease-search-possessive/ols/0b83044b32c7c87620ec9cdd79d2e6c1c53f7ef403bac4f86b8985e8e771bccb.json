@@ -1,0 +1,60 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=Parkinson%27s%20disease&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 0,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 4,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_14330",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_14330",
+        "label": "Parkinson's disease",
+        "obo_id": "DOID:14330",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C38845",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C38845",
+        "label": "Parkinson's Disease Pathway KEGG",
+        "obo_id": "NCIT:C38845",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C26845",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C26845",
+        "label": "Parkinson Disease",
+        "obo_id": "NCIT:C26845",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0005180",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0005180",
+        "label": "Parkinson disease",
+        "obo_id": "MONDO:0005180",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

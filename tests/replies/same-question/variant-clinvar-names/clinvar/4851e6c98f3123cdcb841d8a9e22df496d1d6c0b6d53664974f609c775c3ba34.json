@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=DPYD%5Bgene%5D%20AND%20%22DPYD%2A2A%22%5BVRNM%5D&retmode=json&retmax=50&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796780744,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 267,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"1","retmax":"1","retstart":"0","idlist":["432"],"translationset":[],"translationstack":[{"term":"DPYD[gene]","field":"gene","count":"768","explode":"N"},{"term":"\"DPYD*2A\"[VRNM]","field":"VRNM","count":"1","explode":"N"},"AND"],"querytranslation":"DPYD[gene] AND \"DPYD*2A\"[VRNM]"}}
+      }
+    }
+  ]
+}

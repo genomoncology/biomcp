@@ -1,0 +1,69 @@
+---
+title: Find FDA adverse event reports for a drug
+description: Count and list FAERS adverse event reports for a drug with BioMCP 1.0, filter them by seriousness, reaction and receipt date, and open one report by its ID.
+goal: The reader counts a drug's FAERS reports with and without filters, lists report IDs, and opens one report's sections, knowing what a report count can and cannot show.
+reader: A researcher, pharmacovigilance analyst or agent builder who needs FDA adverse event report data for a drug
+kind: how-to
+verified: 2026-12-18
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+
+BioMCP <Fact k="version" /> searches the FDA Adverse Event Reporting System (FAERS) through openFDA with `biomcp search adverse-event`. Use this page to count a drug's reports, narrow them by seriousness, reaction or date, and open one report. The example drug is vemurafenib.
+
+FAERS holds spontaneous reports. A report says that someone reported an event while a drug was in use. It does not show that the drug caused the event, and report counts cannot measure risk or compare drugs.
+
+## Requirements
+
+- BioMCP installed and `jq` to run the count and list commands below; see [install](/getting-started/installation/).
+- A network that reaches openFDA. An openFDA key is optional and raises the rate limit; see [keys](/getting-started/api-keys/#set-a-key).
+
+## 1. Count the reports
+
+Each search returns a page of report headers and the total in `page.total`. `--limit 1` keeps the page small when you only need the count:
+
+<Example id="task-faers-counts" />
+
+The first row shows the native total for the vemurafenib search after drug-name expansion. Each filter narrows that set:
+
+| Filter | What it matches |
+| --- | --- |
+| `--serious death` or `--serious hospitalization` | The report's own seriousness flag, not the outcome of one reaction |
+| `--reaction TERM` | A MedDRA reaction term, matched as a phrase |
+| `--received-from DATE --received-to DATE` | The date the FDA first received the report, inclusive. `YYYY-MM-DD`, `YYYY-MM` or `YYYY`; a month or year covers all its days |
+| `--drug-role suspect` | Only reports whose entry for the drug is marked suspect |
+
+Each drug entry on a FAERS report carries the role the report gives it, such as suspect or concomitant. By default a count includes every report that names the drug in any role, so it is not a count of reports that mark the drug suspect. `--drug-role suspect` counts only those. BioMCP checks the role on each candidate report itself and checks at most 100 candidates, so narrow a suspect search by receipt date, as the last two rows do. When more reports match, the reply is `partial` with no rows, and its `next` list offers the newest receipt-date window that fits when BioMCP can find one. The [FAERS source page](/sources/faers/) gives the details.
+
+FAERS includes other names for a drug by default when it can identify it. Use `--exact-term` to search only the names you supply. Repeat `--drug` to send several names. Read the source notice for the names searched and any uncertainty, then keep the returned page arguments to preserve that selection.
+
+## 2. List report IDs
+
+The page lists one header per report: its ID, the `serious` flag (`1` for serious) and the first receipt date as FAERS writes it:
+
+<Example id="task-faers-report" />
+
+`get adverse-event ID` returns the report header. See the [get adverse-event reference](/reference/commands/get-adverse-event/#sections) for sections each source supports. This site shows reports by ID and flags only. Run the `next` commands yourself to read the rows.
+
+## Verify
+
+The first count is in the thousands, and each filtered count is smaller than it.
+
+## If it fails
+
+- A search can finish with zero rows. Check the source outcome and the names searched before reporting a count.
+- A source shows `rate-limited`: openFDA limits keyless requests. Wait, or set an openFDA key.
+- Medical device reports are in MAUDE, not FAERS: add `--source maude`. [Search adverse event reports](/drugs-and-safety/adverse-events/) covers MAUDE and VAERS.
+
+## Limits
+
+FAERS reports are voluntary and unverified, and one event can be reported more than once. Counts are reports, not people. BioMCP returns the reports and totals as openFDA serves them and computes no rate.
+
+## Related
+
+- [Drugs and safety](/drugs-and-safety/) covers labels, approvals and interactions.
+- Reference: [search adverse-event](/reference/commands/search-adverse-event/), [get adverse-event](/reference/commands/get-adverse-event/), [FAERS source](/sources/faers/).
+
+## Next
+
+Read the drug's label text in [read a drug's FDA label](/drugs-and-safety/labels/).

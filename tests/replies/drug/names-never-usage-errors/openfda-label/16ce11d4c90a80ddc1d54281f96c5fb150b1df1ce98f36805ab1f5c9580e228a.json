@@ -1,0 +1,391 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Excedrin%20PM%22%20OR%20openfda.generic_name%3A%22Excedrin%20PM%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796785592,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 186,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-08",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 3
+    }
+  },
+  "results": [
+    {
+      "spl_product_data_elements": [
+        "Excedrin PM Triple Action Caplets and Excedrin Extra Strength Pain Reliever Acetaminophen, Aspirin (NSAID), Caffeine, and Diphenhydramine Citrate Excedrin PM Triple Action Caplets Acetaminophen, Aspirin (NSAID) and Diphenhydramine Citrate BENZOIC ACID CALCIUM CARBONATE FD&C BLUE NO. 1 LOW-SUBSTITUTED HYDROXYPROPYL CELLULOSE, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MALTODEXTRIN MEDIUM-CHAIN TRIGLYCERIDES POLYDEXTROSE POLYSORBATE 80 POVIDONE, UNSPECIFIED STARCH, CORN MICROCRYSTALLINE CELLULOSE STEARIC ACID TALC TITANIUM DIOXIDE FERRIC OXIDE YELLOW ZINC STEARATE ACETAMINOPHEN ACETAMINOPHEN ASPIRIN ASPIRIN DIPHENHYDRAMINE CITRATE DIPHENHYDRAMINE light blue EXPM Excedrin Extra Strength Pain Reliever Acetaminophen, Aspirin (NSAID), and Caffeine BENZOIC ACID CARNAUBA WAX FD&C BLUE NO. 1 HYDROXYPROPYL CELLULOSE, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED LIGHT MINERAL OIL MICROCRYSTALLINE CELLULOSE POLYSORBATE 20 POVIDONE, UNSPECIFIED PROPYLENE GLYCOL DIMETHICONE, UNSPECIFIED SORBITAN MONOLAURATE STEARIC ACID TITANIUM DIOXIDE ACETAMINOPHEN ACETAMINOPHEN ASPIRIN ASPIRIN CAFFEINE CAFFEINE White Capsule-Shaped Tablet E"
+      ],
+      "spl_unclassified_section": [
+        "Excedrin PM Headache",
+        "Other information store at 20°-25°C (68°-77°F). close cap tightly after use. read all product information before using. Keep this box for important information.",
+        "Excedrin Extra Strength [Enter Generic Section here]",
+        "Other information store at 20°-25°C (68°-77°F) close cap tightly after use read all product information before using. Keep this box for important information."
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each caplet) Acetaminophen 250 mg Aspirin 250 mg (NSAID*) Diphenhydramine citrate 38 mg *nonsteroidal anti-inflammatory drug",
+        "Active ingredients (in each caplet) Acetaminophen 250 mg Aspirin 250 mg (NSAID*) Caffeine 65 mg *nonsteroidal anti-inflammatory drug"
+      ],
+      "purpose": [
+        "Purposes Pain reliever Pain reliever Nighttime sleep-aid",
+        "Purpose s Pain reliever Pain reliever Pain reliever aid"
+      ],
+      "indications_and_usage": [
+        "Uses for the temporary relief of occasional headaches and minor aches and pains with accompanying sleeplessness",
+        "Uses temporarily relieves minor aches and pains due to: headache a cold arthritis muscular aches toothache premenstrual & menstrual cramps"
+      ],
+      "warnings": [
+        "Warnings Reye’s syndrome: Children and teenagers who have or are recovering from chicken pox or flu-like symptoms should not use this product. When using this product, if changes in behavior with nausea and vomiting occur, consult a doctor because these symptoms could be an early sign of Reye’s syndrome, a rare but serious illness. Allergy alert: Acetaminophen may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If a skin reaction occurs, stop use and seek medical help right away. Allergy alert: Aspirin may cause a severe allergic reaction which may include: hives facial swelling asthma (wheezing) shock Liver warning: This product contains acetaminophen. Severe liver damage may occur if you take more than 2 caplets in 24 hours, which is the maximum daily amount with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding. The chance is higher if you are age 60 or older have had stomach ulcers or bleeding problems take a blood thinning (anticoagulant) or steroid drug take other drugs containing prescription or nonprescription NSAIDs (aspirin, ibuprofen, naproxen, or others) have 3 or more alcoholic drinks every day while using this product take more or for a longer time than directed Do not use if you have ever had an allergic reaction to acetaminophen, aspirin or any other pain reliever/fever reducer with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. with any other product containing diphenhydramine, even one used on skin in children under 12 years of age Ask a doctor before use if you have liver disease stomach bleeding warning applies to you you have a history of stomach problems, such as heartburn you have high blood pressure, heart disease, liver cirrhosis, or kidney disease you are taking a diuretic you have asthma you have glaucoma you have a breathing problem such as emphysema or chronic bronchitis you have trouble urinating due to an enlarged prostate gland Ask a doctor or pharmacist before use if you are taking a prescription drug for: diabetes gout arthritis any other drug, or are under a doctor’s care for any serious condition any product that contains aspirin, acetaminophen, or any other pain reliever/fever reducer sedatives or tranquilizers When using this product drowsiness will occur avoid alcoholic drinks do not drive a motor vehicle or operate machinery Stop use and ask a doctor if an allergic reaction occurs. Seek medical help right away. you experience any of the following signs of stomach bleeding: feel faint vomit blood have bloody or black stools have stomach pain that does not get better sleeplessness persists continuously for more than 2 weeks. Insomnia may be a symptom of a serious underlying medical illness. pain gets worse or last for more than 10 days painful area is red or swollen ringing in the ears or a loss of hearing occurs any new symptoms occur These could be signs of a serious condition If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use aspirin during the last three months of pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.",
+        "Warnings Reye’s syndrome: Children and teenagers who have or are recovering from chicken pox or flu-like symptoms should not use this product. When using this product, if changes in behavior with nausea and vomiting occur, consult a doctor because these symptoms could be an early sign of Reye’s syndrome, a rare but serious illness. Allergy alert: Acetaminophen may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If a skin reaction occurs, stop use and seek medical help right away. Allergy alert: Aspirin may cause a severe allergic reaction which may include: hives facial swelling asthma (wheezing) shock Liver warning: This product contains acetaminophen. Severe liver damage may occur if you take more than 8 caplets in 24 hours, which is the maximum daily amount with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding. The chance is higher if you are age 60 or older have had stomach ulcers or bleeding problems take a blood thinning (anticoagulant) or steroid drug take other drugs containing prescription or nonprescription NSAIDs (aspirin, ibuprofen, naproxen, or others) have 3 or more alcoholic drinks every day while using this product take more or for a longer time than directed Caffeine warning: The recommended dose of this product contains about as much caffeine as a cup of coffee. Limit the use of caffeine-containing medications, foods, or beverages while taking this product because too much caffeine may cause nervousness, irritability, sleeplessness, and occasionally, rapid heart beat. Do not use if you have ever had an allergic reaction to acetaminophen, aspirin or any other pain reliever/fever reducer with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. Ask a doctor before use if you have liver disease stomach bleeding warning applies to you you have a history of stomach problems, such as heartburn you have high blood pressure, heart disease, liver cirrhosis, or kidney disease you are taking a diuretic you have asthma Ask a doctor or pharmacist before use if you are taking a prescription drug for diabetes, gout, or arthritis any other drug, or are under a doctor’s care for any serious condition Stop use and ask a doctor if an allergic reaction occurs. Seek medical help right away. you experience any of the following signs of stomach bleeding: feel faint vomit blood have bloody or black stools have stomach pain that does not get better ringing in the ears or a loss of hearing occurs painful area is red or swollen pain gets worse or last for more than 10 days fever gets worse or lasts for more than 3 days any new symptoms occur These could be signs of a serious condition If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use aspirin during the last three months of pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+      ],
+      "do_not_use": [
+        "Do not use if you have ever had an allergic reaction to acetaminophen, aspirin or any other pain reliever/fever reducer with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. with any other product containing diphenhydramine, even one used on skin in children under 12 years of age",
+        "Do not use if you have ever had an allergic reaction to acetaminophen, aspirin or any other pain reliever/fever reducer with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist."
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if you have liver disease stomach bleeding warning applies to you you have a history of stomach problems, such as heartburn you have high blood pressure, heart disease, liver cirrhosis, or kidney disease you are taking a diuretic you have asthma you have glaucoma you have a breathing problem such as emphysema or chronic bronchitis you have trouble urinating due to an enlarged prostate gland",
+        "Ask a doctor before use if you have liver disease stomach bleeding warning applies to you you have a history of stomach problems, such as heartburn you have high blood pressure, heart disease, liver cirrhosis, or kidney disease you are taking a diuretic you have asthma"
+      ],
+      "ask_doctor_or_pharmacist": [
+        "Ask a doctor or pharmacist before use if you are taking a prescription drug for: diabetes gout arthritis any other drug, or are under a doctor’s care for any serious condition any product that contains aspirin, acetaminophen, or any other pain reliever/fever reducer sedatives or tranquilizers",
+        "Ask a doctor or pharmacist before use if you are taking a prescription drug for diabetes, gout, or arthritis any other drug, or are under a doctor’s care for any serious condition"
+      ],
+      "when_using": [
+        "When using this product drowsiness will occur avoid alcoholic drinks do not drive a motor vehicle or operate machinery"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if an allergic reaction occurs. Seek medical help right away. you experience any of the following signs of stomach bleeding: feel faint vomit blood have bloody or black stools have stomach pain that does not get better sleeplessness persists continuously for more than 2 weeks. Insomnia may be a symptom of a serious underlying medical illness. pain gets worse or last for more than 10 days painful area is red or swollen ringing in the ears or a loss of hearing occurs any new symptoms occur These could be signs of a serious condition",
+        "Stop use and ask a doctor if an allergic reaction occurs. Seek medical help right away. you experience any of the following signs of stomach bleeding: feel faint vomit blood have bloody or black stools have stomach pain that does not get better ringing in the ears or a loss of hearing occurs painful area is red or swollen pain gets worse or last for more than 10 days fever gets worse or lasts for more than 3 days any new symptoms occur These could be signs of a serious condition"
+      ],
+      "pregnancy_or_breast_feeding": [
+        "If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use aspirin during the last three months of pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery.",
+        "If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use aspirin during the last three months of pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery."
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.",
+        "Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+      ],
+      "dosage_and_administration": [
+        "Directions do not use more than directed do not use in children under 12 years of age adults and children 12 years of age and over: take 2 caplets at bedtime, with a full glass of water do not take more than 2 caplets in 24 hours, unless directed by a doctor",
+        "Directions do not use more than directed drink a full glass of water with each dose adults and children 12 years and over: take 2 caplets every 6 hours; not more than 8 caplets in 24 hours children under 12 years: ask a doctor"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients benzoic acid, calcium carbonate, FD&C blue#1 aluminum lake, hydroxypropyl cellulose low substituted, hypromellose, magnesium stearate, maltodextrin, medium-chain triglycerides, polydextrose, polysorbate 80, povidone, pregelatinized corn starch, silicified microcrystalline cellulose, stearic acid, talc, titanium dioxide, yellow iron oxide, zinc stearate",
+        "Inactive ingredients benzoic acid, carnauba wax, FD&C blue #1, hydroxypropylcellulose, hypromellose, light mineral oil, microcrystalline cellulose, polysorbate 20, povidone, propylene glycol, simethicone emulsion, sorbitan monolaurate, stearic acid, titanium dioxide"
+      ],
+      "questions": [
+        "Questions or comments? 1-800-452-0051",
+        "Questions or comments? 1-800-452-0051"
+      ],
+      "package_label_principal_display_panel": [
+        "Principal Display Panel (Excedrin PM Headache) DO NOT TAKE BOTH PRODUCTS AT THE SAME TIME. USE PRODUCTS AS DIRECTED. NDC 0067-2056-24 EXCEDRIN ® PM HEADACHE Acetaminophen, Aspirin (NSAID) and Diphenhydramine Citrate Pain Reliever/Nighttime Sleep-Aid Triple Action Formula Caffeine-Free Non-Habit Forming 24 CAPLETS TAMPER-EVIDENT BOTTLE DO NOT USE IF INNER FOIL SEAL IMPRINTED WITH “SEALED for YOUR PROTECTION” IS BROKEN OR MISSING Distributed by: GSK Consumer Healthcare Warren, NJ 07059 ©2015 GSK or its licensor. Visit us at www.excedrin.com 46172695 Excedrin PM 24 count carton",
+        "Principal Display Panel (Excedrin Extra Strength) NDC 0067-2000-91 EXCEDRIN ® EXTRA STRENGTH Acetaminophen, Aspirin (NSAID) and Caffeine Pain Reliever / Pain Reliever Aid 100 CAPLETS TAMPER-EVIDENT BOTTLE DO NOT USE IF INNER FOIL SEAL IMPRINTED WITH “SEALED for YOUR PROTECTION” IS BROKEN OR MISSING Distributed by: GSK Consumer Healthcare, Warren, NJ 07059 ©2015 GSK group of companies or its licensor. All rights reserved. Visit us at www.excedrin.com DO NOT TAKE BOTH PRODUCTS AT THE SAME TIME. USE PRODUCTS AS DIRECTED. 46172044 46172044_Excedrin Extra Strength Caplets_100 ct"
+      ],
+      "set_id": "444fa225-c204-45d1-b3b3-aa5650ee5d07",
+      "id": "4b80de14-ddcc-e314-e063-6394a90aaa0f",
+      "effective_time": "20260223",
+      "version": "6",
+      "openfda": {
+        "application_number": [
+          "M013"
+        ],
+        "brand_name": [
+          "Excedrin PM Triple Action Caplets and Excedrin Extra Strength Pain Reliever"
+        ],
+        "generic_name": [
+          "ACETAMINOPHEN, ASPIRIN (NSAID), CAFFEINE, AND DIPHENHYDRAMINE CITRATE"
+        ],
+        "manufacturer_name": [
+          "Haleon US Holdings LLC"
+        ],
+        "product_ndc": [
+          "0067-8148"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "rxcui": [
+          "209468",
+          "308297",
+          "1593110",
+          "1593116",
+          "2047427",
+          "2047428"
+        ],
+        "spl_id": [
+          "4b80de14-ddcc-e314-e063-6394a90aaa0f"
+        ],
+        "spl_set_id": [
+          "444fa225-c204-45d1-b3b3-aa5650ee5d07"
+        ],
+        "package_ndc": [
+          "0067-8148-01",
+          "0067-2056-24",
+          "0067-2000-91"
+        ],
+        "is_original_packager": [
+          true
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Excedrin PM Triple Action Caplets and Excedrin Tension Headache Acetaminophen, Aspirin (NSAID), Caffeine, and Diphenhydramine Citrate Excedrin PM Triple Action Caplets Acetaminophen, Aspirin (NSAID) and Diphenhydramine Citrate ACETAMINOPHEN ACETAMINOPHEN ASPIRIN ASPIRIN DIPHENHYDRAMINE CITRATE DIPHENHYDRAMINE BENZOIC ACID CALCIUM CARBONATE FD&C BLUE NO. 1 LOW-SUBSTITUTED HYDROXYPROPYL CELLULOSE, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MALTODEXTRIN MEDIUM-CHAIN TRIGLYCERIDES POLYDEXTROSE POLYSORBATE 80 POVIDONE, UNSPECIFIED STARCH, CORN MICROCRYSTALLINE CELLULOSE STEARIC ACID TALC TITANIUM DIOXIDE FERRIC OXIDE YELLOW ZINC STEARATE light blue EXPM Excedrin Tension Headache Acetaminophen, Caffeine ACETAMINOPHEN ACETAMINOPHEN CAFFEINE CAFFEINE BENZOIC ACID D&C RED NO. 27 ALUMINUM LAKE FD&C BLUE NO. 2 FD&C YELLOW NO. 6 MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE, UNSPECIFIED STARCH, CORN STEARIC ACID TITANIUM DIOXIDE TALC (Caplet) ETH"
+      ],
+      "spl_unclassified_section": [
+        "Excedrin PM Headache",
+        "Other information • store at 20°-25°C (68°-77°F). • close cap tightly after use. • read all product information before using. Keep this box for important information.",
+        "Excedrin Tension Headache",
+        "Other information • store at 20°-25°C (68°-77°F) • close cap tightly after use read all product information before using. Keep this box for important information."
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each caplet) Acetaminophen 250 mg Aspirin 250 mg (NSAID*) Diphenhydramine citrate 38 mg *nonsteroidal anti-inflammatory drug",
+        "Active Ingredients (in each caplet) Acetaminophen 500 mg Caffeine 65 mg"
+      ],
+      "purpose": [
+        "Purposes Pain Reliever Pain Reliever Nighttime sleep-aid",
+        "Purpose s Pain reliever Pain reliever aid"
+      ],
+      "indications_and_usage": [
+        "Uses • for the temporary relief of occasional headaches and minor aches and pains with accompanying sleeplessness",
+        "Uses • temporarily relieves minor aches and pain due to: o headache muscular aches"
+      ],
+      "warnings": [
+        "Warnings Reye’s syndrome: Children and teenagers who have or are recovering from chicken pox or flu-like symptoms should not use this product. When using this product, if changes in behavior with nausea and vomiting occur, consult a doctor because these symptoms could be an early sign of Reye’s syndrome, a rare but serious illness. Allergy alert: Acetaminophen may cause severe skin reactions. Symptoms may include: • skin reddening • blisters • rash If a skin reaction occurs, stop use and seek medical help right away. Allergy alert: Aspirin may cause a severe allergic reaction which may include: • hives • facial swelling • asthma (wheezing) • shock Liver warning: This product contains acetaminophen. Severe liver damage may occur if you take • more than 2 caplets in 24 hours, which is the maximum daily amount • with other drugs containing acetaminophen • 3 or more alcoholic drinks every day while using this product Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding. The chance is higher if you • are age 60 or older • have had stomach ulcers or bleeding problems • take a blood thinning (anticoagulant) or steroid drug • take other drugs containing prescription or nonprescription NSAIDs (aspirin, ibuprofen, naproxen, or others) • have 3 or more alcoholic drinks every day while using this product • take more or for a longer time than directed Do not use • if you have ever had an allergic reaction to acetaminophen, aspirin or any other pain reliever/fever reducer • with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. • with any other product containing diphenhydramine, even one used on skin • in children under 12 years of age Ask a doctor before use if • you have liver disease • stomach bleeding warning applies to you • you have a history of stomach problems, such as heartburn • you have high blood pressure, heart disease, liver cirrhosis, or kidney disease • you are taking a diuretic • you have asthma • you have glaucoma • you have a breathing problem such as emphysema or chronic bronchitis • you have trouble urinating due to an enlarged prostate gland Ask a doctor or pharmacist before use if you are taking • a prescription drug for: o diabetes o gout o arthritis • any other drug, or are under a doctor’s care for any serious condition • any product that contains aspirin, acetaminophen, or any other pain reliever/fever reducer • sedatives or tranquilizers When using this product • drowsiness will occur • avoid alcoholic drinks • do not drive a motor vehicle or operate machinery Stop use and ask a doctor if • an allergic reaction occurs. Seek medical help right away. • you experience any of the following signs of stomach bleeding: o feel faint o vomit blood o have bloody or black stools o have stomach pain that does not get better • sleeplessness persists continuously for more than 2 weeks. Insomnia may be a symptom of a serious underlying medical illness. • pain gets worse or last for more than 10 days • painful area is red or swollen • ringing in the ears or a loss of hearing occurs • any new symptoms occur These could be signs of a serious condition If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use aspirin during the last three months of pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.",
+        "Warnings Allergy alert: Acetaminophen may cause severe skin reactions. Symptoms may include: • skin reddening • blisters • rash If a skin reaction occurs, stop use and seek medical help right away. Liver warning: This product contains acetaminophen. Severe liver damage may occur if you take • more than 6 caplets in 24 hours, which is the maximum daily amount • with other drugs containing acetaminophen • 3 or more alcoholic drinks every day while using this product Caffeine warning: The recommended dose of this product contains about as much caffeine as a cup of coffee. Limit the use of caffeine-containing medications, foods, or beverages while taking this product because too much caffeine may cause nervousness, irritability, sleeplessness, and occasionally, rapid heart beat Do not use • if you are allergic to acetaminophen • with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. Ask a doctor before use if • you have liver disease Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin Stop use and ask a doctor if • any new symptoms occur • painful area is red or swollen • pain gets worse or lasts for more than 10 days • fever gets worse or lasts for more than 3 days These could be signs of a serious condition If pregnant or breast-feeding, ask a health professional before use. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+      ],
+      "do_not_use": [
+        "Do not use • if you have ever had an allergic reaction to acetaminophen, aspirin or any other pain reliever/fever reducer • with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. • with any other product containing diphenhydramine, even one used on skin • in children under 12 years of age",
+        "Do not use • if you are allergic to acetaminophen • with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist."
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if • you have liver disease • stomach bleeding warning applies to you • you have a history of stomach problems, such as heartburn • you have high blood pressure, heart disease, liver cirrhosis, or kidney disease • you are taking a diuretic • you have asthma • you have glaucoma • you have a breathing problem such as emphysema or chronic bronchitis • you have trouble urinating due to an enlarged prostate gland",
+        "Ask a doctor before use if • you have liver disease"
+      ],
+      "ask_doctor_or_pharmacist": [
+        "Ask a doctor or pharmacist before use if you are taking • a prescription drug for: o diabetes o gout o arthritis • any other drug, or are under a doctor’s care for any serious condition • any product that contains aspirin, acetaminophen, or any other pain reliever/fever reducer • sedatives or tranquilizers",
+        "Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin"
+      ],
+      "when_using": [
+        "When using this product • drowsiness will occur • avoid alcoholic drinks • do not drive a motor vehicle or operate machinery"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if • an allergic reaction occurs. Seek medical help right away. • you experience any of the following signs of stomach bleeding: o feel faint o vomit blood o have bloody or black stools o have stomach pain that does not get better • sleeplessness persists continuously for more than 2 weeks. Insomnia may be a symptom of a serious underlying medical illness. • pain gets worse or last for more than 10 days • painful area is red or swollen • ringing in the ears or a loss of hearing occurs • any new symptoms occur These could be signs of a serious condition",
+        "Stop use and ask a doctor if • any new symptoms occur • painful area is red or swollen • pain gets worse or lasts for more than 10 days • fever gets worse or lasts for more than 3 days These could be signs of a serious condition"
+      ],
+      "pregnancy_or_breast_feeding": [
+        "If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use aspirin during the last three months of pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery.",
+        "If pregnant or breast-feeding, ask a health professional before use."
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.",
+        "Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+      ],
+      "dosage_and_administration": [
+        "Directions • do not use more than directed • do not use in children under 12 years of age • adults and children 12 years of age and over: take 2 caplets at bedtime, with a full glass of water • do not take more than 2 caplets in 24 hours, unless directed by a doctor",
+        "Directions • do not use more than directed • adults and children 12 years and over; take 2 caplets every 6 hours; not more than 6 caplets in 24 hours children under 12 years: ask a doctor"
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients benzoic acid, calcium carbonate, FD&C blue#1 aluminum lake, hydroxypropyl cellulose low substituted, hypromellose, magnesium stearate, maltodextrin, medium-chain triglycerides, polydextrose, polysorbate 80, povidone, pregelatinized corn starch, silicified microcrystalline cellulose, stearic acid, talc, titanium dioxide, yellow iron oxide, zinc stearate",
+        "Inactive Ingredients benzoic acid, D&C red #27 aluminum lake, FD&C blue #2 aluminum lake, FD&C yellow #6 aluminum lake, magnesium stearate, microcrystalline cellulose, polyethylene glycol, polyvinyl alcohol, povidone, pregelatinized starch, stearic acid, talc, titanium dioxide"
+      ],
+      "questions": [
+        "Questions or comments? 1-800-452-0051",
+        "Questions or comments? 1-800-452-0051"
+      ],
+      "package_label_principal_display_panel": [
+        "Principal Display Panel (Excedrin PM Headache) DO NOT TAKE BOTH PRODUCTS AT THE SAME TIME. USE PRODUCTS AS DIRECTED. NDC 0067-2056-24 EXCEDRIN ® PM HEADACHE Acetaminophen, Aspirin (NSAID) and Diphenhydramine Citrate Pain Reliever/Nighttime Sleep-Aid Triple Action Formula Caffeine-Free Non-Habit Forming 24 CAPLETS TAMPER-EVIDENT BOTTLE DO NOT USE IF INNER FOIL SEAL IMPRINTED WITH “SEALED for YOUR PROTECTION” IS BROKEN OR MISSING Distributed by: GSK Consumer Healthcare Warren, NJ 07059 ©2015 GSK or its licensor. Visit us at www.excedrin.com 46172695 Excedrin PM 24 count carton",
+        "Principal Display Panel (Excedrin Tension Headache) NDC 0067-8139-02 EXCEDRIN ® TENSION HEADACHE Acetaminophen and Caffeine Pain Reliever / Pain Reliever Aid Aspirin Free 100 CAPLETS TAMPER-EVIDENT BOTTLE DO NOT USE IF INNER FOIL SEAL IMPRINTED WITH “SEALED for YOUR PROTECTION” IS BROKEN OR MISSING Distributed by: GSK Consumer Healthcare, Warren, NJ 07059 ©2016 GSK group of companies or its licensor. All rights reserved. Trademarks are owned by or licensed to the GSK group of companies Visit us at www.excedrin.com 46177300 46177300_Excedrin Tension Headache_100 ct.JPG"
+      ],
+      "set_id": "978a9d27-6d41-42cb-a193-11314923d2ac",
+      "id": "5b0f5eff-6fa1-4334-a51c-fd79e54e209b",
+      "effective_time": "20240314",
+      "version": "5",
+      "openfda": {
+        "application_number": [
+          "M013"
+        ],
+        "brand_name": [
+          "Excedrin PM Triple Action Caplets and Excedrin Tension Headache"
+        ],
+        "generic_name": [
+          "ACETAMINOPHEN, ASPIRIN (NSAID), CAFFEINE, AND DIPHENHYDRAMINE CITRATE"
+        ],
+        "manufacturer_name": [
+          "Haleon US Holdings LLC"
+        ],
+        "product_ndc": [
+          "0067-8147"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "rxcui": [
+          "307686",
+          "404172",
+          "1593110",
+          "1593116"
+        ],
+        "spl_id": [
+          "5b0f5eff-6fa1-4334-a51c-fd79e54e209b"
+        ],
+        "spl_set_id": [
+          "978a9d27-6d41-42cb-a193-11314923d2ac"
+        ],
+        "package_ndc": [
+          "0067-8147-01",
+          "0067-2056-24",
+          "0067-8139-02"
+        ],
+        "is_original_packager": [
+          true
+        ]
+      }
+    },
+    {
+      "spl_product_data_elements": [
+        "Excedrin PM Triple Action Caplets Acetaminophen, Aspirin (NSAID) and Diphenhydramine Citrate ACETAMINOPHEN ACETAMINOPHEN ASPIRIN ASPIRIN DIPHENHYDRAMINE CITRATE DIPHENHYDRAMINE BENZOIC ACID CALCIUM CARBONATE FD&C BLUE NO. 1 ALUMINUM LAKE FERRIC OXIDE YELLOW HYPROMELLOSE, UNSPECIFIED LOW-SUBSTITUTED HYDROXYPROPYL CELLULOSE, UNSPECIFIED MAGNESIUM STEARATE MALTODEXTRIN MEDIUM-CHAIN TRIGLYCERIDES POLYDEXTROSE POLYSORBATE 80 POVIDONE, UNSPECIFIED STARCH, CORN MICROCRYSTALLINE CELLULOSE STEARIC ACID TALC TITANIUM DIOXIDE ZINC STEARATE light blue oblong shaped tablet EXPM"
+      ],
+      "active_ingredient": [
+        "Active ingredients (in each caplet) Acetaminophen 250 mg Aspirin 250 mg (NSAID*) Diphenhydramine citrate 38 mg *nonsteroidal anti-inflammatory drug"
+      ],
+      "purpose": [
+        "Purposes Pain Reliever Pain Reliever Nighttime sleep-aid"
+      ],
+      "indications_and_usage": [
+        "Uses • for the temporary relief of occasional headaches and minor aches and pains with accompanying sleeplessness"
+      ],
+      "warnings": [
+        "Warnings Reye’s syndrome: Children and teenagers who have or are recovering from chicken pox or flu-like symptoms should not use this product. When using this product, if changes in behavior with nausea and vomiting occur, consult a doctor because these symptoms could be an early sign of Reye’s syndrome, a rare but serious illness. Allergy alert: Acetaminophen may cause severe skin reactions. Symptoms may include: • skin reddening • blisters • rash If a skin reaction occurs, stop use and seek medical help right away. Allergy alert: Aspirin may cause a severe allergic reaction which may include: • hives • facial swelling • asthma (wheezing) • shock Liver warning: This product contains acetaminophen. Severe liver damage may occur if you take • more than 2 caplets in 24 hours, which is the maximum daily amount • with other drugs containing acetaminophen • 3 or more alcoholic drinks every day while using this product Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding. The chance is higher if you • are age 60 or older • have had stomach ulcers or bleeding problems • take a blood thinning (anticoagulant) or steroid drug • take other drugs containing prescription or nonprescription NSAIDs (aspirin, ibuprofen, naproxen, or others) • have 3 or more alcoholic drinks every day while using this product • take more or for a longer time than directed Do not use • if you have ever had an allergic reaction to acetaminophen, aspirin or any other pain reliever/fever reducer • with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. • with any other product containing diphenhydramine, even one used on skin • in children under 12 years of age Ask a doctor before use if • you have liver disease • stomach bleeding warning applies to you • you have a history of stomach problems, such as heartburn • you have high blood pressure, heart disease, liver cirrhosis, or kidney disease • you are taking a diuretic • you have asthma • you have glaucoma • you have a breathing problem such as emphysema or chronic bronchitis • you have trouble urinating due to an enlarged prostate gland Ask a doctor or pharmacist before use if you are taking • a prescription drug for: • diabetes • gout • arthritis • any other drug, or are under a doctor’s care for any serious condition • any product that contains aspirin, acetaminophen, or any other pain reliever/fever reducer • sedatives or tranquilizers When using this product • drowsiness will occur • avoid alcoholic drinks • do not drive a motor vehicle or operate machinery Stop use and ask a doctor if • an allergic reaction occurs. Seek medical help right away. • you experience any of the following signs of stomach bleeding: • feel faint • vomit blood • have bloody or black stools • have stomach pain that does not get better • sleeplessness persists continuously for more than 2 weeks. Insomnia may be a symptom of a serious underlying medical illness. • pain gets worse or last for more than 10 days • painful area is red or swollen • ringing in the ears or a loss of hearing occurs • any new symptoms occur These could be signs of a serious condition If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use aspirin at 20 weeks or later in pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+      ],
+      "do_not_use": [
+        "Do not use • if you have ever had an allergic reaction to acetaminophen, aspirin or any other pain reliever/fever reducer • with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. • with any other product containing diphenhydramine, even one used on skin • in children under 12 years of age"
+      ],
+      "ask_doctor": [
+        "Ask a doctor before use if • you have liver disease • stomach bleeding warning applies to you • you have a history of stomach problems, such as heartburn • you have high blood pressure, heart disease, liver cirrhosis, or kidney disease • you are taking a diuretic • you have asthma • you have glaucoma • you have a breathing problem such as emphysema or chronic bronchitis • you have trouble urinating due to an enlarged prostate gland"
+      ],
+      "ask_doctor_or_pharmacist": [
+        "Ask a doctor or pharmacist before use if you are taking • a prescription drug for: • diabetes • gout • arthritis • any other drug, or are under a doctor’s care for any serious condition • any product that contains aspirin, acetaminophen, or any other pain reliever/fever reducer • sedatives or tranquilizers"
+      ],
+      "when_using": [
+        "When using this product • drowsiness will occur • avoid alcoholic drinks • do not drive a motor vehicle or operate machinery"
+      ],
+      "stop_use": [
+        "Stop use and ask a doctor if • an allergic reaction occurs. Seek medical help right away. • you experience any of the following signs of stomach bleeding: • feel faint • vomit blood • have bloody or black stools • have stomach pain that does not get better • sleeplessness persists continuously for more than 2 weeks. Insomnia may be a symptom of a serious underlying medical illness. • pain gets worse or last for more than 10 days • painful area is red or swollen • ringing in the ears or a loss of hearing occurs • any new symptoms occur These could be signs of a serious condition"
+      ],
+      "pregnancy_or_breast_feeding": [
+        "If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use aspirin at 20 weeks or later in pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery."
+      ],
+      "keep_out_of_reach_of_children": [
+        "Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+      ],
+      "dosage_and_administration": [
+        "Directions • do not use more than directed • do not use in children under 12 years of age • adults and children 12 years of age and over: take 2 caplets at bedtime, with a full glass of water • do not take more than 2 caplets in 24 hours, unless directed by a doctor"
+      ],
+      "spl_unclassified_section": [
+        "Other information • each caplet contains: 75 mg calcium • store at 20°-25°C (68°-77°F). • close cap tightly after use. • read all product information before using. Keep this box for important information."
+      ],
+      "inactive_ingredient": [
+        "Inactive ingredients benzoic acid, calcium carbonate, FD&C blue no. 1 aluminum lake, ferric oxide yellow, hypromellose, low substituted hydroxypropyl cellulose, magnesium stearate, maltodextrin, medium-chain triglycerides, polydextrose, polysorbate 80, povidone, pregelatinized corn starch, silicified microcrystalline cellulose, stearic acid, talc, titanium dioxide, zinc stearate"
+      ],
+      "questions": [
+        "Questions or comments? 1-800-468-7746"
+      ],
+      "package_label_principal_display_panel": [
+        "Principal Display Panel EXCEDRIN PM HEADACHE Acetaminophen 250 mg , Aspirin 250 mg (NSAID) and Diphenhydramine Citrate 38 mg Pain Reliever/Nighttime Sleep-Aid Caffeine-Free Non-Habit Forming ACTUAL SIZE 24 CAPLETS TAMPER-EVIDENT BOTTLE DO NOT USE IF INNER FOIL SEAL IMPRINTED WITH “SEALED for YOUR PROTECTION” IS BROKEN OR MISSING Distributed by: Haleon, Warren, NJ 07059 ©2023 Haleon or licensor. Trademarks are owned by or licensed to the Haleon group of companies. 62000000201994 Excedrin PM Headache 24 ct"
+      ],
+      "set_id": "b3812d27-40af-40d7-864a-dfa4ae34cb9e",
+      "id": "8304e801-1a21-42b1-ad99-dd8621be478a",
+      "effective_time": "20240314",
+      "version": "9",
+      "openfda": {
+        "application_number": [
+          "M013"
+        ],
+        "brand_name": [
+          "Excedrin PM Triple Action Caplets"
+        ],
+        "generic_name": [
+          "ACETAMINOPHEN, ASPIRIN (NSAID) AND DIPHENHYDRAMINE CITRATE"
+        ],
+        "manufacturer_name": [
+          "Haleon US Holdings LLC"
+        ],
+        "product_ndc": [
+          "0067-2056"
+        ],
+        "product_type": [
+          "HUMAN OTC DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "ACETAMINOPHEN",
+          "ASPIRIN",
+          "DIPHENHYDRAMINE CITRATE"
+        ],
+        "rxcui": [
+          "1593110",
+          "1593116"
+        ],
+        "spl_id": [
+          "8304e801-1a21-42b1-ad99-dd8621be478a"
+        ],
+        "spl_set_id": [
+          "b3812d27-40af-40d7-864a-dfa4ae34cb9e"
+        ],
+        "package_ndc": [
+          "0067-2056-24",
+          "0067-2056-91"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "nui": [
+          "N0000000160",
+          "N0000008836",
+          "M0001335",
+          "N0000175722",
+          "N0000175578",
+          "N0000008832"
+        ],
+        "pharm_class_moa": [
+          "Cyclooxygenase Inhibitors [MoA]"
+        ],
+        "pharm_class_pe": [
+          "Decreased Prostaglandin Production [PE]",
+          "Decreased Platelet Aggregation [PE]"
+        ],
+        "pharm_class_cs": [
+          "Anti-Inflammatory Agents, Non-Steroidal [CS]"
+        ],
+        "pharm_class_epc": [
+          "Nonsteroidal Anti-inflammatory Drug [EPC]",
+          "Platelet Aggregation Inhibitor [EPC]"
+        ],
+        "unii": [
+          "362O9ITL9D",
+          "R16CO5Y76E",
+          "4OD433S209"
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

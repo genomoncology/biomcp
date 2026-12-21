@@ -1,0 +1,64 @@
+{
+ "projection": "openFDA label name pages keep only effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage of each label; every other reply, meta and request identity are the original live reply's. sha256 is of the original body as canonical JSON.",
+ "job": "j58425",
+ "retrieved": "2026-12-08",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "drugsfda/4608a0b76a4464b62795056732e3dd6db7cc481398f8b275e36580e8a4973b3e.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA076295%22%20OR%20%22ANDA076539%22%20OR%20%22ANDA078523%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "drugsfda/65dda6ea1e7f405b8dd272619699938aea62f52e9740b31e2126dd26740d4391.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA070868%22%20OR%20%22ANDA073178%22%20OR%20%22ANDA073229%22%20OR%20%22ANDA073484%22%20OR%20%22ANDA075379%22%20OR%20%22ANDA075782%22%20OR%20%22ANDA090517%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "openfda-label/3e3b50b49ee098d94c7ae8f07642342ee0f564685f72f6c0eca4e75918268880.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad",
+   "sha256": "6b9bdb7b314882f47473f5c35520e8178303ba0f1f7b93f3917e926b5ee22355",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/42933b49103ef956cb492adc905bec1b8e4adec653dd69fa25b8162caae3bbb5.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22cef3e335-5891-412f-89c4-79fcd2f145b7%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "8c0eab9247dc8ecad62ca818ceb4ee40d12804d3fddef83bc1708e6a04d3bdf7",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/55776de3924b3f2c6e90163fca2bfb3a51330596c1f3edcad4211abb037924b3.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=cef3e335-5891-412f-89c4-79fcd2f145b7",
+   "sha256": "ebfa4893eeeccda658351cf6f95c9003859dc79d0cc5b5d584e8af1777a20301",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/57d88ca3a041714d324078f17ce5c70c5a68dd3ef6bda52b011e93bcc16796ce.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22valproic%20acid%22%20OR%20openfda.generic_name%3A%22valproic%20acid%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "819c70933bd2e6f67c8c4d248ef74a9e6002c4eedea09f0339714d69bdcff1c2",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/8d561b5e843a2b4f58280e3d1d5454f51ebaddc80ba41052878c199d5173801e.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22valproate%22%20OR%20openfda.generic_name%3A%22valproate%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "0508ec6e7fab1858692825788f62d4edf4a8d3b378fba537190d49da1c8a5b82",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/983910af8835a48649c8c1149ce415077eae357eeb217a9838262078af655bfe.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%228d5fc1c1-d3c0-497e-971b-6c4dba9a3fad%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "e7743b49e7cff298c72afa34717be34f81bd7a09dfc8b5f26c477d4b6443624c",
+   "status": 200
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%223b124a29-30bd-d30e-e063-6294a90ac4ca%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "6a728b8f5d35c552b72d920a99c306856a09e1cc4c1b0e644772a21a0e6b49be",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58765",
+   "note": "label read the label rule opens, fetched live for this folder"
+  }
+ ]
+}

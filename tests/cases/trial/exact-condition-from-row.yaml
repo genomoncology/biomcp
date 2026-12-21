@@ -1,0 +1,19 @@
+feature: trial-search
+story: Follow the exact-condition command offered after a condition-word mismatch. It searches the returned row's registered spelling of the searched condition, not the first condition of the first row, and gets the registry count.
+live_check: public
+verified: BioMCP recorded the broad search and its emitted follow-up from ClinicalTrials.gov in job j50774.
+replay: trial/exact-condition-from-row
+steps:
+  - run: [search, trial, --condition, neuronal ceroid lipofuscinosis, --limit, "10"]
+    expect:
+      /status: complete
+      /result/items/0/conditions/items/0: Juvenile Neuronal Ceroid Lipofuscinosis
+      /result/items/8/conditions/items/0: Neuronal Ceroid Lipofuscinosis
+      /sources/0/notices/*/kind:
+        includes: condition-word-mismatch
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/condition: [Neuronal Ceroid Lipofuscinosis]
+      /query/exact_condition: true
+      /page/total: 29

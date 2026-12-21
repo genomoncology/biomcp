@@ -1,0 +1,31 @@
+feature: gwas-search
+story: GWAS Catalog matches a trait ID in any letter case and replies with its own spelling, including mixed-case Orphanet IDs and a known trait with no associations.
+replay: gwas/trait-id-case
+steps:
+- run: [search, gwas, --trait-id, mondo_0004989, --limit, '1']
+  expect:
+    /status: complete
+    /page/total: 2094
+    /page/returned: 1
+    /result/items/0/id: "association:41310323"
+    /result/items/0/ontology_traits/*/id: {includes: MONDO_0004989}
+    /next/*/kind: {excludes: fresh}
+- run: [search, gwas, --trait-id, MONDO_0004989, --limit, '1']
+  expect:
+    /status: complete
+    /page/total: 2094
+    /result/items/0/id: "association:41310323"
+- run: [search, gwas, --trait-id, Orphanet_79211, --limit, '1']
+  expect:
+    /status: complete
+    /page/total: 40
+    /result/items/0/id: "association:228353726"
+    /result/items/0/ontology_traits/*/id: {includes: Orphanet_79211}
+- run: [search, gwas, --trait-id, orphanet_101992, --limit, '1']
+  expect:
+    /status: complete
+    /page/total: 0
+    /sources/0/source: gwas
+    /sources/0/state: ok
+    /sources/0/count: 0
+    "": {omits: [next]}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs199826652&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1796779110,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 343,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":3,"total":2,"max_score":10.813814,"hits":[{"_id":"chr7:g.117559592_117559594dup","_score":10.813814,"chrom":"7","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"CFTR"},{"symbol":"CFTR-AS1"}],"rsid":"rs113993960"}},{"_id":"chr7:g.117559592_117559594del","_score":5.7448883,"chrom":"7","clingen":{"caid":"CA118639"},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"CFTR"},{"symbol":"CFTR-AS1"}],"rsid":"rs113993960"},"hg38":{"end":117559594,"start":117559592},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"cdna":{"length":"6131","position":"1653"},"cds":{"length":"4443","position":"1521"},"effect":"disruptive_inframe_deletion","feature_id":"NM_000492.3","feature_type":"transcript","gene_id":"CFTR","genename":"CFTR","hgvs_c":"c.1521_1523del","hgvs_p":"p.Phe508del","protein":{"length":"1480","position":"507"},"putative_impact":"MODERATE","rank":"11","total":"27","transcript_biotype":"protein_coding"}}}]}
+      }
+    }
+  ]
+}

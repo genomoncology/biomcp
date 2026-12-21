@@ -1,0 +1,23 @@
+{
+  "live_check": "local-only stored-state behavior; the replay holds no WikiPathways catalog",
+  "replay": "pathway/unavailable",
+  "feature": "pathway-wikipathways-genes",
+  "story": "With no recorded catalog, a WikiPathways genes request accepts the exact WP identifier and requests its missing metadata catalog without calling a provider.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "pathway",
+        "WP382",
+        "genes"
+      ],
+      "exit": 4,
+      "expect": {
+        "/sources/0/source": "wikipathways",
+        "/sources/0/reason": "offline"
+      },
+      "max_bytes": 2000,
+      "is_error": true
+    }
+  ]
+}

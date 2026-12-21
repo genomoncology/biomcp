@@ -1,0 +1,129 @@
+{
+  "live_check": "public",
+  "feature": "article-search",
+  "story": "Which PubMed articles match AKT1 E17K?",
+  "replay": "article/search/live",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "article",
+        "AKT1 E17K"
+      ],
+      "max_bytes": 5640,
+      "max_tokens": 1410,
+      "expect": {
+        "/status": "complete",
+        "/query/source": [
+          "pubmed"
+        ],
+        "/query/sort": "rank",
+        "/page/total": 192,
+        "/result/items/*/pmid": {
+          "equals": [
+            "33377972",
+            "33123537",
+            "34837233",
+            "33303690",
+            "31138602",
+            "35312980",
+            "40135844",
+            "39506119",
+            "18504432",
+            "33030203"
+          ],
+          "includes": "33123537"
+        },
+        "/result/items/*/open_access": {
+          "equals": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "/result/items/0": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/result/items/1": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/result/items/2": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/result/items/3": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/result/items/4": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/result/items/5": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/result/items/6": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/result/items/7": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/result/items/8": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/result/items/9": {
+          "omits": [
+            "open_access_not_checked"
+          ]
+        },
+        "/next/1/args": [
+          "get",
+          "article",
+          "33377972"
+        ],
+        "/result/items/*/open_access_source": {
+          "equals": [
+            "pubmed",
+            "pubmed",
+            "pubmed",
+            "pubmed",
+            "pubmed",
+            "pubmed",
+            "pubmed",
+            "pubmed",
+            "pubmed",
+            "pubmed"
+          ]
+        }
+      }
+    }
+  ],
+  "config": {
+    "disable_sources": [
+      "noncommercial",
+      "licensed"
+    ]
+  }
+}

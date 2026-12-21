@@ -1,0 +1,53 @@
+feature: article-get
+story: A DOI does not resolve to the sole PMID delivered when PubMed reports another unread match.
+live_check: Response-edited PubMed recording.
+replay: article/get/doi-identity
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, article, '10.3389/fcell.2020.573599']
+    exit: 4
+    expect: &unresolved
+      /status: failed
+      /sources/0/source: pubmed
+      /sources/0/reason: bad-reply
+      "": {omits: [result]}
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        get: {id: '10.3389/fcell.2020.573599'}
+    is_error: true
+    expect: *unresolved
+  - run: [get, article, PMC7573235]
+    exit: 4
+    expect: *unresolved
+  - run: [article, citations, PMC7573235, --source, semantic-scholar]
+    exit: 4
+    expect: *unresolved
+  - mcp_call:
+      name: article
+      arguments:
+        action: citations
+        citations: {pmid: PMC7573235, source: semantic-scholar}
+    is_error: true
+    expect: *unresolved
+  - run: [article, references, PMC7573235, --source, semantic-scholar]
+    exit: 4
+    expect: *unresolved
+  - mcp_call:
+      name: article
+      arguments:
+        action: references
+        references: {pmid: PMC7573235, source: semantic-scholar}
+    is_error: true
+    expect: *unresolved
+  - run: [article, citation-evidence, '17611497', PMC7573235]
+    exit: 4
+    expect: *unresolved
+  - mcp_call:
+      name: article
+      arguments:
+        action: citation_evidence
+        citation_evidence: {citing: '17611497', cited: PMC7573235}
+    is_error: true
+    expect: *unresolved

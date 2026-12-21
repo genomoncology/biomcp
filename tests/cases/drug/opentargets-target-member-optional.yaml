@@ -1,0 +1,42 @@
+{
+  "feature": "drug-native-sources",
+  "story": "An Open Targets target without an approved name remains complete.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "drug/opentargets-target-member-optional",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "CHEMBL3301579",
+        "targets",
+        "--source",
+        "opentargets"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "CHEMBL3301579",
+            "section": "targets",
+            "source": "opentargets"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1
+      }
+    }
+  ]
+}

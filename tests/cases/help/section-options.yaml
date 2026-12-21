@@ -1,0 +1,170 @@
+{
+  "feature": "schema-discovery",
+  "live_check": "local-only generated help; no source requests",
+  "story": "Section help lists only the options that section takes: help on the drug markets section offers the name and --source with the three market sources, which without a source reads every market (1081), and no approvals options, and leads with an example that reads markets; help on the variant clinvar and population sections offers no CIViC options, which only the civic section (or all) takes.",
+  "steps": [
+    {
+      "run": [
+        "help",
+        "get",
+        "drug",
+        "markets"
+      ],
+      "mcp": [
+        "help",
+        "get",
+        "drug",
+        "markets"
+      ],
+      "max_bytes": 2200,
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/status": "complete",
+        "/result/commands/*/command": [
+          [
+            "get",
+            "drug"
+          ]
+        ],
+        "/result/commands/0/sections/*/word": [
+          "markets"
+        ],
+        "/result/commands/0/arguments/*/name": [
+          "input",
+          "--section",
+          "--source"
+        ],
+        "/result/commands/0/examples": [
+          [
+            "get",
+            "drug",
+            "dolutegravir",
+            "markets"
+          ]
+        ],
+        "/result/commands/0/description": "get drug markets. Sources: drugsfda, ema, who-pq.\nListed choices accept any letter case; replies use their listed spelling.",
+        "/result/commands/0/arguments/0/description": "Complete brand or generic name. Use get drug INPUT markets.",
+        "/result/commands/0/arguments/2/choices": [
+          "who-pq",
+          "drugsfda",
+          "ema"
+        ],
+        "/result/commands/0/arguments/2/description": "One market's source, to read only that market; omit it to read every market. Value form: string; example: --source ema."
+      }
+    },
+    {
+      "run": [
+        "help",
+        "drug",
+        "markets"
+      ],
+      "max_bytes": 2200,
+      "expect": {
+        "/result/commands/0/arguments/*/name": [
+          "input",
+          "--section",
+          "--source"
+        ],
+        "/result/commands/0/examples/0": [
+          "get",
+          "drug",
+          "dolutegravir",
+          "markets"
+        ]
+      }
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "variant",
+        "clinvar"
+      ],
+      "mcp": [
+        "help",
+        "get",
+        "variant",
+        "clinvar"
+      ],
+      "max_bytes": 3700,
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/status": "complete",
+        "/result/commands/0/sections/*/word": [
+          "clinvar"
+        ],
+        "/result/commands/0/arguments/*/name": [
+          "--build",
+          "--clinvar-kind",
+          "input",
+          "--limit",
+          "--offset",
+          "--resolver",
+          "section",
+          "--section-limit",
+          "--section-offset",
+          "--tumor-type",
+          "--candidate-limit",
+          "--candidate-offset"
+        ]
+      }
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "variant",
+        "population"
+      ],
+      "max_bytes": 3400,
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/status": "complete",
+        "/result/commands/0/sections/*/word": [
+          "population"
+        ],
+        "/result/commands/0/arguments/*/name": [
+          "--build",
+          "input",
+          "--limit",
+          "--offset",
+          "--resolver",
+          "section",
+          "--section-limit",
+          "--section-offset",
+          "--tumor-type",
+          "--candidate-limit",
+          "--candidate-offset"
+        ]
+      }
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "variant",
+        "civic"
+      ],
+      "max_bytes": 6312,
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/status": "complete",
+        "/result/commands/0/sections/*/word": [
+          "civic"
+        ],
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "--civic-profile",
+            "--civic-kind",
+            "--civic-cursor",
+            "--disease",
+            "--drug",
+            "--evidence-level",
+            "--evidence-status",
+            "--evidence-significance"
+          ]
+        }
+      }
+    }
+  ]
+}

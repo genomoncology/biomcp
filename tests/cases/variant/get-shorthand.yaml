@@ -1,0 +1,292 @@
+{
+  "feature": "variant-identity",
+  "live_check": "Synthetic shorthand replies use the GRCh38 BRAF allele from the CAR recording and preserve GRCh37 paging replies.",
+  "replay": "variant/search/shorthand",
+  "story": "A checked get keeps the established card and actual candidates, with source-native absence and failures kept distinct.",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600E"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-card/19",
+        "/status": "complete",
+        "/query/input": "BRAF V600E",
+        "/result/resolution": "resolved",
+        "/result/candidates/0/record/id": "chr7:g.140753336A>T",
+        "/query/build": "GRCh38",
+        "/query/build_defaulted": true
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600E",
+        "--build",
+        "GRCh37"
+      ],
+      "expect": {
+        "/query/build": "GRCh37",
+        "/result/candidates/0/record/id": "chr7:g.140453136A>T"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF",
+        "V600E"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-card/19",
+        "/status": "complete",
+        "/query/input": "BRAF V600E",
+        "/result/resolution": "resolved",
+        "/result/candidates/0/record/id": "chr7:g.140753336A>T",
+        "/query/build": "GRCh38",
+        "/query/build_defaulted": true
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "BRAF V600E"
+          }
+        }
+      },
+      "expect": {
+        "/schema": "biomcp.variant-card/19",
+        "/status": "complete",
+        "/query/input": "BRAF V600E",
+        "/result/resolution": "resolved",
+        "/result/candidates/0/record/id": "chr7:g.140753336A>T",
+        "/query/build": "GRCh38",
+        "/query/build_defaulted": true
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "input": "BRAF V600E"
+          }
+        }
+      },
+      "expect": {
+        "/schema": "biomcp.variant-card/19",
+        "/status": "complete",
+        "/query/input": "BRAF V600E",
+        "/result/resolution": "resolved",
+        "/result/candidates/0/record/id": "chr7:g.140753336A>T",
+        "/query/build": "GRCh38",
+        "/query/build_defaulted": true
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "BRAF V600E",
+            "section": [
+              "clinvar"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/schema": "biomcp.variant-card/19",
+        "/status": "complete",
+        "/query/input": "BRAF V600E",
+        "/result/resolution": "resolved",
+        "/result/candidates/0/record/id": "chr7:g.140753336A>T",
+        "/result/candidates/0/sections/clinvar/state": "data",
+        "/sources/*/source": {
+          "equals": [
+            "myvariant",
+            "clinvar",
+            "hgnc"
+          ]
+        },
+        "/query/build": "GRCh38",
+        "/query/build_defaulted": true
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "TP53 R249S",
+        "--build",
+        "GRCh37"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-card/19",
+        "/status": "complete",
+        "/query/input": "TP53 R249S",
+        "/result/resolution": "candidates",
+        "/page/total": 2,
+        "/result/candidates/*/record/id": {
+          "equals": [
+            "chr17:g.7577534C>A",
+            "chr17:g.7577534C>G"
+          ]
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": {
+          "includes": "chr17:g.7577534C>A"
+        },
+        "/next/1/args": {
+          "includes": "chr17:g.7577534C>G"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "TP53 R249S",
+        "--limit",
+        "1",
+        "--build",
+        "GRCh37"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-card/19",
+        "/status": "complete",
+        "/result/resolution": "candidates",
+        "/page/total": 2,
+        "/page/returned": 1,
+        "/result/candidates": {
+          "count": 1
+        },
+        "/next/1/kind": "page",
+        "/next/1/args": [
+          "get",
+          "variant",
+          "TP53 R249S",
+          "--build",
+          "GRCh37",
+          "--limit",
+          "1",
+          "--offset",
+          "1"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "TP53 R249S",
+        "--limit",
+        "1",
+        "--offset",
+        "1",
+        "--build",
+        "GRCh37"
+      ],
+      "expect": {
+        "/result/resolution": "candidates",
+        "/page/total": 2,
+        "/result/candidates/0/record/id": "chr17:g.7577534C>G"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V9999E"
+      ],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/result/resolution": "absent",
+        "/sources/1/state": "ok"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V9998E"
+      ],
+      "expect": {
+        "/status": "failed",
+        "/sources/1/state": "failed",
+        "": {
+          "omits": [
+            "result",
+            "local_error"
+          ]
+        }
+      },
+      "exit": 4,
+      "is_error": true
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600E",
+        "--resolver",
+        "mutalyzer"
+      ],
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2,
+      "is_error": true
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600="
+      ],
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.arguments"
+      },
+      "exit": 2,
+      "is_error": true
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600E",
+        "--disable-sources",
+        "myvariant"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/schema": "biomcp.variant-card/19",
+        "/status": "failed",
+        "/sources/1/state": "skipped",
+        "/sources/1/reason": "disabled",
+        "": {
+          "omits": [
+            "result",
+            "local_error"
+          ]
+        }
+      }
+    }
+  ]
+}

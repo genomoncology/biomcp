@@ -1,0 +1,1 @@
+This replay derives from tests/replies/drug/name-get-pages. The first page carries an exact generic and the second carries a different exact brand. Both the names and native identifiers are synthetic. The first-page record lists the name only as a synonym: a record carrying the name as its own would open ahead of the brand whatever the scores.

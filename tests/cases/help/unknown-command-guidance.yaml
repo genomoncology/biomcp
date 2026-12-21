@@ -1,0 +1,14 @@
+feature: schema-discovery
+story: An unknown command with no close match offers general help.
+live_check: local-only validation; no source requests
+steps:
+  - run: [discover]
+    mcp: [discover]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.unknown_command
+      /error/option: discover
+      /next/0/args: [help]

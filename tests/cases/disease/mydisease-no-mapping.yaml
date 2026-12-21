@@ -1,0 +1,27 @@
+feature: disease-mydisease
+live_check: public
+story: An Orphanet ID with no matching MyDisease.info annotation is absent, with the cross-reference scope stated.
+replay: disease/mydisease-no-mapping
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, disease, "ORPHA:699029", synonyms]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/source: mydisease
+      /sources/0/reason: not-found
+      /sources/0/notices/*/message:
+        includes: MyDisease.info found no matching record. Cross-reference lookups require a matching MONDO record.
+      "": {omits: [next]}
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: "ORPHA:699029", section: synonyms}
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/reason: not-found
+      /sources/0/notices/*/message:
+        includes: MyDisease.info found no matching record. Cross-reference lookups require a matching MONDO record.
+      "": {omits: [next]}

@@ -1,0 +1,52 @@
+{
+  "feature": "variant-population",
+  "live_check": "synthetic response-only failure over actual recorded request identity",
+  "story": "gnomad deadline remains unavailable and never becomes a zero or a cached success",
+  "replay": "variant-population/gnomad-deadline",
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "population",
+        "CA123643",
+        "--detail"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "": {
+          "omits": [
+            "result"
+          ]
+        },
+        "/sources/1/source": "gnomad",
+        "/sources/1/state": "failed",
+        "/sources/1/reason": "deadline-exceeded"
+      },
+      "max_bytes": 715
+    },
+    {
+      "run": [
+        "variant",
+        "population",
+        "CA123643",
+        "--detail"
+      ],
+      "offline": true,
+      "exit": 4,
+      "expect": {
+        "/status": "failed",
+        "": {
+          "omits": [
+            "result"
+          ]
+        },
+        "/sources/1/source": "gnomad",
+        "/sources/1/state": "failed",
+        "/sources/1/reason": "offline"
+      },
+      "max_bytes": 423
+    }
+  ]
+}

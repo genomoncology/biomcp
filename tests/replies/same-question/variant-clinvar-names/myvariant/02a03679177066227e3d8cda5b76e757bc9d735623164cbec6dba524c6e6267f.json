@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=clinvar.variant_id%3A7105&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg19",
+  "exchanges": [
+    {
+      "fetched": 1796780715,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 118,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":3,"total":1,"max_score":1.0,"hits":[{"_id":"chr7:g.117199645_117199647del","_score":1.0,"chrom":"7","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":7105},"hg19":{"end":117199647,"start":117199645},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"cdna":{"length":"6131","position":"1653"},"cds":{"length":"4443","position":"1521"},"effect":"disruptive_inframe_deletion","feature_id":"NM_000492.3","feature_type":"transcript","gene_id":"CFTR","genename":"CFTR","hgvs_c":"c.1521_1523del","hgvs_p":"p.Phe508del","protein":{"length":"1480","position":"507"},"putative_impact":"MODERATE","rank":"11","total":"27","transcript_biotype":"protein_coding"}}}]}
+      }
+    }
+  ]
+}

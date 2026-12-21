@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "DiseaseOntology": {
+      "description": "One explicit OLS ontology.",
+      "enum": [
+        "mondo",
+        "doid",
+        "ncit"
+      ],
+      "type": "string"
+    },
+    "DiseaseSource": {
+      "enum": [
+        "ols",
+        "seer",
+        "hpo"
+      ],
+      "type": "string"
+    },
+    "HpId": {
+      "description": "Exact Human Phenotype Ontology identifier with seven decimal digits.",
+      "pattern": "^HP:[0-9]{7}$",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.disease-search/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Search by text, SEER site name, or HPO annotations.",
+  "properties": {
+    "hpo_release": {
+      "description": "HPO tag (vYYYY-MM-DD). Omit for latest. Example: --hpo-release v2026-12-09.",
+      "pattern": "^(latest|v[0-9]{4}-[0-9]{2}-[0-9]{2})$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limit": {
+      "default": 5,
+      "description": "Rows per page.",
+      "format": "uint32",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "offset": {
+      "default": 0,
+      "description": "Row offset.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "ontology": {
+      "$ref": "#/$defs/DiseaseOntology",
+      "default": "mondo",
+      "description": "OLS ontology, default MONDO; help search disease\nOLS ontology, default MONDO."
+    },
+    "phenotype": {
+      "description": "Each HPO ID or a descendant must have a positive annotation.\n\nExample: biomcp search disease --source hpo --phenotype HP:0001083.",
+      "items": {
+        "$ref": "#/$defs/HpId"
+      },
+      "maxItems": 20,
+      "type": "array",
+      "x-comma-separated": true
+    },
+    "source": {
+      "$ref": "#/$defs/DiseaseSource",
+      "default": "ols",
+      "description": "HPO for --phenotype, OLS by default, SEER for sites; help search disease\nHPO for --phenotype, OLS by default, SEER for sites."
+    },
+    "text": {
+      "description": "Search text or optional SEER site name.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-positional": 0
+    }
+  },
+  "title": "DiseaseSearch",
+  "type": "object"
+}

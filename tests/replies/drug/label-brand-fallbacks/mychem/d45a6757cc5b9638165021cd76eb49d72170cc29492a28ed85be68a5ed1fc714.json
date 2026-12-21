@@ -1,0 +1,155 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22Zyban%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Zyban%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1796742716,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 71,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "took": 2,
+          "total": 1,
+          "max_score": 3.5806646,
+          "hits": [
+            {
+              "_id": "HEYVINCGKDONRU-UHFFFAOYSA-N",
+              "_score": 3.5806646,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_chembl_id": "CHEMBL1698",
+                "molecule_synonyms": [
+                  {
+                    "molecule_synonym": "Amfebutamone hydrochloride",
+                    "syn_type": "OTHER",
+                    "synonyms": "AMFEBUTAMONE HYDROCHLORIDE"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hcl",
+                    "syn_type": "OTHER",
+                    "synonyms": "BUPROPION HCL"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride",
+                    "syn_type": "BNF",
+                    "synonyms": "BUPROPION HYDROCHLORIDE"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride",
+                    "syn_type": "FDA",
+                    "synonyms": "BUPROPION HYDROCHLORIDE"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride",
+                    "syn_type": "JAN",
+                    "synonyms": "BUPROPION HYDROCHLORIDE"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride",
+                    "syn_type": "MERCK_INDEX",
+                    "synonyms": "BUPROPION HYDROCHLORIDE"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride",
+                    "syn_type": "OTHER",
+                    "synonyms": "BUPROPION HYDROCHLORIDE"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "BUPROPION HYDROCHLORIDE"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride",
+                    "syn_type": "USAN",
+                    "synonyms": "BUPROPION HYDROCHLORIDE"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride",
+                    "syn_type": "USP",
+                    "synonyms": "BUPROPION HYDROCHLORIDE"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride component of auvelity",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "BUPROPION HYDROCHLORIDE COMPONENT OF AUVELITY"
+                  },
+                  {
+                    "molecule_synonym": "Bupropion hydrochloride component of contrave",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "BUPROPION HYDROCHLORIDE COMPONENT OF CONTRAVE"
+                  },
+                  {
+                    "molecule_synonym": "BW 323",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BW 323"
+                  },
+                  {
+                    "molecule_synonym": "BW-323",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BW-323"
+                  },
+                  {
+                    "molecule_synonym": "BW323",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "BW323"
+                  },
+                  {
+                    "molecule_synonym": "Forfivo xl",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "FORFIVO XL"
+                  },
+                  {
+                    "molecule_synonym": "Mysimba",
+                    "syn_type": "OTHER",
+                    "synonyms": "MYSIMBA"
+                  },
+                  {
+                    "molecule_synonym": "NSC-315851",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "NSC-315851"
+                  },
+                  {
+                    "molecule_synonym": "Wellbutrin",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "WELLBUTRIN"
+                  },
+                  {
+                    "molecule_synonym": "Wellbutrin 100",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "WELLBUTRIN 100"
+                  },
+                  {
+                    "molecule_synonym": "Wellbutrin 75",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "WELLBUTRIN 75"
+                  },
+                  {
+                    "molecule_synonym": "Wellbutrin sr",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "WELLBUTRIN SR"
+                  },
+                  {
+                    "molecule_synonym": "Wellbutrin xl",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "WELLBUTRIN XL"
+                  },
+                  {
+                    "molecule_synonym": "Zyban",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "ZYBAN"
+                  }
+                ],
+                "pref_name": "BUPROPION HYDROCHLORIDE"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

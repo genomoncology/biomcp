@@ -1,0 +1,32 @@
+{
+  "live_check": "public",
+  "feature": "article-citations",
+  "story": "The recorded37-paper reference pool walks without duplicates and includes32955176.",
+  "replay": "article/citations/live",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "references",
+        "34096690"
+      ],
+      "expect": {
+        "/page/total": 37,
+        "/result/items/*/pmid": {
+          "includes": "32955176",
+          "unique": true,
+          "count": 37
+        },
+        "/result/items/*/counts/cited_by": {
+          "nonincreasing": true
+        }
+      },
+      "walk": {
+        "items": "/result/items",
+        "max_pages": 5
+      },
+      "max_bytes": 6361
+    }
+  ],
+  "verified": "Walk maximum4975bytes/1244tokens. Bounds add15percent; no comparable0.9 reference-page baseline is recorded."
+}

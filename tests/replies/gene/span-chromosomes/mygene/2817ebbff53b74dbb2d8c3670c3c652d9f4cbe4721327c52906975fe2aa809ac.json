@@ -1,0 +1,52 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "5ec443723793aa5376aa0b61dc3f681fade0afaff204572d2ce492ca200f5777"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 1,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "query": "6473",
+            "HGNC": "10853",
+            "_id": "6473",
+            "_version": 1,
+            "entrezgene": "6473",
+            "genomic_pos": [
+              {
+                "chr": "X",
+                "end": 659411,
+                "ensemblgene": "ENSG00000185960",
+                "start": 624344,
+                "strand": 1
+              },
+              {
+                "chr": "Y",
+                "end": 659411,
+                "ensemblgene": "ENSG00000292354",
+                "start": 624344,
+                "strand": 1
+              }
+            ],
+            "genomic_pos_hg19": {
+              "chr": "X",
+              "end": 620146,
+              "start": 585079,
+              "strand": 1
+            },
+            "summary": "This gene belongs to the paired homeobox family and is located in the pseudoautosomal region 1 (PAR1) of X and Y chromosomes. Defects in this gene are associated with idiopathic growth retardation and in the short stature phenotype of Turner syndrome patients. This gene is highly conserved across species from mammals to fish to flies. Alternatively spliced transcript variants encoding different isoforms have been noted for this gene. [provided by RefSeq, Jul 2008]."
+          }
+        ]
+      }
+    }
+  ]
+}

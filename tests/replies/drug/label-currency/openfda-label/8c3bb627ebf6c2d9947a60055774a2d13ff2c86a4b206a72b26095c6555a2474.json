@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Exkivity",
+  "exchanges": [
+    {
+      "fetched": 1796230269,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 85,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "8c3bb627ebf6c2d9947a60055774a2d13ff2c86a4b206a72b26095c6555a2474-0.bin"
+      }
+    }
+  ]
+}

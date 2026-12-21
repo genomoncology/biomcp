@@ -1,0 +1,25 @@
+{
+  "feature": "variant-search",
+  "live_check": "synthetic",
+  "story": "Declared variant discovery checks selector syntax before source access",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "variant",
+        "--query",
+        "x",
+        "--source",
+        "myvariant",
+        "--offset",
+        "10000"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/schema": "biomcp.error/5",
+        "/error/code": "usage.arguments"
+      }
+    }
+  ]
+}

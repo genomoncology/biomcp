@@ -1,0 +1,26 @@
+feature: mcp-research
+live_check: public
+story: An article row's key names one identifier by its field, and the research tools still give the same IDs and links an agent passes back. A DOI-only preprint row and two PMID rows each become an `article` ID that fetch accepts.
+verified: The PM accepted ArticleIdentity as the row key on condition that every string an agent passes back stays the same. The IDs and links below are the ones the earlier key gave for these rows of the recorded Europe PMC page.
+replay: article/search/access-rights
+steps:
+  - mcp_call:
+      name: search
+      arguments:
+        query: article tebentafusp --source europepmc --exact-term --limit 3
+    expect:
+      /results/*/id:
+        equals:
+          - article 10.20944/preprints202610.0762.v1
+          - article 42852808
+          - article 42640561
+      /results/*/url:
+        equals:
+          - https://doi.org/10.20944/preprints202610.0762.v1
+          - https://pubmed.ncbi.nlm.nih.gov/42852808/
+          - https://pubmed.ncbi.nlm.nih.gov/42640561/
+      /metadata/envelope/result/items/*/key:
+        equals:
+          - {doi: 10.20944/preprints202610.0762.v1}
+          - {pmid: "42852808"}
+          - {pmid: "42640561"}

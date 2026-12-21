@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "9df1c4086b0daad85c5904f37714acc2c21824a4ed4b2d7456f75fdc0e531943"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796051494,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 279,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"7316","HGNC":"12468","_id":"7316","_version":1,"entrezgene":"7316","genomic_pos":{"chr":"12","end":124939924,"ensemblgene":"ENSG00000150991","start":124910297,"strand":-1},"genomic_pos_hg19":{"chr":"12","end":125401914,"start":125396150,"strand":-1},"summary":"This gene represents a ubiquitin gene, ubiquitin C. The encoded protein is a polyubiquitin precursor. Conjugation of ubiquitin monomers or polymers can lead to various effects within a cell, depending on the residues to which ubiquitin is conjugated. Ubiquitination has been associated with protein degradation, DNA repair, cell cycle regulation, kinase modification, endocytosis, and regulation of other cell signaling pathways. [provided by RefSeq, Aug 2010]."}]
+      }
+    }
+  ]
+}

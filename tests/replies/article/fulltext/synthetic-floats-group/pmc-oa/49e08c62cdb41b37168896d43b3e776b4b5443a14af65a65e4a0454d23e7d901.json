@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "pmc-oa",
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5606870.12/PMC5606870.12.xml?md5=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "exchanges": [
+    {
+      "fetched": 1792839535,
+      "status": 200,
+      "content_type": "binary/octet-stream",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<article><front><article-meta><article-id pub-id-type=\"pmc\">5606870</article-id><title-group><article-title>Synthetic author manuscript with floats-group tables</article-title></title-group></article-meta></front><body><sec><title>Introduction</title><p>Manuscript body introduction referring to <xref ref-type=\"table\" rid=\"T1\">Table 1</xref> and <xref ref-type=\"table\" rid=\"T2\">Table 2</xref>.</p></sec><sec><title>Methods</title><p>Manuscript body methods section without inline tables.</p></sec></body><floats-group><fig id=\"F1\"><label>Figure 1</label><caption><title>Study workflow</title><p>Diagram showing cohort inclusion.</p></caption><graphic xlink:href=\"fig1.png\"/></fig><fig id=\"F2\"><graphic xlink:href=\"fig2.png\"/></fig><table-wrap id=\"T1\"><label>Table 1</label><caption><title>Baseline counts</title></caption><table><thead><tr><th>Group</th><th>Count</th></tr></thead><tbody><tr><td>Cohort A</td><td>42</td></tr></tbody></table></table-wrap><table-wrap id=\"T2\"><label>Table 2</label><caption><title>Reporting elements</title></caption><table><thead><tr><th>Item</th><th>Requirement</th></tr></thead><tbody><tr><td>Secondary assay</td><td>Optional</td></tr></tbody></table></table-wrap></floats-group></article>"
+      }
+    }
+  ]
+}

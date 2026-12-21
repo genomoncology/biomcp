@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/ORPHANET%3A586?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "fetched": 1796425659,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 328,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"MONDO:0009061","_version":1,"disease_ontology":{"_license":"https://github.com/DiseaseOntology/HumanDiseaseOntology/blob/master/DO_LICENSE.txt","ancestors":["DOID:0050739","DOID:0050737","DOID:4","DOID:0050177","DOID:225","DOID:630"],"children":[],"def":"\"A syndrome that is characterized by the buildup of thick, sticky mucus that can damage many organs.\" [url:http\\://en.wikipedia.org/wiki/Cystic_fibrosis, url:http\\://ghr.nlm.nih.gov/condition/cystic-fibrosis, url:http\\://www.nhlbi.nih.gov/health/health-topics/topics/cf/, url:https\\://www.genome.gov/Genetic-Disorders/Cystic-Fibrosis]","descendants":[],"doid":"DOID:1485","name":"cystic fibrosis","parents":["DOID:0050737","DOID:225"],"synonyms":{"exact":["CF","mucoviscidosis"]},"xrefs":{"gard":"6233","icd10":"E84","icd9":"277.0","mesh":"D003550","mim":"219700","ncit":"C2975","ordo":"586","snomedct_us_2025_09_01":"85809002","umls_cui":"C0010674"}},"mondo":{"ancestors":["MONDO:0700096","MONDO:0000429","MONDO:0000001","MONDO:7770009","MONDO:7770008","MONDO:0003847","MONDO:7770006","MONDO:0005087","MONDO:0006025"],"children":["MONDO:0009062"],"definition":"Autosomal recessive disorder caused by pathogenic variants in the CFTR gene (cystic fibrosis transmembrane conductance regulator), which encodes a chloride and bicarbonate channel expressed in epithelial cells, and follow the diagnosis criteria. Diagnosis requires evidence of CFTR dysfunction, defined as a sweat chloride concentration of 60 mmol/L or greater, or identification of two CF-causing CFTR pathogenic variants, or an abnormal nasal potential difference measurement. CF is a progressive, multi-organ disease characterized by chronic obstructive lung disease with recurrent infections, exocrine pancreatic insufficiency, intestinal obstruction (including meconium ileus in neonates), male infertility due to obstructive azoospermia, hepatobiliary complications, and elevated sweat chloride concentrations. [Orphanet:586, PMID:20301428, PMID:27140670, PMID:37278811]","descendants":["MONDO:0009062"],"excluded_subClassOf":{"mondo":["MONDO:0002356"]},"has_material_basis_in_germline_mutation_in":{"http":["http://identifiers.org/hgnc/1884"]},"label":"cystic fibrosis","mondo":"MONDO:0009061","parents":["MONDO:0005087","MONDO:0006025"],"synonym":{"exact":["CF","cystic fibrosis","cystic fibrosis lung disease, modifier of","mucoviscidosis","pseudomonas aeruginosa, susceptibility to chronic infection by, in cystic fibrosis"],"related":["fibrocystic disease of the pancreas"]},"xrefs":{"doid":["DOID:1485"],"gard":["0006233"],"icd10cm":["E84"],"icd10who":["E84"],"icd11":["foundation:514403112"],"icd9":["277.0"],"meddra":["10011762"],"medgen":["41393"],"mesh":["D003550"],"nando":["1200922","2100035","1201021","2200205"],"ncit":["C2975"],"omim":["219700"],"orphanet":["586"],"sctid":["190905008"],"umls":["C0010674"]}}}
+      }
+    }
+  ]
+}

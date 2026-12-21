@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "3c39b0fb974ee4ba26bb1457484a265c7f64682ac4465587cd94a6dabe70498e"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795975138,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 77,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":11,"pageInfo":{"hasNextPage":false,"endCursor":"MTE"},"nodes":[{"id":33,"name":"EGFR L858R","isComplex":false},{"id":4432,"name":"EGFR L858R OR EGFR Exon 19 Deletion","isComplex":true},{"id":4660,"name":"EGFR L858R AND EGFR T790M","isComplex":true},{"id":4178,"name":"EML4::ALK Fusion AND EGFR L858R AND ALK Amplification","isComplex":true},{"id":4251,"name":"BRAF V600E AND EGFR L858R AND EGFR T790M","isComplex":true},{"id":4406,"name":"EGFR L858R AND EGFR Exon 19 Deletion","isComplex":true},{"id":4541,"name":"EGFR L858R AND MET Amplification","isComplex":true},{"id":4581,"name":"EGFR L858R AND EGFR T790M AND MET Exon 14 Skipping Mutation","isComplex":true},{"id":5306,"name":"EGFR L858R OR EGFR T790M","isComplex":true},{"id":5593,"name":"EGFR L858R AND EGFR T790M AND VOPP1::EGFR Fusion","isComplex":true},{"id":5993,"name":"BRAF V600E OR EGFR L858R OR EGFR T790M","isComplex":true}]}}}
+      }
+    }
+  ]
+}

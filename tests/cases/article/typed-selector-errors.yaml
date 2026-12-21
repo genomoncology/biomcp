@@ -1,0 +1,91 @@
+{
+  "feature": "article-fulltext",
+  "live_check": "local-only argument validation with offline mode; no source requests",
+  "story": "Conflicting selectors preserve CLI help and expose an exact executable typed help call.",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "article",
+        "text",
+        "39214094",
+        "--part",
+        "1",
+        "--find",
+        "needle"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "--part",
+        "/error/message": "error.option cannot be combined as given; valid_values lists the conflicting options",
+        "/error/valid_values": [
+          "--part",
+          "--find"
+        ],
+        "/next": {
+          "count": 1
+        },
+        "/next/0/args": [
+          "help",
+          "article",
+          "text"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "text",
+          "text": {
+            "input": "39214094",
+            "part": 1,
+            "find": "needle"
+          }
+        }
+      },
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "--part",
+        "/error/message": "error.option cannot be combined as given; valid_values lists the conflicting options",
+        "/error/valid_values": [
+          "--part",
+          "--find"
+        ],
+        "/next": {
+          "count": 1
+        },
+        "/next/0": {
+          "equals": {
+            "kind": "configure",
+            "name": "help",
+            "arguments": {
+              "command": "article text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "follow": "configure",
+      "offline": true,
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/result/commands/0/command": [
+          "article",
+          "text"
+        ]
+      }
+    }
+  ]
+}

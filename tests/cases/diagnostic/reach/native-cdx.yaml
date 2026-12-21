@@ -1,0 +1,126 @@
+{
+  "feature": "diagnostic-cdx",
+  "live_check": "public",
+  "story": "The existing exact drug application reads the original FDA companion diagnostic association rows, each cell's text stated once with its links under the cell's name and the snapshot stated once for the page (1084). Columns chosen with --fields leave only those columns, and --name finds the rows whose diagnostic or drug cell names a test or drug whole, in any case, and says which cell matched, including a group-table name FDA breaks across lines (1084). A biomarker reads every individual-table row whose cell names it whole, in any case, including a cell with trailing no-break spaces and one listing several biomarkers (1056), marks each cell that names it only as Not NAME, such as Not MSI-High, with biomarker_negated, kept whatever --fields names (1065), and names the unsearched group table.",
+  "verified": "Captured2026-10-30 from https://www.fda.gov/medical-devices/in-vitro-diagnostics/list-fda-authorized-companion-diagnostic-devices-in-vitro-and-imaging-tools. FDA-authored government tables are public domain unless otherwise noted under https://www.fda.gov/about-fda/about-website/website-policies#linking. Complete captured page and both tables contain no copyright/license/third-party/proprietary/rights notice; permissionsHash occurs only in site script metadata. Git body consists only of the two unchanged table substrings in original order, separated by one newline; site assets/footer/manufacturer documents/linked third-party content excluded. Original page SHA256 d5eea3fcc78417aeadf367341ed78627ca03f035fbd93fd798ac30d2fd813722; projected table SHA256 de4aa79fb8d42da163aea942122f2495b8be97bf0cb9858bb93118258c8bd989. Original request/headers/page retained outside Git in native-fda-trial archive. On this page (1084, jobs j43472 and j43478), 50 rows with --fields=diagnostic,drug fell from 58,264 bytes to 14,564; 1577 adds the copy-currency notice (~111 bytes, measured 14,677), so the limit is 14,700. About half of what remains is next-step pivots, which --fields does not narrow. 50 whole rows fell from 73,409 bytes to 42,768.",
+  "replay": "diagnostic/native-cdx",
+  "config": {"mcp_tool_mode": "typed"},
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "fda-cdx"
+      ],
+      "expect": {
+        "/result/rows": 241
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "fda-cdx",
+        "--drug-application",
+        "BLA125514"
+      ],
+      "expect": {
+        "/page/total": 15,
+        "/result/items/0/device_ids/0": "P150013/S032",
+        "/result/items/0/drug_applications/0": "BLA125514",
+        "/result/items/0": {"omits": ["cells", "snapshot"]},
+        "/result/items/0/links/drug/0/label": "BLA 125514",
+        "/result/snapshot": "sha256:330f91ad18dd6c3208ef9f76678484f37980f772c658ebc0d9b767bfd6bcd2f4"
+      }
+    },
+    {
+      "run": ["search", "diagnostic", "--source", "fda-cdx", "--limit", "50", "--fields=diagnostic,drug"],
+      "max_bytes": 14700,
+      "expect": {
+        "/page/returned": 50,
+        "/result/items/*/diagnostic": {"count": 50},
+        "/result/items/*/drug": {"count": 50},
+        "/result/items/0": {"omits": ["cells", "snapshot", "row_date", "indication", "device", "biomarker", "biomarker_details", "links", "device_ids", "drug_applications"]}
+      }
+    },
+    {
+      "run": ["search", "diagnostic", "--source", "fda-cdx", "--name", "fulvestrant"],
+      "expect": {
+        "/page/total": 3,
+        "/result/items/*/name_match": [["drug"], ["drug"], ["drug"]]
+      }
+    },
+    {
+      "run": ["search", "diagnostic", "--source", "fda-cdx", "--name", "foundationone liquid cdx", "--limit", "50"],
+      "expect": {
+        "/page/total": 18,
+        "/result/items/*/kind": {"includes": "group"},
+        "/result/items/*/name_match": {"count": 18, "excludes": ["drug"]}
+      }
+    },
+    {
+      "run": ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "PIK3CA", "--limit", "50"],
+      "expect": {
+        "/page/total": 7,
+        "/result/items/*/index": {"count": 7},
+        "/problems/0/field": "group_table",
+        "/problems/0/code": "filter.unsupported"
+      }
+    },
+    {
+      "run": ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "pik3ca", "--limit", "50"],
+      "expect": {"/page/total": 7}
+    },
+    {
+      "run": ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "MSI-High", "--limit", "50"],
+      "expect": {
+        "/page/total": 5,
+        "/result/items/*/biomarker": ["MSI-High", "MSI-High", "MSI-High", "Not MSI-High", "Microsatellite stable/MSS (Not MSI-High)"],
+        "/result/items/0": {"omits": ["biomarker_negated"]},
+        "/result/items/2": {"omits": ["biomarker_negated"]},
+        "/result/items/3/biomarker_negated": true,
+        "/result/items/4/biomarker_negated": true
+      }
+    },
+    {
+      "run": ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "MSI-High", "--limit", "50", "--fields", "diagnostic"],
+      "expect": {
+        "/page/total": 5,
+        "/result/items/0": {"omits": ["biomarker", "biomarker_negated"]},
+        "/result/items/3/biomarker_negated": true,
+        "/result/items/4/biomarker_negated": true
+      }
+    },
+    {
+      "run": ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "NTRK1"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 4,
+        "/result/items/*/kind": ["individual", "individual", "individual", "individual"],
+        "/sources/0/state": "ok",
+        "/sources/0/notices/*/message": {
+          "includes": "The biomarker filter searches the FDA individual companion diagnostic table. The FDA group table has no biomarker column."
+        },
+        "/problems/*/code": {"includes": "filter.unsupported"},
+        "/next/*/kind": {"excludes": "fresh"}
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "diagnostic",
+        "arguments": {"action": "search", "search": {"source": "fda-cdx", "biomarker": "NTRK1"}}
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 4,
+        "/sources/0/notices/*/message": {
+          "includes": "The biomarker filter searches the FDA individual companion diagnostic table. The FDA group table has no biomarker column."
+        }
+      }
+    },
+    {
+      "run": ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "PIK3C"],
+      "expect": {"/page/total": 0}
+    }
+  ]
+}

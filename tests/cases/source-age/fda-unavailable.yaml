@@ -1,0 +1,44 @@
+{
+  "feature": "source-data-age",
+  "live_check": "Entirely synthetic native-shaped source facts; no live provider observation",
+  "replay": "source-age/fda-unavailable",
+  "story": "FDA failure affects the explicit regulatory section. The indications command needs only Open Targets and keeps its native phase.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "CHEMBL941",
+        "indications",
+        "--source",
+        "opentargets",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources": {
+          "count": 1
+        },
+        "/result/indications/data/records/0/stage/value": "PHASE_III"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "CHEMBL941",
+        "regulatory",
+        "--source",
+        "opentargets",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/1/state": "failed",
+        "/result/regulatory_context/state": "unavailable"
+      }
+    }
+  ]
+}

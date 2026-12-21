@@ -1,0 +1,96 @@
+{
+  "feature": "author-orcid",
+  "story": "Retained exact public ORCID names and grouped works",
+  "live_check": "Live ORCID check (0973): only a real record returns public works, so it names one; ORCID is noncommercial, and no reply is kept in Git.",
+  "harvest": "sdlc/planning/slices/author.md",
+  "steps": [
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 654,
+      "run": [
+        "get",
+        "author",
+        "orcid:0000-0002-7433-2740"
+      ],
+      "mcp": [
+        "get",
+        "author",
+        "orcid:0000-0002-7433-2740"
+      ]
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 1577,
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0002-7433-2740"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "orcid:0000-0002-7433-2740"
+      ]
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 1287,
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0002-7433-2740",
+        "--limit",
+        "1",
+        "--offset",
+        "0"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "orcid:0000-0002-7433-2740",
+        "--limit",
+        "1",
+        "--offset",
+        "0"
+      ]
+    },
+    {
+      "expect": {
+        "/status": "complete"
+      },
+      "exit": 0,
+      "is_error": false,
+      "full_output_bytes": true,
+      "max_bytes": 1578,
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0002-7433-2740",
+        "--limit",
+        "25"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "orcid:0000-0002-7433-2740",
+        "--limit",
+        "25"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "total": 64,
+  "items": [
+    {
+      "id": "OMIM:106210",
+      "label": "Aniridia"
+    },
+    {
+      "id": "OMIM:110150",
+      "label": "Blepharoptosis, myopia, and ectopia lentis",
+      "gene_links_missing": true
+    },
+    {
+      "id": "OMIM:120330",
+      "label": "Papillorenal syndrome"
+    }
+  ],
+  "sources": [
+    {
+      "source": "hpo",
+      "state": "ok"
+    }
+  ]
+}

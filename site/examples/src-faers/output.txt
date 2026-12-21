@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "faers",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "mychem",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "drugbank-open",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "chembl",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "drugcentral",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "gtopdb",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "unii",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "ndc",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "openfda-xref",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "id": "27329244",
+  "serious": {
+    "meaning": "serious",
+    "code": "1"
+  },
+  "first_received": "20260930"
+}
+{
+  "id": "27312045",
+  "serious": {
+    "meaning": "serious",
+    "code": "1"
+  },
+  "first_received": "20260926"
+}

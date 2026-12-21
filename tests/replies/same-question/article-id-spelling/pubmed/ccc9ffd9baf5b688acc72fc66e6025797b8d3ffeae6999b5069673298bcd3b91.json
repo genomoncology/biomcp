@@ -1,0 +1,29 @@
+{
+  "method": "GET",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=PMC3549296%5Bpmc%5D&retmax=9999&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796419674,
+      "status": 429,
+      "content_type": "application/json",
+      "delay_ms": 138,
+      "retry_after_ms": 2000,
+      "body": {
+        "kind": "json",
+        "value": {"error":"API rate limit exceeded","api-key":"2600:1702:6e60:73a0:90b7:496:bd9a:8827","count":"4","limit":"3"}
+      }
+    },
+    {
+      "fetched": 1796419676,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 165,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"1","retmax":"1","retstart":"0","idlist":["21639808"],"translationset":[],"querytranslation":"\"PMC3549296\"[All Fields]","errorlist":{"phrasesnotfound":[],"fieldsnotfound":[]}}}
+      }
+    }
+  ]
+}

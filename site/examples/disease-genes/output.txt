@@ -1,0 +1,3 @@
+CDK4	contributes_to	familial melanoma	orphanet
+CDKN2B	gene_associated_with_condition	familial melanoma	orphanet
+MGMT	contributes_to	familial melanoma	orphanet

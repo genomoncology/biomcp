@@ -1,0 +1,5 @@
+10	--variant 'BRAF V600E'
+30	--variant 'V600'
+24	--gene BRAF
+92	--criteria 'BRAF'
+477	(condition and status only)

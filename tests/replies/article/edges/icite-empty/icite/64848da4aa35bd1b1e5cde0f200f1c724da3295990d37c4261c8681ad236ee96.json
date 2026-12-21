@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "icite",
+  "url": "https://icite.od.nih.gov/api/pubs?pmids=30010954&legacy=false&fl=pmid%2CpubYear%2CcitedByPmidCount%2CcitedByPmids%2CcitedPmids%2CcitedByClinicalArticle%2CcitingClinicalPmids%2Crcr%2CrcrIsProvisional",
+  "exchanges": [
+    {
+      "fetched": 1796093706,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 138,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":[{"_id":"30010954","pmid":30010954,"pubYear":2019,"citedByClinicalArticle":false,"citedByPmidCount":0,"citedByPmids":null,"citedPmids":[30102378,22146279,27927412,27695352,28040873,26974834,31997173,25575362,23307677,27182837,26844638,24413746,26192879,23060057],"citingClinicalPmids":null,"rcr":0.0,"rcrIsProvisional":false}]}
+      }
+    }
+  ]
+}

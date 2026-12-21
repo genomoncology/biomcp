@@ -1,0 +1,170 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Wellbutrin%22%20OR%20openfda.generic_name%3A%22Wellbutrin%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796699601,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 503,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-07",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 2
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "WELLBUTRIN XL bupropion hydrochloride ETHYLCELLULOSE, UNSPECIFIED GLYCERYL DIBEHENATE POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE, UNSPECIFIED SILICON DIOXIDE TRIETHYL CITRATE METHACRYLIC ACID - METHYL METHACRYLATE COPOLYMER (1:1) BUPROPION HYDROCHLORIDE BUPROPION creamy white to pale yellow WELLBUTRIN;XL;150 WELLBUTRIN XL bupropion hydrochloride ETHYLCELLULOSE, UNSPECIFIED GLYCERYL DIBEHENATE POLYVINYL ALCOHOL, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE, UNSPECIFIED SILICON DIOXIDE TRIETHYL CITRATE METHACRYLIC ACID - METHYL METHACRYLATE COPOLYMER (1:1) BUPROPION HYDROCHLORIDE BUPROPION creamy white to pale yellow WELLBUTRIN;XL;300"
+              ],
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Wellbutrin XL is an aminoketone antidepressant, indicated for: • treatment of major depressive disorder (MDD) ( 1.1 ) • prevention of seasonal affective disorder (SAD) ( 1.2 ) 1.1 Major Depressive Disorder (MDD) Wellbutrin XL ® (bupropion hydrochloride extended-release) tablets is indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of the immediate-release formulation of bupropion was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult patients with MDD. The efficacy of the sustained-release formulation of bupropion in the maintenance treatment of MDD was established in a long-term (up to 44 weeks), placebo-controlled trial in patients who had responded to bupropion in an 8-week study of acute treatment [ see Clinical Studies (14.1) ]. 1.2 Seasonal Affective Disorder (SAD) Wellbutrin XL is indicated for the prevention of seasonal major depressive episodes in patients with a diagnosis of seasonal affective disorder (SAD). The efficacy of bupropion hydrochloride extended-release tablets in the prevention of seasonal major depressive episodes was established in 3 placebo-controlled trials in adult outpatients with a history of MDD with an autumn-winter seasonal pattern as defined in the DSM [ see Clinical Studies (14.2) ]."
+              ],
+              "set_id": "a435da9d-f6e8-4ddc-897d-8cd2bf777b21",
+              "id": "22308f71-fc56-430d-b559-bed47e17a46c",
+              "effective_time": "20260210",
+              "version": "27",
+              "openfda": {
+                "application_number": [
+                  "NDA021515"
+                ],
+                "brand_name": [
+                  "WELLBUTRIN XL"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bausch Health US LLC"
+                ],
+                "product_ndc": [
+                  "0187-0730",
+                  "0187-0731"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993541",
+                  "993545",
+                  "993557",
+                  "993564"
+                ],
+                "spl_id": [
+                  "22308f71-fc56-430d-b559-bed47e17a46c"
+                ],
+                "spl_set_id": [
+                  "a435da9d-f6e8-4ddc-897d-8cd2bf777b21"
+                ],
+                "package_ndc": [
+                  "0187-0730-30",
+                  "0187-0730-90",
+                  "0187-0730-07",
+                  "0187-0731-30",
+                  "0187-0731-07"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0301870730302",
+                  "0301870731309"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "WELLBUTRIN SR bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CARNAUBA WAX CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE FD&C BLUE NO. 1 WELLBUTRIN;SR;100 WELLBUTRIN SR bupropion hydrochloride BUPROPION HYDROCHLORIDE BUPROPION CARNAUBA WAX CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE FD&C RED NO. 40 FD&C BLUE NO. 2 WELLBUTRIN;SR;150 WELLBUTRIN SR bupropion hydrochloride bupropion hydrochloride bupropion CARNAUBA WAX CYSTEINE HYDROCHLORIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE FD&C RED NO. 40 light pink WELLBUTRIN;SR;200"
+              ],
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE WELLBUTRIN SR (bupropion hydrochloride) is indicated for the treatment of major depressive disorder (MDD), as defined by the Diagnostic and Statistical Manual (DSM). The efficacy of bupropion in the treatment of a major depressive episode was established in two 4-week controlled inpatient trials and one 6-week controlled outpatient trial of adult subjects with MDD [see Clinical Studies ( 14 )] . The efficacy of WELLBUTRIN SR in maintaining an antidepressant response for up to 44 weeks following 8 weeks of acute treatment was demonstrated in a placebo‑controlled trial [see Clinical Studies ( 14 )] . WELLBUTRIN SR is an aminoketone antidepressant, indicated for the treatment of major depressive disorder (MDD). ( 1 )"
+              ],
+              "set_id": "cbc8c074-f080-4489-a5ae-207b5fadeba3",
+              "id": "5ffc8b63-7d69-4f3a-bf05-a9c138724a91",
+              "effective_time": "20251105",
+              "version": "39",
+              "openfda": {
+                "application_number": [
+                  "NDA020358"
+                ],
+                "brand_name": [
+                  "WELLBUTRIN SR"
+                ],
+                "generic_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "GlaxoSmithKline LLC"
+                ],
+                "product_ndc": [
+                  "0173-0135",
+                  "0173-0947",
+                  "0173-0722"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "BUPROPION HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "993503",
+                  "993511",
+                  "993518",
+                  "993528",
+                  "993536",
+                  "993537"
+                ],
+                "spl_id": [
+                  "5ffc8b63-7d69-4f3a-bf05-a9c138724a91"
+                ],
+                "spl_set_id": [
+                  "cbc8c074-f080-4489-a5ae-207b5fadeba3"
+                ],
+                "package_ndc": [
+                  "0173-0947-55",
+                  "0173-0135-55",
+                  "0173-0722-00"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0301730722003",
+                  "0301730135551",
+                  "0301730947550"
+                ],
+                "unii": [
+                  "ZG7E5POY8O"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

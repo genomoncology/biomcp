@@ -1,0 +1,13 @@
+feature: article-pdf
+live_check: synthetic
+story: An open-access status and a license label Semantic Scholar sends that BioMCP does not recognize keep the PDF link, and both stay as written; BioMCP recognizes no license in the label, so its terms say free to read is not free to reuse.
+replay: article/pdf/synthetic-unlisted-status
+steps:
+  - run: [get, article, '19282848', pdf]
+    expect:
+      /status: complete
+      /result/items/0/sections/pdf/data/url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705918/
+      /result/items/0/sections/pdf/data/status: DIAMOND
+      /result/items/0/sections/pdf/data/license: SYNTHETIC-NEW-LICENSE
+      /result/items/0/sections/pdf/data: {omits: [recognized_license]}
+      /result/items/0/sections/pdf/data/license_terms: "No Creative Commons license recognized. Free to read is not free to reuse: assume standard copyright applies unless the article's own license statement says otherwise, and reuse beyond fair use needs the copyright owner's permission."

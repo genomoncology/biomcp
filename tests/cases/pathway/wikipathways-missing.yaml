@@ -1,0 +1,28 @@
+{
+  "live_check": "local-only stored-state behavior; the replay holds no WikiPathways catalog",
+  "replay": "pathway/unavailable",
+  "feature": "pathway-wikipathways",
+  "story": "With no recorded catalog, a missing WikiPathways snapshot requests explicit synchronization without a provider request.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "pathway",
+        "Apoptosis",
+        "--source",
+        "wikipathways"
+      ],
+      "exit": 4,
+      "expect": {
+        "/sources/0/source": "wikipathways",
+        "/sources/0/reason": "offline",
+        "/next/0/args": [
+          "sync",
+          "wikipathways"
+        ]
+      },
+      "max_bytes": 2000,
+      "is_error": true
+    }
+  ]
+}

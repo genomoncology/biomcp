@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://cdn.clinicaltrials.gov/large-docs/66/NCT01467466/SAP_001.pdf",
+  "exchanges": [
+    {
+      "fetched": 1795393337,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "synthetic-sap-0.bin"
+      }
+    }
+  ]
+}

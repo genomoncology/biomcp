@@ -1,0 +1,27 @@
+{
+  "live_check": "synthetic rate-limit, server-error, deadline and malformed clearance replies",
+  "feature": "diagnostic-510k",
+  "story": "Synthetic rate limits, upstream errors, deadlines and malformed replies stay failures with the clearance source policy.",
+  "replay": "diagnostic/510k-failures",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "K999994",
+        "--source",
+        "fda-510k"
+      ],
+      "exit": 4,
+      "max_bytes": 354,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/source": "fda-510k",
+        "/sources/0/use": "open",
+        "/sources/0": {"omits": ["terms", "terms_url"]},
+        "/sources/0/reason": "bad-reply"
+      },
+      "is_error": true
+    }
+  ]
+}

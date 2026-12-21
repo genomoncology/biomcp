@@ -1,0 +1,281 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Humira%22%20OR%20openfda.generic_name%3A%22Humira%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796742693,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 528,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 3
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20251223",
+              "id": "5fe81b1a-cc31-444e-a0f1-1ea4f7334b89",
+              "openfda": {
+                "application_number": [
+                  "BLA125057"
+                ],
+                "brand_name": [
+                  "Humira"
+                ],
+                "generic_name": [
+                  "ADALIMUMAB"
+                ],
+                "manufacturer_name": [
+                  "Cordavis Limited"
+                ],
+                "product_ndc": [
+                  "83457-124",
+                  "83457-554",
+                  "83457-243",
+                  "83457-616",
+                  "83457-817"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "797544",
+                  "1726844",
+                  "1726846",
+                  "1872979",
+                  "1872980",
+                  "1921009",
+                  "1921010",
+                  "1921016",
+                  "1921017",
+                  "1921238",
+                  "1921240"
+                ],
+                "spl_id": [
+                  "5fe81b1a-cc31-444e-a0f1-1ea4f7334b89"
+                ],
+                "spl_set_id": [
+                  "4977567e-3525-44ac-9ff5-f1e74b053950"
+                ],
+                "package_ndc": [
+                  "83457-554-02",
+                  "83457-553-01",
+                  "83457-927-01",
+                  "83457-124-02",
+                  "83457-123-01",
+                  "83457-243-02",
+                  "83457-242-01",
+                  "83457-616-02",
+                  "83457-615-01",
+                  "83457-817-02",
+                  "83457-816-01"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "4977567e-3525-44ac-9ff5-f1e74b053950",
+              "spl_product_data_elements": [
+                "Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE HUMIRA is a tumor necrosis factor (TNF) blocker indicated for: Reducing signs and symptoms, inducing major clinical response, inhibiting the progression of structural damage, and improving physical function in adult patients with moderately to severely active r heumatoid a rthritis . ( 1.1 ) Reducing signs and symptoms of moderately to severely active polyarticular juvenile idiopathic arthritis in patients 2 years of age and older. ( 1.2 ) Reducing signs and symptoms, inhibiting the progression of structural damage, and improving physical function in adult patients with active psoriatic arthritis . ( 1.3 ) Reducing signs and symptoms in adult patients with active ankylosing spondylitis . ( 1.4 ) Treatment of moderately to severely active Crohn\u2019s disease in adults and pediatric patients 6 years of age and older. ( 1.5 ) Treatment of moderately to severely active ulcerative colitis in adults and pediatric patients 5 years of age and older. ( 1.6 ) Limitations of Use: Effectiveness has not been established in patients who have lost response to or were intolerant to TNF blockers. Treatment of adult patients with moderate to severe chronic plaque psoriasis who are candidates for systemic therapy or phototherapy, and when other systemic therapies are medically less appropriate. ( 1.7 ) Treatment of moderate to severe hidradenitis suppurativa in patients 12 years of age and older. ( 1.8 ) Treatment of non-infectious intermediate, posterior, and panuveitis in adults and pediatric patients 2 years of age and older. ( 1.9 ) 1.1 Rheumatoid Arthritis HUMIRA is indicated for reducing signs and symptoms, inducing major clinical response, inhibiting the progression of structural damage, and improving physical function in adult patients with moderately to severely active rheumatoid arthritis. HUMIRA can be used alone or in combination with methotrexate or other non-biologic disease-modifying anti-rheumatic drugs (DMARDs). 1.2 Juvenile Idiopathic Arthritis HUMIRA is indicated for reducing signs and symptoms of moderately to severely active polyarticular juvenile idiopathic arthritis in patients 2 years of age and older. HUMIRA can be used alone or in combination with methotrexate. 1.3 Psoriatic Arthritis HUMIRA is indicated for reducing signs and symptoms, inhibiting the progression of structural damage, and improving physical function in adult patients with active psoriatic arthritis. HUMIRA can be used alone or in combination with non-biologic DMARDs. 1.4 Ankylosing Spondylitis HUMIRA is indicated for reducing signs and symptoms in adult patients with active ankylosing spondylitis. 1.5 Crohn\u2019s Disease HUMIRA is indicated for the treatment of moderately to severely active Crohn\u2019s disease in adults and pediatric patients 6 years of age and older. 1.6 Ulcerative Colitis HUMIRA is indicated for the treatment of moderately to severely active ulcerative colitis in adults and pediatric patients 5 years of age and older. Limitations of Use The effectiveness of HUMIRA has not been established in patients who have lost response to or were intolerant to TNF blockers [see Clinical Studies ( 14.7 , 14.8 ) ] . 1.7 Plaque Psoriasis HUMIRA is indicated for the treatment of adult patients with moderate to severe chronic plaque psoriasis who are candidates for systemic therapy or phototherapy, and when other systemic therapies are medically less appropriate. HUMIRA should only be administered to patients who will be closely monitored and have regular follow-up visits with a physician [see Warnings and Precautions ( 5 ) ] . 1.8 Hidradenitis Suppurativa HUMIRA is indicated for the treatment of moderate to severe hidradenitis suppurativa in patients 12 years of age and older. 1.9 Uveitis HUMIRA is indicated for the treatment of non-infectious intermediate, posterior, and panuveitis in adults and pediatric patients 2 years of age and older."
+              ]
+            },
+            {
+              "effective_time": "20251223",
+              "id": "8bf84b15-6763-41cf-bfa4-bcee9ad4ef9a",
+              "openfda": {
+                "application_number": [
+                  "BLA125057"
+                ],
+                "brand_name": [
+                  "Humira"
+                ],
+                "generic_name": [
+                  "ADALIMUMAB"
+                ],
+                "manufacturer_name": [
+                  "AbbVie Inc."
+                ],
+                "product_ndc": [
+                  "0074-0124",
+                  "0074-3799",
+                  "0074-4339",
+                  "0074-9374",
+                  "0074-0243",
+                  "0074-0554",
+                  "0074-0067",
+                  "0074-2540",
+                  "0074-1539",
+                  "0074-0616",
+                  "0074-0817"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "727703",
+                  "727705",
+                  "763564",
+                  "763565",
+                  "797544",
+                  "825169",
+                  "825170",
+                  "1594352",
+                  "1594357",
+                  "1594358",
+                  "1655726",
+                  "1655728",
+                  "1656703",
+                  "1726844",
+                  "1726846",
+                  "1801277",
+                  "1801278",
+                  "1855523",
+                  "1855524",
+                  "1855526",
+                  "1855527",
+                  "1872979",
+                  "1872980",
+                  "1872983",
+                  "1872984",
+                  "1872985",
+                  "1872986",
+                  "1873086",
+                  "1873087",
+                  "1921009",
+                  "1921010",
+                  "1921016",
+                  "1921017",
+                  "1921238",
+                  "1921240",
+                  "1921244",
+                  "1921245",
+                  "1921467",
+                  "1921468",
+                  "2531133",
+                  "2531134"
+                ],
+                "spl_id": [
+                  "8bf84b15-6763-41cf-bfa4-bcee9ad4ef9a"
+                ],
+                "spl_set_id": [
+                  "608d4f0d-b19f-46d3-749a-7159aa5f933d"
+                ],
+                "package_ndc": [
+                  "0074-3799-02",
+                  "0074-3799-71",
+                  "0074-3799-06",
+                  "0074-3799-03",
+                  "0074-4339-02",
+                  "0074-4339-07",
+                  "0074-4339-71",
+                  "0074-4339-73",
+                  "0074-4339-01",
+                  "0074-4339-74",
+                  "0074-9374-71",
+                  "0074-0243-02",
+                  "0074-0243-71",
+                  "0074-0554-01",
+                  "0074-0554-02",
+                  "0074-0554-04",
+                  "0074-0554-06",
+                  "0074-0554-71",
+                  "0074-0554-74",
+                  "0074-0554-73",
+                  "0074-0067-02",
+                  "0074-2540-01",
+                  "0074-2540-03",
+                  "0074-0124-74",
+                  "0074-0124-73",
+                  "0074-0124-01",
+                  "0074-0124-03",
+                  "0074-0124-02",
+                  "0074-0124-04",
+                  "0074-1539-03",
+                  "0074-0616-71",
+                  "0074-0616-02",
+                  "0074-0817-02"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "608d4f0d-b19f-46d3-749a-7159aa5f933d",
+              "spl_product_data_elements": [
+                "Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB POLYSORBATE 80 SODIUM PHOSPHATE, DIBASIC, DIHYDRATE WATER SODIUM HYDROXIDE MANNITOL SODIUM PHOSPHATE, MONOBASIC, DIHYDRATE SODIUM CHLORIDE CITRIC ACID MONOHYDRATE SODIUM CITRATE, UNSPECIFIED FORM Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB WATER SODIUM HYDROXIDE SODIUM PHOSPHATE, MONOBASIC, DIHYDRATE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE MANNITOL POLYSORBATE 80 SODIUM CHLORIDE CITRIC ACID MONOHYDRATE SODIUM CITRATE, UNSPECIFIED FORM Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB SODIUM HYDROXIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE CITRIC ACID MONOHYDRATE MANNITOL POLYSORBATE 80 WATER SODIUM PHOSPHATE, MONOBASIC, DIHYDRATE SODIUM CHLORIDE SODIUM CITRATE, UNSPECIFIED FORM Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB POLYSORBATE 80 WATER MANNITOL Humira Adalimumab ADALIMUMAB ADALIMUMAB WATER MANNITOL POLYSORBATE 80 Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB POLYSORBATE 80 WATER MANNITOL Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER Humira Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB MANNITOL POLYSORBATE 80 WATER Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL WATER"
+              ],
+              "version": "2154",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE HUMIRA is a tumor necrosis factor (TNF) blocker indicated for: Reducing signs and symptoms, inducing major clinical response, inhibiting the progression of structural damage, and improving physical function in adult patients with moderately to severely active rheumatoid arthritis . ( 1.1 ) Reducing signs and symptoms of moderately to severely active polyarticular juvenile idiopathic arthritis in patients 2 years of age and older. ( 1.2 ) Reducing signs and symptoms, inhibiting the progression of structural damage, and improving physical function in adult patients with active psoriatic arthritis . ( 1.3 ) Reducing signs and symptoms in adult patients with active ankylosing spondylitis . ( 1.4 ) Treatment of moderately to severely active Crohn\u2019s disease in adults and pediatric patients 6 years of age and older. ( 1.5 ) Treatment of moderately to severely active ulcerative colitis in adults and pediatric patients 5 years of age and older. ( 1.6 ) Limitations of Use: Effectiveness has not been established in patients who have lost response to or were intolerant to TNF blockers. Treatment of adult patients with moderate to severe chronic plaque psoriasis who are candidates for systemic therapy or phototherapy, and when other systemic therapies are medically less appropriate. ( 1.7 ) Treatment of moderate to severe hidradenitis suppurativa in patients 12 years of age and older. ( 1.8 ) Treatment of non-infectious intermediate, posterior, and panuveitis in adults and pediatric patients 2 years of age and older. ( 1.9 ) 1.1 Rheumatoid Arthritis HUMIRA is indicated for reducing signs and symptoms, inducing major clinical response, inhibiting the progression of structural damage, and improving physical function in adult patients with moderately to severely active rheumatoid arthritis. HUMIRA can be used alone or in combination with methotrexate or other non-biologic disease-modifying anti-rheumatic drugs (DMARDs). 1.2 Juvenile Idiopathic Arthritis HUMIRA is indicated for reducing signs and symptoms of moderately to severely active polyarticular juvenile idiopathic arthritis in patients 2 years of age and older. HUMIRA can be used alone or in combination with methotrexate. 1.3 Psoriatic Arthritis HUMIRA is indicated for reducing signs and symptoms, inhibiting the progression of structural damage, and improving physical function in adult patients with active psoriatic arthritis. HUMIRA can be used alone or in combination with non-biologic DMARDs. 1.4 Ankylosing Spondylitis HUMIRA is indicated for reducing signs and symptoms in adult patients with active ankylosing spondylitis. 1.5 Crohn\u2019s Disease HUMIRA is indicated for the treatment of moderately to severely active Crohn\u2019s disease in adults and pediatric patients 6 years of age and older. 1.6 Ulcerative Colitis HUMIRA is indicated for the treatment of moderately to severely active ulcerative colitis in adults and pediatric patients 5 years of age and older. Limitations of Use The effectiveness of HUMIRA has not been established in patients who have lost response to or were intolerant to TNF blockers [see Clinical Studies ( 14.7 , 14.8 )] . 1.7 Plaque Psoriasis HUMIRA is indicated for the treatment of adult patients with moderate to severe chronic plaque psoriasis who are candidates for systemic therapy or phototherapy, and when other systemic therapies are medically less appropriate. HUMIRA should only be administered to patients who will be closely monitored and have regular follow-up visits with a physician [see Warnings and Precautions ( 5 ) ] . 1.8 Hidradenitis Suppurativa HUMIRA is indicated for the treatment of moderate to severe hidradenitis suppurativa in patients 12 years of age and older. 1.9 Uveitis HUMIRA is indicated for the treatment of non-infectious intermediate, posterior, and panuveitis in adults and pediatric patients 2 years of age and older."
+              ]
+            },
+            {
+              "effective_time": "20240516",
+              "id": "9083dedd-bfe5-47f1-b940-72101f343d9d",
+              "openfda": {
+                "application_number": [
+                  "BLA125057"
+                ],
+                "brand_name": [
+                  "HUMIRA"
+                ],
+                "generic_name": [
+                  "ADALIMUMAB"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-4487"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "797544",
+                  "1655726",
+                  "1655728"
+                ],
+                "spl_id": [
+                  "9083dedd-bfe5-47f1-b940-72101f343d9d"
+                ],
+                "spl_set_id": [
+                  "a06a9aec-fd5b-4c3e-a81f-eb46bb384100"
+                ],
+                "package_ndc": [
+                  "50090-4487-0"
+                ],
+                "original_packager_product_ndc": [
+                  "0074-4339"
+                ]
+              },
+              "set_id": "a06a9aec-fd5b-4c3e-a81f-eb46bb384100",
+              "spl_product_data_elements": [
+                "HUMIRA Adalimumab Humira Adalimumab ADALIMUMAB ADALIMUMAB WATER SODIUM HYDROXIDE SODIUM PHOSPHATE, MONOBASIC, DIHYDRATE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE MANNITOL POLYSORBATE 80 SODIUM CHLORIDE CITRIC ACID MONOHYDRATE SODIUM CITRATE, UNSPECIFIED FORM Alcohol isopropyl alcohol ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE HUMIRA is a tumor necrosis factor (TNF) blocker indicated for: Rheumatoid Arthritis (RA) ( 1.1 ) : reducing signs and symptoms, inducing major clinical response, inhibiting the progression of structural damage, and improving physical function in adult patients with moderately to severely active RA. Juvenile Idiopathic Arthritis (JIA) ( 1.2 ) : reducing signs and symptoms of moderately to severely active polyarticular JIA in patients 2 years of age and older. Psoriatic Arthritis (PsA) ( 1.3 ) : reducing signs and symptoms, inhibiting the progression of structural damage, and improving physical function in adult patients with active PsA. Ankylosing Spondylitis (AS) ( 1.4 ) : reducing signs and symptoms in adult patients with active AS. Crohn\u2019s Disease (CD) ( 1.5 ) : treatment of moderately to severely active Crohn\u2019s disease in adults and pediatric patients 6 years of age and older. Ulcerative Colitis (UC) ( 1.6 ) : treatment of moderately to severely active ulcerative colitis in adults and pediatric patients 5 years of age and older. Limitations of Use: Effectiveness has not been established in patients who have lost response to or were intolerant to TNF blockers. Plaque Psoriasis (Ps) ( 1.7 ) : treatment of adult patients with moderate to severe chronic plaque psoriasis who are candidates for systemic therapy or phototherapy, and when other systemic therapies are medically less appropriate. Hidradenitis Suppurativa (HS) ( 1.8 ) : treatment of moderate to severe hidradenitis suppurativa in patients 12 years of age and older. Uveitis (UV) ( 1.9 ) : treatment of non-infectious intermediate, posterior, and panuveitis in adults and pediatric patients 2 years of age and older. 1.1 Rheumatoid Arthritis HUMIRA is indicated for reducing signs and symptoms, inducing major clinical response, inhibiting the progression of structural damage, and improving physical function in adult patients with moderately to severely active rheumatoid arthritis. HUMIRA can be used alone or in combination with methotrexate or other non-biologic disease-modifying anti-rheumatic drugs (DMARDs). 1.2 Juvenile Idiopathic Arthritis HUMIRA is indicated for reducing signs and symptoms of moderately to severely active polyarticular juvenile idiopathic arthritis in patients 2 years of age and older. HUMIRA can be used alone or in combination with methotrexate. 1.3 Psoriatic Arthritis HUMIRA is indicated for reducing signs and symptoms, inhibiting the progression of structural damage, and improving physical function in adult patients with active psoriatic arthritis. HUMIRA can be used alone or in combination with non-biologic DMARDs. 1.4 Ankylosing Spondylitis HUMIRA is indicated for reducing signs and symptoms in adult patients with active ankylosing spondylitis. 1.5 Crohn\u2019s Disease HUMIRA is indicated for the treatment of moderately to severely active Crohn\u2019s disease in adults and pediatric patients 6 years of age and older. 1.6 Ulcerative Colitis HUMIRA is indicated for the treatment of moderately to severely active ulcerative colitis in adults and pediatric patients 5 years of age and older. Limitations of Use The effectiveness of HUMIRA has not been established in patients who have lost response to or were intolerant to TNF blockers [see Clinical Studies ( 14.7 , 14.8 )] . 1.7 Plaque Psoriasis HUMIRA is indicated for the treatment of adult patients with moderate to severe chronic plaque psoriasis who are candidates for systemic therapy or phototherapy, and when other systemic therapies are medically less appropriate. HUMIRA should only be administered to patients who will be closely monitored and have regular follow-up visits with a physician [see Warnings and Precautions ( 5 ) ] . 1.8 Hidradenitis Suppurativa HUMIRA is indicated for the treatment of moderate to severe hidradenitis suppurativa in patients 12 years of age and older. 1.9 Uveitis HUMIRA is indicated for the treatment of non-infectious intermediate, posterior, and panuveitis in adults and pediatric patients 2 years of age and older."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

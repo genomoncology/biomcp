@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Pepaxto",
+  "exchanges": [
+    {
+      "fetched": 1796844445,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 294,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data": [], "metadata": {"db_published_date": "Dec 08, 2026 09:54:31PM EST", "elements_per_page": 100, "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Pepaxto", "next_page_url": "null", "total_elements": 0, "total_pages": 0, "current_page": 1, "previous_page": "null", "previous_page_url": "null", "next_page": "null"}}
+      }
+    }
+  ]
+}

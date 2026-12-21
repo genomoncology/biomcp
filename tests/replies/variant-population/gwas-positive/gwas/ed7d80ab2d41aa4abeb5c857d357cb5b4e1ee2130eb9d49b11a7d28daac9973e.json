@@ -1,0 +1,106 @@
+{
+  "method": "GET",
+  "source": "gwas",
+  "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?direction=asc&page=0&rs_id=rs113488022&size=3&sort=p_value",
+  "exchanges": [
+    {
+      "fetched": 1792871322,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?direction=asc&page=0&rs_id=rs113488022&size=3&sort=p_value"
+            }
+          },
+          "page": {
+            "size": 3,
+            "totalElements": 3,
+            "totalPages": 1,
+            "number": 0
+          },
+          "_embedded": {
+            "associations": [
+              {
+                "association_id": 101,
+                "accession_id": "GCST90996374",
+                "reported_trait": [
+                  "Synthetic catalog trait"
+                ],
+                "efo_traits": [
+                  {
+                    "efo_id": "EFO_0004344",
+                    "efo_trait": "Synthetic ontology label"
+                  }
+                ],
+                "snp_allele": [
+                  {
+                    "rs_id": "rs113488022",
+                    "effect_allele": "T"
+                  }
+                ],
+                "p_value": 4e-10,
+                "beta": "0.036833 kg decrease",
+                "risk_frequency": "NR",
+                "range": "[0.025-0.048]",
+                "pubmed_id": "40210729"
+              },
+              {
+                "association_id": 102,
+                "accession_id": "GCST90996374",
+                "reported_trait": [
+                  "Synthetic catalog trait"
+                ],
+                "efo_traits": [
+                  {
+                    "efo_id": "EFO_0004344",
+                    "efo_trait": "Synthetic ontology label"
+                  }
+                ],
+                "snp_allele": [
+                  {
+                    "rs_id": "rs113488022",
+                    "effect_allele": "T"
+                  }
+                ],
+                "p_value": 4e-10,
+                "beta": "0.036833 kg decrease",
+                "risk_frequency": "NR",
+                "range": "[0.025-0.048]",
+                "pubmed_id": "40210729"
+              },
+              {
+                "association_id": 103,
+                "accession_id": "GCST90996374",
+                "reported_trait": [
+                  "Synthetic catalog trait"
+                ],
+                "efo_traits": [
+                  {
+                    "efo_id": "EFO_0004344",
+                    "efo_trait": "Synthetic ontology label"
+                  }
+                ],
+                "snp_allele": [
+                  {
+                    "rs_id": "rs113488022",
+                    "effect_allele": "T"
+                  }
+                ],
+                "p_value": 4e-10,
+                "beta": "0.036833 kg decrease",
+                "risk_frequency": "NR",
+                "range": "[0.025-0.048]",
+                "pubmed_id": "40210729"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

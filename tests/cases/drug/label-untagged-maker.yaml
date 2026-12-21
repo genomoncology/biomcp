@@ -1,0 +1,100 @@
+{
+  "feature": "drug-name-get",
+  "story": "Wegovy and Ozempic are tagged in openFDA only on a repackager's copies, because openFDA left Novo Nordisk's own labels without name tags. The lookup finds Novo's label by its product data, confirms it with DailyMed, and reads it.",
+  "verified": "tests/replies/drug/label-untagged-maker/provenance.json lists the live openFDA, DailyMed and Drugs@FDA replies of 2026-12-18 with the SHA-256 of each body. DailyMed names Novo Nordisk Pharmaceutical Industries, LP as the labeler of both sets.",
+  "live_check": "public",
+  "replay": "drug/label-untagged-maker",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Wegovy",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "recent_major_changes"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Wegovy",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "recent_major_changes"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "ee06186f-2aa3-4990-a760-757579d8f77b",
+        "/result/identity/name": "WEGOVY",
+        "/result/identity/version": "19",
+        "/result/identity/application_numbers/0": "NDA215256",
+        "/result/identity/name_resolution/total": 2,
+        "/result/identity/name_resolution/reason": "chose WEGOVY (ee06186f-2aa3-4990-a760-757579d8f77b) of 2 labels: 2 carry the asked name as their own brand or generic name; 2 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; 1 of the 2 labels is from the original packager",
+        "/result/identity/name_resolution/alternatives/0/args/2": "f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+        "/result/label/data/text": "Indications and Usage ( 1 ) …..………………………………08/2025, 12/2025 Dosage and Administration ( 2 )……………. 08/2025, 12/2025, 03/2026 Warnings and Precautions, Acute Kidney Injury due to Volume Depletion ( 5.5 )..………….08/2025 Severe Gastrointestinal Adverse Reactions ( 5.6 )………………..10/2025 Suicidal Behavior and Ideation (5.10)………..…….(Removed) 02/2026 Never Share WEGOVY FlexTouch Between Patients ( 5.11 )…..06/2026",
+        "/sources/0/notices/*/message": {
+          "includes": "The brand search found repackaged copies. openFDA left the original packager's label without name tags; DailyMed lists set ee06186f-2aa3-4990-a760-757579d8f77b under NDA215256 and publishes its products under the original packager's labeler code that openFDA gives on the copies."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Ozempic",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "recent_major_changes"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "Ozempic",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "recent_major_changes"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+        "/result/identity/version": "20",
+        "/result/identity/application_numbers/0": "NDA209637",
+        "/result/identity/name_resolution/total": 4,
+        "/result/identity/name_resolution/reason": "chose Ozempic (adec4fd2-6858-4c99-91d4-531f5f2a2d79) of 4 labels: 4 carry the asked name as their own brand or generic name; 4 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; 1 of the 4 labels is from the original packager",
+        "/sources/0/notices/*/message": {
+          "includes_all_of": [
+            "The brand search found repackaged copies. openFDA left the original packager's label without name tags; DailyMed lists set adec4fd2-6858-4c99-91d4-531f5f2a2d79 under NDA209637 and publishes its products under the original packager's labeler code that openFDA gives on the copies.",
+            "openFDA also holds labels without name tags that name this brand but that DailyMed does not list under NDA209637, such as another product's or an archived label: set 27f15fac-7d98-4114-a2ec-92494a91da98 (effective 2026-01-30), set b5399d16-01c1-4315-af3c-7619fee86621 (effective 2022-07-27)."
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "recent_major_changes"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "f5e548d0-cc79-4c34-a3f5-e20a5b8b6564"
+      }
+    }
+  ]
+}

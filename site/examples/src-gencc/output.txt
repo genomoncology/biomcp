@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "items": [
+    {
+      "gene_symbol": "FBN1",
+      "classification": "Definitive",
+      "submitter": "Ambry Genetics"
+    },
+    {
+      "gene_symbol": "FBN1",
+      "classification": "Definitive",
+      "submitter": "ClinGen"
+    }
+  ],
+  "coverage": [
+    {
+      "source": "gencc",
+      "export_rows": 31868,
+      "matched": 8,
+      "retrieved": "2026-12-09"
+    }
+  ]
+}

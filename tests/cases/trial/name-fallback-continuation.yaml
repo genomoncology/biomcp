@@ -1,0 +1,75 @@
+{
+  "live_check": "synthetic combined-filter request mapping, total and continuation token; no native match or token claim",
+  "feature": "trial-search",
+  "story": "An explicit request-mapping stub reuses a native NCT05273554 row to check combined sponsor/facility broadening, strict filter retention, unchanged source counts and a native continuation token. Total and token alone are synthetic pagination controls.",
+  "replay": "trial/name-fallback",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "trial",
+        "preserve query",
+        "--id",
+        "NCT05273554",
+        "--sponsor",
+        "MD Anderson",
+        "--facility",
+        "MD Anderson",
+        "--country",
+        "United States",
+        "--phase",
+        "1",
+        "--criteria",
+        "literal criteria",
+        "--status",
+        "COMPLETED",
+        "--sex",
+        "ALL",
+        "--sponsor-type",
+        "other",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2,
+        "/page/returned": 1,
+        "/result/items/*/nct_id": {
+          "equals": [
+            "NCT05273554"
+          ]
+        },
+        "/sources/0/count": 2,
+        "/query/country": [
+          "United States"
+        ],
+        "/sources/0/notices/0/kind": "registry-release",
+        "/sources/0/retrieved_count": 1,
+        "/page/offset": 0
+      },
+      "max_bytes": 7000
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2,
+        "/page/returned": 1,
+        "/result/items/*/nct_id": {
+          "equals": [
+            "NCT05273554"
+          ]
+        },
+        "/sources/0/count": 2,
+        "/query/country": [
+          "United States"
+        ],
+        "/sources/0/notices/0/kind": "registry-release",
+        "/sources/0/retrieved_count": 1,
+        "/page/offset": 1,
+        "/query/offset": 1
+      },
+      "max_bytes": 5500
+    }
+  ]
+}

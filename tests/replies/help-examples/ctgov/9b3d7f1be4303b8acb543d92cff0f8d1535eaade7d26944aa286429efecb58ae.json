@@ -1,0 +1,33 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&filter.advanced=AREA%5BPhase%5DPHASE3&pageSize=1&query.cond=%28uveal%20melanoma%29",
+  "exchanges": [
+    {
+      "fetched": 1796715188,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 73,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":22,"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT02678572","briefTitle":"Percutaneous Hepatic Perfusion in Patients With Hepatic-dominant Ocular Melanoma","officialTitle":"A Single-arm, Multi-Center, Open-Label Study to Evaluate the Efficacy, Safety and Pharmacokinetics of Melphalan/HDS Treatment in Patients With Hepatic-Dominant Ocular Melanoma","acronym":"FOCUS"},"statusModule":{"overallStatus":"COMPLETED","startDateStruct":{"date":"2016-02-01","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2023-05-18","type":"ACTUAL"},"lastUpdatePostDateStruct":{"date":"2026-09-10"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Delcath Systems Inc."}},"conditionsModule":{"conditions":["Ocular Melanoma","Uveal Melanoma"]},"designModule":{"phases":["PHASE3"]},"armsInterventionsModule":{"interventions":[{"name":"Melphalan/HDS"}]}},"hasResults":true}
+],"nextPageToken":"ZVNj7o2Elu8o3lp9WIql577umpOQJJxuZvis3P0W"}
+      }
+    },
+    {
+      "fetched": 1796715191,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 88,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":22,"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT02678572","briefTitle":"Percutaneous Hepatic Perfusion in Patients With Hepatic-dominant Ocular Melanoma","officialTitle":"A Single-arm, Multi-Center, Open-Label Study to Evaluate the Efficacy, Safety and Pharmacokinetics of Melphalan/HDS Treatment in Patients With Hepatic-Dominant Ocular Melanoma","acronym":"FOCUS"},"statusModule":{"overallStatus":"COMPLETED","startDateStruct":{"date":"2016-02-01","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2023-05-18","type":"ACTUAL"},"lastUpdatePostDateStruct":{"date":"2026-09-10"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Delcath Systems Inc."}},"conditionsModule":{"conditions":["Ocular Melanoma","Uveal Melanoma"]},"designModule":{"phases":["PHASE3"]},"armsInterventionsModule":{"interventions":[{"name":"Melphalan/HDS"}]}},"hasResults":true}
+],"nextPageToken":"ZVNj7o2Elu8o3lp9WIql577umpOQJJxuZvis3P0W"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "partial",
+  "sources": [
+    {
+      "source": "hgnc",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "mygene",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "oncokb",
+      "state": "skipped",
+      "reason": "no-key"
+    }
+  ]
+}
+"help key oncokb"

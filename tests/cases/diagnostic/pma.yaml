@@ -1,0 +1,89 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "diagnostic-pma",
+  "story": "Synthetic exact PMA rows preserve base and supplement identities, bounded native pages and mechanical statement fragments.",
+  "replay": "diagnostic/pma-synthetic",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "P150013",
+        "--source",
+        "fda-pma",
+        "--supplement",
+        "S020"
+      ],
+      "max_bytes": 1106,
+      "expect": {
+        "/result/header/supplement_number": "S020",
+        "/result/sections": [
+          "regulatory"
+        ],
+        "/next/*/kind": [
+          "section",
+          "pivot",
+          "fresh"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "P150013",
+        "--source",
+        "fda-pma",
+        "supplements",
+        "--section-offset",
+        "5"
+      ],
+      "max_bytes": 1428,
+      "expect": {
+        "/page/total": 7,
+        "/result/items": {
+          "count": 2
+        },
+        "/result/items/1/supplement_number": "S026",
+        "/next/0/kind": "disambiguate",
+        "/next/1/kind": "disambiguate",
+        "/next/0/args": [
+          "get",
+          "diagnostic",
+          "P150013",
+          "--source",
+          "fda-pma",
+          "--supplement",
+          "S025"
+        ],
+        "/next/1/args": [
+          "get",
+          "diagnostic",
+          "P150013",
+          "--source",
+          "fda-pma",
+          "--supplement",
+          "S026"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "P150013",
+        "--source",
+        "fda-pma",
+        "regulatory"
+      ],
+      "max_bytes": 8324,
+      "expect": {
+        "/result/items": {
+          "count": 1
+        },
+        "/result/items/0/submission/supplement_number": "",
+        "/result/items/0/metadata/supplement_reason": ""
+      }
+    }
+  ]
+}

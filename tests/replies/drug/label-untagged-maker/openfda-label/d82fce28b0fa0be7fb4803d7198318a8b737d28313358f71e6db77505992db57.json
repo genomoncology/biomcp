@@ -1,0 +1,109 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2242bdd912-2393-44c4-b7e0-47672ca28991%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797600828,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260730",
+              "id": "4b9bdfa7-1075-45cd-baac-66632beb38df",
+              "openfda": {
+                "application_number": [
+                  "NDA209637"
+                ],
+                "brand_name": [
+                  "Ozempic"
+                ],
+                "generic_name": [
+                  "SEMAGLUTIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-8027"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "SUBCUTANEOUS"
+                ],
+                "substance_name": [
+                  "SEMAGLUTIDE"
+                ],
+                "rxcui": [
+                  "2619152",
+                  "2619154"
+                ],
+                "spl_id": [
+                  "4b9bdfa7-1075-45cd-baac-66632beb38df"
+                ],
+                "spl_set_id": [
+                  "42bdd912-2393-44c4-b7e0-47672ca28991"
+                ],
+                "package_ndc": [
+                  "50090-8027-0"
+                ],
+                "original_packager_product_ndc": [
+                  "0169-4181"
+                ],
+                "nui": [
+                  "N0000178480",
+                  "M0160181",
+                  "N0000020058"
+                ],
+                "pharm_class_epc": [
+                  "GLP-1 Receptor Agonist [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Glucagon-Like Peptide 1 [CS]"
+                ],
+                "pharm_class_moa": [
+                  "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+                ],
+                "unii": [
+                  "53AXN4NNHX"
+                ]
+              },
+              "set_id": "42bdd912-2393-44c4-b7e0-47672ca28991",
+              "spl_product_data_elements": [
+                "Ozempic semaglutide SEMAGLUTIDE SEMAGLUTIDE SODIUM PHOSPHATE, DIBASIC, DIHYDRATE PROPYLENE GLYCOL PHENOL WATER"
+              ],
+              "version": "1",
+              "recent_major_changes": [
+                "Warnings and Precautions, Severe Gastrointestinal Adverse Reactions ( 5.7 ) ………...……10/2025"
+              ],
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE OZEMPIC is indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. • to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease. • to reduce the risk of sustained eGFR decline, end-stage kidney disease, and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease. OZEMPIC is a glucagon-like peptide 1 (GLP-1) receptor agonist indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 ) • to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease. ( 1 ) • to reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease. ( 1 )"
+              ],
+              "package_label_principal_display_panel": [
+                "semaglutide Label Image"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

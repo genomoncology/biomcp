@@ -1,0 +1,96 @@
+{
+ "projection": "The skip=50 page is kept whole, as recorded: at 9.1 MB it passes the former 8 MiB body bound, which made this lookup fail as too-large. Every other reply keeps native identity, harmonized fields, product data and the indications section only (effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage); meta and request identity are the original live reply's.",
+ "job": "j38824",
+ "sha256": "SHA-256 of each original reply body serialized as compact JSON",
+ "originals": [
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "4317476adf0b00864ce65551b9a48ce11beda8b1d03fbce1a636a518bbdf7a6e",
+   "status": 200,
+   "bytes": 7812419,
+   "kept_whole": false,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22fb832474-88d9-4e29-95cd-fbc446944cc4%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "7adf7331647b581a5ace331bb1553ee098f145b2ff23dc08f6d2f312313cafd8",
+   "status": 200,
+   "bytes": 134043,
+   "kept_whole": false,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "6e62162b8b3e3fafc7811997ce49982047ae560c8b8fd3a39fb1ac1be7868485",
+   "status": 200,
+   "bytes": 9148873,
+   "kept_whole": true,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "cfc3b445ca6882746e882c566ed5598e88cce914037af6fcedc25b5ca6e7e2cd",
+   "status": 200,
+   "bytes": 6927616,
+   "kept_whole": false,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=150",
+   "sha256": "120b41e0342735d0e82d35543d19a4d230ec5828ae50b692164f2f81d32212ee",
+   "status": 200,
+   "bytes": 6353197,
+   "kept_whole": false,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=200",
+   "sha256": "ecbc92e14a6ca13281002c3d734e400f560fce8bf3321e6e8ce7ecfb6efe48d2",
+   "status": 200,
+   "bytes": 6527539,
+   "kept_whole": false,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=250",
+   "sha256": "9d142648dc53c62f085a93c6fcc5ca4f25d881b0f05f136e2fb368d5176e02b3",
+   "status": 200,
+   "bytes": 5592800,
+   "kept_whole": false,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=300",
+   "sha256": "6d61e14b81954ef101c0962b27b04f56b7ebdffdaacbee2d66bcc678b1e108b2",
+   "status": 200,
+   "bytes": 6011471,
+   "kept_whole": false,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=350",
+   "sha256": "72301baa82b356f63835f9eb86e7ba26c52accf25cb5602318f9b96313ff1689",
+   "status": 200,
+   "bytes": 5959586,
+   "kept_whole": false,
+   "retrieved": "2026-11-12"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA213320%22%20OR%20%22ANDA213344%22%20OR%20%22ANDA213359%22%20OR%20%22ANDA213651%22%20OR%20%22ANDA213962%22%20OR%20%22ANDA215008%22%20OR%20%22ANDA215629%22%20OR%20%22ANDA217631%22%20OR%20%22ANDA219151%22%20OR%20%22NDA021748%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "54bd8a947c781a7385f05f8833123c9f74fd87b10daf320158d08ceafeea4960",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58507",
+   "note": "reference-drug lookup fetched live for the URL this folder's own label pages lead to"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA075965%22%20OR%20%22ANDA075972%22%20OR%20%22ANDA075973%22%20OR%20%22ANDA076756%22%20OR%20%22ANDA077060%22%20OR%20%22ANDA077078%22%20OR%20%22ANDA077095%22%20OR%20%22ANDA077336%22%20OR%20%22ANDA077880%22%20OR%20%22ANDA078321%22%20OR%20%22ANDA078596%22%20OR%20%22ANDA079118%22%20OR%20%22ANDA090295%22%20OR%20%22ANDA090564%22%20OR%20%22ANDA090692%22%20OR%20%22ANDA090888%22%20OR%20%22ANDA091184%22%20OR%20%22ANDA091664%22%20OR%20%22ANDA200690%22%20OR%20%22ANDA201991%22%20OR%20%22ANDA202306%22%20OR%20%22ANDA203686%22%20OR%20%22ANDA203769%22%20OR%20%22ANDA203832%22%20OR%20%22ANDA205096%22%20OR%20%22ANDA205330%22%20OR%20%22ANDA206145%22%20OR%20%22ANDA206955%22%20OR%20%22ANDA207427%22%20OR%20%22ANDA209313%22%20OR%20%22ANDA209674%22%20OR%20%22ANDA209694%22%20OR%20%22ANDA209882%22%20OR%20%22ANDA211052%22%20OR%20%22ANDA211163%22%20OR%20%22ANDA211309%22%20OR%20%22ANDA212448%22%20OR%20%22ANDA212677%22%20OR%20%22ANDA212681%22%20OR%20%22ANDA212969%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404,
+   "retrieved": "2026-12-08",
+   "job": "j58507",
+   "note": "reference-drug lookup fetched live for the URL this folder's own label pages lead to"
+  }
+ ],
+ "chosen_label": "The Glumetza label read (spl_set_id fb832474) was requested live on 2026-11-12 after the label choice stopped treating a brand name that repeats the generic name as an exact brand match; it replaces the former Metformin (05999192) label read."
+}

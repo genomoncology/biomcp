@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3ATTF1%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1796804496,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 2,
+        "next": null
+      },
+      "delay_ms": 423,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"P43699","uniProtkbId":"NKX21_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Homeobox protein Nkx-2.1"}},"alternativeNames":[{"fullName":{"value":"Homeobox protein NK-2 homolog A"}},{"fullName":{"value":"Thyroid nuclear factor 1"}},{"fullName":{"value":"Thyroid transcription factor 1"},"shortNames":[{"value":"TTF-1"}]},{"fullName":{"value":"Thyroid-specific enhancer-binding protein"},"shortNames":[{"value":"T/EBP"}]}]},"genes":[{"geneName":{"evidences":[{"evidenceCode":"ECO:0000312","source":"HGNC","id":"HGNC:11825"}],"value":"NKX2-1"},"synonyms":[{"value":"NKX2A"},{"value":"TITF1"},{"value":"TTF1"}]}],"sequence":{"length":371},"extraAttributes":{"uniParcId":"UPI000013778F"}},
+{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"Q15361","uniProtkbId":"TTF1_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Transcription termination factor 1"},"shortNames":[{"value":"TTF-1"}]},"alternativeNames":[{"fullName":{"value":"RNA polymerase I termination factor"}},{"fullName":{"value":"Transcription termination factor I"},"shortNames":[{"value":"TTF-I"}]}]},"genes":[{"geneName":{"value":"TTF1"}}],"sequence":{"length":905},"extraAttributes":{"uniParcId":"UPI00001B55A7"}}]}
+      }
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "feature": "variant-search",
+  "live_check": "public",
+  "replay": "variant/search/synonymous-bard1",
+  "story": "Both spellings of a synonymous protein query retain the ClinVar match and its stable get step",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/protein": "p.Ala613=",
+        "/result/source_query": "BARD1[GENE] AND \"p.Ala613=\"[VRNM]",
+        "/sources/1/source": "clinvar",
+        "/page/total": 6,
+        "/page/returned": 1,
+        "/result/items": {
+          "count": 1
+        },
+        "/result/items/0/identity/ids/0": "clinvar:2905096",
+        "/result/excluded": {
+          "equals": {
+            "count": 5,
+            "reason": "protein-unconfirmed"
+          }
+        },
+        "/next": {
+          "count": 1
+        },
+        "/next/0/args": {
+          "equals": [
+            "get",
+            "variant",
+            "clinvar:2905096"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.A613=",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query/protein": "p.Ala613=",
+        "/result/source_query": "BARD1[GENE] AND \"p.Ala613=\"[VRNM]",
+        "/sources/1/source": "clinvar",
+        "/page/total": 6,
+        "/page/returned": 1,
+        "/result/items": {
+          "count": 1
+        },
+        "/result/items/0/identity/ids/0": "clinvar:2905096",
+        "/result/excluded": {
+          "equals": {
+            "count": 5,
+            "reason": "protein-unconfirmed"
+          }
+        },
+        "/next": {
+          "count": 1
+        },
+        "/next/0/args": {
+          "equals": [
+            "get",
+            "variant",
+            "clinvar:2905096"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--build",
+        "GRCh38"
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--build",
+        "GRCh38"
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--source",
+        "myvariant"
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--source",
+        "myvariant"
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--review-status",
+        "reviewed by expert panel"
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--review-status",
+        "reviewed by expert panel"
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--condition",
+        "Synthetic condition"
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--condition",
+        "Synthetic condition"
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--has",
+        "clinvar"
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--has",
+        "clinvar"
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--coding",
+        "c.333G>T"
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=",
+        "--coding",
+        "c.333G>T"
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.="
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.="
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=="
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=="
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=/Val"
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.Ala613=/Val"
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.(Ala613=)"
+      ],
+      "mcp": [
+        "search",
+        "variant",
+        "--gene",
+        "BARD1",
+        "--protein",
+        "p.(Ala613=)"
+      ],
+      "exit": 2,
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    }
+  ]
+}

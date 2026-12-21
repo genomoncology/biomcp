@@ -1,0 +1,19 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/disease_original_curie
+/disease_original_title
+/gene_symbol
+/submitted_as_assertion_criteria_url
+/submitted_as_classification_id
+/submitted_as_classification_name
+/submitted_as_disease_id
+/submitted_as_disease_name
+/submitted_as_hgnc_id
+/submitted_as_hgnc_symbol
+/submitted_as_moi_id
+/submitted_as_moi_name
+/submitted_as_notes
+/submitted_as_pmids
+/submitted_as_public_report_url
+/submitted_as_submission_id
+/submitted_as_submitter_id
+/submitted_as_submitter_name

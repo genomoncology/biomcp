@@ -1,0 +1,215 @@
+{
+  "feature": "query-validation",
+  "live_check": "local-only validation; no source requests",
+  "story": "A refusal says whether its option was repeated, unknown or given a value it does not accept, describes a free-text option by its own meaning rather than the shared text type, and offers a call that works: a comma-separated option given twice is offered once with its values joined, and a field name inside a search row's field is offered as its path in that field. An option given with no value, in any spelling, says so, and next is the call without it. A help next step runs. An option the refusal names without listed values says it is missing or not accepted for this input, rather than a sentence that names nothing.",
+  "harvest": "Agent runs on 1.0.0 (be96d8d40), 2026-11-19: 22 of 222 calls refused with one missing-or-invalid sentence.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Aimovig",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "warnings_and_cautions",
+        "--label-section",
+        "adverse_reactions"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "option repeated: give error.option once, in the form valid_values shows",
+        "/error/valid_values": [
+          "Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers). Separate several with commas."
+        ],
+        "/next/0/args": {
+          "includes_all_of": [
+            "--label-section",
+            "warnings_and_cautions,adverse_reactions"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "gene",
+        "--disease",
+        "Fanconi anemia"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--disease",
+        "/error/message": "Unknown option --disease. Use an option listed in valid_values or follow the suggested call.",
+        "/error/valid_values": {
+          "includes_all_of": [
+            "--band",
+            "--region"
+          ]
+        },
+        "/next/0/args": [
+          "help",
+          "search",
+          "gene"
+        ]
+      }
+    },
+    {
+      "follow": "configure",
+      "offline": true,
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/result/commands/0/command": [
+          "search",
+          "gene"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "BRAF",
+        "--fields",
+        "title,authors,journal,year"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--fields",
+        "/error/message": "--fields takes row fields from valid_values, or a dotted path inside one; next puts each name it can place in the field that holds it; error.unplaced lists the names it cannot place",
+        "/error/valid_values": {
+          "includes": "header"
+        },
+        "/next/0/args/0": "--fields=header.title,header.journal",
+        "/next": {
+          "count": 1
+        },
+        "/error/unplaced": [
+          "authors",
+          "year"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "trial",
+        "lung cancer"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/option": "input",
+        "/error/message": "value not accepted: give error.option a value valid_values accepts",
+        "/next/0/args": [
+          "help",
+          "get",
+          "trial"
+        ]
+      }
+    },
+    {
+      "follow": "configure",
+      "offline": true,
+      "expect": {
+        "/schema": "biomcp.help/7",
+        "/result/commands/0/command": [
+          "get",
+          "trial"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--limit"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--limit",
+        "/error/message": "option given without a value: give error.option a value valid_values accepts",
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "trial",
+            "--condition",
+            "melanoma"
+          ],
+          "excludes": "--limit"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pathway",
+        "apoptosis",
+        "-l"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/option": "--limit",
+        "/error/message": "option given without a value: give error.option a value valid_values accepts",
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "pathway",
+            "apoptosis"
+          ],
+          "excludes": "-l"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--limit="
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/option": "--limit",
+        "/error/message": "option given without a value: give error.option a value valid_values accepts"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "EFO:0000253"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--source",
+        "/error/message": "error.option is missing or not accepted for this input; follow next, or read help for its accepted forms"
+      }
+    }
+  ]
+}

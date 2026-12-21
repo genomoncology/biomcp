@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "items": [
+    {
+      "id": "42929675",
+      "title": "Divarasib as Compared with Sotorasib or Adagrasib in KRAS G12C-Mutated NSCLC."
+    },
+    {
+      "id": "42927884",
+      "title": "ctDNA clearance and outcomes for resectable lung cancer from NeoCOAST-2."
+    },
+    {
+      "id": "10.17650/1994-4098-2026-22-2-85-91",
+      "title": "Pembrolizumab in the treatment of patients with advanced cervical cancer"
+    }
+  ],
+  "scope": "Semantic Scholar recommends from its pool of recent papers and gives no total; the page total counts the papers it returned"
+}

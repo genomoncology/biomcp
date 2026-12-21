@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "total": 13,
+  "items": [
+    {
+      "quarter": "April - June 2026",
+      "signal": "Pneumonitis",
+      "additional_information": "FDA is evaluating the need for regulatory action."
+    },
+    {
+      "quarter": "April - June 2026",
+      "signal": "Serum sickness",
+      "additional_information": "FDA is evaluating the need for regulatory action."
+    }
+  ],
+  "caution": "The appearance of a drug or biological product on a quarterly report does not mean that FDA has concluded that the drug or biological product has the listed risk or that FDA has identified a causal relationship between the drug or biological product and the listed risk at the time the report is posted."
+}

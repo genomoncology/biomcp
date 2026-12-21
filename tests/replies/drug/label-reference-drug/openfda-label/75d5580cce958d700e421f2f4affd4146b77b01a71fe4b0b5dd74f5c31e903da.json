@@ -1,0 +1,243 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Depakote%22%20OR%20openfda.generic_name%3A%22Depakote%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796742703,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 1074,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 3
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260331",
+              "id": "7cc3a0b3-93f8-4825-88e1-bf6ddb0db23d",
+              "openfda": {
+                "application_number": [
+                  "NDA018723"
+                ],
+                "brand_name": [
+                  "Depakote"
+                ],
+                "generic_name": [
+                  "DIVALPROEX SODIUM"
+                ],
+                "manufacturer_name": [
+                  "AbbVie Inc."
+                ],
+                "product_ndc": [
+                  "0074-7325",
+                  "0074-6212",
+                  "0074-6214",
+                  "0074-6215",
+                  "0074-7327",
+                  "0074-7326"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DIVALPROEX SODIUM"
+                ],
+                "rxcui": [
+                  "1099625",
+                  "1099626",
+                  "1099678",
+                  "1099679",
+                  "1099870",
+                  "1099871"
+                ],
+                "spl_id": [
+                  "7cc3a0b3-93f8-4825-88e1-bf6ddb0db23d"
+                ],
+                "spl_set_id": [
+                  "08a65cf4-7749-4ceb-6895-8f4805e2b01f"
+                ],
+                "package_ndc": [
+                  "0074-6212-13",
+                  "0074-6214-13",
+                  "0074-6214-53",
+                  "0074-6215-13",
+                  "0074-6215-53",
+                  "0074-7325-13",
+                  "0074-7327-13",
+                  "0074-7326-13"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300747327133",
+                  "0300747325139"
+                ],
+                "unii": [
+                  "644VL95AO6"
+                ]
+              },
+              "set_id": "08a65cf4-7749-4ceb-6895-8f4805e2b01f",
+              "spl_product_data_elements": [
+                "Depakote Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID DIACETYLATED MONOGLYCERIDES POVIDONE, UNSPECIFIED STARCH, CORN SILICON DIOXIDE TALC TITANIUM DIOXIDE VANILLIN FD&C BLUE NO. 1 FD&C RED NO. 40 Salmon Pink a;NT capsule-shaped Depakote Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID TALC TITANIUM DIOXIDE VANILLIN FD&C YELLOW NO. 6 DIACETYLATED MONOGLYCERIDES STARCH, CORN SILICON DIOXIDE FERRIC OXIDE RED POVIDONE, UNSPECIFIED Peach a;NR capsule-shaped Depakote Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID TALC TITANIUM DIOXIDE VANILLIN D&C RED NO. 30 FD&C BLUE NO. 2 FERRIC OXIDE RED SILICON DIOXIDE STARCH, CORN DIACETYLATED MONOGLYCERIDES POVIDONE, UNSPECIFIED lavender a;NS capsule-shaped Depakote Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID TALC TITANIUM DIOXIDE VANILLIN FD&C BLUE NO. 1 FD&C RED NO. 40 DIACETYLATED MONOGLYCERIDES SILICON DIOXIDE STARCH, CORN POVIDONE, UNSPECIFIED NT Depakote Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID TALC TITANIUM DIOXIDE VANILLIN D&C RED NO. 30 FD&C BLUE NO. 2 FERRIC OXIDE RED SILICON DIOXIDE STARCH, CORN DIACETYLATED MONOGLYCERIDES POVIDONE, UNSPECIFIED NS Depakote Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID DIACETYLATED MONOGLYCERIDES POVIDONE, UNSPECIFIED STARCH, CORN SILICON DIOXIDE TALC TITANIUM DIOXIDE VANILLIN FD&C YELLOW NO. 6 FERRIC OXIDE RED Peach NR"
+              ],
+              "version": "1621",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Depakote is an anti-epileptic drug indicated for: Treatment of manic episodes associated with bipolar disorder ( 1.1 ) Monotherapy and adjunctive therapy of complex partial seizures and simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1.2 ) Prophylaxis of migraine headaches ( 1.3 ) 1.1 Mania Depakote (divalproex sodium) is a valproate and is indicated for the treatment of the manic episodes associated with bipolar disorder. A manic episode is a distinct period of abnormally and persistently elevated, expansive, or irritable mood. Typical symptoms of mania include pressure of speech, motor hyperactivity, reduced need for sleep, flight of ideas, grandiosity, poor judgment, aggressiveness, and possible hostility. The efficacy of Depakote was established in 3-week trials with patients meeting DSM-III-R criteria for bipolar disorder who were hospitalized for acute mania [see Clinical Studies ( 14.1 ) ] . The safety and effectiveness of Depakote for long-term use in mania, i.e., more than 3 weeks, has not been demonstrated in controlled clinical trials. Therefore, healthcare providers who elect to use Depakote for extended periods should continually reevaluate the long-term usefulness of the drug for the individual patient. 1.2 Epilepsy Depakote is indicated as monotherapy and adjunctive therapy in the treatment of patients with complex partial seizures that occur either in isolation or in association with other types of seizures. Depakote is also indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types that include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. 1.3 Migraine Depakote is indicated for prophylaxis of migraine headaches. There is no evidence that Depakote is useful in the acute treatment of migraine headaches. 1.4 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ) , Use in Specific Populations ( 8.1 ) , and Patient Counseling Information ( 17 ) ] . For prophylaxis of migraine headaches, Depakote is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 ) ] ."
+              ]
+            },
+            {
+              "effective_time": "20260331",
+              "id": "0ee65b66-ead3-44ef-911f-14965b067903",
+              "openfda": {
+                "application_number": [
+                  "NDA021168"
+                ],
+                "brand_name": [
+                  "Depakote ER"
+                ],
+                "generic_name": [
+                  "DIVALPROEX SODIUM"
+                ],
+                "manufacturer_name": [
+                  "AbbVie Inc."
+                ],
+                "product_ndc": [
+                  "0074-7401",
+                  "0074-3826",
+                  "0074-7126",
+                  "0074-7402"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DIVALPROEX SODIUM"
+                ],
+                "rxcui": [
+                  "1099563",
+                  "1099565",
+                  "1099569",
+                  "1099571"
+                ],
+                "spl_id": [
+                  "0ee65b66-ead3-44ef-911f-14965b067903"
+                ],
+                "spl_set_id": [
+                  "0dc024ce-efc8-4690-7cb5-639c728fccac"
+                ],
+                "package_ndc": [
+                  "0074-3826-13",
+                  "0074-3826-11",
+                  "0074-7401-13",
+                  "0074-7126-13",
+                  "0074-7126-53",
+                  "0074-7126-11",
+                  "0074-7126-72",
+                  "0074-7402-13"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300747402137",
+                  "0300747401130"
+                ],
+                "unii": [
+                  "644VL95AO6"
+                ]
+              },
+              "set_id": "0dc024ce-efc8-4690-7cb5-639c728fccac",
+              "spl_product_data_elements": [
+                "Depakote ER Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID TITANIUM DIOXIDE SILICON DIOXIDE POTASSIUM SORBATE PROPYLENE GLYCOL FD&C BLUE NO. 1 CELLULOSE, MICROCRYSTALLINE TRIACETIN LACTOSE, UNSPECIFIED FORM HYPROMELLOSE, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED a;HF ovaloid Depakote ER Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID TITANIUM DIOXIDE SILICON DIOXIDE POTASSIUM SORBATE PROPYLENE GLYCOL FD&C BLUE NO. 1 CELLULOSE, MICROCRYSTALLINE TRIACETIN LACTOSE, UNSPECIFIED FORM HYPROMELLOSE, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED HF Depakote ER Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID FERRIC OXIDE RED POLYDEXTROSE SILICON DIOXIDE POTASSIUM SORBATE PROPYLENE GLYCOL TITANIUM DIOXIDE FD&C BLUE NO. 1 CELLULOSE, MICROCRYSTALLINE TRIACETIN LACTOSE, UNSPECIFIED FORM HYPROMELLOSE, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED a;HC ovaloid Depakote ER Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID FERRIC OXIDE RED POLYDEXTROSE SILICON DIOXIDE POTASSIUM SORBATE PROPYLENE GLYCOL TITANIUM DIOXIDE FD&C BLUE NO. 1 CELLULOSE, MICROCRYSTALLINE TRIACETIN LACTOSE, UNSPECIFIED FORM HYPROMELLOSE, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED HC"
+              ],
+              "version": "1658",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Depakote ER is indicated for: Acute treatment of manic or mixed episodes associated with bipolar disorder, with or without psychotic features ( 1.1 ) Monotherapy and adjunctive therapy of complex partial seizures and simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1.2 ) Prophylaxis of migraine headaches ( 1.3 ) 1.1 Mania Depakote ER is a valproate and is indicated for the treatment of acute manic or mixed episodes associated with bipolar disorder, with or without psychotic features. A manic episode is a distinct period of abnormally and persistently elevated, expansive, or irritable mood. Typical symptoms of mania include pressure of speech, motor hyperactivity, reduced need for sleep, flight of ideas, grandiosity, poor judgment, aggressiveness, and possible hostility. A mixed episode is characterized by the criteria for a manic episode in conjunction with those for a major depressive episode (depressed mood, loss of interest or pleasure in nearly all activities). The efficacy of Depakote ER is based in part on studies of Depakote (divalproex sodium delayed release tablets) in this indication, and was confirmed in a 3-week trial with patients meeting DSM-IV TR criteria for bipolar I disorder, manic or mixed type, who were hospitalized for acute mania [see Clinical Studies ( 14.1 ) ] . The effectiveness of valproate for long-term use in mania, i.e., more than 3 weeks, has not been demonstrated in controlled clinical trials. Therefore, healthcare providers who elect to use Depakote ER for extended periods should continually reevaluate the long-term risk-benefits of the drug for the individual patient. 1.2 Epilepsy Depakote ER is indicated as monotherapy and adjunctive therapy in the treatment of adult patients and pediatric patients down to the age of 10 years with complex partial seizures that occur either in isolation or in association with other types of seizures. Depakote ER is also indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures in adults and children 10 years of age or older, and adjunctively in adults and children 10 years of age or older with multiple seizure types that include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. 1.3 Migraine Depakote ER is indicated for prophylaxis of migraine headaches. There is no evidence that Depakote ER is useful in the acute treatment of migraine headaches. 1.4 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ) , Use in Specific Populations ( 8.1 ) , and Patient Counseling Information ( 17 ) ] . For prophylaxis of migraine headaches, Depakote ER is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 ) ] ."
+              ]
+            },
+            {
+              "effective_time": "20260331",
+              "id": "d038b7e9-b014-4771-93be-90aeeaece03d",
+              "openfda": {
+                "application_number": [
+                  "NDA019680"
+                ],
+                "brand_name": [
+                  "Depakote Sprinkles"
+                ],
+                "generic_name": [
+                  "DIVALPROEX SODIUM"
+                ],
+                "manufacturer_name": [
+                  "AbbVie Inc."
+                ],
+                "product_ndc": [
+                  "0074-6114"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DIVALPROEX SODIUM"
+                ],
+                "rxcui": [
+                  "1099596",
+                  "1099598"
+                ],
+                "spl_id": [
+                  "d038b7e9-b014-4771-93be-90aeeaece03d"
+                ],
+                "spl_set_id": [
+                  "4619aff4-0f80-444f-858d-42e4137aa809"
+                ],
+                "package_ndc": [
+                  "0074-6114-13",
+                  "0074-6114-11"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300746114130"
+                ],
+                "unii": [
+                  "644VL95AO6"
+                ]
+              },
+              "set_id": "4619aff4-0f80-444f-858d-42e4137aa809",
+              "spl_product_data_elements": [
+                "Depakote Sprinkles Divalproex Sodium DIVALPROEX SODIUM VALPROIC ACID D&C RED NO. 28 FD&C BLUE NO. 1 GELATIN, UNSPECIFIED FERRIC OXIDE RED MAGNESIUM STEARATE SILICON DIOXIDE TITANIUM DIOXIDE TRIETHYL CITRATE Blue/White Blue THIS;END;UP;DEPAKOTE;SPRINKLE;125;mg"
+              ],
+              "version": "1631",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Depakote Sprinkle Capsules are an anti-epileptic drug indicated for: Monotherapy and adjunctive therapy of complex partial seizures and simple and complex absence seizures; adjunctive therapy in patients with multiple seizure types that include absence seizures ( 1 ) 1.1 Epilepsy Depakote Sprinkle Capsules are indicated as monotherapy and adjunctive therapy in the treatment of adult patients and pediatric patients down to the age of 10 years with complex partial seizures that occur either in isolation or in association with other types of seizures. Depakote Sprinkle Capsules are also indicated for use as sole and adjunctive therapy in the treatment of simple and complex absence seizures, and adjunctively in patients with multiple seizure types that include absence seizures. Simple absence is defined as very brief clouding of the sensorium or loss of consciousness accompanied by certain generalized epileptic discharges without other detectable clinical signs. Complex absence is the term used when other signs are also present. 1.2 Important Limitations Because of the risk to the fetus of decreased IQ, neurodevelopmental disorders, neural tube defects, and other major congenital malformations, which may occur very early in pregnancy, valproate should not be used to treat women with epilepsy or bipolar disorder who are pregnant or who plan to become pregnant unless other medications have failed to provide adequate symptom control or are otherwise unacceptable. Valproate should not be administered to a woman of childbearing potential unless other medications have failed to provide adequate symptom control or are otherwise unacceptable [see Warnings and Precautions ( 5.2 , 5.3 , 5.4 ) , Use in Specific Populations ( 8.1 ) , and Patient Counseling Information ( 17 ) ] . For prophylaxis of migraine headaches, valproate is contraindicated in women who are pregnant and in women of childbearing potential who are not using effective contraception [see Contraindications ( 4 ) ] ."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

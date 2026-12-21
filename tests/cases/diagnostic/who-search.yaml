@@ -1,0 +1,43 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "diagnostic-who-search",
+  "story": "Literal native marker and manufacturer fields select source-ordered distinct WHO products without substring or inferred matches, and each row carries its prequalification year so a set needs no get per product.",
+  "replay": "diagnostic/who-search-synthetic",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "who-ivd"
+      ],
+      "expect": {
+        "/result/rows": 10
+      },
+      "max_bytes": 179
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "who-ivd",
+        "--marker",
+        "hIv"
+      ],
+      "max_bytes": 2366,
+      "expect": {
+        "/page/total": 7,
+        "/page/returned": 5,
+        "/result/items/0/id": "0999-999-99",
+        "/result/items/*/prequalification_year": {
+          "equals": [
+            "2024",
+            "2026",
+            "2024",
+            "2024",
+            "2024"
+          ]
+        }
+      }
+    }
+  ]
+}

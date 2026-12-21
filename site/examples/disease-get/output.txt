@@ -1,0 +1,5 @@
+MONDO:0005105  melanoma
+get disease MONDO:0005105 synonyms --limit 5
+get disease MONDO:0005105 xrefs --limit 5
+get disease MONDO:0005105 hierarchy --limit 5
+get disease MONDO:0005105 prevalence --limit 5 --source orphadata

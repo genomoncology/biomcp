@@ -1,0 +1,27 @@
+{
+  "kind": "key",
+  "args": [
+    "help",
+    "key",
+    "oncokb"
+  ]
+}
+{
+  "kind": "section",
+  "args": [
+    "get",
+    "gene",
+    "HGNC:1097",
+    "protein",
+    "civic",
+    "clingen",
+    "gencc",
+    "clinvar",
+    "constraint",
+    "expression",
+    "pathways"
+  ],
+  "options": {
+    "--constraint-release": "<v4.0|v4.1>"
+  }
+}

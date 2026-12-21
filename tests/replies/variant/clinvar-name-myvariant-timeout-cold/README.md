@@ -1,0 +1,1 @@
+The HGNC and ClinVar name replies come from the same-question/variant-clinvar-names replay, with their recorded delays. The MyVariant response and its delay are synthetic. No ClinVar record reply is needed: the command's time runs out before it is read.

@@ -1,0 +1,102 @@
+{
+  "projection": "Each 200 label row keeps only id, set_id, version, effective_time, openfda (application_number, brand_name, generic_name, spl_set_id, is_original_packager, route), mechanism_of_action, spl_product_data_elements and package_label_principal_display_panel; meta and 404 responses are kept whole.",
+  "sha256": "SHA-256 of the original live reply body as received",
+  "originals": [
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22&limit=50&sort=effective_time%3Adesc",
+      "sha256": "4492696f86bfb5d7e71064e5c4a2655e4d3212703dbc31b0df077597d75e07eb",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "CD3 unfiltered search (21 labels: 17 BLA + 4 untagged)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20openfda.application_number%3A%28BLA%2A%29&limit=50&sort=effective_time%3Adesc",
+      "sha256": "cf7c2d83d10e164f2afb2031eada2416b7a8ba0446b782867dcf50e45995e473",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "CD3 BLA confirmed (17 labels)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=33&sort=effective_time%3Adesc",
+      "sha256": "92135e7e6dfe57fa1f2efd43a18ad2884c8f7aed00bee806db6691fba748265c",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "CD3 untagged remainder for limit=50 (4 labels)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20openfda.application_number%3A%28BLA%2A%29&limit=10&sort=effective_time%3Adesc",
+      "sha256": "a1e237474db679de9972c29c13b3762026f888c36ed31ed02f93c873d2f843f5",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "CD3 BLA page 1 (10 of 17)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=1&sort=effective_time%3Adesc",
+      "sha256": "ea0350540830ef75db82a4d814fee7c99419479f8528039906cb91be82949b83",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "CD3 untagged count probe for full confirmed page (total 4)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20openfda.application_number%3A%28BLA%2A%29&limit=10&sort=effective_time%3Adesc&skip=10",
+      "sha256": "9db611d144822322b7a141d08da91ab874215b062d45b18fa34a382be6f7bb0a",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "CD3 BLA page 2 (7 of 17)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=3&sort=effective_time%3Adesc",
+      "sha256": "9cc5df629ee116fb7b4a0f9f34bfe922194aa1a7f8a0d8d8ede0c8215cbf3b41",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "CD3 untagged remainder for page 2 (3 of 4)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20openfda.application_number%3A%28BLA%2A%29&limit=10&sort=effective_time%3Adesc&skip=20",
+      "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "status": 404,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "CD3 BLA page 3 past confirmed total (404 NOT_FOUND)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20openfda.application_number%3A%28BLA%2A%29&limit=1&sort=effective_time%3Adesc",
+      "sha256": "79f921efd6c4ad4942d9485abb98a6a8f0301adade0eb03843c506c4f12a5cf7",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "CD3 BLA count probe at offset 0 for page 3 (total 17)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=10&sort=effective_time%3Adesc&skip=3",
+      "sha256": "2225f09996f9f3ce30a65fcd6a783063a8e4ab29bce2b57801374755a40fda33",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "CD3 untagged page 3 at skip 3 (1 of 4)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22NTRK%22%20AND%20openfda.application_number%3A%28NDA%2A%29&limit=10&sort=effective_time%3Adesc",
+      "sha256": "efe4ae72391f3ce711bf5666cdff170d5f2a3b74b255f45624ed1418d5eae408",
+      "status": 200,
+      "kept_whole": false,
+      "retrieved": "2026-12-19",
+      "note": "NTRK NDA confirmed (2 labels)"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22NTRK%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=8&sort=effective_time%3Adesc",
+      "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "status": 404,
+      "kept_whole": true,
+      "retrieved": "2026-12-19",
+      "note": "NTRK untagged remainder (404 NOT_FOUND, 0 untagged)"
+    }
+  ]
+}

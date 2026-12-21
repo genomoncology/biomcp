@@ -1,0 +1,39 @@
+{
+  "feature": "adverse-event-search",
+  "story": "FAERS marks a count partial when drug-name lookup cannot finish, and also when MyChem failed and a fallback supplied the names, on the command line and over MCP.",
+  "live_check": "recorded public report replies with authored name-source outages",
+  "replay": "adverse-event/faers-unfinished-names",
+  "steps": [
+    {
+      "run": ["search", "adverse-event", "apixaban", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "apixaban", "--limit", "1"],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 69029,
+        "/sources/0/notices/*/message": {"includes": "name lookup unfinished; typed only"},
+        "/sources/1/source": "mychem",
+        "/sources/1/reason": "unavailable",
+        "/sources/2/source": "chembl",
+        "/sources/2/reason": "unavailable",
+        "/sources/3/source": "openfda-label",
+        "/sources/3/reason": "unavailable",
+        "/incomplete/0/source": "faers"
+      }
+    },
+    {
+      "run": ["search", "adverse-event", "valsartan", "--limit", "1"],
+      "mcp": ["search", "adverse-event", "valsartan", "--limit", "1"],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 268039,
+        "/incomplete/0/source": "faers",
+        "/sources/*/source": {"unique": true},
+        "/sources/1/source": "mychem",
+        "/sources/1/state": "skipped",
+        "/sources/1/reason": "unavailable",
+        "/sources/2/source": "chembl",
+        "/sources/2/state": "ok"
+      }
+    }
+  ]
+}

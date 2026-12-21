@@ -1,0 +1,14 @@
+feature: article-named-search
+story: A full LitSense sentence window is truncated even when several sentences belong to the same article.
+live_check: Synthetic cap boundary with recorded PubMed replies for the seven retained identities.
+replay: article/litsense/full-window
+steps:
+  - run: [search, article, xqzvw zzyzxq kinase, --source, litsense]
+    expect:
+      /status: complete
+      /page/total: 7
+      /page/returned: 7
+      /page/truncated: true
+      /sources/0/retrieved_count: 7
+      /sources/0: {omits: [count]}
+      /sources/0/notices/0/message: "LitSense returned its top 100 sentences. The page total counts distinct articles in that window. More articles may match."

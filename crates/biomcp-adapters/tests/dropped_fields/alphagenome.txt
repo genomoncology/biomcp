@@ -1,0 +1,1 @@
+# Top-level protobuf field numbers whose removal leaves GetMetadata admission unchanged.

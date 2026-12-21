@@ -1,0 +1,82 @@
+{
+  "feature": "drug-name-search",
+  "story": "Widening leaves out a source-stated code too short to name a drug, such as ChEMBL's research codes \"J1\" and \"J-1\" for melphalan flufenamide, and names each with its reason, so the label search holds only that drug's label instead of 400 unrelated labels.",
+  "live_check": "public",
+  "verified": "The actual CLI recorded these replies from the public sources on 2026-12-04 with --record (job j54770). Before the change the same search sent \"J1\" OR \"J-1\" and replied complete with 400 labels led by nasal allergy sprays (job j54763/j54769); the typed name alone with --exact-term finds the one Pepaxto set. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: melphalan flufenamide's record adds MFF, CK 1535, Pepaxti and Pepaxto, one name falls past the query size, and the search still finds the one Pepaxto set. On 2026-12-10 ticket 1465 left out \"MFF\", an abbreviation PubMed measured mostly naming other things; the label requests without it were recorded live with scripts/fill_replays.py.",
+  "replay": "drug/label-short-codes",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "melphalan flufenamide",
+        "--source",
+        "openfda-label",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/*/name": [
+          "Pepaxto"
+        ],
+        "/sources/0/notices/2/names": [
+          "melphalan flufenamide",
+          "CK 1535",
+          "Pepaxti",
+          "pepaxto",
+          "Melflufen",
+          "PRODRUG J1",
+          "PRODRUG J 1",
+          "PRODRUG J-1",
+          "Melfalan flufenamida"
+        ],
+        "/sources/0/notices/2/message": "one label query, exact names first; skipped short name mostly of other things: MFF; skipped short code: J-1, J1; skipped bracketed: J 1 (PRODRUG), J-1 (PRODRUG), J1 (PRODRUG); 1 past query size",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "321f455b-1de8-45bd-96f8-1bf14337f4e9",
+          "--source",
+          "openfda-label"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "melphalan flufenamide",
+            "source": "openfda-label",
+            "limit": 3
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/*/name": [
+          "Pepaxto"
+        ],
+        "/sources/0/notices/2/names": [
+          "melphalan flufenamide",
+          "CK 1535",
+          "Pepaxti",
+          "pepaxto",
+          "Melflufen",
+          "PRODRUG J1",
+          "PRODRUG J 1",
+          "PRODRUG J-1",
+          "Melfalan flufenamida"
+        ],
+        "/sources/0/notices/2/message": "one label query, exact names first; skipped short name mostly of other things: MFF; skipped short code: J-1, J1; skipped bracketed: J 1 (PRODRUG), J-1 (PRODRUG), J1 (PRODRUG); 1 past query size"
+      }
+    }
+  ]
+}

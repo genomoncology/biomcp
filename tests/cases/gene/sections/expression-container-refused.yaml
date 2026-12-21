@@ -1,0 +1,56 @@
+{
+  "feature": "gene-expression",
+  "live_check": "synthetic response-only edit of the named replay",
+  "story": "A wholly malformed tissue reading map refuses every reading it held.",
+  "replay": "gene/expression-container-refused",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "CLDN18",
+        "expression"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/sections/expression/data/subcellular_main": [
+          "Cell Junctions"
+        ],
+        "/problems/*/field": [
+          "rna_tissue_ntpm"
+        ],
+        "/problems/0/code": "record.declined",
+        "/incomplete/0/source": "hpa"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "gene",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "CLDN18",
+            "section": [
+              "expression"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/sections/expression/data/subcellular_main": [
+          "Cell Junctions"
+        ],
+        "/problems/*/field": [
+          "rna_tissue_ntpm"
+        ],
+        "/problems/0/code": "record.declined",
+        "/incomplete/0/source": "hpa"
+      }
+    }
+  ]
+}

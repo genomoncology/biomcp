@@ -1,0 +1,59 @@
+{
+  "feature": "drug-native-sources",
+  "story": "A real failed authority leg survives earlier successful component metadata. A drug get that finds nothing while a name lookup that could have resolved it failed is failed, not absent (1059).",
+  "verified": "All records, names and cross-source relations in this replay are authored synthetic regression witnesses.",
+  "replay": "drug/source-aliases-review-evidence",
+  "steps": [
+    {
+      "expect": {
+        "/sources/0/source": "opentargets",
+        "/sources/0/state": "ok",
+        "/sources/3/source": "chembl",
+        "/sources/3/state": "failed",
+        "/page/total": 0,
+        "/page/returned": 0,
+        "": {"omits": ["next"]}
+      },
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "EX-66",
+            "source": "opentargets",
+            "limit": 1
+          }
+        }
+      }
+    },
+    {
+      "expect": {
+        "/sources/0/source": "opentargets",
+        "/sources/0/state": "ok",
+        "/sources/3/source": "chembl",
+        "/sources/3/state": "failed",
+        "/status": "failed",
+        "/query/input": "EX-66",
+        "/query/source": "opentargets",
+        "": {"omits": ["next"]}
+      },
+      "exit": 4,
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "EX-66",
+            "source": "opentargets"
+          }
+        }
+      },
+      "is_error": true
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "live_check": "Authored synthetic alias responses; local replay only, excluded from provider live checks."
+}

@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "92342ead8897fa3293cf73224114615571dd9a6365c0dbcec482aee483370d60"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796093705,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 289,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["40073356"],"40073356":{"uid":"40073356","pubdate":"2025 Apr","epubdate":"","source":"Am J Public Health","authors":[{"name":"Gunderson G","authtype":"Author","clusterid":""},{"name":"Cochrane JR","authtype":"Author","clusterid":""},{"name":"Cutts T","authtype":"Author","clusterid":""}],"lastauthor":"Cutts T","title":"Toward Common Ground: Rethinking Both Public Health and Religion, Together.","sorttitle":"toward common ground rethinking both public health and religion together","volume":"115","issue":"4","pages":"492-494","lang":["eng"],"nlmuniqueid":"1254074","issn":"0090-0036","essn":"1541-0048","pubtype":["Editorial"],"recordstatus":"PubMed - in process","pubstatus":"4","articleids":[{"idtype":"pubmed","idtypen":1,"value":"40073356"},{"idtype":"pmc","idtypen":8,"value":"PMC11903079"},{"idtype":"pmcid","idtypen":5,"value":"pmc-id: PMC11903079;embargo-date: 2027/04/01;"},{"idtype":"doi","idtypen":3,"value":"10.2105/AJPH.2025.308047"}],"history":[{"pubstatus":"medline","date":"2025/03/12 18:17"},{"pubstatus":"pubmed","date":"2025/03/12 18:17"},{"pubstatus":"entrez","date":"2025/03/12 16:13"},{"pubstatus":"pmc-release","date":"2027/04/01 00:00"}],"references":[],"attributes":["Embargoed in PMC"],"pmcrefcount":14,"fulljournalname":"American journal of public health","elocationid":"doi: 10.2105/AJPH.2025.308047","doctype":"citation","srccontriblist":[],"booktitle":"","medium":"","edition":"","publisherlocation":"","publishername":"","srcdate":"","reportnumber":"","availablefromurl":"","locationlabel":"","doccontriblist":[],"docdate":"","bookname":"","chapter":"","sortpubdate":"2025/04/01 00:00","sortfirstauthor":"Gunderson G","vernaculartitle":""}}}
+      }
+    }
+  ]
+}

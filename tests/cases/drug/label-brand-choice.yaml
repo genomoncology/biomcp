@@ -1,0 +1,30 @@
+{
+  "verified": "tests/replies/drug/label-brand-choice/provenance.json records the live openFDA replies of 2026-11-12 and their body hashes. The Drugs@FDA reference-drug lookup the label rule adds was fetched live on 2026-12-08 for the URL these label pages lead to (job j58507) and is listed in the same provenance file.",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "A label read by a brand name the user typed reads that brand's own label: Xarelto matches 7 labels, all under the brand name and its reference application, and the reply reads Janssen's XARELTO label, the one from the original packager, and says so.",
+  "replay": "drug/label-brand-choice",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Xarelto",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/query/source": "openfda-label",
+        "/result/identity/id": "10db92f9-2300-4a80-836b-673e1ae91610",
+        "/result/identity/name": "Xarelto",
+        "/result/identity/name_resolution/basis": "brand",
+        "/result/identity/name_resolution/total": 7,
+        "/result/identity/name_resolution/reason": "chose Xarelto (10db92f9-2300-4a80-836b-673e1ae91610) of 7 labels: 7 carry the asked name as their own brand or generic name; 7 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; 1 of the 7 labels is from the original packager"
+      },
+      "max_bytes": 12000
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "total": 32351,
+  "items": [
+    {
+      "pmid": "32768003",
+      "title": "The Unmet Needs of the Diagnosis, Staging, and Treatment of Gastrointestinal Tumors."
+    },
+    {
+      "pmid": "34865163",
+      "title": "Heterogeneity and excitability of BRAFV600E-induced tumors is determined by Akt/mTOR-signaling state and Trp53-loss."
+    }
+  ],
+  "sources": [
+    {
+      "source": "hgnc",
+      "state": "ok",
+      "count": null
+    },
+    {
+      "source": "litvar",
+      "state": "ok",
+      "count": 32351
+    },
+    {
+      "source": "pubmed",
+      "state": "ok",
+      "count": null
+    }
+  ]
+}

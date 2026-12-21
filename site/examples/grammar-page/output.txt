@@ -1,0 +1,9 @@
+{
+  "page": {
+    "returned": 5,
+    "total": 11
+  },
+  "next": [
+    "protein domains P15056 --offset 5 --pool cb95bcd0a269175ab4bdf3fcb2c93da8"
+  ]
+}

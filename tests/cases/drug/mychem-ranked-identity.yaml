@@ -1,0 +1,21 @@
+feature: drug-name-get
+story: An exact brand on a later MyChem page outranks a lower-scored synonym match on the first page.
+live_check: Synthetic names in MyChem reply shapes.
+replay: drug/name-get-pages-identity
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, Late therapy, --source, mychem]
+    expect: &brand
+      /status: complete
+      /sources/0/count: 60
+      /sources/0/retrieved_count: 60
+      /result/header/id: LATEPBZAAAAAAA-UHFFFAOYSA-N
+      /result/header/name_resolution/input: Late therapy
+      /result/header/name_resolution/basis: brand
+      /result/header/name_resolution/total: 2
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: Late therapy, source: mychem}
+    expect: *brand

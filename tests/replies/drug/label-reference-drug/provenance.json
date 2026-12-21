@@ -1,0 +1,123 @@
+{
+ "projection": "openFDA label name pages keep only effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage of each label; every other reply, meta and request identity are the original live reply's. sha256 is of the original body as canonical JSON.",
+ "job": "j58425",
+ "retrieved": "2026-12-08",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "drugsfda/15fe2a4e52d2f7fccd20463197bcf189bab11ce601ad2fc5f5ba778b2ef50a40.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA220529%22%20OR%20%22NDA020358%22%20OR%20%22NDA021515%22%20OR%20%22NDA022497%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "36a8aec29b3f03e57341c94f9e5ff7af767daa2b7e5ac25f846e256c02a51455",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/52843a29c1ffe42d0f4269fdbed6006a574a16e05e31e1f7c28512161d0d37d4.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA077567%22%20OR%20%22ANDA078182%22%20OR%20%22ANDA078239%22%20OR%20%22ANDA078597%22%20OR%20%22ANDA078755%22%20OR%20%22ANDA078790%22%20OR%20%22ANDA078853%22%20OR%20%22ANDA078919%22%20OR%20%22ANDA078979%22%20OR%20%22ANDA079163%22%20OR%20%22ANDA090070%22%20OR%20%22ANDA090161%22%20OR%20%22ANDA090554%22%20OR%20%22ANDA202419%22%20OR%20%22ANDA203730%22%20OR%20%22ANDA209286%22%20OR%20%22ANDA213181%22%20OR%20%22ANDA214643%22%20OR%20%22ANDA215527%22%20OR%20%22ANDA217358%22%20OR%20%22ANDA218793%22%20OR%20%22NDA018723%22%20OR%20%22NDA019680%22%20OR%20%22NDA021168%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "3100fde05f69a8af5857bdd16ec47b16ae33955752f38f52225ed3b43c0c97e4",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/5b8dc55372f9b8afe47144e61163b517c202288f2922b06cad382109cde1d605.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA075491%22%20OR%20%22ANDA075584%22%20OR%20%22ANDA075932%22%20OR%20%22ANDA076143%22%20OR%20%22ANDA076711%22%20OR%20%22ANDA077285%22%20OR%20%22ANDA077415%22%20OR%20%22ANDA077715%22%20OR%20%22ANDA078866%22%20OR%20%22ANDA079094%22%20OR%20%22ANDA079095%22%20OR%20%22ANDA090325%22%20OR%20%22ANDA090693%22%20OR%20%22ANDA200695%22%20OR%20%22ANDA201567%22%20OR%20%22ANDA202304%22%20OR%20%22ANDA203013%22%20OR%20%22ANDA205794%22%20OR%20%22ANDA206122%22%20OR%20%22ANDA206556%22%20OR%20%22ANDA206674%22%20OR%20%22ANDA206975%22%20OR%20%22ANDA207224%22%20OR%20%22ANDA207389%22%20OR%20%22ANDA207479%22%20OR%20%22ANDA208606%22%20OR%20%22ANDA208652%22%20OR%20%22ANDA210015%22%20OR%20%22ANDA210081%22%20OR%20%22ANDA210497%22%20OR%20%22ANDA211020%22%20OR%20%22ANDA211200%22%20OR%20%22ANDA211347%22%20OR%20%22ANDA215568%22%20OR%20%22ANDA216051%22%20OR%20%22ANDA216766%22%20OR%20%22ANDA216800%22%20OR%20%22ANDA217898%22%20OR%20%22ANDA218385%22%20OR%20%22ANDA218567%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "openfda-label/0724c4145d0b11775d9a271993644d281f833b9172f5c7d76843e4e951bf299c.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=08a65cf4-7749-4ceb-6895-8f4805e2b01f",
+   "sha256": "d45c5a45739d2f27b3a5bb2bfac74de26577d7a9a98aabb7388d8c502080b42a",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/3539afc2f7583e20bc247a8ada177995eed8de8478a6977d068e2f49007e57e5.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22bupropion%22%20OR%20openfda.generic_name%3A%22bupropion%22&limit=50&sort=effective_time%3Adesc&skip=250",
+   "sha256": "5710215d1adb7e6d39b4625eccee6569ba974ed0430c28ed33a6fded31862568",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/367f65dda4ee693220c3d59c9dfe648cab4b1d5c2ca1d5c4f75414d99d0e4abb.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22a435da9d-f6e8-4ddc-897d-8cd2bf777b21%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "dc784414e158388f039c1f68923dbc4891ff27183565a26b27b373db553440b9",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/45f452e8f2661e6d74883dd2fc7975d301b1cbe9f8e50f80a82ae826b835f62a.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2208a65cf4-7749-4ceb-6895-8f4805e2b01f%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "1ab76272941596e815213a69b478bfeb9e79a5b0535b2d8f638a41c8637c4a25",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/4650592a0438aa3e14a85ef5a688080b784e2dffc5c589042d7277ae35db9425.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22divalproex%20sodium%22%20OR%20openfda.generic_name%3A%22divalproex%20sodium%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "60be5c916b3decc186762bcb49be72b1c7c8e34baa6500220becef3889a5a76c",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/5dcd225e6180ff2c95d607bbaa7348f44951ace11860b61e2cb4e1caaca0a4a3.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22bupropion%22%20OR%20openfda.generic_name%3A%22bupropion%22&limit=50&sort=effective_time%3Adesc&skip=150",
+   "sha256": "cb5b9cbee2c57bd56115863cff65884fa30106a0a9a321a5f4bb70568bb0bb97",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/652592135b0e475f5f0b1737caf0e2bc65b87b477516e23dd4eb5e9a009d31d5.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22bupropion%22%20OR%20openfda.generic_name%3A%22bupropion%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "db174e84daaf114a349557a24b46e891c3d2261bd257eba07943f7c06cb5f42d",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/6fee3a8215b191bb1cab2a88b93cc89bfae81ae156c85994911eeb86cbee948c.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22bupropion%22%20OR%20openfda.generic_name%3A%22bupropion%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "50940b6f508d836ba62895f707c787762badff930ce4d4831a86d6a0c261e552",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/75c3f3c5328a86ef9676b84be7cbf0f6ddf925c205e44fd0da2f46d721defcf8.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22bupropion%22%20OR%20openfda.generic_name%3A%22bupropion%22&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "40a83e932f8b4a59338e89f0d9aa4f7805ecf0c12b08d6cad98e02a92656a7f5",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/75d5580cce958d700e421f2f4affd4146b77b01a71fe4b0b5dd74f5c31e903da.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Depakote%22%20OR%20openfda.generic_name%3A%22Depakote%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "b943c3968fe2953a34355498968524f781ec48eb62fc480ae02a7e53b9abfaaa",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/8fafcb707f10183548658fa9681ce67cb525245ab174dea719157f2ecb502e02.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22divalproex%20sodium%22%20OR%20openfda.generic_name%3A%22divalproex%20sodium%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "3816213f5520f4da813fc09d473394abd4cc29762b3c83d519642acdb5f17f4e",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/991e68698daab700ff0a2d2d0cdee97c41b7aa5b4fdeaf3e7d50241b7faeb22e.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=a435da9d-f6e8-4ddc-897d-8cd2bf777b21",
+   "sha256": "e0fb5392a344c81807c24aa76dadb08f7b79175c45276db875c2dd0b76e123a1",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/9fa78c6ae15155f8af5bc9ff3fea8cdf0ae37c36de7504a5362bd2616c50ba32.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22bupropion%22%20OR%20openfda.generic_name%3A%22bupropion%22&limit=50&sort=effective_time%3Adesc&skip=200",
+   "sha256": "79b41c50cf165c5923ef9e80a4becab5a3c1c35c80d989a860c42ae0c17673d9",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/ba7b30a422b84b5ff277cf101891864bd88059ca3b3360532a9231e05e5c5433.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22divalproex%20sodium%22%20OR%20openfda.generic_name%3A%22divalproex%20sodium%22&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "4dfad86aed264cfacf464c96be3b405ab0ce730335ebcf3dd59a0a6a64a50b66",
+   "status": 200
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22cbc8c074-f080-4489-a5ae-207b5fadeba3%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "33c044aae5ae9675e2841a7f334d71cdcc2f91eed8f6aaafe9c5cd756fbef4d0",
+   "status": 200,
+   "job": "j58765",
+   "note": "label read the label rule opens, fetched live for this folder"
+  },
+  {
+   "file": "drugsfda/34f657763fcbec50284ac1c67da947ccc8b3a4928b841a1ec965f47a21091280.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA220529%22%20OR%20%22NDA020358%22%20OR%20%22NDA021515%22%20OR%20%22NDA022108%22%20OR%20%22NDA022497%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "4c35122883c99db1a8d3a54d708375004076ba16264193b86e31511adfa6b184",
+   "status": 200
+  }
+ ]
+}

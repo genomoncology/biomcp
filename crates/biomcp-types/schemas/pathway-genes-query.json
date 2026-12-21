@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "Details": {
+      "description": "Explicit full physical-context disclosure; omission keeps membership compact.",
+      "enum": [
+        "details"
+      ],
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.pathway-genes-query/3",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Read Reactome references or distinct WikiPathways genes. Both count mapped HGNC genes and unmapped gene products before paging. Reactome gives its release, and details shows physical contexts. No enrichment, therapy, response or actionability.",
+  "properties": {
+    "details": {
+      "$ref": "#/$defs/Details",
+      "description": "Include every physical entity context for these references;; help pathway genes\nInclude every physical entity context for these references; never clips source text.",
+      "x-positional": 1
+    },
+    "gene_products": {
+      "description": "Keep only Reactome gene-product references. The left_out field counts the rest by namespace. WikiPathways already returns distinct HGNC genes.",
+      "type": "boolean"
+    },
+    "id": {
+      "description": "Checked source-owned human pathway identity.",
+      "pattern": "^(R-HSA-|WP)[1-9][0-9]*$",
+      "type": "string",
+      "x-positional": 0
+    },
+    "limit": {
+      "default": 5,
+      "description": "Five complete relation rows by default, at most 200.",
+      "format": "uint32",
+      "maximum": 200,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "offset": {
+      "default": 0,
+      "description": "Offset within the retained selected relation.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "pool": {
+      "$ref": "#/$defs/Text",
+      "description": "Immutable relation snapshot."
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "PathwayGenesQuery",
+  "type": "object"
+}

@@ -1,0 +1,28 @@
+feature: drug-label-history
+story: When --label-section is given without --find (including numbered sections such as 1), label-history lists versions newest first and notes that --find searches the wording (1586).
+live_check: public
+replay: drug/label-history-versions
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, BLA761077, label-history, --source, drugsfda, --label-section, "1", --section-limit, "3"]
+    expect:
+      /status: complete
+      /result/section: indications_and_usage
+      /result/versions: 31
+      /result/history: {count: 3}
+      /result: {omits: [read]}
+      /result/answer: "Listed 3 of 31 label versions newest first (12 Drugs@FDA, 19 DailyMed); no label PDFs were opened. Add --find TEXT to search the wording of indications_and_usage."
+      /next/2/args:
+        includes_all_of: ["--find", "<TEXT>", "--label-section", "indications_and_usage"]
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: BLA761077, section: label-history, source: drugsfda, label_section: "1", section_limit: 3}
+    expect:
+      /status: complete
+      /result/section: indications_and_usage
+      /result/versions: 31
+      /result/history: {count: 3}
+      /result: {omits: [read]}
+      /result/answer: "Listed 3 of 31 label versions newest first (12 Drugs@FDA, 19 DailyMed); no label PDFs were opened. Add --find TEXT to search the wording of indications_and_usage."

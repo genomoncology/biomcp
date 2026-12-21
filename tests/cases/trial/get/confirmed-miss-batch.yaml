@@ -1,0 +1,18 @@
+feature: trial-get
+story: A found trial and a confirmed miss answer the entire batch.
+live_check: Replay only.
+replay: trial/get/NCT02296125
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, trial, NCT02296125, NCT01811710]
+    expect: &confirmed-miss
+      /status: complete
+      /absent: [NCT01811710]
+      /result/items/*/status: [complete, absent]
+      "": {omits: [incomplete]}
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get: {input: [NCT02296125, NCT01811710]}
+    expect: *confirmed-miss

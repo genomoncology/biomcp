@@ -1,0 +1,80 @@
+---
+title: Find FDA companion diagnostics for a biomarker
+description: List FDA-cleared or approved companion diagnostic devices for a biomarker with BioMCP 1.0, with the drug and indication each row names, then find registered genetic tests for the gene in GTR.
+goal: The reader synchronizes the FDA companion diagnostics list, lists the rows for one biomarker with their drug and indication, and lists genetic tests for the gene in the Genetic Testing Registry.
+reader: A researcher, regulatory analyst or agent builder who needs which tests the FDA lists for a biomarker
+kind: how-to
+verified: 2026-10-27
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+
+BioMCP <Fact k="version" /> reads the FDA's list of cleared or approved companion diagnostic devices from a local [bundle](/local-data/), and the NCBI Genetic Testing Registry (GTR) from another. Use this page to find which devices the FDA lists for a biomarker, with the drug and indication of each row, and which laboratories register a test for the gene. The example biomarker is KRAS.
+
+A listing is the FDA's or the laboratory's statement. A companion diagnostic row is not a treatment recommendation, and a GTR registration is not FDA authorization.
+
+## Requirements
+
+- BioMCP installed; see [install](/getting-started/installation/).
+- The `fda-cdx` bundle, and the `gtr` bundle for step 4. [Local data](/local-data/#1-synchronize-a-bundle) shows a sync reply. `biomcp sync fda-cdx` finishes in seconds. `biomcp sync gtr` downloads about 252 MB and takes one to five minutes on an ordinary connection.
+
+## 1. Synchronize the list
+
+```sh
+biomcp sync fda-cdx
+```
+
+A live search can fetch a missing copy. Use explicit sync if that first fetch fails or when you need to refresh the stored copy. [Local data](/local-data/#1-synchronize-a-bundle) shows the sync reply.
+
+## 2. List the rows for a biomarker
+
+`--biomarker` matches the whole biomarker name within the device table’s cell, ignoring case and surrounding spaces. For example, `PIK3CA` matches a cell listing PIK3CA, AKT1 and PTEN. The list has one row per device, indication and drug:
+
+<Example id="task-cdx-search" />
+
+The first line counts the matching FDA rows. The same device appears once for each drug and indication it covers: the therascreen KRAS RGQ PCR Kit appears with cetuximab, panitumumab, sotorasib and adagrasib. The drug column carries the drug's NDA or BLA number, which [`get drug NDA... --source drugsfda`](/drugs-and-safety/#3-read-the-fda-approval-record) reads.
+
+The biomarker filter covers the individual-device table. The group table has no biomarker field, so it is outside this search.
+
+The filter matches the FDA's own wording, not gene names. `--biomarker PDL1` and `--biomarker CD274` find no row, because the FDA's table writes `PD-L1`. When the value you typed is a gene symbol or alias in HGNC, or finds nothing, a source notice says so and names the spellings the FDA's table uses for that gene, and `next` offers a search with each.
+
+## 3. Count every row that names the biomarker
+
+To read the full source text for each match, inspect the `biomarker` field. This example pages through the individual table and counts cell spellings that contain the text `KRAS`:
+
+<Example id="task-cdx-cells" />
+
+This text tally describes the pages read. The command’s `--biomarker` filter uses whole names, so a substring tally can include other spellings.
+
+## 4. Find genetic tests in GTR
+
+GTR lists tests that laboratories register. `--gene` takes a gene symbol, an alias or a previous symbol. BioMCP looks it up in HGNC first and searches GTR under the approved symbol, so `HER2` finds the tests registered for ERBB2:
+
+<Example id="task-cdx-gtr" />
+
+Use `page.total` in the full GTR reply for the number of tests that name KRAS. Each row gives the GTR test ID, the test's name, the laboratory and the test type. `get diagnostic GTR000305704.1 --source gtr` reads one test.
+
+## Verify
+
+Step 2 prints a row count above zero and the cobas KRAS Mutation Test among the rows.
+
+## If it fails
+
+- If the first read cannot download the bundle, the reply can offer explicit sync. Run `biomcp sync fda-cdx` or `biomcp sync gtr`. The GTR bundle is too large for a read to download, so its first read always offers the sync.
+- `biomcp sync gtr` stops with `deadline-exceeded`: a sync may take 600 seconds by default. On a slow connection, raise [`sync_timeout_seconds`](/reference/settings/) and run it again; files it finished downloading are reused.
+- A gene alias that several genes share, such as one HGNC lists under more than one approved symbol: the reply is `partial` and names the candidate genes. Search again with the approved symbol you mean.
+- No rows, or fewer than you expect: Try the biomarker name, such as `KRAS`, and check whether the reply shows that the group table was outside the filter.
+- The list looks out of date: the source state is `stale`. Run the sync again.
+
+## Limits
+
+The FDA list describes devices and their labeled uses on the date of your last sync. BioMCP reads the list and GTR as published and does not judge whether a test suits a case. `--source who-ivd --marker HIV` searches WHO-prequalified diagnostics by marker. `get diagnostic P-NUMBER --source fda-pma` and `get diagnostic K-NUMBER --source fda-510k` read FDA device records.
+
+## Related
+
+- [Look up drugs](/drugs-and-safety/) reads the drugs these rows name.
+- Reference: [search diagnostic](/reference/commands/search-diagnostic/), [get diagnostic](/reference/commands/get-diagnostic/), [FDA companion diagnostics source](/sources/fda-cdx/), [GTR source](/sources/gtr/).
+
+## Next
+
+Look up the drugs those rows name in [find CPIC guidelines and gene-drug pairs for a gene](/how-to/pgx-guidelines/) or [drugs and safety](/drugs-and-safety/).

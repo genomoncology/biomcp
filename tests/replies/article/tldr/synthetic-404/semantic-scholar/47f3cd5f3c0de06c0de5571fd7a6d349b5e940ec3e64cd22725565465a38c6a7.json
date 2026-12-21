@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "semantic-scholar",
+  "url": "https://api.semanticscholar.org/graph/v1/paper/PMID%3A33123537?fields=paperId%2CexternalIds%2Ctldr%2CcitationCount%2CinfluentialCitationCount",
+  "exchanges": [
+    {
+      "fetched": 1792852094,
+      "status": 404,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "error": "Synthetic absent paper."
+        }
+      }
+    }
+  ]
+}

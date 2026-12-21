@@ -1,0 +1,20 @@
+feature: variant-civic
+story: A CIViC assertion whose direction is NA keeps that value without marking the variant page partial.
+live_check: synthetic
+verified: Controlled replies copied from variant/civic-evidence-status with the second assertion's direction set to NA; the assertion IDs and direction are synthetic.
+replay: variant/civic-evidence-na
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, variant, '12', civic, --civic-kind, assertions, --evidence-status, accepted, --section-limit, '2']
+    expect: &na
+      /status: complete
+      /result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id: [AID9101291, AID9101292]
+      /result/candidates/0/sections/civic/data/profiles/0/statements/1/direction: NA
+      /result/candidates/0/sections/civic/data/profiles/0/statements/1/statement_unmapped: true
+  - mcp_call:
+      name: variant
+      arguments:
+        action: get
+        get: {id: '12', section: [civic], civic_kind: assertions, evidence_status: accepted, section_limit: 2}
+    expect: *na

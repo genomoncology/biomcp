@@ -1,0 +1,84 @@
+{
+  "feature": "drug-label",
+  "live_check": "public",
+  "story": "Pepaxto is a human cancer brand whose US label was withdrawn. Its label read is absent, says which source record matches the name, and does not mention veterinary labels: that notice is kept for names a source states for veterinary use, such as carprofen (1434).",
+  "replay": "drug/label-withdrawn-brand",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Pepaxto",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/*/source": [
+          "openfda-label",
+          "drugsfda",
+          "mychem",
+          "chembl"
+        ],
+        "/sources/0/source": "openfda-label",
+        "/sources/0/state": "ok",
+        "/sources/0/notices/*/message": {
+          "includes": "openFDA could not verify a label for \"Pepaxto\". Search openFDA labels for the resolved generic name \"melphalan flufenamide\" to find candidates, including possible combination products.",
+          "excludes": "BioMCP has no route for veterinary drug labels. This route reads human drug labels."
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": [
+          "search",
+          "drug",
+          "melphalan flufenamide",
+          "--source",
+          "openfda-label"
+        ],
+        "/next/1/kind": "disambiguate",
+        "/next/1/args": [
+          "get",
+          "drug",
+          "CHEMBL4297403",
+          "--source",
+          "chembl"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "Pepaxto",
+            "section": "label",
+            "label_section": "indications_and_usage"
+          }
+        }
+      },
+      "expect": {
+        "/status": "absent",
+        "/sources/*/source": [
+          "openfda-label",
+          "drugsfda",
+          "mychem",
+          "chembl"
+        ],
+        "/sources/0/notices/*/message": {
+          "includes": "openFDA could not verify a label for \"Pepaxto\". Search openFDA labels for the resolved generic name \"melphalan flufenamide\" to find candidates, including possible combination products.",
+          "excludes": "BioMCP has no route for veterinary drug labels. This route reads human drug labels."
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/arguments/search/query": "melphalan flufenamide",
+        "/next/0/arguments/search/source": "openfda-label"
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "verified": "The actual CLI recorded these replies from the public sources on 2026-12-09 with --record; the reply was absent with no veterinary notice. Before the change the same call carried the notice (sdlc/records/2026-12-09-terra-spot-check.md, fault 5)."
+}

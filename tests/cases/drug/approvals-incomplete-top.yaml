@@ -1,0 +1,38 @@
+{
+  "feature": "drug-approvals",
+  "story": "An approvals reply that returns every record but cannot read one supplement's purpose from FDA's letter says at its top which record is incomplete and why, so a reader learns what partial means without reading every record.",
+  "live_check": "public",
+  "replay": "drug/approvals-incomplete-top",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA216340",
+        "approvals",
+        "--source",
+        "drugsfda"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 4,
+        "/page/returned": 4,
+        "": {
+          "omits": ["incomplete"]
+        },
+        "/result/approvals/data/records/2/submission_number": "5",
+        "/result/approvals/data/records/2/supplement_purpose": {
+          "equals": {
+            "state": "stated",
+            "text": "This “Prior Approval” sNDA provides for the new indication of Krazati (adagrasib) in combination with cetuximab for the treatment of adult patients with KRAS G12C- mutated locally advanced or metastatic colorectal cancer who have been previously treated with fluoropyrimidine-, oxaliplatin-, and irinotecan-based chemotherapy.",
+            "document_id": "79124",
+            "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/216340Orig1s005ltr.pdf"
+          }
+        },
+        "/sources/0/state": "ok"
+      },
+      "max_bytes": 5600
+    }
+  ],
+  "verified": "2026-11-19 capture with biomcp 1.0.0 --record of the Drugs@FDA application and the S-005 approval letter (document 79124), whose text states no complete supplement-purpose sentence BioMCP can read. On base 66a5e8c67 the reply is partial with no incomplete list and no reason on the record. The ceiling is the measured reply plus 15 percent."
+}

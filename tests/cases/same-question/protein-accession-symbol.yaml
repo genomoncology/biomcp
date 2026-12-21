@@ -1,0 +1,64 @@
+{
+  "feature": "protein-identity",
+  "story": "A clinician asks for the protein of P2RY12, the clopidogrel target, whose symbol is shaped like a UniProt accession. When UniProt holds no active entry under such a name, the one HGNC gene rule reads it as the gene, so P2RY12 opens the same protein as Q9H244 and p2ry12, B3GAT1 is no longer refused as a deleted accession, and B4GAT1 is no longer refused for an unreviewed entry.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json; HGNC rows trimmed to the genes the case names. Before the fix, get protein P2RY12 was absent and B3GAT1 a usage error saying UniProt deleted the accession.",
+  "replay": "same-question/protein-accession-symbol",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "protein",
+        "Q9H244"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "Q9H244"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "P2RY12"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "Q9H244"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "p2ry12"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "Q9H244"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "B3GAT1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "Q9P2W7"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "B4GAT1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "O43505"
+      }
+    }
+  ]
+}

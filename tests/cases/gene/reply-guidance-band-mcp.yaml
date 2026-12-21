@@ -1,0 +1,19 @@
+feature: gene-identity
+story: A gene lookup by cytogenetic band explains the miss and offers the band search.
+replay: gene/main
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - mcp_call:
+      name: gene
+      arguments:
+        action: get
+        get: {id: [7q34]}
+    expect:
+      /status: absent
+      /sources/0/notices/*/message:
+        includes: 7q34 is a cytogenetic band. Search by band to find its genes.
+      /next/0/name: gene
+      /next/0/arguments/action: search
+      /next/0/arguments/search/band: 7q34

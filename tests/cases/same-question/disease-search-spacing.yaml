@@ -1,0 +1,69 @@
+{
+  "feature": "disease-ols",
+  "story": "A disease search typed with doubled or surrounding spaces returns the same OLS terms in the same order, the two terms named exactly breast cancer first, because the text goes to OLS with single spaces.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54973). Before the fix, the sweep in pm job j54943 got the same 77 terms for \"breast cancer\" and \"breast  cancer\", but with MONDO:0007254 first for one and fourth for the other. Recorded again on 2026-12-09 for 1439, which asks OLS for terms by name, synonym and ID only (56 terms) and lists the terms with exactly the typed name first; replies trimmed to the fields BioMCP reads.",
+  "replay": "same-question/disease-search-spacing",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "disease",
+        "breast cancer",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 56,
+        "/result/items/*/concept/id": [
+          "MONDO:0007254",
+          "MONDO:0004989",
+          "MONDO:0016419",
+          "MONDO:0003582",
+          "MONDO:0004658"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "breast  cancer",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 56,
+        "/result/items/*/concept/id": [
+          "MONDO:0007254",
+          "MONDO:0004989",
+          "MONDO:0016419",
+          "MONDO:0003582",
+          "MONDO:0004658"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        " breast cancer ",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 56,
+        "/result/items/*/concept/id": [
+          "MONDO:0007254",
+          "MONDO:0004989",
+          "MONDO:0016419",
+          "MONDO:0003582",
+          "MONDO:0004658"
+        ]
+      }
+    }
+  ]
+}

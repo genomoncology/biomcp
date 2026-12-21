@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=ERBB2%5BGENE%5D&retmode=json&retmax=3&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796701131,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 246,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"850","retmax":"3","retstart":"0","idlist":["5040303","4935042","4935041"],"translationset":[],"translationstack":[{"term":"ERBB2[GENE]","field":"GENE","count":"850","explode":"N"},"GROUP"],"querytranslation":"ERBB2[GENE]"}}
+      }
+    }
+  ]
+}

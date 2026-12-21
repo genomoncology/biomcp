@@ -1,0 +1,42 @@
+feature: drug-label
+story: A current-label search takes at most five --find values. A sixth is a usage error that names the limit, in the CLI and typed MCP; five still run.
+live_check: Local validation only; the 2026-12-03 docs review found six values ran and broke the reply schema.
+replay: drug/label-find
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, Keytruda, label, --source, openfda-label, --label-section, clinical_studies, --find, a, --find, b, --find, c, --find, d, --find, e, --find, f]
+    exit: 2
+    expect:
+      /error/code: usage.arguments
+      /error/option: --find
+      /error/message: "--find takes at most 5 values. Next searches the first 5; search the rest in another call."
+      /next/0/args:
+        includes_all_of: [get, drug, Keytruda, label, --label-section, clinical_studies, --find, a, b, c, d, e]
+        excludes: f
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: Keytruda, section: [label], source: openfda-label, label_section: [clinical_studies], find: [a, b, c, d, e, f]}
+    is_error: true
+    expect:
+      /error/code: usage.arguments
+      /error/option: --find
+      /error/message: "find takes at most 5 values. Next searches the first 5; search the rest in another call."
+      /next/0/arguments/get/find: [a, b, c, d, e]
+  - run: [get, drug, Keytruda, label, --source, openfda-label, --label-section, clinical_studies, --find, a, --find, b, --find, c, --find, d, --find, e]
+    offline: true
+    exit: 4
+    expect:
+      /query/find: [a, b, c, d, e]
+      /sources/0/reason: offline
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: Keytruda, section: [label], source: openfda-label, label_section: [clinical_studies], find: [a, b, c, d, e]}
+    offline: true
+    is_error: true
+    expect:
+      /query/find: [a, b, c, d, e]
+      /sources/0/reason: offline

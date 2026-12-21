@@ -1,0 +1,64 @@
+{
+  "feature": "gene-expression",
+  "live_check": "synthetic response-only edit of the named replay",
+  "story": "A malformed tissue reading and subcellular member leave a partial answer with the good readings.",
+  "replay": "gene/expression-refusals",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "CLDN18",
+        "expression"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/sections/expression/data/rna_tissue_ntpm/*/tissue": [
+          "kept"
+        ],
+        "/result/items/0/sections/expression/data/subcellular_main": [
+          "Cell Junctions"
+        ],
+        "/result/items/0/sections/expression/data/rna_tissue_distribution": "NA",
+        "/problems/*/field": [
+          "rna_tissue_ntpm.bad",
+          "subcellular_main.1"
+        ],
+        "/incomplete/0/source": "hpa"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "gene",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "CLDN18",
+            "section": [
+              "expression"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/sections/expression/data/rna_tissue_ntpm/*/tissue": [
+          "kept"
+        ],
+        "/result/items/0/sections/expression/data/subcellular_main": [
+          "Cell Junctions"
+        ],
+        "/result/items/0/sections/expression/data/rna_tissue_distribution": "NA",
+        "/problems/*/field": [
+          "rna_tissue_ntpm.bad",
+          "subcellular_main.1"
+        ],
+        "/incomplete/0/source": "hpa"
+      }
+    }
+  ]
+}

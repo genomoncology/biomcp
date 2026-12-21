@@ -1,0 +1,107 @@
+{
+  "feature": "adverse-event-search",
+  "story": "A FAERS drug name searches the drug's other names by default in one native query, so the generic name finds the brand's reports; --exact-term searches the typed names only. Each name-widened count says a report naming several names counts once, and a death-flag count with --reaction says it counts reports flagged death that list the reaction, not deaths caused by it.",
+  "live_check": "public",
+  "verified": "The actual CLI recorded these replies from the public sources on 2026-11-12 with --record (job j38466). Fatal pembrolizumab myocarditis reports: 704 widened, 292 for the generic name alone, 703 for the generic and brand typed together. Apixaban as typed finds 69,029 reports; widened it finds 282,308 (faers-widened-names.yaml). FAERS rows keep only report identity, version, seriousness and receipt date; totals and metadata are unchanged. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: pembrolizumab's MyChem record adds GME751 and ABP 234, the biosimilar codes it states; the widened count stays 704, and openFDA now finds 703 for the generic name alone and 281,920 for apixaban as typed, so the exact-term totals moved with openFDA's data, not the names.",
+  "replay": "adverse-event/faers-names-by-default",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "adverse-event",
+        "pembrolizumab",
+        "--source",
+        "faers",
+        "--reaction",
+        "myocarditis",
+        "--serious",
+        "death",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 704,
+        "/sources/0/notices/1/names": [
+          "pembrolizumab",
+          "GME751",
+          "ABP 234",
+          "MK-3475",
+          "keytruda",
+          "SCH-900475",
+          "Lambrolizumab"
+        ],
+        "/sources/0/notices/1/kind": "drug-name-search",
+        "/sources/1/source": "mychem",
+        "/sources/2/source": "drugbank-open",
+        "/sources/0/notices/*/message": {
+          "includes": "Counts reports flagged death that list this reaction, not deaths caused by it."
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "adverse-event",
+        "pembrolizumab",
+        "--source",
+        "faers",
+        "--reaction",
+        "myocarditis",
+        "--serious",
+        "death",
+        "--limit",
+        "1",
+        "--exact-term"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 703,
+        "/sources/0/notices": {
+          "count": 2
+        },
+        "/sources/0/notices/1/message": "Counts reports flagged death that list this reaction, not deaths caused by it."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "adverse-event",
+        "pembrolizumab",
+        "--drug",
+        "KEYTRUDA",
+        "--source",
+        "faers",
+        "--reaction",
+        "myocarditis",
+        "--serious",
+        "death",
+        "--limit",
+        "1",
+        "--exact-term"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 703,
+        "/sources/0/notices/1/message": "The 2 names went in one FAERS query, so a report naming several counts once.",
+        "/sources/0/notices/2/message": "Counts reports flagged death that list this reaction, not deaths caused by it."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "adverse-event",
+        "apixaban",
+        "--source",
+        "faers",
+        "--limit",
+        "1",
+        "--exact-term"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 281920
+      }
+    }
+  ]
+}

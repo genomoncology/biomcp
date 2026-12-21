@@ -1,0 +1,5 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/data/g0/canonical_transcript_id
+/data/g0/gnomad_constraint/flags
+/data/g0/mane_select_transcript
+/data/g0/mane_select_transcript/ensembl_version

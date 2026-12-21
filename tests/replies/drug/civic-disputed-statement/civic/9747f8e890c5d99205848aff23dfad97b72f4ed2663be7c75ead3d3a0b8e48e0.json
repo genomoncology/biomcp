@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "bb196933e2b54e2e05f2f50aa1ceda1cbedc220ec373e93bb90d7720c58af2e9"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796213548,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 81,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"therapy":{"id":429,"name":"Palbociclib","link":"/therapies/429"},"evidenceItems":{"totalCount":47,"pageInfo":{"hasNextPage":true,"endCursor":"MQ"},"nodes":[{"id":7311,"status":"SUBMITTED","significance":"SENSITIVITYRESPONSE","disease":{"name":"Gastrointestinal Stromal Tumor","doid":"9253"},"therapies":[{"id":429,"name":"Palbociclib"}],"therapyInteractionType":null,"evidenceType":"PREDICTIVE","evidenceLevel":"B","evidenceDirection":"DOES_NOT_SUPPORT","source":{"citationId":"30979737","sourceType":"PUBMED"},"molecularProfile":{"id":2523,"name":"CDKN2A Deletion","rawName":"#VID2654","link":"/molecular-profiles/2523","isComplex":false,"variants":[{"id":2654,"name":"Deletion","link":"/variants/2654","feature":{"id":14,"name":"CDKN2A","featureType":"GENE","featureInstance":{}},"alleleRegistryId":null,"hgvsDescriptions":[],"coordinates":{"referenceBuild":null}}]}}]},"assertions":{"totalCount":0,"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[]}}}
+      }
+    }
+  ]
+}

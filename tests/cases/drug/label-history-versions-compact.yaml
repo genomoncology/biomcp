@@ -1,0 +1,92 @@
+feature: drug-label-history
+story: Compact MCP (call_tool) serves label-history with neither option, --label-section alone, --find alone, both options, and a drug with no history (1586).
+live_check: public
+replay: drug/label-history-versions
+config:
+  mcp_tool_mode: typed
+  mcp_catalog: compact
+steps:
+  - mcp_call:
+      name: call_tool
+      arguments:
+        name: drug
+        arguments:
+          action: get
+          get:
+            id: Aimovig
+            section: label-history
+    expect:
+      /status: complete
+      /result/identity/id: BLA761077
+      /result/versions: 31
+      /result: {omits: [section, read]}
+      /result/history: {count: 31}
+      /result/history/0/source: dailymed
+      /result/history/0/date: "2026-07-17"
+      /result/history/2/source: drugsfda
+      /result/history/2/version: "SUPPL 25"
+      /result/history/2/document_id: "82625"
+      /next/*/kind: {includes: section}
+  - mcp_call:
+      name: call_tool
+      arguments:
+        name: drug
+        arguments:
+          action: get
+          get:
+            id: BLA761077
+            section: label-history
+            label_section: warnings_and_cautions
+    expect:
+      /status: complete
+      /result/section: warnings_and_cautions
+      /result/versions: 31
+      /result: {omits: [read]}
+      /result/answer: "Listed 31 label versions newest first (12 Drugs@FDA, 19 DailyMed); no label PDFs were opened. Add --find TEXT to search the wording of warnings_and_cautions."
+  - mcp_call:
+      name: call_tool
+      arguments:
+        name: drug
+        arguments:
+          action: get
+          get:
+            id: BLA761077
+            section: label-history
+            find: Raynaud
+    expect:
+      /status: partial
+      /result/first/submission: "SUPPL 26"
+      /result/first/section: warnings_and_cautions
+      /result/sections: {count: 8}
+  - mcp_call:
+      name: call_tool
+      arguments:
+        name: drug
+        arguments:
+          action: get
+          get:
+            id: BLA761077
+            source: drugsfda
+            section: label-history
+            label_section: warnings_and_precautions
+            find: Raynaud
+    expect:
+      /status: partial
+      /result/section: warnings_and_cautions
+      /result: {omits: [history, sections]}
+      /result/first/submission: "SUPPL 26"
+  - mcp_call:
+      name: call_tool
+      arguments:
+        name: drug
+        arguments:
+          action: get
+          get:
+            id: NDA050176
+            section: label-history
+    expect:
+      /status: complete
+      /result/identity/id: NDA050176
+      /result/versions: 0
+      /result: {omits: [history, section, read]}
+      /result/answer: "No label versions are listed in Drugs@FDA or DailyMed for this application."

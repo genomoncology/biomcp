@@ -1,0 +1,25 @@
+feature: phenotype-identity
+story: HPO serves the replacement when asked for a retired ID. The card and its sections offer that ID as a separate read.
+live_check: public
+verified: BioMCP recorded the public HPO term replies for the obsolete and replacement IDs in job j50926.
+replay: phenotype/obsolete
+steps:
+  - run: [get, phenotype, "HP:0000057"]
+    expect:
+      /status: partial
+      /query/id: "HP:0000057"
+      /sources/0/notices/0/message: HPO returns HP:0008665 when asked for HP:0000057.
+      /next/0/args: [get, phenotype, "HP:0008665"]
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /result/term/returned_id: "HP:0008665"
+  - run: [get, phenotype, "HP:0000057", synonyms]
+    expect:
+      /status: partial
+      /next/0/args: [get, phenotype, "HP:0008665", synonyms]
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/id: "HP:0008665"
+      /query/section: synonyms

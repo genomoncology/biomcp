@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=CFTR%5Bgene%5D%20AND%20%22F508del%22%5BVRNM%5D&retmode=json&retmax=50&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796780710,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 474,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"3","retmax":"3","retstart":"0","idlist":["4072070","634837","7105"],"translationset":[],"translationstack":[{"term":"CFTR[gene]","field":"gene","count":"6600","explode":"N"},{"term":"\"F508del\"[VRNM]","field":"VRNM","count":"4","explode":"N"},"AND"],"querytranslation":"CFTR[gene] AND \"F508del\"[VRNM]"}}
+      }
+    }
+  ]
+}

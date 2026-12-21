@@ -1,0 +1,315 @@
+{
+  "$defs": {
+    "Build": {
+      "description": "The assembly stated by the source; no default is inferred.",
+      "enum": [
+        "GRCh37",
+        "GRCh38"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Genome Reference Consortium human build 37.",
+        " Genome Reference Consortium human build 38."
+      ]
+    },
+    "CivicClaimKind": {
+      "description": "CIViC native claim collection.",
+      "enum": [
+        "evidence",
+        "assertions"
+      ],
+      "type": "string"
+    },
+    "CivicEvidenceLevel": {
+      "description": "Native CIViC evidence level.",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "type": "string"
+    },
+    "CivicEvidenceSignificance": {
+      "description": "Native CIViC evidence significance, from the live EvidenceSignificance enum.",
+      "enum": [
+        "sensitivityresponse",
+        "resistance",
+        "better_outcome",
+        "poor_outcome",
+        "positive",
+        "negative",
+        "na",
+        "adverse_response",
+        "pathogenic",
+        "likely_pathogenic",
+        "benign",
+        "likely_benign",
+        "uncertain_significance",
+        "reduced_sensitivity",
+        "gain_of_function",
+        "loss_of_function",
+        "unaltered_function",
+        "neomorphic",
+        "unknown",
+        "dominant_negative",
+        "predisposition",
+        "protectiveness",
+        "oncogenicity",
+        "likely_oncogenic"
+      ],
+      "type": "string"
+    },
+    "CivicEvidenceStatus": {
+      "description": "Native CIViC evidence review status.",
+      "enum": [
+        "accepted",
+        "submitted",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "ClinvarRecordKind": {
+      "description": "ClinVar record kind.",
+      "enum": [
+        "vcv",
+        "rcv",
+        "scv"
+      ],
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "VariantGetLookupInput": {
+      "pattern": "^[^\\r\\n]{1,2048}$",
+      "type": "string"
+    },
+    "VariantResolver": {
+      "description": "Explicit source service for reference-qualified notation.",
+      "enum": [
+        "car",
+        "mutalyzer",
+        "variantvalidator"
+      ],
+      "type": "string"
+    },
+    "VariantSection": {
+      "description": "Named variant source sections, without automatic expansion of identity cards.",
+      "enum": [
+        "clinvar",
+        "erepo",
+        "population",
+        "gwas",
+        "civic",
+        "alphagenome",
+        "oncokb",
+        "hotspots",
+        "predict",
+        "conservation",
+        "cosmic",
+        "all"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " ClinVar native assertions.",
+        " ClinGen native assertions.",
+        " gnomAD population observations.",
+        " GWAS Catalog associations.",
+        " CIViC molecular-profile evidence.",
+        " Keyed AlphaGenome native numeric scorer values.",
+        " Keyed OncoKB annotation with explicit tumor context and build.",
+        " Cancer Hotspots candidate residue counts; no established exact allele join or clinical actionability.",
+        " MyVariant source predictor scores.",
+        " MyVariant conservation scores.",
+        " Historical COSMIC fragments carried by MyVariant; parent-to-fragment allele identity remains unverified.",
+        " Every implemented variant section."
+      ]
+    }
+  },
+  "$id": "biomcp.variant-get/7",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Read an rsID, CAid, clinvar:N, ClinVar accession, reference-qualified HGVS or VCF-style coordinates such as 7-140753336-A-T. RCV and SCV select matching rows in the current ClinVar archive. A versioned VCV requires that exact archive. MyVariant identity lookups default to GRCh38; --build overrides it. Chromosome genomic HGVS requires --build. Use search variant --gene BRAF --protein V600E or search variant --gene PTEN --coding c.333G>T for coding changes. A gene and protein phrase such as BRAF V600E searches for checked allele candidates. With civic alone, use a CIViC profile ID or exact name. Every candidate remains available; source assertions do not classify the variant for the caller.",
+  "properties": {
+    "build": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Build"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Assembly; help get variant\nAssembly\nMyVariant identity assembly defaults to GRCh38; chromosome genomic HGVS requires an explicit build."
+    },
+    "civic_cursor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Cursor\nNative CIViC cursor, retained unchanged. Only with section civic or all."
+    },
+    "civic_kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CivicClaimKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Claims; help get variant\nClaims\nNative CIViC claim collection within the selected profile. Only with section civic or all."
+    },
+    "civic_profile": {
+      "description": "Selected CIViC molecular profile for native claim paging. Only with section civic or all.",
+      "format": "uint64",
+      "maximum": 2147483647,
+      "minimum": 1,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "clinvar_kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ClinvarRecordKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Kind; help get variant\nKind\nClinVar record kind: vcv, rcv or scv (one row per submission per classification area); the section total counts only that kind. Only with section clinvar or all."
+    },
+    "disease": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Disease\nCIViC disease name text; CIViC matches it natively against evidence and assertion diseases. Only with section civic or all."
+    },
+    "drug": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Drug\nCIViC therapy name text; CIViC matches it natively against evidence and assertion therapies. Only with section civic or all."
+    },
+    "evidence_level": {
+      "description": "A–E; help get variant\nA–E\nNative CIViC evidence levels; repeat to include several levels.\nOnly with --source civic on get drug, and the civic section on get variant.",
+      "items": {
+        "$ref": "#/$defs/CivicEvidenceLevel"
+      },
+      "type": "array"
+    },
+    "evidence_significance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CivicEvidenceSignificance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Significance; help get variant\nSignificance\nNative CIViC evidence significance, such as resistance or sensitivityresponse.\nOnly with --source civic on get drug, and the civic section on get variant."
+    },
+    "evidence_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CivicEvidenceStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Status; help get variant\nStatus\nDefaults to accepted and submitted. Also filters assertions.\nOnly with --source civic on get drug, and the civic section on get variant."
+    },
+    "input": {
+      "$ref": "#/$defs/VariantGetLookupInput",
+      "description": "Variant ID, RCV/SCV, or gene and protein. With civic alone, use a CIViC profile ID or exact name.",
+      "x-positional": 0
+    },
+    "limit": {
+      "default": 10,
+      "description": "Candidate rows per page.",
+      "format": "uint32",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "offset": {
+      "default": 0,
+      "description": "Candidate rows to skip in source order.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "resolver": {
+      "$ref": "#/$defs/VariantResolver",
+      "default": "car",
+      "description": "Resolver; help get variant\nResolver.\nResolver for reference-qualified notation; never repairs the input locally."
+    },
+    "section": {
+      "description": "Sections; help get variant",
+      "items": {
+        "$ref": "#/$defs/VariantSection"
+      },
+      "title": "Sections.",
+      "type": "array",
+      "x-positional": 1,
+      "x-section-rule": "Named source sections; omitted by default. Each calls its own source. all keeps bounded pages and source skips; it never enables a missing key."
+    },
+    "section_limit": {
+      "description": "Rows per named source section page; omitted uses the native source default.",
+      "format": "uint32",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "section_offset": {
+      "default": 0,
+      "description": "Source rows to skip independently of identity candidate paging.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "tumor_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Tumor\nExplicit tumor context for keyed OncoKB annotation.",
+      "x-required-component": "oncokb"
+    }
+  },
+  "required": [
+    "input"
+  ],
+  "title": "VariantGet",
+  "type": "object",
+  "x-reply-query-titles": [
+    "VariantGetQuery"
+  ]
+}

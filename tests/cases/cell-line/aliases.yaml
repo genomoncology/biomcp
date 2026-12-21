@@ -1,0 +1,28 @@
+{
+  "verified": "The example generator in crates/biomcp/tests/runner/cell_line/examples.rs records unchanged native bodies from tests/fixtures/cell-line/native/requests.json. The nightly run executes the public Cellosaurus search.",
+  "live_check": "public",
+  "feature": "cell-line-identity",
+  "story": "The short limit option preserves the literal positional request.",
+  "replay": "cell-line/examples",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "MOLM13",
+        "-l",
+        "5",
+        "--offset",
+        "0"
+      ],
+      "expect": {
+        "/query/query": "MOLM13",
+        "/query/limit": 5,
+        "/query/offset": 0,
+        "/result/items/0/accession": "CVCL_2119"
+      },
+      "max_bytes": 1828,
+      "full_output_bytes": true
+    }
+  ]
+}

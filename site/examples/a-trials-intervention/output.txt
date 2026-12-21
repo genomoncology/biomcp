@@ -1,0 +1,12 @@
+{
+  "nct_id": "NCT07172919",
+  "title": "A Rollover Study Evaluating Sotorasib With or Without Pa…"
+}
+{
+  "nct_id": "NCT05631249",
+  "title": "Sotorasib in Previously Treated Locally Advanced or Meta…"
+}
+{
+  "nct_id": "NCT06252649",
+  "title": "Study of Sotorasib, Panitumumab and FOLFIRI Versus FOLFI…"
+}

@@ -1,0 +1,447 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies/NCT04660643",
+  "exchanges": [
+    {
+      "fetched": 1797300000,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "protocolSection": {
+            "identificationModule": {
+              "nctId": "NCT04660643",
+              "briefTitle": "Synthetic Study 4 (SYN-FLOW-4)",
+              "acronym": "SYN-FLOW-4",
+              "officialTitle": "A Phase 3, Randomized, Double-Blind, Placebo-Controlled Study to Investigate the Efficacy and Safety of Investigational Agent in Participants Enrolled in SYN-FLOW-4 (Protocol SYN-2026-004)",
+              "secondaryIdInfos": [
+                {
+                  "id": "SYN-2026-004",
+                  "type": "OTHER"
+                },
+                {
+                  "id": "2026-000104-00",
+                  "type": "EUDRACT_NUMBER"
+                }
+              ]
+            },
+            "statusModule": {
+              "overallStatus": "COMPLETED",
+              "startDateStruct": {
+                "date": "2020-01-15",
+                "type": "ACTUAL"
+              },
+              "primaryCompletionDateStruct": {
+                "date": "2022-04-01",
+                "type": "ACTUAL"
+              },
+              "completionDateStruct": {
+                "date": "2022-05-15",
+                "type": "ACTUAL"
+              },
+              "resultsFirstPostDateStruct": {
+                "date": "2023-01-10",
+                "type": "ACTUAL"
+              },
+              "lastUpdatePostDateStruct": {
+                "date": "2024-06-01",
+                "type": "ACTUAL"
+              }
+            },
+            "sponsorCollaboratorsModule": {
+              "leadSponsor": {
+                "name": "Synthetic Clinical Research Sponsor Inc."
+              }
+            },
+            "descriptionModule": {
+              "briefSummary": "[SYN-FLOW-4] This synthetic Phase 3, randomized, double-blind, placebo-controlled, multicenter clinical study evaluates the efficacy and safety of an investigational once-weekly incretin therapy compared with placebo in adult participants across a 72-week treatment period followed by a 4-week safety follow-up period. Participants are stratified by baseline body mass index category, geographic region, and glycemic status at screening. Primary endpoints measure percent change in body weight from baseline to Week 72 and the proportion of participants achieving at least 5 percent body weight reduction. Key secondary endpoints assess cardiometabolic biomarkers, waist circumference, systolic blood pressure, fasting lipid profile, and patient-reported physical function scores. Detailed protocol prose is included in this synthetic fixture to represent typical ClinicalTrials.gov brief summaries that inflate multi-trial section-only replies when repeated across seven studies."
+            },
+            "conditionsModule": {
+              "conditions": [
+                "Obesity",
+                "Overweight",
+                "Weight-Related Comorbidity"
+              ]
+            },
+            "designModule": {
+              "studyType": "INTERVENTIONAL",
+              "phases": [
+                "PHASE3"
+              ],
+              "designInfo": {
+                "primaryPurpose": "TREATMENT"
+              },
+              "enrollmentInfo": {
+                "count": 2680,
+                "type": "ACTUAL"
+              }
+            },
+            "armsInterventionsModule": {
+              "interventions": [
+                {
+                  "type": "DRUG",
+                  "name": "Investigational Agent 5 mg"
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Investigational Agent 10 mg"
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Investigational Agent 15 mg"
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Placebo"
+                }
+              ]
+            }
+          },
+          "hasResults": true,
+          "resultsSection": {
+            "participantFlowModule": {
+              "preAssignmentDetails": "Participants screened for SYN-FLOW-4 before randomization into four cohorts.",
+              "recruitmentDetails": "Multicenter recruitment for SYN-FLOW-4 across North America, Europe, and Asia.",
+              "groups": [
+                {
+                  "id": "FG000",
+                  "title": "SYN-FLOW-4 Cohort 1 (Placebo)",
+                  "description": "Synthetic flow group 1 for SYN-FLOW-4 receiving matching placebo with standardized lifestyle counseling through Week 72."
+                },
+                {
+                  "id": "FG001",
+                  "title": "SYN-FLOW-4 Cohort 2 (Dose 5 mg)",
+                  "description": "Synthetic flow group 2 for SYN-FLOW-4 receiving active regimen 5 mg once weekly with standardized lifestyle counseling through Week 72."
+                },
+                {
+                  "id": "FG002",
+                  "title": "SYN-FLOW-4 Cohort 3 (Dose 10 mg)",
+                  "description": "Synthetic flow group 3 for SYN-FLOW-4 receiving active regimen 10 mg once weekly with standardized lifestyle counseling through Week 72."
+                },
+                {
+                  "id": "FG003",
+                  "title": "SYN-FLOW-4 Cohort 4 (Dose 15 mg)",
+                  "description": "Synthetic flow group 4 for SYN-FLOW-4 receiving active regimen 15 mg once weekly with standardized lifestyle counseling through Week 72."
+                }
+              ],
+              "periods": [
+                {
+                  "title": "SYN-FLOW-4 Treatment Period (72 Weeks)",
+                  "milestones": [
+                    {
+                      "type": "STARTED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "670"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "667"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "664"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "661"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "628"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "625"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "622"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "619"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "42"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "45"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "48"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "51"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "9"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "10"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "11"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "9"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "10"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "11"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lost to Follow-up",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "9"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "10"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "11"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Protocol Violation",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "9"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "10"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "11"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "SYN-FLOW-4 Safety Follow-up Period (4 Weeks)",
+                  "milestones": [
+                    {
+                      "type": "STARTED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "628"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "625"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "622"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "619"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "622"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "619"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "616"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "613"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "6"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "1"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "2"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "3"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "4"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "1"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "2"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "3"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "4"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lost to Follow-up",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "1"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "2"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "3"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "4"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Protocol Violation",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "1"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "2"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "3"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "4"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

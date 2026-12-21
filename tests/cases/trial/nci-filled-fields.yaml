@@ -1,0 +1,31 @@
+{
+  "feature": "trial-nci",
+  "live_check": "missing nightly NCI user-owned API key; retained native public-tier replies use an isolated replay key",
+  "story": "An NCI trial card fills the start and completion dates and study type NCI states.",
+  "replay": "trial/nci/get",
+  "config": {
+    "keys": {
+      "nci_api_key": "synthetic-nci-replay"
+    }
+  },
+  "verified": "The retained NCI public-tier get reply (2026-10-24) for NCT05136196 states start_date 2022-12-06 ACTUAL, completion_date 2027-01-01 ANTICIPATED and study_protocol_type Interventional. NCI's v2 trial record has no sponsor, primary completion date or last-update date: its lead_org (SWOG) is the lead organization, while ClinicalTrials.gov names the National Cancer Institute as this trial's lead sponsor, so lead_org does not fill sponsor.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT05136196",
+        "--source",
+        "nci"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/start/date": "2022-12-06",
+        "/result/items/0/card/start/kind": "ACTUAL",
+        "/result/items/0/card/completion/date": "2027-01-01",
+        "/result/items/0/card/completion/unlisted_kind": "ANTICIPATED",
+        "/result/items/0/card/study_type": "Interventional"
+      }
+    }
+  ]
+}

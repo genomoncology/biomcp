@@ -1,0 +1,60 @@
+{
+  "feature": "author-orcid",
+  "live_check": "synthetic authored malformed ORCID work member, explicit offline continuation and refused implicit offline reuse; exclude from live calls",
+  "story": "A refused public work member retains explicit partial pages, but never becomes a new offline search default.",
+  "replay": "orcid/refused-member",
+  "steps": [
+    {
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0000-0000-0925",
+        "--limit",
+        "1"
+      ],
+      "exit": 0,
+      "full_output_bytes": true,
+      "max_bytes": 1689,
+      "expect": {
+        "/status": "partial",
+        "/problems/0/field": "work_summary",
+        "/result/groups/0/assertions/0/put_code": 1,
+        "/page/total": 2,
+        "/page/returned": 1
+      }
+    },
+    {
+      "exit": 0,
+      "full_output_bytes": true,
+      "max_bytes": 1689,
+      "expect": {
+        "/status": "partial",
+        "/problems/0/field": "work_summary",
+        "/result/groups/0/assertions/0/put_code": 7,
+        "/page/offset": 1,
+        "/page/total": 2,
+        "/page/returned": 1
+      },
+      "offline": true,
+      "follow": "page"
+    },
+    {
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0000-0000-0925",
+        "--limit",
+        "1"
+      ],
+      "exit": 4,
+      "offline": true,
+      "full_output_bytes": true,
+      "max_bytes": 1689,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/reason": "offline"
+      }
+    }
+  ],
+  "verified": "Each partial reply retains the existing output ceiling. The second step follows the actual returned pool continuation offline; the third repeats the original query without a pool and must not reuse that incomplete snapshot."
+}

@@ -1,0 +1,203 @@
+{
+  "feature": "variant-search",
+  "live_check": "public",
+  "replay": "variant/filters/review-status",
+  "story": "The proved MyVariant review-status filter keeps its literal field query and native candidates",
+  "harvest": "sdlc/planning/slices/variant.md",
+  "verified": "2026-10-24; direct MyVariant query and actual CLI record retained externally under0096-filter-captures; Git response is a synthetic identity-only projection; projection identity locally recorded from unchanged retained response on 2026-10-24, with original source date and reuse label retained externally tests/replies/variant/filters/README.md identifies actual direct queries and CLI captures with matching candidate identities, totals and native order. The identity-only projection omits annotation content; nightly execution checks the public filter query.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "variant",
+        "--region",
+        "chr7:140453136-140453136",
+        "--build",
+        "GRCh37",
+        "--review-status",
+        "no assertion criteria provided"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query": {
+          "equals": {
+            "region": "chr7:140453136-140453136",
+            "build": "GRCh37",
+            "review_status": "no assertion criteria provided",
+            "limit": 10,
+            "offset": 0
+          }
+        },
+        "/result/source_query": "chr7:140453136-140453136 AND clinvar.rcv.review_status:\"no assertion criteria provided\"",
+        "/result/items": {
+          "equals": [
+            {
+              "identity": {
+                "ids": [
+                  "rs113488022",
+                  "clinvar:13961"
+                ],
+                "representations": [
+                  {
+                    "source": "myvariant",
+                    "expression": {
+                      "syntax": "hgvs.g",
+                      "value": "chr7:g.140453136A>T"
+                    }
+                  }
+                ],
+                "genes": [
+                  {
+                    "label": "BRAF"
+                  }
+                ]
+              },
+              "source": "myvariant",
+              "record": {
+                "id": "chr7:g.140453136A>T",
+                "namespace": "unknown"
+              },
+              "component_terms": [
+                {
+                  "component": "clinvar",
+                  "terms": {
+                    "usage": "open",
+                    "name": "NCBI policy; submission rights remain source-specific",
+                    "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/"
+                  }
+                }
+              ]
+            },
+            {
+              "identity": {
+                "ids": [
+                  "rs397516897",
+                  "clinvar:44817"
+                ],
+                "representations": [
+                  {
+                    "source": "myvariant",
+                    "expression": {
+                      "syntax": "hgvs.g",
+                      "value": "chr7:g.140453134_140453136del"
+                    }
+                  }
+                ],
+                "genes": [
+                  {
+                    "label": "BRAF"
+                  }
+                ]
+              },
+              "source": "myvariant",
+              "record": {
+                "id": "chr7:g.140453134_140453136del",
+                "namespace": "unknown"
+              },
+              "component_terms": [
+                {
+                  "component": "clinvar",
+                  "terms": {
+                    "usage": "open",
+                    "name": "NCBI policy; submission rights remain source-specific",
+                    "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/"
+                  }
+                }
+              ]
+            },
+            {
+              "identity": {
+                "ids": [
+                  "rs113488022",
+                  "clinvar:40389"
+                ],
+                "representations": [
+                  {
+                    "source": "myvariant",
+                    "expression": {
+                      "syntax": "hgvs.g",
+                      "value": "chr7:g.140453136A>C"
+                    }
+                  }
+                ],
+                "genes": [
+                  {
+                    "label": "BRAF"
+                  }
+                ]
+              },
+              "source": "myvariant",
+              "record": {
+                "id": "chr7:g.140453136A>C",
+                "namespace": "unknown"
+              },
+              "component_terms": [
+                {
+                  "component": "clinvar",
+                  "terms": {
+                    "usage": "open",
+                    "name": "NCBI policy; submission rights remain source-specific",
+                    "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "/page": {
+          "equals": {
+            "offset": 0,
+            "returned": 3,
+            "total": 3
+          }
+        },
+        "/result/filter_terms": {
+          "equals": {
+            "usage": "open",
+            "name": "NCBI policy; submission rights remain source-specific",
+            "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/"
+          }
+        },
+        "/problems": {
+          "equals": [
+            {
+              "source": "myvariant",
+              "field": "next",
+              "code": "value.unknown"
+            },
+            {
+              "source": "myvariant",
+              "field": "next",
+              "code": "value.unknown"
+            },
+            {
+              "source": "myvariant",
+              "field": "next",
+              "code": "value.unknown"
+            },
+            {
+              "source": "myvariant",
+              "record": "chr7:g.140453136A>T",
+              "field": "representations.build",
+              "code": "value.unknown"
+            },
+            {
+              "source": "myvariant",
+              "record": "chr7:g.140453134_140453136del",
+              "field": "representations.build",
+              "code": "value.unknown"
+            },
+            {
+              "source": "myvariant",
+              "record": "chr7:g.140453136A>C",
+              "field": "representations.build",
+              "code": "value.unknown"
+            }
+          ]
+        }
+      },
+      "max_bytes": 2808
+    }
+  ]
+}

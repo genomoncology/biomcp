@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "monarch",
+  "url": "https://api-v3.monarchinitiative.org/v3/api/entity/MONDO%3A0020668",
+  "exchanges": [
+    {
+      "fetched": 1796094815,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 178,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"id":"MONDO:0020668","category":"biolink:Disease","name":"obsolete spastic paraplegia 5B","description":null,"xref":["OMIM:600146"],"synonym":["SPG5B"],"exact_synonym":null,"broad_synonym":null,"narrow_synonym":null,"related_synonym":["SPG5B"],"deprecated":true,"in_taxon":null,"in_taxon_label":null,"iri":null,"same_as":null,"subsets":null,"file_source":"phenio_nodes","provided_by":"phenio_nodes","full_name":null,"symbol":null,"has_gene":null,"type":null,"has_attribute":null,"has_biological_sex":null,"synonyms":null,"namespace":"MONDO","has_phenotype":null,"has_phenotype_label":null,"has_phenotype_count":0,"has_phenotype_closure":null,"has_phenotype_closure_label":null,"has_descendant":null,"has_descendant_label":null,"has_descendant_count":1,"uri":"http://purl.obolibrary.org/obo/MONDO_0020668","inheritance":null,"causal_gene":[],"causes_disease":null,"node_relationships":[],"mappings":[{"id":"OMIM:600146","url":"http://identifiers.org/mim/600146"}],"external_links":[{"id":"OMIM:600146","url":"http://identifiers.org/mim/600146"}],"provided_by_link":{"id":"phenio","url":"https://monarch-app.monarchinitiative.org/Sources/phenio/"},"association_counts":[],"cross_species_term_clique":null,"node_hierarchy":{"super_classes":[],"sub_classes":[]}}
+      }
+    }
+  ]
+}

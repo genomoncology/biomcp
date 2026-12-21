@@ -1,0 +1,1586 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22fluorouracil%22%20OR%20openfda.generic_name%3A%22fluorouracil%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797612286,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 23
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20261023",
+              "id": "9aec73b5-b9e6-45c9-b220-261441da487e",
+              "openfda": {
+                "application_number": [
+                  "NDA220201"
+                ],
+                "brand_name": [
+                  "FAVLYXA"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Avyxa Pharma, LLC"
+                ],
+                "product_ndc": [
+                  "83831-143",
+                  "83831-164"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "199316",
+                  "2738666",
+                  "2738672",
+                  "2746960"
+                ],
+                "spl_id": [
+                  "9aec73b5-b9e6-45c9-b220-261441da487e"
+                ],
+                "spl_set_id": [
+                  "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b"
+                ],
+                "package_ndc": [
+                  "83831-143-01",
+                  "83831-164-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0383831143017",
+                  "0383831164104"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b",
+              "spl_product_data_elements": [
+                "FAVLYXA Fluorouracil FLUOROURACIL FLUOROURACIL WATER SODIUM HYDROXIDE FAVLYXA Fluorouracil FLUOROURACIL FLUOROURACIL WATER SODIUM HYDROXIDE"
+              ],
+              "version": "8"
+            },
+            {
+              "effective_time": "20260922",
+              "id": "f588a0e3-a93f-43bb-b698-c7b7d0daa4bd",
+              "openfda": {
+                "application_number": [
+                  "ANDA217295"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Alembic Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "62332-751"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "f588a0e3-a93f-43bb-b698-c7b7d0daa4bd"
+                ],
+                "spl_set_id": [
+                  "6b34cbf2-66f9-48a4-b41f-deb84ba8e8c4"
+                ],
+                "package_ndc": [
+                  "62332-751-50"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "6b34cbf2-66f9-48a4-b41f-deb84ba8e8c4",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "10"
+            },
+            {
+              "effective_time": "20260922",
+              "id": "60b3e5ab-03d4-4eae-b281-7880655d36e3",
+              "openfda": {
+                "application_number": [
+                  "ANDA217676"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Alembic Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "62332-779"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "60b3e5ab-03d4-4eae-b281-7880655d36e3"
+                ],
+                "spl_set_id": [
+                  "fdee9255-9447-4ae7-951d-b694802b5966"
+                ],
+                "package_ndc": [
+                  "62332-779-31"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "fdee9255-9447-4ae7-951d-b694802b5966",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil FLUOROURACIL FLUOROURACIL WATER SODIUM HYDROXIDE"
+              ],
+              "version": "8"
+            },
+            {
+              "effective_time": "20260921",
+              "id": "5c040168-a04b-cbb1-e063-6394a90a93f4",
+              "openfda": {
+                "application_number": [
+                  "ANDA210124"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "BluePoint Laboratories"
+                ],
+                "product_ndc": [
+                  "68001-525"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "5c040168-a04b-cbb1-e063-6394a90a93f4"
+                ],
+                "spl_set_id": [
+                  "300304fa-4791-4455-962c-493ae467f504"
+                ],
+                "package_ndc": [
+                  "68001-525-27",
+                  "68001-525-32"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "300304fa-4791-4455-962c-493ae467f504",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20260921",
+              "id": "5c03a280-1dbf-8910-e063-6294a90aa612",
+              "openfda": {
+                "application_number": [
+                  "ANDA210123"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "BluePoint Laboratories"
+                ],
+                "product_ndc": [
+                  "68001-524"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "5c03a280-1dbf-8910-e063-6294a90aa612"
+                ],
+                "spl_set_id": [
+                  "9c42eeff-ab0c-4820-94d7-e1a3df9fda74"
+                ],
+                "package_ndc": [
+                  "68001-524-28",
+                  "68001-524-30",
+                  "68001-524-29",
+                  "68001-524-31"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "9c42eeff-ab0c-4820-94d7-e1a3df9fda74",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20260814",
+              "id": "2c14f18e-37f2-4a48-9759-6a65c3304bf9",
+              "openfda": {
+                "application_number": [
+                  "ANDA210123"
+                ],
+                "brand_name": [
+                  "FLUOROURACIL"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "23155-972",
+                  "23155-973"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "2c14f18e-37f2-4a48-9759-6a65c3304bf9"
+                ],
+                "spl_set_id": [
+                  "f0b60247-89ff-42b5-a55b-61980c282749"
+                ],
+                "package_ndc": [
+                  "23155-972-31",
+                  "23155-972-41",
+                  "23155-973-31",
+                  "23155-973-41"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "f0b60247-89ff-42b5-a55b-61980c282749",
+              "spl_product_data_elements": [
+                "FLUOROURACIL FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER FLUOROURACIL FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "1"
+            },
+            {
+              "effective_time": "20260715",
+              "id": "628cc613-505f-45dd-8c2b-7555b2b3549d",
+              "openfda": {
+                "application_number": [
+                  "ANDA040278"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Fresenius Kabi USA, LLC"
+                ],
+                "product_ndc": [
+                  "63323-117"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177",
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "628cc613-505f-45dd-8c2b-7555b2b3549d"
+                ],
+                "spl_set_id": [
+                  "beb8c6c5-4b6e-4770-b6d4-718e33c7a2ff"
+                ],
+                "package_ndc": [
+                  "63323-117-51",
+                  "63323-117-61"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0363323117610",
+                  "0363323117511"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "beb8c6c5-4b6e-4770-b6d4-718e33c7a2ff",
+              "spl_product_data_elements": [
+                "Fluorouracil FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE"
+              ],
+              "version": "7"
+            },
+            {
+              "effective_time": "20260714",
+              "id": "568fddd9-9cce-0fc3-e063-6294a90a1f5c",
+              "openfda": {
+                "application_number": [
+                  "ANDA217676"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "BluePoint Laboratories"
+                ],
+                "product_ndc": [
+                  "68001-628"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "568fddd9-9cce-0fc3-e063-6294a90a1f5c"
+                ],
+                "spl_set_id": [
+                  "c612b05f-f37d-47fa-9c1e-b2d876dd7093"
+                ],
+                "package_ndc": [
+                  "68001-628-32"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "c612b05f-f37d-47fa-9c1e-b2d876dd7093",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil WATER SODIUM HYDROXIDE FLUOROURACIL FLUOROURACIL"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20260714",
+              "id": "569057a7-07c1-2f61-e063-6394a90aa2fb",
+              "openfda": {
+                "application_number": [
+                  "ANDA217295"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "BluePoint Laboratories"
+                ],
+                "product_ndc": [
+                  "68001-627"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "569057a7-07c1-2f61-e063-6394a90aa2fb"
+                ],
+                "spl_set_id": [
+                  "cdf07a8b-91ee-424f-8c04-34f53dfb82be"
+                ],
+                "package_ndc": [
+                  "68001-627-27"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "cdf07a8b-91ee-424f-8c04-34f53dfb82be",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil WATER SODIUM HYDROXIDE FLUOROURACIL FLUOROURACIL"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20260610",
+              "id": "72e70086-5049-42bd-80f0-f1b6a456c77d",
+              "openfda": {
+                "application_number": [
+                  "ANDA040278"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Fresenius Kabi USA, LLC"
+                ],
+                "product_ndc": [
+                  "63323-117"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177",
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "72e70086-5049-42bd-80f0-f1b6a456c77d"
+                ],
+                "spl_set_id": [
+                  "b4328ae3-f48f-40b1-9719-1c1aced7c734"
+                ],
+                "package_ndc": [
+                  "63323-117-59",
+                  "63323-117-69"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0363323117696",
+                  "0363323117597"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "b4328ae3-f48f-40b1-9719-1c1aced7c734",
+              "spl_product_data_elements": [
+                "Fluorouracil FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "5"
+            },
+            {
+              "effective_time": "20260609",
+              "id": "562eeb37-71b5-498d-9364-d70d06aaff4c",
+              "openfda": {
+                "application_number": [
+                  "ANDA040279"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Fresenius Kabi USA, LLC"
+                ],
+                "product_ndc": [
+                  "63323-117"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177",
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "562eeb37-71b5-498d-9364-d70d06aaff4c"
+                ],
+                "spl_set_id": [
+                  "a85ab26a-05ea-498f-8f34-564a925fa9d9"
+                ],
+                "package_ndc": [
+                  "63323-117-43",
+                  "63323-117-18",
+                  "63323-117-41",
+                  "63323-117-28"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0363323117436"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "a85ab26a-05ea-498f-8f34-564a925fa9d9",
+              "spl_product_data_elements": [
+                "Fluorouracil FLUOROURACIL SODIUM HYDROXIDE FLUOROURACIL FLUOROURACIL"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20260608",
+              "id": "774fb5db-0103-4bf9-94d1-ca910ef934f1",
+              "openfda": {
+                "application_number": [
+                  "ANDA040278"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Fresenius Kabi USA, LLC"
+                ],
+                "product_ndc": [
+                  "63323-117"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177",
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "774fb5db-0103-4bf9-94d1-ca910ef934f1"
+                ],
+                "spl_set_id": [
+                  "21af1777-87f7-4e40-9917-f1677e7ff1a5"
+                ],
+                "package_ndc": [
+                  "63323-117-58",
+                  "63323-117-68"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0363323117689",
+                  "0363323117580"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "21af1777-87f7-4e40-9917-f1677e7ff1a5",
+              "spl_product_data_elements": [
+                "Fluorouracil FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20260602",
+              "id": "158cf5e7-da4b-44df-b2f0-7bc6e82662d7",
+              "openfda": {
+                "application_number": [
+                  "ANDA210124"
+                ],
+                "brand_name": [
+                  "FLUOROURACIL"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "23155-974",
+                  "23155-975"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "158cf5e7-da4b-44df-b2f0-7bc6e82662d7"
+                ],
+                "spl_set_id": [
+                  "b268684b-487f-4716-a2e8-6e6d3e117b14"
+                ],
+                "package_ndc": [
+                  "23155-974-31",
+                  "23155-975-31"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0323155974317"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "b268684b-487f-4716-a2e8-6e6d3e117b14",
+              "spl_product_data_elements": [
+                "FLUOROURACIL FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER FLUOROURACIL FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "1"
+            },
+            {
+              "effective_time": "20260408",
+              "id": "cb5958dc-12bd-4172-b45e-34b591eb316c",
+              "openfda": {
+                "application_number": [
+                  "ANDA216494"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Meitheal Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "71288-170"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "cb5958dc-12bd-4172-b45e-34b591eb316c"
+                ],
+                "spl_set_id": [
+                  "a0cd6301-c6e0-4b62-8683-39c99913db24"
+                ],
+                "package_ndc": [
+                  "71288-170-75"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "a0cd6301-c6e0-4b62-8683-39c99913db24",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil Fluorouracil Fluorouracil sodium hydroxide water"
+              ],
+              "version": "11"
+            },
+            {
+              "effective_time": "20260408",
+              "id": "0097ac5b-1a37-46b0-8e5b-d8ae2311a25d",
+              "openfda": {
+                "application_number": [
+                  "ANDA215699"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Meitheal Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "71288-154"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "0097ac5b-1a37-46b0-8e5b-d8ae2311a25d"
+                ],
+                "spl_set_id": [
+                  "de8a3fce-85a9-4a77-a3cd-e50179b93098"
+                ],
+                "package_ndc": [
+                  "71288-154-76"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "de8a3fce-85a9-4a77-a3cd-e50179b93098",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil Fluorouracil Fluorouracil sodium hydroxide water"
+              ],
+              "version": "4"
+            },
+            {
+              "effective_time": "20260319",
+              "id": "0c579d19-82e7-4aac-bcb6-b3a60a3b48a3",
+              "openfda": {
+                "application_number": [
+                  "ANDA040279"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Fresenius Kabi USA, LLC"
+                ],
+                "product_ndc": [
+                  "63323-117"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177",
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "0c579d19-82e7-4aac-bcb6-b3a60a3b48a3"
+                ],
+                "spl_set_id": [
+                  "c45f5286-a52b-43e5-8a6f-d0312e7da0c8"
+                ],
+                "package_ndc": [
+                  "63323-117-00",
+                  "63323-117-10",
+                  "63323-117-01",
+                  "63323-117-20"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0363323117016",
+                  "0363323117009"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "c45f5286-a52b-43e5-8a6f-d0312e7da0c8",
+              "spl_product_data_elements": [
+                "Fluorouracil FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE"
+              ],
+              "version": "10"
+            },
+            {
+              "effective_time": "20260209",
+              "id": "83ad9ab7-4905-46b2-b1d9-9476411887ba",
+              "openfda": {
+                "application_number": [
+                  "ANDA203609"
+                ],
+                "brand_name": [
+                  "fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Sagent Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "25021-215"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "83ad9ab7-4905-46b2-b1d9-9476411887ba"
+                ],
+                "spl_set_id": [
+                  "37e35e8c-5d51-413b-a3a0-b72a18caaf65"
+                ],
+                "package_ndc": [
+                  "25021-215-98",
+                  "25021-215-99"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "37e35e8c-5d51-413b-a3a0-b72a18caaf65",
+              "spl_product_data_elements": [
+                "fluorouracil fluorouracil fluorouracil fluorouracil sodium hydroxide"
+              ],
+              "version": "10"
+            },
+            {
+              "effective_time": "20260209",
+              "id": "4a675041-f691-5dcf-e063-6394a90a87c4",
+              "openfda": {
+                "application_number": [
+                  "ANDA040743"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Accord Healthcare, Inc."
+                ],
+                "product_ndc": [
+                  "16729-276"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177",
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "4a675041-f691-5dcf-e063-6394a90a87c4"
+                ],
+                "spl_set_id": [
+                  "66d451fe-2436-494c-80c5-4528c8e34369"
+                ],
+                "package_ndc": [
+                  "16729-276-03",
+                  "16729-276-68",
+                  "16729-276-05",
+                  "16729-276-67"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0316729276054",
+                  "0316729276030"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "66d451fe-2436-494c-80c5-4528c8e34369",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil WATER SODIUM HYDROXIDE FLUOROURACIL FLUOROURACIL"
+              ],
+              "version": "6"
+            },
+            {
+              "effective_time": "20260209",
+              "id": "4a6723ea-dd4c-3f28-e063-6394a90a7378",
+              "openfda": {
+                "application_number": [
+                  "ANDA040798"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Accord Healthcare, Inc."
+                ],
+                "product_ndc": [
+                  "16729-276"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177",
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "4a6723ea-dd4c-3f28-e063-6394a90a7378"
+                ],
+                "spl_set_id": [
+                  "8eff167f-203a-4a81-b2fc-d8773bc3555e"
+                ],
+                "package_ndc": [
+                  "16729-276-11",
+                  "16729-276-38"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0316729276382",
+                  "0316729276115"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "8eff167f-203a-4a81-b2fc-d8773bc3555e",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil WATER SODIUM HYDROXIDE FLUOROURACIL FLUOROURACIL"
+              ],
+              "version": "5"
+            },
+            {
+              "effective_time": "20260119",
+              "id": "7784c6bc-2624-42ba-a4ea-c63624eecec9",
+              "openfda": {
+                "application_number": [
+                  "ANDA202668"
+                ],
+                "brand_name": [
+                  "FLUOROURACIL"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Eugia US LLC"
+                ],
+                "product_ndc": [
+                  "55150-496",
+                  "55150-497"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "7784c6bc-2624-42ba-a4ea-c63624eecec9"
+                ],
+                "spl_set_id": [
+                  "199ef964-8a9b-403e-a2ae-759280b3d1d1"
+                ],
+                "package_ndc": [
+                  "55150-496-01",
+                  "55150-496-10",
+                  "55150-497-01",
+                  "55150-497-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0355150496013",
+                  "0355150497010"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "199ef964-8a9b-403e-a2ae-759280b3d1d1",
+              "spl_product_data_elements": [
+                "FLUOROURACIL FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER FLUOROURACIL FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "5"
+            },
+            {
+              "effective_time": "20260119",
+              "id": "692008d1-c9e5-40d2-a935-cd49e0cb95e5",
+              "openfda": {
+                "application_number": [
+                  "ANDA202669"
+                ],
+                "brand_name": [
+                  "FLUOROURACIL"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Eugia US LLC"
+                ],
+                "product_ndc": [
+                  "55150-498",
+                  "55150-499"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "692008d1-c9e5-40d2-a935-cd49e0cb95e5"
+                ],
+                "spl_set_id": [
+                  "697816ce-dc05-4943-b7f0-2f0b125e93b7"
+                ],
+                "package_ndc": [
+                  "55150-498-01",
+                  "55150-499-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0355150499014",
+                  "0355150498017"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "697816ce-dc05-4943-b7f0-2f0b125e93b7",
+              "spl_product_data_elements": [
+                "FLUOROURACIL FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER FLUOROURACIL FLUOROURACIL FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "3"
+            },
+            {
+              "effective_time": "20251110",
+              "id": "0e5faa31-6fd8-49b5-b838-1278cf068666",
+              "openfda": {
+                "application_number": [
+                  "ANDA210123"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Gland Pharma Limited"
+                ],
+                "product_ndc": [
+                  "68083-269",
+                  "68083-270"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "1791701",
+                  "1791736"
+                ],
+                "spl_id": [
+                  "0e5faa31-6fd8-49b5-b838-1278cf068666"
+                ],
+                "spl_set_id": [
+                  "572b710e-8e2b-46eb-bd80-648ad769d34d"
+                ],
+                "package_ndc": [
+                  "68083-269-01",
+                  "68083-269-10",
+                  "68083-270-01",
+                  "68083-270-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "572b710e-8e2b-46eb-bd80-648ad769d34d",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER Fluorouracil Fluorouracil FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "8"
+            },
+            {
+              "effective_time": "20251110",
+              "id": "4680580c-772c-490d-bde9-c506c961e0b8",
+              "openfda": {
+                "application_number": [
+                  "ANDA210124"
+                ],
+                "brand_name": [
+                  "Fluorouracil"
+                ],
+                "generic_name": [
+                  "FLUOROURACIL"
+                ],
+                "manufacturer_name": [
+                  "Gland Pharma Limited"
+                ],
+                "product_ndc": [
+                  "68083-292",
+                  "68083-293"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "FLUOROURACIL"
+                ],
+                "rxcui": [
+                  "239177"
+                ],
+                "spl_id": [
+                  "4680580c-772c-490d-bde9-c506c961e0b8"
+                ],
+                "spl_set_id": [
+                  "ea3497db-23b9-4ace-9a6f-b54853d04a82"
+                ],
+                "package_ndc": [
+                  "68083-292-01",
+                  "68083-293-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0368083292010",
+                  "0368083293017"
+                ],
+                "nui": [
+                  "N0000000233",
+                  "N0000175595"
+                ],
+                "pharm_class_moa": [
+                  "Nucleic Acid Synthesis Inhibitors [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Nucleoside Metabolic Inhibitor [EPC]"
+                ],
+                "unii": [
+                  "U3P01618RT"
+                ]
+              },
+              "set_id": "ea3497db-23b9-4ace-9a6f-b54853d04a82",
+              "spl_product_data_elements": [
+                "Fluorouracil Fluorouracil FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE Fluorouracil Fluorouracil FLUOROURACIL FLUOROURACIL SODIUM HYDROXIDE"
+              ],
+              "version": "7"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

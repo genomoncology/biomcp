@@ -1,0 +1,83 @@
+{
+  "feature": "gene-protein",
+  "story": "get protein reads the same protein for EGFR, egfr and P00533 in either letter case, and for HER2 and ERBB2, as get gene resolves those names; an alias or another letter case is named in the reply.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54967); HGNC rows trimmed to the genes the case names. Before the fix, the sweep in pm job j54943 got absent for egfr, p00533 and HER2 while EGFR, P00533 and ERBB2 were found.",
+  "replay": "same-question/protein-gene-names",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "protein",
+        "P00533"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/status": "complete",
+        "/result/items/0/header/protein/accession": "P00533"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "EGFR"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/status": "complete",
+        "/result/items/0/header/protein/accession": "P00533"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "egfr"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/status": "complete",
+        "/result/items/0/header/protein/accession": "P00533",
+        "/sources/1/notices/0/message": "egfr is another letter case of the HGNC symbol EGFR; this answer is for EGFR."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "p00533"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/status": "complete",
+        "/result/items/0/header/protein/accession": "P00533"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "P04626"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/status": "complete",
+        "/result/items/0/header/protein/accession": "P04626"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "HER2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/status": "complete",
+        "/result/items/0/header/protein/accession": "P04626",
+        "/sources/1/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2."
+      }
+    }
+  ]
+}

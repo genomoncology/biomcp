@@ -1,0 +1,37 @@
+---
+title: "Protein entity"
+description: "The protein entity in BioMCP 1.0: its commands, sections, sources and one example with P15056 (BRAF)."
+goal: The reader finds the commands, sections and sources for the protein entity and runs one example.
+reader: A BioMCP user or agent working with protein records
+kind: reference
+verified: 2026-11-10
+sidebar:
+  label: protein
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+import CommandTable from '../../../components/CommandTable.astro';
+
+A reviewed human protein from UniProt, with InterPro domains and Complex Portal complexes. For collections such as InterPro domains, use a [relation command](/concepts/progressive-disclosure/), such as `biomcp protein domains P15056`, for paging.
+
+## Commands
+
+<CommandTable entity="protein" />
+
+## Sections of get protein
+
+See [get protein](/reference/commands/get-protein/#sections) for supported sections, and [entities](/reference/entities/) for related commands.
+
+Exact feature and domain spans use zero-based, half-open coordinates `[start, end)`: the start is included and the end is excluded. For example, source residues 10 through 20 appear as `[9, 20)`. The `source_coordinates` field describes the original one-based inclusive convention. The `--position` selector also takes a one-based residue number. CLI Markdown and MCP text explain the convention when a reply contains spans.
+
+## Sources
+
+The [source reference](/reference/data-sources/) lists source terms and links to the commands each source supports.
+
+## Example
+
+<Example id="protein-get" />
+
+## Next
+
+[Genes and proteins](/genes-and-proteins/) walks through these commands with more examples. All <Fact k="counts.entities" /> entities are listed in the [entities reference](/reference/entities/).

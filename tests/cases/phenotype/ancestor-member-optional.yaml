@@ -1,0 +1,41 @@
+{
+  "feature": "phenotype-ancestors",
+  "story": "An OLS ancestor without an optional label still counts as read.",
+  "live_check": "Response-only replay using synthetic edits.",
+  "replay": "phenotype/ancestor-member-optional",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0012469",
+        "ancestors"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 7,
+        "/page/returned": 7
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "phenotype",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "HP:0012469",
+            "section": "ancestors"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 7,
+        "/page/returned": 7
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+feature: article-litvar
+story: LitVar rejects free-text --query as an unsupported filter instead of blaming --variant, and reports missing --variant or --gene as required options.
+live_check: local-only command validation; no recorded source replies
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [search, article, --source, litvar, --query, rs200362242]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.unsupported_filter
+      /error/source: litvar
+      /error/option: --query
+  - run: [search, article, rs200362242, --source, litvar]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.unsupported_filter
+      /error/source: litvar
+      /error/option: --query
+  - mcp_call:
+      name: article
+      arguments:
+        action: search
+        search:
+          source: [litvar]
+          query: rs200362242
+    offline: true
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.unsupported_filter
+      /error/source: litvar
+      /error/option: --query
+  - run: [search, article, --source, litvar, --gene, BRAF]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --variant
+      /error/message: "error.option is missing or not accepted for this input; follow next, or read help for its accepted forms"
+      /next/0/kind: configure
+      /next/0/args: [help, search, article]
+  - mcp_call:
+      name: article
+      arguments:
+        action: search
+        search:
+          source: [litvar]
+          gene: BRAF
+    offline: true
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --variant
+      /error/message: "error.option is missing or not accepted for this input; follow next, or read help for its accepted forms"
+      /next/0/kind: configure
+      /next/0/name: help
+      /next/0/arguments/command: search article
+  - run: [search, article, --source, litvar, --variant, V600E]
+    offline: true
+    exit: 2
+    is_error: true
+    expect:
+      /status: usage
+      /error/code: usage.arguments
+      /error/option: --gene
+      /error/message: "error.option is missing or not accepted for this input; follow next, or read help for its accepted forms"

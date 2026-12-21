@@ -1,0 +1,21 @@
+feature: article-get
+story: An unreadable Europe PMC DOI prevents a clean miss and leaves later exact candidates eligible.
+live_check: synthetic response-only control
+replay: article/get/synthetic-doi-candidates
+steps:
+  - run: [get, article, 10.1000/biomcp-unregistered-article]
+    exit: 4
+    expect:
+      /status: failed
+      "": {omits: [result]}
+      /sources/*/source: [pubmed, europepmc]
+      /sources/*/state: [ok, failed]
+      /sources/1/reason: bad-reply
+  - run: [get, article, 10.22541/au.173561968.84978762/v1]
+    expect:
+      /status: complete
+      /result/items/0/answer/card/doi: 10.22541/au.173561968.84978762/v1
+      /result/items/0/answer/card/europepmc_id: PPR1191464
+      /result/items/0/answer/card/title: Synthetic preprint core record
+      /sources/*/source: [pubmed, europepmc]
+      /sources/*/state: [ok, ok]

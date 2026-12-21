@@ -1,0 +1,59 @@
+{
+  "feature": "drug-mychem",
+  "story": "get drug dilevalol and get drug DILEVALOL open the MyChem record named DILEVALOL. MyChem gives that record and DILEVALOL HYDROCHLORIDE the same score, so the record whose own name is the asked name wins, the reply says so, and the salt stays a next read; asking for the salt by name still opens the salt.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-07 with scripts/same_question_sweep.py --record (pm jobs j57252 before the fix and j57253 after it). Before the fix, j57252 got a partial reply that opened DILEVALOL HYDROCHLORIDE for both spellings.",
+  "replay": "same-question/drug-name-tie",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "dilevalol"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/input": "SGUAFYQXFOLMHL-ACJLOTCBSA-N",
+        "/result/header/id": "SGUAFYQXFOLMHL-ACJLOTCBSA-N",
+        "/result/header/name": "DILEVALOL",
+        "/result/header/name_resolution/total": 2,
+        "/result/header/name_resolution/reason": "MyChem ranked 2 different drugs equally for this name; this record carries the name as its own, the others as a synonym or a salt form.",
+        "/result/header/name_resolution/alternatives/0/args": [
+          "get",
+          "drug",
+          "WQVZLXWQESQGIF-WJKBNZMCSA-N",
+          "--source",
+          "mychem"
+        ]
+      },
+      "max_bytes": 2000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DILEVALOL"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "SGUAFYQXFOLMHL-ACJLOTCBSA-N",
+        "/result/header/name": "DILEVALOL",
+        "/result/header/name_resolution/alternatives/0/args/2": "WQVZLXWQESQGIF-WJKBNZMCSA-N"
+      },
+      "max_bytes": 2000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "dilevalol hydrochloride"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "WQVZLXWQESQGIF-WJKBNZMCSA-N",
+        "/result/header/name": "DILEVALOL HYDROCHLORIDE"
+      },
+      "max_bytes": 2000
+    }
+  ]
+}

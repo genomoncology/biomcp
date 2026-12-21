@@ -1,0 +1,134 @@
+feature: drug-approvals
+story: CLI drug batches default to 40 KiB while MCP keeps 16 KiB, every batch reports how many requested drugs returned at the start of the reply, and an oversized drug does not block later drugs that fit.
+live_check: synthetic Drugs@FDA ten-drug approvals and oversized-record replies
+replay: drug/batch-drugsfda-ten
+steps:
+  - run:
+      - get
+      - drug
+      - NDA301001
+      - NDA301002
+      - NDA301003
+      - NDA301004
+      - NDA301005
+      - NDA301006
+      - NDA301007
+      - NDA301008
+      - NDA301009
+      - NDA301010
+      - approvals
+    starts_within:
+      /page/returned: 450
+      /page/total: 450
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /page/offset: 0
+      /page/returned: 10
+      /page/total: 10
+      /page:
+        omits: [truncated]
+      /result/items: {count: 10}
+      /result/items/*/input:
+        - NDA301001
+        - NDA301002
+        - NDA301003
+        - NDA301004
+        - NDA301005
+        - NDA301006
+        - NDA301007
+        - NDA301008
+        - NDA301009
+        - NDA301010
+  - mcp:
+      - get
+      - drug
+      - NDA301001
+      - NDA301002
+      - NDA301003
+      - NDA301004
+      - NDA301005
+      - NDA301006
+      - NDA301007
+      - NDA301008
+      - NDA301009
+      - NDA301010
+      - approvals
+    max_bytes: 18432
+    starts_within:
+      /page/returned: 450
+      /page/total: 450
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /page/offset: 0
+      /page/total: 10
+      /page/truncated: true
+      /next/0/kind: page
+  - run:
+      - get
+      - drug
+      - NDA301001
+      - NDA301999
+      - NDA301002
+      - NDA301003
+      - NDA301004
+      - approvals
+    starts_within:
+      /page/returned: 450
+      /page/total: 450
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /page/offset: 0
+      /page/returned: 4
+      /page/total: 5
+      /page/truncated: true
+      /result/items: {count: 4}
+      /result/items/*/input:
+        - NDA301001
+        - NDA301002
+        - NDA301003
+        - NDA301004
+      /next/0/kind: page
+      /next/0/args:
+        - get
+        - drug
+        - NDA301999
+        - approvals
+        - --source
+        - drugsfda
+  - follow: page
+    expect:
+      /schema: biomcp.drug-approvals/10
+      /status: complete
+      /query/input: NDA301999
+      /result/identity/id: NDA301999
+      /result/approvals/data/total: 10
+  - mcp:
+      - get
+      - drug
+      - NDA301001
+      - NDA301999
+      - NDA301002
+      - NDA301003
+      - NDA301004
+      - NDA301005
+      - NDA301006
+      - NDA301007
+      - approvals
+    max_bytes: 18432
+    starts_within:
+      /page/returned: 450
+      /page/total: 450
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: complete
+      /page/offset: 0
+      /page/total: 8
+      /page/truncated: true
+      /result/items/*/input:
+        includes: NDA301002
+      /next/0/kind: page
+      /next/0/args:
+        includes: NDA301999

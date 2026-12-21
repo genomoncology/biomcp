@@ -1,0 +1,16 @@
+feature: disease-orphadata
+story: Prevalence for an obsolete MONDO concept reads none of its Orphanet links and offers prevalence for the replacement MyDisease names.
+live_check: public
+verified: BioMCP recorded the public MONDO annotations from MyDisease in job j50926.
+replay: trial/obsolete-condition-id
+steps:
+  - run: [get, disease, "MONDO:0020668", prevalence, --source, orphadata]
+    expect:
+      /status: partial
+      /sources: {count: 1}
+      /sources/0/source: mydisease
+      /sources/0/notices/0/message: MONDO marks MONDO:0020668 obsolete and names MONDO:0010047 as its replacement.
+      /next: {count: 1}
+      /next/0/kind: disambiguate
+      /next/0/args/2: "MONDO:0010047"
+      /next/0/args/3: prevalence

@@ -1,0 +1,222 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "diagnostic-gtr",
+  "story": "A complete synthetic GTR pair preserves exact selectors, quoted cells, native relations, conflicts, orphan rows and independent method lists; the card skips a mailing address marked Public=\"0\" and a certification without a name, reads XSD booleans written as 1 or 0, and keeps a test type GTR adds later as written.",
+  "replay": "diagnostic/gtr-synthetic",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "gtr"
+      ],
+      "max_bytes": 403,
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/result/rows": 21,
+        "/result/duplicate_identities": 1
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--gene",
+        "BRCA1"
+      ],
+      "max_bytes": 4080,
+      "expect": {
+        "/schema": "biomcp.diagnostic-page/8",
+        "/page/total": 8,
+        "/page/returned": 5,
+        "/result/items/0/header/id": "GTR000006692.3",
+        "/result/items/0/matched/kind": "gene",
+        "/result/items/0/matched/relation/gene/ncbi_gene_id": "672",
+        "/result/count_unit": "test-identities"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--gene-id",
+        "672",
+        "--offset",
+        "5"
+      ],
+      "max_bytes": 1518,
+      "expect": {
+        "/page/total": 8,
+        "/result/items/1/identity_status": "conflict",
+        "/result/items/2/identity_status": "missing-card"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--gene",
+        "BRCA1",
+        "--type",
+        "Research"
+      ],
+      "max_bytes": 1034,
+      "expect": {
+        "/page/total": 1,
+        "/result/items/0/header/id": "GTR000000005.1"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--gene",
+        "BRCA1"
+      ],
+      "expect": {
+        "/page/total": 8,
+        "/result/items/3/header/id": "GTR000000004.1",
+        "/result/items/3/matched/relation/unlisted_test_type": "Synthetic Later Type",
+        "/result/items/3/matched/relation": {"omits": ["test_type"]},
+        "": {"omits": ["problems"]}
+      }
+    },
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "gtr",
+        "--condition-id",
+        "MedGen:C2676676"
+      ],
+      "max_bytes": 1014,
+      "expect": {
+        "/page/total": 1,
+        "/result/items/0/matched/kind": "condition"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "GTR000006692.3",
+        "--source",
+        "gtr"
+      ],
+      "max_bytes": 2171,
+      "expect": {
+        "/result/kind": "gtr-test",
+        "/result/header/url": "https://www.ncbi.nlm.nih.gov/gtr/tests/6692.3/",
+        "/result/header/laboratory/name": "Synthetic \"quoted\" laboratory",
+        "/result/clia_number": "",
+        "/result/header/specimens/*": {
+          "equals": [
+            "Saliva",
+            "Blood & marrow"
+          ]
+        },
+        "/result/laboratory_certifications/*/name": {
+          "equals": [
+            "CAP"
+          ]
+        },
+        "/result/laboratory_certifications/0/expiration_date": "2027-01-31",
+        "/result/laboratory_address": {
+          "equals": {
+            "lines": [
+              "1 Synthetic Way"
+            ],
+            "city": "Testville",
+            "state": "Ohio",
+            "country": "United States"
+          }
+        },
+        "/result/laboratory_directors": [
+          "A. Synthetic & Co, PhD, Lab Director"
+        ],
+        "/result/order_url": "https://example.org/order?test=6692&x=1",
+        "/result/test_url": "https://example.org/tests/6692"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "GTR000006692.3",
+        "--source",
+        "gtr",
+        "genes"
+      ],
+      "max_bytes": 888,
+      "expect": {
+        "/page/total": 2,
+        "/result/items/1/gene/ncbi_gene_id": "7157",
+        "/result/count_unit": "native-relation-rows",
+        "/result/distinct_id_total": 2,
+        "/result/test_id": "GTR000006692.3",
+        "/result/items/0": { "omits": ["test_id"] },
+        "/result/items/1": { "omits": ["test_id"] }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "GTR000006692.3",
+        "--source",
+        "gtr",
+        "conditions"
+      ],
+      "max_bytes": 547,
+      "expect": {
+        "/page/total": 1,
+        "/result/items/0/snomed_ct_id": "",
+        "/result/count_unit": "native-relation-rows",
+        "/result/distinct_id_total": 1,
+        "/result/test_id": "GTR000006692.3",
+        "/result/items/0": { "omits": ["test_id"] }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "GTR000006692.3",
+        "--source",
+        "gtr",
+        "methods",
+        "--section-limit",
+        "2"
+      ],
+      "max_bytes": 825,
+      "expect": {
+        "/page/total": 4,
+        "/result/items/0/list": "method_categories",
+        "/result/items/1/index": 1,
+        "/result/count_unit": "native-method-entries"
+      }
+    },
+    {
+      "run": [
+        "sync",
+        "gtr",
+        "--fresh"
+      ],
+      "max_bytes": 403,
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/result/rows": 21,
+        "/result/duplicate_identities": 1
+      }
+    }
+  ],
+  "verified": " 1059: the partial reply now carries `incomplete`; steps 1 and 10 measured 350 bytes in j43186 and its ceiling adds 15 percent."
+}

@@ -1,0 +1,200 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "phenotype-identity",
+  "story": "Unsupported phenotype source, namespace and section combinations fail before source access.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0001250",
+        "hierarchy",
+        "--source",
+        "hpo"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/message": "HPO serves term records. Use Monarch for the hierarchy section.",
+        "/error/option": "--section",
+        "/error/valid_values": [
+          "monarch"
+        ],
+        "/next/0/args": [
+          "get",
+          "phenotype",
+          "HP:0001250",
+          "hierarchy",
+          "--source",
+          "monarch"
+        ],
+        "/next": {
+          "count": 2
+        },
+        "/next/1/args": [
+          "help",
+          "get",
+          "phenotype"
+        ]
+      },
+      "max_bytes": 458
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0001250",
+        "diseases",
+        "--source",
+        "hpo"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/message": "HPO serves term records. Use Monarch for the diseases section.",
+        "/error/option": "--section",
+        "/error/valid_values": [
+          "monarch"
+        ],
+        "/next": {
+          "count": 2
+        },
+        "/next/0/kind": "configure",
+        "/next/0/args": [
+          "get",
+          "phenotype",
+          "HP:0001250",
+          "diseases",
+          "--source",
+          "monarch"
+        ],
+        "/next/1/args": [
+          "help",
+          "get",
+          "phenotype"
+        ]
+      },
+      "max_bytes": 458
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0001250",
+        "genes",
+        "--source",
+        "hpo"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/message": "HPO serves term records. Use Monarch for the genes section.",
+        "/error/option": "--section",
+        "/error/valid_values": [
+          "monarch"
+        ],
+        "/next": {
+          "count": 2
+        },
+        "/next/0/kind": "configure",
+        "/next/0/args": [
+          "get",
+          "phenotype",
+          "HP:0001250",
+          "genes",
+          "--source",
+          "monarch"
+        ],
+        "/next/1/args": [
+          "help",
+          "get",
+          "phenotype"
+        ]
+      },
+      "max_bytes": 458
+    },
+    {
+      "run": [
+        "search",
+        "phenotype",
+        "literal",
+        "--offset",
+        "4294967296"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/message": "value not accepted: give error.option a value valid_values accepts",
+        "/error/option": "--offset",
+        "/next/0/args": [
+          "help",
+          "search",
+          "phenotype"
+        ]
+      },
+      "max_bytes": 385
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0001250",
+        "synonyms",
+        "--section-limit",
+        "0"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/message": "value not accepted: give error.option a value valid_values accepts",
+        "/error/option": "--section-limit",
+        "/next/0/args": [
+          "help",
+          "get",
+          "phenotype"
+        ]
+      },
+      "max_bytes": 444
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0001250",
+        "synonyms",
+        "--section-offset",
+        "4294967296"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/message": "value not accepted: give error.option a value valid_values accepts",
+        "/error/option": "--section-offset",
+        "/next/0/args": [
+          "help",
+          "get",
+          "phenotype"
+        ]
+      },
+      "max_bytes": 391
+    }
+  ]
+}

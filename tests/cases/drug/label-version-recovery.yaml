@@ -1,0 +1,22 @@
+feature: drug-label-history
+story: A current label asked for every version offers the matching archive search.
+live_check: Local validation only.
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, Opzelura, label, --source, openfda-label, --label-section, boxed_warning, --every-version, --section-limit, "8", --find, major adverse cardiovascular events]
+    exit: 2
+    expect:
+      /error/option: --every-version
+      /next/0/args: {includes_all_of: [label-history, --every-version, Opzelura, "8"]}
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: Opzelura, source: openfda-label, section: label, label_section: boxed_warning, every_version: true, section_limit: 8, find: major adverse cardiovascular events}
+    is_error: true
+    expect:
+      /error/option: --every-version
+      /next/0/name: drug
+      /next/0/arguments/get/section: [label-history]
+      /next/0/arguments/get/every_version: true
+      /next/0/arguments/get/section_limit: 8

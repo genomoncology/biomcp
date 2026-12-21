@@ -1,0 +1,18 @@
+feature: trial-sites
+story: A radius with a space before the unit filters trial sites.
+live_check: public
+replay: trial/get/NCT00627419
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, trial, NCT00627419, locations, --lat, '39.96', --lon, '-83.00', --distance, 150 mi]
+    expect: &nearby
+      /status: complete
+      /result/items/0/sections/locations/data/total: 1
+      /result/items/0/sections/locations/data/items/0/facility: Gabrail Cancer Center
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get: {id: [NCT00627419], section: [locations], lat: '39.96', lon: '-83.00', distance: 150 mi}
+    expect: *nearby

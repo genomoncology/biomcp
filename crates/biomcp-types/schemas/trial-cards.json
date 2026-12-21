@@ -1,0 +1,5357 @@
+{
+  "$defs": {
+    "Reply_CacheProblem": {
+      "description": "A local cache or recording failure, independent of what the provider returned.",
+      "enum": [
+        "busy",
+        "database",
+        "encoding",
+        "filesystem",
+        "internal",
+        "limit",
+        "snapshot",
+        "version",
+        "recording-conflict",
+        "recording-io",
+        "recording-missing",
+        "recording-exhausted",
+        "recording-malformed",
+        "recording-limit",
+        "recording-non-utf8"
+      ],
+      "type": "string"
+    },
+    "Reply_CopyOrigin": {
+      "description": "Where BioMCP obtained the copy used in the answer.",
+      "enum": [
+        "live",
+        "cache",
+        "bundled",
+        "archive"
+      ],
+      "type": "string"
+    },
+    "Reply_CopyReceipt": {
+      "description": "Acquisition provenance of one copy used by the source.",
+      "properties": {
+        "acquired": {
+          "description": "The copy's original acquisition in Unix seconds, when known to that precision.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "captured": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Capture date when the copy is dated only to a calendar day."
+        },
+        "captured_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Latest day the copy can have been captured, when its capture date was not recorded."
+        },
+        "origin": {
+          "$ref": "#/$defs/Reply_CopyOrigin",
+          "description": "Where the selected copy came from."
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Immutable content revision when the retained copy has one."
+        }
+      },
+      "required": [
+        "origin"
+      ],
+      "type": "object"
+    },
+    "Reply_FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    },
+    "Reply_Incomplete": {
+      "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "JSON pointer into this reply, such as `/sources/1` or a record's field."
+        },
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_ProblemCode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The refused record's own problem code, when a problem is the cause."
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Reason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why, when a typed source reason is known."
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_Source",
+          "description": "The source whose data is missing."
+        }
+      },
+      "required": [
+        "at",
+        "source"
+      ],
+      "type": "object"
+    },
+    "Reply_License": {
+      "description": "License reported by the bucket metadata record.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Creative Commons Attribution.",
+        " Creative Commons Attribution NonCommercial.",
+        " Creative Commons Attribution ShareAlike.",
+        " Creative Commons Attribution NonCommercial ShareAlike.",
+        " Creative Commons Attribution NoDerivatives.",
+        " Creative Commons Attribution NonCommercial NoDerivatives.",
+        " Creative Commons public-domain dedication.",
+        " Public domain.",
+        " Text and data mining manuscript terms.",
+        " The bucket reports another license."
+      ],
+      "x-extensible-enum": [
+        "cc_by",
+        "cc_by_nc",
+        "cc_by_sa",
+        "cc_by_nc_sa",
+        "cc_by_nd",
+        "cc_by_nc_nd",
+        "cc0",
+        "public_domain",
+        "tdm",
+        "other"
+      ]
+    },
+    "Reply_Markdown": {
+      "description": "Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.",
+      "format": "markdown",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_NctId": {
+      "description": "Canonical ClinicalTrials.gov identifier.",
+      "pattern": "^NCT(?!00000000)[0-9]{8}$",
+      "type": "string"
+    },
+    "Reply_PageInfo": {
+      "description": "Search counts after filtering and deduplication.",
+      "properties": {
+        "offset": {
+          "description": "Skipped results.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pool": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PoolInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional pooled snapshot."
+        },
+        "returned": {
+          "description": "Results returned on this page.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total matches: the source's own count when one source states more than the snapshot holds, otherwise the identities held by this snapshot.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "truncated": {
+          "description": "Matching source count exceeded the retrieved window.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "offset",
+        "returned",
+        "total"
+      ],
+      "type": "object"
+    },
+    "Reply_PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Reply_Pmid": {
+      "description": "Positive PubMed identifier.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "Reply_PoolInfo": {
+      "description": "Fixed lifetime and size of a stored search snapshot.",
+      "properties": {
+        "created": {
+          "description": "Publication wall time in Unix seconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "expires": {
+          "description": "Fixed expiry wall time in Unix seconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Opaque snapshot identifier."
+        },
+        "size": {
+          "description": "Number of ordered identities.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "size",
+        "created",
+        "expires"
+      ],
+      "type": "object"
+    },
+    "Reply_Problem": {
+      "description": "A field that could not be accepted from a source record.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/Reply_ProblemCode",
+          "description": "Why the field value was not accepted."
+        },
+        "field": {
+          "description": "The name of the rejected field.",
+          "type": "string"
+        },
+        "record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The record's canonical identifier, when known. A `record.declined` problem has none, so\nit names the record by a source key, such as `event_id:100178`."
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_Source",
+          "description": "The source that supplied the record."
+        }
+      },
+      "required": [
+        "source",
+        "field",
+        "code"
+      ],
+      "type": "object"
+    },
+    "Reply_ProblemCode": {
+      "description": "A stable code for a rejected field value.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " The field value was not recognized.",
+        " Native collection exceeds the admitted complete source page.",
+        " A source repeats one exact identity with incompatible records.",
+        " A source record without a usable identity was left off the page; each problem names one such record.",
+        " The asked filter cannot read the records the field names, so they were not searched and may hold matches the page leaves out."
+      ],
+      "x-extensible-enum": [
+        "value.unknown",
+        "collection.incomplete",
+        "identity.conflict",
+        "record.declined",
+        "filter.unsupported"
+      ]
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Reply_Reason": {
+      "description": "Why a source could not supply data.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " The requested record was not found.",
+        " The public bucket does not hold an open text record.",
+        " Publisher response is not a PDF.",
+        " The local reader does not support the file or container format.",
+        " The response exceeds an explicit reader resource bound.",
+        " The source limited the request rate.",
+        " The local source quota refused admission without a network request.",
+        " The source was unavailable.",
+        " Platform or configured certificate verification failed.",
+        " Connecting to or negotiating the configured proxy failed.",
+        " The source rejected the request.",
+        " The reply could not be used.",
+        " The request exhausted its deadline.",
+        " Network access was disabled.",
+        " A required credential was absent.",
+        " The source was disabled.",
+        " No recording matched the request.",
+        " The source data was being synchronized.",
+        " Identity lacks the identifier required to join this source.",
+        " The selected dataset does not cover this class of record.",
+        " The source document was read but does not state the value."
+      ],
+      "x-extensible-enum": [
+        "not-found",
+        "not-open",
+        "not-pdf",
+        "unsupported",
+        "too-large",
+        "rate-limited",
+        "local-quota",
+        "unavailable",
+        "tls",
+        "proxy",
+        "rejected",
+        "bad-reply",
+        "deadline-exceeded",
+        "offline",
+        "no-key",
+        "disabled",
+        "replay-miss",
+        "syncing",
+        "no-join-id",
+        "out-of-scope",
+        "not-stated"
+      ]
+    },
+    "Reply_Section_TrialEligibilityPage": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialEligibilityPage",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_TrialRecords_TrialArmRecord": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialRecords_TrialArmRecord",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_TrialRecords_TrialContactRecord": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialRecords_TrialContactRecord",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_TrialRecords_TrialDocument": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialRecords_TrialDocument",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_TrialRecords_TrialLocation": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialRecords_TrialLocation",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_TrialRecords_TrialOutcome": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialRecords_TrialOutcome",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_TrialRecords_TrialReference": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialRecords_TrialReference",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_TrialRecords_TrialResultRecord": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialRecords_TrialResultRecord",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_TrialResultsPage": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialResultsPage",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Source": {
+      "description": "A source of BioMCP data, identified by its canonical short name.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " HGNC.",
+        " MyGene.info.",
+        " Reactome.",
+        " WikiPathways published pathway catalogs.",
+        " Human Protein Atlas.",
+        " UniProt.",
+        " Integrated InterPro entries.",
+        " Complex Portal.",
+        " gnomAD.",
+        " ClinVar component source policy.",
+        " ClinGen Evidence Repository.",
+        " GWAS Catalog v2.",
+        " ClinGen.",
+        " GenCC submitter assessments.",
+        " PubMed.",
+        " Europe PMC.",
+        " NCBI LitVar2.",
+        " NCBI LitSense2.",
+        " Semantic Scholar.",
+        " ORCID public registry.",
+        " PMC Open Access bucket.",
+        " NIH iCite.",
+        " PubTator.",
+        " ClinicalTrials.gov.",
+        " NCI Clinical Trials Search.",
+        " CIViC.",
+        " Cancer Hotspots residue recurrence.",
+        " AlphaGenome.",
+        " OncoKB.",
+        " MyVariant.info aggregation.",
+        " ClinGen Allele Registry.",
+        " Mutalyzer.",
+        " VariantValidator.",
+        " NCBI dbSNP merge history.",
+        " MyChem.info aggregation.",
+        " ChEMBL native records and carried component.",
+        " Open Targets.",
+        " openFDA SPL labels.",
+        " NLM DailyMed Structured Product Labels.",
+        " Drugs@FDA application records.",
+        " European Medicines Agency.",
+        " WHO finished pharmaceutical products.",
+        " WHO Model List of Essential Medicines, from the WHO eEML.",
+        " DDInter interaction records.",
+        " MyChem DrugBank Open identity subset only.",
+        " MyChem DrugCentral component.",
+        " MyChem Guide to Pharmacology component.",
+        " MyChem UNII identities.",
+        " MyChem NDC package identities.",
+        " MyChem openFDA cross-references only.",
+        " Ontology Lookup Service.",
+        " MyDisease.info aggregation.",
+        " Monarch associations.",
+        " SEER Explorer.",
+        " MONDO published ontology content.",
+        " Disease Ontology published content.",
+        " NCI Thesaurus ontology content.",
+        " HPO-published annotations.",
+        " Reviewed Orphadata Science content.",
+        " Separately licensed OMIM payload only.",
+        " openFDA FAERS drug adverse event reports.",
+        " CDC WONDER vaccine report summaries.",
+        " openFDA MAUDE device event reports.",
+        " Source-reported MedDRA reaction labels and versions.",
+        " Source-carried GMDN device terminology.",
+        " NCBI Genetic Testing Registry public reports.",
+        " WHO prequalified in vitro diagnostics.",
+        " FDA companion diagnostic device tables.",
+        " openFDA premarket approval submissions.",
+        " FDA native 510(k) clearance records.",
+        " openFDA medical device product recall records.",
+        " FDA drug enforcement recall records.",
+        " openFDA published Complete Response Letters.",
+        " FDA Drug Safety Communications web pages.",
+        " FDA potential safety signals from quarterly reports.",
+        " FDA cancer indications with withdrawn accelerated approval.",
+        " FDA Purple Book biologic product roster.",
+        " Clinical Pharmacogenetics Implementation Consortium.",
+        " ClinPGx pharmacogenomics annotations.",
+        " Public cBioPortal with study-specific reuse terms.",
+        " Cellosaurus cell line identity.",
+        " Orphadata Science epidemiology and natural-history files.",
+        " STRING.",
+        " NIH RePORTER research project grants."
+      ],
+      "x-extensible-enum": [
+        "hgnc",
+        "mygene",
+        "reactome",
+        "wikipathways",
+        "hpa",
+        "uniprot",
+        "interpro",
+        "complex-portal",
+        "gnomad",
+        "clinvar",
+        "erepo",
+        "gwas",
+        "clingen",
+        "gencc",
+        "pubmed",
+        "europepmc",
+        "litvar",
+        "litsense",
+        "semantic-scholar",
+        "orcid",
+        "pmc-oa",
+        "icite",
+        "pubtator",
+        "ctgov",
+        "nci",
+        "civic",
+        "hotspots",
+        "alphagenome",
+        "oncokb",
+        "myvariant",
+        "car",
+        "mutalyzer",
+        "variantvalidator",
+        "dbsnp",
+        "mychem",
+        "chembl",
+        "opentargets",
+        "openfda-label",
+        "dailymed",
+        "drugsfda",
+        "ema",
+        "who-pq",
+        "who-eml",
+        "ddinter",
+        "drugbank-open",
+        "drugcentral",
+        "gtopdb",
+        "unii",
+        "ndc",
+        "openfda-xref",
+        "ols",
+        "mydisease",
+        "monarch",
+        "seer",
+        "mondo",
+        "doid",
+        "ncit",
+        "hpo",
+        "orphanet",
+        "omim",
+        "faers",
+        "vaers",
+        "maude",
+        "meddra",
+        "gmdn",
+        "gtr",
+        "who-ivd",
+        "fda-cdx",
+        "fda-pma",
+        "fda-510k",
+        "fda-device-recall",
+        "fda-drug-recall",
+        "fda-crl",
+        "fda-dsc",
+        "fda-safety-signals",
+        "fda-withdrawn-approvals",
+        "purple-book",
+        "cpic",
+        "clinpgx",
+        "cbioportal",
+        "cellosaurus",
+        "orphadata",
+        "string-db",
+        "nih-reporter"
+      ]
+    },
+    "Reply_SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_SourceIdentifier_Text": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "Reply_SourceNotice": {
+      "description": "A source notice or request recovery step.",
+      "oneOf": [
+        {
+          "description": "Source-stated spellings actually searched.",
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/Reply_Text",
+              "description": "Whole caller-supplied name."
+            },
+            "kind": {
+              "const": "drug-name-search",
+              "type": "string"
+            },
+            "message": {
+              "description": "Why the names were expanded or retained.",
+              "type": "string"
+            },
+            "names": {
+              "description": "Names actually searched; ambiguous identities retain the typed name only.",
+              "items": {
+                "$ref": "#/$defs/Reply_Text"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "input",
+            "names",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Variant spellings and registry fields actually searched.",
+          "properties": {
+            "codon": {
+              "description": "Codon forms searched, which match trials written for any change at that position.",
+              "items": {
+                "$ref": "#/$defs/Reply_Text"
+              },
+              "type": "array"
+            },
+            "input": {
+              "$ref": "#/$defs/Reply_Text",
+              "description": "Whole caller-supplied variant or criteria text."
+            },
+            "kind": {
+              "const": "variant-search",
+              "type": "string"
+            },
+            "message": {
+              "description": "What was searched, where, and how to search the typed text only.",
+              "type": "string"
+            },
+            "spellings": {
+              "description": "Spellings of the same change actually searched, including the typed text.",
+              "items": {
+                "$ref": "#/$defs/Reply_Text"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "input",
+            "spellings",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Local request limits, source observations and recovery guidance.",
+          "properties": {
+            "data_date": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceReleaseDate"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Retained publisher dataset date, independent of acquisition and record events."
+            },
+            "kind": {
+              "const": "request-guidance",
+              "type": "string"
+            },
+            "message": {
+              "description": "Reviewed guidance; any quoted provider wording remains source data.",
+              "type": "string"
+            },
+            "retry_after_seconds": {
+              "description": "Seconds left before another source request may be admitted.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Release metadata from a registry request made independently of the returned records.",
+          "properties": {
+            "data_date": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceReleaseDate"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Date or processing timestamp the registry reported, when available."
+            },
+            "kind": {
+              "const": "registry-release",
+              "type": "string"
+            },
+            "message": {
+              "description": "Description of the independently checked release.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Registered conditions lack the literal words requested in a condition search.",
+          "properties": {
+            "kind": {
+              "const": "condition-word-mismatch",
+              "type": "string"
+            },
+            "message": {
+              "description": "The source searches several fields and can expand terms; no expansion cause is inferred.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A checked provider answer survived a local cache failure.",
+          "properties": {
+            "kind": {
+              "const": "cache-problem",
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/$defs/Reply_CacheProblem",
+              "description": "Bounded local failure without paths or database diagnostics."
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source still has graph pages after the bounded fetch window.",
+          "properties": {
+            "fallback": {
+              "$ref": "#/$defs/Reply_Text",
+              "description": "Default-source command offering another graph view."
+            },
+            "kind": {
+              "const": "graph-truncated",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "fallback"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An empty LitVar lookup can be repeated with a caller-supplied rsID.",
+          "properties": {
+            "kind": {
+              "const": "litvar-rsid-hint",
+              "type": "string"
+            },
+            "message": {
+              "description": "Guidance that never supplies or infers an rsID.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "PubMed supplied a named ESearch warning without changing its phrases.",
+          "properties": {
+            "kind": {
+              "const": "pubmed-warning",
+              "type": "string"
+            },
+            "name": {
+              "description": "Original provider warning name, including names added by PubMed later.",
+              "type": "string"
+            },
+            "phrases": {
+              "description": "Original provider phrases, preserving whitespace and quotes.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "PubMed did not index these words.",
+          "properties": {
+            "kind": {
+              "const": "not-found-words",
+              "type": "string"
+            },
+            "words": {
+              "description": "Whole source words.",
+              "items": {
+                "$ref": "#/$defs/Reply_Text"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_SourceOutcome": {
+      "description": "One source's outcome with source notices and request guidance.",
+      "properties": {
+        "copies": {
+          "description": "Acquisition provenance of contributing copies without their own dated payload.",
+          "items": {
+            "$ref": "#/$defs/Reply_CopyReceipt"
+          },
+          "type": "array"
+        },
+        "count": {
+          "description": "Provider matching count.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "notices": {
+          "description": "Source notices and request recovery guidance.",
+          "items": {
+            "$ref": "#/$defs/Reply_SourceNotice"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Reason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Failure or stale-fallback reason."
+        },
+        "registry_version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_SourceReleaseVersion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version from a registry request made independently of the returned records."
+        },
+        "retrieved_count": {
+          "description": "Number of retrieved identities.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_Source",
+          "description": "Asked source."
+        },
+        "state": {
+          "$ref": "#/$defs/Reply_SourceState",
+          "description": "Retained state."
+        },
+        "term": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exact provider search term."
+        },
+        "use": {
+          "$ref": "#/$defs/Reply_Use",
+          "description": "Reviewed source use category; publisher terms remain authoritative: see `help sources`."
+        }
+      },
+      "required": [
+        "source",
+        "use",
+        "state"
+      ],
+      "type": "object"
+    },
+    "Reply_SourceRecord": {
+      "description": "The source's own entry for an entity.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Identifier the publisher assigns to the entry."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
+          "description": "Issuing authority as written; the literal unknown means the publisher stated none."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Link to the entry on the publisher's site.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "Reply_SourceReleaseDate": {
+      "description": "A release date or month exactly as the publisher writes it; an unfamiliar form is kept as text.",
+      "type": "string"
+    },
+    "Reply_SourceReleaseVersion": {
+      "description": "A release version a publisher or registry states, kept as written apart from surrounding whitespace.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_SourceState": {
+      "description": "State of a source actually asked by the command.",
+      "enum": [
+        "ok",
+        "stale",
+        "syncing",
+        "failed",
+        "skipped"
+      ],
+      "type": "string"
+    },
+    "Reply_SourceTimestamp": {
+      "description": "Checked source timestamp with its stated precision and offset.",
+      "properties": {
+        "timezone": {
+          "$ref": "#/$defs/Reply_SourceTimestampTimezone",
+          "description": "Whether the native timestamp includes a timezone."
+        },
+        "value": {
+          "$ref": "#/$defs/Reply_SourceTimestampValue",
+          "description": "Checked RFC 3339 source timestamp.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "value",
+        "timezone"
+      ],
+      "type": "object"
+    },
+    "Reply_SourceTimestampTimezone": {
+      "description": "Availability of timezone information in a native timestamp.",
+      "enum": [
+        "in-value",
+        "source-gave-none"
+      ],
+      "type": "string"
+    },
+    "Reply_SourceTimestampValue": {
+      "description": "RFC 3339 source text preserving offset and precision. The parser additionally validates the calendar day and UTC month-end position of leap seconds. Years follow PartialDate's 0001–9999 range.",
+      "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])",
+      "type": "string"
+    },
+    "Reply_SourceUpdated": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate",
+          "description": "A source date keeps its year, month or day precision."
+        },
+        {
+          "$ref": "#/$defs/Reply_SourceTimestamp",
+          "description": "A source timestamp keeps its stated fractional precision and offset."
+        }
+      ],
+      "description": "Source update metadata preserving the date or timestamp supplied by its publisher."
+    },
+    "Reply_Status": {
+      "description": "Overall command outcome.",
+      "enum": [
+        "complete",
+        "partial",
+        "absent",
+        "failed"
+      ],
+      "type": "string"
+    },
+    "Reply_Step": {
+      "description": "A command argument list spelled from a typed action.",
+      "properties": {
+        "args": {
+          "description": "CLI and MCP arguments.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/Reply_StepKind",
+          "description": "Purpose of the action."
+        },
+        "options": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Options this call also takes, each with a placeholder to fill in, such as\n`\"--decision-from\": \"<YYYY-MM-DD>\"`; add any of them to `args`. MCP names them as tool\narguments. Absent when the step is only runnable as it is.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "Reply_StepKind": {
+      "description": "Purpose of an available next command.",
+      "enum": [
+        "restart",
+        "section",
+        "sort",
+        "page",
+        "fresh",
+        "disambiguate",
+        "pivot",
+        "sync",
+        "key",
+        "configure"
+      ],
+      "type": "string"
+    },
+    "Reply_Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_TrialAdverseEvents": {
+      "description": "How the trial collected adverse events, stated once for all event records.",
+      "properties": {
+        "description": {
+          "description": "Registry description of how adverse events were defined or collected.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "frequencyThreshold": {
+          "description": "Frequency in percent above which other adverse events were reported, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timeFrame": {
+          "description": "Period over which adverse events were collected, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialAgeBound": {
+      "description": "Source age limit; absence is explicit and never a fabricated number.",
+      "oneOf": [
+        {
+          "description": "Registry supplied no limit.",
+          "properties": {
+            "state": {
+              "const": "no_limit",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Unchanged source value; no local age conversion.",
+          "properties": {
+            "raw": {
+              "description": "Registry age expression.",
+              "type": "string"
+            },
+            "state": {
+              "const": "source",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "raw"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_TrialArm": {
+      "description": "Registry arm with source intervention relationships.",
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Markdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original arm description."
+        },
+        "intervention_names": {
+          "description": "Intervention names assigned to this arm, with any published prefixes.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialArmKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry category of the study arm, such as experimental or active comparator."
+        },
+        "label": {
+          "description": "Exact arm label.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unlisted_kind": {
+          "description": "Registry arm category outside the published list, kept as published while kind stays\nempty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialArmKind": {
+      "description": "Category assigned to a group of participants by the trial registry.",
+      "type": "string",
+      "x-extensible-enum": [
+        "EXPERIMENTAL",
+        "ACTIVE_COMPARATOR",
+        "PLACEBO_COMPARATOR",
+        "SHAM_COMPARATOR",
+        "NO_INTERVENTION",
+        "OTHER"
+      ]
+    },
+    "Reply_TrialArmRecord": {
+      "description": "Source arm rows followed by source intervention rows, each in its native order.",
+      "oneOf": [
+        {
+          "description": "Original arm with its intervention names.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialArm"
+            },
+            "record": {
+              "const": "arm",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Original intervention with aliases and arm labels.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialIntervention"
+            },
+            "record": {
+              "const": "intervention",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_TrialBaseline": {
+      "description": "Baseline analysis population; its groups and measures are records of their own.",
+      "properties": {
+        "denoms": {
+          "description": "Number analyzed at baseline in each group, by unit.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultDenominator"
+          },
+          "type": "array"
+        },
+        "populationDescription": {
+          "description": "Who was analyzed at baseline, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "typeUnitsAnalyzed": {
+          "description": "Units analyzed when they are not participants, such as eyes or lesions.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialBaselineMeasure": {
+      "description": "One baseline characteristic, such as age or sex, with its values by group; values are\nnever recomputed.",
+      "properties": {
+        "calculatePct": {
+          "description": "Whether the registry asks for percentages to be shown beside counts.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "classes": {
+          "description": "Rows of reported values, each with its own categories.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultClass"
+          },
+          "type": "array"
+        },
+        "denomUnitsSelected": {
+          "description": "Unit the registry selected for this characteristic's denominators.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "denoms": {
+          "description": "Number analyzed in each group for this characteristic, by unit.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultDenominator"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "Registry description of the characteristic.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dispersionType": {
+          "description": "Kind of spread reported with the values, such as a standard deviation.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paramType": {
+          "description": "Kind of value reported, such as a count, a mean or a median.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "populationDescription": {
+          "description": "Who was analyzed for this characteristic, when it differs from the baseline\npopulation.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the characteristic.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unitOfMeasure": {
+          "description": "Unit of the reported values.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialCardItem": {
+      "description": "Result for one exact requested NCT identity.",
+      "properties": {
+        "card": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialPostedCard"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source card, absent after confirmed 404 or failed lookup."
+        },
+        "failure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialItemFailure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why a failed item carries no card, as a whole failed reply would say it; absent otherwise."
+        },
+        "fetched": {
+          "description": "Original record retrieval timestamp.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "input": {
+          "$ref": "#/$defs/Reply_NctId",
+          "description": "Exact requested identity."
+        },
+        "more": {
+          "description": "Available sections omitted from this request.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialSection"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialSections"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Explicitly requested source sections."
+        },
+        "status": {
+          "$ref": "#/$defs/Reply_Status",
+          "description": "Independent resolution state."
+        }
+      },
+      "required": [
+        "input",
+        "status"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialCards": {
+      "description": "Trial answers in original input order, retaining independent states.",
+      "properties": {
+        "attribution": {
+          "description": "Publisher attribution and scope.",
+          "type": "string"
+        },
+        "items": {
+          "description": "One answer per requested input, including absence and failure.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialCardItem"
+          },
+          "type": "array"
+        },
+        "source_updated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_SourceUpdated"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry processing timestamp, distinct from each study's update and fetch times."
+        }
+      },
+      "required": [
+        "attribution"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialContact": {
+      "description": "A registry contact with its source role and original contact details.",
+      "properties": {
+        "email": {
+          "description": "Source email address.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Name of the person or office listed as the study contact.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phone": {
+          "description": "Source telephone number, without normalization.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phone_ext": {
+          "description": "Source extension, kept separate from the number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialContactRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source contact role, absent if the registry omitted it."
+        },
+        "unlisted_role": {
+          "description": "Contact role outside the listed roles, kept as the registry wrote it while role stays\nempty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialContactRecord": {
+      "description": "Distinct registry-wide contact collections; site contacts stay on locations.",
+      "oneOf": [
+        {
+          "description": "A central contact for this trial.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialContact"
+            },
+            "record": {
+              "const": "central",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An overall official for this trial.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialOfficial"
+            },
+            "record": {
+              "const": "official",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_TrialContactRole": {
+      "description": "Role assigned to the named contact, such as study chair or investigator.",
+      "enum": [
+        "CONTACT",
+        "STUDY_CHAIR",
+        "STUDY_DIRECTOR",
+        "PRINCIPAL_INVESTIGATOR",
+        "SUB_INVESTIGATOR"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialCoordinates": {
+      "description": "Checked geographic coordinates in degrees; no genomic coordinate type is involved.",
+      "properties": {
+        "latitude": {
+          "$ref": "#/$defs/Reply_FiniteNumber",
+          "description": "Latitude in degrees."
+        },
+        "longitude": {
+          "$ref": "#/$defs/Reply_FiniteNumber",
+          "description": "Longitude in degrees."
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialDate": {
+      "description": "A registry date retains its actual or estimated qualifier.",
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/Reply_PublisherDate",
+          "description": "Checked source date at its original precision."
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialDateKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source qualifier, absent if the registry omitted it or gave another one."
+        },
+        "unlisted_kind": {
+          "description": "Registry qualifier that is neither actual nor estimated, kept as published while kind\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialDateKind": {
+      "description": "Registry date qualifier, without local interpretation.",
+      "enum": [
+        "ACTUAL",
+        "ESTIMATED"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialDocument": {
+      "description": "A posted source document; a URL never comes from caller-supplied filename text.",
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source document date."
+        },
+        "filename": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Exact advertised portable source filename."
+        },
+        "has_icf": {
+          "description": "Source says this contains an informed consent form.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "has_protocol": {
+          "description": "Source says this contains a protocol.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "has_sap": {
+          "description": "Source says this contains a statistical analysis plan.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "Abbreviation for the kind of document attached to the study.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "description": "Document title displayed by the trial registry, when supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "$ref": "#/$defs/Reply_License",
+          "description": "No blanket reuse license is inferred from registry availability."
+        },
+        "size": {
+          "description": "Source byte count, when supplied.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "uploaded": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialUploadTime"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original upload timestamp, without guessing a timezone."
+        },
+        "url": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Fixed registry CDN URL for this manifest entry.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "filename",
+        "url",
+        "license"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialEligibilityAgeScope": {
+      "description": "The registry age bounds apply to the study as a whole.",
+      "enum": [
+        "study-wide"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialEligibilityArm": {
+      "description": "This page's criteria under one registry arm heading.",
+      "properties": {
+        "exclusion": {
+          "description": "The arm's exclusion items on this page, in source order.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "heading": {
+          "description": "Registry arm title, repeated on continuation pages for this arm.",
+          "type": "string"
+        },
+        "inclusion": {
+          "description": "The arm's inclusion items on this page, in source order.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "preamble": {
+          "description": "This arm's text outside an identifiable criteria list.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "heading"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialEligibilityPage": {
+      "description": "Character paging preserves source whitespace and counts Unicode scalar values.",
+      "properties": {
+        "age_scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialEligibilityAgeScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Scope of the registry age fields."
+        },
+        "arms": {
+          "description": "Named eligibility arms on this page, in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialEligibilityArm"
+          },
+          "type": "array"
+        },
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact fragment, absent when complete."
+        },
+        "criteria": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Markdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original criteria text without heading interpretation."
+        },
+        "criterion_continues": {
+          "default": false,
+          "description": "The page ends within a criterion whose lines exceed the page budget.",
+          "type": "boolean"
+        },
+        "exclusion": {
+          "description": "Split text only: this page's registry lines below \"Exclusion Criteria\" headings, each with its\nnested lines, word for word in source order. Absent when this page holds no exclusion heading\nor item; other pages may hold them.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "healthy_volunteers": {
+          "description": "Registry healthy volunteer flag.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "inclusion": {
+          "description": "Split text only: this page's registry lines below \"Inclusion Criteria\" headings, each with its\nnested lines, word for word in source order. Absent when this page holds no inclusion heading\nor item; other pages may hold them.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "maximum_age": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialAgeBound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry maximum age."
+        },
+        "minimum_age": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialAgeBound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry minimum age."
+        },
+        "not_split": {
+          "description": "Why the text is not split: it lacks one of the two headings or has another line ending in \"criteria:\", so `criteria` holds it whole.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "offset": {
+          "description": "Original character offset.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "preamble": {
+          "description": "Split text only: this page's registry text before its first \"Inclusion Criteria\" or \"Exclusion Criteria\" heading.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sex": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialSex"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry sex restriction."
+        },
+        "total_characters": {
+          "description": "Complete original text length in Unicode scalar values.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unlisted_sex": {
+          "description": "Registry sex restriction outside ALL, FEMALE and MALE, kept as published while sex\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "offset",
+        "total_characters"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialEnrollment": {
+      "description": "Registered enrollment with the registry's own actual or estimated qualifier; never a\nderived number.",
+      "properties": {
+        "count": {
+          "description": "Participants enrolled, or expected to enroll when estimated, as registered.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialDateKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The registry's actual or estimated qualifier, the same pair it uses for dates."
+        },
+        "unlisted_kind": {
+          "description": "Registry qualifier that is neither actual nor estimated, kept as published while kind\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialEvent": {
+      "description": "One adverse-event term with its statistics by group.",
+      "properties": {
+        "assessmentType": {
+          "description": "Whether the events were collected systematically or not.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "description": "Registry note on the term.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "organSystem": {
+          "description": "Organ system the registry files the term under.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sourceVocabulary": {
+          "description": "Vocabulary the term comes from, such as a MedDRA version.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stats": {
+          "description": "Statistics for each group.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialEventStats"
+          },
+          "type": "array"
+        },
+        "term": {
+          "description": "Adverse-event term, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialEventGroup": {
+      "description": "One adverse-event group with the counts the registry reports for it; no rates are\nderived.",
+      "properties": {
+        "deathsNumAffected": {
+          "description": "Participants in the group who died, as reported.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "deathsNumAtRisk": {
+          "description": "Participants in the group at risk of death, as reported.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Registry description of the group.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Registry group ID, such as EG000, that event statistics refer to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "otherNumAffected": {
+          "description": "Participants in the group with another adverse event, as reported.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "otherNumAtRisk": {
+          "description": "Participants in the group at risk of another adverse event, as reported.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "seriousNumAffected": {
+          "description": "Participants in the group with a serious adverse event, as reported.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "seriousNumAtRisk": {
+          "description": "Participants in the group at risk of a serious adverse event, as reported.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the group.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialEventStats": {
+      "description": "One group's counts for an adverse-event term, as reported.",
+      "properties": {
+        "groupId": {
+          "description": "Registry group ID the counts belong to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numAffected": {
+          "description": "Participants in the group with the event.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "numAtRisk": {
+          "description": "Participants in the group at risk of the event.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "numEvents": {
+          "description": "Number of events in the group.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialFlowAchievement": {
+      "description": "Participants reaching a milestone in one flow group, as reported.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the count.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numSubjects": {
+          "description": "Participants reaching the milestone, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numUnits": {
+          "description": "Units reaching the milestone when units are not participants, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialFlowDrop": {
+      "description": "One reason participants did not complete a flow period.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the reason.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasons": {
+          "description": "Participants leaving for this reason in each group.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialFlowReason"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Reason, such as Withdrawal by Subject, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialFlowMilestone": {
+      "description": "One milestone of a flow period, such as STARTED, COMPLETED or NOT COMPLETED.",
+      "properties": {
+        "achievements": {
+          "description": "Participants reaching the milestone in each group.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialFlowAchievement"
+          },
+          "type": "array"
+        },
+        "comment": {
+          "description": "Registry note on the milestone.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Milestone name, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialFlowPeriod": {
+      "description": "One participant-flow period; counts are never summed or subtracted.",
+      "properties": {
+        "dropWithdraws": {
+          "description": "Reasons participants did not complete the period.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialFlowDrop"
+          },
+          "type": "array"
+        },
+        "milestones": {
+          "description": "Milestones of the period, such as started and completed.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialFlowMilestone"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title of the period, such as Overall Study.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialFlowReason": {
+      "description": "Participants leaving for one reason in one flow group, as reported.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the count.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numSubjects": {
+          "description": "Participants leaving for the reason, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialGet": {
+      "description": "Retrieve exact trial cards in input order; request bounded intact source sections with independent continuations.",
+      "properties": {
+        "distance": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Positive radius in mi or km. Needs --lat and --lon."
+        },
+        "find": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Match a title, event term or organ system in posted results, ignoring case."
+        },
+        "input": {
+          "description": "1–20 NCT IDs in caller order.",
+          "items": {
+            "$ref": "#/$defs/Reply_NctId"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array",
+          "x-positional": 0
+        },
+        "lat": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Latitude in degrees. With --lon, sort locations by straight-line miles and default to that section."
+        },
+        "limit": {
+          "default": 10,
+          "description": "Up to 200 records per page. Sections other than locations also have byte limits.",
+          "format": "uint32",
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "lon": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Longitude in degrees."
+        },
+        "offset": {
+          "default": 0,
+          "description": "Skip characters in eligibility or NCI summary, records elsewhere.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pool": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Stored record from a continuation."
+        },
+        "record_type": {
+          "$ref": "#/$defs/Reply_TrialRecordType",
+          "description": "Keep this record type in posted results before paging."
+        },
+        "section": {
+          "description": "Optional intact source sections. Default cards only; diseases and summary require NCI. NCI locations, contacts, references and documents are unsupported.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialSection"
+          },
+          "type": "array",
+          "x-trailing-section": true
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_TrialSource",
+          "description": "Defaults to ClinicalTrials.gov. No fallback."
+        },
+        "state": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Registry state label, ignoring ASCII case."
+        },
+        "status": {
+          "$ref": "#/$defs/Reply_TrialSiteStatus",
+          "description": "Site status, such as RECRUITING."
+        }
+      },
+      "required": [
+        "input"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialIdentifier": {
+      "description": "A trial cross-reference with its publisher-assigned identifier and issuing authority.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Identifier assigned by that authority, with the original scalar type preserved."
+        },
+        "id_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Type reported by the publisher, when provided."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
+          "description": "Name of the issuing authority as supplied, or unknown if the authority was unstated."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "Reply_TrialIntervention": {
+      "description": "Registry intervention, retaining aliases and arm labels.",
+      "properties": {
+        "arm_group_labels": {
+          "description": "Source arm relationships.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Markdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry explanation of what the intervention involves."
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialInterventionKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry category of the intervention, such as drug or procedure."
+        },
+        "name": {
+          "description": "Intervention name exactly as listed by the registry.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "other_names": {
+          "description": "Source aliases, without invented expansion.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unlisted_kind": {
+          "description": "Registry intervention category outside the published list, kept as published while kind\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialInterventionKind": {
+      "description": "Category assigned to a treatment or procedure by the trial registry.",
+      "type": "string",
+      "x-extensible-enum": [
+        "BEHAVIORAL",
+        "BIOLOGICAL",
+        "COMBINATION_PRODUCT",
+        "DEVICE",
+        "DIAGNOSTIC_TEST",
+        "DIETARY_SUPPLEMENT",
+        "DRUG",
+        "GENETIC",
+        "PROCEDURE",
+        "RADIATION",
+        "OTHER"
+      ]
+    },
+    "Reply_TrialItemFailure": {
+      "description": "Why one trial in a batch was not read.",
+      "properties": {
+        "problem": {
+          "description": "What went wrong and what to do, in plain words.",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Reason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Typed reason; absent for a local storage error."
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_Source",
+          "description": "The source that was asked."
+        }
+      },
+      "required": [
+        "source",
+        "problem"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialLocation": {
+      "description": "One source site, kept whole during pagination.",
+      "properties": {
+        "city": {
+          "description": "City in which the study site is located.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contacts": {
+          "description": "Contacts belong only to this site, in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialContact"
+          },
+          "type": "array"
+        },
+        "coordinates": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialCoordinates"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry coordinates without a derived distance."
+        },
+        "country": {
+          "description": "Country in which the study site is located.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "distance_mi": {
+          "description": "Straight-line miles from the requested --lat/--lon point, not travel distance; absent without a point or site coordinates.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "facility": {
+          "description": "Source facility name, absent only when not supplied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "description": "Source state or region.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialSiteStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Recruitment status reported for the individual site."
+        },
+        "unlisted_status": {
+          "description": "Site status outside the listed statuses, kept as the registry wrote it while status\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "zip": {
+          "description": "Source postal code.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialOfficial": {
+      "description": "An overall official, distinct from a central or site contact.",
+      "properties": {
+        "affiliation": {
+          "description": "Source organization.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Registered name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialOfficialRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source official role."
+        },
+        "unlisted_role": {
+          "description": "Official role outside the listed roles, kept as the registry wrote it while role stays\nempty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialOfficialRole": {
+      "description": "Role held by an official responsible for the study as a whole.",
+      "enum": [
+        "SUB_INVESTIGATOR",
+        "PRINCIPAL_INVESTIGATOR",
+        "STUDY_DIRECTOR",
+        "STUDY_CHAIR"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialOutcome": {
+      "description": "One whole registered outcome with its attached time frame.",
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Markdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry explanation of how the outcome is defined or measured."
+        },
+        "kind": {
+          "$ref": "#/$defs/Reply_TrialOutcomeKind",
+          "description": "Source collection."
+        },
+        "measure": {
+          "description": "Name of the outcome or endpoint measured in the trial.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time_frame": {
+          "description": "When the outcome is assessed, in the registry's original wording.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialOutcomeKind": {
+      "description": "Registry outcome collection.",
+      "enum": [
+        "primary",
+        "secondary",
+        "other"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialParticipantFlow": {
+      "description": "Participant-flow notes; the flow's groups and periods are records of their own.",
+      "properties": {
+        "preAssignmentDetails": {
+          "description": "What happened between enrollment and assignment to a group, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recruitmentDetails": {
+          "description": "Where and when participants were recruited, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "typeUnitsAnalyzed": {
+          "description": "Units counted when they are not participants, such as eyes or lesions.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialPostedCard": {
+      "description": "The registry protocol card, with its enrollment, stop reason and results date.",
+      "properties": {
+        "acronym": {
+          "description": "Short name or acronym the registry lists for the study.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brief_summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Markdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whole brief summary, preserving whitespace."
+        },
+        "completion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source completion date, when present."
+        },
+        "conditions": {
+          "description": "All registered condition names.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "enrollment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialEnrollment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registered enrollment, absent when the record carries no usable count."
+        },
+        "has_results": {
+          "description": "Whether the registry says results have been posted, absent when the record carries\nno flag.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/Reply_SourceIdentifier_Text",
+          "description": "Primary identifier in the publisher's registry."
+        },
+        "interventions": {
+          "description": "All registered intervention names.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "more_ids": {
+          "description": "Secondary IDs are on the full card. Run `biomcp get trial <NCT ID>` with no section\narguments, using the canonical NCT ID from this card's `id.id`.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "official_title": {
+          "description": "Official protocol title the registry lists.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phases": {
+          "description": "Exact phase spellings reported by the registry.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "primary_completion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source primary completion date, when present."
+        },
+        "primary_purpose": {
+          "description": "Primary purpose of the study as the registry spells it, such as TREATMENT.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "results_first_posted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date results were first posted publicly, distinct from submission and update dates."
+        },
+        "secondary_ids": {
+          "description": "Additional identifiers in source order. An empty list records that the source\ngave none. An absent field means the identifiers were omitted or unavailable.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialIdentifier"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "sponsor": {
+          "description": "Lead sponsor as registered.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source start date, when present."
+        },
+        "status": {
+          "description": "Exact overall status spelling reported by the registry.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "study_type": {
+          "description": "Exact study type spelling reported by the registry.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Source brief title, absent when missing or rejected.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Last posted registry update, absent when missing or rejected."
+        },
+        "updated_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialDateKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Qualifier attached to the posted update date when the registry supplies one."
+        },
+        "updated_unlisted_kind": {
+          "description": "Update-date qualifier that is neither actual nor estimated, kept as published while\nupdated_kind stays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "Canonical publisher record URL, when available.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "why_stopped": {
+          "description": "The registry's own reason the study stopped early, absent when it gives none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialPostedOutcome": {
+      "description": "One posted outcome measure with its groups, denominators, values and analyses.",
+      "properties": {
+        "analyses": {
+          "description": "Statistical analyses posted for this measure.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultAnalysis"
+          },
+          "type": "array"
+        },
+        "calculatePct": {
+          "description": "Whether the registry asks for percentages to be shown beside counts.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "classes": {
+          "description": "Rows of reported values, each with its own categories.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultClass"
+          },
+          "type": "array"
+        },
+        "denomUnits": {
+          "description": "Unit of the denominators, such as participants.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "denoms": {
+          "description": "Number analyzed in each group, by unit.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultDenominator"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "Registry description of what the measure is and how it was assessed.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dispersionType": {
+          "description": "Kind of spread reported with the values, such as a standard deviation or a confidence\ninterval.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groups": {
+          "description": "Groups compared in this measure.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultGroup"
+          },
+          "type": "array"
+        },
+        "paramType": {
+          "description": "Kind of value reported, such as a count, a mean or a median.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "populationDescription": {
+          "description": "Who was analyzed for this measure, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reportingStatus": {
+          "description": "Whether data for the measure were posted or not posted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timeFrame": {
+          "description": "When the measure was assessed, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the outcome measure.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Registry collection of the measure, such as PRIMARY or SECONDARY.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "typeUnits": {
+          "description": "Units analyzed when they are not participants, such as eyes or lesions.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unitOfMeasure": {
+          "description": "Unit of the reported values.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialRecordType": {
+      "description": "A record tag in the ClinicalTrials.gov results section.",
+      "enum": [
+        "outcome",
+        "participant-flow",
+        "flow-group",
+        "flow-period",
+        "baseline",
+        "baseline-group",
+        "baseline-measure",
+        "adverse-events",
+        "adverse-event-group",
+        "serious-event",
+        "other-event"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialRecords_TrialArmRecord": {
+      "description": "Whole-record page retaining collection order.",
+      "properties": {
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact records, absent when complete."
+        },
+        "items": {
+          "description": "Complete records in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialArmRecord"
+          },
+          "type": "array"
+        },
+        "offset": {
+          "description": "Offset in the unchanged source collection.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "$ref": "#/$defs/Reply_PageInfo",
+          "description": "The page every list states: offset, rows returned and total (1061)."
+        },
+        "total": {
+          "description": "Original collection size.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "total",
+        "page"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialRecords_TrialContactRecord": {
+      "description": "Whole-record page retaining collection order.",
+      "properties": {
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact records, absent when complete."
+        },
+        "items": {
+          "description": "Complete records in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialContactRecord"
+          },
+          "type": "array"
+        },
+        "offset": {
+          "description": "Offset in the unchanged source collection.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "$ref": "#/$defs/Reply_PageInfo",
+          "description": "The page every list states: offset, rows returned and total (1061)."
+        },
+        "total": {
+          "description": "Original collection size.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "total",
+        "page"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialRecords_TrialDocument": {
+      "description": "Whole-record page retaining collection order.",
+      "properties": {
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact records, absent when complete."
+        },
+        "items": {
+          "description": "Complete records in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialDocument"
+          },
+          "type": "array"
+        },
+        "offset": {
+          "description": "Offset in the unchanged source collection.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "$ref": "#/$defs/Reply_PageInfo",
+          "description": "The page every list states: offset, rows returned and total (1061)."
+        },
+        "total": {
+          "description": "Original collection size.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "total",
+        "page"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialRecords_TrialLocation": {
+      "description": "A page of sites after location filters.",
+      "properties": {
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact records, absent when complete."
+        },
+        "items": {
+          "description": "Complete records in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialLocation"
+          },
+          "type": "array"
+        },
+        "missing_coordinates": {
+          "default": 0,
+          "description": "Count of sites without coordinates after state and status filters, before radius and paging.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Offset in the unchanged source collection.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "$ref": "#/$defs/Reply_PageInfo",
+          "description": "The page every list states: offset, rows returned and total (1061)."
+        },
+        "total": {
+          "description": "Original collection size.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "total",
+        "page"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialRecords_TrialOutcome": {
+      "description": "Whole-record page retaining collection order.",
+      "properties": {
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact records, absent when complete."
+        },
+        "items": {
+          "description": "Complete records in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialOutcome"
+          },
+          "type": "array"
+        },
+        "offset": {
+          "description": "Offset in the unchanged source collection.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "$ref": "#/$defs/Reply_PageInfo",
+          "description": "The page every list states: offset, rows returned and total (1061)."
+        },
+        "total": {
+          "description": "Original collection size.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "total",
+        "page"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialRecords_TrialReference": {
+      "description": "Whole-record page retaining collection order.",
+      "properties": {
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact records, absent when complete."
+        },
+        "items": {
+          "description": "Complete records in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialReference"
+          },
+          "type": "array"
+        },
+        "offset": {
+          "description": "Offset in the unchanged source collection.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "$ref": "#/$defs/Reply_PageInfo",
+          "description": "The page every list states: offset, rows returned and total (1061)."
+        },
+        "total": {
+          "description": "Original collection size.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "total",
+        "page"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialRecords_TrialResultRecord": {
+      "description": "Whole-record page retaining collection order.",
+      "properties": {
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact records, absent when complete."
+        },
+        "items": {
+          "description": "Complete records in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultRecord"
+          },
+          "type": "array"
+        },
+        "offset": {
+          "description": "Offset in the unchanged source collection.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "$ref": "#/$defs/Reply_PageInfo",
+          "description": "The page every list states: offset, rows returned and total (1061)."
+        },
+        "total": {
+          "description": "Original collection size.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "total",
+        "page"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialReference": {
+      "description": "An unchanged registry reference in source order.",
+      "properties": {
+        "citation": {
+          "description": "Complete bibliographic citation as supplied by the registry.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialReferenceKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry category for why the citation is attached to the study."
+        },
+        "pmid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Pmid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry-supplied PubMed identity, when present."
+        },
+        "unlisted_kind": {
+          "description": "Reference category outside the listed kinds, kept as the registry wrote it while kind\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialReferenceKind": {
+      "description": "ClinicalTrials.gov's classification of a study citation, such as background or results.",
+      "enum": [
+        "BACKGROUND",
+        "RESULT",
+        "DERIVED"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialRemainingOutcome": {
+      "description": "One posted outcome measure left off a trial results page.",
+      "properties": {
+        "time_frame": {
+          "description": "When the measure was assessed, in the registry's words.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the outcome measure.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Registry outcome type as reported, such as PRIMARY or SECONDARY.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialRemainingOutcomes": {
+      "description": "Bounded list of posted outcome titles left off a trial results page.",
+      "properties": {
+        "items": {
+          "description": "Remaining outcome titles with type and time frame, primary first, capped.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialRemainingOutcome"
+          },
+          "type": "array"
+        },
+        "not_listed": {
+          "description": "Remaining outcomes left off this list by the cap; `items.len() + not_listed == total`.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total posted outcomes after this page not shown in `items`.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "not_listed"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialResultAnalysis": {
+      "description": "One posted statistical analysis and the groups it compares, as reported.",
+      "properties": {
+        "ciLowerLimit": {
+          "description": "Reported lower limit of the confidence interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciLowerLimitComment": {
+          "description": "Registry note on the lower limit, such as why it was not estimable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciNumSides": {
+          "description": "Whether the interval is one-sided or two-sided.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciPctValue": {
+          "description": "Confidence level of the interval, in percent, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciUpperLimit": {
+          "description": "Reported upper limit of the confidence interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ciUpperLimitComment": {
+          "description": "Registry note on the upper limit, such as why it was not estimable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dispersionType": {
+          "description": "Kind of spread reported with the estimate.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dispersionValue": {
+          "description": "Reported spread of the estimate, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estimateComment": {
+          "description": "Registry note on the estimate.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupDescription": {
+          "description": "Registry description of the comparison groups.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupIds": {
+          "description": "Registry group IDs the analysis compares.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nonInferiorityComment": {
+          "description": "Registry note on the non-inferiority or equivalence margin.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nonInferiorityType": {
+          "description": "Kind of hypothesis, such as superiority or non-inferiority.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "otherAnalysisDescription": {
+          "description": "Registry description of an analysis that fits none of the structured fields.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pValue": {
+          "description": "Reported p-value, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pValueComment": {
+          "description": "Registry note on the p-value, such as an adjustment.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paramType": {
+          "description": "Kind of estimate, such as a hazard ratio or an odds ratio.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paramValue": {
+          "description": "Reported estimate, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statisticalComment": {
+          "description": "Registry note on the statistical method.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statisticalMethod": {
+          "description": "Statistical test or method, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialResultCategory": {
+      "description": "One category of a row, such as a response level, with its values by group.",
+      "properties": {
+        "measurements": {
+          "description": "Values reported for each group.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultMeasurement"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title of the category, absent when the row has a single category.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialResultClass": {
+      "description": "One row of reported values, such as a subgroup or a time point; never regrouped.",
+      "properties": {
+        "categories": {
+          "description": "Categories of the row, each holding its values by group.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultCategory"
+          },
+          "type": "array"
+        },
+        "denoms": {
+          "description": "Number analyzed in each group for this row, when it differs from the measure's.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultDenominator"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title of the row, absent when the measure has a single row.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialResultCount": {
+      "description": "One group's reported count, kept as the registry's string.",
+      "properties": {
+        "groupId": {
+          "description": "Registry group ID the count belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "description": "Reported count, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialResultDenominator": {
+      "description": "Number analyzed in each group for one unit, as reported.",
+      "properties": {
+        "counts": {
+          "description": "Count for each group.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultCount"
+          },
+          "type": "array"
+        },
+        "units": {
+          "description": "Unit that was counted, such as participants.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialResultGroup": {
+      "description": "One arm or comparison group of the posted results, named by its group ID.",
+      "properties": {
+        "description": {
+          "description": "Registry description of the group.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Registry group ID, such as OG000, that values and counts refer to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Title of the group.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialResultMeasurement": {
+      "description": "One group's reported value with its spread or limits; the strings are never recomputed.",
+      "properties": {
+        "comment": {
+          "description": "Registry note on the value, such as why it was not estimable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Registry group ID the value belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lowerLimit": {
+          "description": "Reported lower limit of a range or interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spread": {
+          "description": "Reported spread, such as a standard deviation, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upperLimit": {
+          "description": "Reported upper limit of a range or interval, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "description": "Reported value, as written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialResultRecord": {
+      "description": "One whole record of a trial's posted results: outcomes first, then participant flow,\nbaseline, and adverse-event scope, groups, serious and other terms.",
+      "oneOf": [
+        {
+          "description": "Posted outcome measure, including group denominators, values and analyses.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialPostedOutcome"
+            },
+            "record": {
+              "const": "outcome",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Recruitment and pre-assignment notes for the participant flow.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialParticipantFlow"
+            },
+            "record": {
+              "const": "participant-flow",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One participant-flow arm, named by the group IDs in the flow periods.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialResultGroup"
+            },
+            "record": {
+              "const": "flow-group",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One flow period: started, completed and not completed by arm, with reasons.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialFlowPeriod"
+            },
+            "record": {
+              "const": "flow-period",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Baseline analysis population and its participant counts by group.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialBaseline"
+            },
+            "record": {
+              "const": "baseline",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One baseline group, named by the group IDs in the baseline measures.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialResultGroup"
+            },
+            "record": {
+              "const": "baseline-group",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One baseline characteristic with its values by group.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialBaselineMeasure"
+            },
+            "record": {
+              "const": "baseline-measure",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Adverse-event collection scope.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialAdverseEvents"
+            },
+            "record": {
+              "const": "adverse-events",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One adverse-event group with its reported counts.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialEventGroup"
+            },
+            "record": {
+              "const": "adverse-event-group",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One serious adverse-event term with its group statistics.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialEvent"
+            },
+            "record": {
+              "const": "serious-event",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One other (not serious) adverse-event term with its group statistics.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_TrialEvent"
+            },
+            "record": {
+              "const": "other-event",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record",
+            "data"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_TrialResultsPage": {
+      "description": "One page of posted trial results, with a bounded list of outcomes left off this page.",
+      "properties": {
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialGet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked request for the next intact records, absent when complete."
+        },
+        "items": {
+          "description": "Complete records on this page, primary outcomes before secondary ones.",
+          "items": {
+            "$ref": "#/$defs/Reply_TrialResultRecord"
+          },
+          "type": "array"
+        },
+        "offset": {
+          "description": "Offset in the ordered results collection.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "page": {
+          "$ref": "#/$defs/Reply_PageInfo",
+          "description": "The page every list states: offset, rows returned and total (1061)."
+        },
+        "remaining_outcomes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialRemainingOutcomes"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Posted outcomes after this page that did not fit here, primary first; absent when none remain."
+        },
+        "total": {
+          "description": "Ordered collection size.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "total",
+        "page"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialSection": {
+      "description": "Available source protocol sections.",
+      "enum": [
+        "eligibility",
+        "outcomes",
+        "results",
+        "flow",
+        "baseline",
+        "arms",
+        "locations",
+        "contacts",
+        "references",
+        "documents",
+        "all",
+        "diseases",
+        "summary"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Criteria and age/sex fields.",
+        " Primary, secondary and other outcomes.",
+        " Posted outcomes and analyses, then flow, baseline and adverse events (ClinicalTrials.gov).",
+        " Started, completed, and not completed by arm and period, with reasons (ClinicalTrials.gov).",
+        " Baseline populations, groups and measures (ClinicalTrials.gov).",
+        " Arms and linked interventions.",
+        " ClinicalTrials.gov sites with contacts. Count missing coordinates before radius filtering.",
+        " Central contacts and officials with roles.",
+        " Publication IDs and reference types.",
+        " Document metadata and URLs.",
+        " All sections page separately. Flow and baseline stay in results.",
+        " NCI disease concepts and enrichment.",
+        " NCI summary, paged by character."
+      ]
+    },
+    "Reply_TrialSections": {
+      "description": "Independently bounded sections from the same source protocol snapshot.",
+      "properties": {
+        "arms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialRecords_TrialArmRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whole source arm and intervention records."
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialRecords_TrialResultRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Baseline-characteristics records from the posted results alone, in source order."
+        },
+        "contacts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialRecords_TrialContactRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Central contacts followed by overall officials, each in source order."
+        },
+        "documents": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialRecords_TrialDocument"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Posted document manifest, without downloading its files."
+        },
+        "eligibility": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialEligibilityPage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source eligibility fields and exact text fragment."
+        },
+        "flow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialRecords_TrialResultRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Participant-flow records from the posted results alone, in source order."
+        },
+        "locations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialRecords_TrialLocation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whole sites with their original contacts attached."
+        },
+        "outcomes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialRecords_TrialOutcome"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whole registered outcomes."
+        },
+        "references": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialRecords_TrialReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source publication records, without inferred roles."
+        },
+        "results": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_TrialResultsPage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Posted outcomes (primary first), then participant flow, baseline and adverse events."
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialSex": {
+      "description": "Sex eligibility category supplied by the trial registry.",
+      "enum": [
+        "ALL",
+        "FEMALE",
+        "MALE"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialSiteStatus": {
+      "description": "Recruitment status of an individual site in the trial.",
+      "enum": [
+        "NOT_YET_RECRUITING",
+        "RECRUITING",
+        "ENROLLING_BY_INVITATION",
+        "ACTIVE_NOT_RECRUITING",
+        "SUSPENDED",
+        "TERMINATED",
+        "COMPLETED",
+        "WITHDRAWN",
+        "AVAILABLE"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialSource": {
+      "description": "Independent trial providers; results are never folded or used as fallbacks.",
+      "enum": [
+        "ctgov",
+        "nci"
+      ],
+      "type": "string"
+    },
+    "Reply_TrialUploadTime": {
+      "description": "Native ClinicalTrials.gov DateTimeMinutes without timezone. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9](?![\\s\\S])",
+      "type": "string"
+    },
+    "Reply_Use": {
+      "description": "Reviewed source-use category, without inferring rights in individual records.",
+      "enum": [
+        "open",
+        "attribution",
+        "noncommercial",
+        "licensed",
+        "per-record"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.trial-cards/16",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
+  "properties": {
+    "absent": {
+      "description": "IDs a get of several did not find while it found others; each item says so too.",
+      "items": {
+        "$ref": "#/$defs/Reply_Text"
+      },
+      "type": "array"
+    },
+    "fields": {
+      "description": "The row fields the caller chose with `--fields`, as given; absent without them.\nEach row keeps those, its required keys and identifiers; other keys are left out.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "incomplete": {
+      "description": "What a `partial` reply is missing; present only on `partial` replies.",
+      "items": {
+        "$ref": "#/$defs/Reply_Incomplete"
+      },
+      "type": "array"
+    },
+    "local_error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_CacheProblem"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Bounded local cache or recording failure, independent of provider outcomes."
+    },
+    "next": {
+      "description": "Available next commands.",
+      "items": {
+        "$ref": "#/$defs/Reply_Step"
+      },
+      "type": "array"
+    },
+    "page": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PageInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Page bounds and total. A row page with no rows includes an empty array for its primary collection."
+    },
+    "problems": {
+      "description": "Rejected source fields.",
+      "items": {
+        "$ref": "#/$defs/Reply_Problem"
+      },
+      "type": "array"
+    },
+    "query": {
+      "$ref": "#/$defs/Reply_TrialGet",
+      "description": "Parsed query."
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_TrialCards"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Answer when available."
+    },
+    "schema": {
+      "const": "biomcp.trial-cards/16",
+      "type": "string"
+    },
+    "sources": {
+      "description": "Sources actually asked.",
+      "items": {
+        "$ref": "#/$defs/Reply_SourceOutcome"
+      },
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/Reply_Status",
+      "description": "Overall outcome."
+    }
+  },
+  "required": [
+    "schema",
+    "status",
+    "query"
+  ],
+  "title": "Envelope",
+  "type": "object"
+}

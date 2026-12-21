@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=16edd46e-28b8-f06d-e063-6394a90ae31b",
+  "exchanges": [
+    {
+      "fetched": 1796230268,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 159,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "ba46921f8c97729f526e685a7c46c1f7ea06cebb494735d2ffc92d9b263722aa-0.bin"
+      }
+    }
+  ]
+}

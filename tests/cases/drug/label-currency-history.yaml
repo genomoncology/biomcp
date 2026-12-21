@@ -1,0 +1,93 @@
+{
+  "feature": "drug-label-history",
+  "story": "Keep the original approval identity and account for the separate Type 9 application before naming the first approval date.",
+  "replay": "drug/label-currency",
+  "config": {
+    "source_timeout_seconds": {"drugsfda": 120},
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA213721",
+        "label-history",
+        "--label-section",
+        "indications_and_usage",
+        "--source",
+        "drugsfda",
+        "--find",
+        "lung cancer",
+        "--every-version"
+      ],
+      "expect": {
+        "/result": {"omits": ["on_or_before"]},
+        "/result/first/submission": "ORIG 1",
+        "/result/first/approved": "2020-09-04"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "NDA213721",
+            "section": "label-history",
+            "label_section": "indications_and_usage",
+            "source": "drugsfda",
+            "find": "lung cancer",
+            "every_version": true
+          }
+        }
+      },
+      "expect": {
+        "/result": {"omits": ["on_or_before"]},
+        "/result/first/submission": "ORIG 1",
+        "/result/first/approved": "2020-09-04"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA213721",
+        "label-history",
+        "--label-section",
+        "indications_and_usage",
+        "--source",
+        "drugsfda",
+        "--find",
+        "medullary thyroid",
+        "--every-version"
+      ],
+      "expect": {
+        "/result/first/approved": "2020-12-01",
+        "/result/first/submission": "NDA214701 ORIG 1"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "NDA213721",
+            "section": "label-history",
+            "label_section": "indications_and_usage",
+            "source": "drugsfda",
+            "find": "medullary thyroid",
+            "every_version": true
+          }
+        }
+      },
+      "expect": {
+        "/result/first/approved": "2020-12-01",
+        "/result/first/submission": "NDA214701 ORIG 1"
+      }
+    }
+  ],
+  "verified": "The Drugs@FDA metadata and first two PDFs are unmodified live recordings from pm job j52610. The replay allows two minutes for local PDF decoding under load. Later PDFs are omitted to keep the replay small. The live job also verified the complete default history."
+}

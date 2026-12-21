@@ -1,0 +1,2 @@
+Synthetic CA123643 paging replay. CAR and MyVariant identity replies come from the hotspots-caid replay. The hotspot reply adds a fourth synthetic row. The CIViC replies contain two synthetic profiles and two pages each of evidence and assertions for the first profile. These rows test paging and carry no clinical meaning.
+The profile list for CA123643 names both synthetic profiles, and the second profile also answers a read selected by its ID, since the section pages an allele's profiles through that list.

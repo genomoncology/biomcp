@@ -1,0 +1,24 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3Adiagnostics%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1796753488,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 0,
+        "next": null
+      },
+      "delay_ms": 691,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "results": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "feature": "cell-line-identity",
+  "story": "A researcher searches Cellosaurus for cell lines with ERBB2 variants as HER2, and for MLL2. By the one gene rule, HER2 is matched as ERBB2 and says so, and MLL2, a name of two genes, is partial and offers each, never a complete zero.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/fill_replays.py; HGNC rows trimmed to the genes the case names. Before 1427, search cell-line --gene HER2 was complete with 0 lines (ERBB2 26) and MLL2 complete with 0 (KMT2D 65).",
+  "replay": "same-question/cell-line-gene-alias",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--gene",
+        "ERBB2",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items": {
+          "count": 3
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--gene",
+        "HER2",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "hgnc",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2.",
+        "/result/items": {
+          "count": 3
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "--gene",
+        "MLL2",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/query/gene",
+        "/incomplete/0/source": "hgnc",
+        "/sources/0/notices/0/message": "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them.",
+        "/next/0/kind": "disambiguate",
+        "/next/1/kind": "disambiguate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/meta/disclaimer
+/meta/last_updated
+/meta/license
+/meta/terms
+/results/*/address_1
+/results/*/address_2
+/results/*/advisory_committee
+/results/*/advisory_committee_description
+/results/*/city
+/results/*/clearance_type
+/results/*/contact
+/results/*/country_code
+/results/*/expedited_review_flag
+/results/*/openfda
+/results/*/openfda/device_class
+/results/*/openfda/device_name
+/results/*/openfda/fei_number
+/results/*/openfda/medical_specialty_description
+/results/*/openfda/registration_number
+/results/*/openfda/regulation_number
+/results/*/postal_code
+/results/*/review_advisory_committee
+/results/*/state
+/results/*/statement_or_summary
+/results/*/third_party_flag
+/results/*/zip_code

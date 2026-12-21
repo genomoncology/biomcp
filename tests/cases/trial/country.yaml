@@ -1,0 +1,247 @@
+{
+  "feature": "trial-search",
+  "live_check": "local-only configured request-mapping controls combine a retained registry body, synthetic country contradictions and an NCI replay key; tests/replies/trial/country/README.md records the native body",
+  "story": "Country filters reach the source and echo exact labels; one recorded US trial lists a US site. OR, NCI mapping and refusal boundaries share this case. USA, US, UK and the ISO codes of a listed country read as its listed label, on the command line and over MCP. Korea, England and Holland, which are not listed labels, are refused with the listed labels they most likely mean.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT03734029",
+        "locations",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/input": "NCT03734029",
+        "/result/items/0/sections/locations/data/items/0/country": "United States"
+      },
+      "max_bytes": 5000
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--id",
+        "NCT03734029",
+        "--limit",
+        "1",
+        "--country",
+        "Afghanistan"
+      ],
+      "expect": {
+        "/status": "failed",
+        "/sources/0/reason": "bad-reply"
+      },
+      "exit": 4,
+      "max_bytes": 5000,
+      "is_error": true
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--country",
+        "Bonaire, Saint Eustatius and Saba "
+      ],
+      "offline": true,
+      "exit": 4,
+      "expect": {
+        "/status": "failed",
+        "/query/country": [
+          "Bonaire, Saint Eustatius and Saba "
+        ],
+        "/sources/0/reason": "offline"
+      },
+      "max_bytes": 5000,
+      "is_error": true
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--country",
+        "USA",
+        "--count-only"
+      ],
+      "offline": true,
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/query/country": [
+          "United States"
+        ],
+        "/sources/0/reason": "offline"
+      },
+      "max_bytes": 5000
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--country",
+        "us",
+        "--count-only"
+      ],
+      "offline": true,
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/query/country": [
+          "United States"
+        ],
+        "/sources/0/reason": "offline"
+      },
+      "max_bytes": 5000
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--country",
+        "UK",
+        "--count-only"
+      ],
+      "offline": true,
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/query/country": [
+          "United Kingdom"
+        ],
+        "/sources/0/reason": "offline"
+      },
+      "max_bytes": 5000
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--country",
+        "CZE",
+        "--count-only"
+      ],
+      "offline": true,
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/query/country": [
+          "Czechia"
+        ],
+        "/sources/0/reason": "offline"
+      },
+      "max_bytes": 5000
+    },
+    {
+      "mcp_call": {
+        "name": "trial",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "condition": [
+              "melanoma"
+            ],
+            "country": [
+              "USA",
+              "Great Britain"
+            ],
+            "count_only": true
+          }
+        }
+      },
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/query/country": [
+          "United States",
+          "United Kingdom"
+        ],
+        "/sources/0/reason": "offline"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--country",
+        "Korea",
+        "--count-only"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--country",
+        "/error/valid_values": [
+          "North Korea",
+          "South Korea"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--country",
+        "England",
+        "--count-only"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/option": "--country",
+        "/error/valid_values": [
+          "United Kingdom"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "trial",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "condition": [
+              "melanoma"
+            ],
+            "country": [
+              "Holland"
+            ],
+            "count_only": true
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/valid_values": [
+          "Netherlands"
+        ]
+      }
+    }
+  ],
+  "replay": "trial/country",
+  "config": {
+    "keys": {
+      "nci_api_key": "synthetic-nci-replay"
+    },
+    "mcp_tool_mode": "typed"
+  }
+}

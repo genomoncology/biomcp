@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "1a24812e49a2a7a75479516472d3ce976ef037e0c04c28c894a5402c8f7a888a"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796425657,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 128,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"therapies":{"totalCount":9,"pageInfo":{"hasNextPage":false,"endCursor":"OQ"},"nodes":[{"id":24708,"name":"Atezolizumab/Cobimetinib/Vemurafenib Regimen","link":"/therapies/24708","ncitId":"C186474","therapyAliases":["Atezolizumab Plus Vemurafenib-Cobimetinib Regimen","Atezolizumab-Cobimetinib-Vemurafenib","Atezolizumab/Cobimetinib/Vemurafenib","Atezolizumab/Vemurafenib/Cobimetinib Regimen","Cobimetinib, Vemurafenib, Atezolizumab","Cobimetinib/Vemurafenib Plus Atezolizumab Regimen","Zelboraf/Cotellic Plus Tecentriq"],"deprecated":false},{"id":2033,"name":"Carbon C 14 Vemurafenib","link":"/therapies/2033","ncitId":"C121958","therapyAliases":["14 C-labeled Vemurafenib"],"deprecated":false},{"id":4646,"name":"Cetuximab/Irinotecan/Vemurafenib Regimen","link":"/therapies/4646","ncitId":"C153480","therapyAliases":["Cetuximab-Irinotecan-Vemurafenib","Cetuximab-Irinotecan-Vemurafenib Regimen","Cetuximab/Irinotecan/Vemurafenib","Irinotecan + Cetuximab + Vemurafenib","Irinotecan + Cetuximab + Vemurafenib Regimen","Irinotecan, Vemurafenib, Cetuximab","Irinotecan/Cetuximab/Vemurafenib","Irinotecan/Cetuximab/Vemurafenib Regimen"],"deprecated":false},{"id":4741,"name":"Cobimetinib/Vemurafenib Regimen","link":"/therapies/4741","ncitId":"C154327","therapyAliases":["Cobimetinib And Vemurafenib","Cobimetinib/Vemurafenib","Cobimetinib/Vemurafenib Regimen","Vemurafenib + Cobimetinib","Vemurafenib Plus Cobimetinib","Vemurafenib-Cobimetinib","Vemurafenib-Cobimetinib Regimen","Vemurafenib/Cobimetinib Regimen"],"deprecated":false},{"id":4648,"name":"Irinotecan/Panitumumab/Vemurafenib Regimen","link":"/therapies/4648","ncitId":"C153482","therapyAliases":["Irinotecan + Panitumumab + Vemurafenib","Irinotecan + Panitumumab + Vemurafenib Regimen","Irinotecan + Panitumumab Regimen","Irinotecan-Panitumumab-Vemurafenib","Irinotecan-Panitumumab-Vemurafenib Regimen","Irinotecan/Panitumumab/Vemurafenib"],"deprecated":false},{"id":25846,"name":"Obinutuzumab/Vemurafenib Regimen","link":"/therapies/25846","ncitId":"C191698","therapyAliases":["Gazyva/Zelboraf","Obinutuzumab Plus Vemurafenib","Obinutuzumab-Vemurafenib","Obinutuzumab-Vemurafenib Regimen","Obinutuzumab/Vemurafenib","Vemurafenib/Obinutuzumab","Zelboraf/Gazyva"],"deprecated":false},{"id":24706,"name":"Rituximab/Vemurafenib Regimen","link":"/therapies/24706","ncitId":"C186442","therapyAliases":["Rituximab-Vemurafenib","Rituximab-Vemurafenib Regimen","Rituximab/Vemurafenib","Vemurafenib Plus Rituximab","Vemurafenib/Rituximab Regimen","Zelboraf/Rituxan"],"deprecated":false},{"id":4,"name":"Vemurafenib","link":"/therapies/4","ncitId":"C64768","therapyAliases":["1-propanesulfonamide, N-(3-((5-(4-chlorophenyl)-1h-pyrrolo(2,3-b)pyridin-3-yl)carbonyl)-2,4-difluorophenyl)-","BRAF (V600E) Kinase Inhibitor RO5185426","BRAF(V600E) Kinase Inhibitor RO5185426","PLX 4032","PLX-4032","PLX4032","RG 7204","RG-7204","RG7204","RO 5185426","RO-5185426","Zelboraf"],"deprecated":false},{"id":5852,"name":"Vemurafenib Regimen","link":"/therapies/5852","ncitId":"C160140","therapyAliases":["Vemurafenib Monotherapy","Zelboraf Regimen"],"deprecated":false}]}}}
+      }
+    }
+  ]
+}

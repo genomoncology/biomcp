@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA070868%22%20OR%20%22ANDA073178%22%20OR%20%22ANDA073229%22%20OR%20%22ANDA073484%22%20OR%20%22ANDA075379%22%20OR%20%22ANDA075782%22%20OR%20%22ANDA090517%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1796742708,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 130,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "error": {
+            "code": "NOT_FOUND",
+            "message": "No matches found!"
+          }
+        }
+      }
+    }
+  ]
+}

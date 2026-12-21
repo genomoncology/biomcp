@@ -1,0 +1,65 @@
+{
+  "verified": "tests/replies/drug/label-holder-choice/provenance.json records the live openFDA replies of 2026-11-17 (job j42296) and their body hashes; the base commit 5f1813739 read RemedyRepack's ELIQUIS copy 7be1f4c1 and A-S Medication's JANUVIA copy 194c3718 the same day. The Drugs@FDA reference-drug lookups the label rule adds were fetched live on 2026-12-08 for the URLs these label pages lead to (job j58507).",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "A label read chooses the label the application holder filed over repackagers' copies, which openFDA does not mark as the original packager's and which can lag the holder's text: ELIQUIS matches 9 labels and the reply reads Bristol-Myers Squibb's, not RemedyRepack's newer copy; JANUVIA matches 9 and the reply reads Merck's 2024 label, not A-S Medication's 2026 copies. The repackaged copies stay listed as alternatives.",
+  "replay": "drug/label-holder-choice",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "ELIQUIS",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/query/source": "openfda-label",
+        "/result/identity/id": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+        "/result/identity/name_resolution/basis": "brand",
+        "/result/identity/name_resolution/total": 9,
+        "/result/identity/name_resolution/reason": "chose ELIQUIS (e9481622-7cc6-418a-acb6-c5450daae9b0) of 9 labels: 9 carry the asked name as their own brand or generic name; 9 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; 1 of the 9 labels is from the original packager",
+        "/result/identity/name_resolution/alternatives": {
+          "count": 5
+        },
+        "/result/identity/name_resolution/alternatives/0/args": [
+          "get",
+          "drug",
+          "41a133ef-e461-48ad-8221-b735bdd0ec25",
+          "--source",
+          "openfda-label"
+        ]
+      },
+      "max_bytes": 5400
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "JANUVIA",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/query/source": "openfda-label",
+        "/result/identity/id": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+        "/result/identity/name_resolution/total": 9,
+        "/result/identity/name_resolution/reason": "chose JANUVIA (f85a48d0-0407-4c50-b0fa-7673a160bf01) of 9 labels: 9 carry the asked name as their own brand or generic name; 9 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; 1 of the 9 labels is from the original packager",
+        "/result/identity/name_resolution/alternatives/0/args": [
+          "get",
+          "drug",
+          "194c3718-5eb5-4cf5-85d0-2bb1ed8293b8",
+          "--source",
+          "openfda-label"
+        ]
+      },
+      "max_bytes": 4000
+    }
+  ]
+}

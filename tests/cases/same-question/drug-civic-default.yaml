@@ -1,0 +1,55 @@
+{
+  "feature": "drug-civic",
+  "story": "A CIViC drug get that names no section reads CIViC's one section, so vemurafenib and Zelboraf both open CIViC therapy 4 with its evidence, the same as asking for the civic section.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j55086). Before the fix, the sweep in pm job j54943 got failed with no reason for vemurafenib and absent for Zelboraf, while the civic section found therapy 4 for both.",
+  "replay": "same-question/drug-civic-default",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "vemurafenib",
+        "--source",
+        "civic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/input": "4",
+        "/result/identity/id": "4",
+        "/result/civic/data/evidence/page/total": 254
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Zelboraf",
+        "--source",
+        "civic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/input": "4",
+        "/result/identity/id": "4",
+        "/result/civic/data/evidence/page/total": 254
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "vemurafenib",
+        "civic",
+        "--source",
+        "civic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/input": "4",
+        "/result/identity/id": "4",
+        "/result/civic/data/evidence/page/total": 254
+      }
+    }
+  ]
+}

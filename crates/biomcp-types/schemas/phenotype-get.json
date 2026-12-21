@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "HpId": {
+      "description": "Exact Human Phenotype Ontology identifier with seven decimal digits.",
+      "pattern": "^HP:[0-9]{7}$",
+      "type": "string"
+    },
+    "PhenotypeSection": {
+      "description": "A named source term section.",
+      "enum": [
+        "synonyms",
+        "xrefs",
+        "hierarchy",
+        "diseases",
+        "genes",
+        "ancestors"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Native synonyms.",
+        " Native cross references.",
+        " Native direct parent and child links.",
+        " Direct disease links.",
+        " Direct human gene links.",
+        " Every ancestor term up to the ontology root, from OLS."
+      ]
+    },
+    "SharedPhenotypeSource": {
+      "description": "One independent term publisher.",
+      "enum": [
+        "hpo",
+        "monarch",
+        "ols"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Direct HPO term metadata.",
+        " Monarch term search and associations.",
+        " OLS ancestor lists for HP terms."
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.phenotype-get/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Read an exact HP term from HPO or Monarch, or page native source sections. A term lookup answers terminology; an association answers what its publisher asserts. Neither establishes a diagnosis.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/HpId",
+      "description": "Exact HP identifier.",
+      "x-positional": 0
+    },
+    "section": {
+      "$ref": "#/$defs/PhenotypeSection",
+      "description": "Absent means the source identity card; help get phenotype",
+      "x-positional": 1,
+      "x-section-rule": "Absent means the source identity card."
+    },
+    "section_limit": {
+      "description": "Default five text/link rows, one complete association row or 50 ancestors.",
+      "format": "uint32",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "section_offset": {
+      "default": 0,
+      "description": "Native section row offset.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "snapshot": {
+      "$ref": "#/$defs/Text",
+      "description": "Retained exact source reply for local text and link pages; unsupported for diseases, genes and ancestors."
+    },
+    "source": {
+      "$ref": "#/$defs/SharedPhenotypeSource",
+      "description": "HPO or Monarch for cards, synonyms and xrefs; Monarch only; help get phenotype\nHPO or Monarch for cards, synonyms and xrefs; Monarch only for hierarchy, diseases and genes; OLS only for ancestors. Defaults to HPO for cards, synonyms and xrefs, OLS for ancestors, otherwise Monarch."
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "PhenotypeGet",
+  "type": "object"
+}

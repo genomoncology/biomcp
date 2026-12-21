@@ -1,0 +1,169 @@
+{
+  "method": "GET",
+  "source": "europepmc",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/article/PMC/PMC6711238?format=json&resultType=core",
+  "exchanges": [
+    {
+      "fetched": 1796723037,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 1,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "version": "6.9",
+          "hitCount": 1,
+          "request": {
+            "id": "PMC6711238",
+            "source": "PMC",
+            "resultType": "CORE"
+          },
+          "result": {
+            "id": "PMC6711238",
+            "source": "PMC",
+            "pmcid": "PMC6711237",
+            "fullTextIdList": {
+              "fullTextId": [
+                "PMC6711237"
+              ]
+            },
+            "doi": "10.3201/eid2509.ac2509",
+            "title": "Synthetic core record carrying another PMC ID",
+            "authorIdList": {
+              "authorId": [
+                {
+                  "type": "ORCID",
+                  "value": "0000-0002-1026-1963"
+                }
+              ]
+            },
+            "dataLinksTagsList": {
+              "dataLinkstag": [
+                "altmetrics"
+              ]
+            },
+            "journalInfo": {
+              "issue": "9",
+              "volume": "25",
+              "journalIssueId": 2830124,
+              "dateOfPublication": "2019 Sep",
+              "monthOfPublication": 9,
+              "yearOfPublication": 2019,
+              "journal": {
+                "medlineAbbreviation": "Emerg Infect Dis",
+                "title": "Emerging infectious diseases",
+                "essn": "1080-6059",
+                "issn": "1080-6040",
+                "nlmid": "9508155",
+                "isoabbreviation": "Emerg Infect Dis"
+              },
+              "printPublicationDate": "2019-09-01"
+            },
+            "pubYear": "2019",
+            "pageInfo": "1786-1787",
+            "language": "eng",
+            "pubModel": "Undetermined",
+            "pubTypeList": {
+              "pubType": [
+                "Other"
+              ]
+            },
+            "keywordList": {
+              "keyword": [
+                "Fungi",
+                "Yeast",
+                "Mushrooms",
+                "Mycology",
+                "Public Health",
+                "Fungal Infections",
+                "Emerging Infectious Diseases",
+                "About The Cover",
+                "Art Science Connection",
+                "Art And Medicine",
+                "Molds",
+                "Author",
+                "Naturalist",
+                "Candida Auris",
+                "Mycologist",
+                "Helen Beatrix Potter",
+                "Beatrix Potter",
+                "Agaricus Augustus"
+              ]
+            },
+            "fullTextUrlList": {
+              "fullTextUrl": [
+                {
+                  "availability": "Open access",
+                  "availabilityCode": "OA",
+                  "documentStyle": "pdf",
+                  "site": "Unpaywall",
+                  "url": "https://wwwnc.cdc.gov/eid/article/25/9/pdfs/ac-2509.pdf"
+                },
+                {
+                  "availability": "Subscription required",
+                  "availabilityCode": "S",
+                  "documentStyle": "doi",
+                  "site": "DOI",
+                  "url": "https://doi.org/10.3201/eid2509.AC2509"
+                },
+                {
+                  "availability": "Free",
+                  "availabilityCode": "F",
+                  "documentStyle": "html",
+                  "site": "PubMedCentral",
+                  "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6711238/?tool=EBI"
+                },
+                {
+                  "availability": "Free",
+                  "availabilityCode": "F",
+                  "documentStyle": "pdf",
+                  "site": "PubMedCentral",
+                  "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6711238/pdf/?tool=EBI"
+                },
+                {
+                  "availability": "Free",
+                  "availabilityCode": "F",
+                  "documentStyle": "html",
+                  "site": "Europe_PMC",
+                  "url": "https://europepmc.org/articles/PMC6711238"
+                },
+                {
+                  "availability": "Free",
+                  "availabilityCode": "F",
+                  "documentStyle": "pdf",
+                  "site": "Europe_PMC",
+                  "url": "https://europepmc.org/articles/PMC6711238?pdf=render"
+                }
+              ]
+            },
+            "isOpenAccess": "Y",
+            "inEPMC": "Y",
+            "inPMC": "Y",
+            "citedByCount": 0,
+            "hasReferences": "Y",
+            "hasTextMinedTerms": "Y",
+            "hasDbCrossReferences": "N",
+            "hasPDF": "Y",
+            "hasBook": "N",
+            "hasSuppl": "N",
+            "hasLabsLinks": "Y",
+            "hasData": "N",
+            "license": "cc by",
+            "authMan": "N",
+            "epmcAuthMan": "N",
+            "nihAuthMan": "N",
+            "hasTMAccessionNumbers": "N",
+            "dateOfCreation": "2025-02-03",
+            "dateOfRevision": "2026-07-19",
+            "electronicPublicationDate": "2019-09-01",
+            "firstPublicationDate": "2019-09-01",
+            "firstIndexDate": "2019-09-05",
+            "fullTextReceivedDate": "2025-02-03",
+            "hasEvaluations": "N"
+          }
+        }
+      }
+    }
+  ]
+}

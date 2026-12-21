@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "name": "imatinib",
+  "listings": [
+    {
+      "list": "complementary",
+      "section": "8.2.2. Targeted therapies",
+      "indication": "Chronic myeloid leukaemia, not elsewhere classified",
+      "added": "2015-04-24"
+    },
+    {
+      "list": "complementary",
+      "section": "8.2.2. Targeted therapies",
+      "indication": "Gastrointestinal stromal tumour of unspecified gastrointestinal sites",
+      "added": "2015-04-24"
+    },
+    {
+      "list": "complementary",
+      "section": "8.2.2. Targeted therapies",
+      "indication": "B lymphoblastic leukaemia or lymphoma with t(9:22) (q34;q11.2); BCR-ABL1",
+      "added": "2021-07-02"
+    }
+  ]
+}

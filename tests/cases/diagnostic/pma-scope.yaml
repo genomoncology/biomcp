@@ -1,0 +1,31 @@
+feature: diagnostic-pma
+story: FDA PMA explains its P-number scope on HDE gets and pages past HDE rows in native searches.
+live_check: Local scope refusal and a synthetic mixed search page.
+replay: diagnostic/pma-scope
+steps:
+  - run: [get, diagnostic, H140006, --source, fda-pma]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/source: fda-pma
+      /sources/0/state: skipped
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/0/message: "FDA premarket approval covers P-number applications and their supplements. BioMCP has no route for FDA humanitarian device exemptions."
+      "": {omits: [next, result]}
+  - run: [get, diagnostic, H140006, summary, --source, fda-pma]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/reason: out-of-scope
+      "": {omits: [next, result]}
+  - run: [search, diagnostic, --source, fda-pma, --manufacturer, Example, --limit, '2']
+    expect:
+      /status: partial
+      /page/returned: 1
+      /page/total: 3
+      /result/items/*/header/pma_number: [P000001]
+      /incomplete/0/reason: out-of-scope
+      /sources/0/notices/*/message: {includes: "The native total includes humanitarian device exemptions. This page excluded 1."}
+      /next/0/args: {includes: P000001}
+      /next/1/kind: page
+      /next/1/args: {includes_all_of: [--offset, '2']}

@@ -1,0 +1,61 @@
+{
+  "verified": "tests/replies/article/supplements/README.md identifies the actual CC BY supplement capture and unchanged source workbook; the nightly run executes the public workbook and row requests.",
+  "live_check": "public",
+  "feature": "article-supplements",
+  "story": "workbook",
+  "replay": "article/supplements/live",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "supplement",
+        "28944238",
+        "MGG3-5-553-s002.xlsx"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/content/data/license": "cc_by",
+        "/result/content/data/sheets": [
+          {
+            "name": "ST1",
+            "rows": 95
+          },
+          {
+            "name": "ST2",
+            "rows": 664
+          },
+          {
+            "name": "ST3",
+            "rows": 20
+          },
+          {
+            "name": "ST4",
+            "rows": 41
+          }
+        ]
+      },
+      "max_bytes": 1500
+    },
+    {
+      "run": [
+        "article",
+        "supplement",
+        "28944238",
+        "MGG3-5-553-s002.xlsx",
+        "--sheet",
+        "ST2",
+        "--rows",
+        "84-86"
+      ],
+      "expect": {
+        "/result/content/data/rows": {
+          "count": 3
+        },
+        "/result/content/data/rows/1/row": 85,
+        "/result/content/data/rows/1/cells": {
+          "includes": "AXIN2"
+        }
+      }
+    }
+  ]
+}

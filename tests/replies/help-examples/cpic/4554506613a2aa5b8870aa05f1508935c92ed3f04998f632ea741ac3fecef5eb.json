@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/diplotype?select=%2A&genesymbol=eq.DPYD&diplotype=eq.c.1905%2B1G%3EA%20%28%2A2A%29%2FReference&limit=5&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1796714645,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "0-0/1",
+      "delay_ms": 372,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"genesymbol":"DPYD","diplotype":"c.1905+1G>A (*2A)/Reference","function1":"Normal function","function2":"No function","activityvalue1":"1.0","activityvalue2":"0.0","totalactivityscore":"1.0","description":"An individual carrying one normal function allele and one no function allele","diplotypekey":{"DPYD": {"Reference": 1, "c.1905+1G>A (*2A)": 1}},"generesult":"Intermediate Metabolizer","ehrpriority":"Abnormal/Priority/High Risk","consultationtext":"This result signifies that the patient has either one copy of a normal function allele and one copy of a no function allele of the DPYD gene OR two copies of decreased function alleles of the DPYD gene. Based on the genotype result this patient is predicted to be a DPYD Intermediate Metabolizer with a DPYD activity score of 1. This patient may be at risk for adverse drug reactions to medications that are metabolized by DPD (i.e. 5-fluorouracil, capecitabine, and tegafur) and a dose adjustment may be indicated. Please consult a clinical pharmacist for more information about how DPD metabolic status influences drug selection and dosing.","lookupkey":{"DPYD" : "1.0"}}]
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+feature: adverse-event-search
+story: An over-cap FAERS suspect search names the newest receipt-date window whose candidates all fit, measured from the candidates, and that window's search completes.
+live_check: Recorded vemurafenib and pembrolizumab suspect-role searches and their window searches.
+replay: adverse-event/faers-suspect-window
+verified: BioMCP recorded these requests on 2026-12-11. Vemurafenib's newest 100 candidates reach back to 2026-03-05, so every day from 2026-03-09 is whole (99 candidates). Pembrolizumab had 68 candidates on 2026-09-30 and 53 the day before, so no window wider than that day fits.
+steps:
+  - run: [search, adverse-event, vemurafenib, --drug-role, suspect]
+    expect:
+      /status: partial
+      /sources/0/source: faers
+      /sources/0/count: 12042
+      /sources/0/notices/*/message: {includes: "The newest window that fits the candidate cap is receipt dates 2026-03-09 to 2026-09-30, with 99 candidate reports."}
+      /next/0/kind: configure
+      /next/0/args: {includes_all_of: [vemurafenib, --drug-role, suspect, --received-from, "2026-03-09", --received-to, "2026-09-30"]}
+      "": {omits: [result, page]}
+  - follow: configure
+    expect:
+      /status: complete
+      /query/received_from: "2026-03-09"
+      /query/received_to: "2026-09-30"
+      /page/total: 94
+  - run: [search, adverse-event, pembrolizumab, --drug-role, suspect]
+    expect:
+      /status: partial
+      /sources/0/source: faers
+      /sources/0/count: 108984
+      /sources/0/notices/*/message: {includes: "The newest window that fits the candidate cap is the receipt day 2026-09-30, with 68 candidate reports."}
+      /next/0/kind: configure
+      "": {omits: [result, page]}
+  - follow: configure
+    expect:
+      /status: complete
+      /query/received_from: "2026-09-30"
+      /query/received_to: "2026-09-30"
+      /page/total: 63

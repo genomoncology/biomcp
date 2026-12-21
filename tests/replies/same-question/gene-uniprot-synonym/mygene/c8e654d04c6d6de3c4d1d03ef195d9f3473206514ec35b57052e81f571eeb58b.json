@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "bc3f0909bc88e64853d845516040f28441932e53a9b4ff78d39e671d94d473ff"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796736807,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 266,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"1956","HGNC":"3236","_id":"1956","_version":1,"entrezgene":"1956","genomic_pos":{"chr":"7","end":55211628,"ensemblgene":"ENSG00000146648","start":55018820,"strand":1},"genomic_pos_hg19":{"chr":"7","end":55324313,"start":55086714,"strand":1},"summary":"The protein encoded by this gene is a transmembrane glycoprotein that is a member of the protein kinase superfamily. This protein is a receptor for members of the epidermal growth factor family. EGFR is a cell surface protein that binds to epidermal growth factor, thus inducing receptor dimerization and tyrosine autophosphorylation leading to cell proliferation. Mutations in this gene are associated with lung cancer. EGFR is a component of the cytokine storm which contributes to a severe form of Coronavirus Disease 2019 (COVID-19) resulting from infection with severe acute respiratory syndrome coronavirus-2 (SARS-CoV-2). [provided by RefSeq, Jul 2020]."}]
+      }
+    }
+  ]
+}

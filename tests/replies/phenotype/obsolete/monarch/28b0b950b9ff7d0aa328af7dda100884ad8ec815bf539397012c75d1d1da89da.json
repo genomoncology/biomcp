@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "monarch",
+  "url": "https://api-v3.monarchinitiative.org/v3/api/entity/HP%3A0000057",
+  "exchanges": [
+    {
+      "fetched": 1796067887,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 82,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"id":"HP:0000057","category":"biolink:PhenotypicFeature","name":"obsolete Clitoromegaly","description":null,"xref":null,"synonym":null,"exact_synonym":null,"broad_synonym":null,"narrow_synonym":null,"related_synonym":null,"deprecated":true,"in_taxon":null,"in_taxon_label":null,"iri":null,"same_as":null,"subsets":null,"file_source":"phenio_nodes","provided_by":"phenio_nodes","full_name":null,"symbol":null,"has_gene":null,"type":null,"has_attribute":null,"has_biological_sex":null,"synonyms":null,"namespace":"HP","has_phenotype":null,"has_phenotype_label":null,"has_phenotype_count":0,"has_phenotype_closure":null,"has_phenotype_closure_label":null,"has_descendant":null,"has_descendant_label":null,"has_descendant_count":1,"uri":"http://purl.obolibrary.org/obo/HP_0000057","inheritance":null,"causal_gene":null,"causes_disease":null,"node_relationships":null,"mappings":[],"external_links":[],"provided_by_link":{"id":"phenio","url":"https://monarch-app.monarchinitiative.org/Sources/phenio/"},"association_counts":[],"cross_species_term_clique":null,"node_hierarchy":{"super_classes":[],"sub_classes":[]}}
+      }
+    }
+  ]
+}

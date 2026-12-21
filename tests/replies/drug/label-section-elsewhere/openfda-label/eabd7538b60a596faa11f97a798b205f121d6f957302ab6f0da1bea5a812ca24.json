@@ -1,0 +1,1814 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796699600,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 537,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-07",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 26
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL ANHYDROUS LACTOSE DOCUSATE SODIUM MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE SODIUM BENZOATE SODIUM STARCH GLYCOLATE TYPE A POTATO DAN;5642;2;5"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "5bc9f21d-c959-89ee-e063-6294a90a0a62",
+              "id": "5f8f2af6-3882-bbb0-e063-6294a90a7b58",
+              "effective_time": "20261105",
+              "version": "2",
+              "openfda": {
+                "application_number": [
+                  "ANDA071344"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68071-5324"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "5f8f2af6-3882-bbb0-e063-6294a90a7b58"
+                ],
+                "spl_set_id": [
+                  "5bc9f21d-c959-89ee-e063-6294a90a0a62"
+                ],
+                "package_ndc": [
+                  "68071-5324-3",
+                  "68071-5324-9"
+                ],
+                "original_packager_product_ndc": [
+                  "0591-5642"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE par;256;MINOXIDIL;2;1;2 Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE par;257;MINOXIDIL;10"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "0b4fc036-9497-442b-b629-c4b386932789",
+              "id": "59e01b3f-17d8-badc-e063-6294a90a3245",
+              "effective_time": "20260825",
+              "version": "12",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826",
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "American Health Packaging"
+                ],
+                "product_ndc": [
+                  "68084-204",
+                  "68084-205"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986",
+                  "197987"
+                ],
+                "spl_id": [
+                  "59e01b3f-17d8-badc-e063-6294a90a3245"
+                ],
+                "spl_set_id": [
+                  "0b4fc036-9497-442b-b629-c4b386932789"
+                ],
+                "package_ndc": [
+                  "68084-204-11",
+                  "68084-204-01",
+                  "68084-205-11",
+                  "68084-205-01"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256",
+                  "49884-257"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par256;Minoxidil;2;5 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "75b2832c-0a6c-4125-9514-19a6d8dbf6cf",
+              "id": "a31276c5-3bc1-47ed-9a2f-6d1b5dba2416",
+              "effective_time": "20260820",
+              "version": "106",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-9433"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "a31276c5-3bc1-47ed-9a2f-6d1b5dba2416"
+                ],
+                "spl_set_id": [
+                  "75b2832c-0a6c-4125-9514-19a6d8dbf6cf"
+                ],
+                "package_ndc": [
+                  "63629-9433-1",
+                  "63629-9433-2",
+                  "63629-9433-3",
+                  "63629-9433-4"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL ANHYDROUS LACTOSE DOCUSATE SODIUM MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE SODIUM BENZOATE SODIUM STARCH GLYCOLATE TYPE A POTATO DAN;5642;2;5 Structural formula of minoxidil Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "8ccd07ab-07ed-4b42-b182-3d22b98abca7",
+              "id": "bdaf2f64-637e-462b-ab1f-1025cd5b9225",
+              "effective_time": "20260820",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA071344"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-3174"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "bdaf2f64-637e-462b-ab1f-1025cd5b9225"
+                ],
+                "spl_set_id": [
+                  "8ccd07ab-07ed-4b42-b182-3d22b98abca7"
+                ],
+                "package_ndc": [
+                  "71335-3174-1",
+                  "71335-3174-2",
+                  "71335-3174-3",
+                  "71335-3174-4"
+                ],
+                "original_packager_product_ndc": [
+                  "0591-5642"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL minoxidil MINOXIDIL MINOXIDIL 2;5;MP;84"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "5fea137a-bc88-4b24-85db-538c90ad1870",
+              "id": "56d2a0be-54a8-4c84-e063-6394a90a4da7",
+              "effective_time": "20260717",
+              "version": "12",
+              "openfda": {
+                "application_number": [
+                  "ANDA072709"
+                ],
+                "brand_name": [
+                  "MINOXIDIL"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "PD-Rx Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "72789-278"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "56d2a0be-54a8-4c84-e063-6394a90a4da7"
+                ],
+                "spl_set_id": [
+                  "5fea137a-bc88-4b24-85db-538c90ad1870"
+                ],
+                "package_ndc": [
+                  "72789-278-01"
+                ],
+                "original_packager_product_ndc": [
+                  "53489-386"
+                ],
+                "upc": [
+                  "0372789278018"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL minoxidil MINOXIDIL MINOXIDIL 10;MP;89"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "f0dae476-8d0b-4d0c-a505-ad51bf27a1c8",
+              "id": "56d2b6b3-9149-7192-e063-6394a90a72d3",
+              "effective_time": "20260717",
+              "version": "11",
+              "openfda": {
+                "application_number": [
+                  "ANDA072709"
+                ],
+                "brand_name": [
+                  "MINOXIDIL"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "PD-Rx Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "72789-279"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986"
+                ],
+                "spl_id": [
+                  "56d2b6b3-9149-7192-e063-6394a90a72d3"
+                ],
+                "spl_set_id": [
+                  "f0dae476-8d0b-4d0c-a505-ad51bf27a1c8"
+                ],
+                "package_ndc": [
+                  "72789-279-01"
+                ],
+                "original_packager_product_ndc": [
+                  "53489-387"
+                ],
+                "upc": [
+                  "0372789279015"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE MINOXIDIL MINOXIDIL Par257;Minoxidil10"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "665cba3d-5f26-468a-a047-188a413fbede",
+              "id": "5ea31ab8-1be6-4835-a446-f0d9e669fb8f",
+              "effective_time": "20260716",
+              "version": "102",
+              "openfda": {
+                "application_number": [
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-1490"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986"
+                ],
+                "spl_id": [
+                  "5ea31ab8-1be6-4835-a446-f0d9e669fb8f"
+                ],
+                "spl_set_id": [
+                  "665cba3d-5f26-468a-a047-188a413fbede"
+                ],
+                "package_ndc": [
+                  "72162-1490-5"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-257"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par257;Minoxidil10 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "b138c404-028c-4a73-a127-c96f2072e1f8",
+              "id": "0df93965-db5b-4c9e-99ac-2b45cb79edff",
+              "effective_time": "20260714",
+              "version": "103",
+              "openfda": {
+                "application_number": [
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-9299"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986"
+                ],
+                "spl_id": [
+                  "0df93965-db5b-4c9e-99ac-2b45cb79edff"
+                ],
+                "spl_set_id": [
+                  "b138c404-028c-4a73-a127-c96f2072e1f8"
+                ],
+                "package_ndc": [
+                  "63629-9299-1"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-257"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par256;Minoxidil;2;5"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "cdfd3330-4836-4655-80a2-441380529a67",
+              "id": "c63e26b2-6d7c-49b8-a548-22d9bd490c94",
+              "effective_time": "20260714",
+              "version": "5",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Preferred Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "68788-8273"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "c63e26b2-6d7c-49b8-a548-22d9bd490c94"
+                ],
+                "spl_set_id": [
+                  "cdfd3330-4836-4655-80a2-441380529a67"
+                ],
+                "package_ndc": [
+                  "68788-8273-3"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par257;Minoxidil10 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "e39469e6-d4f6-450f-872c-6f538e67c71a",
+              "id": "9821ce87-a238-4fe8-a477-4cf0f2cfbe1c",
+              "effective_time": "20260714",
+              "version": "102",
+              "openfda": {
+                "application_number": [
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-9620"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986"
+                ],
+                "spl_id": [
+                  "9821ce87-a238-4fe8-a477-4cf0f2cfbe1c"
+                ],
+                "spl_set_id": [
+                  "e39469e6-d4f6-450f-872c-6f538e67c71a"
+                ],
+                "package_ndc": [
+                  "63629-9620-1",
+                  "63629-9620-2"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-257"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par257;Minoxidil10 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "934508f8-9252-4d48-ae91-0ce96454dc7b",
+              "id": "fd828701-01fb-43c4-af0a-2273144195f4",
+              "effective_time": "20260713",
+              "version": "104",
+              "openfda": {
+                "application_number": [
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-2231"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986"
+                ],
+                "spl_id": [
+                  "fd828701-01fb-43c4-af0a-2273144195f4"
+                ],
+                "spl_set_id": [
+                  "934508f8-9252-4d48-ae91-0ce96454dc7b"
+                ],
+                "package_ndc": [
+                  "63629-2231-1"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-257"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par257;Minoxidil10 Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par256;Minoxidil;2;5"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "1d134237-3e94-258e-e063-6294a90af556",
+              "id": "55f96a38-ea4b-9c5b-e063-6394a90a8356",
+              "effective_time": "20260706",
+              "version": "3",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826",
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Golden State Medical Supply, Inc."
+                ],
+                "product_ndc": [
+                  "51407-901",
+                  "51407-902"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986",
+                  "197987"
+                ],
+                "spl_id": [
+                  "55f96a38-ea4b-9c5b-e063-6394a90a8356"
+                ],
+                "spl_set_id": [
+                  "1d134237-3e94-258e-e063-6294a90af556"
+                ],
+                "package_ndc": [
+                  "51407-902-01",
+                  "51407-901-01"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-257",
+                  "49884-256"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par257;Minoxidil10 Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par256;Minoxidil;2;5"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "8f3800f0-b6da-4dfe-8c32-39bb5eb0262a",
+              "id": "fa5b8657-84d5-4cf6-bde1-f1044f51eb77",
+              "effective_time": "20260611",
+              "version": "11",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826",
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Par Health USA, LLC"
+                ],
+                "product_ndc": [
+                  "49884-256",
+                  "49884-257"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986",
+                  "197987"
+                ],
+                "spl_id": [
+                  "fa5b8657-84d5-4cf6-bde1-f1044f51eb77"
+                ],
+                "spl_set_id": [
+                  "8f3800f0-b6da-4dfe-8c32-39bb5eb0262a"
+                ],
+                "package_ndc": [
+                  "49884-257-01",
+                  "49884-257-05",
+                  "49884-256-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0349884256012",
+                  "0349884257057"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL ANHYDROUS LACTOSE DOCUSATE SODIUM MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE SODIUM BENZOATE SODIUM STARCH GLYCOLATE TYPE A POTATO DAN;5643;10 Structural formula of minoxidil Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "f76f6a05-11f8-48a6-98a3-b1407c228089",
+              "id": "84430a53-9161-415a-bc10-94e2b6df1d62",
+              "effective_time": "20260413",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA071345"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-3120"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986"
+                ],
+                "spl_id": [
+                  "84430a53-9161-415a-bc10-94e2b6df1d62"
+                ],
+                "spl_set_id": [
+                  "f76f6a05-11f8-48a6-98a3-b1407c228089"
+                ],
+                "package_ndc": [
+                  "71335-3120-1",
+                  "71335-3120-2"
+                ],
+                "original_packager_product_ndc": [
+                  "0591-5643"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL minoxidil MINOXIDIL MINOXIDIL 2;5;MP;84 MINOXIDIL minoxidil MINOXIDIL MINOXIDIL 10;MP;89"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "0354a7f5-5917-44dc-9963-411104008cb5",
+              "id": "4a668fcd-612e-6944-e063-6394a90a9e2f",
+              "effective_time": "20260209",
+              "version": "5",
+              "openfda": {
+                "application_number": [
+                  "ANDA072709"
+                ],
+                "brand_name": [
+                  "MINOXIDIL"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "53489-386",
+                  "53489-387"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986",
+                  "197987"
+                ],
+                "spl_id": [
+                  "4a668fcd-612e-6944-e063-6394a90a9e2f"
+                ],
+                "spl_set_id": [
+                  "0354a7f5-5917-44dc-9963-411104008cb5"
+                ],
+                "package_ndc": [
+                  "53489-386-01",
+                  "53489-386-03",
+                  "53489-386-05",
+                  "53489-386-10",
+                  "53489-387-01",
+                  "53489-387-03",
+                  "53489-387-05",
+                  "53489-387-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL minoxidil ANHYDROUS LACTOSE SILICON DIOXIDE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE SODIUM STARCH GLYCOLATE TYPE A POTATO MINOXIDIL MINOXIDIL 2;5;MP;84 MINOXIDIL minoxidil ANHYDROUS LACTOSE SILICON DIOXIDE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE SODIUM STARCH GLYCOLATE TYPE A POTATO MINOXIDIL MINOXIDIL 10;MP;89"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "02d7399f-94cc-f718-f214-587301edd138",
+              "id": "48e97f58-ac9b-0967-e063-6294a90a26a5",
+              "effective_time": "20260121",
+              "version": "13",
+              "openfda": {
+                "application_number": [
+                  "ANDA072708"
+                ],
+                "brand_name": [
+                  "MINOXIDIL"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "AvKARE"
+                ],
+                "product_ndc": [
+                  "42291-618",
+                  "42291-619"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986",
+                  "197987"
+                ],
+                "spl_id": [
+                  "48e97f58-ac9b-0967-e063-6294a90a26a5"
+                ],
+                "spl_set_id": [
+                  "02d7399f-94cc-f718-f214-587301edd138"
+                ],
+                "package_ndc": [
+                  "42291-618-90",
+                  "42291-618-01",
+                  "42291-619-90",
+                  "42291-619-01"
+                ],
+                "original_packager_product_ndc": [
+                  "53489-386",
+                  "53489-387"
+                ],
+                "upc": [
+                  "0342291618015",
+                  "0342291619012"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE MINOXIDIL MINOXIDIL Par256;Minoxidil;2;5"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "2e5a2976-06fb-43f9-e063-6294a90a3bf5",
+              "id": "48862260-1894-0602-e063-6294a90a1eff",
+              "effective_time": "20260116",
+              "version": "2",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68071-3794"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "48862260-1894-0602-e063-6294a90a1eff"
+                ],
+                "spl_set_id": [
+                  "2e5a2976-06fb-43f9-e063-6294a90a3bf5"
+                ],
+                "package_ndc": [
+                  "68071-3794-3"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256"
+                ],
+                "upc": [
+                  "0368071379433"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICA ZEA MAYS (CORN) STARCH ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par256;Minoxidil;2;5"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "6c85c69e-b5af-4e98-aacf-f65ad15d00d7",
+              "id": "fab080f5-4064-4a72-8a22-851ce76813f8",
+              "effective_time": "20251110",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7758"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "fab080f5-4064-4a72-8a22-851ce76813f8"
+                ],
+                "spl_set_id": [
+                  "6c85c69e-b5af-4e98-aacf-f65ad15d00d7"
+                ],
+                "package_ndc": [
+                  "50090-7758-0"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICA ZEA MAYS (CORN) STARCH ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par257;Minoxidil10"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "f00f3370-0313-4ce0-be7d-80db4477d9ae",
+              "id": "9912a946-471e-4e0c-addf-373f401da0c9",
+              "effective_time": "20251110",
+              "version": "2",
+              "openfda": {
+                "application_number": [
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7760"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986"
+                ],
+                "spl_id": [
+                  "9912a946-471e-4e0c-addf-373f401da0c9"
+                ],
+                "spl_set_id": [
+                  "f00f3370-0313-4ce0-be7d-80db4477d9ae"
+                ],
+                "package_ndc": [
+                  "50090-7760-2"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-257"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par256;Minoxidil;2;5"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "a0066eac-cb58-49ef-a480-105cb1043c2b",
+              "id": "a0066eac-cb58-49ef-a480-105cb1043c2b",
+              "effective_time": "20250901",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Proficient Rx LP"
+                ],
+                "product_ndc": [
+                  "82804-240"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "a0066eac-cb58-49ef-a480-105cb1043c2b"
+                ],
+                "spl_set_id": [
+                  "a0066eac-cb58-49ef-a480-105cb1043c2b"
+                ],
+                "package_ndc": [
+                  "82804-240-30"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256"
+                ],
+                "upc": [
+                  "0382804240302"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par256;Minoxidil;2;5 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "b18e42ee-e5fa-441f-a6b6-1eb17836d668",
+              "id": "1f64d188-d249-48d1-b99d-2d3ba19c238e",
+              "effective_time": "20241029",
+              "version": "105",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-2232"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "1f64d188-d249-48d1-b99d-2d3ba19c238e"
+                ],
+                "spl_set_id": [
+                  "b18e42ee-e5fa-441f-a6b6-1eb17836d668"
+                ],
+                "package_ndc": [
+                  "63629-2232-1"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par257;Minoxidil10 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "6277d0dc-ac63-4393-a8ef-5350d9808876",
+              "id": "b1a22c7f-8c77-4635-9b8b-da9d9b8ca168",
+              "effective_time": "20240819",
+              "version": "103",
+              "openfda": {
+                "application_number": [
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-2230"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986"
+                ],
+                "spl_id": [
+                  "b1a22c7f-8c77-4635-9b8b-da9d9b8ca168"
+                ],
+                "spl_set_id": [
+                  "6277d0dc-ac63-4393-a8ef-5350d9808876"
+                ],
+                "package_ndc": [
+                  "63629-2230-1"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-257"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par256;Minoxidil;2;5 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "7aa8d272-0e44-43df-9263-9d84b2aa8946",
+              "id": "67f62f45-957f-4b99-94a6-0ee98e097229",
+              "effective_time": "20240322",
+              "version": "102",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-1489"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "67f62f45-957f-4b99-94a6-0ee98e097229"
+                ],
+                "spl_set_id": [
+                  "7aa8d272-0e44-43df-9263-9d84b2aa8946"
+                ],
+                "package_ndc": [
+                  "72162-1489-1"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL minoxidil MINOXIDIL MINOXIDIL 10;MP;89 structure Figure 6 Figure 7 Figure 8 R:\\Regulatory\\spl\\Jennifer\\Minoxidil\\Pictures\\minoxidil-09.jpg Figure 10 Figure 11 Figure 12 Figure 13 Figure 14 Figure 15"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "40da3ec5-39db-42f1-b0d6-39d852130307",
+              "id": "236dceaa-cec4-48ef-91b5-3371e3d92d87",
+              "effective_time": "20240109",
+              "version": "5",
+              "openfda": {
+                "application_number": [
+                  "ANDA072709"
+                ],
+                "brand_name": [
+                  "MINOXIDIL"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-1086"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986"
+                ],
+                "spl_id": [
+                  "236dceaa-cec4-48ef-91b5-3371e3d92d87"
+                ],
+                "spl_set_id": [
+                  "40da3ec5-39db-42f1-b0d6-39d852130307"
+                ],
+                "package_ndc": [
+                  "63629-1086-1"
+                ],
+                "original_packager_product_ndc": [
+                  "53489-387"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL ANHYDROUS LACTOSE DOCUSATE SODIUM MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE SODIUM BENZOATE SODIUM STARCH GLYCOLATE TYPE A POTATO DAN;5642;2;5"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of whom had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "637718aa-a453-4acd-a992-590d637b63a3",
+              "id": "637718aa-a453-4acd-a992-590d637b63a3",
+              "effective_time": "20230201",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA071344"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Proficient Rx LP"
+                ],
+                "product_ndc": [
+                  "71205-757"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "637718aa-a453-4acd-a992-590d637b63a3"
+                ],
+                "spl_set_id": [
+                  "637718aa-a453-4acd-a992-590d637b63a3"
+                ],
+                "package_ndc": [
+                  "71205-757-30",
+                  "71205-757-60",
+                  "71205-757-90"
+                ],
+                "original_packager_product_ndc": [
+                  "0591-5642"
+                ],
+                "upc": [
+                  "0371205757304"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "MINOXIDIL minoxidil minoxidil minoxidil Anhydrous Lactose Silicon Dioxide Magnesium Stearate Cellulose, Microcrystalline Sodium Starch Glycolate Type A Potato 2;5;MP;84"
+              ],
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ],
+              "set_id": "0dada91c-fa1c-4da4-ac0d-e68b017c8604",
+              "id": "adc9595c-1b82-45f5-a679-ecf843d8baf2",
+              "effective_time": "20170906",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA072708"
+                ],
+                "brand_name": [
+                  "MINOXIDIL"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Aphena Pharma Solutions - Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "43353-342"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "adc9595c-1b82-45f5-a679-ecf843d8baf2"
+                ],
+                "spl_set_id": [
+                  "0dada91c-fa1c-4da4-ac0d-e68b017c8604"
+                ],
+                "package_ndc": [
+                  "43353-342-09"
+                ],
+                "original_packager_product_ndc": [
+                  "42291-618"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/alleles?ClinVar.variationId=17662&fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1796780718,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 196,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{
+  "@id": "http://reg.genome.network/allele/CA003783",
+  "communityStandardTitle": [
+    "NM_007294.4(BRCA1):c.68_69del (p.Glu23ValfsTer17)"
+  ],
+  "externalRecords": {
+    "ClinVarVariations": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/clinvar/variation/17662",
+        "RCV": [
+          "RCV000019230",
+          "RCV000019231",
+          "RCV000056295",
+          "RCV000034761",
+          "RCV000131394",
+          "RCV000213650",
+          "RCV000735481",
+          "RCV000785197",
+          "RCV001353942",
+          "RCV001836711",
+          "RCV002496414",
+          "RCV003128128",
+          "RCV003225925",
+          "RCV004554604"
+        ],
+        "variationId": 17662
+      }
+    ],
+    "dbSNP": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/snp/80357914",
+        "rs": 80357914
+      }
+    ]
+  },
+  "genomicAlleles": [
+    {
+      "chromosome": "17",
+      "coordinates": [
+        {
+          "allele": "",
+          "end": 43124031,
+          "referenceAllele": "CT",
+          "start": 43124029
+        }
+      ],
+      "hgvs": [
+        "NC_000017.11:g.43124030_43124031del",
+        "CM000679.2:g.43124030_43124031del"
+      ],
+      "referenceGenome": "GRCh38",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000065"
+    },
+    {
+      "chromosome": "17",
+      "coordinates": [
+        {
+          "allele": "",
+          "end": 41276048,
+          "referenceAllele": "CT",
+          "start": 41276046
+        }
+      ],
+      "hgvs": [
+        "NC_000017.10:g.41276047_41276048del",
+        "CM000679.1:g.41276047_41276048del"
+      ],
+      "referenceGenome": "GRCh37",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000041"
+    },
+    {
+      "chromosome": "17",
+      "coordinates": [
+        {
+          "allele": "",
+          "end": 38529574,
+          "referenceAllele": "CT",
+          "start": 38529572
+        }
+      ],
+      "hgvs": [
+        "NC_000017.9:g.38529573_38529574del"
+      ],
+      "referenceGenome": "NCBI36",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000017"
+    },
+    {
+      "coordinates": [
+        {
+          "allele": "",
+          "end": 93956,
+          "referenceAllele": "AG",
+          "start": 93954
+        }
+      ],
+      "hgvs": [
+        "NG_005905.2:g.93955_93956del",
+        "LRG_292:g.93955_93956del"
+      ],
+      "referenceSequence": "http://reg.genome.network/refseq/RS000438"
+    }
+  ],
+  "transcriptAlleles": [
+    {
+      "MANE": {
+        "maneVersion": "1.3",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000357654.9:c.68_69del"
+          },
+          "RefSeq": {
+            "hgvs": "NM_007294.4:c.68_69del"
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000350283.3:p.Glu23ValfsTer17"
+          },
+          "RefSeq": {
+            "hgvs": "NP_009225.1:p.Glu23ValfsTer17"
+          }
+        }
+      }
+    },
+    {
+      "MANE": {
+        "maneVersion": "1.3",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000357654.9:c.68_69del"
+          },
+          "RefSeq": {
+            "hgvs": "NM_007294.4:c.68_69del"
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000350283.3:p.Glu23ValfsTer17"
+          },
+          "RefSeq": {
+            "hgvs": "NP_009225.1:p.Glu23ValfsTer17"
+          }
+        }
+      }
+    }
+  ]
+}
+]
+      }
+    }
+  ]
+}

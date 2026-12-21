@@ -1,0 +1,18 @@
+{
+  "status": "partial",
+  "tldr": {
+    "state": "unavailable",
+    "text": null
+  },
+  "indexing": {
+    "state": "data",
+    "keywords": [
+      "AKT1",
+      "E17K",
+      "cancer",
+      "mutation",
+      "prognisis"
+    ],
+    "mesh": []
+  }
+}

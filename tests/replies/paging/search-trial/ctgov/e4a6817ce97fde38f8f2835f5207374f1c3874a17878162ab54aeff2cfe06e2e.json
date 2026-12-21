@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&pageSize=1&query.cond=%28melanoma%29&query.intr=%28%28%22IMCgp%20100%22%20OR%20%22IMCgp100%22%20OR%20%22ImmTAC%20IMCgpgp%20100%22%20OR%20%22kimmtrak%22%20OR%20%22tebentafusp%22%20OR%20%22Tebentafusp-tebn%22%29%29",
+  "exchanges": [
+    {
+      "fetched": 1796743690,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 53,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":20,"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT01211262","briefTitle":"Study to Assess the Tolerability of a Bispecific Targeted Biologic IMCgp100 in Malignant Melanoma","officialTitle":"A Phase 1, Open Label, Dose Finding Study to Assess the Safety and Tolerability of IMCgp100, a Monoclonal T Cell Receptor Anti-CD3 scFv Fusion Protein in Patients With Advanced Malignant Melanoma"},"statusModule":{"overallStatus":"COMPLETED","startDateStruct":{"date":"2010-09-28","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2016-02-16","type":"ACTUAL"},"lastUpdatePostDateStruct":{"date":"2020-07-08"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Immunocore Ltd"}},"conditionsModule":{"conditions":["Malignant Melanoma"]},"designModule":{"phases":["PHASE1"]},"armsInterventionsModule":{"interventions":[{"name":"IMCgp100"}]}},"hasResults":true}
+],"nextPageToken":"ZVNj7o2Elu8o3lp9WdP5qqbumpOQJJxoYfSj2fg"}
+      }
+    }
+  ]
+}

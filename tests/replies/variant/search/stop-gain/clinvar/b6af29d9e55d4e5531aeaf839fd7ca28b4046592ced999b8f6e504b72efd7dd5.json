@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000014.8&rettype=fasta&retmode=text&strand=1&seq_start=45658326&seq_stop=45658326&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796045617,
+      "status": 200,
+      "content_type": "text/plain",
+      "delay_ms": 541,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "b6af29d9e55d4e5531aeaf839fd7ca28b4046592ced999b8f6e504b72efd7dd5-0.bin"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/4Z63YK6E0E?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796797489,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 83,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"4Z63YK6E0E","_version":1,"drugbank":{"_license":"https://bit.ly/3Hikpvm","id":"DB09331","name":"Daratumumab","synonyms":["Daratumumab","Daratumumab-fihj"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","id":"5063","synonyms":["daratumumab","HuMax-CD38","3003-005","darzalex"],"xrefs":{"chebi":"CHEBI:750086","chembl_id":"CHEMBL1743007","drugbank_id":"DB09331","inn_id":"9128","iuphar_ligand_id":"7395","kegg_drug":"D10777","mesh_supplemental_record_ui":"C556306","mmsl":["237137","31294","d08399"],"nddf":"016591","pubchem_cid":[],"rxnorm":"1721947","snomedct_us":["716016006","781328004"],"umlscui":"C2346801","unii":"4Z63YK6E0E","vandf":"4035125"}},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"DARATUMUMAB","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C74007","rxcui":"1721947","unii":"4Z63YK6E0E"}}
+      }
+    }
+  ]
+}

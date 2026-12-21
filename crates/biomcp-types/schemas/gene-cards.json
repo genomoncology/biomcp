@@ -1,0 +1,4511 @@
+{
+  "$defs": {
+    "Reply_AccessionBase": {
+      "description": "An accession whose source states no version; never used for an allele location.",
+      "pattern": "^(?:(?:N[CGMPRTW]|X[MPR])_(?:[0-9]{6}|(?!000)[0-9]{9})|ENS[GTP][0-9]{11}|LRG_0*(?:0|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))(?:[tp]0*(?:0|(?:65535|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]{1}|6553[0-4][0-9]{0})))?)$",
+      "type": "string"
+    },
+    "Reply_Build": {
+      "description": "The assembly stated by the source; no default is inferred.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Genome Reference Consortium human build 37.",
+        " Genome Reference Consortium human build 38."
+      ],
+      "x-extensible-enum": [
+        "GRCh37",
+        "GRCh38"
+      ]
+    },
+    "Reply_CacheProblem": {
+      "description": "A local cache or recording failure, independent of what the provider returned.",
+      "enum": [
+        "busy",
+        "database",
+        "encoding",
+        "filesystem",
+        "internal",
+        "limit",
+        "snapshot",
+        "version",
+        "recording-conflict",
+        "recording-io",
+        "recording-missing",
+        "recording-exhausted",
+        "recording-malformed",
+        "recording-limit",
+        "recording-non-utf8"
+      ],
+      "type": "string"
+    },
+    "Reply_CancerPtpm": {
+      "description": "One cancer's RNA abundance from the Human Protein Atlas, in protein-coding transcripts per million.",
+      "properties": {
+        "ptpm": {
+          "$ref": "#/$defs/Reply_WithUnit_RnaAbundance_RnaUnit",
+          "description": "Finite nonnegative abundance in pTPM."
+        },
+        "tissue": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Cancer tissue name exactly as the atlas gives it."
+        }
+      },
+      "required": [
+        "tissue",
+        "ptpm"
+      ],
+      "type": "object"
+    },
+    "Reply_Capped_PathwayRef": {
+      "description": "A bounded list with the total before its cap was applied.",
+      "properties": {
+        "items": {
+          "description": "References in stable source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_PathwayRef"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Distinct references before capping.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total"
+      ],
+      "type": "object"
+    },
+    "Reply_Chromosome": {
+      "description": "A primary chromosome in the caller's reference build.",
+      "pattern": "^([1-9]|1[0-9]|2[0-2]|X|Y|MT)$",
+      "type": "string"
+    },
+    "Reply_CivicGene": {
+      "description": "CIViC's gene-level entry, without its evidence or variant lists.",
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "CIViC's whole gene description, absent when CIViC has none."
+        },
+        "id": {
+          "$ref": "#/$defs/Reply_SourceIdentifier_uint64",
+          "description": "CIViC feature identifier of the gene."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Link to the gene's CIViC page.",
+          "format": "uri"
+        },
+        "variant_count": {
+          "description": "Number of curated variants CIViC reports for the gene.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "Reply_ClinGenActionability": {
+      "description": "ClinGen's independent adult and pediatric summaries.",
+      "properties": {
+        "adult": {
+          "$ref": "#/$defs/Reply_ClinGenActionabilityContext",
+          "description": "Adult working group summary."
+        },
+        "pediatric": {
+          "$ref": "#/$defs/Reply_ClinGenActionabilityContext",
+          "description": "Pediatric working group summary."
+        },
+        "report_index": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Publisher's index of clinical actionability reports.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "report_index",
+        "adult",
+        "pediatric"
+      ],
+      "type": "object"
+    },
+    "Reply_ClinGenActionabilityContext": {
+      "description": "Result of looking up one gene in one actionability summary.",
+      "properties": {
+        "curations": {
+          "description": "Matching rows in publisher order.",
+          "items": {
+            "$ref": "#/$defs/Reply_ClinGenActionabilityRow"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/Reply_SourceOutcome",
+          "description": "Read outcome and matching row count when available."
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
+    "Reply_ClinGenActionabilityPair": {
+      "description": "A published outcome-intervention pair and its working group scores.",
+      "properties": {
+        "effectiveness": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Effectiveness score and evidence grade as published."
+        },
+        "intervention": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Intervention the working group scored for that outcome."
+        },
+        "likelihood": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Likelihood score and evidence grade as published."
+        },
+        "nature_of_intervention": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Score for how burdensome or risky the intervention is, as published."
+        },
+        "outcome": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Health outcome the working group scored."
+        },
+        "overall": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Total score and evidence grades as published."
+        },
+        "severity": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Severity score as published."
+        }
+      },
+      "required": [
+        "outcome",
+        "intervention",
+        "severity",
+        "likelihood",
+        "nature_of_intervention",
+        "effectiveness",
+        "overall"
+      ],
+      "type": "object"
+    },
+    "Reply_ClinGenActionabilityRow": {
+      "description": "One gene-condition row from a ClinGen actionability score summary.",
+      "properties": {
+        "disease": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Condition named by the working group, in its own words."
+        },
+        "early_rule_out": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Published status of the early rule-out stage."
+        },
+        "pair": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_ClinGenActionabilityPair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The outcome and intervention, when the working group scored one."
+        },
+        "report_url": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Link to the working group's evidence summary report.",
+          "format": "uri"
+        },
+        "status": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Curation status as published, including retractions."
+        }
+      },
+      "required": [
+        "disease",
+        "status",
+        "early_rule_out",
+        "report_url"
+      ],
+      "type": "object"
+    },
+    "Reply_ClinGenGene": {
+      "description": "ClinGen gene validity, dosage and actionability in published source order.",
+      "properties": {
+        "actionability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_ClinGenActionability"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Clinical actionability summaries for single-gene requests."
+        },
+        "dosage_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date ClinGen gives for the dosage assessment, spelled as ClinGen spells it."
+        },
+        "dosage_evidence_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_SourceOutcome"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Outcome of reading the detailed gene dosage file, when the gene has an NCBI ID."
+        },
+        "dosage_status": {
+          "$ref": "#/$defs/Reply_SourceOutcome",
+          "description": "Outcome of the dosage sensitivity source read."
+        },
+        "haploinsufficiency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Haploinsufficiency (copy loss) assessment in ClinGen's words, when a dosage row exists."
+        },
+        "haploinsufficiency_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_ClinGenGeneDosage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Published copy-loss score and the papers supporting it."
+        },
+        "triplosensitivity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Triplosensitivity (copy gain) assessment in ClinGen's words, when a dosage row exists."
+        },
+        "triplosensitivity_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_ClinGenGeneDosage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Published copy-gain score and the papers supporting it."
+        },
+        "validity": {
+          "description": "Whole gene–disease validity records in file order.",
+          "items": {
+            "$ref": "#/$defs/Reply_ClinGenValidity"
+          },
+          "type": "array"
+        },
+        "validity_status": {
+          "$ref": "#/$defs/Reply_SourceOutcome",
+          "description": "Outcome of the gene–disease validity source read."
+        }
+      },
+      "required": [
+        "validity_status",
+        "dosage_status"
+      ],
+      "type": "object"
+    },
+    "Reply_ClinGenGeneDosage": {
+      "description": "Evidence from ClinGen's detailed gene dosage file for one direction, copy loss or gain.",
+      "properties": {
+        "pmids": {
+          "description": "PubMed identifiers of the supporting papers, in ClinGen's order.",
+          "items": {
+            "$ref": "#/$defs/Reply_Pmid"
+          },
+          "type": "array"
+        },
+        "score": {
+          "description": "Dosage score ClinGen published, when evaluated; zero means no evidence.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_ClinGenValidity": {
+      "description": "One published ClinGen gene-disease validity record.",
+      "properties": {
+        "classification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "ClinGen's validity classification, such as Definitive, with nothing inferred."
+        },
+        "classification_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date of the classification, spelled as ClinGen spells it."
+        },
+        "disease": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Disease named in ClinGen's record, in its words."
+        },
+        "expert_panel": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "ClinGen expert panel that made the classification."
+        },
+        "mode_of_inheritance": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Inheritance pattern ClinGen states for the gene-disease pair."
+        },
+        "mondo_id": {
+          "$ref": "#/$defs/Reply_MondoId",
+          "description": "MONDO identifier of the disease in ClinGen's record."
+        },
+        "report_url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Link to ClinGen's curation report.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "mondo_id",
+        "mode_of_inheritance"
+      ],
+      "type": "object"
+    },
+    "Reply_ClinVarGeneCounts": {
+      "description": "ClinVar variation records (VCV) that list this gene, each counted once whatever its assemblies.\nRecords that also list other genes are included; somatic classifications are not counted.",
+      "properties": {
+        "build": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "ClinVar database build that answered, as E-utilities einfo names it."
+        },
+        "build_updated": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "ClinVar's last update of that build, in its own spelling."
+        },
+        "germline": {
+          "$ref": "#/$defs/Reply_ClinVarGermlineCounts",
+          "description": "Records by the classification terms in their aggregate germline label."
+        },
+        "pathogenic_or_likely": {
+          "description": "Pathogenic, likely pathogenic and pathogenic/likely pathogenic records together.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pathogenic_or_likely_grch38": {
+          "description": "Of those, records with a GRCh38 position; the rest are placed only on GRCh37 or not at all.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pathogenic_or_likely_review": {
+          "$ref": "#/$defs/Reply_ClinVarReviewCounts",
+          "description": "Pathogenic or likely pathogenic records by their germline review status; the buckets do not overlap."
+        },
+        "records": {
+          "description": "Variation records that list this gene.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scope": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "What the counts cover, in plain words."
+        },
+        "term": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "ClinVar search term behind `records`; the other counts add classification and review filters."
+        }
+      },
+      "required": [
+        "build",
+        "build_updated",
+        "scope",
+        "term",
+        "records",
+        "germline",
+        "pathogenic_or_likely",
+        "pathogenic_or_likely_grch38",
+        "pathogenic_or_likely_review"
+      ],
+      "type": "object"
+    },
+    "Reply_ClinVarGermlineCounts": {
+      "description": "Germline classification counts by the terms in each record's aggregate label. ClinVar joins\na label's terms with `/` and `;`, as in \"Pathogenic/Likely pathogenic; risk factor\", and each\nrecord counts in the bucket of the classification terms its label lists. \"Pathogenic, low\npenetrance\" and \"VUS-high\" are terms of their own. The buckets do not overlap, except for the\nrare label that lists terms from two of them, such as \"Uncertain significance;\nPathogenic/Likely pathogenic\".",
+      "properties": {
+        "benign": {
+          "description": "Records whose label includes Benign and not Likely benign.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "benign_likely_benign": {
+          "description": "Records whose label includes both Benign and Likely benign.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "conflicting": {
+          "description": "Records whose label includes Conflicting classifications of pathogenicity, such as\n\"Conflicting classifications of pathogenicity; risk factor\".",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "likely_benign": {
+          "description": "Records whose label includes Likely benign and not Benign.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "likely_pathogenic": {
+          "description": "Records whose label includes Likely pathogenic and not Pathogenic, such as \"Likely\npathogenic/Pathogenic, low penetrance\".",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "other": {
+          "description": "Records whose label includes none of the terms above: no germline classification, not\nprovided, risk factor alone, \"Pathogenic, low penetrance\" alone, a bare VUS-high or VUS-mid,\nand other terms.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pathogenic": {
+          "description": "Records whose label includes Pathogenic and not Likely pathogenic, such as \"Pathogenic; risk\nfactor\" and \"Pathogenic/Pathogenic, low penetrance\".",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pathogenic_likely_pathogenic": {
+          "description": "Records whose label includes both Pathogenic and Likely pathogenic, such as\n\"Pathogenic/Likely pathogenic/Pathogenic, low penetrance; risk factor\".",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "uncertain_significance": {
+          "description": "Records whose label includes Uncertain significance, such as \"Uncertain\nsignificance/VUS-high\".",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pathogenic",
+        "likely_pathogenic",
+        "pathogenic_likely_pathogenic",
+        "uncertain_significance",
+        "conflicting",
+        "likely_benign",
+        "benign",
+        "benign_likely_benign",
+        "other"
+      ],
+      "type": "object"
+    },
+    "Reply_ClinVarReviewCounts": {
+      "description": "Disjoint germline review status counts.",
+      "properties": {
+        "expert_panel": {
+          "description": "Reviewed by expert panel (three stars).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "multiple_submitters": {
+          "description": "Criteria provided, multiple submitters, no conflicts (two stars).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "no_assertion_criteria": {
+          "description": "No assertion criteria provided (no stars).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "other": {
+          "description": "Records whose review status ClinVar's search did not place in one of the above.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "practice_guideline": {
+          "description": "Practice guideline (four stars).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "single_submitter": {
+          "description": "Criteria provided, single submitter (one star).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "practice_guideline",
+        "expert_panel",
+        "multiple_submitters",
+        "single_submitter",
+        "no_assertion_criteria",
+        "other"
+      ],
+      "type": "object"
+    },
+    "Reply_Constraint": {
+      "description": "gnomAD's gene constraint metrics for its preferred transcript of the gene.",
+      "properties": {
+        "exp_lof": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_ExpectedCount"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Expected number of loss-of-function variants gnomAD reports for this transcript."
+        },
+        "flags": {
+          "description": "Quality flags gnomAD sets on the metrics, omitted when it sets none.",
+          "items": {
+            "$ref": "#/$defs/Reply_Text"
+          },
+          "type": "array"
+        },
+        "loeuf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Upper confidence bound of the observed-to-expected loss-of-function ratio (LOEUF)."
+        },
+        "mis_z": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Missense Z score."
+        },
+        "obs_lof": {
+          "description": "Number of loss-of-function variants gnomAD observed for this transcript.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "oe_lof": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Observed-to-expected loss-of-function ratio."
+        },
+        "pli": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Probability of loss-of-function intolerance (pLI)."
+        },
+        "syn_z": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_FiniteNumber"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Synonymous Z score."
+        },
+        "transcript": {
+          "$ref": "#/$defs/Reply_AccessionBase",
+          "description": "gnomAD's MANE Select transcript for the gene, otherwise its canonical transcript."
+        },
+        "version": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "gnomAD dataset family for the default read, or the exact release of a chosen table."
+        }
+      },
+      "required": [
+        "transcript",
+        "version"
+      ],
+      "type": "object"
+    },
+    "Reply_ConstraintRelease": {
+      "description": "gnomAD releases with supported constraint tables.",
+      "enum": [
+        "v4.0",
+        "v4.1"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Version 4.0 table.",
+        " Version 4.1 table."
+      ]
+    },
+    "Reply_CopyOrigin": {
+      "description": "Where BioMCP obtained the copy used in the answer.",
+      "enum": [
+        "live",
+        "cache",
+        "bundled",
+        "archive"
+      ],
+      "type": "string"
+    },
+    "Reply_CopyReceipt": {
+      "description": "Acquisition provenance of one copy used by the source.",
+      "properties": {
+        "acquired": {
+          "description": "The copy's original acquisition in Unix seconds, when known to that precision.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "captured": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Capture date when the copy is dated only to a calendar day."
+        },
+        "captured_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Latest day the copy can have been captured, when its capture date was not recorded."
+        },
+        "origin": {
+          "$ref": "#/$defs/Reply_CopyOrigin",
+          "description": "Where the selected copy came from."
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Immutable content revision when the retained copy has one."
+        }
+      },
+      "required": [
+        "origin"
+      ],
+      "type": "object"
+    },
+    "Reply_EnsemblGeneId": {
+      "description": " A human Ensembl gene stable identifier with a separately retained version.",
+      "pattern": "^ENSG[0-9]{11}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?$",
+      "type": "string"
+    },
+    "Reply_ExpectedCount": {
+      "description": "A finite, nonnegative expected count that may include a fractional part.",
+      "format": "double",
+      "minimum": 0,
+      "type": "number"
+    },
+    "Reply_FiniteNumber": {
+      "description": "A finite decimal that JSON can represent without losing its value to null.",
+      "format": "double",
+      "type": "number"
+    },
+    "Reply_GenccGene": {
+      "description": "GenCC records in published order without merged classifications.",
+      "properties": {
+        "submissions": {
+          "description": "Individual submissions in source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_GenccSubmission"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "submissions"
+      ],
+      "type": "object"
+    },
+    "Reply_GenccSubmission": {
+      "description": "One GenCC submission from one submitter; no clinical validity is inferred.",
+      "properties": {
+        "classification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Classification title GenCC gives, such as Strong, with nothing inferred."
+        },
+        "classification_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "GenCC's identifier for the classification."
+        },
+        "disease": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Disease title GenCC gives."
+        },
+        "disease_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Identifier of the disease, usually MONDO, as GenCC gives it."
+        },
+        "evaluated_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Evaluation date from GenCC's `submitted_as_date`, spelled as GenCC spells it."
+        },
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "GenCC's identifier for the submission."
+        },
+        "mode_of_inheritance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Inheritance pattern title GenCC gives."
+        },
+        "mode_of_inheritance_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "GenCC's identifier for the inheritance pattern."
+        },
+        "submitted_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Submission date from GenCC's `submitted_run_date`, spelled as GenCC spells it."
+        },
+        "submitter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Submitter title GenCC gives, such as the submitting laboratory or panel."
+        },
+        "submitter_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "GenCC's identifier for the submitter."
+        },
+        "version": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "GenCC's version of the submission."
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "type": "object"
+    },
+    "Reply_Gene": {
+      "description": "Human gene identity and whole source annotations, independent of response cards.",
+      "properties": {
+        "aliases": {
+          "description": "All stated HGNC aliases.",
+          "items": {
+            "$ref": "#/$defs/Reply_Text"
+          },
+          "type": "array"
+        },
+        "ensembl_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_EnsemblGeneId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ensembl gene identifier, if stated."
+        },
+        "entrez_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_NcbiGeneId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "NCBI Gene identifier, if stated."
+        },
+        "hgnc_id": {
+          "$ref": "#/$defs/Reply_HgncId",
+          "description": "Stable identifier assigned by HGNC in HGNC:number form."
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_GeneLocation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated location, including unparsed publisher text."
+        },
+        "locus_group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LocusGroup"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC locus group."
+        },
+        "locus_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LocusType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC locus type, if stated and recognized."
+        },
+        "mane": {
+          "description": "Versioned MANE Select transcript pair, if stated.",
+          "items": {
+            "$ref": "#/$defs/Reply_Mane"
+          },
+          "type": "array"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Gene name."
+        },
+        "omim": {
+          "description": "All stated OMIM identifiers.",
+          "items": {
+            "$ref": "#/$defs/Reply_OmimId"
+          },
+          "type": "array"
+        },
+        "previous_symbols": {
+          "description": "All stated previous symbols.",
+          "items": {
+            "$ref": "#/$defs/Reply_GeneSymbol"
+          },
+          "type": "array"
+        },
+        "spans": {
+          "description": "Source intervals with explicit assembly and counting rule.",
+          "items": {
+            "$ref": "#/$defs/Reply_GenomicInterval"
+          },
+          "type": "array"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_GeneStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC record status, absent if HGNC gave one outside the listed statuses."
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Summary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whole attributed summary, if stated."
+        },
+        "symbol": {
+          "$ref": "#/$defs/Reply_GeneSymbol",
+          "description": "Source-preserved symbol."
+        },
+        "uniprot": {
+          "description": "All stated UniProt base accessions.",
+          "items": {
+            "$ref": "#/$defs/Reply_UniProtAcc"
+          },
+          "type": "array"
+        },
+        "unlisted_locus_group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC locus group outside the listed groups, kept as HGNC spells it while locus_group\nstays empty."
+        },
+        "unlisted_locus_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC locus type outside the listed types, kept as HGNC spells it while locus_type\nstays empty."
+        },
+        "unlisted_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC record status outside the listed statuses, kept as HGNC spells it while status\nstays empty."
+        }
+      },
+      "required": [
+        "hgnc_id",
+        "symbol"
+      ],
+      "type": "object"
+    },
+    "Reply_GeneCards": {
+      "description": "Gene answers in input order.",
+      "properties": {
+        "items": {
+          "description": "Requested inputs and their answers.",
+          "items": {
+            "$ref": "#/$defs/Reply_GeneItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Reply_GeneExpression": {
+      "description": "A gene's Human Protein Atlas expression and subcellular location annotations.",
+      "properties": {
+        "rna_cancer_ptpm": {
+          "description": "Abundance in each cancer the atlas lists for this gene, in pTPM.",
+          "items": {
+            "$ref": "#/$defs/Reply_CancerPtpm"
+          },
+          "type": "array"
+        },
+        "rna_cancer_specificity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The atlas's RNA cancer specificity category."
+        },
+        "rna_tissue_distribution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The atlas's RNA tissue distribution category, such as \"Detected in many\"."
+        },
+        "rna_tissue_ntpm": {
+          "description": "Abundance in each tissue the atlas lists for this gene, in nTPM.",
+          "items": {
+            "$ref": "#/$defs/Reply_TissueNtpm"
+          },
+          "type": "array"
+        },
+        "rna_tissue_specificity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The atlas's RNA tissue specificity category, such as \"Tissue enhanced\"."
+        },
+        "subcellular_additional": {
+          "description": "Additional subcellular locations the atlas assigns to the protein.",
+          "items": {
+            "$ref": "#/$defs/Reply_Text"
+          },
+          "type": "array"
+        },
+        "subcellular_main": {
+          "description": "Main subcellular locations the atlas assigns to the protein.",
+          "items": {
+            "$ref": "#/$defs/Reply_Text"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Reply_GeneGet": {
+      "description": "Get one to twenty human gene inputs in their original order.",
+      "properties": {
+        "constraint_release": {
+          "$ref": "#/$defs/Reply_ConstraintRelease",
+          "description": "Choose a gnomAD release for MANE Select."
+        },
+        "input": {
+          "description": "Gene symbols or checked identifiers, in input order.",
+          "items": {
+            "$ref": "#/$defs/Reply_GeneInput"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array",
+          "x-positional": 0
+        },
+        "section": {
+          "description": "Requested section words, preserving caller order and repetitions.\nTrailing section words select sections. Use --section WORD to keep inputs that equal a section word as inputs.\nA later word near a section name, or naming another record's section, is refused; give such an ID first or use --section.",
+          "items": {
+            "$ref": "#/$defs/Reply_GeneSectionWord"
+          },
+          "type": "array",
+          "x-trailing-section": true
+        },
+        "section_only": {
+          "description": "Keep resolved identity and constraint rows. Use with the constraint section.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "input"
+      ],
+      "type": "object"
+    },
+    "Reply_GeneHeader": {
+      "description": "Enough gene identity to choose a search result.",
+      "properties": {
+        "hgnc_id": {
+          "$ref": "#/$defs/Reply_HgncId",
+          "description": "Stable identifier assigned by HGNC in HGNC:number form."
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_GeneLocation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated location, including unparsed publisher text."
+        },
+        "locus_group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_LocusGroup"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC locus group."
+        },
+        "match": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_GeneMatch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Match information when this header answers an input."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Gene name."
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_GeneStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC record status, absent if HGNC gave one outside the listed statuses."
+        },
+        "symbol": {
+          "$ref": "#/$defs/Reply_GeneSymbol",
+          "description": "Source-preserved symbol."
+        },
+        "unlisted_locus_group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC locus group outside the listed groups, kept as HGNC spells it while locus_group\nstays empty."
+        },
+        "unlisted_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HGNC record status outside the listed statuses, kept as HGNC spells it while status\nstays empty."
+        }
+      },
+      "required": [
+        "hgnc_id",
+        "symbol"
+      ],
+      "type": "object"
+    },
+    "Reply_GeneIdentity": {
+      "description": "The identity retained when reading a gene section alone.",
+      "properties": {
+        "hgnc_id": {
+          "$ref": "#/$defs/Reply_HgncId",
+          "description": "HGNC identifier."
+        },
+        "symbol": {
+          "$ref": "#/$defs/Reply_GeneSymbol",
+          "description": "Source-preserved symbol."
+        }
+      },
+      "required": [
+        "hgnc_id",
+        "symbol"
+      ],
+      "type": "object"
+    },
+    "Reply_GeneInput": {
+      "description": "An input classified before source resolution; aliases remain free text.",
+      "pattern": "^[\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*(?:HGNC:(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})|ENSG[0-9]{11}(\\.(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0}))?|(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})|(?!(?:[Hh][Gg][Nn][Cc]:|[Ee][Nn][Ss][Gg]))(?![0-9]+[\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*$)[^\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000](?:[\\s\\S]*[^\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000])?)[\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*$",
+      "type": "string"
+    },
+    "Reply_GeneItem": {
+      "description": "Answer to one requested input.",
+      "properties": {
+        "answer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_GeneResolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Absent only when identity lookup failed."
+        },
+        "input": {
+          "$ref": "#/$defs/Reply_GeneInput",
+          "description": "Original checked input."
+        },
+        "more": {
+          "description": "Applicable sections left out of this request.",
+          "items": {
+            "$ref": "#/$defs/Reply_GeneSection"
+          },
+          "type": "array"
+        },
+        "oncokb": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_OncokbCard"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Verified keyed source card annotation."
+        },
+        "sections": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_GeneSections"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Requested sections, present only for a resolved identity."
+        },
+        "status": {
+          "$ref": "#/$defs/Reply_Status",
+          "description": "This input's outcome."
+        }
+      },
+      "required": [
+        "input",
+        "status"
+      ],
+      "type": "object"
+    },
+    "Reply_GeneLocation": {
+      "description": "HGNC location text with a parsed interpretation when its syntax is known.",
+      "type": "string"
+    },
+    "Reply_GeneMatch": {
+      "description": "How a gene input matched a source's gene record, and the source's text that matched.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/Reply_MatchKind",
+          "description": "Which of the record's values held the matching text, such as a previous symbol or an\nalias."
+        },
+        "text": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "The record's value that matched the input, such as a symbol, alias or band, as the\nsource writes it."
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "type": "object"
+    },
+    "Reply_GeneResolution": {
+      "description": "Resolution outcomes preserve ambiguity and withdrawn identity.",
+      "oneOf": [
+        {
+          "description": "One resolved identity and its source match.",
+          "properties": {
+            "gene": {
+              "$ref": "#/$defs/Reply_Gene",
+              "description": "The whole gene entity."
+            },
+            "match": {
+              "$ref": "#/$defs/Reply_GeneMatch",
+              "description": "How the source matched the input."
+            },
+            "resolution": {
+              "const": "resolved",
+              "type": "string"
+            }
+          },
+          "required": [
+            "resolution",
+            "gene",
+            "match"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One resolved identity in a section-only read.",
+          "properties": {
+            "gene": {
+              "$ref": "#/$defs/Reply_GeneIdentity",
+              "description": "Resolved HGNC identity."
+            },
+            "match": {
+              "$ref": "#/$defs/Reply_GeneMatch",
+              "description": "How the source matched the input."
+            },
+            "resolution": {
+              "const": "resolved-identity",
+              "type": "string"
+            }
+          },
+          "required": [
+            "resolution",
+            "gene",
+            "match"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Every candidate, with no silent selection.",
+          "properties": {
+            "candidates": {
+              "description": "Ordered candidates supplied by the resolver.",
+              "items": {
+                "$ref": "#/$defs/Reply_GeneHeader"
+              },
+              "type": "array"
+            },
+            "resolution": {
+              "const": "ambiguous",
+              "type": "string"
+            }
+          },
+          "required": [
+            "resolution"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Several withdrawn records share the requested symbol.",
+          "properties": {
+            "candidates": {
+              "description": "Candidate withdrawn records in HGNC identifier order.",
+              "items": {
+                "$ref": "#/$defs/Reply_WithdrawnGene"
+              },
+              "type": "array"
+            },
+            "resolution": {
+              "const": "ambiguous-withdrawn",
+              "type": "string"
+            }
+          },
+          "required": [
+            "resolution",
+            "candidates"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The original withdrawn identity, its stated HGNC status and stated successors.",
+          "properties": {
+            "hgnc_id": {
+              "$ref": "#/$defs/Reply_HgncId",
+              "description": "HGNC identifier the withdrawn record had."
+            },
+            "hgnc_status": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_HgncStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Status HGNC's withdrawn file gives the record, absent if HGNC gave one outside the\nlisted statuses."
+            },
+            "merged_into": {
+              "description": "Every HGNC record the withdrawn file names as a merge destination.",
+              "items": {
+                "$ref": "#/$defs/Reply_HgncId"
+              },
+              "type": "array"
+            },
+            "resolution": {
+              "const": "withdrawn",
+              "type": "string"
+            },
+            "symbol": {
+              "$ref": "#/$defs/Reply_GeneSymbol",
+              "description": "Symbol the withdrawn record had."
+            },
+            "unlisted_hgnc_status": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_Text"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Withdrawn-file status outside the listed statuses, kept as HGNC spells it while\nhgnc_status stays empty."
+            }
+          },
+          "required": [
+            "resolution",
+            "hgnc_id",
+            "symbol"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "No source identity matched.",
+          "properties": {
+            "resolution": {
+              "const": "not-found",
+              "type": "string"
+            }
+          },
+          "required": [
+            "resolution"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_GeneSection": {
+      "description": "A landed section that can be requested for a gene.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Reviewed human proteins.",
+        " CIViC gene curation.",
+        " ClinGen validity and dosage.",
+        " GenCC submitter assessments.",
+        " ClinVar germline classification counts.",
+        " Population constraint metrics.",
+        " Human Protein Atlas expression.",
+        " Human Reactome pathways.",
+        " Keyed OncoKB annotations."
+      ],
+      "x-extensible-enum": [
+        "protein",
+        "civic",
+        "clingen",
+        "gencc",
+        "clinvar",
+        "constraint",
+        "expression",
+        "pathways",
+        "oncokb"
+      ]
+    },
+    "Reply_GeneSectionWord": {
+      "description": "A section request word, including expansion to all landed sections.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Reviewed human proteins.",
+        " CIViC gene curation.",
+        " ClinGen validity and dosage.",
+        " GenCC submitter assessments.",
+        " ClinVar germline classification counts.",
+        " Population constraint metrics.",
+        " Human Protein Atlas expression.",
+        " Human Reactome pathways.",
+        " Keyed OncoKB annotations.",
+        " Every landed section."
+      ],
+      "x-extensible-enum": [
+        "protein",
+        "civic",
+        "clingen",
+        "gencc",
+        "clinvar",
+        "constraint",
+        "expression",
+        "pathways",
+        "oncokb",
+        "all"
+      ]
+    },
+    "Reply_GeneSections": {
+      "description": "Landed gene sections, each retaining its source and explicit state.",
+      "properties": {
+        "civic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_CivicGene"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "CIViC gene-level curation."
+        },
+        "clingen": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_ClinGenGene"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "ClinGen validity and dosage assessments."
+        },
+        "clinvar": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_ClinVarGeneCounts"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "ClinVar germline classification and review status counts."
+        },
+        "constraint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_Constraint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Population constraint reported by gnomAD."
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_GeneExpression"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Human Protein Atlas expression annotations."
+        },
+        "gencc": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_GenccGene"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "GenCC assessments, retained separately for each submitter."
+        },
+        "oncokb": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_Oncokb"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Keyed source gene details."
+        },
+        "pathways": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_Capped_PathwayRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Lowest-level human Reactome mappings."
+        },
+        "protein": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Section_Array_of_Protein_UniProtAcc"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reviewed human UniProt proteins linked to this gene."
+        }
+      },
+      "type": "object"
+    },
+    "Reply_GeneStatus": {
+      "description": "HGNC approval status.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " An HGNC approved record.",
+        " An HGNC withdrawn record."
+      ],
+      "x-extensible-enum": [
+        "approved",
+        "withdrawn"
+      ]
+    },
+    "Reply_GeneSymbol": {
+      "description": "Source spelling of a gene symbol, with ASCII case-insensitive identity.",
+      "pattern": "^[A-Za-z][A-Za-z0-9._/@-]{0,254}$",
+      "type": "string"
+    },
+    "Reply_GenomicInterval": {
+      "description": "An assembly-qualified zero-based half-open source interval.",
+      "properties": {
+        "build": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Build"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated assembly, omitted when absent."
+        },
+        "chromosome": {
+          "$ref": "#/$defs/Reply_Chromosome",
+          "description": "Canonical primary chromosome."
+        },
+        "span": {
+          "$ref": "#/$defs/Reply_Span0",
+          "description": "Checked zero-based half-open bounds; an empty span remains valid."
+        },
+        "strand": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Strand"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source-stated strand, if available."
+        }
+      },
+      "required": [
+        "chromosome",
+        "span"
+      ],
+      "type": "object"
+    },
+    "Reply_HgncId": {
+      "description": "An HGNC identifier with canonical namespace and positive numeric value.",
+      "pattern": "^HGNC:(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "Reply_HgncStatus": {
+      "description": "HGNC's stated withdrawn-file status.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Entry withdrawn.",
+        " Entry merged or split."
+      ],
+      "x-extensible-enum": [
+        "entry_withdrawn",
+        "merged_split"
+      ]
+    },
+    "Reply_Incomplete": {
+      "description": "One thing a `partial` reply is missing, pointing at the detail already in the reply.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "JSON pointer into this reply, such as `/sources/1` or a record's field."
+        },
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_ProblemCode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The refused record's own problem code, when a problem is the cause."
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Reason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why, when a typed source reason is known."
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_Source",
+          "description": "The source whose data is missing."
+        }
+      },
+      "required": [
+        "at",
+        "source"
+      ],
+      "type": "object"
+    },
+    "Reply_LocusGroup": {
+      "description": "HGNC locus group, separate from a missing source value.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Protein coding.",
+        " Non-coding RNA.",
+        " Pseudogene.",
+        " Phenotype.",
+        " HGNC's stated other group."
+      ],
+      "x-extensible-enum": [
+        "protein_coding",
+        "non_coding_rna",
+        "pseudogene",
+        "phenotype",
+        "other"
+      ]
+    },
+    "Reply_LocusType": {
+      "description": "HGNC locus type; Unknown is a source-stated value, distinct from absence.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " HGNC gene with protein product.",
+        " HGNC rna cluster.",
+        " HGNC long non coding rna.",
+        " HGNC micro rna.",
+        " HGNC misc rna.",
+        " HGNC ribosomal rna.",
+        " HGNC small nuclear rna.",
+        " HGNC small nucleolar rna.",
+        " HGNC transfer rna.",
+        " HGNC vault rna.",
+        " HGNC y rna.",
+        " HGNC phenotype only.",
+        " HGNC pseudogene.",
+        " HGNC complex locus constituent.",
+        " HGNC endogenous retrovirus.",
+        " HGNC fragile site.",
+        " HGNC immunoglobulin gene.",
+        " HGNC immunoglobulin pseudogene.",
+        " HGNC readthrough.",
+        " HGNC region.",
+        " HGNC t cell receptor gene.",
+        " HGNC t cell receptor pseudogene.",
+        " HGNC transposable element.",
+        " HGNC unknown.",
+        " HGNC virus integration site."
+      ],
+      "x-extensible-enum": [
+        "gene_with_protein_product",
+        "rna_cluster",
+        "long_non_coding_rna",
+        "micro_rna",
+        "misc_rna",
+        "ribosomal_rna",
+        "small_nuclear_rna",
+        "small_nucleolar_rna",
+        "transfer_rna",
+        "vault_rna",
+        "y_rna",
+        "phenotype_only",
+        "pseudogene",
+        "complex_locus_constituent",
+        "endogenous_retrovirus",
+        "fragile_site",
+        "immunoglobulin_gene",
+        "immunoglobulin_pseudogene",
+        "readthrough",
+        "region",
+        "t_cell_receptor_gene",
+        "t_cell_receptor_pseudogene",
+        "transposable_element",
+        "unknown",
+        "virus_integration_site"
+      ]
+    },
+    "Reply_Mane": {
+      "description": "A source-stated MANE pair with versioned sequence accessions.",
+      "properties": {
+        "ensembl": {
+          "description": "Versioned Ensembl accession.",
+          "pattern": "^ENST[0-9]{11}\\.[1-9][0-9]*$",
+          "type": "string"
+        },
+        "refseq": {
+          "description": "Versioned RefSeq accession.",
+          "pattern": "^(NM_|NR_)([0-9]{6}|[0-9]{9})\\.[1-9][0-9]*$",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Reply_ManeStatus",
+          "description": "Source-stated transcript status."
+        }
+      },
+      "required": [
+        "status",
+        "refseq",
+        "ensembl"
+      ],
+      "type": "object"
+    },
+    "Reply_ManeStatus": {
+      "description": "The source-stated MANE transcript status.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " MANE Select transcript pair.",
+        " MANE Plus Clinical transcript pair."
+      ],
+      "x-extensible-enum": [
+        "select",
+        "plus_clinical"
+      ]
+    },
+    "Reply_MatchKind": {
+      "description": "How a source matched a gene input.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Current symbol.",
+        " Previous symbol.",
+        " HGNC alias.",
+        " NCBI-only alias.",
+        " Stable identifier assigned by HGNC in HGNC:number form.",
+        " NCBI Gene identifier.",
+        " Ensembl gene identifier.",
+        " Cytogenetic band."
+      ],
+      "x-extensible-enum": [
+        "symbol",
+        "previous_symbol",
+        "alias",
+        "ncbi_alias",
+        "hgnc_id",
+        "entrez_id",
+        "ensembl_id",
+        "band"
+      ]
+    },
+    "Reply_MondoId": {
+      "description": "A publisher MONDO identifier with seven digits.",
+      "pattern": "^MONDO:[0-9]{7}$",
+      "type": "string"
+    },
+    "Reply_NcbiGeneId": {
+      "description": "A positive NCBI Gene identifier in canonical decimal text.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "Reply_OmimId": {
+      "description": " A six-digit OMIM identifier, preserving all six digits.",
+      "pattern": "^[1-6][0-9]{5}$",
+      "type": "string"
+    },
+    "Reply_Oncokb": {
+      "description": "OncoKB's whole gene summary and background, and its transcript on each build.",
+      "properties": {
+        "background": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "OncoKB's whole gene background prose."
+        },
+        "grch37": {
+          "$ref": "#/$defs/Reply_OncokbTranscript",
+          "description": "Transcripts OncoKB names on GRCh37."
+        },
+        "grch38": {
+          "$ref": "#/$defs/Reply_OncokbTranscript",
+          "description": "Transcripts OncoKB names on GRCh38."
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "OncoKB's whole gene summary."
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "OncoKB data release the text comes from, when the release was confirmed."
+        }
+      },
+      "required": [
+        "grch37",
+        "grch38"
+      ],
+      "type": "object"
+    },
+    "Reply_OncokbCard": {
+      "description": "OncoKB's short gene annotation: its gene type and highest levels.",
+      "properties": {
+        "gene_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_SourceText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "OncoKB's gene classification in its own spelling, including one it adds later."
+        },
+        "gene_type_code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_OncokbGeneType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Coded classification, given only for the five spellings OncoKB publishes today."
+        },
+        "highest_resistance_level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Highest resistance level OncoKB states for the gene, such as LEVEL_R1."
+        },
+        "highest_sensitive_level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Highest therapeutic sensitivity level OncoKB states for the gene, such as LEVEL_1."
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "OncoKB data release the annotation comes from, when the release was confirmed."
+        }
+      },
+      "type": "object"
+    },
+    "Reply_OncokbGeneType": {
+      "description": "OncoKB's stated gene classification.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " OncoKB states both roles.",
+        " OncoKB states an oncogene.",
+        " OncoKB states a tumor suppressor.",
+        " OncoKB states insufficient evidence.",
+        " OncoKB states neither role."
+      ],
+      "x-extensible-enum": [
+        "ONCOGENE_AND_TSG",
+        "ONCOGENE",
+        "TSG",
+        "INSUFFICIENT_EVIDENCE",
+        "NEITHER"
+      ]
+    },
+    "Reply_OncokbTranscript": {
+      "description": "The transcript OncoKB uses for a gene on one genome build.",
+      "properties": {
+        "isoform": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ensembl isoform OncoKB names, kept apart from HGNC's MANE transcript."
+        },
+        "refseq": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "RefSeq transcript OncoKB names."
+        }
+      },
+      "type": "object"
+    },
+    "Reply_PageInfo": {
+      "description": "Search counts after filtering and deduplication.",
+      "properties": {
+        "offset": {
+          "description": "Skipped results.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pool": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PoolInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional pooled snapshot."
+        },
+        "returned": {
+          "description": "Results returned on this page.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total matches: the source's own count when one source states more than the snapshot holds, otherwise the identities held by this snapshot.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "truncated": {
+          "description": "Matching source count exceeded the retrieved window.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "offset",
+        "returned",
+        "total"
+      ],
+      "type": "object"
+    },
+    "Reply_PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Reply_PathwayRef": {
+      "description": "A pathway reference without membership or hierarchy data.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Reply_ReactomeId",
+          "description": "Human stable identifier."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whole source pathway name."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "Reply_Pmid": {
+      "description": "Positive PubMed identifier.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "Reply_PoolInfo": {
+      "description": "Fixed lifetime and size of a stored search snapshot.",
+      "properties": {
+        "created": {
+          "description": "Publication wall time in Unix seconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "expires": {
+          "description": "Fixed expiry wall time in Unix seconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Opaque snapshot identifier."
+        },
+        "size": {
+          "description": "Number of ordered identities.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "size",
+        "created",
+        "expires"
+      ],
+      "type": "object"
+    },
+    "Reply_Problem": {
+      "description": "A field that could not be accepted from a source record.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/Reply_ProblemCode",
+          "description": "Why the field value was not accepted."
+        },
+        "field": {
+          "description": "The name of the rejected field.",
+          "type": "string"
+        },
+        "record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The record's canonical identifier, when known. A `record.declined` problem has none, so\nit names the record by a source key, such as `event_id:100178`."
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_Source",
+          "description": "The source that supplied the record."
+        }
+      },
+      "required": [
+        "source",
+        "field",
+        "code"
+      ],
+      "type": "object"
+    },
+    "Reply_ProblemCode": {
+      "description": "A stable code for a rejected field value.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " The field value was not recognized.",
+        " Native collection exceeds the admitted complete source page.",
+        " A source repeats one exact identity with incompatible records.",
+        " A source record without a usable identity was left off the page; each problem names one such record.",
+        " The asked filter cannot read the records the field names, so they were not searched and may hold matches the page leaves out."
+      ],
+      "x-extensible-enum": [
+        "value.unknown",
+        "collection.incomplete",
+        "identity.conflict",
+        "record.declined",
+        "filter.unsupported"
+      ]
+    },
+    "Reply_Protein_UniProtAcc": {
+      "description": "A reviewed human protein listed by the authoritative gene record.",
+      "properties": {
+        "accession": {
+          "$ref": "#/$defs/Reply_UniProtAcc",
+          "description": "Checked primary accession."
+        },
+        "function": {
+          "description": "Whole source function paragraphs, omitted when absent.",
+          "items": {
+            "$ref": "#/$defs/Reply_Text"
+          },
+          "type": "array"
+        },
+        "length": {
+          "description": "Sequence length in amino acids.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Recommended protein name."
+        },
+        "subcellular_locations": {
+          "description": "Source subcellular location names.",
+          "items": {
+            "$ref": "#/$defs/Reply_Text"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "accession"
+      ],
+      "type": "object"
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Reply_ReactomeId": {
+      "description": "A checked human Reactome stable pathway identifier.",
+      "pattern": "^R-HSA-[1-9][0-9]*$",
+      "type": "string"
+    },
+    "Reply_Reason": {
+      "description": "Why a source could not supply data.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " The requested record was not found.",
+        " The public bucket does not hold an open text record.",
+        " Publisher response is not a PDF.",
+        " The local reader does not support the file or container format.",
+        " The response exceeds an explicit reader resource bound.",
+        " The source limited the request rate.",
+        " The local source quota refused admission without a network request.",
+        " The source was unavailable.",
+        " Platform or configured certificate verification failed.",
+        " Connecting to or negotiating the configured proxy failed.",
+        " The source rejected the request.",
+        " The reply could not be used.",
+        " The request exhausted its deadline.",
+        " Network access was disabled.",
+        " A required credential was absent.",
+        " The source was disabled.",
+        " No recording matched the request.",
+        " The source data was being synchronized.",
+        " Identity lacks the identifier required to join this source.",
+        " The selected dataset does not cover this class of record.",
+        " The source document was read but does not state the value."
+      ],
+      "x-extensible-enum": [
+        "not-found",
+        "not-open",
+        "not-pdf",
+        "unsupported",
+        "too-large",
+        "rate-limited",
+        "local-quota",
+        "unavailable",
+        "tls",
+        "proxy",
+        "rejected",
+        "bad-reply",
+        "deadline-exceeded",
+        "offline",
+        "no-key",
+        "disabled",
+        "replay-miss",
+        "syncing",
+        "no-join-id",
+        "out-of-scope",
+        "not-stated"
+      ]
+    },
+    "Reply_RnaAbundance": {
+      "description": "A finite nonnegative RNA abundance expressed in the field's stated unit.",
+      "format": "double",
+      "minimum": 0,
+      "type": "number"
+    },
+    "Reply_RnaUnit": {
+      "description": "RNA abundance units the Human Protein Atlas publishes.",
+      "enum": [
+        "nTPM",
+        "pTPM"
+      ],
+      "type": "string"
+    },
+    "Reply_Section_Array_of_Protein_UniProtAcc": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "description": "Whole section data.",
+              "items": {
+                "$ref": "#/$defs/Reply_Protein_UniProtAcc"
+              },
+              "type": "array"
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_Capped_PathwayRef": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_Capped_PathwayRef",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_CivicGene": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_CivicGene",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_ClinGenGene": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_ClinGenGene",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_ClinVarGeneCounts": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_ClinVarGeneCounts",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_Constraint": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_Constraint",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_GenccGene": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_GenccGene",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_GeneExpression": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_GeneExpression",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Section_Oncokb": {
+      "description": "A requested section has exactly one state.",
+      "oneOf": [
+        {
+          "description": "The source returned data.",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/Reply_Oncokb",
+              "description": "Whole section data."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "data",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "data"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source answered with no data.",
+          "properties": {
+            "record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Native entry, if any."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "empty",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A requested source failed.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "User settings prevented the source request.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/Reply_Reason",
+              "description": "Typed reason."
+            },
+            "source": {
+              "$ref": "#/$defs/Reply_Source",
+              "description": "Source identity."
+            },
+            "state": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "source",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Entity facts rule this section out.",
+          "properties": {
+            "state": {
+              "const": "not-applicable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_Source": {
+      "description": "A source of BioMCP data, identified by its canonical short name.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " HGNC.",
+        " MyGene.info.",
+        " Reactome.",
+        " WikiPathways published pathway catalogs.",
+        " Human Protein Atlas.",
+        " UniProt.",
+        " Integrated InterPro entries.",
+        " Complex Portal.",
+        " gnomAD.",
+        " ClinVar component source policy.",
+        " ClinGen Evidence Repository.",
+        " GWAS Catalog v2.",
+        " ClinGen.",
+        " GenCC submitter assessments.",
+        " PubMed.",
+        " Europe PMC.",
+        " NCBI LitVar2.",
+        " NCBI LitSense2.",
+        " Semantic Scholar.",
+        " ORCID public registry.",
+        " PMC Open Access bucket.",
+        " NIH iCite.",
+        " PubTator.",
+        " ClinicalTrials.gov.",
+        " NCI Clinical Trials Search.",
+        " CIViC.",
+        " Cancer Hotspots residue recurrence.",
+        " AlphaGenome.",
+        " OncoKB.",
+        " MyVariant.info aggregation.",
+        " ClinGen Allele Registry.",
+        " Mutalyzer.",
+        " VariantValidator.",
+        " NCBI dbSNP merge history.",
+        " MyChem.info aggregation.",
+        " ChEMBL native records and carried component.",
+        " Open Targets.",
+        " openFDA SPL labels.",
+        " NLM DailyMed Structured Product Labels.",
+        " Drugs@FDA application records.",
+        " European Medicines Agency.",
+        " WHO finished pharmaceutical products.",
+        " WHO Model List of Essential Medicines, from the WHO eEML.",
+        " DDInter interaction records.",
+        " MyChem DrugBank Open identity subset only.",
+        " MyChem DrugCentral component.",
+        " MyChem Guide to Pharmacology component.",
+        " MyChem UNII identities.",
+        " MyChem NDC package identities.",
+        " MyChem openFDA cross-references only.",
+        " Ontology Lookup Service.",
+        " MyDisease.info aggregation.",
+        " Monarch associations.",
+        " SEER Explorer.",
+        " MONDO published ontology content.",
+        " Disease Ontology published content.",
+        " NCI Thesaurus ontology content.",
+        " HPO-published annotations.",
+        " Reviewed Orphadata Science content.",
+        " Separately licensed OMIM payload only.",
+        " openFDA FAERS drug adverse event reports.",
+        " CDC WONDER vaccine report summaries.",
+        " openFDA MAUDE device event reports.",
+        " Source-reported MedDRA reaction labels and versions.",
+        " Source-carried GMDN device terminology.",
+        " NCBI Genetic Testing Registry public reports.",
+        " WHO prequalified in vitro diagnostics.",
+        " FDA companion diagnostic device tables.",
+        " openFDA premarket approval submissions.",
+        " FDA native 510(k) clearance records.",
+        " openFDA medical device product recall records.",
+        " FDA drug enforcement recall records.",
+        " openFDA published Complete Response Letters.",
+        " FDA Drug Safety Communications web pages.",
+        " FDA potential safety signals from quarterly reports.",
+        " FDA cancer indications with withdrawn accelerated approval.",
+        " FDA Purple Book biologic product roster.",
+        " Clinical Pharmacogenetics Implementation Consortium.",
+        " ClinPGx pharmacogenomics annotations.",
+        " Public cBioPortal with study-specific reuse terms.",
+        " Cellosaurus cell line identity.",
+        " Orphadata Science epidemiology and natural-history files.",
+        " STRING.",
+        " NIH RePORTER research project grants."
+      ],
+      "x-extensible-enum": [
+        "hgnc",
+        "mygene",
+        "reactome",
+        "wikipathways",
+        "hpa",
+        "uniprot",
+        "interpro",
+        "complex-portal",
+        "gnomad",
+        "clinvar",
+        "erepo",
+        "gwas",
+        "clingen",
+        "gencc",
+        "pubmed",
+        "europepmc",
+        "litvar",
+        "litsense",
+        "semantic-scholar",
+        "orcid",
+        "pmc-oa",
+        "icite",
+        "pubtator",
+        "ctgov",
+        "nci",
+        "civic",
+        "hotspots",
+        "alphagenome",
+        "oncokb",
+        "myvariant",
+        "car",
+        "mutalyzer",
+        "variantvalidator",
+        "dbsnp",
+        "mychem",
+        "chembl",
+        "opentargets",
+        "openfda-label",
+        "dailymed",
+        "drugsfda",
+        "ema",
+        "who-pq",
+        "who-eml",
+        "ddinter",
+        "drugbank-open",
+        "drugcentral",
+        "gtopdb",
+        "unii",
+        "ndc",
+        "openfda-xref",
+        "ols",
+        "mydisease",
+        "monarch",
+        "seer",
+        "mondo",
+        "doid",
+        "ncit",
+        "hpo",
+        "orphanet",
+        "omim",
+        "faers",
+        "vaers",
+        "maude",
+        "meddra",
+        "gmdn",
+        "gtr",
+        "who-ivd",
+        "fda-cdx",
+        "fda-pma",
+        "fda-510k",
+        "fda-device-recall",
+        "fda-drug-recall",
+        "fda-crl",
+        "fda-dsc",
+        "fda-safety-signals",
+        "fda-withdrawn-approvals",
+        "purple-book",
+        "cpic",
+        "clinpgx",
+        "cbioportal",
+        "cellosaurus",
+        "orphadata",
+        "string-db",
+        "nih-reporter"
+      ]
+    },
+    "Reply_SourceIdentifierNamespace": {
+      "description": "A source-stated authority or an explicit unknown authority, represented by the string unknown.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_SourceIdentifier_uint64": {
+      "description": "Identifier paired with its issuing authority. The unknown namespace means no authority was stated.",
+      "properties": {
+        "id": {
+          "description": "Identifier as supplied, preserving its scalar type and precision; a numeric\nidentifier stays within the safe integer range.",
+          "format": "uint64",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "namespace": {
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
+          "description": "Issuing authority as written. The literal unknown represents an unstated authority."
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "Reply_SourceNotice": {
+      "description": "A source notice or request recovery step.",
+      "oneOf": [
+        {
+          "description": "Source-stated spellings actually searched.",
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/Reply_Text",
+              "description": "Whole caller-supplied name."
+            },
+            "kind": {
+              "const": "drug-name-search",
+              "type": "string"
+            },
+            "message": {
+              "description": "Why the names were expanded or retained.",
+              "type": "string"
+            },
+            "names": {
+              "description": "Names actually searched; ambiguous identities retain the typed name only.",
+              "items": {
+                "$ref": "#/$defs/Reply_Text"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "input",
+            "names",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Variant spellings and registry fields actually searched.",
+          "properties": {
+            "codon": {
+              "description": "Codon forms searched, which match trials written for any change at that position.",
+              "items": {
+                "$ref": "#/$defs/Reply_Text"
+              },
+              "type": "array"
+            },
+            "input": {
+              "$ref": "#/$defs/Reply_Text",
+              "description": "Whole caller-supplied variant or criteria text."
+            },
+            "kind": {
+              "const": "variant-search",
+              "type": "string"
+            },
+            "message": {
+              "description": "What was searched, where, and how to search the typed text only.",
+              "type": "string"
+            },
+            "spellings": {
+              "description": "Spellings of the same change actually searched, including the typed text.",
+              "items": {
+                "$ref": "#/$defs/Reply_Text"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "input",
+            "spellings",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Local request limits, source observations and recovery guidance.",
+          "properties": {
+            "data_date": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceReleaseDate"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Retained publisher dataset date, independent of acquisition and record events."
+            },
+            "kind": {
+              "const": "request-guidance",
+              "type": "string"
+            },
+            "message": {
+              "description": "Reviewed guidance; any quoted provider wording remains source data.",
+              "type": "string"
+            },
+            "retry_after_seconds": {
+              "description": "Seconds left before another source request may be admitted.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Release metadata from a registry request made independently of the returned records.",
+          "properties": {
+            "data_date": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reply_SourceReleaseDate"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Date or processing timestamp the registry reported, when available."
+            },
+            "kind": {
+              "const": "registry-release",
+              "type": "string"
+            },
+            "message": {
+              "description": "Description of the independently checked release.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Registered conditions lack the literal words requested in a condition search.",
+          "properties": {
+            "kind": {
+              "const": "condition-word-mismatch",
+              "type": "string"
+            },
+            "message": {
+              "description": "The source searches several fields and can expand terms; no expansion cause is inferred.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A checked provider answer survived a local cache failure.",
+          "properties": {
+            "kind": {
+              "const": "cache-problem",
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/$defs/Reply_CacheProblem",
+              "description": "Bounded local failure without paths or database diagnostics."
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The source still has graph pages after the bounded fetch window.",
+          "properties": {
+            "fallback": {
+              "$ref": "#/$defs/Reply_Text",
+              "description": "Default-source command offering another graph view."
+            },
+            "kind": {
+              "const": "graph-truncated",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "fallback"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An empty LitVar lookup can be repeated with a caller-supplied rsID.",
+          "properties": {
+            "kind": {
+              "const": "litvar-rsid-hint",
+              "type": "string"
+            },
+            "message": {
+              "description": "Guidance that never supplies or infers an rsID.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "PubMed supplied a named ESearch warning without changing its phrases.",
+          "properties": {
+            "kind": {
+              "const": "pubmed-warning",
+              "type": "string"
+            },
+            "name": {
+              "description": "Original provider warning name, including names added by PubMed later.",
+              "type": "string"
+            },
+            "phrases": {
+              "description": "Original provider phrases, preserving whitespace and quotes.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "PubMed did not index these words.",
+          "properties": {
+            "kind": {
+              "const": "not-found-words",
+              "type": "string"
+            },
+            "words": {
+              "description": "Whole source words.",
+              "items": {
+                "$ref": "#/$defs/Reply_Text"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reply_SourceOutcome": {
+      "description": "One source's outcome with source notices and request guidance.",
+      "properties": {
+        "copies": {
+          "description": "Acquisition provenance of contributing copies without their own dated payload.",
+          "items": {
+            "$ref": "#/$defs/Reply_CopyReceipt"
+          },
+          "type": "array"
+        },
+        "count": {
+          "description": "Provider matching count.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "notices": {
+          "description": "Source notices and request recovery guidance.",
+          "items": {
+            "$ref": "#/$defs/Reply_SourceNotice"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Reason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Failure or stale-fallback reason."
+        },
+        "registry_version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_SourceReleaseVersion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Version from a registry request made independently of the returned records."
+        },
+        "retrieved_count": {
+          "description": "Number of retrieved identities.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_Source",
+          "description": "Asked source."
+        },
+        "state": {
+          "$ref": "#/$defs/Reply_SourceState",
+          "description": "Retained state."
+        },
+        "term": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exact provider search term."
+        },
+        "use": {
+          "$ref": "#/$defs/Reply_Use",
+          "description": "Reviewed source use category; publisher terms remain authoritative: see `help sources`."
+        }
+      },
+      "required": [
+        "source",
+        "use",
+        "state"
+      ],
+      "type": "object"
+    },
+    "Reply_SourceRecord": {
+      "description": "The source's own entry for an entity.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Identifier the publisher assigns to the entry."
+        },
+        "namespace": {
+          "$ref": "#/$defs/Reply_SourceIdentifierNamespace",
+          "description": "Issuing authority as written; the literal unknown means the publisher stated none."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Link to the entry on the publisher's site.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "namespace",
+        "id"
+      ],
+      "type": "object",
+      "x-identifier": true
+    },
+    "Reply_SourceReleaseDate": {
+      "description": "A release date or month exactly as the publisher writes it; an unfamiliar form is kept as text.",
+      "type": "string"
+    },
+    "Reply_SourceReleaseVersion": {
+      "description": "A release version a publisher or registry states, kept as written apart from surrounding whitespace.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_SourceState": {
+      "description": "State of a source actually asked by the command.",
+      "enum": [
+        "ok",
+        "stale",
+        "syncing",
+        "failed",
+        "skipped"
+      ],
+      "type": "string"
+    },
+    "Reply_SourceText": {
+      "description": "Unchanged free source text, including empty values and surrounding whitespace.",
+      "type": "string"
+    },
+    "Reply_Span0": {
+      "description": "A zero-based half-open span with ordered bounds; empty spans are valid.",
+      "properties": {
+        "end": {
+          "description": "Zero-based interbase end offset, excluded from the span.",
+          "format": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "start": {
+          "description": "Zero-based interbase start offset, included in the span.",
+          "format": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "Reply_Status": {
+      "description": "Overall command outcome.",
+      "enum": [
+        "complete",
+        "partial",
+        "absent",
+        "failed"
+      ],
+      "type": "string"
+    },
+    "Reply_Step": {
+      "description": "A command argument list spelled from a typed action.",
+      "properties": {
+        "args": {
+          "description": "CLI and MCP arguments.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/Reply_StepKind",
+          "description": "Purpose of the action."
+        },
+        "options": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Options this call also takes, each with a placeholder to fill in, such as\n`\"--decision-from\": \"<YYYY-MM-DD>\"`; add any of them to `args`. MCP names them as tool\narguments. Absent when the step is only runnable as it is.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "Reply_StepKind": {
+      "description": "Purpose of an available next command.",
+      "enum": [
+        "restart",
+        "section",
+        "sort",
+        "page",
+        "fresh",
+        "disambiguate",
+        "pivot",
+        "sync",
+        "key",
+        "configure"
+      ],
+      "type": "string"
+    },
+    "Reply_Strand": {
+      "description": "Source-stated forward or reverse strand.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Forward strand.",
+        " Reverse strand."
+      ],
+      "x-extensible-enum": [
+        "+",
+        "-"
+      ]
+    },
+    "Reply_Summary": {
+      "description": "A whole source-provided summary with attribution and stated date precision.",
+      "properties": {
+        "dated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_PublisherDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date stated by the source, if any."
+        },
+        "source": {
+          "$ref": "#/$defs/Reply_SummarySource",
+          "description": "The summary's attribution, independent of the fetching provider."
+        },
+        "text": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Entire summary text."
+        }
+      },
+      "required": [
+        "text",
+        "source"
+      ],
+      "type": "object"
+    },
+    "Reply_SummarySource": {
+      "description": "The attribution on a source-provided summary, independent of fetch providers.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " RefSeq attribution."
+      ],
+      "x-extensible-enum": [
+        "refseq"
+      ]
+    },
+    "Reply_Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_TissueNtpm": {
+      "description": "One tissue's RNA abundance from the Human Protein Atlas, in normalized transcripts per million.",
+      "properties": {
+        "ntpm": {
+          "$ref": "#/$defs/Reply_WithUnit_RnaAbundance_RnaUnit",
+          "description": "Finite nonnegative abundance in nTPM."
+        },
+        "tissue": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Tissue name exactly as the atlas gives it."
+        }
+      },
+      "required": [
+        "tissue",
+        "ntpm"
+      ],
+      "type": "object"
+    },
+    "Reply_UniProtAcc": {
+      "description": " A whole UniProt base accession, without an isoform suffix.",
+      "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})$",
+      "type": "string"
+    },
+    "Reply_Use": {
+      "description": "Reviewed source-use category, without inferring rights in individual records.",
+      "enum": [
+        "open",
+        "attribution",
+        "noncommercial",
+        "licensed",
+        "per-record"
+      ],
+      "type": "string"
+    },
+    "Reply_WithUnit_RnaAbundance_RnaUnit": {
+      "description": "A source number with its explicitly stated unit; missing units stay absent.",
+      "properties": {
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_RnaUnit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Publisher unit or code, without conversion or inference."
+        },
+        "value": {
+          "$ref": "#/$defs/Reply_RnaAbundance",
+          "description": "Unchanged numeric source value."
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    },
+    "Reply_WithdrawnGene": {
+      "description": "One withdrawn HGNC record and the records HGNC says it was merged into.",
+      "properties": {
+        "hgnc_id": {
+          "$ref": "#/$defs/Reply_HgncId",
+          "description": "HGNC identifier the withdrawn record had."
+        },
+        "hgnc_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_HgncStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Status HGNC's withdrawn file gives the record, absent if HGNC gave one outside the\nlisted statuses."
+        },
+        "merged_into": {
+          "description": "Every HGNC record the withdrawn file names as a merge destination.",
+          "items": {
+            "$ref": "#/$defs/Reply_HgncId"
+          },
+          "type": "array"
+        },
+        "symbol": {
+          "$ref": "#/$defs/Reply_GeneSymbol",
+          "description": "Symbol the withdrawn record had."
+        },
+        "unlisted_hgnc_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Withdrawn-file status outside the listed statuses, kept as HGNC spells it while\nhgnc_status stays empty."
+        }
+      },
+      "required": [
+        "hgnc_id",
+        "symbol"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biomcp.gene-cards/16",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One versioned command response; schema identity comes only from its body type.\nJSON readers ignore unknown fields and unknown growable enum values within a major.",
+  "properties": {
+    "absent": {
+      "description": "IDs a get of several did not find while it found others; each item says so too.",
+      "items": {
+        "$ref": "#/$defs/Reply_Text"
+      },
+      "type": "array"
+    },
+    "fields": {
+      "description": "The row fields the caller chose with `--fields`, as given; absent without them.\nEach row keeps those, its required keys and identifiers; other keys are left out.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "incomplete": {
+      "description": "What a `partial` reply is missing; present only on `partial` replies.",
+      "items": {
+        "$ref": "#/$defs/Reply_Incomplete"
+      },
+      "type": "array"
+    },
+    "local_error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_CacheProblem"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Bounded local cache or recording failure, independent of provider outcomes."
+    },
+    "next": {
+      "description": "Available next commands.",
+      "items": {
+        "$ref": "#/$defs/Reply_Step"
+      },
+      "type": "array"
+    },
+    "page": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PageInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Page bounds and total. A row page with no rows includes an empty array for its primary collection."
+    },
+    "problems": {
+      "description": "Rejected source fields.",
+      "items": {
+        "$ref": "#/$defs/Reply_Problem"
+      },
+      "type": "array"
+    },
+    "query": {
+      "$ref": "#/$defs/Reply_GeneGet",
+      "description": "Parsed query."
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_GeneCards"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Answer when available."
+    },
+    "schema": {
+      "const": "biomcp.gene-cards/16",
+      "type": "string"
+    },
+    "sources": {
+      "description": "Sources actually asked.",
+      "items": {
+        "$ref": "#/$defs/Reply_SourceOutcome"
+      },
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/Reply_Status",
+      "description": "Overall outcome."
+    }
+  },
+  "required": [
+    "schema",
+    "status",
+    "query"
+  ],
+  "title": "Envelope",
+  "type": "object"
+}

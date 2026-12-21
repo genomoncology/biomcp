@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796051492,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 4514,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:12468\tUBC\tubiquitin C\tprotein-coding gene\tgene with protein product\tApproved\t12q24.3\t\tpolyubiquitin-C\t\t\tUbiquitins\t3484\t1991-10-23\t\t\t2023-01-20\t7316\tENSG00000150991\tOTTHUMG00000044421\tuc031zre.2\t\tNM_021009\tCCDS9260\tP0CG48\t\"1315303|11872750\"\tMGI:98889\tRGD:621244\t\t\t191340\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:12468\t\"ENST00000339647.6|NM_021009.7\"\t\n"
+      }
+    }
+  ]
+}

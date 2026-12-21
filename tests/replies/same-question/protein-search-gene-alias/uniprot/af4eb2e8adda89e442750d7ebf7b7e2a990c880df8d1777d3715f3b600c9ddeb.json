@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3AERBB2%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1796779019,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 1,
+        "next": null
+      },
+      "delay_ms": 514,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"P04626","uniProtkbId":"ERBB2_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Receptor tyrosine-protein kinase erbB-2"},"ecNumbers":[{"value":"2.7.10.1"}]},"alternativeNames":[{"fullName":{"value":"Metastatic lymph node gene 19 protein"},"shortNames":[{"value":"MLN 19"}]},{"fullName":{"value":"Proto-oncogene Neu"}},{"fullName":{"value":"Proto-oncogene c-ErbB-2"}},{"fullName":{"value":"Tyrosine kinase-type cell surface receptor HER2"}},{"fullName":{"value":"p185erbB2"}}],"cdAntigenNames":[{"value":"CD340"}],"flag":"Precursor"},"genes":[{"geneName":{"value":"ERBB2"},"synonyms":[{"value":"HER2"},{"value":"MLN19"},{"value":"NEU"},{"value":"NGL"}]}],"sequence":{"length":1255},"extraAttributes":{"uniParcId":"UPI000003F55F"}}]}
+      }
+    }
+  ]
+}

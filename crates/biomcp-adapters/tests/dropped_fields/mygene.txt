@@ -1,0 +1,4 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/*/_id
+/*/_version
+/*/genomic_pos/ensemblgene

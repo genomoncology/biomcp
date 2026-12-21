@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796701163,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5953,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:16627\tCHEK2\tcheckpoint kinase 2\tprotein-coding gene\tgene with protein product\tApproved\t22q12.1\t\"CDS1|CHK2|HuCds1|PP1425|bA444G7\"\t\tRAD53\t\"CHK2 (checkpoint, S.pombe) homolog|CHK2 checkpoint homolog (S. pombe)\"\tCheckpoint kinase 2 family\t3543\t2001-09-19\t2001-09-27\t2011-11-11\t2023-01-20\t11200\tENSG00000183765\tOTTHUMG00000151023\tuc003adu.2\tAF086904\tNM_001005735\t\"CCDS13843|CCDS13844|CCDS33629|CCDS93141\"\tO96017\t\"9836640|10097108\"\tMGI:1355321\tRGD:621543\tLRG_302|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_302.xml\tCHEK2\t604373\t\t\t\t\t119394\t\t\t\t\tHGNC:16627\t\t\t\t\t\t\t\t\t\tHGNC:16627\t\"ENST00000404276.6|NM_007194.4\"\tHGNC:16627\n"
+      }
+    }
+  ]
+}

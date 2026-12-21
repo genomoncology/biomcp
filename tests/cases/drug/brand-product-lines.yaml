@@ -1,0 +1,24 @@
+feature: drug-name-get
+story: "A brand MyChem lists as products of different ingredients, none of them the opened drug alone, never says complete: Robitussin opens guaifenesin, which ChEMBL names Robitussin, but every product sold as Robitussin adds dextromethorphan and another drug, so the reply is partial and lists the sets; Akynzeo opens one of its products and says the same. A combination found under a label's ingredient text names the typed brand: Contrave Extended-Release, not NALTREXONE HYDROCHLORIDE AND BUPROPION HYDROCHLORIDE."
+live_check: public
+verified: "Recorded live on 2026-12-09 with scripts/fill_replays.py --replace in the 1428 review, and again for 1431, which put Akynzeo in Theraflu's place (29 KB of replies against 1.9 MB) and Contrave Extended-Release in Motrin PM's (0.8 MB against 5.7 MB); each proves the same rule. Before the 1428 review Robitussin and Theraflu said complete on guaifenesin and on product 0067-0107, and Motrin PM's reason began with the label's ingredient text."
+replay: drug/brand-product-lines
+steps:
+  - run: [get, drug, Robitussin]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/id: HSRJKNPTNIJEKV-UHFFFAOYSA-N
+      /result/header/name_resolution/reason: 'MyChem lists products sold as Robitussin with 2 different sets of ingredients (dextromethorphan, doxylamine and guaifenesin; chlorpheniramine, dextromethorphan and guaifenesin), and none is this record''s drug alone, so this record is not what every product sold as Robitussin contains.'
+  - run: [get, drug, Akynzeo]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/name_resolution/reason: 'MyChem lists products sold as Akynzeo with 2 different sets of ingredients (fosnetupitant and palonosetron; netupitant and palonosetron), and none is this record''s drug alone, so this record is not what every product sold as Akynzeo contains.'
+      /result/header/id: 73594-0231
+  - run: [get, drug, Contrave Extended-Release]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/name_resolution/input: Contrave Extended-Release
+      /result/header/name_resolution/reason: 'Contrave Extended-Release is a combination product of bupropion and naltrexone, so no one drug record is its own; this is bupropion''s record, and the alternatives open the other ingredients.'

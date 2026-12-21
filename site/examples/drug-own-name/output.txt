@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "id": "JYGXADMDTFJGBT-VWUMJDOOSA-N",
+  "name": "Hydrocortisone",
+  "name_resolution": {
+    "input": "hydrocortisone",
+    "ranking": "drug records before product-only records; own name before synonym or salt form, then highest MyChem score among name matches, then exact brand before generic",
+    "total": 4,
+    "reason": "MyChem scored 1 other drug higher for this name; this record opens because it carries the name as its own, the others as a synonym or a salt form."
+  }
+}

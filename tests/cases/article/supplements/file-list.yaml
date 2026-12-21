@@ -1,0 +1,41 @@
+{
+  "live_check": "public",
+  "feature": "article-supplements",
+  "story": "file-list",
+  "replay": "article/supplements/live",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "28944238",
+        "supplements"
+      ],
+      "expect": {
+        "/result/items/0/sections/supplements/data/license": "cc_by",
+        "/result/items/0/sections/supplements/data/files/*/name": [
+          "MGG3-5-553-s001.pdf",
+          "MGG3-5-553-s002.xlsx"
+        ],
+        "/result/items/0/sections/supplements/data/files/*/url": [
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC5606870.1/MGG3-5-553-s001.pdf?md5=13e1b3cada043c863b28fc7c4e9cb103",
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC5606870.1/MGG3-5-553-s002.xlsx?md5=948118f774a76cb1b0dd503d52ed7355"
+        ]
+      },
+      "max_bytes": 4457
+    },
+    {
+      "run": [
+        "article",
+        "supplement",
+        "28944238",
+        "MGG3-5-553-s001.pdf"
+      ],
+      "expect": {
+        "/result/content/data/reason": "unsupported",
+        "/result/content/data/url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5606870.1/MGG3-5-553-s001.pdf?md5=13e1b3cada043c863b28fc7c4e9cb103"
+      }
+    }
+  ],
+  "verified": "Measured 3876 bytes through the captured public command in pm job j42069, after 1016 added license_terms; the 4457-byte ceiling adds 15 percent. No equivalent 0.9 output includes this license and confined URL. tests/replies/article/supplements/README.md identifies the actual CC BY supplement capture and unchanged source workbook; the nightly run executes the public supplement request."
+}

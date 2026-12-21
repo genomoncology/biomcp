@@ -1,0 +1,43 @@
+{
+  "verified": "tests/replies/drug/label-no-reference provenance.json records the live openFDA and Drugs@FDA replies of 2026-12-08 (job j58425) and their body hashes; the Purple Book reference designations come from the bundled October 2026 snapshot.",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "When no label under a name is a Reference Listed Drug (the valproate sodium injection and valproic acid labels are all generics whose reference products are discontinued), the reply says none is marked; their labels belong to several FDA applications, so the reply lists those applications, opens the first by application number as one of several, and is partial rather than picking one by date.",
+  "replay": "drug/label-no-reference",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "valproate",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/result/identity/id": "8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad",
+        "/result/identity/name_resolution/reason": "chose Valproate Sodium (8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad) of 5 labels: 5 carry the asked name as their own brand or generic name; none of those is marked a Reference Listed Drug in Drugs@FDA or a reference product in the Purple Book; the name matches 3 FDA products: Valproate Sodium (ANDA076295, INTRAVENOUS, set 8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad); Valproate Sodium (ANDA076539, INTRAVENOUS, set 3dfb6da1-f66a-4618-9f74-d2d6c16c0b58); Valproate Sodium (ANDA078523, INTRAVENOUS, set bcf57b31-4811-4104-82b3-46fb91a53ee0); the first by application number is shown, as one of several"
+      },
+      "max_bytes": 8400
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "valproic acid",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/result/identity/id": "3b124a29-30bd-d30e-e063-6294a90ac4ca",
+        "/result/identity/name_resolution/reason": "chose Valproic Acid (3b124a29-30bd-d30e-e063-6294a90ac4ca) of 23 labels: 23 carry the asked name as their own brand or generic name; none of those is marked a Reference Listed Drug in Drugs@FDA or a reference product in the Purple Book; the name matches 7 FDA products: Valproic Acid (ANDA070868, ORAL, set 3b124a29-30bd-d30e-e063-6294a90ac4ca); Valproic Acid (ANDA073178, ORAL, set 2314af65-b928-42a9-91eb-6372909ab4f5); Valproic (ANDA073229, ORAL, set cef3e335-5891-412f-89c4-79fcd2f145b7); Valproic Acid (ANDA073484, ORAL, set ceb52870-76d0-4108-a1d4-ba7096fbacdd); VALPROIC ACID (ANDA075379, ORAL, set 4b619f73-44e5-4a99-b425-a96cb2228c87), and 2 more; the first by application number is shown, as one of several"
+      },
+      "max_bytes": 8800
+    }
+  ]
+}

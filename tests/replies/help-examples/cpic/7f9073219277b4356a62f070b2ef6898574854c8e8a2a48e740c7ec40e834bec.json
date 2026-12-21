@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/gene?select=symbol%2Chgncid%2Cncbiid%2Censemblid%2Cclinpgxid%2Clookupmethod%2Cversion&symbol=eq.DPYD&limit=5&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1796714644,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "0-0/1",
+      "delay_ms": 491,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"symbol":"DPYD","hgncid":"HGNC:3012","ncbiid":"282617","ensemblid":"ENSG00000188641","clinpgxid":"PA145","lookupmethod":"ACTIVITY_SCORE","version":463}]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"method":"GET","source":"cellosaurus","url":"https://api.cellosaurus.org/search/cell-line?q=dr%3A%22ACH-000362%22&format=txt&fields=ac&rows=0","exchanges":[{"fetched":1796264150,"status":200,"content_type":"text/plain; charset=utf-8","delay_ms":0,"retry_after_ms":null,"body":{"kind":"sidecar","value":"3204cfd67ee04eb65ad16a3928a1f01050e0f14bb467fb19794c63c028a11690-0.bin"}}]}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=ELIQUIS",
+  "exchanges": [
+    {
+      "fetched": 1796745043,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 114,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data": [{"spl_version": 39, "published_date": "Dec 07, 2026", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [CARDINAL HEALTH 107, LLC]", "setid": "a454cd24-0c6d-46e8-b1e4-197388606175"}, {"spl_version": 39, "published_date": "Nov 12, 2026", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED ELIQUIS 30-DAY STARTER PACK (APIXABAN) KIT ELIQUIS (APIXABAN) TABLET, FOR SUSPENSION ELIQUIS SPRINKLE (APIXABAN) CAPSULE [E.R. SQUIBB & SONS, L.L.C.]", "setid": "e9481622-7cc6-418a-acb6-c5450daae9b0"}, {"spl_version": 5, "published_date": "Sep 25, 2026", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [APHENA PHARMA SOLUTIONS - TENNESSEE, LLC]", "setid": "41a133ef-e461-48ad-8221-b735bdd0ec25"}, {"spl_version": 2, "published_date": "Sep 14, 2026", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [REMEDYREPACK INC.]", "setid": "7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e"}, {"spl_version": 2, "published_date": "Feb 05, 2025", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [APHENA PHARMA SOLUTIONS - TENNESSEE, LLC ]", "setid": "1523ab32-2c2c-6501-e063-6394a90aa0b3"}, {"spl_version": 23, "published_date": "Nov 27, 2024", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [A-S MEDICATION SOLUTIONS]", "setid": "33a9046a-41cc-46c1-becc-2ff4d7d71538"}, {"spl_version": 9, "published_date": "Aug 05, 2024", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [REDPHARM DRUG, INC.]", "setid": "8917e527-990a-17c0-e053-2a95a90a4631"}, {"spl_version": 2, "published_date": "Jul 01, 2024", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [PROFICIENT RX LP]", "setid": "33752f5d-2ca7-45c0-8292-b54742219b97"}, {"spl_version": 3, "published_date": "May 11, 2023", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [A-S MEDICATION SOLUTIONS]", "setid": "2f47aa0e-0235-4220-85dd-dfcb8ad0d009"}, {"spl_version": 1, "published_date": "May 04, 2023", "title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [A-S MEDICATION SOLUTIONS]", "setid": "fd383ae7-1e34-44ef-b8f1-ca6906dfbcef"}], "metadata": {"db_published_date": "Dec 07, 2026 11:07:36PM EST", "elements_per_page": 100, "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=ELIQUIS", "next_page_url": "null", "total_elements": 10, "total_pages": 1, "current_page": 1, "previous_page": "null", "previous_page_url": "null", "next_page": "null"}}
+      }
+    }
+  ]
+}

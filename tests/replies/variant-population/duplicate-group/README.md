@@ -1,0 +1,1 @@
+The gnomAD response reuses the synthetic `main` fixture described in [the population fixture notes](../README.md). It repeats the first exome group without changing the request or the allele totals. The ClinGen Allele Registry reply is unchanged.

@@ -1,0 +1,48 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=MET%5BGENE%5D%20AND%20%22c.3028G%3EA%22%5BVRNM%5D&retmode=json&retmax=10&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1797685260,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esearch",
+            "version": "0.3"
+          },
+          "esearchresult": {
+            "count": "1",
+            "retmax": "1",
+            "retstart": "0",
+            "idlist": [
+              "983225"
+            ],
+            "translationset": [],
+            "translationstack": [
+              {
+                "term": "MET[GENE]",
+                "field": "GENE",
+                "count": "5108",
+                "explode": "N"
+              },
+              {
+                "term": "\"c0x2e3028G0x3eA\"[VRNM]",
+                "field": "VRNM",
+                "count": "188",
+                "explode": "N"
+              },
+              "AND"
+            ],
+            "querytranslation": "MET[GENE] AND \"c0x2e3028G0x3eA\"[VRNM]"
+          }
+        }
+      }
+    }
+  ]
+}

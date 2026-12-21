@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%2216edd46e-28b8-f06d-e063-6394a90ae31b%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796230268,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 517,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "e873e5b31c3ddc20dba886b45f6dd7b94724c95e8c392a18eeead32835f97782-0.bin"
+      }
+    }
+  ]
+}

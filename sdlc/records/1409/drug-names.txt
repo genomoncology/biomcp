@@ -1,0 +1,388 @@
+# base and salt pairs
+metformin
+metformin hydrochloride
+morphine
+morphine sulfate
+sertraline
+sertraline hydrochloride
+amlodipine
+amlodipine besylate
+atorvastatin
+atorvastatin calcium
+rosuvastatin
+rosuvastatin calcium
+metoprolol
+metoprolol succinate
+metoprolol tartrate
+diclofenac
+diclofenac sodium
+diclofenac potassium
+naproxen
+naproxen sodium
+warfarin
+warfarin sodium
+levothyroxine
+levothyroxine sodium
+clopidogrel
+clopidogrel bisulfate
+omeprazole
+omeprazole magnesium
+esomeprazole
+esomeprazole magnesium
+pantoprazole
+pantoprazole sodium
+lidocaine
+lidocaine hydrochloride
+diphenhydramine
+diphenhydramine hydrochloride
+tramadol
+tramadol hydrochloride
+oxycodone
+oxycodone hydrochloride
+fentanyl
+fentanyl citrate
+sildenafil
+sildenafil citrate
+tamoxifen
+tamoxifen citrate
+erlotinib
+erlotinib hydrochloride
+imatinib
+imatinib mesylate
+sunitinib
+sunitinib malate
+lapatinib
+lapatinib ditosylate
+sorafenib
+sorafenib tosylate
+dasatinib
+doxorubicin
+doxorubicin hydrochloride
+irinotecan
+irinotecan hydrochloride
+gemcitabine
+gemcitabine hydrochloride
+ondansetron
+ondansetron hydrochloride
+heparin
+heparin sodium
+enoxaparin
+enoxaparin sodium
+valproic acid
+valproate sodium
+divalproex sodium
+penicillin g
+penicillin g potassium
+amoxicillin
+ampicillin
+ampicillin sodium
+ciprofloxacin
+ciprofloxacin hydrochloride
+doxycycline
+doxycycline hyclate
+propranolol
+propranolol hydrochloride
+ketamine
+ketamine hydrochloride
+methylphenidate
+methylphenidate hydrochloride
+bupropion
+bupropion hydrochloride
+venlafaxine
+fluoxetine
+fluoxetine hydrochloride
+quetiapine
+quetiapine fumarate
+codeine
+codeine phosphate
+clomacran
+clomacran phosphate
+dilevalol
+dilevalol hydrochloride
+# steroids and esters
+hydrocortisone
+hydrocortisone acetate
+hydrocortisone butyrate
+hydrocortisone valerate
+hydrocortisone sodium succinate
+prednisolone
+prednisolone acetate
+prednisolone phosphate
+prednisolone sodium phosphate
+prednisone
+methylprednisolone
+methylprednisolone acetate
+methylprednisolone sodium succinate
+dexamethasone
+dexamethasone sodium phosphate
+dexamethasone acetate
+betamethasone
+betamethasone valerate
+betamethasone dipropionate
+triamcinolone
+triamcinolone acetonide
+fluticasone
+fluticasone propionate
+fluticasone furoate
+mometasone
+mometasone furoate
+beclomethasone
+beclomethasone dipropionate
+budesonide
+cortisone
+cortisone acetate
+fludrocortisone
+fludrocortisone acetate
+clobetasol
+clobetasol propionate
+testosterone
+testosterone cypionate
+testosterone enanthate
+testosterone undecanoate
+estradiol
+estradiol valerate
+estradiol cypionate
+progesterone
+medroxyprogesterone
+medroxyprogesterone acetate
+megestrol
+megestrol acetate
+norethindrone
+norethindrone acetate
+nandrolone
+nandrolone decanoate
+# brands
+Keytruda
+Gleevec
+Tylenol
+Advil
+Lipitor
+Crestor
+Humira
+Herceptin
+Opdivo
+Tagrisso
+Ozempic
+Wegovy
+Eliquis
+Xarelto
+Januvia
+Plavix
+Nexium
+Prilosec
+Zoloft
+Prozac
+Lexapro
+Viagra
+Cialis
+Synthroid
+Lantus
+Enbrel
+Remicade
+Rituxan
+Avastin
+Revlimid
+Imbruvica
+Ibrance
+Xtandi
+Zytiga
+Lynparza
+Tecentriq
+Yervoy
+Kadcyla
+Enhertu
+Solu-Cortef
+Cortef
+Orapred
+Glucophage
+Coumadin
+Lasix
+Zofran
+Benadryl
+Motrin
+Aleve
+Entresto
+# biologics
+pembrolizumab
+nivolumab
+trastuzumab
+bevacizumab
+rituximab
+adalimumab
+infliximab
+etanercept
+cetuximab
+atezolizumab
+ipilimumab
+durvalumab
+daratumumab
+denosumab
+trastuzumab deruxtecan
+trastuzumab emtansine
+insulin glargine
+insulin lispro
+semaglutide
+liraglutide
+tirzepatide
+filgrastim
+pegfilgrastim
+epoetin alfa
+blinatumomab
+tocilizumab
+ustekinumab
+secukinumab
+dupilumab
+omalizumab
+# withdrawn drugs
+rofecoxib
+valdecoxib
+cerivastatin
+troglitazone
+sibutramine
+terfenadine
+astemizole
+cisapride
+fenfluramine
+dexfenfluramine
+phenylpropanolamine
+thalidomide
+rimonabant
+lorcaserin
+propoxyphene
+tegaserod
+pemoline
+bromfenac
+mibefradil
+grepafloxacin
+trovafloxacin
+ranitidine
+ranitidine hydrochloride
+# research codes
+STI571
+STI-571
+MK-3475
+AZD9291
+BMS-936558
+PLX4032
+GDC-0941
+LY2835219
+PD-0332991
+ABT-199
+AMG 510
+MRTX849
+BAY 43-9006
+ZD1839
+OSI-774
+CP-690550
+RG7204
+TAK-788
+JNJ-54767414
+LOXO-292
+# elements and simple substances
+calcium
+zinc
+iron
+magnesium
+potassium
+sodium
+lithium
+copper
+selenium
+iodine
+oxygen
+nitrogen
+helium
+carbon dioxide
+nitrous oxide
+nitric oxide
+water
+sulfur
+silver
+gold
+aluminum
+fluoride
+sodium fluoride
+sodium chloride
+potassium chloride
+calcium chloride
+calcium carbonate
+calcium gluconate
+zinc acetate
+zinc oxide
+zinc sulfate
+magnesium sulfate
+magnesium oxide
+lithium carbonate
+ferrous sulfate
+glucose
+dextrose
+ethanol
+alcohol
+glycerin
+urea
+menthol
+camphor
+caffeine
+nicotine
+aspirin
+acetaminophen
+paracetamol
+ibuprofen
+salicylic acid
+ascorbic acid
+folic acid
+cholecalciferol
+vitamin d
+vitamin c
+hydrogen peroxide
+# oncology and common generics
+osimertinib
+vemurafenib
+dabrafenib
+trametinib
+olaparib
+palbociclib
+abemaciclib
+ibrutinib
+venetoclax
+sotorasib
+adagrasib
+gefitinib
+tofacitinib
+selpercatinib
+cisplatin
+carboplatin
+oxaliplatin
+paclitaxel
+docetaxel
+methotrexate
+methotrexate sodium
+cyclophosphamide
+fluorouracil
+capecitabine
+vincristine
+vincristine sulfate
+etoposide
+etoposide phosphate
+leucovorin
+leucovorin calcium
+letrozole
+anastrozole
+lenalidomide
+bortezomib
+insulin
+epinephrine
+norepinephrine
+dopamine
+dopamine hydrochloride
+atropine
+atropine sulfate
+albuterol
+albuterol sulfate
+salbutamol
+lisinopril
+losartan
+losartan potassium
+simvastatin
+gabapentin
+furosemide

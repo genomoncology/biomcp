@@ -1,0 +1,2 @@
+{"resources":19,"first":["skill://biomcp-research/SKILL.md","skill://biomcp-research/references/01-treatment-lookup.md","skill://biomcp-research/references/02-symptom-phenotype.md"]}
+{"read":"skill://biomcp-research/SKILL.md","mime":"text/markdown","starts":"---"}

@@ -1,0 +1,26 @@
+feature: disease-ols
+live_check: public
+verified: BioMCP recorded the public OLS MONDO term replies in jobs j51457 and j51476.
+story: An obsolete OLS card offers the replacement named by the publisher's short-form identifier.
+replay: disease/monarch-obsolete
+steps:
+  - run: [get, disease, "MONDO:0020668", --source, ols]
+    expect:
+      /status: partial
+      /result/obsolete: true
+      /result/replaced_by: ["MONDO:0010047"]
+      /sources/0/notices/0/message: OLS marks MONDO:0020668 obsolete and names MONDO:0010047 as its replacement.
+      /next: {count: 1}
+      /next/0/args/2: "MONDO:0010047"
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/source: ols
+      /result/returned_id: "MONDO:0010047"
+  - run: [get, disease, "MONDO:0002125", --source, ols]
+    expect:
+      /status: partial
+      /result/obsolete: true
+      /result/consider: ["HP:0002133"]
+      /sources/0/notices/0/message: OLS marks MONDO:0002125 obsolete and names no replacement.
+      "": {omits: [next]}

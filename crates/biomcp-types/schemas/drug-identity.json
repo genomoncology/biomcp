@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "DrugId": {
+      "description": "A published native drug record identifier, without a consumer source prefix.",
+      "pattern": "^(?:[A-Z][A-Z0-9_.-]*:)?[A-Za-z0-9][A-Za-z0-9_.-]*(/[A-Za-z0-9_.-]+)*$",
+      "type": "string"
+    },
+    "DrugIdentityLevel": {
+      "description": "Identity level established by the source endpoint or record type, never inferred from ID shape.",
+      "enum": [
+        "ingredient",
+        "salt",
+        "clinical_formulation",
+        "branded_product",
+        "spl_set",
+        "spl_version",
+        "ndc_package",
+        "fda_application",
+        "fda_product",
+        "ema_authorization",
+        "ema_application",
+        "orphan_designation",
+        "unknown"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Source-stated ingredient identity.",
+        " Source-stated salt identity.",
+        " Source-stated clinical formulation identity.",
+        " Source-stated branded product identity.",
+        " Source-stated spl set identity.",
+        " Source-stated spl version identity.",
+        " Source-stated ndc package identity.",
+        " Source-stated fda application identity.",
+        " Source-stated fda product identity.",
+        " Source-stated ema authorization identity.",
+        " Source-stated ema application identity.",
+        " Source-stated orphan designation identity.",
+        " Source-stated unknown identity."
+      ],
+      "x-enum-open": true
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-identity/6",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One source record identity, without any equivalence or authorization claim.",
+  "properties": {
+    "application_numbers": {
+      "description": "Regulator application numbers the record names, such as NDA216340, as the publisher spells them.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "effective_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the publisher states the record took effect, such as a label's effective time."
+    },
+    "id": {
+      "$ref": "#/$defs/DrugId",
+      "description": "Identifier of the published drug record."
+    },
+    "identity_level": {
+      "$ref": "#/$defs/DrugIdentityLevel",
+      "description": "Level established by the endpoint or record type; unknown stays unknown."
+    },
+    "name": {
+      "$ref": "#/$defs/Text",
+      "description": "Drug or product name as displayed by the publisher."
+    },
+    "namespace": {
+      "$ref": "#/$defs/Text",
+      "description": "Source responsible for this identity."
+    },
+    "route": {
+      "description": "Routes of administration the record states, such as ORAL or TOPICAL, as published.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publisher's category for this kind of drug record."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Web address of the original drug record.",
+      "format": "uri"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Revision of the record as the publisher numbers it, such as a label's SPL version."
+    }
+  },
+  "required": [
+    "id",
+    "namespace",
+    "identity_level"
+  ],
+  "title": "DrugIdentity",
+  "type": "object",
+  "x-identifier": true
+}

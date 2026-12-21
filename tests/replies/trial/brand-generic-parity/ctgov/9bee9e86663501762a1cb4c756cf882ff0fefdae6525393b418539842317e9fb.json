@@ -1,0 +1,72 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&pageSize=1&query.intr=%28%28%22Advil%22%20OR%20%22Apsifen%22%20OR%20%22Brufen%22%20OR%20%22Burana%22%20OR%20%22Co-op%22%20OR%20%22Ebufac%22%20OR%20%22Femafen%22%20OR%20%22Fenbid%22%20OR%20%22Fenpaed%22%20OR%20%22IB-100%22%20OR%20%22Ibu%22%20OR%20%22Ibu-slo%22%20OR%20%22Ibu-tab%22%20OR%20%22Ibucalm%22%20OR%20%22Ibuderm%22%20OR%20%22Ibufac%22%20OR%20%22Ibugel%22%20OR%20%22Ibular%22%20OR%20%22Ibuleve%22%20OR%20%22Ibumed%22%20OR%20%22Ibuprin%22%20OR%20%22ibuprofen%22%20OR%20%22Inoven%22%20OR%20%22IP-82%22%20OR%20%22Midol%22%20OR%20%22Motrin%22%20OR%20%22Nuprin%22%20OR%20%22Pedea%22%20OR%20%22Profen%22%20OR%20%22Rufen%22%29%29",
+  "exchanges": [
+    {
+      "fetched": 1797684890,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 194,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 1196,
+          "studies": [
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT07916233",
+                  "briefTitle": "Lumbar ESP Block Versus TAP Block for Postoperative Pain Control in Children Undergoing Open Inguinal Hernia Repair",
+                  "officialTitle": "Ultrasound-Guided Lumbar Erector Spinae Plane Block Versus Transversus Abdominis Plane Block for Postoperative Analgesia in Children Undergoing Open Inguinal Hernia Repair: A Randomized Double-Blind Controlled Trial"
+                },
+                "statusModule": {
+                  "overallStatus": "NOT_YET_RECRUITING",
+                  "startDateStruct": {
+                    "date": "2026-11",
+                    "type": "ESTIMATED"
+                  },
+                  "primaryCompletionDateStruct": {
+                    "date": "2027-04",
+                    "type": "ESTIMATED"
+                  },
+                  "lastUpdatePostDateStruct": {
+                    "date": "2026-11-04"
+                  }
+                },
+                "sponsorCollaboratorsModule": {
+                  "leadSponsor": {
+                    "name": "Beni-Suef University"
+                  }
+                },
+                "conditionsModule": {
+                  "conditions": [
+                    "Inguinal Hernia",
+                    "Postoperative Pain"
+                  ]
+                },
+                "designModule": {
+                  "phases": [
+                    "NA"
+                  ]
+                },
+                "armsInterventionsModule": {
+                  "interventions": [
+                    {
+                      "name": "Ultrasound-guided Lumbar Erector Spinae Plane Block (ESPB)"
+                    },
+                    {
+                      "name": "Ultrasound-guided Transversus Abdominis Plane (TAP) Block"
+                    }
+                  ]
+                }
+              },
+              "hasResults": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

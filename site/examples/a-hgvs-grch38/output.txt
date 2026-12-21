@@ -1,0 +1,13 @@
+{
+  "outcome": "resolved",
+  "mappings": [
+    {
+      "field": "@id",
+      "value": "http://reg.genome.network/allele/CA122538"
+    },
+    {
+      "field": "genomicAlleles.GRCh38.hgvs",
+      "value": "NC_000012.12:g.25245350C>T"
+    }
+  ]
+}

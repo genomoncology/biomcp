@@ -1,0 +1,97 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "study-catalog",
+  "story": "Synthetic catalog examples run through CLI and MCP without provider requests.",
+  "replay": "study/synthetic-examples",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "cbioportal-studies"
+      ],
+      "expect": {
+        "/status": "complete",
+        "": {
+          "max_bytes": 512
+        }
+      },
+      "max_bytes": 321
+    },
+    {
+      "run": [
+        "sync",
+        "cbioportal-studies",
+        "--fresh"
+      ],
+      "expect": {
+        "/status": "complete",
+        "": {
+          "max_bytes": 512
+        }
+      },
+      "max_bytes": 321
+    },
+    {
+      "run": [
+        "search",
+        "study",
+        "Atlas"
+      ],
+      "starts_within": {
+        "/result/page/total": 400
+      },
+      "expect": {
+        "/status": "complete",
+        "": {
+          "max_bytes": 1068
+        }
+      },
+      "max_bytes": 877
+    },
+    {
+      "run": [
+        "search",
+        "study",
+        "--cancer-type",
+        "mixed",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "": {
+          "max_bytes": 1077
+        }
+      },
+      "max_bytes": 886
+    },
+    {
+      "run": [
+        "get",
+        "study",
+        "synthetic_0"
+      ],
+      "expect": {
+        "/status": "complete",
+        "": {
+          "max_bytes": 1313
+        }
+      },
+      "max_bytes": 1470
+    },
+    {
+      "run": [
+        "get",
+        "study",
+        "synthetic_1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "": {
+          "max_bytes": 1314
+        }
+      },
+      "max_bytes": 1471
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "c5b7ee1548a3edf9fa3eade4b9e74c27339ac2f3a98c289d9d1dfe5accc1aa5b"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "text/xml; charset=UTF-8",
+      "body": {
+        "kind": "text",
+        "value": "<PubmedArticleSet>\n<PubmedArticle>\n  <MedlineCitation>\n    <PMID>19282848</PMID>\n    <Article>\n      <Journal><JournalIssue><PubDate><Year>2009</Year></PubDate></JournalIssue></Journal>\n      <ArticleTitle>Synthetic article with a PMC landing page</ArticleTitle>\n    </Article>\n  </MedlineCitation>\n  <PubmedData>\n    <ArticleIdList>\n      <ArticleId IdType=\"pubmed\">19282848</ArticleId>\n      <ArticleId IdType=\"pmc\">PMC2705918</ArticleId>\n    </ArticleIdList>\n  </PubmedData>\n</PubmedArticle>\n</PubmedArticleSet>"
+      },
+      "delay_ms": 0,
+      "retry_after_ms": null
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "method": "GET",
+  "source": "europepmc",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/article/PPR/PPR1191464?format=json&resultType=core",
+  "exchanges": [
+    {
+      "fetched": 1796046001,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 1,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "result": {
+            "id": "PPR1191464",
+            "source": "PPR",
+            "doi": "10.22541/au.173561968.84978762/v1",
+            "title": "Synthetic preprint core record"
+          }
+        }
+      }
+    }
+  ]
+}

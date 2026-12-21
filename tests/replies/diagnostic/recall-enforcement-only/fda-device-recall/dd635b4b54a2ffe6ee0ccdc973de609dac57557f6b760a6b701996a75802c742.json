@@ -1,0 +1,36 @@
+{
+  "method": "GET",
+  "source": "fda-device-recall",
+  "url": "https://api.fda.gov/device/enforcement.json?search=recall_number.exact%3A%22Z-0409-2027%22&limit=1&skip=0",
+  "exchanges": [
+    {
+      "fetched": 1796046665,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 218,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "last_updated": "2026-11-18",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "classification": "Class I",
+              "voluntary_mandated": "Voluntary: Firm initiated",
+              "recall_number": "Z-0409-2027",
+              "center_classification_date": "20261112",
+              "report_date": "20261118"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

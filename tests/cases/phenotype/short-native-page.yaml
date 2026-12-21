@@ -1,0 +1,42 @@
+{
+  "feature": "phenotype-identity",
+  "story": "An empty native page with a positive source total leaves the search partial.",
+  "live_check": "Response-only variant of phenotype/headache-synthetic.",
+  "replay": "phenotype/short-native-page",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "phenotype",
+        "headache",
+        "--source",
+        "monarch"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/returned": 0,
+        "/page/total": 1
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "phenotype",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "headache",
+            "source": "monarch"
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/page/returned": 0,
+        "/page/total": 1
+      }
+    }
+  ]
+}

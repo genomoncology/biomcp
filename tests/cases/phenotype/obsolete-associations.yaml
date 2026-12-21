@@ -1,0 +1,18 @@
+feature: phenotype-associations
+story: An obsolete phenotype's disease section names its replacement, whose disease section can be read directly.
+live_check: public
+verified: BioMCP recorded the public Monarch disease pages and obsolete term reply, and the OLS replacement link in job j50926.
+replay: phenotype/obsolete
+steps:
+  - run: [get, phenotype, "HP:0000057", diseases]
+    expect:
+      /status: partial
+      /query/id: "HP:0000057"
+      /sources/0/notices/*/message:
+        includes: Monarch marks HP:0000057 obsolete. OLS names HP:0008665 as its replacement.
+      /next/0/args: [get, phenotype, "HP:0008665", diseases]
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/id: "HP:0008665"
+      /page/total: 71

@@ -1,0 +1,33 @@
+feature: variant-identity
+live_check: public
+replay: variant/mitochondrial-coordinates
+story: Four mitochondrial chromosome spellings resolve the same coordinate lookup.
+steps:
+  - run: [get, variant, chrM-8993-T-G]
+    expect:
+      /status: complete
+      /result/resolution: resolved
+      /result/candidates/0/record/id: 'chrMT:g.8993T>G'
+      /result/candidates/0/identity/ids/0: 'clinvar:9641'
+      /result/candidates/0/identity/ids/1: CA250380
+  - run: [get, variant, chrMT-8993-T-G]
+    expect:
+      /status: complete
+      /result/resolution: resolved
+      /result/candidates/0/record/id: 'chrMT:g.8993T>G'
+      /result/candidates/0/identity/ids/0: 'clinvar:9641'
+      /result/candidates/0/identity/ids/1: CA250380
+  - run: [get, variant, MT-8993-T-G]
+    expect:
+      /status: complete
+      /result/resolution: resolved
+      /result/candidates/0/record/id: 'chrMT:g.8993T>G'
+      /result/candidates/0/identity/ids/0: 'clinvar:9641'
+      /result/candidates/0/identity/ids/1: CA250380
+  - run: [get, variant, M-8993-T-G]
+    expect:
+      /status: complete
+      /result/resolution: resolved
+      /result/candidates/0/record/id: 'chrMT:g.8993T>G'
+      /result/candidates/0/identity/ids/0: 'clinvar:9641'
+      /result/candidates/0/identity/ids/1: CA250380

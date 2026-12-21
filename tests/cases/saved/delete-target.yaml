@@ -1,0 +1,41 @@
+feature: saved-work
+story: A caller keeps their saved search, list and note when delete has no target, and removes all three when they ask for everything.
+live_check: public
+replay: trial/condition
+steps:
+  - run: [search, trial, --condition, melanoma, --save-as, melanoma-trials]
+    expect:
+      /status: complete
+  - run: [saved, list, add, braf-genes, --entity, gene, BRAF]
+    expect:
+      /result/lists/0/name: braf-genes
+  - run: [saved, note, --project, default, "Melanoma work"]
+    expect:
+      /result/user_notes/0/text: Melanoma work
+  - run: [saved, delete, --all=false]
+    exit: 2
+    expect: &missing-target
+      /error/code: usage.arguments
+      /error/message: "required option missing: add error.option with a value valid_values accepts"
+      /error/option: target
+      /error/valid_values:
+        equals: [NAME, "--note ID", --all]
+  - run: [saved, show]
+    expect: &saved-records
+      /result/searches/*/name:
+        equals: [melanoma-trials]
+      /result/lists/*/name:
+        equals: [braf-genes]
+      /result/user_notes/*/text:
+        equals: [Melanoma work]
+  - run: [saved, delete]
+    exit: 2
+    expect: *missing-target
+  - run: [saved, show]
+    expect: *saved-records
+  - run: [saved, delete, --all]
+    expect: *saved-records
+  - run: [saved, export]
+    expect:
+      /result:
+        equals: {}

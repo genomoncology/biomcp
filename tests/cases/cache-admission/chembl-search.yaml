@@ -1,0 +1,48 @@
+{
+  "feature": "drug-native-sources",
+  "live_check": "Authored malformed identity and optional-field replies for local cache admission; no live provider equivalent.",
+  "story": "A repeated call preserves the native count and refused identity problem.",
+  "replay": "cache-admission",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "imatinib",
+        "--source",
+        "chembl",
+        "--limit",
+        "1",
+        "--exact-term"
+      ],
+      "expect": {
+        "/page/returned": 0,
+        "/page/total": 1,
+        "/problems/*/field": {
+          "includes": "molecule_chembl_id"
+        }
+      },
+      "max_bytes": 730
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "imatinib",
+        "--source",
+        "chembl",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/page/returned": 0,
+        "/page/total": 1,
+        "/problems/*/field": {
+          "includes": "molecule_chembl_id"
+        }
+      },
+      "max_bytes": 730
+    }
+  ],
+  "verified": "The cache controls and extra empty alias-authority replies are authored synthetic data, not provider observations. Default drug lookup behavior remains enabled; primary native request counts still prove cache admission."
+}

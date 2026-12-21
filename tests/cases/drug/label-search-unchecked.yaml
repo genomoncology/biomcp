@@ -1,0 +1,54 @@
+{
+  "feature": "drug-label",
+  "story": "An indication search says currency is unchecked when DailyMed supplies no reply.",
+  "replay": "drug/label-search-unchecked",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "--indication",
+        "Gavreto",
+        "--source",
+        "openfda-label",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/id": "16edd46e-28b8-f06d-e063-6394a90ae31b",
+        "/result/items/0/version": "8",
+        "/sources/0/notices/*/message": {
+          "includes": "Label currency wasn't checked with DailyMed."
+        },
+        "/result/items/0/currency_notice": "Label currency wasn't checked with DailyMed."
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "indication": "Gavreto",
+            "source": "openfda-label",
+            "limit": 1
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/id": "16edd46e-28b8-f06d-e063-6394a90ae31b",
+        "/result/items/0/version": "8",
+        "/sources/0/notices/*/message": {
+          "includes": "Label currency wasn't checked with DailyMed."
+        },
+        "/result/items/0/currency_notice": "Label currency wasn't checked with DailyMed."
+      }
+    }
+  ]
+}

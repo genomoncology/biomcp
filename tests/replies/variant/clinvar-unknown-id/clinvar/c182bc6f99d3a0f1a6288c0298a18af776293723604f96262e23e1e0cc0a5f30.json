@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=clinvar&id=999999999&rettype=vcv&is_variationid=true&retmode=xml&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796775799,
+      "status": 200,
+      "content_type": "text/xml; charset=UTF-8",
+      "delay_ms": 387,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n                        \n<ClinVarResult-Set><set/></ClinVarResult-Set>"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "hgnc",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "hgnc_id": "HGNC:1097",
+  "symbol": "BRAF",
+  "name": "B-Raf proto-oncogene, serine/threonine kinase"
+}
+{
+  "hgnc_id": "HGNC:379",
+  "symbol": "AKAP9",
+  "name": "A-kinase anchoring protein 9"
+}

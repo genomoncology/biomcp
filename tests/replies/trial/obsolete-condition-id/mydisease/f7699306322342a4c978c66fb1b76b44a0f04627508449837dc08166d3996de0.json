@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/MONDO%3A0010047?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "fetched": 1796067900,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 264,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"MONDO:0010047","_version":1,"disease_ontology":{"_license":"https://github.com/DiseaseOntology/HumanDiseaseOntology/blob/master/DO_LICENSE.txt","ancestors":["DOID:0050739","DOID:0050177","DOID:331","DOID:863","DOID:2476","DOID:4","DOID:7","DOID:630","DOID:0050737","DOID:607"],"children":[],"def":"\"A hereditary spastic paraplegia that is characterized by progressive muscle weakness and paraplegia and has_material_basis_in mutation in the CYP7B1 gene on chromosome 8q12.\" [url:https\\://www.ncbi.nlm.nih.gov/pubmed/18252231]","descendants":[],"doid":"DOID:0110810","name":"hereditary spastic paraplegia 5A","parents":["DOID:0050737","DOID:2476"],"synonyms":{"exact":["autosomal recessive spastic paraplegia 5A","autosomal recessive spastic paraplegia type 5A","SPG5A"]},"xrefs":{"gard":"4926","icd10":"G11.4","mim":"270800","ordo":"100986"}},"mondo":{"ancestors":["MONDO:0002525","MONDO:0024237","MONDO:7770006","MONDO:0100545","MONDO:0003757","MONDO:0005066","MONDO:0003847","MONDO:0100546","MONDO:0006496","MONDO:0019052","MONDO:7770008","MONDO:0005559","MONDO:0000001","MONDO:7770009","MONDO:0005071","MONDO:0700096","MONDO:0019056","MONDO:7770007","MONDO:1060107","MONDO:0002602","MONDO:0019064"],"definition":"A form of hereditary spastic paraplegia characterized by either a pure phenotype of slowly progressive spastic paraplegia of the lower extremities with bladder dysfunction and pes cavus or a complex presentation with additional manifestations including cerebellar signs, nystagmus, distal or generalized muscle atrophy and cognitive impairment. Age of onset is highly variable, ranging from early childhood to adulthood. White matter hyperintensity and cerebellar and spinal cord atrophy may be noted, on brain magnetic resonance imaging, in some patients. [Orphanet:100986]","has_material_basis_in_germline_mutation_in":{"http":["http://identifiers.org/hgnc/2652"]},"label":"hereditary spastic paraplegia 5A","mondo":"MONDO:0010047","parents":["MONDO:0019064","MONDO:1060107"],"synonym":{"exact":["autosomal recessive spastic paraplegia type 5A","CYP7B1 pure or complex autosomal recessive spastic paraplegia","hereditary spastic paraplegia type 5A","pure or complex autosomal recessive spastic paraplegia caused by mutation in CYP7B1","spastic paraplegia type 5B, recessive","SPG5A"],"related":["autosomal recessive spastic paraplegia","spastic paraplegia 5A","spastic paraplegia 5A, autosomal recessive","spastic paraplegia type 5A"]},"xrefs":{"doid":["DOID:0110810"],"gard":["0004926"],"medgen":["376521"],"omim":["270800"],"orphanet":["100986"],"sctid":["763373005"],"umls":["C1849115"]}}}
+      }
+    }
+  ]
+}

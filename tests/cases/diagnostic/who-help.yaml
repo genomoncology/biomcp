@@ -1,0 +1,28 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "diagnostic-who",
+  "story": "WHO help advertises explicit synchronization and a known-product card through executable synthetic examples.",
+  "steps": [
+    {
+      "run": [
+        "help",
+        "sync",
+        "who-ivd"
+      ],
+      "max_bytes": 395,
+      "expect": {
+        "/result/commands/0/command": [
+          "sync",
+          "who-ivd"
+        ],
+        "/result/commands/0/examples": [
+          [
+            "sync",
+            "who-ivd"
+          ]
+        ]
+      }
+    }
+  ],
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

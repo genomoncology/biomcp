@@ -1,0 +1,16 @@
+{
+  "source": "gwas",
+  "method": "GET",
+  "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits?efo_id=orphanet_101992&page=0&size=1",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "body": {
+        "kind": "text",
+        "value": "{\"_embedded\":{\"efo_traits\":[{\"efo_trait\":\"Immunodeficiency due to a complement cascade protein anomaly\",\"uri\":\"http://purl.obolibrary.org/obo/ORPHANET_101992\",\"efo_id\":\"ORPHANET_101992\",\"_links\":{\"self\":{\"href\":\"https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits/ORPHANET_101992\"}}}]},\"_links\":{\"self\":{\"href\":\"https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits?efo_id=orphanet_101992&page=0&size=1\"}},\"page\":{\"size\":1,\"totalElements\":1,\"totalPages\":1,\"number\":0}}"
+      }
+    }
+  ]
+}

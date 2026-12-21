@@ -1,0 +1,284 @@
+{
+  "feature": "variant-civic",
+  "live_check": "public",
+  "story": "A CIViC profile named by exact name or ID pages one claim kind without a profile number, and a matching profile number still works. A profile number that is not the input's is refused with the input's own profile ID, or with both options when no profile has the input's name, never answered as a complete empty page; an allele whose every candidate lacks the profile is refused naming the input and the profile, while an allele the profile carries still pages it; and no refusal offers an example profile number.",
+  "verified": "CIViC CC0 https://civicdb.org/releases/licensing. Public keyless replies recorded 2026-11-28 by biomcp --record in pm job j49150: the SRSF2 MUTATION profile is 591 with one evidence item, EID1514 (Acute Myeloid Leukemia). The miss for the name SRSF2 MUTATIONS was recorded 2026-11-29 the same way in pm job j49743: CIViC returned no profile. The allele cases (CA123643 and rs113488022 with profiles 1 and 12, MyVariant identity for rs113488022) were recorded 2026-11-29 the same way in pm job j49833: profile 12 BRAF V600E carries CA123643, profile 1 carries none of the rs113488022 candidates.",
+  "replay": "variant/civic-profile-kind",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "SRSF2 MUTATION",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "591",
+        "/result/candidates/0/sections/civic/data/profiles/0/label": "SRSF2 MUTATION",
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/total": 1,
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID1514",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/statement/condition/label": "Acute Myeloid Leukemia"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "SRSF2 MUTATION",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--civic-profile",
+        "591",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "591",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID1514"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "SRSF2 MUTATION",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--civic-profile",
+        "1"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "--civic-profile",
+        "/error/valid_values": [
+          "591"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "SRSF2 MUTATIONS",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--civic-profile",
+        "591"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "input",
+        "/error/valid_values": [
+          "input",
+          "--civic-profile"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CA123643",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--civic-profile",
+        "1"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "input",
+        "/error/valid_values": [
+          "input",
+          "--civic-profile"
+        ],
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs113488022",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--civic-profile",
+        "1"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "input",
+        "/error/valid_values": [
+          "input",
+          "--civic-profile"
+        ],
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CA123643",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--civic-profile",
+        "12",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "12",
+        "/result/candidates/0/sections/civic/data/profiles/0/evidence_page/returned": 1
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "SRSF2 MUTATIONS",
+            "section": [
+              "civic"
+            ],
+            "civic_kind": "evidence",
+            "civic_profile": 591
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/option": "input",
+        "/error/valid_values": [
+          "input",
+          "--civic-profile"
+        ],
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "591",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--civic-profile",
+        "1"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/option": "input",
+        "/error/valid_values": [
+          "input",
+          "--civic-profile"
+        ],
+        "/next/0/args": [
+          "get",
+          "variant",
+          "591",
+          "civic",
+          "--civic-kind",
+          "evidence"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CA123643",
+        "civic",
+        "--civic-kind",
+        "evidence"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/option": "--civic-profile",
+        "/next": {
+          "count": 1
+        },
+        "/next/0/args": [
+          "get",
+          "variant",
+          "CA123643",
+          "civic"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs113488022",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--civic-profile"
+      ],
+      "offline": true,
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/option": "--civic-profile",
+        "/next": {
+          "count": 1
+        },
+        "/next/0/args": [
+          "help",
+          "get",
+          "variant"
+        ]
+      }
+    }
+  ]
+}

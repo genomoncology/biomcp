@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "interpro",
+  "url": "https://www.ebi.ac.uk/interpro/api/entry/unintegrated/protein/uniprot/P00533/?page_size=1",
+  "exchanges": [
+    {
+      "fetched": 1796714639,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 107,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"count":7}
+      }
+    }
+  ]
+}

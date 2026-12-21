@@ -1,0 +1,43 @@
+feature: article-litvar
+story: Following the offered LitVar search preserves the PubMed articles and adds the selectable candidates.
+live_check: public
+replay: article/search/pubmed-litvar
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [search, article, --gene, EGFR, --variant, c.2235_2249del, --limit, '6']
+    expect:
+      /status: complete
+      /page/returned: 6
+      /result/items/0/pmid: '28572536'
+      /next/*/args:
+        includes: [search, article, --gene, EGFR, --limit, '6', --source, 'pubmed,litvar', --variant, c.2235_2249del]
+  - run: [search, article, --gene, EGFR, --limit, '6', --source, 'pubmed,litvar', --variant, c.2235_2249del]
+    expect: &combined
+      /status: partial
+      /page/returned: 6
+      /result/items/0/pmid: '28572536'
+      /result/candidates:
+        count: 3
+      /result/candidates/0/rsid: rs121913421
+      /sources/*/source:
+        includes_all_of: [pubmed, litvar]
+  - mcp_call:
+      name: article
+      arguments:
+        action: search
+        search: {gene: EGFR, variant: c.2235_2249del, limit: 6}
+    expect:
+      /status: complete
+      /page/returned: 6
+      /result/items/0/pmid: '28572536'
+      /next:
+        includes:
+          kind: disambiguate
+          name: &litvar_tool article
+          arguments: &litvar_call
+            action: search
+            search: {gene: EGFR, limit: 6, source: [pubmed, litvar], variant: c.2235_2249del}
+  - mcp_call:
+      name: *litvar_tool
+      arguments: *litvar_call
+    expect: *combined

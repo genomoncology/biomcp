@@ -1,0 +1,51 @@
+{
+  "feature": "trial-get",
+  "story": "A trial keeps every registry value that is not on a published list as written: status, study type, enrollment, date and update qualifiers on the card, the sex restriction in eligibility, arm and intervention types in arms, official and site contact roles, site status, and reference types. The card also shows the registry's official title, primary purpose and results flag.",
+  "replay": "trial/unlisted-values",
+  "verified": "Synthetic edit of the NCT04303780 recording; the changed values are listed in tests/replies/trial/unlisted-values/README.md.",
+  "steps": [
+    {
+      "run": ["get", "trial", "NCT04303780"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/status": "SYNTHETIC_NEW_STATUS",
+        "/result/items/0/card/study_type": "SYNTHETIC_STUDY_TYPE",
+        "/result/items/0/card/enrollment": {"equals": {"count": 345, "unlisted_kind": "SYNTHETIC_QUALIFIER"}},
+        "/result/items/0/card/start": {"equals": {"date": "2020-06-04", "unlisted_kind": "ANTICIPATED"}},
+        "/result/items/0/card/updated_unlisted_kind": "SYNTHETIC_UPDATE",
+        "/result/items/0/card/official_title": "A Phase 3 Multicenter, Randomized, Open Label, Active-controlled, Study of AMG 510 Versus Docetaxel for the Treatment of Previously Treated Locally Advanced and Unresectable or Metastatic NSCLC Subjects With Mutated KRAS p.G12C",
+        "/result/items/0/card/primary_purpose": "TREATMENT",
+        "/result/items/0/card/has_results": true,
+        "/result/items/0/card": {"omits": ["acronym", "updated_kind"]}
+      }
+    },
+    {
+      "run": ["get", "trial", "NCT04303780", "eligibility", "arms"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/eligibility/data/unlisted_sex": "SYNTHETIC_SEX",
+        "/result/items/0/sections/eligibility/data": {"omits": ["sex"]},
+        "/result/items/0/sections/arms/data/items/1/record": "arm",
+        "/result/items/0/sections/arms/data/items/1/data/unlisted_kind": "SYNTHETIC_ARM",
+        "/result/items/0/sections/arms/data/items/3/record": "intervention",
+        "/result/items/0/sections/arms/data/items/3/data/unlisted_kind": "SYNTHETIC_INTERVENTION",
+        "/result/items/0/sections/arms/data/items/0/data/kind": "EXPERIMENTAL"
+      }
+    },
+    {
+      "run": ["get", "trial", "NCT04303780", "contacts", "references", "locations"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/contacts/data/items/0/data/unlisted_role": "SYNTHETIC_OFFICIAL_ROLE",
+        "/result/items/0/sections/contacts/data/items/0/data": {"omits": ["role"]},
+        "/result/items/0/sections/references/data/items/5/unlisted_kind": "SYNTHETIC_REFERENCE_KIND",
+        "/result/items/0/sections/references/data/items/5": {"omits": ["kind"]},
+        "/result/items/0/sections/references/data/items/0/kind": "BACKGROUND",
+        "/result/items/0/sections/locations/data/items/0/facility": "Pacific Cancer Medical Center Inc",
+        "/result/items/0/sections/locations/data/items/0/unlisted_status": "SYNTHETIC_SITE_STATUS",
+        "/result/items/0/sections/locations/data/items/0/contacts/0/unlisted_role": "SYNTHETIC_CONTACT_ROLE",
+        "": {"omits": ["problems"]}
+      }
+    }
+  ]
+}

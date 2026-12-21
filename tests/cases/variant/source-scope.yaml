@@ -1,0 +1,100 @@
+feature: variant-identity
+live_check: public replies and a sliced HGNC fixture
+replay: variant/source-scope
+story: Empty results name the requested source record. An unsupported lookup explains the source's scope.
+verified: ClinVar, ClinGen Allele Registry, CIViC, MyGene and MyVariant replies recorded directly from their public endpoints on 2026-12-01. The HGNC row is a slice of the existing HGNC recording. The MyVariant multi-allelic rsID replay is reused from civic-profile-kind. The ClinVar archive for 563563 omits two prose descriptions. The mitochondrial, structural and pure-deletion guards need no replies from their section sources.
+steps:
+  - run: [search, variant, --gene, RNA5SP141, --source, clinvar]
+    expect:
+      "": {omits: [next]}
+      /status: complete
+      /page/total: 0
+      /result/items: []
+      /sources/1/source: clinvar
+      /sources/1/state: ok
+      /sources/1/count: 0
+      /sources/1/notices/0/message: ClinVar reported zero records for this search.
+  - run: [get, gene, RNA5SP141, clinvar]
+    expect:
+      /status: complete
+      /result/items/0/sections/clinvar/data/records: 0
+      /sources/2/source: clinvar
+      /sources/2/state: ok
+  - run: [get, variant, "NP_000029.2:p.Ile1307Lys"]
+    exit: 4
+    expect:
+      "": {omits: [next]}
+      /status: failed
+      /sources/0/source: car
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/0/message: The registry returned a protein allele. This lookup requires a genomic allele. Use variant normalize --source car to see the registry's protein-level matches.
+  - run: [get, variant, "999999", civic]
+    exit: 1
+    expect:
+      "": {omits: [next]}
+      /status: absent
+      /result/resolution: absent
+      /result/candidates/0/sections/civic/state: empty
+      /result/candidates/0/sections/civic/record/id: "999999"
+      /sources/0/state: ok
+  - run: [get, variant, "NC_012920.1:m.12015T>C", hotspots]
+    expect:
+      "": {omits: [next]}
+      /result/candidates/0/sections/hotspots/reason: out-of-scope
+      /sources/0/source: hotspots
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/0/message: BioMCP queries Cancer Hotspots by gene for transcript residue counts. Mitochondrial alleles fall outside this lookup.
+  - run: [get, variant, "NC_012920.1:m.12015T>C", alphagenome]
+    expect:
+      "": {omits: [next]}
+      /result/candidates/0/sections/alphagenome/reason: out-of-scope
+      /sources/0/source: alphagenome
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/0/message: BioMCP sends AlphaGenome human GRCh38 nuclear alleles. Mitochondrial alleles and other genome builds fall outside this scoring lookup.
+  - run: [variant, population, "NC_000017.11:g.43045700_43045800delinsA"]
+    expect:
+      "": {omits: [next]}
+      /result/population/reason: out-of-scope
+      /sources/0/source: gnomad
+      /sources/0/notices/0/message: Queries gnomad_r4 release 4.1.0 (GRCh38) for nuclear short variants. Mitochondrial, structural, copy-number and tandem-repeat variants are out of scope.
+  - run: [get, variant, "NC_000017.11:g.43045700_43045800delinsA", population]
+    expect:
+      "": {omits: [next]}
+      /result/candidates/0/sections/population/reason: out-of-scope
+      /sources/0/source: gnomad
+      /sources/0/reason: out-of-scope
+  - run: [get, variant, "NC_000004.12:g.3074876CAG[40]trailing", population]
+    offline: true
+    exit: 4
+    expect:
+      /sources/0/source: car
+      /sources/0/reason: offline
+  - run: [get, variant, "NC_000004.12:g.3074876CAG[__]", population]
+    offline: true
+    exit: 4
+    expect:
+      /sources/0/source: car
+      /sources/0/reason: offline
+  - run: [get, variant, "NC_012920.1:m.12015?", population]
+    offline: true
+    exit: 4
+    expect:
+      /sources/0/source: car
+      /sources/0/reason: offline
+  - run: [variant, recurrence, "NC_000023.10:g.76814303_76814306del", --source, cbioportal, --gene, ATRX, --study, lgg_tcga_pan_can_atlas_2018, --profile, lgg_tcga_pan_can_atlas_2018_mutations, --sample-set, lgg_tcga_pan_can_atlas_2018_all, --build, GRCh37]
+    exit: 4
+    expect:
+      "": {omits: [next]}
+      /status: failed
+      /sources/0/source: cbioportal
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/0/message: BioMCP's cBioPortal recurrence count requires one unique source-qualified genomic replacement with nonempty reference and alternate alleles (pure insertions and deletions are unavailable).
+  - run: [get, variant, "clinvar:563563", all]
+    expect:
+      /status: partial
+      /result/resolution: unresolved
+      /result/candidates/0/record/id: "clinvar:563563"
+      /result/candidates/0/sections/clinvar/state: data
+      /sources/0/source: myvariant
+      /sources/0/reason: out-of-scope
+      /sources/0/notices/0/message: MyVariant returned an allele with uncertain genomic bounds. This lookup requires exact genomic coordinates.

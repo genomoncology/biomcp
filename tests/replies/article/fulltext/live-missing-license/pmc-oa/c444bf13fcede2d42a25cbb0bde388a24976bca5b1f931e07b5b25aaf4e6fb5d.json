@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "pmc-oa",
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC8385469.",
+  "exchanges": [
+    {
+      "fetched": 1796238989,
+      "status": 200,
+      "content_type": "application/xml",
+      "delay_ms": 136,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Name>pmc-oa-opendata</Name><Prefix>PMC8385469.</Prefix><KeyCount>5</KeyCount><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated><Contents><Key>PMC8385469.1/PMC8385469.1.json</Key><LastModified>2026-06-27T03:39:39.000Z</LastModified><ETag>&quot;45ae8346c653a208ab072b6d5ced32c8&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>842</Size><StorageClass>STANDARD</StorageClass></Contents><Contents><Key>PMC8385469.1/PMC8385469.1.pdf</Key><LastModified>2026-02-22T10:26:37.000Z</LastModified><ETag>&quot;93a7237ff199492704dfce01aa26a31e&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>595798</Size><StorageClass>STANDARD</StorageClass></Contents><Contents><Key>PMC8385469.1/PMC8385469.1.txt</Key><LastModified>2026-06-27T03:39:39.000Z</LastModified><ETag>&quot;fc9f84b1e2c30d8d35ab4cf0568dd252&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>21087</Size><StorageClass>STANDARD</StorageClass></Contents><Contents><Key>PMC8385469.1/PMC8385469.1.xml</Key><LastModified>2026-06-27T03:39:39.000Z</LastModified><ETag>&quot;01b24897f302d45bde806f7cb516f432&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>37405</Size><StorageClass>STANDARD</StorageClass></Contents><Contents><Key>PMC8385469.1/dc210300f1.jpg</Key><LastModified>2026-02-22T10:26:36.000Z</LastModified><ETag>&quot;980f6ee0a50e168d3f599d22820cb059&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>734494</Size><StorageClass>STANDARD</StorageClass></Contents></ListBucketResult>"
+      }
+    }
+  ]
+}

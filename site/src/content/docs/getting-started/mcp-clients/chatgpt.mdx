@@ -1,0 +1,34 @@
+---
+title: Use BioMCP's search and fetch tools from ChatGPT-style clients
+description: BioMCP 1.0 offers search and fetch MCP tools in the shape ChatGPT research clients expect; see what each returns and what a remote connection needs.
+goal: The reader knows what BioMCP's search and fetch tools return and what a ChatGPT-style client needs to reach them.
+reader: A developer who wants a research client that expects search and fetch tools to read BioMCP
+kind: how-to
+verified: 2026-12-18
+---
+import Example from '../../../../components/Example.astro';
+
+A plain `biomcp serve` lists two compact tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. To add `search` and `fetch`, two read-only tools that follow the shape ChatGPT research clients expect, put `"mcp_compact_research_tools": true` in `config.json` to offer all four, or start `biomcp serve --tool-mode single` (or set `"mcp_tool_mode": "single"`) to list `biomcp`, `search` and `fetch`.
+
+## Requirements
+
+- BioMCP installed, plus `jq` to run the shell exchange below. See [install](/getting-started/installation/).
+- For a remote client, an HTTP server it can reach. See [run as a server](/getting-started/remote-http/).
+
+## Call search
+
+`search` takes an [entity](/reference/entities/), the kind of record, and its arguments, such as `gene BRAF --limit 2`, or plain article text. This exchange starts the server over stdio and calls `search` the way a client does:
+
+<Example id="mcp-search-tool" />
+
+Each result has an `id` that `fetch` accepts, such as `gene HGNC:1097`. Rows without an exact record to fetch stay available through the `biomcp` tool.
+
+## Connect a remote client
+
+To connect ChatGPT to the hosted service, follow the ChatGPT steps in [how to use the MCP](/getting-started/use-the-mcp/#chatgpt).
+
+For a server you run yourself, set `"mcp_compact_research_tools": true` in `config.json` and start `biomcp serve --http`, or start `biomcp serve --http --tool-mode single`. This page gives no ChatGPT menu steps. [OpenAI's MCP documentation](https://developers.openai.com/api/docs/mcp) says ChatGPT adds a custom MCP server by its remote URL. BioMCP's HTTP server does not authenticate callers, so a public URL needs a reverse proxy that does.
+
+## Next
+
+[Run as a server](/getting-started/remote-http/) starts the HTTP server. The [MCP tools reference](/reference/mcp-server/) gives the `search` and `fetch` schemas.

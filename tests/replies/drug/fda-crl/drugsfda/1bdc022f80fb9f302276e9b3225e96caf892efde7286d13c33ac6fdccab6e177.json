@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%222h-imidazo%284%2C5-c%29pyridin-2-one%2C%204-amino-1%2C3-dihydro-1-%28%283r%29-1-%281-oxo-2-propen-1-yl%29-3-piperidinyl%29-3-%284-phenoxyphenyl%29-%22%20OR%20products.active_ingredients.name%3A%222h-imidazo%284%2C5-c%29pyridin-2-one%2C%204-amino-1%2C3-dihydro-1-%28%283r%29-1-%281-oxo-2-propen-1-yl%29-3-piperidinyl%29-3-%284-phenoxyphenyl%29-%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1797692404,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 157,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    }
+  ]
+}

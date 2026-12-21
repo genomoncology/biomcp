@@ -1,0 +1,34 @@
+# Meanings of the reply values that the guide pages explain in prose.
+# gen-reference.mjs reads the value lists from the reply schemas and fails when a value
+# here is missing from the schema or a schema value has no meaning here.
+# Pages render these tables with <EnvelopeTable field="status" />, field="state" and field="kind" (next[].kind).
+status:
+  complete: Every source the command needed answered, or was skipped on purpose (turned off, no key, out of scope), and nothing asked for is marked missing.
+  partial: There is an answer, but part of it is missing or may be out of date. A source failed, answered from an older local copy (`stale`) or is still downloading (`syncing`), or a requested section or row could not be read. The `incomplete` list says where each gap is. A partial reply can name no failed source at all.
+  absent: The sources answered and found no record for the input. A search never returns `absent`; an empty search is `complete` with no rows.
+  failed: No source the command needed answered. Each one failed or was skipped, or a lookup failed so a miss could not be confirmed.
+state:
+  ok: The source answered.
+  stale: The source answered from an older local copy.
+  syncing: The source reads a local copy that is still downloading. The reply's `next` list names the `sync` command.
+  failed: The source gave no answer, either because it failed when asked or because BioMCP could not ask it, as with `--offline`. The `reason` says why.
+  skipped: BioMCP did not ask the source, because of your settings or a missing key. The `reason` says why.
+kind:
+  restart: Runs the query again to make a new pool or snapshot, for example after one expired.
+  section: Fetches sections this card left out.
+  sort: Reads the same search in another order the source supports.
+  page: Reads another page.
+  fresh: Runs the command again without the cached reply.
+  disambiguate: Picks one record when a name matched several.
+  pivot: Follows an exact link to a record of another kind, such as from a variant to its gene.
+  sync: Downloads a missing or stale local copy of a source.
+  key: Explains how to set a source key.
+  configure: Points at a setting or help page to fix the request, such as the proxy setting or the help for a command whose arguments were wrong.
+# How the status is decided. gen-reference.mjs prints these paragraphs, in order, on the envelope
+# reference page under "How status is decided". Keep them in step with crates/biomcp-query/src/status.rs.
+rules:
+  - "**Search.** A search is `failed` when no source it asked answered. It is `partial` when a source failed, answered from a stale copy or is still syncing, or when rows a source sent were refused. It is also `partial` when it widens a drug name and the lookup of the drug's other names was turned off, skipped or could not finish, or when a drug or gene name fits several records, because records filed under other names may be missing. Otherwise it is `complete`, even with no rows. Any other source that was skipped on purpose does not change the status, so read `sources` as well."
+  - "**Read of one record.** A `get` is `complete` when the record was found and every requested section was read. It is `partial` when the record was found but a requested section was `skipped` or `unavailable` (its source turned off, a key missing, or the link to that source not found), when a source failed, is stale or is syncing, or when the reply says other data exists that this answer does not hold, such as other labels that carry a section the chosen label lacks. A section that does not apply, or an empty answer from a source that answered, still allows `complete`."
+  - "**Nothing found.** A read that finds no record is `absent` when every source answered that it has none. It is `failed` when a lookup failed, used stale data or was still syncing, because then the miss is not confirmed. A source turned off, without a key, or out of scope does not by itself turn a miss into a failure."
+  - "**Several IDs.** A `get` with several IDs lists the IDs no source found in `absent`. It is `complete` when it read the requested data for the rest, `partial` when any of them is partial or failed, `absent` (exit code 1) when every ID is missing, and `failed` when every ID failed."
+  - "**The `incomplete` list.** A `partial` reply carries `incomplete`: one entry for each gap, with the `source`, a `reason` or problem `code` when one is known, and `at`, a JSON pointer to the place in the reply that holds the detail, such as `/sources/1`."

@@ -1,0 +1,22 @@
+[package]
+name = "biomcp-decode"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Network-free checks for decoding saved source replies, shared by BioMCP's fetch layer and its source conversions."
+
+[dependencies]
+idna_adapter.workspace = true
+quick-xml.workspace = true
+serde.workspace = true
+url.workspace = true
+# Bounded tensor chunk expansion, shared by the fetch layer and the conversions.
+zstd = { version = "=0.14.3", default-features = false }
+
+[lints]
+workspace = true
+
+[package.metadata.cargo-machete]
+# This exact direct constraint selects url's ASCII-only IDNA backend.
+ignored = ["idna_adapter"]

@@ -1,0 +1,58 @@
+feature: trial-get
+story: A truncated trial batch whose returned item failed keeps the failed item visible beside its truncated page metadata and runnable page step, and following the page step retrieves the deferred trial.
+live_check: Replay only (public ClinicalTrials.gov recordings in trial/get/batch-of-20 with synthetic NCT02578680 outage).
+replay: trial/get/batch-of-20
+config:
+  trial_batch_bytes: 4096
+  mcp_tool_mode: typed
+steps:
+  - run: [get, trial, NCT02578680, NCT07522073, locations, --limit, "100"]
+    exit: 4
+    expect:
+      /status: failed
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NCT02578680
+      /result/items/0/status: failed
+      /result/items/0/failure/source: ctgov
+      /result/items/0/failure/reason: unavailable
+      /next/0/kind: page
+      /next/0/args: [get, trial, NCT07522073, locations, --limit, "100"]
+  - follow: page
+    exit: 0
+    expect:
+      /status: complete
+      /result/items: {count: 1}
+      /result/items/0/input: NCT07522073
+      /result/items/0/status: complete
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get:
+          input: [NCT02578680, NCT07522073]
+          section: [locations]
+          section_limit: 100
+    is_error: true
+    expect:
+      /status: failed
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: NCT02578680
+      /result/items/0/status: failed
+      /result/items/0/failure/source: ctgov
+      /result/items/0/failure/reason: unavailable
+      /next/0/kind: page
+      /next/0/name: trial
+  - follow: page
+    expect:
+      /status: complete
+      /result/items: {count: 1}
+      /result/items/0/input: NCT07522073
+      /result/items/0/status: complete

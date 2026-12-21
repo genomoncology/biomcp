@@ -1,0 +1,28 @@
+{
+  "name": "biomcp-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "examples": "node scripts/run-examples.mjs",
+    "reference": "node scripts/gen-reference.mjs",
+    "answers": "node scripts/gen-answers.mjs",
+    "schema-calls": "node scripts/map-schemas.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/check-example-paths.mjs && node scripts/run-examples.mjs --check --exact-only && node scripts/readme.mjs --check && node scripts/gen-reference.mjs --check && node scripts/gen-answers.mjs && node scripts/astro-build.mjs && node scripts/agent-files.mjs && node scripts/host-files.mjs && node scripts/check.mjs",
+    "landing": "node scripts/check-landing.mjs",
+    "preview": "astro preview",
+    "readme": "node scripts/readme.mjs",
+    "check:publish": "node scripts/check.mjs --publish",
+    "social-card": "node scripts/social-card.mjs",
+    "test:installer": "node --test scripts/installer.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.42.6",
+    "astro": "7.4.14",
+    "yaml": "2.9.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "feature": "author-search",
+  "story": "Exact retained source metadata preserves provider identity and record-scoped counts",
+  "live_check": "Live Semantic Scholar check (0973): it must reach a real record, so it names the first-author record of PMID 17611497; Semantic Scholar is noncommercial, and no reply is kept in Git.",
+  "harvest": "sdlc/planning/slices/author.md",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "author",
+        "semantic-scholar:2060978"
+      ],
+      "mcp": [
+        "get",
+        "author",
+        "semantic-scholar:2060978"
+      ],
+      "exit": 0,
+      "is_error": false,
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/input": "semantic-scholar:2060978",
+        "/result/items/0/card/header/id": "semantic-scholar:2060978",
+        "/result/items/0/card/header/name": "J. Carpten",
+        "/result/items/0/card/header/counts/scope": "provider_record",
+        "/result/items/0/card/header/counts/paper_count": 434,
+        "/result/items/0/card/header/counts/citation_count": 31450,
+        "/result/items/0/card/url": "https://www.semanticscholar.org/author/2060978",
+        "/next/0/kind": "pivot"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 809
+    }
+  ]
+}

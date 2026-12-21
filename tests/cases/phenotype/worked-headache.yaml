@@ -1,0 +1,37 @@
+{
+  "feature": "phenotype-identity",
+  "story": "A worked terminology lookup searches a stated symptom name and reads its exact HPO identifier; API replies are synthetic with reviewed primary-source terminology.",
+  "live_check": "authored synthetic replies; HPO terminology release2026-09-01, not an API capture",
+  "replay": "phenotype/headache-synthetic",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "phenotype",
+        "headache",
+        "--source",
+        "monarch"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/id": "HP:0002315",
+        "/result/items/0/label": "Headache"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0002315"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/term/requested_id": "HP:0002315",
+        "/result/term/returned_id": "HP:0002315",
+        "/result/term/source": "hpo",
+        "/result/term/label": "Headache",
+        "/result/term/definition": "Cephalgia, or pain sensed in various parts of the head, not confined to the area of distribution of any nerve."
+      }
+    }
+  ]
+}

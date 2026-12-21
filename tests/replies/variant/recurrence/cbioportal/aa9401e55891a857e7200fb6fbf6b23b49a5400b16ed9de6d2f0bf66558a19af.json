@@ -1,0 +1,45 @@
+{
+  "method": "GET",
+  "source": "cbioportal",
+  "url": "https://www.cbioportal.org/api/studies/msk_impact_2017",
+  "exchanges": [
+    {
+      "fetched": 1792870637,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 422,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "studyId": "msk_impact_2017",
+          "cancerTypeId": "mixed",
+          "name": "Synthetic exact-source cohort",
+          "description": "Synthetic notice: commercial reuse requires separate permission",
+          "publicStudy": true,
+          "pmid": "10000001",
+          "citation": "Synthetic citation",
+          "groups": "PUBLIC",
+          "status": 0,
+          "importDate": "2026-01-01 00:00:00",
+          "allSampleCount": 7,
+          "sequencedSampleCount": 7,
+          "cnaSampleCount": 0,
+          "mrnaRnaSeqSampleCount": 0,
+          "mrnaRnaSeqV2SampleCount": 0,
+          "mrnaMicroarraySampleCount": 0,
+          "miRnaSampleCount": 0,
+          "methylationHm27SampleCount": 0,
+          "rppaSampleCount": 0,
+          "massSpectrometrySampleCount": 0,
+          "completeSampleCount": 0,
+          "referenceGenome": "hg19",
+          "treatmentCount": 0,
+          "structuralVariantCount": 0,
+          "readPermission": true,
+          "resourceCounts": []
+        }
+      }
+    }
+  ]
+}

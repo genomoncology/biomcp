@@ -1,0 +1,30 @@
+{
+  "$defs": {
+    "Reply_Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.http-health/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Local HTTP service health, independent of every upstream source.",
+  "properties": {
+    "store": {
+      "description": "Whether the owned transport and query store opened within the health budget.",
+      "type": "boolean"
+    },
+    "version": {
+      "$ref": "#/$defs/Reply_Text",
+      "description": "Executable version."
+    }
+  },
+  "required": [
+    "version",
+    "store"
+  ],
+  "title": "HttpHealth",
+  "type": "object"
+}

@@ -1,0 +1,902 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22Combivent%22%20OR%20patient.drug.openfda.brand_name%3A%22Combivent%22%20OR%20patient.drug.medicinalproduct%3A%22Combivent%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22Combivent%20Respimat%22%20OR%20patient.drug.openfda.brand_name%3A%22Combivent%20Respimat%22%20OR%20patient.drug.medicinalproduct%3A%22Combivent%20Respimat%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22ipratropium%20bromide%20and%20albuterol%22%20OR%20patient.drug.openfda.brand_name%3A%22ipratropium%20bromide%20and%20albuterol%22%20OR%20patient.drug.medicinalproduct%3A%22ipratropium%20bromide%20and%20albuterol%22%29%29&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797684875,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 405,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 29560
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "27319718",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20261010",
+      "reporttype": "1",
+      "serious": "2",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "2",
+      "receivedateformat": "102",
+      "receivedate": "20260929",
+      "receiptdateformat": "102",
+      "receiptdate": "20260929",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "US-SA-2026SA0063776",
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "6",
+        "senderorganization": "SANOFI AVENTIS"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "67",
+        "patientonsetageunit": "801",
+        "patientsex": "1",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Nasal polyps",
+            "reactionoutcome": "6"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "DUPIXENT",
+            "drugbatchnumb": "5F806A",
+            "drugauthorizationnumb": "761055",
+            "drugstructuredosagenumb": "300",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugintervaldosageunitnumb": "2",
+            "drugintervaldosagedefinition": "803",
+            "drugdosagetext": "300MG, QOW",
+            "drugindication": "Nasal polyps",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20260407",
+            "actiondrug": "5",
+            "drugrecurreadministration": "3",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "DUPILUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA761055"
+              ],
+              "brand_name": [
+                "DUPIXENT"
+              ],
+              "generic_name": [
+                "DUPILUMAB"
+              ],
+              "manufacturer_name": [
+                "Sanofi-Aventis U.S. LLC"
+              ],
+              "product_ndc": [
+                "0024-5914",
+                "0024-5918",
+                "0024-5915",
+                "0024-5919"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS"
+              ],
+              "substance_name": [
+                "DUPILUMAB"
+              ],
+              "rxcui": [
+                "1876401",
+                "1876406",
+                "2099300",
+                "2099302",
+                "2375327",
+                "2375329",
+                "2559706",
+                "2559707"
+              ],
+              "spl_id": [
+                "06b9c64b-52b1-490b-b118-bd079e69264e"
+              ],
+              "spl_set_id": [
+                "595f437d-2729-40bb-9c62-c8ece1f82780"
+              ],
+              "package_ndc": [
+                "0024-5914-00",
+                "0024-5914-01",
+                "0024-5914-20",
+                "0024-5914-02",
+                "0024-5918-00",
+                "0024-5918-01",
+                "0024-5918-20",
+                "0024-5918-02",
+                "0024-5915-00",
+                "0024-5915-02",
+                "0024-5915-01",
+                "0024-5915-20",
+                "0024-5919-00",
+                "0024-5919-02",
+                "0024-5919-01",
+                "0024-5919-20"
+              ],
+              "nui": [
+                "N0000193342",
+                "N0000193341",
+                "M0001357"
+              ],
+              "pharm_class_epc": [
+                "Interleukin-4 Receptor alpha Antagonist [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Interleukin 4 Receptor alpha Antagonists [MoA]"
+              ],
+              "pharm_class_cs": [
+                "Antibodies, Monoclonal [CS]"
+              ],
+              "unii": [
+                "420K487FSG"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "ADVAIR HFA",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "FLUTICASONE PROPIONATE\\SALMETEROL XINAFOATE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA021254"
+              ],
+              "brand_name": [
+                "ADVAIR HFA"
+              ],
+              "generic_name": [
+                "FLUTICASONE PROPIONATE AND SALMETEROL XINAFOATE"
+              ],
+              "manufacturer_name": [
+                "GlaxoSmithKline LLC"
+              ],
+              "product_ndc": [
+                "0173-0715",
+                "0173-0716",
+                "0173-0717"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "RESPIRATORY (INHALATION)"
+              ],
+              "substance_name": [
+                "FLUTICASONE PROPIONATE",
+                "SALMETEROL XINAFOATE"
+              ],
+              "rxcui": [
+                "896231",
+                "896235",
+                "896236",
+                "896237",
+                "896239",
+                "896243",
+                "896244",
+                "896245",
+                "896267",
+                "896271",
+                "896272",
+                "896273"
+              ],
+              "spl_id": [
+                "bea52e57-aa75-4dce-8cfb-a163bbc22be2"
+              ],
+              "spl_set_id": [
+                "dfaca6f9-3277-47b2-319d-1377917cb54c"
+              ],
+              "package_ndc": [
+                "0173-0715-20",
+                "0173-0715-22",
+                "0173-0716-20",
+                "0173-0716-22",
+                "0173-0717-20",
+                "0173-0717-22"
+              ],
+              "unii": [
+                "O2GMZ0LF5W",
+                "6EW8Q962A5"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "ALLEGRA-D 24 HOUR",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "FEXOFENADINE HYDROCHLORIDE\\PSEUDOEPHEDRINE HYDROCHLORIDE"
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "ATORVASTATIN",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "ATORVASTATIN"
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "AZITHROMYCIN",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "AZITHROMYCIN"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA065398",
+                "ANDA065399",
+                "ANDA211791",
+                "ANDA065179",
+                "ANDA203294",
+                "ANDA209045",
+                "ANDA209044",
+                "ANDA065400",
+                "ANDA211792",
+                "ANDA217036",
+                "ANDA065488",
+                "ANDA209201",
+                "ANDA211147",
+                "ANDA065209",
+                "ANDA065246",
+                "ANDA207531",
+                "ANDA211793",
+                "ANDA065225",
+                "ANDA065223",
+                "ANDA065501",
+                "ANDA207370",
+                "ANDA207398",
+                "ANDA203412",
+                "ANDA210000",
+                "ANDA210001",
+                "ANDA209999",
+                "ANDA065218",
+                "ANDA065211",
+                "ANDA065212"
+              ],
+              "brand_name": [
+                "AZITHROMYCIN"
+              ],
+              "generic_name": [
+                "AZITHROMYCIN",
+                "AZITHROMYCIN MONOHYDRATE",
+                "AZITHROMYCIN DIHYDRATE"
+              ],
+              "manufacturer_name": [
+                "Lupin Pharmaceuticals, Inc.",
+                "Alembic Pharmaceuticals Limited",
+                "Fresenius Kabi USA, LLC",
+                "Eugia US LLC",
+                "Lannett Company, Inc.",
+                "Alembic Pharmaceuticals Inc.",
+                "AiPing Pharmaceutical, Inc.",
+                "Chartwell RX, LLC",
+                "Aurobindo Pharma Limited",
+                "Zydus Pharmaceuticals USA Inc.",
+                "Sandoz Inc",
+                "Teva Pharmaceuticals USA, Inc.",
+                "PURACAP LABORATORIES LLC DBA BLU PHARMACEUTICALS",
+                "Athenex Pharmaceutical Division, LLC.",
+                "Zydus Lifesciences Limited",
+                "Slate Run Pharmaceuticals",
+                "Sagent Pharmaceuticals",
+                "Bionpharma Inc.",
+                "Rising Pharma Holdings, Inc.",
+                "Epic Pharma, LLC",
+                "Zhejiang Poly Pharm. Co., Ltd."
+              ],
+              "product_ndc": [
+                "68180-861",
+                "68180-862",
+                "46708-057",
+                "63323-398",
+                "55150-174",
+                "0527-2370",
+                "0527-2395",
+                "68180-863",
+                "62332-252",
+                "11788-128",
+                "11788-129",
+                "62135-704",
+                "62135-705",
+                "59651-007",
+                "59651-008",
+                "70710-1457",
+                "70710-1458",
+                "70710-1459",
+                "70710-1460",
+                "0781-8091",
+                "0093-2026",
+                "0093-2027",
+                "46708-058",
+                "24658-706",
+                "24658-708",
+                "24658-707",
+                "46708-253",
+                "50111-787",
+                "50111-788",
+                "70860-125",
+                "70771-1422",
+                "70771-1423",
+                "70771-1424",
+                "70771-1425",
+                "62332-251",
+                "65862-641",
+                "65862-642",
+                "70436-019",
+                "70860-100",
+                "25021-180",
+                "69452-171",
+                "69452-172",
+                "69452-173",
+                "64980-726",
+                "64980-727",
+                "42806-147",
+                "42806-149",
+                "42806-150",
+                "42806-151",
+                "62332-253",
+                "72673-081",
+                "72673-084",
+                "72673-082",
+                "72673-083",
+                "50111-789",
+                "0781-8089",
+                "0781-8090"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL",
+                "INTRAVENOUS"
+              ],
+              "substance_name": [
+                "AZITHROMYCIN DIHYDRATE",
+                "AZITHROMYCIN MONOHYDRATE"
+              ],
+              "rxcui": [
+                "248656",
+                "308460",
+                "749780",
+                "749783",
+                "1668238",
+                "204844",
+                "141963",
+                "308459"
+              ],
+              "spl_id": [
+                "ca28af23-6ff4-43a9-9f5f-3a2af0a9c005",
+                "bb31fbb2-b157-4333-ac3b-5f3d65039890",
+                "2143a7d1-6575-4d24-8ef4-001ecf2671e2",
+                "6bfd605d-b5b6-4e2d-ab35-be2497afb6b4",
+                "371e26cf-af95-77d5-e063-6294a90a34b5",
+                "f59c5ade-1749-4e5e-8891-34473bef17c2",
+                "07166b55-b3f9-4c2d-a21b-122fa209fb72",
+                "b4d8ea81-97cd-4aeb-a1a9-48e3f8587356",
+                "15af5062-22b6-c8b6-e063-6294a90a7df3",
+                "a64d5e91-7ab9-4fdc-93d6-7c96878c6fc5",
+                "9a75d659-f8d4-4333-bc16-89ea2693b9ed",
+                "2c6bb78a-a9da-43e0-9a72-b8723229e1b7",
+                "51fdb1a5-1cac-49eb-a6bd-20776c9aa03b",
+                "ea5ea4f7-a4ce-4644-860a-942898f50a8a",
+                "7ee7f155-19fe-42cd-ad83-a3a2fb6f34f9",
+                "6a2f7a6c-a45d-448d-8f56-5bd7a5309a2d",
+                "32c25ff7-7201-49fa-ab44-a2a1328188fb",
+                "2cc927cf-6a15-6851-e063-6394a90a0b8c",
+                "654b77ea-07ad-4747-ac35-5a2eb41f4588",
+                "ec17228a-6191-4f77-8ae2-00da7c85fca3",
+                "9a5e2ff5-be92-47bf-9aea-ae42db21a75a",
+                "ebe5ec1e-9891-ae48-e053-2a95a90afff6",
+                "2cc930e3-dd57-6e2f-e063-6294a90a3111",
+                "220cc340-9433-448e-8f66-929912777900",
+                "4526a56d-6695-5338-e063-6294a90aa2b0",
+                "0d48a6b6-8e7f-a3ae-e063-6394a90ada0c",
+                "519978dd-d9ba-b047-e063-6394a90aff16",
+                "8d7e7ebd-9d6a-43a9-9a4b-035cd258ff65",
+                "ca889fcd-273d-4625-b092-ac7ac6863d33",
+                "600c3058-b363-dfe8-e063-6294a90a36cf",
+                "accb93fa-aa19-4cb5-b58b-cde4bd6f0667",
+                "04386714-d0ee-4359-a322-6b4a863662fa",
+                "68f27342-2536-4b06-95f5-24ae83ba7e12",
+                "fd0d853c-9304-4e6e-be78-74166dbb8126"
+              ],
+              "spl_set_id": [
+                "01649d79-4677-4577-a3e4-e054f3f9fc3b",
+                "deea1a56-84ed-4ce4-9d11-03271510c0a1",
+                "b69917c0-95d5-4b29-b0e3-07054a4fd79f",
+                "7b81436e-d14a-4353-a22d-253f45e2e576",
+                "a2b0c06b-e93d-f5aa-e053-2995a90ac9aa",
+                "c9990a1d-5238-403e-9221-72a9314d7b5e",
+                "45410338-6bff-476b-b8e1-6c6238205a99",
+                "d6fb42ed-7dac-4a7b-9964-d367dd47dd5c",
+                "2c9de2e9-c20c-4660-a272-a22019f9fb02",
+                "3c902990-b870-4725-b9fe-76b8be633e1c",
+                "99e5bd22-a721-4e2e-a46c-d61a53c25c3d",
+                "34b70c23-92a6-460f-8dbb-15a0e6b9d3a9",
+                "3209b147-11ce-4eeb-8427-5f8e6fb2c83d",
+                "d5c95c30-564f-4b67-ac6d-9179cdfaa5a8",
+                "714f6f55-278a-4fcf-8d4e-2ad9b43623a3",
+                "5dca5a11-3c02-4a51-a35d-f91f37b8e00c",
+                "f6a52c0b-45db-422e-8c22-e867a11b4439",
+                "610a34ea-6aa7-4b94-a85a-ff16ca537d03",
+                "0b63649d-558c-4250-90ee-af6e1e5c6d2c",
+                "4314da8a-40e5-4aba-a32b-57b4166ade30",
+                "795c13cd-e9ca-481b-9fa9-2890bdf9dac8",
+                "8acce3c1-f4be-4968-a71f-3ffd9fbaa4a4",
+                "324330c5-20fe-4b22-adf2-14a6e91e71ef",
+                "cefbce3f-3e6c-4659-abd7-3ec3e8227737",
+                "859bb02c-a4bc-46fa-9fc9-def1219b5dfb",
+                "a2754618-3df1-4b89-aa09-fdff4b71b7e4",
+                "5199689f-8881-7757-e063-6394a90ae2eb",
+                "59c4b783-4ff7-4269-969b-58a10e12b12b",
+                "90e65b83-32d6-40bc-be5d-19fbec051bdf",
+                "33d0a4eb-5076-65c6-e063-6394a90ac13a",
+                "ac549022-4d7f-4c9f-9244-1a2df9a27276",
+                "6497fb5e-82d8-4411-b994-7ee01333ffd7",
+                "9ad099d5-5c57-4855-98a4-e03fb4629dbf",
+                "ec619299-e0ef-44dd-acdb-8c53bbfc5b8a"
+              ],
+              "package_ndc": [
+                "68180-861-11",
+                "68180-861-06",
+                "68180-861-13",
+                "68180-862-11",
+                "68180-862-06",
+                "68180-862-13",
+                "46708-057-30",
+                "46708-057-06",
+                "46708-057-18",
+                "63323-398-01",
+                "63323-398-10",
+                "55150-174-10",
+                "0527-2370-32",
+                "0527-2370-20",
+                "0527-2395-32",
+                "0527-2395-19",
+                "68180-863-06",
+                "62332-252-30",
+                "62332-252-03",
+                "62332-252-09",
+                "11788-128-13",
+                "11788-129-13",
+                "11788-129-14",
+                "11788-129-15",
+                "62135-704-51",
+                "62135-705-51",
+                "62135-705-52",
+                "62135-705-43",
+                "59651-007-15",
+                "59651-008-15",
+                "59651-008-23",
+                "59651-008-30",
+                "70710-1457-1",
+                "70710-1458-2",
+                "70710-1459-2",
+                "70710-1460-2",
+                "0781-8091-31",
+                "0093-2027-23",
+                "0093-2026-23",
+                "0093-2026-94",
+                "0093-2026-31",
+                "46708-058-30",
+                "46708-058-03",
+                "24658-706-32",
+                "24658-708-34",
+                "24658-707-33",
+                "46708-253-30",
+                "46708-253-10",
+                "50111-787-51",
+                "50111-787-66",
+                "50111-787-10",
+                "50111-788-55",
+                "50111-788-67",
+                "50111-788-10",
+                "70860-125-41",
+                "70860-125-66",
+                "70771-1422-1",
+                "70771-1423-2",
+                "70771-1424-2",
+                "70771-1425-2",
+                "62332-251-30",
+                "62332-251-06",
+                "62332-251-18",
+                "62332-251-71",
+                "62332-251-91",
+                "65862-641-30",
+                "65862-641-50",
+                "65862-641-01",
+                "65862-641-05",
+                "65862-641-69",
+                "65862-641-63",
+                "65862-642-30",
+                "65862-642-64",
+                "65862-642-90",
+                "70436-019-82",
+                "70860-100-41",
+                "70860-100-10",
+                "25021-180-10",
+                "69452-171-13",
+                "69452-171-04",
+                "69452-171-73",
+                "69452-172-13",
+                "69452-172-74",
+                "69452-172-72",
+                "69452-173-13",
+                "64980-727-03",
+                "64980-727-16",
+                "64980-726-03",
+                "64980-726-13",
+                "42806-147-31",
+                "42806-149-32",
+                "42806-150-33",
+                "42806-151-34",
+                "62332-253-30",
+                "62332-253-10",
+                "72673-084-30",
+                "72673-081-60",
+                "72673-082-90",
+                "72673-083-12",
+                "50111-789-10",
+                "25021-180-66",
+                "63323-398-41",
+                "63323-398-14",
+                "0781-8089-31",
+                "0781-8089-69",
+                "0781-8089-26",
+                "0781-8090-31",
+                "0781-8090-03"
+              ],
+              "unii": [
+                "5FD1131I7S",
+                "JTE4MNN1MD"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "CLOPIDOGREL",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "CLOPIDOGREL BISULFATE"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA202928",
+                "ANDA076999",
+                "ANDA203751",
+                "ANDA090844",
+                "NDA020839",
+                "ANDA204165",
+                "ANDA090540",
+                "ANDA076274",
+                "ANDA203632",
+                "ANDA205345",
+                "ANDA215388"
+              ],
+              "brand_name": [
+                "CLOPIDOGREL",
+                "PLAVIX"
+              ],
+              "generic_name": [
+                "CLOPIDOGREL",
+                "CLOPIDOGREL BISULFATE"
+              ],
+              "manufacturer_name": [
+                "NorthStar RxLLC",
+                "Teva Pharmaceuticals USA, Inc.",
+                "Amneal Pharmaceuticals LLC",
+                "Torrent Pharmaceuticals Limited",
+                "Macleods Pharmaceuticals Limited",
+                "Sanofi-Aventis U.S. LLC",
+                "Westminster Pharmaceuticals, LLC",
+                "Aurobindo Pharma Limited",
+                "Apotex Corp.",
+                "Vensun Pharmaceuticals, Inc.",
+                "Ascend Laboratories, LLC",
+                "Camber Pharmaceuticals, Inc.",
+                "Novadoz Pharmaceuticals LLC"
+              ],
+              "product_ndc": [
+                "16714-052",
+                "0093-7314",
+                "65162-414",
+                "13668-141",
+                "33342-060",
+                "0024-1171",
+                "0024-1332",
+                "69367-194",
+                "69367-200",
+                "65862-357",
+                "60505-0253",
+                "60505-3992",
+                "60505-3532",
+                "42543-713",
+                "42543-714",
+                "67877-276",
+                "31722-758",
+                "31722-759",
+                "72205-199"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "ORAL"
+              ],
+              "substance_name": [
+                "CLOPIDOGREL BISULFATE",
+                "CLOPIDOGREL"
+              ],
+              "rxcui": [
+                "309362",
+                "213169",
+                "749196",
+                "749198"
+              ],
+              "spl_id": [
+                "dbf6d86e-5d4f-40da-a933-b928843053b7",
+                "a9df5ba4-ab12-4f72-9264-a1f7f377e35b",
+                "360ed8dd-4f92-46fc-b31b-abe0d75e9bb3",
+                "3cbfb162-4652-4a90-9afa-489e743fc16a",
+                "05355b6d-3802-4542-bda2-cd6a17e57266",
+                "ed60a9e7-49f4-469c-bb7a-08e1bb6057e2",
+                "e988b70b-0906-4e72-b032-97033e37aa0e",
+                "ff58c1f3-4875-4d10-aca7-c622af163cef",
+                "5860dc47-c4da-20b6-32da-6aa74c3fa1dc",
+                "4b480542-0dd3-4694-9d43-d5fdcdd64a0f",
+                "21dbc638-2bc8-4ad0-bacd-e79907affc2b",
+                "04d99965-cea0-8e7d-e063-6394a90ab281",
+                "0b4edca9-12af-4534-baad-4fa5c1cc9ac8"
+              ],
+              "spl_set_id": [
+                "d176de1d-b1b3-4aa9-b783-d53f65a79e50",
+                "bc747f6d-f52c-4dcb-bda5-2d0a9f954147",
+                "0d010775-1160-4b2e-a928-563a02edd191",
+                "ae07b785-b522-41c6-b27c-24c4d5cd814d",
+                "063cd1eb-98fd-422e-8145-bba04c497efe",
+                "de8b0b67-eb25-4684-83b5-7ad785314227",
+                "bb3b5e96-e629-4db5-8ad5-40c17c6dae18",
+                "0078fb3d-3595-4ae1-a059-1d5e81c879cf",
+                "edae8df1-caf9-ff72-1304-5ae8b355f8e7",
+                "86ee71f2-850e-4c8e-87f3-c7a618d59d95",
+                "db1161c9-6efd-4361-a766-6a37c241ccee",
+                "b573aefa-e337-478f-97e4-eb8472a7e497",
+                "1447a095-c663-4f05-91d4-f09bfc0c3d42"
+              ],
+              "package_ndc": [
+                "16714-052-01",
+                "16714-052-03",
+                "16714-052-11",
+                "16714-052-02",
+                "16714-052-04",
+                "16714-052-10",
+                "0093-7314-56",
+                "0093-7314-98",
+                "0093-7314-05",
+                "65162-414-03",
+                "65162-414-09",
+                "65162-414-50",
+                "65162-414-11",
+                "13668-141-44",
+                "13668-141-05",
+                "13668-141-10",
+                "13668-141-01",
+                "13668-141-90",
+                "13668-141-30",
+                "33342-060-07",
+                "33342-060-15",
+                "33342-060-12",
+                "33342-060-10",
+                "33342-060-44",
+                "0024-1171-90",
+                "0024-1332-30",
+                "69367-194-30",
+                "69367-194-05",
+                "69367-200-05",
+                "65862-357-30",
+                "65862-357-90",
+                "65862-357-01",
+                "65862-357-05",
+                "65862-357-99",
+                "65862-357-10",
+                "60505-0253-1",
+                "60505-0253-2",
+                "60505-0253-3",
+                "60505-0253-4",
+                "60505-0253-5",
+                "60505-3992-3",
+                "60505-3532-5",
+                "42543-713-30",
+                "42543-713-90",
+                "42543-713-01",
+                "42543-713-05",
+                "42543-713-10",
+                "42543-714-30",
+                "42543-714-90",
+                "42543-714-01",
+                "42543-714-05",
+                "67877-276-30",
+                "67877-276-90",
+                "67877-276-05",
+                "31722-758-30",
+                "31722-758-90",
+                "31722-758-05",
+                "31722-759-30",
+                "31722-759-05",
+                "72205-199-30",
+                "72205-199-90",
+                "72205-199-05",
+                "72205-199-11",
+                "72205-199-06",
+                "72205-199-01"
+              ],
+              "unii": [
+                "08I79HTP27",
+                "A74586SNO7"
+              ],
+              "nui": [
+                "N0000008832",
+                "N0000182142",
+                "N0000182143",
+                "N0000187062"
+              ],
+              "pharm_class_pe": [
+                "Decreased Platelet Aggregation [PE]"
+              ],
+              "pharm_class_epc": [
+                "P2Y12 Platelet Inhibitor [EPC]"
+              ],
+              "pharm_class_moa": [
+                "P2Y12 Receptor Antagonists [MoA]",
+                "Cytochrome P450 2C8 Inhibitors [MoA]"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "COMBIVENT",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "ALBUTEROL SULFATE\\IPRATROPIUM BROMIDE"
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "FASENRA",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "BENRALIZUMAB"
+            },
+            "openfda": {
+              "application_number": [
+                "BLA761070"
+              ],
+              "brand_name": [
+                "FASENRA"
+              ],
+              "generic_name": [
+                "BENRALIZUMAB"
+              ],
+              "manufacturer_name": [
+                "AstraZeneca Pharmaceuticals LP"
+              ],
+              "product_ndc": [
+                "0310-1730",
+                "0310-1830",
+                "0310-1745"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "SUBCUTANEOUS"
+              ],
+              "substance_name": [
+                "BENRALIZUMAB"
+              ],
+              "rxcui": [
+                "1989104",
+                "1989109",
+                "2205632",
+                "2205634",
+                "2679499",
+                "2679502"
+              ],
+              "spl_id": [
+                "b78fbf2b-888c-41e2-bdab-cb5cd1ebb8fe"
+              ],
+              "spl_set_id": [
+                "da6aca1a-19ed-44a4-abb7-696c7d58b784"
+              ],
+              "package_ndc": [
+                "0310-1730-30",
+                "0310-1730-85",
+                "0310-1830-30",
+                "0310-1830-85",
+                "0310-1745-01",
+                "0310-1745-95"
+              ],
+              "nui": [
+                "N0000193803",
+                "N0000193802"
+              ],
+              "pharm_class_epc": [
+                "Interleukin-5 Receptor alpha-directed Cytolytic Antibody [EPC]"
+              ],
+              "pharm_class_moa": [
+                "Interleukin 5 Receptor alpha-directed Antibody Interactions [MoA]"
+              ],
+              "unii": [
+                "71492GE1FX"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "FLUTICASONE FUROATE\\SALMETEROL XINAFOATE",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "FLUTICASONE FUROATE\\SALMETEROL XINAFOATE"
+            }
+          },
+          {
+            "drugcharacterization": "2",
+            "medicinalproduct": "FLUTICASONE FUROATE\\SALMETEROL XINAFOATE",
+            "drugseparatedosagenumb": "1",
+            "activesubstance": {
+              "activesubstancename": "FLUTICASONE FUROATE\\SALMETEROL XINAFOATE"
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20260801"
+        }
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

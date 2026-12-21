@@ -1,0 +1,50 @@
+---
+title: Save searches and lists
+description: Save a BioMCP 1.0 search under a name, keep lists of record IDs with notes, and check a saved search for new or changed records, from the command line or the typed MCP saved tool.
+goal: The reader saves a search, keeps a list with a note, shows them, and checks the saved search for changes.
+reader: A researcher or agent builder who repeats the same searches and wants to track what changed
+kind: how-to
+verified: 2026-12-08
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+
+BioMCP <Fact k="version" /> can keep your work between sessions on this machine: a search saved under a name, lists of record IDs, and notes on any of them. A saved search can be checked again later to see which records it gained, lost or changed.
+
+## Requirements
+
+- `jq` to read the JSON replies.
+- BioMCP installed. No key is needed beyond what the saved search itself needs.
+- Saved work lives in `saved.sqlite` in BioMCP's data folder on this machine: `$XDG_DATA_HOME/biomcp/` or `~/.local/share/biomcp/` on Linux and macOS, `%APPDATA%\biomcp\` on Windows. It is never in the cache folder, so `biomcp store clean` does not touch it.
+
+## 1. Save, list, note and check
+
+Add `--save-as NAME` to any search to save it when it succeeds. `saved list add` keeps record IDs in a named list, `saved note` attaches a note, `saved show` lists everything, and `saved changed` runs a saved search again:
+
+<Example id="saved-work" />
+
+The saved search keeps its words and filters, not options such as `--format` or `--config`. The first `saved changed` records what the search returns now; later checks report the IDs gained, lost or changed since the last one. A search is checked at most once an hour.
+
+## 2. Manage saved work
+
+| Task | Command |
+| --- | --- |
+| Show one search or list with its notes | `biomcp saved show NAME` |
+| Remove IDs from a list | `biomcp saved list remove NAME ID...` |
+| Print every search, list, note and kept search snapshot as JSON | `biomcp saved export` |
+| Delete a search or list and its notes | `biomcp saved delete NAME` |
+| Delete one note by its ID, or everything | `biomcp saved delete --note NOTE_ID`, `biomcp saved delete --all` |
+
+`biomcp help saved` gives every option. The [saved command reference](/reference/commands/saved/) lists the commands.
+
+## From an agent
+
+The `biomcp` MCP tool does not run `saved`. A server started with `biomcp serve` has a typed `saved` tool, which the agent runs through `call_tool`, with the same actions: `show`, `save_search`, `changed`, `list_add`, `list_remove`, `note`, `export` and `delete`. To save a search, give `save_search` a name and the original first-page tool call in `call`. Over HTTP the server offers the `saved` tool only when started with `--saved-folder`, which keeps each account's saved work apart. [What the tool can change](/getting-started/mcp-clients/what-the-tool-can-change/) lists every local write.
+
+## Verify
+
+`saved show` lists `uveal-phase3` with its search words and `braf-genes` with BRAF and its note.
+
+## Next
+
+[Find clinical trials](/how-to/find-trials/) builds the searches worth saving.

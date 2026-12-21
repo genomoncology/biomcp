@@ -1,0 +1,23 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/meta/disclaimer
+/meta/last_updated
+/meta/license
+/meta/terms
+/results/*/authoritynumb
+/results/*/fulfillexpeditecriteria
+/results/*/patient/drug/*/activesubstance
+/results/*/patient/drug/*/activesubstance/activesubstancename
+/results/*/patient/drug/*/openfda/brand_name
+/results/*/patient/drug/*/openfda/generic_name
+/results/*/patient/drug/*/openfda/manufacturer_name
+/results/*/patient/drug/*/openfda/product_type
+/results/*/patient/drug/*/openfda/route
+/results/*/patient/drug/*/openfda/substance_name
+/results/*/primarysourcecountry
+/results/*/receiver
+/results/*/receiver/receiverorganization
+/results/*/receiver/receivertype
+/results/*/reporttype
+/results/*/sender
+/results/*/sender/senderorganization
+/results/*/sender/sendertype

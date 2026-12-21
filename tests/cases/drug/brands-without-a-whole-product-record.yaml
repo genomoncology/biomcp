@@ -1,0 +1,19 @@
+feature: drug-name-get
+story: "A brand no source holds one drug record for is never complete on one ingredient or on a record that names nothing. MyChem sells no product named exactly Neosporin, only Neosporin Original and others of different ingredients, while ChEMBL names neomycin sulfate Neosporin; the record that name opens is partial and lists the sets of ingredients sold under the brand. MyChem's only record stating Prepopik is DrugCentral's entry, which has no name of its own; Drugs@FDA lists Prepopik as citric acid, magnesium oxide and sodium picosulfate, so the reply is partial, opens the first ingredient's record and names all three."
+live_check: public
+verified: "Recorded live on 2026-12-10 with scripts/fill_replays.py --replace for 1440. Before 1440 Neosporin said complete on neomycin sulfate's record (UNII 057Y626693), reached through ChEMBL's trade name, and Prepopik said complete on MyChem record 1304095 with no name."
+replay: drug/brands-without-a-whole-product-record
+steps:
+  - run: [get, drug, Neosporin]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/name: NEOMYCIN SULFATE
+      /result/header/name_resolution/reason: 'MyChem lists products sold as Neosporin with 3 different sets of ingredients (bacitracin zinc, neomycin and polymyxin b; bacitracin zinc, neomycin, polymyxin b and pramoxine; petrolatum), and none is this record''s drug alone, so this record is not what every product sold as Neosporin contains.'
+  - run: [get, drug, Prepopik]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/name_resolution/reason: 'Prepopik is a combination product of citric acid, magnesium oxide and sodium picosulfate, so no one drug record is its own; this is citric acid''s record, and the alternatives open the other ingredients.'
+      /result/header/name_resolution/alternatives/0/args: [get, drug, magnesium oxide]
+      /result/header/name_resolution/alternatives/1/args: [get, drug, sodium picosulfate]

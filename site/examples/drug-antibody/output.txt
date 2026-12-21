@@ -1,0 +1,2 @@
+{"typed":"trastuzumab","id":"P188ANX8CK","name":"Trastuzumab","type":"INGREDIENT SUBSTANCE"}
+{"typed":"Herceptin","id":"P188ANX8CK","name":"Trastuzumab","type":"INGREDIENT SUBSTANCE"}

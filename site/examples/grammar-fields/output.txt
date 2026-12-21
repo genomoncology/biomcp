@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "fields": [
+    "nct_id",
+    "title"
+  ],
+  "items": [
+    {
+      "nct_id": "NCT00730639",
+      "title": "A Phase 1 Study of Nivolumab (BMS-936558) in Subjects With Advanced or Recurrent Malignancies"
+    },
+    {
+      "nct_id": "NCT04940299",
+      "title": "Tocilizumab, Ipilimumab, and Nivolumab for the Treatment of Advanced Melanoma, Non-Small Cell Lung Cancer, or Urothelial Carcinoma"
+    }
+  ],
+  "next_keeps": "--fields=nct_id,title"
+}
+{"status":"complete","fields":["facility","city"],"first_rows":[{"facility":"Complejo Hospitalario Universitario A Coruña","city":"A Coruña"},{"facility":"Quiron Dexeus - IOR","city":"Barcelona"}]}

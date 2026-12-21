@@ -1,0 +1,71 @@
+{
+  "feature": "author-papers",
+  "story": "Retained exact native author paper page preserves source identifiers and disclosure",
+  "live_check": "Live Semantic Scholar check (0973): it must reach a real record, so it names the first-author record of PMID 17611497; Semantic Scholar is noncommercial, and no reply is kept in Git.",
+  "steps": [
+    {
+      "run": [
+        "author",
+        "papers",
+        "semantic-scholar:2060978",
+        "details"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "semantic-scholar:2060978",
+        "details"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/author": "semantic-scholar:2060978",
+        "/result/items/*/header/paper_id": [
+          "188b947528d0f1ae1362223bf0d2da4a54786530",
+          "45c12561621c15cb4ece79f124013162ea3c517b",
+          "8859cb309a43420dfdd0f2da144b37f5d23d1c73",
+          "974847e8429f0bf20d193ac66c9ba81900ae338b",
+          "d48c8db15868df338dc48b4c0bf5130f5e0f200b"
+        ],
+        "/next/5/kind": "page",
+        "/query/id": "semantic-scholar:2060978",
+        "/query/limit": 5,
+        "/query/offset": 0,
+        "/query/section": "details"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 26526
+    },
+    {
+      "run": [
+        "author",
+        "papers",
+        "semantic-scholar:2060978",
+        "--full"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "semantic-scholar:2060978",
+        "--full"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/author": "semantic-scholar:2060978",
+        "/result/items/*/header/paper_id": [
+          "188b947528d0f1ae1362223bf0d2da4a54786530",
+          "45c12561621c15cb4ece79f124013162ea3c517b",
+          "8859cb309a43420dfdd0f2da144b37f5d23d1c73",
+          "974847e8429f0bf20d193ac66c9ba81900ae338b",
+          "d48c8db15868df338dc48b4c0bf5130f5e0f200b"
+        ],
+        "/next/5/kind": "page",
+        "/query/id": "semantic-scholar:2060978",
+        "/query/limit": 5,
+        "/query/offset": 0,
+        "/query/section": "details"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 26526
+    }
+  ]
+}

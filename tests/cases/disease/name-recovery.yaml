@@ -1,0 +1,32 @@
+feature: disease-ols
+live_check: public
+story: An exact disease read given a name offers ontology search with the same name.
+replay: disease/name-recovery
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, disease, Huntington disease]
+    exit: 2
+    is_error: true
+    expect:
+      /error/code: usage.retired
+      /next/0/kind: configure
+      /next/0/args: {includes_all_of: [search, disease, Huntington disease]}
+  - follow: configure
+    expect:
+      /status: complete
+      /result/items/0/concept/id: MONDO:0007739
+      /next/0/kind: disambiguate
+      /next/0/args: {includes: 'MONDO:0007739'}
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: Huntington disease}
+    is_error: true
+    expect:
+      /error/code: usage.retired
+      /next/0/kind: configure
+  - follow: configure
+    expect:
+      /status: complete
+      /result/items/0/concept/id: MONDO:0007739

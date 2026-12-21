@@ -1,0 +1,39 @@
+{
+  "live_check": "synthetic control",
+  "feature": "author-search",
+  "story": "usage",
+  "replay": "author/synthetic",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "author",
+        "x",
+        "--limit",
+        "0"
+      ],
+      "is_error": true,
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 395
+    },
+    {
+      "run": [
+        "get",
+        "author",
+        "123"
+      ],
+      "is_error": true,
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/valid_values": ["One provider record. Semantic Scholar emits semantic-scholar:ID. ORCID checksums are checked. Variants imply no relationship."]
+      },
+      "full_output_bytes": true,
+      "max_bytes": 630
+    }
+  ]
+}

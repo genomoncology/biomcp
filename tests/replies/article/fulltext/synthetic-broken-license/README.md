@@ -1,0 +1,1 @@
+Authored replay using the request identities for PMID 33123537 and PMC7573235. The bucket listing points to metadata with no required licence field. The PubMed card is synthetic. There are no PMC article or supplement bytes, and the citation-evidence case disables Semantic Scholar.

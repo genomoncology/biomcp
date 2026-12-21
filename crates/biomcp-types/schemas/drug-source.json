@@ -1,0 +1,25 @@
+{
+  "$id": "biomcp.drug-source/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A supported drug data source.",
+  "title": "DrugSource",
+  "type": "string",
+  "x-extensible-enum": [
+    "who-pq",
+    "fda-drug-recall",
+    "fda-crl",
+    "mychem",
+    "chembl",
+    "opentargets",
+    "civic",
+    "openfda-label",
+    "drugsfda",
+    "ema",
+    "ddinter",
+    "who-eml",
+    "fda-dsc",
+    "fda-safety-signals",
+    "fda-withdrawn-approvals",
+    "purple-book"
+  ]
+}

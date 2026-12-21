@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "ManeStatus": {
+      "description": "The source-stated MANE transcript status.",
+      "enum": [
+        "select",
+        "plus_clinical"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " MANE Select transcript pair.",
+        " MANE Plus Clinical transcript pair."
+      ],
+      "x-enum-open": true
+    }
+  },
+  "$id": "biodata.mane/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A source-stated MANE pair with versioned sequence accessions.",
+  "properties": {
+    "ensembl": {
+      "description": "Versioned Ensembl accession.",
+      "pattern": "^ENST[0-9]{11}\\.[1-9][0-9]*$",
+      "type": "string"
+    },
+    "refseq": {
+      "description": "Versioned RefSeq accession.",
+      "pattern": "^(NM_|NR_)([0-9]{6}|[0-9]{9})\\.[1-9][0-9]*$",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/ManeStatus",
+      "description": "Source-stated transcript status."
+    }
+  },
+  "required": [
+    "status",
+    "refseq",
+    "ensembl"
+  ],
+  "title": "Mane",
+  "type": "object"
+}

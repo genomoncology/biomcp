@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "release_month": "October 2026",
+  "reference": [
+    {
+      "name": "Humira",
+      "proper_name": "adalimumab",
+      "bla": "BLA125057"
+    }
+  ],
+  "biosimilars": [
+    {
+      "bla": "BLA761024",
+      "name": "Amjevita",
+      "proper_name": "adalimumab-atto",
+      "designations": [
+        {
+          "license_type": "351(k) Interchangeable",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "bla": "BLA761058",
+      "name": "Cyltezo",
+      "proper_name": "adalimumab-adbm",
+      "designations": [
+        {
+          "license_type": "351(k) Interchangeable",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "bla": "BLA761059",
+      "name": "Hadlima",
+      "proper_name": "adalimumab-bwwd",
+      "designations": [
+        {
+          "license_type": "351(k) Interchangeable",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "total": 10
+}

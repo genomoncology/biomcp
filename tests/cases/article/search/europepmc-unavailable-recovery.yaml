@@ -1,0 +1,50 @@
+feature: article-search
+story: An unavailable Europe PMC search offers typed PubMed and Europe PMC restart steps without emitting a fresh CLI biomcp call.
+live_check: synthetic response case
+replay: article/search/synthetic-europepmc-unavailable
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [search, article, tebentafusp, --source, europepmc, --exact-term, --limit, "3"]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/0/source: europepmc
+      /sources/0/reason: unavailable
+      /next/0/kind: restart
+      /next/0/args:
+        includes_all_of: [search, article, tebentafusp, --source, pubmed, --exact-term, --limit, "3"]
+        excludes: europepmc
+      /next/1/kind: restart
+      /next/1/args:
+        includes_all_of: [search, article, tebentafusp, --source, europepmc, --exact-term, --limit, "3"]
+        excludes: --fresh
+      /next/*/kind:
+        excludes: fresh
+  - follow: restart
+    expect:
+      /status: complete
+      /sources/0/source: pubmed
+      /sources/0/state: ok
+      /sources/0/count: 0
+      /page/total: 0
+  - mcp_call:
+      name: article
+      arguments:
+        action: search
+        search: {query: tebentafusp, source: [europepmc], exact_term: true, limit: 3}
+    is_error: true
+    expect:
+      /status: failed
+      /sources/0/source: europepmc
+      /sources/0/reason: unavailable
+      /next/0/kind: restart
+      /next/0/name: article
+      /next/0/arguments/search/source: [pubmed]
+      /next/1/kind: restart
+      /next/1/name: article
+      /next/1/arguments/search/source: [europepmc]
+      /next/*/kind:
+        excludes: fresh
+      /next/*/name:
+        excludes: biomcp

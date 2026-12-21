@@ -1,0 +1,88 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "e1670574feac9207b809b168722c80e89caa22d12255974b4855bf674729b8bf"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "therapy": {
+              "id": 138,
+              "name": "Pembrolizumab",
+              "link": "/therapies/138"
+            },
+            "assertions": {
+              "totalCount": 2,
+              "nodes": [
+                {
+                  "id": 9101291,
+                  "status": "ACCEPTED",
+                  "significance": "SENSITIVITYRESPONSE",
+                  "disease": {
+                    "name": "Solid Tumor",
+                    "doid": null
+                  },
+                  "therapies": [
+                    {
+                      "id": 138,
+                      "name": "Pembrolizumab"
+                    }
+                  ],
+                  "therapyInteractionType": null,
+                  "assertionType": "PREDICTIVE",
+                  "assertionDirection": "SUPPORTS",
+                  "ampLevel": "TIER_I_LEVEL_A",
+                  "variantOrigin": "SOMATIC",
+                  "molecularProfile": {
+                    "id": 12,
+                    "name": "BRAF V600E",
+                    "rawName": "#VID12",
+                    "link": "/molecular-profiles/12",
+                    "isComplex": false,
+                    "variants": [
+                      {
+                        "id": 12,
+                        "name": "V600E",
+                        "link": "/variants/12",
+                        "feature": {
+                          "id": 5,
+                          "name": "BRAF",
+                          "featureType": "GENE",
+                          "featureInstance": {}
+                        },
+                        "alleleRegistryId": "CA123643",
+                        "hgvsDescriptions": [
+                          "NM_004333.4:c.1799T>A",
+                          "NP_004324.2:p.Val600Glu",
+                          "NC_000007.13:g.140453136A>T",
+                          "ENST00000288602.6:c.1799T>A",
+                          "NC_000007.14:g.140753336A>T",
+                          "ENSP00000493543.1:p.Val600Glu",
+                          "ENSP00000496776.1:p.Val640Glu"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "pageInfo": {
+                "hasNextPage": true,
+                "endCursor": "MQ"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

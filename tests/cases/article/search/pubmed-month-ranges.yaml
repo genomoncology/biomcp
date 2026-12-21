@@ -1,0 +1,11 @@
+feature: article-search
+story: PubMed search keeps the year for month-range dates without choosing a month from the range.
+live_check: public
+replay: article/search/live
+steps:
+  - run: [search, article, AKT1 E17K, --offset, "70"]
+    expect:
+      /result/items/7/pmid: "21479466"
+      /result/items/7/header/date: "2008"
+      /result/items/8/pmid: "31857543"
+      /result/items/8/header/date: "2019"

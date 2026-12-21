@@ -1,0 +1,145 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms?obo_id=MONDO%3A0002125",
+  "exchanges": [
+    {
+      "fetched": 1796095337,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 694,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "_embedded" : {
+    "terms" : [ {
+      "iri" : "http://purl.obolibrary.org/obo/MONDO_0002125",
+      "lang" : "en",
+      "description" : [ "OBSOLETE. A life-threatening situation in which the brain is in a continuous state of seizure." ],
+      "synonyms" : [ "grand mal status", "GCSE", "SE", "generalised convulsive status epilepticus", "generalized convulsive status epilepticus" ],
+      "annotation" : {
+        "consider" : [ "http://purl.obolibrary.org/obo/HP_0002133" ],
+        "curated content resource" : [ "https://www.malacards.org/card/status_epilepticus" ],
+        "database_cross_reference" : [ "DOID:1824", "EFO:0008526", "MESH:D013226", "NCIT:C85079", "SCTID:230456007", "icd11.foundation:906174792" ],
+        "has exact match" : [ "http://id.who.int/icd/entity/906174792", "http://identifiers.org/mesh/D013226", "http://identifiers.org/snomedct/230456007", "http://purl.obolibrary.org/obo/DOID_1824", "http://purl.obolibrary.org/obo/NCIT_C85079", "http://www.ebi.ac.uk/efo/EFO_0008526" ],
+        "has obsolescence reason" : [ "http://purl.obolibrary.org/obo/OMO_0001000" ],
+        "id" : [ "MONDO:0002125" ],
+        "seeAlso" : [ "https://rarediseases.info.nih.gov/diseases/10191/status-epilepticus" ],
+        "term tracker item" : [ "https://github.com/monarch-initiative/mondo/issues/8603" ]
+      },
+      "label" : "obsolete status epilepticus",
+      "ontology_name" : "mondo",
+      "ontology_prefix" : "MONDO",
+      "ontology_iri" : "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+      "is_obsolete" : true,
+      "term_replaced_by" : null,
+      "is_defining_ontology" : true,
+      "has_children" : false,
+      "is_root" : true,
+      "short_form" : "MONDO_0002125",
+      "obo_id" : "MONDO:0002125",
+      "in_subset" : [ "doid_rare", "ncit_rare", "otar" ],
+      "obo_definition_citation" : [ {
+        "definition" : "OBSOLETE. A life-threatening situation in which the brain is in a continuous state of seizure.",
+        "oboXrefs" : [ {
+          "database" : "NCIT",
+          "id" : "P378",
+          "description" : null,
+          "url" : "http://purl.obolibrary.org/obo/NCIT_P378"
+        } ]
+      } ],
+      "obo_xref" : [ {
+        "database" : "DOID",
+        "id" : "1824",
+        "description" : "MONDO:obsoleteEquivalent",
+        "url" : "http://purl.obolibrary.org/obo/DOID_1824"
+      }, {
+        "database" : "EFO",
+        "id" : "0008526",
+        "description" : "MONDO:obsoleteEquivalent",
+        "url" : "http://www.ebi.ac.uk/efo/EFO_0008526"
+      }, {
+        "database" : "MESH",
+        "id" : "D013226",
+        "description" : "MONDO:obsoleteEquivalent",
+        "url" : "http://id.nlm.nih.gov/mesh/D013226"
+      }, {
+        "database" : "NCIT",
+        "id" : "C85079",
+        "description" : "MONDO:obsoleteEquivalent",
+        "url" : "http://purl.obolibrary.org/obo/NCIT_C85079"
+      }, {
+        "database" : "SCTID",
+        "id" : "230456007",
+        "description" : "MONDO:obsoleteEquivalent",
+        "url" : "http://purl.bioontology.org/ontology/SNOMEDCT/230456007"
+      }, {
+        "database" : "icd11.foundation",
+        "id" : "906174792",
+        "description" : "MONDO:obsoleteEquivalent",
+        "url" : null
+      } ],
+      "obo_synonym" : [ {
+        "name" : "GCSE",
+        "scope" : "hasRelatedSynonym",
+        "type" : "abbreviation",
+        "xrefs" : [ {
+          "database" : "GARD",
+          "id" : "0010191",
+          "description" : null,
+          "url" : "https://rarediseases.info.nih.gov/?gard_id=0010191"
+        } ]
+      }, {
+        "name" : "SE",
+        "scope" : "hasRelatedSynonym",
+        "type" : "abbreviation",
+        "xrefs" : [ {
+          "database" : "GARD",
+          "id" : "0010191",
+          "description" : null,
+          "url" : "https://rarediseases.info.nih.gov/?gard_id=0010191"
+        } ]
+      }, {
+        "name" : "generalised convulsive status epilepticus",
+        "scope" : "hasRelatedSynonym",
+        "type" : "UK spelling synonym",
+        "xrefs" : [ ]
+      }, {
+        "name" : "generalized convulsive status epilepticus",
+        "scope" : "hasRelatedSynonym",
+        "type" : null,
+        "xrefs" : [ {
+          "database" : "GARD",
+          "id" : "0010191",
+          "description" : null,
+          "url" : "https://rarediseases.info.nih.gov/?gard_id=0010191"
+        } ]
+      } ],
+      "is_preferred_root" : false,
+      "_links" : {
+        "self" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0002125?lang=en"
+        },
+        "graph" : {
+          "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FMONDO_0002125/graph"
+        }
+      }
+    } ]
+  },
+  "_links" : {
+    "self" : {
+      "href" : "http://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms?obo_id=MONDO%3A0002125"
+    }
+  },
+  "page" : {
+    "size" : 1,
+    "totalElements" : 1,
+    "totalPages" : 1,
+    "number" : 0
+  }
+}
+      }
+    }
+  ]
+}

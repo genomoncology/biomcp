@@ -1,0 +1,16 @@
+feature: drug-label-history
+story: If the original label cannot be fetched, the related Type 9 match is only an upper bound.
+live_check: synthetic
+verified: Same Drugs@FDA recording as label-currency-history with the September PDF exchange removed to force a failed read.
+replay: drug/label-currency-gap
+config:
+  source_timeout_seconds: {drugsfda: 120}
+steps:
+  - run: [get, drug, NDA213721, label-history, --label-section, indications_and_usage, --source, drugsfda, --find, lung cancer, --every-version]
+    expect:
+      /status: partial
+      /result/read/0/approved: "2020-09-04"
+      /result/read/0/state: not-fetched
+      /result/first/submission: NDA214701 ORIG 1
+      /result/first/approved: "2020-12-01"
+      /result/on_or_before: true

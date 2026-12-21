@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "f299f1fdb916dcf49e4498ade8b0153bfbccc9b9b35512f77c33f455817e9624"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795974744,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 78,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":5937,"name":"KRAS R164Q (exon 5a)","rawName":"#VID5465","link":"/molecular-profiles/5937","isComplex":false,"variants":[{"id":5465,"name":"R164Q (exon 5a)","link":"/variants/5465","feature":{"id":30,"name":"KRAS","featureType":"GENE","featureInstance":{}},"alleleRegistryId":"CA6486860","hgvsDescriptions":["NC_000012.11:g.25368454C\u003eT","NC_000012.12:g.25215520C\u003eT","NM_033360.4:c.491G\u003eA","NP_203524.1:p.Arg164Gln","ENST00000256078.10:c.491G\u003eA","ENSP00000256078.5:p.Arg164Gln"]}],"evidenceItems":{"totalCount":0,"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[]},"assertions":{"totalCount":0,"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[]}}]}}}
+      }
+    }
+  ]
+}

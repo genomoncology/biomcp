@@ -1,0 +1,22 @@
+#accession_version	test_type	object	GTR_identifier	MIM_number	object_name	gene_or_SNOMED_CT_ID	gene_symbol
+GTR000006692.3	Clinical	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000006692.3	Clinical	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000021517.11	Clinical	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000021517.11	Clinical	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000063047.6	Research	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000063047.6	Research	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000293199.3	Clinical	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000319849.1	Clinical	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000319849.1	Clinical	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000325409.4	Clinical	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000325409.4	Clinical	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000330054.5	Clinical	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000330054.5	Clinical	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000332520.4	Clinical	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000332529.4	Clinical	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000332529.4	Clinical	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000501114.12	Clinical	gene	C0376571	113705	BRCA1:BRCA1 DNA repair associated	672	BRCA1
+GTR000502103.4	Clinical	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000504300.1	Clinical	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000505666.23	Clinical	condition	C2676676	604370	Breast-ovarian cancer, familial, susceptibility to, 1		N/A
+GTR000546317.3	Clinical	gene	C1539905	611750	SYNC:syncoilin, intermediate filament protein	81493	SYNC

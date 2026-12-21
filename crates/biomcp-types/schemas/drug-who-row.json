@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "WhoDateStatus": {
+      "description": "Why a WHO prequalification row carries no prequalification date.",
+      "enum": [
+        "not-published",
+        "unreadable"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biodata.drug-who-row/4",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Every published cell of one WHO prequalified finished pharmaceutical product record, including empty cells.",
+  "properties": {
+    "applicant": {
+      "description": "WHO's Applicant wording.",
+      "type": "string"
+    },
+    "basis_of_listing": {
+      "description": "WHO's Basis of Listing wording.",
+      "type": "string"
+    },
+    "date_of_prequalification": {
+      "description": "WHO's Date of Prequalification text, including spacing and empty strings.",
+      "type": "string"
+    },
+    "dosage_form": {
+      "description": "WHO's Dosage Form cell, independent of the combined cell.",
+      "type": "string"
+    },
+    "inn_dosage_form_strength": {
+      "description": "WHO's combined INN, Dosage Form and Strength cell; never split or interpreted.",
+      "type": "string"
+    },
+    "prequalified_on": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date of Prequalification as a calendar date; absent when prequalified_on_status says why."
+    },
+    "prequalified_on_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WhoDateStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Why prequalified_on is absent: a blank cell, or a cell that is not a WHO date; absent with a date."
+    },
+    "product_type": {
+      "description": "WHO's Product Type cell, kept even when empty.",
+      "type": "string"
+    },
+    "reference": {
+      "$ref": "#/$defs/Text",
+      "description": "WHO Reference Number exactly as published, including spaces and punctuation."
+    },
+    "therapeutic_area": {
+      "description": "WHO's Therapeutic Area wording.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reference",
+    "inn_dosage_form_strength",
+    "product_type",
+    "therapeutic_area",
+    "applicant",
+    "dosage_form",
+    "basis_of_listing",
+    "date_of_prequalification"
+  ],
+  "title": "DrugWhoRow",
+  "type": "object"
+}

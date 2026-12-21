@@ -1,0 +1,94 @@
+---
+title: Run BioMCP as an HTTP server
+description: Serve BioMCP 1.0 over streamable HTTP with biomcp serve --http, choose the address, allow host names, check /health, and put it behind a reverse proxy.
+goal: The reader starts the HTTP MCP server on the right address, checks it, and knows what HTTP clients can and cannot do.
+reader: A developer or administrator serving BioMCP to MCP clients over a network
+kind: how-to
+verified: 2026-12-08
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+
+BioMCP <Fact k="version" /> serves MCP over stdio with `biomcp serve` and over HTTP with `biomcp serve --http`. Desktop clients start the stdio server themselves; see [connect an agent](/getting-started/mcp-clients/). This page covers HTTP.
+
+## Requirements
+
+- BioMCP installed on the machine that will serve.
+- Bash, `timeout`, `jq` and `curl` for the examples.
+- A trusted network. The server does not authenticate callers.
+
+## 1. Start the server
+
+`biomcp serve --http` listens on `127.0.0.1:8080` by default. Give an address after `--http` to choose another. The MCP endpoint is `/mcp`.
+
+```sh
+biomcp serve --http 127.0.0.1:8080
+```
+
+The server prints the address it listens on as one JSON line. Leave it running and open a second terminal for the examples. The example below starts a server on a free port, initializes an MCP session over HTTP, lists the tools with two `MCP-Protocol-Version` headers, and then sends a request with a browser `Origin` header:
+
+<Example id="server-mcp-http" />
+
+This session negotiates 2025-06-18. The HTTP server supports 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26. Revision 2024-11-05 is available over stdio. Send the negotiated revision in the `MCP-Protocol-Version` header. Without a header, initialization uses the requested legacy revision and later calls default to 2025-03-26. Unsupported headers receive HTTP 400. Browser-origin requests receive HTTP 403.
+
+## 2. Check health
+
+`GET /health` checks the local server and its store. It sends no request to the data sources.
+
+<Example id="server-health" />
+
+## 3. Listen beyond loopback
+
+A non-loopback address needs at least one allowed host name, given with `--allow-host HOST` (repeat it for several) or `http.allowed_hosts` in `config.json`:
+
+```sh
+biomcp serve --http 0.0.0.0:8080 --allow-host biomcp.internal.example
+```
+
+Without one, the server refuses to start with exit code 2:
+
+<Example id="server-refuse" status="usage" />
+
+The CLI writes a message to standard error and a JSON usage reply to standard output. The allowed-host list checks the `Host` header.
+
+The `Host` header must match a name on the list exactly. A server that allows only `localhost` refuses a request addressed to `127.0.0.1` with HTTP 403:
+
+<Example id="server-allow-host" />
+
+## 4. Put it behind a reverse proxy
+
+Run the server on loopback and let your reverse proxy handle TLS and authentication. Forward `/mcp` and `/health` to the server's address. Set `--allow-host` to the public host name the proxy forwards in the `Host` header. Keep the proxy from adding a browser `Origin` header.
+
+### ClinicalTrials.gov paging across several servers
+
+<span id="clinicaltrialsgov-paging-across-hosted-tasks"></span>
+When you run several `--hosted` servers behind one address, give every server process the same `BIOMCP_TRIAL_CONTINUATION_KEY`, and keep it out of public configuration. The setting takes 32 random bytes encoded as URL-safe Base64 without padding. With it, each server can verify a [continuation](/concepts/glossary/#continuation) created by another and apply the current source and credential policy. Without it, each continuation requires its original store, as it does in the ordinary CLI.
+
+The portable binding lasts up to one day. The registry can reject its cursor sooner. If a continuation fails after key rotation, a change of store, or a registry rejection, submit the original search again from the first page.
+
+## How many calls run at once
+
+A server runs a fixed number of tool calls at once: 8 over HTTP, set with `--http-max-calls` or `http_max_calls`, and 32 over stdio, set with `mcp_max_calls`. A call over the limit waits its turn in arrival order for up to `mcp_queue_wait_seconds`, 10 seconds by default. A call that cannot get a turn in time, or that finds the stdio queue full (`mcp_queue_max_calls`, 128), gets an MCP error with code `-31000` that says "Tool capacity exceeded" and gives `retry_after_seconds`. The [settings reference](/reference/settings/) lists these settings.
+
+<Example id="serve-call-limit" />
+
+## What HTTP clients cannot do
+
+The HTTP server refuses `sync`, `store clean`, `--fresh` and file saves such as `article text --save`. Run those on the server machine's command line. Stdio clients can save new files but cannot replace existing ones.
+
+## Run the container as a server
+
+```sh
+docker run --rm -p 8080:8080 ghcr.io/genomoncology/biomcp \
+  serve --http 0.0.0.0:8080 --allow-host localhost
+```
+
+This command is a fragment with no output shown. It needs Docker and the published image. Pass source keys with `-e`, such as `-e NCBI_API_KEY`.
+
+## Verify
+
+For the container above, `curl http://localhost:8080/health` returns `"store":true` and the version. The container allows only the host name `localhost`, so `curl http://127.0.0.1:8080/health` gets HTTP 403. For a server on its default address, `curl http://127.0.0.1:8080/health` works, as in step 2.
+
+## Next
+
+When something fails, go to [troubleshooting](/troubleshooting/).

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796764980,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5916,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:11311\tSRY\tsex determining region Y\tprotein-coding gene\tgene with protein product\tApproved\tYp11.2\tTDF\ttestis-determining factor\t\t\tSRY-box transcription factors\t757\t1990-09-10\t\t\t2025-11-14\t6736\tENSG00000184895\tOTTHUMG00000036084\tuc004fqg.3\t\tNM_003140\tCCDS14772\tQ05066\t\"1307740|18454134\"\tMGI:98660\tRGD:3759\t\t\t480000\t\t\t\t\t119865\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:11311\t\"ENST00000383070.2|NM_003140.3\"\tHGNC:11311\n"
+      }
+    }
+  ]
+}

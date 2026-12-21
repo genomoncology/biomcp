@@ -1,0 +1,20 @@
+feature: article-semantic-sections
+story: A null reference list without the source's elision notice is not read as withheld references.
+live_check: authored response without the observed elision notice
+replay: article/edges/null-references
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [article, references, 10.1038/nature05933, --source, semantic-scholar]
+    exit: 4
+    expect: &unavailable
+      /status: failed
+      /sources/0/source: semantic-scholar
+      /sources/0/state: failed
+      /sources/0/reason: unavailable
+  - mcp_call:
+      name: article
+      arguments:
+        action: references
+        references: {pmid: 10.1038/nature05933, source: semantic-scholar}
+    is_error: true
+    expect: *unavailable

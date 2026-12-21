@@ -1,0 +1,89 @@
+---
+title: FDA Adverse Event Reporting System (faers)
+description: "How BioMCP 1.0.0 uses FDA Adverse Event Reporting System: what it
+  reads, an example, the key, the use group, terms and limits."
+goal: Find what BioMCP reads from FDA Adverse Event Reporting System, which
+  commands reach it, its key, its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: faers
+kind: reference
+verified: 2026-12-04
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP searches and reads FAERS drug adverse event reports through openFDA. It is the default adverse event source. Replies and `--disable-sources` use the name `faers`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `faers` |
+| Use group | `attribution` |
+| Terms | openFDA terms and license; third-party exceptions |
+| Terms page | [https://open.fda.gov/terms/](https://open.fda.gov/terms/) |
+| Key | Optional; raises the rate limit. Set it with `biomcp key set openfda` or the environment variable `OPENFDA_API_KEY`. See [`help key openfda`](/reference/commands/help-key-openfda/). |
+
+## Example
+
+<Example id="src-faers" />
+
+## Commands
+
+Pick this source with `--source faers` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp search adverse-event`](/reference/commands/search-adverse-event/) | Finds adverse event reports in FAERS, VAERS or MAUDE, five at a time. |
+| [`biomcp get adverse-event`](/reference/commands/get-adverse-event/) | Reads one adverse event report by its ID, and optionally one section such as its drugs or reactions. |
+
+## Limits
+
+A report count is not an incidence rate. Reports are unverified and can be duplicated.
+
+## Cautions
+
+### Drug names
+
+FAERS refuses a `--drug` value containing a standalone OR between names, regardless of case. Pass `--drug` once per name. Positional drug text is treated as text.
+
+FAERS widens a drug name by default: it looks up the drug's other names through the drug-name resolver and searches them with the typed name in one [native](/concepts/glossary/#native) OR query. The reply carries one notice on FAERS that lists the names searched and each name left out with its reason. FAERS supplies the report total for that one query, never a sum of per-name counts, and the names found do not claim every report for the drug.
+
+Add `--exact-term` to search only the typed names. Caller source/component exclusions and name/query limits still apply. Failed name sources appear as skipped, including when a later source supplies names. If no source resolves a name after a lookup failure, FAERS searches that name as typed and returns a partial result with an incomplete entry.
+
+Returned pages carry `--name-snapshot` to keep their first page's names and evidence without repeating the lookup; keep the filters unchanged. Missing, expired or newly disallowed snapshots offer a restart. Reaction aggregates use the same names. MAUDE and VAERS search the text as typed: MAUDE has no drug field and VAERS takes fixed vaccine codes.
+
+### Drug roles
+
+FAERS drug searches default to `--drug-role any`. The count includes reports listing the drug in any role, including concomitant, and the reply states the role in `query.drug_role`.
+
+`--drug-role suspect` counts a report when a searched name matches the whole generic, brand or medicinal-product name on a drug entry marked suspect, ignoring letter case. BioMCP checks these entries because openFDA indexes names and roles across the whole report. BioMCP can check at most 100 candidate reports, the maximum search page size. When more match, the search is refused as too broad, not reported as no reports: the reply is `partial` with no rows, the FAERS row's `count` holds the candidate total FAERS reported, and its notice says the search is too broad. `next` runs the same search on the newest receipt-date window whose candidates all fit the check, reaching back from the search's latest report while the candidate total stays at 100 or fewer, with `--received-from` and `--received-to` set to the window's first and last day (typed `received_from` and `received_to`); a notice names the window and its candidate count. When no such window can be verified, the notice says so and there is no `next`. openFDA sends each candidate report whole, with every drug it lists, so for a drug named on very long reports the candidates can exceed BioMCP's reply size limit in one reply. BioMCP then counts the candidates by receipt day in one more request, which gives the too-broad refusal and its window when more than 100 match, and otherwise reads the candidates in two halves, splitting again any page still over the limit. A report over the limit by itself is not checked: the reply is `partial`, and a notice gives that report's position among the candidates, counted newest first. When no candidate fits even alone, the reply is `failed` with reason `too-large` and a notice says why. An any-role report search whose page is over the limit fails the same way, and its `next` runs the same search with half the `--limit`; a page of one report gets the notice and no `next`. The suspect filter applies to report searches. Aggregations use the any-role count.
+
+### Report sections
+
+FAERS `search adverse-event --aggregate reactions` requests openFDA's exact reaction-term counts across matching reports. The reply separates these buckets from report headers and retains native terms, counts and order. A report may list several drugs and several reactions: buckets can overlap and do not identify a causal drug–reaction pair. BioMCP never sums them into a report total or derives rates, incidence, risk or comparative safety. The source provides no exposure denominator.
+
+`--limit` bounds the returned reaction terms. `reaction_counts.limit_reached` means that the source filled that limit; it does not establish a total or prove that more terms exist. Count mode has no report offset or report total. Reaction terms require the MedDRA component and retain its terms of use. See [openFDA's count response](https://open.fda.gov/apis/drug/event/understanding-the-api-results/).
+
+FAERS or MAUDE `search adverse-event --aggregate received-year` (or `received-month`) with `--received-from` and `--received-to` counts matching reports by FDA receipt date, for example `search adverse-event pembrolizumab --reaction myocarditis --aggregate received-year --received-from 2021 --received-to 2025`. It uses the same widened drug names and filters as the search: BioMCP asks openFDA once for its daily receipt-date counts over the whole range and sums them, so each year equals the report total of the same search dated to that year.
+
+`received_counts` lists every year or month of the range up to the source's last update, oldest first, including zeros. A period that the range only partly covers, or that runs past the source's last update, is marked `partial`. Counts are reports, not people or rates; a rising count can reflect reporting rather than risk.
+
+The drug index is its absolute position in the report. The reply retains the exact source expression, native order and report total. Publisher dates and retrieval dates have separate roles. Missing retained reports offer an explicit restart. Drug roles belong to each original drug row, and reaction labels carry separate MedDRA terms. Report counts and identifiers do not establish causation or a marketed-product identity.
+
+A FAERS card, drug row or reaction row gives every coded value as an object holding the source `code` and the `meaning` from [openFDA's published field list](https://open.fda.gov/fields/drugevent.yaml): sex, age unit (800 to 805), reporter qualification, drug role, action taken and reaction outcome. openFDA's role list holds only 1 to 3, so roles `4` and `5` have the meaning `unrecognized`; ICH E2B(R3) defines role 4 as "drug not administered". Any present code that is not on that list keeps its code with the meaning `unrecognized`, and an age keeps its number beside an unrecognized unit.
+
+Each of the six seriousness flags carries its source `code` and a `status`. Code `1` is `recorded`. The undocumented code `2` is `not_recorded` because the report did not record that outcome. Other codes are `unrecognized`.
+
+The report-level `serious` code carries its `meaning` in the header of every FAERS search row, card and section: `serious` for `1` and `not_serious` for `2`. openFDA defines `1` as "The adverse event resulted in death, a life threatening condition, hospitalization, disability, congenital anomaly, or other serious condition" and `2` as "The adverse event did not result in any of the above"; those definitions sit once in the schema's description of the meanings, not on every row. MAUDE rows carry no `serious` field.
+
+openFDA's public FAERS data carries no case narrative: `patient.summary.narrativeincludeclinical` holds only the case event date, which the card shows unchanged as `case_event_date`.
+
+FAERS and MAUDE detail dates carry a `kind` and `value`. The kind is `date` for a checked date at the source precision or `source_text` for the original text. The shared report header still shows the source spelling.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources faers`, or add `"faers"` to `disable_sources` in `config.json`. Use the source name to exclude it; this terms category is not a disable group. See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for FDA Adverse Event Reporting System is [Find FDA adverse event reports for a drug](/how-to/faers-reports/). [Data sources](/sources/) lists every source.

@@ -1,0 +1,1 @@
+The Human Protein Atlas CLDN18 response comes from [the expression replay](../expression/README.md). The tissue readings, subcellular members and RNA tissue distribution were edited to exercise refused rows and preservation of a literal source code. The identity replies are unchanged. Human Protein Atlas data is [CC BY 4.0](https://www.proteinatlas.org/about/licence).

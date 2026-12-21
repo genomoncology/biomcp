@@ -1,0 +1,33 @@
+{
+  "feature": "id-spellings",
+  "story": "cBioPortal study IDs are lower case and case-sensitive. A study ID typed in upper case opens the one catalog study it names and the reply says which ID it read.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/same_question_sweep.py --record tests/probes/1417-cases.json (pm job j59142). Replays the study/card-section-totals recording of 2026-11-16. Before the fix, the sweep in pm job j59112 got the study for skcm_tcga_pan_can_atlas_2018 and absent for SKCM_TCGA_PAN_CAN_ATLAS_2018.",
+  "replay": "study/card-section-totals",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "cbioportal-studies"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "study",
+        "SKCM_TCGA_PAN_CAN_ATLAS_2018"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "skcm_tcga_pan_can_atlas_2018",
+        "/result/source_url": "https://www.cbioportal.org/study/summary?id=skcm_tcga_pan_can_atlas_2018",
+        "/sources/*/notices/*/message": {
+          "includes": "cBioPortal study IDs are case-sensitive; SKCM_TCGA_PAN_CAN_ATLAS_2018 is read as skcm_tcga_pan_can_atlas_2018."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "feature": "drug-label",
+  "story": "A Gavreto label page checks every set it holds with DailyMed: one set whose openFDA version is behind DailyMed's and two sets DailyMed no longer lists as current, each with its own notice.",
+  "verified": "Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read Gavreto's record by its key and leave out the name fragments \"CIS-\" and \":PRALSETINIB\". Before, those fragments matched ten unrelated label sets by text; now no label states Gavreto's names in its openFDA name fields, so the search reads label text and finds Gavreto's own three sets.",
+  "replay": "drug/label-currency-page",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "Gavreto",
+        "--source",
+        "openfda-label",
+        "--limit",
+        "10"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 3,
+        "/result/items/0/version": "8",
+        "/result/items/0/currency_notice": "openFDA supplies version 8; DailyMed lists version 9 for this set.",
+        "/result/items/*/id": [
+          "16edd46e-28b8-f06d-e063-6394a90ae31b",
+          "59984249-e3ff-4f97-8d7a-c1a905d604a8",
+          "beb226ab-f684-42de-93a4-edb2263ddb11"
+        ],
+        "/sources/*/notices/*/message": {
+          "includes": "DailyMed does not list these sets as current: 59984249-e3ff-4f97-8d7a-c1a905d604a8, beb226ab-f684-42de-93a4-edb2263ddb11.",
+          "excludes": "Label currency wasn't checked with DailyMed."
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "Gavreto",
+            "source": "openfda-label",
+            "limit": 10
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/returned": 3,
+        "/result/items/0/version": "8",
+        "/result/items/0/currency_notice": "openFDA supplies version 8; DailyMed lists version 9 for this set.",
+        "/result/items/*/id": [
+          "16edd46e-28b8-f06d-e063-6394a90ae31b",
+          "59984249-e3ff-4f97-8d7a-c1a905d604a8",
+          "beb226ab-f684-42de-93a4-edb2263ddb11"
+        ],
+        "/sources/*/notices/*/message": {
+          "includes": "DailyMed does not list these sets as current: 59984249-e3ff-4f97-8d7a-c1a905d604a8, beb226ab-f684-42de-93a4-edb2263ddb11.",
+          "excludes": "Label currency wasn't checked with DailyMed."
+        }
+      }
+    }
+  ]
+}

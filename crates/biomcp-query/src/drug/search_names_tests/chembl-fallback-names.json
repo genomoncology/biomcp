@@ -1,0 +1,3086 @@
+{
+ "about": "ChEMBL molecules (MyChem.info copy of ChEMBL, CC BY-SA 3.0) whose preferred name or synonym is one of the 73 brands of sdlc/records/1420/1433-combination-probe.md, or Exkivity, Pepaxto, Truseltiq, Aliqopa, Ukoniq or Gleevec, read on 2026-12-10 with the query the name lookup sends (chembl.pref_name or chembl.molecule_synonyms.molecule_synonym, quoted). These are the names a name lookup falls back to (1450).",
+ "molecules": [
+  {
+   "brands": [
+    "Stalevo"
+   ],
+   "id": "CHEMBL1009",
+   "pref_name": "LEVODOPA",
+   "synonyms": [
+    "Bendopa",
+    "Brocadopa",
+    "Cvt-301",
+    "Dopar",
+    "Inbrija",
+    "Larodopa",
+    "Levodopa",
+    "Levodopa component of /carbidopa/entacapone orion",
+    "Levodopa component of carbilev",
+    "Levodopa component of corbilta",
+    "Levodopa component of crexont",
+    "Levodopa component of dhivy",
+    "Levodopa component of dopasnap",
+    "Levodopa component of duopa",
+    "Levodopa component of ipx-203",
+    "Levodopa component of ipx203",
+    "Levodopa component of parcopa",
+    "Levodopa component of rytary",
+    "Levodopa component of sinemet",
+    "Levodopa component of stalevo",
+    "Levodopum",
+    "NSC-118381",
+    "V-1512"
+   ]
+  },
+  {
+   "brands": [
+    "Micardis HCT",
+    "Twynsta"
+   ],
+   "id": "CHEMBL1017",
+   "pref_name": "TELMISARTAN",
+   "synonyms": [
+    "BIBR 277 SE",
+    "BIBR-277",
+    "BIBR-277 SE",
+    "BIBR-277-SE",
+    "Bibr-277se",
+    "C09CA07",
+    "Kinzalmono",
+    "Kinzalmono (previously telmisartan boehringer ingelheim pharma kg)",
+    "Micardis",
+    "Pritor",
+    "Semintra",
+    "Telmisartan",
+    "Telmisartan actavis",
+    "Telmisartan component of kinzalkomb",
+    "Telmisartan component of micardis hct",
+    "Telmisartan component of micardisplus",
+    "Telmisartan component of onduarp",
+    "Telmisartan component of pritorplus",
+    "Telmisartan component of tolucombi",
+    "Telmisartan component of twynsta",
+    "Telmisartan teva",
+    "Telmisartan teva pharma",
+    "Tolura"
+   ]
+  },
+  {
+   "brands": [
+    "Tenoretic"
+   ],
+   "id": "CHEMBL1055",
+   "pref_name": "CHLORTHALIDONE",
+   "synonyms": [
+    "Chlortalidone",
+    "Chlortalidonum",
+    "Chlorthalidone",
+    "Chlorthalidone component of clorpres",
+    "Chlorthalidone component of combipres",
+    "Chlorthalidone component of demi-regroton",
+    "Chlorthalidone component of edarbyclor",
+    "Chlorthalidone component of kerledex",
+    "Chlorthalidone component of lopressidone",
+    "Chlorthalidone component of regroton",
+    "Chlorthalidone component of tenoretic",
+    "Clortalidona",
+    "G-33182",
+    "Hygroton",
+    "NSC-69200",
+    "Natriuran",
+    "Phthalamudine",
+    "Thalitone"
+   ]
+  },
+  {
+   "brands": [
+    "Vytorin"
+   ],
+   "id": "CHEMBL1064",
+   "pref_name": "SIMVASTATIN",
+   "synonyms": [
+    "C10AA01",
+    "Flolipid",
+    "Lacersa",
+    "MK-0733",
+    "MK-733",
+    "NSC-758706",
+    "Ranzolont",
+    "Simvador",
+    "Simvastatin",
+    "Simvastatin component of juvisync",
+    "Simvastatin component of polycap",
+    "Simvastatin component of simcor",
+    "Simvastatin component of vytorin",
+    "Simvastatina",
+    "Simvastatine",
+    "Synvinolin",
+    "Zocor",
+    "Zocor heart-pro"
+   ]
+  },
+  {
+   "brands": [
+    "Exforge HCT",
+    "Diovan HCT",
+    "Exforge",
+    "Byvalson",
+    "Entresto"
+   ],
+   "id": "CHEMBL1069",
+   "pref_name": "VALSARTAN",
+   "synonyms": [
+    "CGP 48933",
+    "CGP-48933",
+    "Diovan",
+    "NSC-758927",
+    "Prexxartan",
+    "Valsartan",
+    "Valsartan component of agsav301",
+    "Valsartan component of byvalson",
+    "Valsartan component of copalia",
+    "Valsartan component of copalia-hct",
+    "Valsartan component of dafiro",
+    "Valsartan component of dafiro-hct",
+    "Valsartan component of diovan hct",
+    "Valsartan component of entresto",
+    "Valsartan component of exforge",
+    "Valsartan component of exforge hct",
+    "Valsartan component of imprida",
+    "Valsartan component of imprida-hct",
+    "Valsartan component of valturna"
+   ]
+  },
+  {
+   "brands": [
+    "Trelegy Ellipta"
+   ],
+   "id": "CHEMBL1084172",
+   "pref_name": "VILANTEROL TRIFENATATE",
+   "synonyms": [
+    "GW-642444M",
+    "GW642444M",
+    "Vilanterol (as trifenatate)",
+    "Vilanterol trifenatate",
+    "Vilanterol trifenatate component of anoro ellipta",
+    "Vilanterol trifenatate component of breo ellipta",
+    "Vilanterol trifenatate component of trelegy ellipta"
+   ]
+  },
+  {
+   "brands": [
+    "Vytorin",
+    "Nexlizet"
+   ],
+   "id": "CHEMBL1138",
+   "pref_name": "EZETIMIBE",
+   "synonyms": [
+    "Ezetimiba",
+    "Ezetimibe",
+    "Ezetimibe component of k-924",
+    "Ezetimibe component of liptruzet",
+    "Ezetimibe component of nexlizet",
+    "Ezetimibe component of roszet",
+    "Ezetimibe component of vytorin",
+    "Ezetrol",
+    "MK0653",
+    "NSC-758923",
+    "SCH-58235",
+    "SCH58235",
+    "Zetia"
+   ]
+  },
+  {
+   "brands": [
+    "Consensi"
+   ],
+   "id": "CHEMBL118",
+   "pref_name": "CELECOXIB",
+   "synonyms": [
+    "Celebra",
+    "Celebrex",
+    "Celecoxib",
+    "Celecoxib component of consensi",
+    "Celecoxib component of seglentis",
+    "DFN-15",
+    "DFN15",
+    "Elyxyb",
+    "NSC-719627",
+    "NSC-758624",
+    "Onsenal",
+    "SC-58635"
+   ]
+  },
+  {
+   "brands": [
+    "Exforge HCT",
+    "Tribenzor",
+    "Caduet",
+    "Lotrel",
+    "Twynsta",
+    "Exforge",
+    "Azor",
+    "Amturnide",
+    "Consensi",
+    "Prestalia"
+   ],
+   "id": "CHEMBL1200402",
+   "pref_name": "AMLODIPINE BESYLATE",
+   "synonyms": [
+    "Amlodipine (as besilate)",
+    "Amlodipine benzenesulfonate",
+    "Amlodipine besilate",
+    "Amlodipine besylate",
+    "Amlodipine besylate component of amlessa",
+    "Amlodipine besylate component of amturnide",
+    "Amlodipine besylate component of azor",
+    "Amlodipine besylate component of caduet",
+    "Amlodipine besylate component of consensi",
+    "Amlodipine besylate component of copalia",
+    "Amlodipine besylate component of dafiro  amlodipine besilate",
+    "Amlodipine besylate component of dafiro-hct  amlodipine besilate",
+    "Amlodipine besylate component of exforge",
+    "Amlodipine besylate component of exforge  amlodipine besilate",
+    "Amlodipine besylate component of exforge hct",
+    "Amlodipine besylate component of exforge-hct  amlodipine besilate",
+    "Amlodipine besylate component of imprida  amlodipine besilate",
+    "Amlodipine besylate component of imprida-hct  amlodipine besilate",
+    "Amlodipine besylate component of lotrel",
+    "Amlodipine besylate component of onduarp",
+    "Amlodipine besylate component of prestalia",
+    "Amlodipine besylate component of tekamlo",
+    "Amlodipine besylate component of tribenzor",
+    "Amlodipine besylate component of twynsta",
+    "Amlor",
+    "Antacal",
+    "Lodipressin",
+    "Monopina",
+    "NSC-758922",
+    "Norliqva",
+    "Norvasc",
+    "UK-48,340-26",
+    "UK-48340-26"
+   ]
+  },
+  {
+   "brands": [
+    "Prepopik"
+   ],
+   "id": "CHEMBL1200572",
+   "pref_name": "MAGNESIUM OXIDE",
+   "synonyms": [
+    "E-530",
+    "E530",
+    "Heavy magnesium oxide",
+    "INS NO.530",
+    "INS-530",
+    "Light magnesium oxide",
+    "Mag ox",
+    "Mag-ox 400",
+    "Magdose",
+    "Magnesia",
+    "Magnesia oxydata",
+    "Magnesii oxidum",
+    "Magnesium (as oxide)",
+    "Magnesium oxide",
+    "Magnesium oxide component of clenpiq",
+    "Magnesium oxide component of prepopik",
+    "Magnesium oxide heavy",
+    "Magnesium oxide, heavy",
+    "Magnesium oxide, light",
+    "Magstar",
+    "Oromag 160",
+    "Oximag",
+    "Uro-mag"
+   ]
+  },
+  {
+   "brands": [
+    "Plenvu"
+   ],
+   "id": "CHEMBL1200574",
+   "pref_name": "SODIUM CHLORIDE",
+   "synonyms": [
+    "0.9% nacl",
+    "0.9% saline",
+    "0.9% saline solution",
+    "Aqsia (balanced salt soln)",
+    "Askina",
+    "Askina jet",
+    "B1655",
+    "Balanced salt",
+    "Broncho saline",
+    "Bss (balanced salt soln)",
+    "Flowfusor",
+    "Fresenius",
+    "Hypromellose in ringers soln",
+    "Iocare (balanced salt soln)",
+    "Irriclens",
+    "Isot saline",
+    "Isotonic saline",
+    "Isotonic saline solution",
+    "Isotonic sodium chloride solution",
+    "LS-1700",
+    "Labmist",
+    "Lockes",
+    "Macoperf",
+    "Miniversol",
+    "Muro 128",
+    "NSC-77364",
+    "Nacl 0.9%",
+    "Nine lives",
+    "Normal saline",
+    "Normasol",
+    "Oft cusi antiedema",
+    "Optiflo s",
+    "Physiomer",
+    "Ringer's",
+    "Ringer-locke",
+    "S-chlor sf",
+    "SALINE SOLUTION",
+    "SODIUM CHLORIDE COMPONENT OF RNS-60  SALINE",
+    "SODIUM CHLORIDE COMPONENT OF RNS60  SALINE",
+    "Salex",
+    "Saline",
+    "Saline steripoule",
+    "Salinex",
+    "Sea water",
+    "Slow sod",
+    "Sodiclor",
+    "Sodium chloride",
+    "Sodium chloride 14.6%",
+    "Sodium chloride 23.4%",
+    "Sodium chloride component of colyte",
+    "Sodium chloride component of golytely",
+    "Sodium chloride component of halflytely",
+    "Sodium chloride component of moviprep",
+    "Sodium chloride component of navstel",
+    "Sodium chloride component of nulytely",
+    "Sodium chloride component of plenvu",
+    "Sodium chloride component of procalamine",
+    "Sodium chloride component of suclear",
+    "Sodium chloride component of suflave",
+    "Sodium chloride, hypertonic",
+    "Sterac",
+    "Steri-wash",
+    "Sterijet",
+    "Syrisal",
+    "Table salt",
+    "Topiclens",
+    "Tubilux",
+    "Uriflex-s",
+    "Uriflex-sp",
+    "Uroclens",
+    "Vitaclean"
+   ]
+  },
+  {
+   "brands": [
+    "Vaseretic"
+   ],
+   "id": "CHEMBL1200659",
+   "pref_name": "ENALAPRIL MALEATE",
+   "synonyms": [
+    "Amprace",
+    "Aqumeldi",
+    "Cardiovet",
+    "Ednyt",
+    "Enacard",
+    "Enalapril maleate",
+    "Enalapril maleate component of lexxel",
+    "Enalapril maleate component of teczem",
+    "Enalapril maleate component of vaseretic",
+    "Enapren",
+    "Epaned",
+    "Epaned kit",
+    "Glioten",
+    "Hipoartel",
+    "Innovace",
+    "MK-421",
+    "NSC-758143",
+    "Naprilene",
+    "Pralenal 10",
+    "Pralenal 2.5",
+    "Pralenal 20",
+    "Pralenal 5",
+    "Pres",
+    "Renitec",
+    "Reniten",
+    "Renivace",
+    "Vasotec",
+    "Xanef"
+   ]
+  },
+  {
+   "brands": [
+    "Evotaz"
+   ],
+   "id": "CHEMBL1200678",
+   "pref_name": "ATAZANAVIR SULFATE",
+   "synonyms": [
+    "Atazanavir (as sulfate)",
+    "Atazanavir krka",
+    "Atazanavir mylan",
+    "Atazanavir so4",
+    "Atazanavir sulfate",
+    "Atazanavir sulfate component of evotaz",
+    "Atazanavir sulphate",
+    "Atazanavir viatris (previously atazanavir mylan)",
+    "Atazanaviri sulfas",
+    "Atazor",
+    "BMS-232632-05",
+    "NSC-742546",
+    "Reyataz"
+   ]
+  },
+  {
+   "brands": [
+    "Tribenzor",
+    "Benicar HCT",
+    "Azor"
+   ],
+   "id": "CHEMBL1200692",
+   "pref_name": "OLMESARTAN MEDOXOMIL",
+   "synonyms": [
+    "Benicar",
+    "CS-866",
+    "NSC-758924",
+    "Olmesartan medoxomil",
+    "Olmesartan medoxomil component of azor",
+    "Olmesartan medoxomil component of benicar hct",
+    "Olmesartan medoxomil component of tribenzor",
+    "Olmesartan medoxomilo",
+    "Olmetec"
+   ]
+  },
+  {
+   "brands": [
+    "Plenvu"
+   ],
+   "id": "CHEMBL1200731",
+   "pref_name": "POTASSIUM CHLORIDE",
+   "synonyms": [
+    "B1653",
+    "Chloride (as potassium)",
+    "Diffu-k",
+    "Duro-k",
+    "E 508",
+    "E-508",
+    "E508",
+    "INS NO.508",
+    "INS-508",
+    "K+10",
+    "K+8",
+    "K-contin",
+    "K-dur 20",
+    "K-lease",
+    "K-tab",
+    "Kaleorid",
+    "Kaleorid lp",
+    "Kali muriaticum",
+    "Kalii chloridum",
+    "Kaon cl",
+    "Kaon cl-10",
+    "Kay-cee-l",
+    "Klor-con",
+    "Klor-con 10",
+    "Klor-con 10meq",
+    "Klor-con 8",
+    "Klor-con m10",
+    "Klor-con m15",
+    "Klor-con m20",
+    "Kloref",
+    "Kloref-s",
+    "Klotrix",
+    "Leo k",
+    "Micro k",
+    "Micro-k",
+    "Micro-k 10",
+    "Micro-k ls",
+    "NSC-77368",
+    "Neobakasal",
+    "Nu-k",
+    "Pokonza",
+    "Pot chlor (pot 12mmol)",
+    "Pot chlor strong",
+    "Potassium (as chloride)",
+    "Potassium chloride",
+    "Potassium chloride component of colyte",
+    "Potassium chloride component of golytely",
+    "Potassium chloride component of halflytely",
+    "Potassium chloride component of moviprep",
+    "Potassium chloride component of navstel",
+    "Potassium chloride component of nulytely",
+    "Potassium chloride component of plenvu",
+    "Potassium chloride component of procalamine",
+    "Potassium chloride component of suclear",
+    "Potassium chloride component of suflave",
+    "Potassium chloride component of sutab",
+    "Potassium chloride component of tham-e",
+    "Potassium chloride component of tis-u-sol",
+    "Sando-k",
+    "Slow-k",
+    "Sylvine",
+    "Sylvite",
+    "Ten-k"
+   ]
+  },
+  {
+   "brands": [
+    "Stalevo"
+   ],
+   "id": "CHEMBL1200748",
+   "pref_name": "CARBIDOPA",
+   "synonyms": [
+    "Carbidopa",
+    "Carbidopa component of carbilev",
+    "Carbidopa component of corbilta",
+    "Carbidopa component of crexont",
+    "Carbidopa component of dhivy",
+    "Carbidopa component of dopasnap",
+    "Carbidopa component of duopa",
+    "Carbidopa component of ipx-203",
+    "Carbidopa component of levodopa//entacapone orion",
+    "Carbidopa component of parcopa",
+    "Carbidopa component of rytary",
+    "Carbidopa component of sinemet",
+    "Carbidopa component of stalevo",
+    "Carbidopa hydrate",
+    "Carbidopa monohydrate",
+    "Carbidopum monohydrate",
+    "Lodosyn",
+    "MK-486",
+    "NSC-751137",
+    "NSC-758190"
+   ]
+  },
+  {
+   "brands": [
+    "Breztri"
+   ],
+   "id": "CHEMBL1201027",
+   "pref_name": "GLYCOPYRRONIUM BROMIDE",
+   "synonyms": [
+    "AD-237",
+    "AHR-504",
+    "Bromure de glycopyrronium",
+    "Bromuro de glicopirronio",
+    "CHF-5259",
+    "CHF5259",
+    "Cuvposa",
+    "Dartisla odt",
+    "Enurev breezhaler",
+    "Glycopyrrolate",
+    "Glycopyrrolate component of prevduo",
+    "Glycopyrrolate component of utibron",
+    "Glycopyrrolate, erythro-",
+    "Glycopyrrone bromide",
+    "Glycopyrronium (as bromide)",
+    "Glycopyrronium bromide",
+    "Glycopyrronium bromide component of bevespi aerosphere  glycopyrrolate",
+    "Glycopyrronium bromide component of breztri  glycopyrrolate",
+    "Glycopyrronium bromide component of prevduo  glycopyrrolate",
+    "Glycopyrronium bromide component of qva-149",
+    "Glycopyrronium bromide component of qva149",
+    "Glycopyrronium bromide component of trimbow",
+    "Glycopyrronium bromide component of ultibro",
+    "Glyrx-pf",
+    "Lonhala magnair kit",
+    "NSC-250836",
+    "NSC-251251",
+    "NSC-251252",
+    "NVA-237",
+    "NVA237",
+    "Nodapton",
+    "ORG-NC-45",
+    "PT-001",
+    "PT001",
+    "Robanul",
+    "Robinul",
+    "Robinul forte",
+    "Robinul fte",
+    "Seebri",
+    "Seebri breezhaler",
+    "Sialanar",
+    "Tarodyl",
+    "Tarodyn",
+    "Tovanor breezhaler"
+   ]
+  },
+  {
+   "brands": [
+    "Symtuza",
+    "Prezcobix"
+   ],
+   "id": "CHEMBL1201127",
+   "pref_name": "DARUNAVIR ETHANOLATE",
+   "synonyms": [
+    "Darunavir (as ethanolate)",
+    "Darunavir ethanolate",
+    "Darunavir ethanolate component of prezcobix",
+    "Darunavir ethanolate component of symtuza  darunavir",
+    "Darunavir monoethanolate",
+    "Prezista",
+    "Rezolsta",
+    "Tmc114 ethanolate"
+   ]
+  },
+  {
+   "brands": [
+    "Janumet"
+   ],
+   "id": "CHEMBL1201174",
+   "pref_name": "SITAGLIPTIN PHOSPHATE",
+   "synonyms": [
+    "Glactiv",
+    "Janumet xr",
+    "Januvia",
+    "MK-0431",
+    "MK0431",
+    "ONO-5435",
+    "Ristaben",
+    "Sitagliptin monophosphate",
+    "Sitagliptin monophosphate anhydrous",
+    "Sitagliptin monophosphate monohydrate",
+    "Sitagliptin phosphate",
+    "Sitagliptin phosphate anhydrous",
+    "Sitagliptin phosphate component of janumet",
+    "Sitagliptin phosphate component of juvisync",
+    "Sitagliptin phosphate component of steglujan",
+    "Sitagliptin phosphate component of stelujan",
+    "Sitagliptin phosphate hydrate",
+    "Sitagliptin phosphate monohydrate",
+    "Tesavel",
+    "Xelevia"
+   ]
+  },
+  {
+   "brands": [
+    "Plenvu"
+   ],
+   "id": "CHEMBL1201479",
+   "pref_name": "POLYETHYLENE GLYCOL 3350",
+   "synonyms": [
+    "Carbowax 3350",
+    "Glycolax",
+    "Lipo polyglycol 3350",
+    "Lipoxol 3350 med",
+    "Lumulse peg 3350",
+    "Macrogol 3350",
+    "Miralax",
+    "NER-1006",
+    "NER1006",
+    "Polyethylene glycol 3350",
+    "Polyethylene glycol 3350 component of colyte",
+    "Polyethylene glycol 3350 component of golytely",
+    "Polyethylene glycol 3350 component of halflytely",
+    "Polyethylene glycol 3350 component of moviprep",
+    "Polyethylene glycol 3350 component of nulytely",
+    "Polyethylene glycol 3350 component of plenvu",
+    "Polyethylene glycol 3350 component of suclear",
+    "Polyethylene glycol 3350 component of suflave",
+    "Polyglykol 3350",
+    "Protachem 75"
+   ]
+  },
+  {
+   "brands": [
+    "Ryzodeg"
+   ],
+   "id": "CHEMBL1201496",
+   "pref_name": "INSULIN ASPART",
+   "synonyms": [
+    "B28-ASP-INSULIN",
+    "Fiasp",
+    "Fiasp flextouch",
+    "I-004",
+    "I004",
+    "INA-X14",
+    "INSULIN X14",
+    "Ins novorapid",
+    "Insulin aspart",
+    "Insulin aspart component of ryzodeg 70/30",
+    "Insulin aspart recombinant",
+    "Insulin aspart sanofi",
+    "Insulina asparta",
+    "Insuline asparte",
+    "Kirsty (previously kixelle)",
+    "Novolog",
+    "Novorapid"
+   ]
+  },
+  {
+   "brands": [
+    "Soliqua"
+   ],
+   "id": "CHEMBL1201497",
+   "pref_name": "INSULIN GLARGINE",
+   "synonyms": [
+    "Abasaglar",
+    "Abasaglar (previously abasria)",
+    "Abasaglar kwikpen",
+    "Basaglar",
+    "Basalin",
+    "Basalog",
+    "Galactus",
+    "Glargin",
+    "Glargine",
+    "Glaricon",
+    "HOE 71GT",
+    "HOE 901",
+    "HOE-71GT",
+    "HOE-901",
+    "HOE901",
+    "Ins lantus",
+    "Ins lantus opticlik",
+    "Ins lantus optiset",
+    "Ins lantus solostar",
+    "Insulin glargine",
+    "Insulin glargine (lantus)",
+    "Insulin glargine (sanofi)",
+    "Insulin glargine aglr",
+    "Insulin glargine component of basaglar",
+    "Insulin glargine component of soliqua 100/33",
+    "Insulin glargine recombinant",
+    "Insulin glargine yfgn",
+    "Insulin glargine-aglr",
+    "Insulin glargine-yfgn",
+    "Insulina glargina",
+    "Insuline glargine",
+    "LY-2963016",
+    "LY2963016",
+    "Lantus",
+    "Lantus r",
+    "Lusduna",
+    "MK-1293",
+    "MYL-1501D",
+    "Myl-1501d",
+    "Rezvoglar",
+    "Rezvoglar kwikpen",
+    "Semglee",
+    "Toujeo",
+    "Toujeo (previously optisulin)",
+    "Toujeo solostar"
+   ]
+  },
+  {
+   "brands": [
+    "Byvalson"
+   ],
+   "id": "CHEMBL1201731",
+   "pref_name": "NEBIVOLOL HYDROCHLORIDE",
+   "synonyms": [
+    "Bystolic",
+    "Nebivolol hcl",
+    "Nebivolol hydrochloride",
+    "Nebivolol hydrochloride component of byvalson",
+    "R-067555",
+    "R067555",
+    "RO67555"
+   ]
+  },
+  {
+   "brands": [
+    "Qternmet XR"
+   ],
+   "id": "CHEMBL1201743",
+   "pref_name": "SAXAGLIPTIN HYDROCHLORIDE",
+   "synonyms": [
+    "Onglyza",
+    "Saxagliptin hcl",
+    "Saxagliptin hydrochloride",
+    "Saxagliptin hydrochloride component of kombiglyze",
+    "Saxagliptin hydrochloride component of qtern",
+    "Saxagliptin hydrochloride component of qternmet xr"
+   ]
+  },
+  {
+   "brands": [
+    "Triumeq",
+    "Dovato",
+    "Juluca"
+   ],
+   "id": "CHEMBL1213165",
+   "pref_name": "DOLUTEGRAVIR SODIUM",
+   "synonyms": [
+    "Dolutegravir sodium",
+    "Dolutegravir sodium component of dovato",
+    "Dolutegravir sodium component of juluca",
+    "Dolutegravir sodium component of triumeq",
+    "Dolutegravir sodium salt",
+    "Dovato",
+    "GSK-1349572A",
+    "GSK1349572A",
+    "Tivicay",
+    "Tivicay pd"
+   ]
+  },
+  {
+   "brands": [
+    "Prepopik"
+   ],
+   "id": "CHEMBL1261",
+   "pref_name": "CITRIC ACID",
+   "synonyms": [
+    "Acidum citricum",
+    "Acidum citricum monohydrate",
+    "Aciletten",
+    "Anhydrous citric acid",
+    "B1650",
+    "Citrate",
+    "Citric acid",
+    "Citric acid anhydrous",
+    "Citric acid bp",
+    "Citric acid component of clenpiq",
+    "Citric acid component of phexxi",
+    "Citric acid component of prepopik",
+    "Citric acid component of renacidin",
+    "Citric acid hydrate",
+    "Citric acid monoglyceride",
+    "Citric acid, anhydrous",
+    "Citric acid, hydrous",
+    "Citric acid,anhydrous",
+    "Citric acid,hydrous",
+    "Citricum acidum",
+    "E-330",
+    "E330",
+    "FEMA NO. 2306",
+    "INS NO.330",
+    "INS-330",
+    "NSC-112226",
+    "NSC-30279",
+    "NSC-626579",
+    "Urologic g"
+   ]
+  },
+  {
+   "brands": [
+    "Tarka"
+   ],
+   "id": "CHEMBL1280",
+   "pref_name": "VERAPAMIL HYDROCHLORIDE",
+   "synonyms": [
+    "Berkatens",
+    "CP-16533-1",
+    "Calan",
+    "Calan sr",
+    "Cordilox",
+    "Cordilox i.v.",
+    "Cordilox mr 240",
+    "Covera",
+    "Covera-hs",
+    "Ethimil mr 240",
+    "Geangin",
+    "Half securon sr",
+    "Isoptin",
+    "Isoptin sr",
+    "LU-20175",
+    "Manidon sr",
+    "NSC-272366",
+    "NSC-657799",
+    "Ranvera mr",
+    "Securon",
+    "Securon iv",
+    "Securon mid",
+    "Securon sr",
+    "Univer",
+    "Vera-til sr",
+    "Verapamil hcl",
+    "Verapamil hydrochloride",
+    "Verapamil hydrochloride component of tarka",
+    "Verapamili hydrochloridum",
+    "Verapress mr 240",
+    "Verelan",
+    "Verelan pm",
+    "Vertab sr 240",
+    "Zolvera"
+   ]
+  },
+  {
+   "brands": [
+    "Trizivir"
+   ],
+   "id": "CHEMBL129",
+   "pref_name": "ZIDOVUDINE",
+   "synonyms": [
+    "3'-azt",
+    "AZT",
+    "Azidothymidine",
+    "BW A509U",
+    "BW-A-509U",
+    "BW-A509U",
+    "Bwa509u",
+    "COMPOUND S",
+    "COMPOUND-S",
+    "NSC-602670",
+    "Retrovir",
+    "Zidovudina",
+    "Zidovudine",
+    "Zidovudine component of combivir",
+    "Zidovudine component of lamivudine/ teva",
+    "Zidovudine component of trizivir",
+    "Zidovudinum"
+   ]
+  },
+  {
+   "brands": [
+    "Symtuza",
+    "Prezcobix"
+   ],
+   "id": "CHEMBL1323",
+   "pref_name": "DARUNAVIR",
+   "synonyms": [
+    "(-)-darunavir",
+    "Darunavir",
+    "Darunavir component of prezcobix",
+    "Darunavir component of symtuza",
+    "Darunavir krka",
+    "Darunavir krka d.d.",
+    "Darunavir viatris (previously darunavir mylan)",
+    "Prezista",
+    "TMC 114",
+    "TMC-114",
+    "TMC-41629",
+    "TMC114",
+    "UIC-94017",
+    "UIC-940T"
+   ]
+  },
+  {
+   "brands": [
+    "Breztri"
+   ],
+   "id": "CHEMBL1370",
+   "pref_name": "BUDESONIDE",
+   "synonyms": [
+    "Aircort",
+    "Budeflam aquanase",
+    "Budelin novolizer",
+    "Budenofalk",
+    "Budesonida",
+    "Budesonide",
+    "Budesonide component of airsupra",
+    "Budesonide component of breztri",
+    "Budesonide component of symbicort",
+    "Budesonide component of uceris",
+    "Cortiment",
+    "Duoresp spiromax",
+    "Entocort",
+    "Entocort cr",
+    "Entocort ec",
+    "Eohilia",
+    "Jorveza",
+    "Kinpeygo",
+    "MAP-0010",
+    "MAP0010",
+    "NSC-757788",
+    "Ortikos",
+    "Preferid",
+    "Pulmaxan",
+    "Pulmicort",
+    "Pulmicort flexhaler",
+    "Pulmicort l.s.",
+    "Pulmicort respules",
+    "R01AD05",
+    "Rhinocort",
+    "Rhinocort allergy",
+    "Rhinocort aqua",
+    "Rhinocort aqua 64",
+    "S-1320",
+    "Symbicort",
+    "Tarpeyo",
+    "Uceris"
+   ]
+  },
+  {
+   "brands": [
+    "Epzicom"
+   ],
+   "id": "CHEMBL1380",
+   "pref_name": "ABACAVIR",
+   "synonyms": [
+    "Abacavir",
+    "Avacavir",
+    "Epzicom",
+    "NSC-742406",
+    "Ziagen"
+   ]
+  },
+  {
+   "brands": [
+    "Aldactazide"
+   ],
+   "id": "CHEMBL1393",
+   "pref_name": "SPIRONOLACTONE",
+   "synonyms": [
+    "Abbolactone",
+    "Aldactone",
+    "Carospir",
+    "Diatensec",
+    "Espironolactona",
+    "Gx spironol",
+    "Laractone",
+    "NSC-150399",
+    "Qaialdo",
+    "SC-9420",
+    "Spiretic",
+    "Spiroctan 100",
+    "Spiroctan 25",
+    "Spiroctan 50",
+    "Spironolactone",
+    "Spironolactone ceva",
+    "Spironolactone component of aldactazide",
+    "Spironolactone component of cardalis",
+    "Spironolactonum",
+    "Spirospare 100",
+    "Spirospare 25",
+    "Verospirone"
+   ]
+  },
+  {
+   "brands": [
+    "Triumeq",
+    "Delstrigo",
+    "Symfi",
+    "Epzicom",
+    "Trizivir",
+    "Cimduo",
+    "Dovato"
+   ],
+   "id": "CHEMBL141",
+   "pref_name": "LAMIVUDINE",
+   "synonyms": [
+    "3TC",
+    "BCH 189, (-)-",
+    "Epivir",
+    "Epivir-hbv",
+    "GR 109714X",
+    "GR-109714X",
+    "GR109714X",
+    "Lamivudina",
+    "Lamivudine",
+    "Lamivudine component of /zidovudine teva",
+    "Lamivudine component of cimduo",
+    "Lamivudine component of combivir",
+    "Lamivudine component of delstrigo",
+    "Lamivudine component of dovato",
+    "Lamivudine component of dutrebis",
+    "Lamivudine component of epzicom",
+    "Lamivudine component of kivexa",
+    "Lamivudine component of symfi",
+    "Lamivudine component of temixys",
+    "Lamivudine component of triumeq",
+    "Lamivudine component of trizivir",
+    "Lamivudine teva",
+    "Lamivudine teva pharma b.v.",
+    "Lamivudinum",
+    "NSC-760061",
+    "Virolam",
+    "Zeffix"
+   ]
+  },
+  {
+   "brands": [
+    "Ziac"
+   ],
+   "id": "CHEMBL1472989",
+   "pref_name": "BISOPROLOL FUMARATE",
+   "synonyms": [
+    "Bipranix",
+    "Bisoprolol fumarate",
+    "Bisoprolol fumarate component of ziac",
+    "Bisoprolol hemifumarate",
+    "CL 297,939",
+    "CL-297939",
+    "Cardicor",
+    "Concor",
+    "Congescor",
+    "Detensiel",
+    "EMD-33-512",
+    "EMD-33512",
+    "Emconcor",
+    "Emcor",
+    "Emcor ls",
+    "Euradal",
+    "Isoten",
+    "Isoten mitis",
+    "Monocor",
+    "Soloc",
+    "Soprol",
+    "Speridol",
+    "Vivacor",
+    "Zebeta"
+   ]
+  },
+  {
+   "brands": [
+    "Stribild",
+    "Atripla",
+    "Complera",
+    "Odefsey",
+    "Delstrigo",
+    "Symfi",
+    "Truvada",
+    "Cimduo"
+   ],
+   "id": "CHEMBL1486",
+   "pref_name": "TENOFOVIR DISOPROXIL FUMARATE",
+   "synonyms": [
+    "GS-4331-05",
+    "GS-4331-05-",
+    "GSK-548470",
+    "GSK548470",
+    "PMPA PRODRUG",
+    "PMPA-PRODRUG",
+    "Tenofovir df",
+    "Tenofovir disoproxil fumarate",
+    "Tenofovir disoproxil fumarate component of atripla",
+    "Tenofovir disoproxil fumarate component of cimduo",
+    "Tenofovir disoproxil fumarate component of complera",
+    "Tenofovir disoproxil fumarate component of delstrigo",
+    "Tenofovir disoproxil fumarate component of eviplera",
+    "Tenofovir disoproxil fumarate component of odefsey",
+    "Tenofovir disoproxil fumarate component of stribild",
+    "Tenofovir disoproxil fumarate component of symfi",
+    "Tenofovir disoproxil fumarate component of temixys",
+    "Tenofovir disoproxil fumarate component of truvada",
+    "Tenofoviri disoproxili fumaras",
+    "Virea",
+    "Viread"
+   ]
+  },
+  {
+   "brands": [
+    "Beyaz",
+    "Safyral"
+   ],
+   "id": "CHEMBL1509",
+   "pref_name": "DROSPIRENONE",
+   "synonyms": [
+    "Drospirenona",
+    "Drospirenone",
+    "Drospirenone component of angeliq",
+    "Drospirenone component of beyaz",
+    "Drospirenone component of nextstellis",
+    "Drospirenone component of safyral",
+    "Drospirenone component of yasmin",
+    "Drospirenone component of yaz",
+    "NSC-760103",
+    "Slynd",
+    "ZK 30595",
+    "ZK-30595"
+   ]
+  },
+  {
+   "brands": [
+    "Avalide"
+   ],
+   "id": "CHEMBL1513",
+   "pref_name": "IRBESARTAN",
+   "synonyms": [
+    "Aprovel",
+    "Avapro",
+    "BMS-186295",
+    "Ifirmasta",
+    "Irbesartan",
+    "Irbesartan bms",
+    "Irbesartan component of avalide",
+    "Irbesartan component of coaprovel",
+    "Irbesartan component of ibersartan/hydrochlorothiazide  ibersartan",
+    "Irbesartan component of ibersartan/hydrochlorothiazide teva  ibersartan",
+    "Irbesartan component of ibersartan/hydrochlorothiazide zentiva  ibersartan",
+    "Irbesartan component of ifirmacombi",
+    "Irbesartan teva",
+    "Irbesartan zentiva",
+    "Irbesartan zentiva (previously irbesartan winthrop)",
+    "Karvea",
+    "NSC-758696",
+    "SR 47436",
+    "SR-47436",
+    "Sabervel",
+    "Sarbevel"
+   ]
+  },
+  {
+   "brands": [
+    "Tarka"
+   ],
+   "id": "CHEMBL1519",
+   "pref_name": "TRANDOLAPRIL",
+   "synonyms": [
+    "Gopten",
+    "Indolapril",
+    "Mavik",
+    "NSC-758939",
+    "Odrik",
+    "RU 44570",
+    "RU-44570",
+    "Trandolapril",
+    "Trandolapril component of tarka"
+   ]
+  },
+  {
+   "brands": [
+    "Stribild"
+   ],
+   "id": "CHEMBL1538",
+   "pref_name": "TENOFOVIR DISOPROXIL",
+   "synonyms": [
+    "(r)-bis(poc)pmpa",
+    "Bis-poc-pmpa",
+    "GS-4331",
+    "Tenofovir bis(isopropyloxycarbonyloxymethyl) ester",
+    "Tenofovir disoproxil",
+    "Tenofovir disoproxil component of stribild",
+    "Viread"
+   ]
+  },
+  {
+   "brands": [
+    "Vimovo"
+   ],
+   "id": "CHEMBL154",
+   "pref_name": "NAPROXEN",
+   "synonyms": [
+    "Arthrosin 250",
+    "Arthrosin 250 ec",
+    "Arthrosin 500",
+    "Arthrosin 500 ec",
+    "Condrotec",
+    "Ec-naprosyn",
+    "Feminax ultra",
+    "Grenoxal",
+    "Kenosyn",
+    "Laraflex",
+    "NAPROXEN COMPONENT OF PN400",
+    "NSC-750183",
+    "NSC-757239",
+    "Napratec op",
+    "Naprosyn",
+    "Naprosyn 375",
+    "Naprosyn ec",
+    "Naproxen",
+    "Naproxen component of vimovo",
+    "Naproxene",
+    "Naproxeno",
+    "Nycopren",
+    "Pranoxen continus",
+    "Prosaid",
+    "RS-3540",
+    "Rheuflex 250",
+    "Rheuflex 500",
+    "Rimoxyn",
+    "Stirlescent",
+    "Timpron",
+    "Timpron 250 ec",
+    "Timpron 500 ec",
+    "Valrox"
+   ]
+  },
+  {
+   "brands": [
+    "Beyaz",
+    "Safyral"
+   ],
+   "id": "CHEMBL1615371",
+   "pref_name": "LEVOMEFOLATE CALCIUM",
+   "synonyms": [
+    "Bodyfolin",
+    "Calcium l-methylfolate",
+    "Calcium levomefolate",
+    "Calcium-5-methyltetrahydrofolate",
+    "Extrafolate-s",
+    "L-5-mthf-ca",
+    "L-methylfolate-calcium",
+    "LMC-A",
+    "LMCA",
+    "Levomefolate calcium",
+    "Levomefolate calcium component of beyaz",
+    "Levomefolate calcium component of safyral",
+    "Levomefolinate calcium",
+    "Metafolin",
+    "NDI 638",
+    "Nutrifolin"
+   ]
+  },
+  {
+   "brands": [
+    "Complera",
+    "Odefsey",
+    "Juluca"
+   ],
+   "id": "CHEMBL1628504",
+   "pref_name": "RILPIVIRINE HYDROCHLORIDE",
+   "synonyms": [
+    "Edurant",
+    "Edurant ped",
+    "Rilpivirine (as hydrochloride)",
+    "Rilpivirine hcl",
+    "Rilpivirine hydrochloride",
+    "Rilpivirine hydrochloride component of complera",
+    "Rilpivirine hydrochloride component of eviplera",
+    "Rilpivirine hydrochloride component of juluca",
+    "Rilpivirine hydrochloride component of odefsey",
+    "TMC-278 HYDROCHLORIDE",
+    "TMC278 HYDROCHLORIDE"
+   ]
+  },
+  {
+   "brands": [
+    "Kaletra"
+   ],
+   "id": "CHEMBL163",
+   "pref_name": "RITONAVIR",
+   "synonyms": [
+    "A-84538",
+    "ABBOTT-84538",
+    "ABT-538",
+    "Empetus",
+    "NSC-693184",
+    "Norvir",
+    "Ritomune",
+    "Ritonavir",
+    "Ritonavir component of kaletra",
+    "Ritonavir component of paxlovid",
+    "Ritonavir component of technivie",
+    "Ritonavir component of viekirax",
+    "Ritonavir component of xiannuoxin",
+    "Ritonavir mylan",
+    "Ritonavir related compounds mixture",
+    "Ritonavirum",
+    "Ritovir",
+    "Viekirax",
+    "Viriton"
+   ]
+  },
+  {
+   "brands": [
+    "Gleevec"
+   ],
+   "id": "CHEMBL1642",
+   "pref_name": "IMATINIB MESYLATE",
+   "synonyms": [
+    "Gleevec",
+    "Glivec",
+    "Imatinib (as mesilate)",
+    "Imatinib accord",
+    "Imatinib actavis",
+    "Imatinib koanaa",
+    "Imatinib medac",
+    "Imatinib mesilate",
+    "Imatinib mesylate",
+    "Imatinib methane sulfonate",
+    "Imatinib methanesulfonate",
+    "Imatinib teva",
+    "Imatinib teva b.v.",
+    "NSC-716051",
+    "QTI-571",
+    "QTI571",
+    "Qti571",
+    "STI 571",
+    "STI-571",
+    "STI571"
+   ]
+  },
+  {
+   "brands": [
+    "Trelegy Ellipta"
+   ],
+   "id": "CHEMBL1676",
+   "pref_name": "FLUTICASONE FUROATE",
+   "synonyms": [
+    "Alisade",
+    "Allermist",
+    "Arnuity ellipta",
+    "Avamys",
+    "Ennhale",
+    "Flonase sensimist allergy relief",
+    "Fluticasone furoate",
+    "Fluticasone furoate component of arnuity ellipta",
+    "Fluticasone furoate component of breo ellipta",
+    "Fluticasone furoate component of trelegy ellipta",
+    "Furamist",
+    "Furoate de fluticasone",
+    "Furoato de fluticasona",
+    "GSK 685 698",
+    "GSK-685968",
+    "GSK685968",
+    "GW-685698X",
+    "GW685698X",
+    "Relvar ellipta",
+    "Trelegy ellipta",
+    "Veramyst"
+   ]
+  },
+  {
+   "brands": [
+    "Lotrel",
+    "Lotensin HCT"
+   ],
+   "id": "CHEMBL1694",
+   "pref_name": "BENAZEPRIL HYDROCHLORIDE",
+   "synonyms": [
+    "Benazepril hcl",
+    "Benazepril hydrochloride",
+    "Benazepril hydrochloride component of cardalis",
+    "Benazepril hydrochloride component of fortekor plus",
+    "Benazepril hydrochloride component of lotensin hct",
+    "Benazepril hydrochloride component of lotrel",
+    "CGS 14824A HCL",
+    "CGS-14824A HCL",
+    "Cibacen",
+    "Lotensin",
+    "NSC-758920"
+   ]
+  },
+  {
+   "brands": [
+    "Prepopik"
+   ],
+   "id": "CHEMBL1697768",
+   "pref_name": "SODIUM PICOSULFATE",
+   "synonyms": [
+    "Citrafleet",
+    "DA 1773",
+    "DA-1773",
+    "Dulcolax pico",
+    "Guttalax-fher",
+    "LA 391",
+    "LA-391",
+    "Laxoberal",
+    "Laxoberon",
+    "Neopax",
+    "Otc concepts",
+    "Pico-salax",
+    "Picolax",
+    "Picosulfate de sodium",
+    "Picosulfate sodium",
+    "Picosulfate sodium anhydrous",
+    "Picosulfate sodium hydrate",
+    "Picosulfato de sodio",
+    "Sodium picosulfate",
+    "Sodium picosulfate anhydrous",
+    "Sodium picosulfate component of clenpiq",
+    "Sodium picosulfate component of prepopik",
+    "Sodium picosulfate hydrate",
+    "Sodium picosulfate monohydrate",
+    "Sodium picosulphate",
+    "Sodium picosulphate anhydrous",
+    "Sodium picosulphate monohydrate"
+   ]
+  },
+  {
+   "brands": [
+    "Janumet",
+    "Jentadueto",
+    "Trijardy XR",
+    "Qternmet XR"
+   ],
+   "id": "CHEMBL1703",
+   "pref_name": "METFORMIN HYDROCHLORIDE",
+   "synonyms": [
+    "Apophage",
+    "Benofomin",
+    "Bolamyn sr",
+    "Diabefagos",
+    "Diabex",
+    "Diagemet xl",
+    "EX-404",
+    "EX404",
+    "Fortamet",
+    "Glucamet 500",
+    "Glucamet 850",
+    "Glucaminol",
+    "Glucient sr",
+    "Glucophage",
+    "Glucophage sr",
+    "Glucophage xr",
+    "Glumetza",
+    "Glyformin",
+    "LA-6023",
+    "Ledermetin",
+    "Metabet sr",
+    "Metformin hcl",
+    "Metformin hydrochloride",
+    "Metformin hydrochloride component of actoplus met",
+    "Metformin hydrochloride component of avandamet",
+    "Metformin hydrochloride component of glucovance",
+    "Metformin hydrochloride component of invokamet",
+    "Metformin hydrochloride component of janumet",
+    "Metformin hydrochloride component of jentadueto",
+    "Metformin hydrochloride component of kazano",
+    "Metformin hydrochloride component of kombiglyze xr",
+    "Metformin hydrochloride component of metaglip",
+    "Metformin hydrochloride component of prandimet",
+    "Metformin hydrochloride component of qternmet",
+    "Metformin hydrochloride component of qternmet xr",
+    "Metformin hydrochloride component of segluromet",
+    "Metformin hydrochloride component of synjardy",
+    "Metformin hydrochloride component of trijardy xr",
+    "Metformin hydrochloride component of xigduo",
+    "Metformin hydrochloride component of zituvimet",
+    "Metsol",
+    "Milform",
+    "NSC-91485",
+    "Neodipa",
+    "Orabet",
+    "Riomet",
+    "Riomet er",
+    "Siamformet",
+    "Sukkarto sr",
+    "Walaphage"
+   ]
+  },
+  {
+   "brands": [
+    "Cabenuva"
+   ],
+   "id": "CHEMBL175691",
+   "pref_name": "RILPIVIRINE",
+   "synonyms": [
+    "Edurant",
+    "R 278474",
+    "R-278474",
+    "R278474",
+    "Rekambys",
+    "Rilpivirina",
+    "Rilpivirine",
+    "Rilpivirine component of cabenuva",
+    "TMC-278",
+    "TMC278"
+   ]
+  },
+  {
+   "brands": [
+    "Truseltiq"
+   ],
+   "id": "CHEMBL1834657",
+   "pref_name": "INFIGRATINIB PHOSPHATE",
+   "synonyms": [
+    "BGJ-398 phosphate",
+    "Infigratinib monophosphate",
+    "Infigratinib phosphate",
+    "Truseltiq"
+   ]
+  },
+  {
+   "brands": [
+    "Plenvu"
+   ],
+   "id": "CHEMBL196",
+   "pref_name": "ASCORBIC ACID",
+   "synonyms": [
+    "3-keto-l-gulofuranolactone",
+    "Acide ascorbique",
+    "Acido ascorbico",
+    "Acidum ascorbicum",
+    "Ascoltin",
+    "Ascor",
+    "Ascorbate",
+    "Ascorbic acid",
+    "Ascorbic acid (vit c)",
+    "Ascorbic acid component of moviprep",
+    "Ascorbic acid component of plenvu",
+    "Ascorbic acid component of vitaped",
+    "Ascorbic acid, l-",
+    "Ascorbicap",
+    "Ascorbicum acidum",
+    "Ascur",
+    "Bassett's",
+    "E-300",
+    "E300",
+    "FEMA NO. 2109",
+    "Haliborange",
+    "INS NO.300",
+    "INS-300",
+    "L-ascorbate",
+    "L-ascorbic acid",
+    "NSC-218455",
+    "NSC-33832",
+    "Redoxon",
+    "Redoxon c",
+    "Redoxon chew-c",
+    "Redoxon slow release",
+    "Top c",
+    "Vital life",
+    "Vitamin c (as ascorbic acid)"
+   ]
+  },
+  {
+   "brands": [
+    "Trikafta"
+   ],
+   "id": "CHEMBL2010601",
+   "pref_name": "IVACAFTOR",
+   "synonyms": [
+    "Ivacaftor",
+    "Ivacaftor component of orkambi",
+    "Ivacaftor component of symkevi",
+    "Ivacaftor component of trikafta",
+    "Kalydeco",
+    "VX-770"
+   ]
+  },
+  {
+   "brands": [
+    "Suprep"
+   ],
+   "id": "CHEMBL2021423",
+   "pref_name": "MAGNESIUM SULFATE ANHYDROUS",
+   "synonyms": [
+    "Magnesium sulfate anhydrous",
+    "Magnesium sulfate anhydrous component of suprep bowel prep kit",
+    "Magnesium sulfate, anhydrous",
+    "Magnesium sulfate,anhydrous",
+    "Magnesium sulphate anhydrous",
+    "Magnesium sulphate, anhydrous",
+    "Mgso4"
+   ]
+  },
+  {
+   "brands": [
+    "Suprep"
+   ],
+   "id": "CHEMBL2021424",
+   "pref_name": "POTASSIUM SULFATE",
+   "synonyms": [
+    "Arcanum duplicatum",
+    "E-515(I)",
+    "INS NO.515(I)",
+    "INS-515(I)",
+    "Kali sulphuricum",
+    "Pot sulf",
+    "Potassium (as sulfate)",
+    "Potassium sulfate",
+    "Potassium sulfate component of bli-801",
+    "Potassium sulfate component of bli801",
+    "Potassium sulfate component of suclear",
+    "Potassium sulfate component of suprep bowel prep kit",
+    "Sal polychrestum",
+    "Sulfuric acid, dipotassium salt",
+    "Tartarus vitriolatus"
+   ]
+  },
+  {
+   "brands": [
+    "Genvoya",
+    "Stribild"
+   ],
+   "id": "CHEMBL204656",
+   "pref_name": "ELVITEGRAVIR",
+   "synonyms": [
+    "Elvitegravir",
+    "Elvitegravir component of genvoya",
+    "Elvitegravir component of stribild",
+    "Elvitegravir component of vitekta",
+    "GS-9137",
+    "JTK-303",
+    "Vitekta"
+   ]
+  },
+  {
+   "brands": [
+    "Lopressor HCT"
+   ],
+   "id": "CHEMBL2062335",
+   "pref_name": "METOPROLOL TARTRATE",
+   "synonyms": [
+    "Arbralene",
+    "Beloc",
+    "Beloc cor",
+    "Betaloc",
+    "Betaloc s.a.",
+    "CGP-2175E",
+    "Lopresor",
+    "Lopresor sr",
+    "Lopressor",
+    "Mepranix 100",
+    "Mepranix 50",
+    "Metoprolol hemitartrate",
+    "Metoprolol tartrate",
+    "Metoprolol tartrate component of lopressidone",
+    "Metoprolol tartrate component of lopressor hct",
+    "Metropress",
+    "NSC-757105",
+    "Prelis",
+    "Seloken",
+    "Selopral",
+    "Tensomex",
+    "Toprol xl"
+   ]
+  },
+  {
+   "brands": [
+    "Symtuza",
+    "Genvoya",
+    "Stribild",
+    "Evotaz",
+    "Prezcobix"
+   ],
+   "id": "CHEMBL2095208",
+   "pref_name": "COBICISTAT",
+   "synonyms": [
+    "Cobicistat",
+    "Cobicistat component of evotaz",
+    "Cobicistat component of genvoya",
+    "Cobicistat component of prezcobix",
+    "Cobicistat component of rezolsta",
+    "Cobicistat component of stribild",
+    "Cobicistat component of symtuza",
+    "Cobicistat on silicon dioxide",
+    "Cobicistat, (r,r,s)-",
+    "GS-9350",
+    "Tybost"
+   ]
+  },
+  {
+   "brands": [
+    "Glyxambi",
+    "Trijardy XR"
+   ],
+   "id": "CHEMBL2107830",
+   "pref_name": "EMPAGLIFLOZIN",
+   "synonyms": [
+    "BI 10773",
+    "BI-10773",
+    "Bi 10773",
+    "Bi10773",
+    "Empagliflozin",
+    "Empagliflozin component of glyxambi",
+    "Empagliflozin component of synjardy",
+    "Empagliflozin component of trijardy xr",
+    "Empagliflozina",
+    "Empagliflozine",
+    "Jardiance"
+   ]
+  },
+  {
+   "brands": [
+    "Xultophy",
+    "Ryzodeg"
+   ],
+   "id": "CHEMBL2107869",
+   "pref_name": "INSULIN DEGLUDEC",
+   "synonyms": [
+    "Ins tresiba",
+    "Insulin degludec",
+    "Insulin degludec component of ryzodeg 70/30",
+    "Insulin degludec component of xultophy 100/3.6",
+    "Insulina degludec",
+    "Insuline degludec",
+    "NN-1250",
+    "NN1250",
+    "Tresiba"
+   ]
+  },
+  {
+   "brands": [
+    "Soliqua"
+   ],
+   "id": "CHEMBL2108336",
+   "pref_name": "LIXISENATIDE",
+   "synonyms": [
+    "AVE 010",
+    "AVE-0010",
+    "AVE-010",
+    "AVE0010",
+    "Lixisenatida",
+    "Lixisenatide",
+    "Lixisenatide component of soliqua 100/33",
+    "Lyxumia",
+    "ZP 10",
+    "ZP-10"
+   ]
+  },
+  {
+   "brands": [
+    "Atripla",
+    "Symfi"
+   ],
+   "id": "CHEMBL223228",
+   "pref_name": "EFAVIRENZ",
+   "synonyms": [
+    "(-)-efavirenz",
+    "DMP-266",
+    "Efavirenz",
+    "Efavirenz component of atripla",
+    "Efavirenz component of symfi",
+    "Efavirenz component of telura",
+    "Efavirenz teva",
+    "Efavirenzum",
+    "L-743726",
+    "NSC-742403",
+    "Stocrin",
+    "Sustiva",
+    "Sustiva 600",
+    "Viraday"
+   ]
+  },
+  {
+   "brands": [
+    "Dutoprol"
+   ],
+   "id": "CHEMBL2356097",
+   "pref_name": "METOPROLOL SUCCINATE",
+   "synonyms": [
+    "H 93/26 SUCCINATE",
+    "Kapspargo sprinkle",
+    "Metoprolol hemisuccinate",
+    "Metoprolol succinate",
+    "Metoprolol succinate component of dutoprol",
+    "Seloken-zok",
+    "Selozok",
+    "Toprol",
+    "Toprol-xl"
+   ]
+  },
+  {
+   "brands": [
+    "Delstrigo"
+   ],
+   "id": "CHEMBL2364608",
+   "pref_name": "DORAVIRINE",
+   "synonyms": [
+    "Doravirina",
+    "Doravirine",
+    "Doravirine component of delstrigo",
+    "MK-1439",
+    "Mk-1439a",
+    "Pifeltro"
+   ]
+  },
+  {
+   "brands": [
+    "Symtuza",
+    "Biktarvy",
+    "Genvoya",
+    "Odefsey",
+    "Descovy"
+   ],
+   "id": "CHEMBL2364637",
+   "pref_name": "TENOFOVIR ALAFENAMIDE FUMARATE",
+   "synonyms": [
+    "GS-7340 HEMIFUMARATE",
+    "GS-7340-03",
+    "Tenofovir alafenamide fumarate",
+    "Tenofovir alafenamide fumarate component of biktarvy",
+    "Tenofovir alafenamide fumarate component of descovy",
+    "Tenofovir alafenamide fumarate component of genvoya",
+    "Tenofovir alafenamide fumarate component of odefsey",
+    "Tenofovir alafenamide fumarate component of symtuza",
+    "Vemlidy"
+   ]
+  },
+  {
+   "brands": [
+    "Jentadueto",
+    "Glyxambi",
+    "Trijardy XR"
+   ],
+   "id": "CHEMBL237500",
+   "pref_name": "LINAGLIPTIN",
+   "synonyms": [
+    "BI 1356",
+    "BI 1356 BS",
+    "BI-1356",
+    "BI-1356-BS",
+    "BI-1356BS",
+    "BI1356",
+    "BS 1356 BS",
+    "BS-1356-BS",
+    "Linagliptin",
+    "Linagliptin component of glyxambi",
+    "Linagliptin component of jentadueto",
+    "Linagliptin component of trijardy xr",
+    "Linagliptina",
+    "Linagliptine",
+    "Tradjenta",
+    "Trajenta",
+    "Trazenta"
+   ]
+  },
+  {
+   "brands": [
+    "Tenoretic"
+   ],
+   "id": "CHEMBL24",
+   "pref_name": "ATENOLOL",
+   "synonyms": [
+    "Antipressan",
+    "Atenamin",
+    "Atenix-100",
+    "Atenix-25",
+    "Atenix-50",
+    "Atenolol",
+    "Atenolol component of polycap",
+    "Atenolol component of tenoretic",
+    "Atenololum",
+    "Betacard",
+    "C07AB03",
+    "Corotenol",
+    "Duraatenolol",
+    "ICI 66,082",
+    "ICI 66082",
+    "ICI-66082",
+    "Ibinolo",
+    "Juvental",
+    "Kentol",
+    "Myocord",
+    "NSC-757832",
+    "Novaten",
+    "Prenormine",
+    "Tenormin",
+    "Tenormin 25",
+    "Tenormin l.s.",
+    "Totamol",
+    "Unibloc",
+    "Urosin",
+    "Vasaten"
+   ]
+  },
+  {
+   "brands": [
+    "Cabenuva"
+   ],
+   "id": "CHEMBL2403238",
+   "pref_name": "CABOTEGRAVIR",
+   "synonyms": [
+    "Apretude",
+    "Cabotegravir",
+    "Cabotegravir component of cabenuva",
+    "GSK-1265744A",
+    "GSK1265744",
+    "GSK1265744A",
+    "GSK744",
+    "Gsk-1265744",
+    "Gsk744",
+    "S-265744"
+   ]
+  },
+  {
+   "brands": [
+    "Entresto"
+   ],
+   "id": "CHEMBL3137301",
+   "pref_name": "SACUBITRIL",
+   "synonyms": [
+    "AHU-377",
+    "AHU377",
+    "Sacubitril",
+    "Sacubitril component of entresto",
+    "Sacubitrilo"
+   ]
+  },
+  {
+   "brands": [
+    "Trikafta"
+   ],
+   "id": "CHEMBL3544914",
+   "pref_name": "TEZACAFTOR",
+   "synonyms": [
+    "Tezacaftor",
+    "Tezacaftor component of symkevi",
+    "Tezacaftor component of trikafta",
+    "VX-661"
+   ]
+  },
+  {
+   "brands": [
+    "Prestalia"
+   ],
+   "id": "CHEMBL3544986",
+   "pref_name": "PERINDOPRIL ARGININE",
+   "synonyms": [
+    "Perindopril arginine",
+    "Perindopril arginine component of prestalia"
+   ]
+  },
+  {
+   "brands": [
+    "Tekturna HCT",
+    "Amturnide"
+   ],
+   "id": "CHEMBL3545059",
+   "pref_name": "ALISKIREN FUMARATE",
+   "synonyms": [
+    "Aliskiren fumarate",
+    "Aliskiren fumarate component of amturnide  aliskiren hemifumarate",
+    "Aliskiren fumarate component of raprazo-hct  aliskiren hemifumarate",
+    "Aliskiren fumarate component of rasilamlo  aliskiren hemifumarate",
+    "Aliskiren fumarate component of rasilez-hct  aliskiren hemifumarate",
+    "Aliskiren fumarate component of rasitrio  aliskiren hemifumarate",
+    "Aliskiren fumarate component of sprimeo-hct  aliskiren hemifumarate",
+    "Aliskiren fumarate component of tekamlo  aliskiren hemifumarate",
+    "Aliskiren fumarate component of tekturna hct  aliskiren hemifumarate",
+    "Aliskiren fumarate component of valturna  aliskiren hemifumarate",
+    "Aliskiren hemifumarate",
+    "Aliskiren hemifumarate component of amturnide",
+    "Aliskiren hemifumarate component of tekamlo",
+    "Aliskiren hemifumarate component of valturna",
+    "Enviage",
+    "NSC-759185",
+    "Rasilez",
+    "Riprazo",
+    "SPP-100B",
+    "SPP100",
+    "Sprimeo",
+    "Tekturna"
+   ]
+  },
+  {
+   "brands": [
+    "Aliqopa"
+   ],
+   "id": "CHEMBL3545068",
+   "pref_name": "COPANLISIB HYDROCHLORIDE",
+   "synonyms": [
+    "Aliqopa",
+    "BAY 80-6946 DIHYDROCHLORIDE",
+    "BAY 84-1236",
+    "BAY-80-6946 DIHYDROCHLORIDE",
+    "BAY-84-1236",
+    "Copanlisib dihydrochloride",
+    "Copanlisib hydrochloride",
+    "Copanlisib hydrochloride hydrate"
+   ]
+  },
+  {
+   "brands": [
+    "Nexlizet"
+   ],
+   "id": "CHEMBL3545313",
+   "pref_name": "BEMPEDOIC ACID",
+   "synonyms": [
+    "Acide bempedoique",
+    "Acido bempedoico",
+    "Bempedoic acid",
+    "Bempedoic acid component of nexlizet",
+    "ESP-55016",
+    "ETC-1002",
+    "ETC1002",
+    "Nexletol",
+    "Nilemdo"
+   ]
+  },
+  {
+   "brands": [
+    "Caduet"
+   ],
+   "id": "CHEMBL393220",
+   "pref_name": "ATORVASTATIN CALCIUM",
+   "synonyms": [
+    "Atorvaliq",
+    "Atorvastatin calcium",
+    "Atorvastatin calcium (anhydrous)",
+    "Atorvastatin calcium anhydrous",
+    "Atorvastatin calcium component of caduet",
+    "Atorvastatin calcium component of liptruzet",
+    "Atorvastatin calcium component of ocustatin   trihydrate",
+    "Atorvastatin calcium hydrate",
+    "Atorvastatin calcium salt anhydrous",
+    "Atorvastatin calcium salt trihydrate",
+    "Atorvastatin calcium trihydrate",
+    "CI-981",
+    "Lipitor",
+    "NSC-758617",
+    "Torvast",
+    "Totalip"
+   ]
+  },
+  {
+   "brands": [
+    "Neosporin"
+   ],
+   "id": "CHEMBL3989769",
+   "pref_name": "NEOMYCIN SULFATE",
+   "synonyms": [
+    "Biomydrin",
+    "Biosol",
+    "Bykomycin",
+    "Cicatrene",
+    "Cicatrin",
+    "Endomixin",
+    "Fradiomycin sulfate",
+    "Framycetin sulfate",
+    "Framycetin sulphate",
+    "Fraquinol",
+    "Gppe nsl gel",
+    "Graneodin",
+    "Myacine",
+    "Mycifradin",
+    "Myciguent",
+    "NSC-757240",
+    "Naseptin",
+    "Neo-fradin",
+    "Neo-rx",
+    "Neobacrin",
+    "Neobiotic",
+    "Neobrettin",
+    "Neomix",
+    "Neomycin b sulfate",
+    "Neomycin b sulphate",
+    "Neomycin b, sulfate (salt)",
+    "Neomycin b, sulphate (salt)",
+    "Neomycin sulfate",
+    "Neomycin sulfate component of cortisporin",
+    "Neomycin sulfate component of maxitrol",
+    "Neomycin sulfate component of neodecadron",
+    "Neomycin sulfate component of neosporin",
+    "Neomycin sulfate component of statrol",
+    "Neosporin",
+    "Neosulf",
+    "Nivemycin",
+    "Soframycin",
+    "Tribiotic",
+    "Tuttomycin",
+    "Vibrocil"
+   ]
+  },
+  {
+   "brands": [
+    "Breztri"
+   ],
+   "id": "CHEMBL3989798",
+   "pref_name": "FORMOTEROL FUMARATE",
+   "synonyms": [
+    "Atimos modulite",
+    "Atock",
+    "BD 40A",
+    "BD-40A",
+    "CGP 25827A",
+    "CGP-25827A",
+    "Eformoterol",
+    "Fomoterol fumarate",
+    "Foradil",
+    "Foradil certihaler",
+    "Foraseq",
+    "Formoterol fumarate",
+    "Formoterol fumarate (superceded)",
+    "Formoterol fumarate anhydrous",
+    "Formoterol fumarate component of bevespi aerosphere",
+    "Formoterol fumarate component of breztri",
+    "Formoterol fumarate component of duaklir pressair",
+    "Formoterol fumarate component of dulera",
+    "Formoterol fumarate component of symbicort   dihydrate",
+    "Formoterol fumarate component of trimbow   dihydrate",
+    "Formoterol fumarate dihydrate",
+    "Formoterol fumarate dihydrate component of symbicort",
+    "Formoterol fumarate hydrate",
+    "Formoterol hemifumarate",
+    "NSC-299587",
+    "Oxeze",
+    "Oxis 12",
+    "Oxis 6",
+    "Performist",
+    "Perforomist",
+    "YM-08316"
+   ]
+  },
+  {
+   "brands": [
+    "Suprep",
+    "Plenvu"
+   ],
+   "id": "CHEMBL3989856",
+   "pref_name": "SODIUM SULFATE",
+   "synonyms": [
+    "E-514(I)",
+    "E-514(II)",
+    "Glaubers salt (decahydrate from)",
+    "INS NO.514(I)",
+    "INS-514(I)",
+    "INS-514(II)",
+    "Mang xiao",
+    "Mangxiao",
+    "NSC-71192",
+    "Natrii sulfas",
+    "Natrum sulphuricum",
+    "Nitre cake",
+    "Sodium acid sulfate",
+    "Sodium bisulfate",
+    "Sodium hydrogen sulfate",
+    "Sodium sulfate",
+    "Sodium sulfate component of bli-801",
+    "Sodium sulfate component of bli801",
+    "Sodium sulfate component of moviprep",
+    "Sodium sulfate component of plenvu",
+    "Sodium sulfate component of suclear",
+    "Sodium sulfate component of suflave",
+    "Sodium sulfate component of suprep bowel prep kit",
+    "Sodium sulfate component of sutab",
+    "Sodium sulfate decahydrate",
+    "Sodium sulfate hydrate"
+   ]
+  },
+  {
+   "brands": [
+    "Biktarvy"
+   ],
+   "id": "CHEMBL3989867",
+   "pref_name": "BICTEGRAVIR SODIUM",
+   "synonyms": [
+    "Bictegravir sodium",
+    "Bictegravir sodium component of biktarvy",
+    "GS-9883",
+    "GS-9883 SODIUM",
+    "GS-9883-01",
+    "GS-9883-01 SODIUM"
+   ]
+  },
+  {
+   "brands": [
+    "Ukoniq"
+   ],
+   "id": "CHEMBL3989869",
+   "pref_name": "UMBRALISIB TOSYLATE",
+   "synonyms": [
+    "RP-5307",
+    "TGR-1202",
+    "TGR-1202 (4-METHYLBENZENESULFONATE)",
+    "Tgr-1202",
+    "Ukoniq",
+    "Umbralisib tosylate"
+   ]
+  },
+  {
+   "brands": [
+    "Xultophy"
+   ],
+   "id": "CHEMBL4084119",
+   "pref_name": "LIRAGLUTIDE",
+   "synonyms": [
+    "Liraglutida",
+    "Liraglutide",
+    "Liraglutide (rdna origin)",
+    "Liraglutide component of xultophy 100/3.6",
+    "Liraglutide recombinant",
+    "NN-2211",
+    "NN-9924",
+    "NN2211",
+    "NN9924",
+    "NNC 90-1170",
+    "NNC-90-1170",
+    "Saxenda",
+    "Victoza"
+   ]
+  },
+  {
+   "brands": [
+    "Zestoretic"
+   ],
+   "id": "CHEMBL419213",
+   "pref_name": "LISINOPRIL",
+   "synonyms": [
+    "Acemin",
+    "Carace",
+    "Lisinopril",
+    "Lisinopril component of prinzide",
+    "Lisinopril component of zestoretic",
+    "Lisinopril dihydrate",
+    "Lisinopril hydrate",
+    "Lisopress",
+    "MK-521",
+    "NSC-751176",
+    "NSC-758151",
+    "Prinivil",
+    "Qbrelis",
+    "Ranolip",
+    "Zestril"
+   ]
+  },
+  {
+   "brands": [
+    "Pepaxto"
+   ],
+   "id": "CHEMBL4297403",
+   "pref_name": "MELPHALAN FLUFENAMIDE HYDROCHLORIDE",
+   "synonyms": [
+    "CK 1535",
+    "CK-1535",
+    "J-1 HYDROCHLORIDE",
+    "J1 hydrochloride",
+    "Melflufen",
+    "Melflufen hydrochloride",
+    "Melphalan flufenamide hydrochloride",
+    "Pepaxti",
+    "Pepaxto"
+   ]
+  },
+  {
+   "brands": [
+    "Trikafta"
+   ],
+   "id": "CHEMBL4298128",
+   "pref_name": "ELEXACAFTOR",
+   "synonyms": [
+    "3-PYRIDINECARBOXAMIDE, N-((1,3-DIMETHYL-1H-PYRAZOL-4-YL)SULFONYL)-6-(3-(3,3,3-TRIFLUORO-2,2-DIMETHYLPROPOXY)-1H-PYRAZOL-1-YL)-2-((4S)-2,2,4-TRIMETHYL-1-PYRROLIDINYL)-",
+    "Elexacaftor",
+    "Elexacaftor component of trikafta",
+    "VX-445",
+    "Vx-445"
+   ]
+  },
+  {
+   "brands": [
+    "Qternmet XR"
+   ],
+   "id": "CHEMBL429910",
+   "pref_name": "DAPAGLIFLOZIN",
+   "synonyms": [
+    "BMS-512148",
+    "Dapagliflozin",
+    "Dapagliflozin component of br1019",
+    "Dapagliflozin component of qtern",
+    "Dapagliflozin component of qternmet",
+    "Dapagliflozin component of qternmet  dapaglifozin",
+    "Dapagliflozin component of qternmet xr",
+    "Dapagliflozin viatris",
+    "Dapagliflozina",
+    "Dapagliflozine",
+    "LYN-045"
+   ]
+  },
+  {
+   "brands": [
+    "Triumeq",
+    "Epzicom",
+    "Trizivir"
+   ],
+   "id": "CHEMBL4303288",
+   "pref_name": "ABACAVIR SULFATE",
+   "synonyms": [
+    "1592U89",
+    "1592U89 SULFATE",
+    "Abacavir (as sulfate)",
+    "Abacavir hemisulfate",
+    "Abacavir sulfate",
+    "Abacavir sulfate component of epzicom",
+    "Abacavir sulfate component of kivexa",
+    "Abacavir sulfate component of triumeq",
+    "Abacavir sulfate component of trizivir",
+    "Abacavir sulfate racemic",
+    "Abacavir sulphate",
+    "Abacaviri sulfas",
+    "Abamune",
+    "DRG-0257",
+    "NSC-760063",
+    "Ziagen"
+   ]
+  },
+  {
+   "brands": [
+    "Byvalson"
+   ],
+   "id": "CHEMBL434394",
+   "pref_name": "NEBIVOLOL",
+   "synonyms": [
+    "Hypoloc",
+    "Narbivolol",
+    "Nebilet",
+    "Nebivolol",
+    "Nebivolol component of byvalson",
+    "R-65824",
+    "R65,824"
+   ]
+  },
+  {
+   "brands": [
+    "Exforge HCT",
+    "Tribenzor",
+    "Benicar HCT",
+    "Diovan HCT",
+    "Micardis HCT",
+    "Exforge",
+    "Hyzaar",
+    "Avalide",
+    "Tekturna HCT",
+    "Amturnide",
+    "Dutoprol",
+    "Lopressor HCT",
+    "Ziac",
+    "Zestoretic",
+    "Lotensin HCT",
+    "Vaseretic",
+    "Maxzide",
+    "Aldactazide"
+   ],
+   "id": "CHEMBL435",
+   "pref_name": "HYDROCHLOROTHIAZIDE",
+   "synonyms": [
+    "Apo-hydro",
+    "Apresazide",
+    "Carozide",
+    "Chlorosulthiadil",
+    "Copalia-hct",
+    "Dafiro-hct",
+    "Dihydrochlorurite",
+    "Esidrex",
+    "Esidrix",
+    "Exforge-hct",
+    "Hidroclorotiazida",
+    "Hidrotiazida",
+    "Hydro-d",
+    "Hydrochlorothiaizide",
+    "Hydrochlorothiazide",
+    "Hydrochlorothiazide component of accuretic",
+    "Hydrochlorothiazide component of aldactazide",
+    "Hydrochlorothiazide component of aldoril",
+    "Hydrochlorothiazide component of amturnide",
+    "Hydrochlorothiazide component of apresazide",
+    "Hydrochlorothiazide component of apresoline-esidrix",
+    "Hydrochlorothiazide component of avalide",
+    "Hydrochlorothiazide component of benicar hct",
+    "Hydrochlorothiazide component of cam-ap-es",
+    "Hydrochlorothiazide component of diovan hct",
+    "Hydrochlorothiazide component of dutoprol",
+    "Hydrochlorothiazide component of dyazide",
+    "Hydrochlorothiazide component of esimil",
+    "Hydrochlorothiazide component of exforge hct",
+    "Hydrochlorothiazide component of h.r.-50",
+    "Hydrochlorothiazide component of hydra-zide",
+    "Hydrochlorothiazide component of hydralazine hydrochloride--reserpine",
+    "Hydrochlorothiazide component of hydrap-es",
+    "Hydrochlorothiazide component of hydro-reserp",
+    "Hydrochlorothiazide component of hydro-ride",
+    "Hydrochlorothiazide component of hydropres",
+    "Hydrochlorothiazide component of hydroserpine plus (r-h-h)",
+    "Hydrochlorothiazide component of hyzaar",
+    "Hydrochlorothiazide component of ibersartan/ zentiva",
+    "Hydrochlorothiazide component of ifirmacombi",
+    "Hydrochlorothiazide component of irbesartan/ teva",
+    "Hydrochlorothiazide component of irbesartan/-bms",
+    "Hydrochlorothiazide component of kervezide",
+    "Hydrochlorothiazide component of kinzalkomb",
+    "Hydrochlorothiazide component of lopressor hct",
+    "Hydrochlorothiazide component of lotensin hct",
+    "Hydrochlorothiazide component of maxzide",
+    "Hydrochlorothiazide component of micardis hct",
+    "Hydrochlorothiazide component of micardisplus",
+    "Hydrochlorothiazide component of moduretic",
+    "Hydrochlorothiazide component of monopril hct",
+    "Hydrochlorothiazide component of normozide",
+    "Hydrochlorothiazide component of oreticyl forte",
+    "Hydrochlorothiazide component of polycap",
+    "Hydrochlorothiazide component of prinzide",
+    "Hydrochlorothiazide component of pritorplus",
+    "Hydrochlorothiazide component of quinaretic",
+    "Hydrochlorothiazide component of rasitrio",
+    "Hydrochlorothiazide component of riprazo",
+    "Hydrochlorothiazide component of ser-a-gen",
+    "Hydrochlorothiazide component of ser-ap-es",
+    "Hydrochlorothiazide component of serpasil-esidrix",
+    "Hydrochlorothiazide component of sprimeo-hct",
+    "Hydrochlorothiazide component of tekturna hct",
+    "Hydrochlorothiazide component of teveten hct",
+    "Hydrochlorothiazide component of tolucombi",
+    "Hydrochlorothiazide component of tribenzor",
+    "Hydrochlorothiazide component of unipres",
+    "Hydrochlorothiazide component of uniretic",
+    "Hydrochlorothiazide component of vaseretic",
+    "Hydrochlorothiazide component of viskazide",
+    "Hydrochlorothiazide component of zestoretic",
+    "Hydrochlorothiazide component of ziac",
+    "Hydrochlorothiazide intensol",
+    "Hydrochlorothiazidum",
+    "Hydrochlorthiazide",
+    "Hydrodiuril",
+    "Hydrosaluric",
+    "Idrotiazide",
+    "Imprida-hct",
+    "Lotensin hct",
+    "Megadiuril",
+    "Microzide",
+    "NSC-53477",
+    "Newtolide",
+    "Oretic",
+    "Pantemon",
+    "Rasilez-hct",
+    "SU-5879",
+    "Servithiazid",
+    "Unipres",
+    "Vetidrex",
+    "Ziac",
+    "Zide"
+   ]
+  },
+  {
+   "brands": [
+    "Exkivity"
+   ],
+   "id": "CHEMBL4802239",
+   "pref_name": "MOBOCERTINIB SUCCINATE",
+   "synonyms": [
+    "AP-32788 SUCCINATE",
+    "AP32788 SUCCINATE",
+    "Exkivity",
+    "Mobocertinib succinate",
+    "TAK-788 SUCCINATE"
+   ]
+  },
+  {
+   "brands": [
+    "Duexis"
+   ],
+   "id": "CHEMBL521",
+   "pref_name": "IBUPROFEN",
+   "synonyms": [
+    "Aches-n-pain",
+    "Advil",
+    "Advil liqui-gels",
+    "Advil migraine liqui-gels",
+    "Anadin joint pain",
+    "Anadin liquifast",
+    "Anadin period pain relief",
+    "Anadin ultra",
+    "Apsifen",
+    "Apsifen-f",
+    "Arthrofen 200",
+    "Arthrofen 400",
+    "Arthrofen 600",
+    "Brufen ret",
+    "Burana",
+    "Caldolor",
+    "Cap-profen",
+    "Children's advil",
+    "Children's advil-flavored",
+    "Children's elixsure",
+    "Children's ibuprofen",
+    "Children's motrin",
+    "Co-op",
+    "Codafen continus",
+    "Cuprofen for child",
+    "Cuprofen plus",
+    "Deep relief",
+    "Ebufac",
+    "Femafen",
+    "Fenbid",
+    "Fenbid fte",
+    "Fenpaed",
+    "Feverfen",
+    "Fleximex",
+    "IB-100",
+    "IP-82",
+    "Ibu",
+    "Ibu-slo",
+    "Ibu-tab",
+    "Ibu-tab 200",
+    "Ibucalm",
+    "Ibuderm",
+    "Ibufac",
+    "Ibugel",
+    "Ibugel fte",
+    "Ibular",
+    "Ibuleve",
+    "Ibumed",
+    "Ibumetin",
+    "Ibumousse",
+    "Ibuprin",
+    "Ibuprofen",
+    "Ibuprofen component of advil allergy sinus",
+    "Ibuprofen component of advil congestion relief",
+    "Ibuprofen component of children's advil cold",
+    "Ibuprofen component of children's motrin cold",
+    "Ibuprofen component of combogesic",
+    "Ibuprofen component of combunox",
+    "Ibuprofen component of duexis",
+    "Ibuprofen component of reprexain",
+    "Ibuprofen component of sine-aid ib",
+    "Ibuprofen component of vicoprofen",
+    "Ibuprofen gen.orph",
+    "Ibuprofene",
+    "Ibuprofeno",
+    "Ibuprofenum",
+    "Ibuprohm",
+    "Ibuspray",
+    "Ibutime",
+    "Inabrin",
+    "Infant's advil",
+    "Inoven",
+    "Isisfen",
+    "Junifen",
+    "Junior strength advil",
+    "Junior strength ibuprofen",
+    "Junior strength motrin",
+    "Lidifen",
+    "Lidifen-f",
+    "Lobufen",
+    "M01AE01",
+    "Mandafen",
+    "Manorfen",
+    "Maxa-gesic",
+    "Medipren",
+    "Midol",
+    "Midol liquid gels",
+    "Migrafen",
+    "Motrin",
+    "Motrin ib",
+    "Motrin migraine pain",
+    "NSC-256857",
+    "Novaprin",
+    "Nuprin",
+    "Nurofen 400",
+    "Nurofen back pain sr",
+    "Nurofen child",
+    "Nurofen for child",
+    "Nurofen plus",
+    "Nurofen recovery",
+    "Nurofen sinus",
+    "Nurofen solb",
+    "Orbifen",
+    "Pacifene",
+    "Paxofen",
+    "Pedea",
+    "Pediatric advil",
+    "Phensic",
+    "Phor pain",
+    "Phorpain",
+    "Phorpain max strgh",
+    "Profen",
+    "Proflex",
+    "Proflex sr",
+    "RD 13621",
+    "Relcofen",
+    "Rimafen",
+    "Rufen",
+    "Seclodin",
+    "Suspren",
+    "Tab-profen",
+    "U-18,573",
+    "U-18573"
+   ]
+  },
+  {
+   "brands": [
+    "Trelegy Ellipta"
+   ],
+   "id": "CHEMBL523299",
+   "pref_name": "UMECLIDINIUM BROMIDE",
+   "synonyms": [
+    "Anoro ellipta",
+    "Bromure d'umeclidinium",
+    "Bromuro de umeclidinio",
+    "GSK-573719A",
+    "GSK573719A",
+    "Incruse ellipta",
+    "Incruse ellipta (previously incruse)",
+    "Rolufta ellipta (previously rolufta)",
+    "Umeclidinium brom",
+    "Umeclidinium bromide",
+    "Umeclidinium bromide component of trelegy ellipta"
+   ]
+  },
+  {
+   "brands": [
+    "Neosporin"
+   ],
+   "id": "CHEMBL5314355",
+   "pref_name": "POLYMYXIN B SULFATE",
+   "synonyms": [
+    "Aerosporin",
+    "Gppe pdr ster",
+    "NSC-757278",
+    "Poly-rx",
+    "Polyfax",
+    "Polymixin b sulfate",
+    "Polymixin b sulphate",
+    "Polymycin b sulfate",
+    "Polymyxin b sulfate",
+    "Polymyxin b sulfate component of chloromyxin",
+    "Polymyxin b sulfate component of cortisporin",
+    "Polymyxin b sulfate component of dexacidin",
+    "Polymyxin b sulfate component of dexasporin",
+    "Polymyxin b sulfate component of lanabiotic",
+    "Polymyxin b sulfate component of maxitrol",
+    "Polymyxin b sulfate component of mycitracin",
+    "Polymyxin b sulfate component of neo-polycin",
+    "Polymyxin b sulfate component of neosporin",
+    "Polymyxin b sulfate component of ocumycin",
+    "Polymyxin b sulfate component of ophthocort",
+    "Polymyxin b sulfate component of oticair",
+    "Polymyxin b sulfate component of otobione",
+    "Polymyxin b sulfate component of otobiotic",
+    "Polymyxin b sulfate component of otocort",
+    "Polymyxin b sulfate component of pediotic",
+    "Polymyxin b sulfate component of poly-pred",
+    "Polymyxin b sulfate component of polysporin",
+    "Polymyxin b sulfate component of polytrim",
+    "Polymyxin b sulfate component of pyocidin",
+    "Polymyxin b sulfate component of statrol",
+    "Polymyxin b sulphate",
+    "Polymyxin b, sulfate",
+    "Polymyxin b, sulphate"
+   ]
+  },
+  {
+   "brands": [
+    "Vimovo"
+   ],
+   "id": "CHEMBL5314366",
+   "pref_name": "ESOMEPRAZOLE MAGNESIUM",
+   "synonyms": [
+    "Emozul",
+    "Esomeprazole (as magnesium trihydrate)",
+    "Esomeprazole (as magnesium)",
+    "Esomeprazole magnesium",
+    "Esomeprazole magnesium component of pn400",
+    "Esomeprazole magnesium component of vimovo",
+    "Esomeprazole magnesium hydrate",
+    "Esomeprazole magnesium trihydrate",
+    "H199/18 MAGNESIUM TRIHYDRATE",
+    "Nexium",
+    "Nexium 24hr",
+    "Nexium control",
+    "Nexium i.v.",
+    "Ventra"
+   ]
+  },
+  {
+   "brands": [
+    "Vaseretic"
+   ],
+   "id": "CHEMBL578",
+   "pref_name": "ENALAPRIL",
+   "synonyms": [
+    "C09AA02",
+    "Enalapril",
+    "Lexxel",
+    "Olinapril",
+    "Vaseretic"
+   ]
+  },
+  {
+   "brands": [
+    "Maxzide"
+   ],
+   "id": "CHEMBL585",
+   "pref_name": "TRIAMTERENE",
+   "synonyms": [
+    "Dyrenium",
+    "Dytac",
+    "NSC-639359",
+    "NSC-77625",
+    "SK&F 8542",
+    "SK&F-8542",
+    "SK-8542",
+    "Triamterene",
+    "Triamterene component of dyazide",
+    "Triamterene component of maxzide",
+    "Triamtereno"
+   ]
+  },
+  {
+   "brands": [
+    "Plenvu"
+   ],
+   "id": "CHEMBL591665",
+   "pref_name": "SODIUM ASCORBATE",
+   "synonyms": [
+    "Ascorbate de sodium",
+    "Ascorbato de sodio",
+    "Ascorbic acid sodium salt",
+    "Cevalin",
+    "E-301",
+    "E301",
+    "INS NO.301",
+    "INS-301",
+    "Sodium ascorbate",
+    "Sodium ascorbate component of moviprep",
+    "Sodium ascorbate component of plenvu"
+   ]
+  },
+  {
+   "brands": [
+    "Beyaz",
+    "Safyral"
+   ],
+   "id": "CHEMBL691",
+   "pref_name": "ETHINYL ESTRADIOL",
+   "synonyms": [
+    "17-ethinylestradiol",
+    "17alpha-ethinylestradiol",
+    "Enovid",
+    "Enovid-e",
+    "Estinyl",
+    "Ethinyl estradiol",
+    "Ethinyl estradiol component of alesse",
+    "Ethinyl estradiol component of altavera",
+    "Ethinyl estradiol component of annovera",
+    "Ethinyl estradiol component of aranelle",
+    "Ethinyl estradiol component of aviane",
+    "Ethinyl estradiol component of balcoltra",
+    "Ethinyl estradiol component of bekyree",
+    "Ethinyl estradiol component of beyaz",
+    "Ethinyl estradiol component of brevicon",
+    "Ethinyl estradiol component of cryselle",
+    "Ethinyl estradiol component of cyclessa",
+    "Ethinyl estradiol component of desogen",
+    "Ethinyl estradiol component of elifemme",
+    "Ethinyl estradiol component of enpresse",
+    "Ethinyl estradiol component of enskyce",
+    "Ethinyl estradiol component of estrostep fe",
+    "Ethinyl estradiol component of femcon fe",
+    "Ethinyl estradiol component of femhrt",
+    "Ethinyl estradiol component of femlyv",
+    "Ethinyl estradiol component of introvale",
+    "Ethinyl estradiol component of isibloom",
+    "Ethinyl estradiol component of kariva",
+    "Ethinyl estradiol component of kelnor",
+    "Ethinyl estradiol component of kurvelo",
+    "Ethinyl estradiol component of lessina",
+    "Ethinyl estradiol component of levlite",
+    "Ethinyl estradiol component of levonest",
+    "Ethinyl estradiol component of levora",
+    "Ethinyl estradiol component of lo loestrin fe",
+    "Ethinyl estradiol component of lo minastrin fe",
+    "Ethinyl estradiol component of loseasonique",
+    "Ethinyl estradiol component of lybrel",
+    "Ethinyl estradiol component of marlissa",
+    "Ethinyl estradiol component of minastrin 24 fe",
+    "Ethinyl estradiol component of mircette",
+    "Ethinyl estradiol component of nordette",
+    "Ethinyl estradiol component of norinyl",
+    "Ethinyl estradiol component of norquest fe",
+    "Ethinyl estradiol component of nuvaring",
+    "Ethinyl estradiol component of orsythia",
+    "Ethinyl estradiol component of ortho tri-cyclen",
+    "Ethinyl estradiol component of ortho-cept",
+    "Ethinyl estradiol component of ovral",
+    "Ethinyl estradiol component of pimtrea",
+    "Ethinyl estradiol component of portia",
+    "Ethinyl estradiol component of preven",
+    "Ethinyl estradiol component of previfem",
+    "Ethinyl estradiol component of quartette",
+    "Ethinyl estradiol component of quasense",
+    "Ethinyl estradiol component of safyral",
+    "Ethinyl estradiol component of seasonale",
+    "Ethinyl estradiol component of seasonique",
+    "Ethinyl estradiol component of setlakin",
+    "Ethinyl estradiol component of sprintec",
+    "Ethinyl estradiol component of taytulla",
+    "Ethinyl estradiol component of tri lo sprintec",
+    "Ethinyl estradiol component of tri-legest fe",
+    "Ethinyl estradiol component of tri-previfem",
+    "Ethinyl estradiol component of tri-sprintec",
+    "Ethinyl estradiol component of triphasil",
+    "Ethinyl estradiol component of trivora",
+    "Ethinyl estradiol component of twirla",
+    "Ethinyl estradiol component of tyblume",
+    "Ethinyl estradiol component of velivet",
+    "Ethinyl estradiol component of vienva",
+    "Ethinyl estradiol component of viorele",
+    "Ethinyl estradiol component of volnea",
+    "Ethinyl estradiol component of vyfemla",
+    "Ethinyl estradiol component of xulane",
+    "Ethinyl estradiol component of yasmin",
+    "Ethinyl estradiol component of yaz",
+    "Ethinyl estradiol component of zovia",
+    "Ethinylestradiol",
+    "Ethinylestradiolum",
+    "Ethynylestradiol",
+    "Etinestryl",
+    "Etinilestradiol",
+    "Feminone",
+    "Follicoral",
+    "Ginestrene",
+    "Lynoral",
+    "NSC-10973",
+    "Ovulen",
+    "Ovulen-21",
+    "Ovulen-28"
+   ]
+  },
+  {
+   "brands": [
+    "Kaletra"
+   ],
+   "id": "CHEMBL729",
+   "pref_name": "LOPINAVIR",
+   "synonyms": [
+    "A-157378-0",
+    "A-157378.0",
+    "ABT-378",
+    "Aluviran",
+    "Koletra",
+    "Lopinavir",
+    "Lopinavir component of kaletra",
+    "Lopinavir, (s-(2s,4s,5s))-",
+    "Lopinavir-",
+    "Lopinavirum"
+   ]
+  },
+  {
+   "brands": [
+    "Lotrel"
+   ],
+   "id": "CHEMBL838",
+   "pref_name": "BENAZEPRIL",
+   "synonyms": [
+    "Benazepril",
+    "Benazepril sandoz",
+    "Briem",
+    "C09AA07",
+    "CGS-14824A",
+    "Cibacen ws",
+    "Cibacene",
+    "Forteekor",
+    "Lotrel"
+   ]
+  },
+  {
+   "brands": [
+    "Symtuza",
+    "Biktarvy",
+    "Genvoya",
+    "Stribild",
+    "Atripla",
+    "Complera",
+    "Odefsey",
+    "Descovy",
+    "Truvada"
+   ],
+   "id": "CHEMBL885",
+   "pref_name": "EMTRICITABINE",
+   "synonyms": [
+    "(-)-FTC",
+    "(-)-emtricitabine",
+    "524-W-91",
+    "524W91",
+    "BW-524W91",
+    "Coviracil",
+    "Emtricitabina",
+    "Emtricitabine",
+    "Emtricitabine component of atripla",
+    "Emtricitabine component of biktarvy",
+    "Emtricitabine component of complera",
+    "Emtricitabine component of descovy",
+    "Emtricitabine component of eviplera",
+    "Emtricitabine component of genvoya",
+    "Emtricitabine component of odefsey",
+    "Emtricitabine component of stribild",
+    "Emtricitabine component of symtuza",
+    "Emtricitabine component of truvada",
+    "Emtricitabine, (-)-",
+    "Emtricitabinum",
+    "Emtriva",
+    "FTC-(-)"
+   ]
+  },
+  {
+   "brands": [
+    "Duexis"
+   ],
+   "id": "CHEMBL902",
+   "pref_name": "FAMOTIDINE",
+   "synonyms": [
+    "Amfamox",
+    "Fadul",
+    "Famodil",
+    "Famosan",
+    "Famotidina",
+    "Famotidine",
+    "Famotidine component of duexis",
+    "Famotidine component of pepcid complete",
+    "Famotidine preservative free",
+    "Famotidine preservative free (pharmacy bulk)",
+    "Famoxal",
+    "Fluxid",
+    "Ganor",
+    "Gaster",
+    "Gastridin",
+    "Gastropen",
+    "L 643341",
+    "Lecedil",
+    "MK-208",
+    "Motiax",
+    "Muclox",
+    "NSC-757810",
+    "Pepcid",
+    "Pepcid ac",
+    "Pepcid ac (geltab)",
+    "Pepcid preservative free",
+    "Pepcid rpd",
+    "Pepcidac",
+    "Pepcidine",
+    "Pepdine",
+    "Pepdul",
+    "YM-11170"
+   ]
+  },
+  {
+   "brands": [
+    "Gleevec"
+   ],
+   "id": "CHEMBL941",
+   "pref_name": "IMATINIB",
+   "synonyms": [
+    "CGP-57148B",
+    "CGP057148B",
+    "GLAMOX",
+    "GLEEVEC",
+    "GLEEVEC,STI-571",
+    "GLIVEC",
+    "Glamox",
+    "IMATINIB",
+    "IMATINIB (STI571)",
+    "IMATINIB MESYLATE",
+    "IMATINIB MESYLATEGLEEVECGLIVECIMATINIBSTI571CGP 571484-[(4-METHYL-1-PIPERAZINYL)METHYL]-N-[4-METHYL-3-[[4-(3-PYRIDINYL)-2-PYRIMIDINYL]AMINO]-PHENYL]BENZAMIDE",
+    "Imatinib",
+    "NSC-743414",
+    "NSC-759854",
+    "ST-1571",
+    "STI-571",
+    "STI571",
+    "STI571,GLEEVEC"
+   ]
+  },
+  {
+   "brands": [
+    "Stalevo"
+   ],
+   "id": "CHEMBL953",
+   "pref_name": "ENTACAPONE",
+   "synonyms": [
+    "Comtan",
+    "Comtess",
+    "Entacapona",
+    "Entacapone",
+    "Entacapone component of corbilta",
+    "Entacapone component of levodopa/carbidopa/ orion",
+    "Entacapone component of stalevo",
+    "Entacapone orion",
+    "Entacapone teva",
+    "OR-611"
+   ]
+  },
+  {
+   "brands": [
+    "Hyzaar"
+   ],
+   "id": "CHEMBL995",
+   "pref_name": "LOSARTAN POTASSIUM",
+   "synonyms": [
+    "Aradois",
+    "Cozaar",
+    "DU PONT-753",
+    "DUP 753",
+    "DUP-753",
+    "DUP753",
+    "E-3340",
+    "L-158086",
+    "Losacar",
+    "Losaprex",
+    "Losartan monopotassium salt",
+    "Losartan potassium",
+    "Losartan potassium component of hyzaar",
+    "Losata",
+    "MK-0954",
+    "MK0954",
+    "Nu-lotan",
+    "Presartan-50",
+    "Tancin",
+    "Zaart"
+   ]
+  }
+ ]
+}

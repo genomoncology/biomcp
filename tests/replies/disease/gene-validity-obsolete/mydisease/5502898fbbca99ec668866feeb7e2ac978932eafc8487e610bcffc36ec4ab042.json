@@ -1,0 +1,29 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/MONDO%3A9999991?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "body": {
+        "kind": "json",
+        "value": {
+          "_id": "MONDO:9999991",
+          "mondo": {
+            "mondo": "MONDO:9999991",
+            "label": "Synthetic obsolete disease",
+            "is_obsolete": true,
+            "xrefs": {
+              "omim": [
+                "999991"
+              ]
+            },
+            "replaced_by": "MONDO:0019391"
+          }
+        }
+      }
+    }
+  ]
+}

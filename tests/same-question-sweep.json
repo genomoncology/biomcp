@@ -1,0 +1,1912 @@
+{
+ "gene.get.braf": {"agree": "record", "ways": [
+  ["get", "gene", "BRAF"],
+  ["get", "gene", "braf"],
+  ["get", "gene", "HGNC:1097"],
+  ["get", "gene", "hgnc:1097"],
+  ["get", "gene", "673"],
+  ["get", "gene", "ENSG00000157764"],
+  ["get", "gene", " BRAF "],
+  {"mcp": {"name": "gene", "arguments": {"action": "get", "get": {"id": "braf"}}}}
+ ]},
+ "gene.get.erbb2": {"agree": "record", "ways": [
+  ["get", "gene", "ERBB2"],
+  ["get", "gene", "HER2"],
+  ["get", "gene", "her2"],
+  ["get", "gene", "HGNC:3430"],
+  ["get", "gene", "NEU"]
+ ]},
+ "gene.get.cd274": {"agree": "record", "ways": [
+  ["get", "gene", "CD274"],
+  ["get", "gene", "PD-L1"],
+  ["get", "gene", "PDL1"],
+  ["get", "gene", "B7-H1"],
+  ["get", "gene", "pd-l1"]
+ ]},
+ "gene.get.tp53": {"agree": "record", "ways": [
+  ["get", "gene", "TP53"],
+  ["get", "gene", "p53"],
+  ["get", "gene", "HGNC:11998"],
+  ["get", "gene", "7157"]
+ ]},
+ "gene.get.kmt2a": {"agree": "record", "ways": [
+  ["get", "gene", "KMT2A"],
+  ["get", "gene", "MLL"],
+  ["get", "gene", "HGNC:7132"]
+ ]},
+ "gene.clingen.erbb2": {"agree": "record", "ways": [
+  ["get", "gene", "ERBB2", "clingen"],
+  ["get", "gene", "HER2", "clingen"],
+  ["get", "gene", "HGNC:3430", "clingen"]
+ ]},
+ "gene.pathways.cd274": {"agree": "record", "ways": [
+  ["get", "gene", "CD274", "pathways"],
+  ["get", "gene", "PD-L1", "pathways"]
+ ]},
+ "gene.clinvar.brca1": {"agree": "record", "ways": [
+  ["get", "gene", "BRCA1", "clinvar"],
+  ["get", "gene", "brca1", "clinvar"],
+  ["get", "gene", "HGNC:1100", "clinvar"]
+ ]},
+ "gene.search.kras": {"agree": "total", "ways": [
+  ["search", "gene", "KRAS"],
+  ["search", "gene", "kras"],
+  ["search", "gene", "Kras"]
+ ]},
+ "gene.search.name": {"agree": "total", "ways": [
+  ["search", "gene", "kirsten rat sarcoma"],
+  ["search", "gene", "Kirsten Rat Sarcoma"],
+  ["search", "gene", "kirsten  rat sarcoma"]
+ ]},
+ "gene.search.her2": {"agree": "total", "ways": [
+  ["search", "gene", "HER2"],
+  ["search", "gene", "her2"]
+ ]},
+ "gene.search.band": {"agree": "total", "ways": [
+  ["search", "gene", "--band", "9p21.3", "--limit", "5"],
+  ["search", "gene", "--band", "9P21.3", "--limit", "5"]
+ ]},
+ "variant.get.braf": {"agree": "record", "ways": [
+  ["get", "variant", "BRAF V600E"],
+  ["get", "variant", "braf v600e"],
+  ["get", "variant", "BRAF p.V600E"],
+  ["get", "variant", "BRAF p.Val600Glu"],
+  ["get", "variant", "rs113488022"],
+  ["get", "variant", "RS113488022"],
+  ["get", "variant", "NM_004333.6:c.1799T>A"],
+  ["get", "variant", "chr7:g.140453136A>T", "--build", "GRCh37"],
+  ["get", "variant", "NC_000007.14:g.140753336A>T"],
+  {"mcp": {"name": "variant", "arguments": {"action": "get", "get": {"id": "BRAF V600E"}}}},
+  ["get", "variant", "braf V600E"]
+ ]},
+ "variant.get.egfr": {"agree": "record", "ways": [
+  ["get", "variant", "EGFR L858R"],
+  ["get", "variant", "EGFR p.L858R"],
+  ["get", "variant", "EGFR p.Leu858Arg"],
+  ["get", "variant", "rs121434568"],
+  ["get", "variant", "egfr l858r"]
+ ]},
+ "variant.get.kras": {"agree": "record", "ways": [
+  ["get", "variant", "KRAS G12C"],
+  ["get", "variant", "KRAS p.G12C"],
+  ["get", "variant", "rs121913530"],
+  ["get", "variant", "KRAS Gly12Cys"]
+ ]},
+ "variant.get.her2": {"agree": "record", "ways": [
+  ["get", "variant", "ERBB2 S310F"],
+  ["get", "variant", "HER2 S310F"]
+ ]},
+ "variant.search.braf": {"agree": "total", "ways": [
+  ["search", "variant", "--gene", "BRAF", "--protein", "V600E"],
+  ["search", "variant", "--query", "BRAF V600E"],
+  ["search", "variant", "--gene", "braf", "--protein", "V600E"],
+  ["search", "variant", "--gene", "BRAF", "--protein", "p.V600E"],
+  ["search", "variant", "--gene", "BRAF", "--protein", "Val600Glu"],
+  ["search", "variant", "--gene", "BRAF", "--protein", "v600e"]
+ ]},
+ "variant.search.her2": {"agree": "total", "ways": [
+  ["search", "variant", "--gene", "ERBB2", "--protein", "S310F"],
+  ["search", "variant", "--gene", "HER2", "--protein", "S310F"]
+ ]},
+ "variant.clinvar.braf": {"agree": "total", "ways": [
+  ["get", "variant", "rs113488022", "clinvar"],
+  ["get", "variant", "BRAF V600E", "clinvar"]
+ ]},
+ "variant.population": {"agree": "record", "refused": {"1": "this command takes one allele ID, not a gene and protein change"}, "ways": [
+  ["variant", "population", "rs113488022"],
+  ["variant", "population", "BRAF V600E"],
+  ["get", "variant", "rs113488022", "population"]
+ ]},
+ "variant.search.clinvar.gene": {"agree": "total", "ways": [
+  ["search", "variant", "--gene", "BRCA1", "--source", "clinvar", "--limit", "3"],
+  ["search", "variant", "--gene", "brca1", "--source", "clinvar", "--limit", "3"]
+ ]},
+ "disease.get.melanoma": {"agree": "record", "refused": {"2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease", "5": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0005105"],
+  ["get", "disease", "mondo:0005105"],
+  ["get", "disease", "melanoma"],
+  ["get", "disease", "Melanoma"],
+  ["get", "disease", "MONDO_0005105"],
+  {"mcp": {"name": "disease", "arguments": {"action": "get", "get": {"id": "melanoma"}}}}
+ ]},
+ "disease.get.nsclc": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0005233"],
+  ["get", "disease", "non-small cell lung carcinoma"],
+  ["get", "disease", "NSCLC"],
+  ["get", "disease", "non-small cell lung cancer"]
+ ]},
+ "disease.get.cml": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0011996"],
+  ["get", "disease", "chronic myelogenous leukemia"],
+  ["get", "disease", "CML"],
+  ["get", "disease", "chronic myeloid leukemia"]
+ ]},
+ "disease.get.cf": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0009061"],
+  ["get", "disease", "cystic fibrosis"],
+  ["get", "disease", "DOID:1485"],
+  ["get", "disease", "Orphanet:586"],
+  ["get", "disease", "OMIM:219700"],
+  ["get", "disease", "ORPHA:586"],
+  ["get", "disease", "Orphanet_586"],
+  ["get", "disease", "doid:1485"]
+ ]},
+ "disease.genes": {"agree": "total", "refused": {"1": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0007254", "genes", "--source", "monarch"],
+  ["get", "disease", "breast cancer", "genes", "--source", "monarch"]
+ ]},
+ "disease.search.breast": {"agree": "total", "ways": [
+  ["search", "disease", "breast cancer", "--limit", "5"],
+  ["search", "disease", "Breast Cancer", "--limit", "5"],
+  ["search", "disease", "breast  cancer", "--limit", "5"]
+ ]},
+ "disease.prevalence.cf": {"agree": "total", "refused": {"1": "prevalence for a MONDO ID needs --source orphadata", "2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "ORPHA:586", "prevalence"],
+  ["get", "disease", "MONDO:0009061", "prevalence"],
+  ["get", "disease", "cystic fibrosis", "prevalence"]
+ ]},
+ "disease.validity": {"agree": "total", "ways": [
+  ["get", "disease", "MONDO:0009061", "gene-validity"],
+  ["get", "disease", "cystic fibrosis", "gene-validity"]
+ ]},
+ "drug.get.pembro": {"agree": "record", "ways": [
+  ["get", "drug", "pembrolizumab"],
+  ["get", "drug", "Keytruda"],
+  ["get", "drug", "KEYTRUDA"],
+  ["get", "drug", "CHEMBL3137343"],
+  ["get", "drug", "MK-3475"],
+  {"mcp": {"name": "drug", "arguments": {"action": "get", "get": {"id": "Keytruda"}}}}
+ ]},
+ "drug.get.imatinib": {"agree": "record", "ways": [
+  ["get", "drug", "imatinib"],
+  ["get", "drug", "Gleevec"],
+  ["get", "drug", "CHEMBL941"],
+  ["get", "drug", "IMATINIB"],
+  ["get", "drug", "KTUFNOKKBVMGRW-UHFFFAOYSA-N"]
+ ]},
+ "drug.label.search.imatinib": {"agree": "total", "ways": [
+  ["search", "drug", "imatinib", "--source", "openfda-label", "--limit", "5"],
+  ["search", "drug", "Gleevec", "--source", "openfda-label", "--limit", "5"],
+  ["search", "drug", "IMATINIB", "--source", "openfda-label", "--limit", "5"]
+ ]},
+ "drug.drugsfda.search": {"agree": "total", "ways": [
+  ["search", "drug", "Gleevec", "--source", "drugsfda", "--limit", "5"],
+  ["search", "drug", "imatinib", "--source", "drugsfda", "--limit", "5"],
+  ["search", "drug", "gleevec", "--source", "drugsfda", "--limit", "5"]
+ ]},
+ "drug.drugsfda.get": {"agree": "record", "ways": [
+  ["get", "drug", "NDA021588", "--source", "drugsfda"],
+  ["get", "drug", "nda021588", "--source", "drugsfda"],
+  ["get", "drug", "NDA 021588", "--source", "drugsfda"]
+ ]},
+ "drug.label.boxed.pembro": {"agree": "record", "ways": [
+  ["get", "drug", "Keytruda", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "pembrolizumab", "label", "--label-section", "boxed_warning"]
+ ]},
+ "drug.label.boxed.tofa": {"agree": "record", "ways": [
+  ["get", "drug", "Xeljanz", "label", "--label-section", "boxed_warning", "--find", "MACE"],
+  ["get", "drug", "Xeljanz", "label", "--label-section", "boxed_warning", "--find", "major adverse cardiovascular events"],
+  ["get", "drug", "tofacitinib", "label", "--label-section", "boxed_warning", "--find", "MACE"]
+ ]},
+ "drug.label.history.tofa": {"agree": "record", "ways": [
+  ["get", "drug", "Xeljanz", "label-history", "--find", "MACE", "--label-section", "boxed_warning", "--source", "drugsfda"],
+  ["get", "drug", "Xeljanz", "label-history", "--find", "major adverse cardiovascular events", "--label-section", "boxed_warning", "--source", "drugsfda"],
+  ["get", "drug", "tofacitinib", "label-history", "--find", "MACE", "--label-section", "boxed_warning", "--source", "drugsfda"]
+ ]},
+ "drug.indications.imatinib": {"agree": "total", "ways": [
+  ["get", "drug", "CHEMBL941", "indications", "--source", "chembl", "--section-limit", "3"],
+  ["get", "drug", "imatinib", "indications", "--source", "chembl", "--section-limit", "3"],
+  ["get", "drug", "Gleevec", "indications", "--source", "chembl", "--section-limit", "3"]
+ ]},
+ "drug.ema": {"agree": "total", "ways": [
+  ["search", "drug", "Keytruda", "--source", "ema"],
+  ["search", "drug", "pembrolizumab", "--source", "ema"]
+ ]},
+ "drug.recall": {"agree": "total", "ways": [
+  ["search", "drug", "metformin", "--source", "fda-drug-recall", "--limit", "3"],
+  ["search", "drug", "Glucophage", "--source", "fda-drug-recall", "--limit", "3"]
+ ]},
+ "drug.civic": {"agree": "record", "ways": [
+  ["get", "drug", "vemurafenib", "--source", "civic"],
+  ["get", "drug", "Zelboraf", "--source", "civic"],
+  ["get", "drug", "vemurafenib", "civic", "--source", "civic"]
+ ]},
+ "drug.opentargets": {"agree": "record", "ways": [
+  ["get", "drug", "imatinib", "--source", "opentargets"],
+  ["get", "drug", "CHEMBL941", "--source", "opentargets"],
+  ["get", "drug", "Gleevec", "--source", "opentargets"]
+ ]},
+ "drug.mesh.trastuzumab": {"agree": "record", "ways": [
+  ["get", "drug", "trastuzumab"],
+  ["get", "drug", "Herceptin"]
+ ]},
+ "trial.get": {"agree": "record", "ways": [
+  ["get", "trial", "NCT04303780"],
+  ["get", "trial", "nct04303780"],
+  ["get", "trial", " NCT04303780 "],
+  {"mcp": {"name": "trial", "arguments": {"action": "get", "get": {"id": "nct04303780"}}}}
+ ]},
+ "trial.idsearch": {"agree": "total", "ways": [
+  ["search", "trial", "--id", "NCT04303780"],
+  ["search", "trial", "--id", "nct04303780"]
+ ]},
+ "trial.cond.melanoma": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "melanoma", "--count-only"],
+  ["search", "trial", "--condition", "Melanoma", "--count-only"],
+  ["search", "trial", "--condition", "MELANOMA", "--count-only"]
+ ]},
+ "trial.intervention": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "pembrolizumab", "--count-only"],
+  ["search", "trial", "--intervention", "Keytruda", "--count-only"],
+  ["search", "trial", "--intervention", "MK-3475", "--count-only"]
+ ]},
+ "trial.gene": {"agree": "total", "ways": [
+  ["search", "trial", "--gene", "ERBB2", "--count-only"],
+  ["search", "trial", "--gene", "HER2", "--count-only"],
+  ["search", "trial", "--gene", "HGNC:3430", "--count-only"]
+ ]},
+ "trial.variant": {"agree": "total", "ways": [
+  ["search", "trial", "--gene", "BRAF", "--variant", "V600E", "--count-only"],
+  ["search", "trial", "--gene", "BRAF", "--variant", "p.V600E", "--count-only"]
+ ]},
+ "trial.country": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "melanoma", "--country", "United States", "--count-only"],
+  ["search", "trial", "--condition", "melanoma", "--country", "united states", "--count-only"]
+ ]},
+ "trial.status": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "melanoma", "--status", "recruiting", "--count-only"],
+  ["search", "trial", "--condition", "melanoma", "--status", "RECRUITING", "--count-only"]
+ ]},
+ "article.get.vemurafenib": {"agree": "record", "ways": [
+  ["get", "article", "21639808"],
+  ["get", "article", "PMID:21639808"],
+  ["get", "article", "pmid:21639808"],
+  ["get", "article", "PMC3549296"],
+  ["get", "article", "pmc3549296"],
+  ["get", "article", "10.1056/NEJMoa1103782"],
+  ["get", "article", "10.1056/nejmoa1103782"],
+  ["get", "article", "https://doi.org/10.1056/NEJMoa1103782"],
+  ["get", "article", "doi:10.1056/NEJMoa1103782"],
+  {"mcp": {"name": "article", "arguments": {"action": "get", "get": {"id": "PMC3549296"}}}}
+ ]},
+ "article.search.akt1": {"agree": "total", "ways": [
+  ["search", "article", "AKT1 E17K", "--limit", "5"],
+  ["search", "article", "akt1 e17k", "--limit", "5"],
+  ["search", "article", "AKT1  E17K", "--limit", "5"]
+ ]},
+ "article.search.drug": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "pembrolizumab", "--disease", "melanoma", "--limit", "5"],
+  ["search", "article", "--drug", "Keytruda", "--disease", "melanoma", "--limit", "5"]
+ ]},
+ "article.search.gene": {"agree": "total", "ways": [
+  ["search", "article", "--gene", "ERBB2", "--disease", "breast cancer", "--limit", "5"],
+  ["search", "article", "--gene", "HER2", "--disease", "breast cancer", "--limit", "5"]
+ ]},
+ "article.text": {"agree": "record", "ways": [
+  ["article", "text", "PMC3549296"],
+  ["article", "text", "21639808"]
+ ]},
+ "article.citations": {"agree": "total", "ways": [
+  ["article", "citations", "21639808", "--limit", "3"],
+  ["article", "citations", "PMID:21639808", "--limit", "3"]
+ ]},
+ "protein.get.egfr": {"agree": "record", "ways": [
+  ["get", "protein", "P00533"],
+  ["get", "protein", "EGFR"],
+  ["get", "protein", "egfr"],
+  ["get", "protein", "p00533"],
+  ["get", "protein", "HER1"],
+  {"mcp": {"name": "protein", "arguments": {"action": "get", "get": {"id": "egfr"}}}}
+ ]},
+ "protein.get.erbb2": {"agree": "record", "ways": [
+  ["get", "protein", "P04626"],
+  ["get", "protein", "ERBB2"],
+  ["get", "protein", "HER2"]
+ ]},
+ "protein.search": {"agree": "total", "ways": [
+  ["search", "protein", "--gene", "EGFR"],
+  ["search", "protein", "--gene", "egfr"]
+ ]},
+ "protein.features": {"agree": "total", "refused": {"1": "protein features and domains take a UniProt accession, not a gene symbol"}, "ways": [
+  ["protein", "features", "P15056", "--limit", "3"],
+  ["protein", "features", "BRAF", "--limit", "3"]
+ ]},
+ "protein.domains": {"agree": "total", "refused": {"1": "protein features and domains take a UniProt accession, not a gene symbol"}, "ways": [
+  ["protein", "domains", "P00533", "--limit", "3"],
+  ["protein", "domains", "EGFR", "--limit", "3"]
+ ]},
+ "pathway.get": {"agree": "record", "ways": [
+  ["get", "pathway", "R-HSA-5673001"],
+  ["get", "pathway", "r-hsa-5673001"],
+  {"mcp": {"name": "pathway", "arguments": {"action": "get", "get": {"id": "R-HSA-5673001"}}}}
+ ]},
+ "pathway.search.text": {"agree": "total", "ways": [
+  ["search", "pathway", "Signaling by EGFR"],
+  ["search", "pathway", "signaling by egfr"],
+  ["search", "pathway", "SIGNALING BY EGFR"]
+ ]},
+ "pathway.search.gene": {"agree": "total", "ways": [
+  ["search", "pathway", "--gene", "EGFR"],
+  ["search", "pathway", "--gene", "P00533"],
+  ["search", "pathway", "--gene", "egfr"],
+  ["search", "pathway", "--gene", "HGNC:3236"]
+ ]},
+ "pathway.wp": {"agree": "record", "ways": [
+  ["get", "pathway", "WP4806"],
+  ["get", "pathway", "wp4806"]
+ ]},
+ "phenotype.get": {"agree": "record", "ways": [
+  ["get", "phenotype", "HP:0001250"],
+  ["get", "phenotype", "hp:0001250"],
+  ["get", "phenotype", "HP_0001250"],
+  {"mcp": {"name": "phenotype", "arguments": {"action": "get", "get": {"id": "HP:0001250"}}}}
+ ]},
+ "phenotype.search": {"agree": "total", "ways": [
+  ["search", "phenotype", "seizure"],
+  ["search", "phenotype", "Seizure"],
+  ["search", "phenotype", "SEIZURE"]
+ ]},
+ "phenotype.rank.order": {"agree": "record", "ways": [
+  ["search", "phenotype", "HP:0001250,HP:0001263"],
+  ["search", "phenotype", "HP:0001263,HP:0001250"],
+  ["search", "phenotype", "HP:0001250, HP:0001263"]
+ ]},
+ "phenotype.disease.hpo": {"agree": "total", "ways": [
+  ["search", "disease", "--source", "hpo", "--phenotype", "HP:0001250", "--phenotype", "HP:0001263", "--limit", "5"],
+  ["search", "disease", "--source", "hpo", "--phenotype", "HP:0001263", "--phenotype", "HP:0001250", "--limit", "5"]
+ ]},
+ "ae.faers.pembro": {"agree": "total", "ways": [
+  ["search", "adverse-event", "pembrolizumab", "--limit", "3"],
+  ["search", "adverse-event", "Keytruda", "--limit", "3"],
+  ["search", "adverse-event", "PEMBROLIZUMAB", "--limit", "3"],
+  ["search", "adverse-event", "--drug", "pembrolizumab", "--limit", "3"]
+ ]},
+ "ae.faers.agg": {"agree": "total", "ways": [
+  ["search", "adverse-event", "imatinib", "--aggregate", "reactions", "--limit", "5"],
+  ["search", "adverse-event", "Gleevec", "--aggregate", "reactions", "--limit", "5"]
+ ]},
+ "ae.faers.exact": {"agree": "total", "ways": [
+  ["search", "adverse-event", "imatinib", "--exact-term", "--limit", "3"],
+  ["search", "adverse-event", "Imatinib", "--exact-term", "--limit", "3"]
+ ]},
+ "ae.vaers": {"agree": "total", "refused": {"3": "VAERS takes COVID19, MMR or one influenza code"}, "ways": [
+  ["search", "adverse-event", "COVID19", "--source", "vaers"],
+  ["search", "adverse-event", "COVID-19 vaccine", "--source", "vaers"],
+  ["search", "adverse-event", "covid19", "--source", "vaers"],
+  ["search", "adverse-event", "COVID-19", "--source", "vaers"]
+ ]},
+ "ae.maude": {"agree": "total", "ways": [
+  ["search", "adverse-event", "insulin pump", "--source", "maude", "--limit", "3"],
+  ["search", "adverse-event", "Insulin Pump", "--source", "maude", "--limit", "3"]
+ ]},
+ "diag.pma": {"agree": "record", "refused": {"2": "a PMA or 510(k) number needs --source"}, "ways": [
+  ["get", "diagnostic", "P200010", "--source", "fda-pma"],
+  ["get", "diagnostic", "p200010", "--source", "fda-pma"],
+  ["get", "diagnostic", "P200010"]
+ ]},
+ "diag.cdx.biomarker": {"agree": "total", "ways": [
+  ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "EGFR", "--limit", "5"],
+  ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "egfr", "--limit", "5"]
+ ]},
+ "diag.gtr.gene": {"agree": "total", "sync": ["gtr"], "ways": [
+  ["search", "diagnostic", "--source", "gtr", "--gene", "BRCA1", "--limit", "3"],
+  ["search", "diagnostic", "--source", "gtr", "--gene-id", "672", "--limit", "3"],
+  ["search", "diagnostic", "--source", "gtr", "--gene", "brca1", "--limit", "3"]
+ ]},
+ "diag.510k": {"agree": "record", "refused": {"2": "a PMA or 510(k) number needs --source"}, "ways": [
+  ["get", "diagnostic", "K201090", "--source", "fda-510k"],
+  ["get", "diagnostic", "k201090", "--source", "fda-510k"],
+  ["get", "diagnostic", "K201090"]
+ ]},
+ "cell.get": {"agree": "record", "refused": {"2": "a Cellosaurus ID takes the CVCL_ form only"}, "ways": [
+  ["get", "cell-line", "CVCL_0004"],
+  ["get", "cell-line", "cvcl_0004"],
+  ["get", "cell-line", "CVCL:0004"],
+  {"mcp": {"name": "cell_line", "arguments": {"action": "get", "get": {"id": "CVCL_0004"}}}}
+ ]},
+ "cell.search.mutation": {"agree": "total", "ways": [
+  ["search", "cell-line", "--gene", "KRAS", "--protein", "G12D", "--limit", "5"],
+  ["search", "cell-line", "--gene", "KRAS", "--mutation", "p.Gly12Asp", "--limit", "5"],
+  ["search", "cell-line", "--gene", "KRAS", "--protein", "p.G12D", "--limit", "5"]
+ ]},
+ "cell.search.species": {"agree": "total", "ways": [
+  ["search", "cell-line", "HeLa", "--species", "9606", "--limit", "3"],
+  ["search", "cell-line", "HeLa", "--species", "Homo sapiens", "--limit", "3"]
+ ]},
+ "study.get": {"agree": "record", "ways": [
+  ["get", "study", "skcm_tcga_pan_can_atlas_2018"],
+  ["get", "study", "SKCM_TCGA_PAN_CAN_ATLAS_2018"],
+  {"mcp": {"name": "study", "arguments": {"action": "get", "get": {"id": "skcm_tcga_pan_can_atlas_2018"}}}}
+ ]},
+ "study.mutations": {"agree": "total", "ways": [
+  ["get", "study", "skcm_tcga_pan_can_atlas_2018", "mutations", "--gene", "BRAF", "--section-limit", "2"],
+  ["get", "study", "skcm_tcga_pan_can_atlas_2018", "mutations", "--gene", "673", "--section-limit", "2"],
+  ["get", "study", "skcm_tcga_pan_can_atlas_2018", "mutations", "--gene", "braf", "--section-limit", "2"]
+ ]},
+ "study.search": {"agree": "total", "ways": [
+  ["search", "study", "melanoma", "--limit", "5"],
+  ["search", "study", "Melanoma", "--limit", "5"]
+ ]},
+ "gwas.variant": {"agree": "total", "ways": [
+  ["search", "gwas", "--variant", "rs2981582", "--limit", "3"],
+  ["search", "gwas", "--variant", "RS2981582", "--limit", "3"]
+ ]},
+ "pgx.gene": {"agree": "total", "ways": [
+  ["search", "pgx", "--gene", "DPYD", "--source", "cpic"],
+  ["search", "pgx", "--gene", "dpyd", "--source", "cpic"]
+ ]},
+ "pgx.drug": {"agree": "total", "ways": [
+  ["search", "pgx", "--drug", "fluorouracil", "--source", "cpic"],
+  ["search", "pgx", "--drug", "5-FU", "--source", "cpic"],
+  ["search", "pgx", "--drug", "Adrucil", "--source", "cpic"]
+ ]},
+ "research.search": {"agree": "total", "ways": [
+  {"mcp": {"name": "search", "arguments": {"query": "BRAF V600E"}}},
+  {"mcp": {"name": "search", "arguments": {"query": "braf v600e"}}}
+ ]},
+ "research.fetch": {"agree": "record", "ways": [
+  {"mcp": {"name": "fetch", "arguments": {"id": "gene BRAF"}}},
+  {"mcp": {"name": "fetch", "arguments": {"id": "gene braf"}}}
+ ]},
+ "probe.label.widen": {"agree": "total", "ways": [
+  ["search", "drug", "imatinib", "--source", "openfda-label", "--limit", "30"],
+  ["search", "drug", "Gleevec", "--source", "openfda-label", "--limit", "30"]
+ ]},
+ "probe.recall.widen": {"agree": "total", "ways": [
+  ["search", "drug", "metformin", "--source", "fda-drug-recall", "--limit", "3"],
+  ["search", "drug", "Glucophage", "--source", "fda-drug-recall", "--limit", "3"],
+  ["search", "drug", "metformin hydrochloride", "--source", "fda-drug-recall", "--limit", "3"]
+ ]},
+ "probe.disease.space": {"agree": "total", "ways": [
+  ["search", "disease", "breast  cancer", "--limit", "5"],
+  ["search", "disease", "breast cancer", "--limit", "5"],
+  ["search", "disease", " breast cancer ", "--limit", "5"]
+ ]},
+ "drug.civic.section": {"agree": "record", "ways": [
+  ["get", "drug", "vemurafenib", "civic", "--source", "civic", "--section-limit", "2"],
+  ["get", "drug", "Zelboraf", "civic", "--source", "civic", "--section-limit", "2"]
+ ]},
+ "drug.xrefs.pembro": {"agree": "total", "ways": [
+  ["get", "drug", "Keytruda", "xrefs", "--section-limit", "3"],
+  ["get", "drug", "pembrolizumab", "xrefs", "--section-limit", "3"]
+ ]},
+ "drug.drugsfda.trastuzumab": {"agree": "record", "ways": [
+  ["get", "drug", "Herceptin", "--source", "drugsfda"],
+  ["get", "drug", "trastuzumab", "--source", "drugsfda"]
+ ]},
+ "ae.faers.trastuzumab": {"agree": "total", "ways": [
+  ["search", "adverse-event", "Herceptin", "--limit", "3"],
+  ["search", "adverse-event", "trastuzumab", "--limit", "3"]
+ ]},
+ "trial.intervention.trastuzumab": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "Herceptin", "--count-only"],
+  ["search", "trial", "--intervention", "trastuzumab", "--count-only"]
+ ]},
+ "variant.civic.case": {"agree": "record", "ways": [
+  ["get", "variant", "BRAF V600E", "civic", "--section-limit", "1"],
+  ["get", "variant", "braf V600E", "civic", "--section-limit", "1"]
+ ]},
+ "drug.get.dilevalol": {"agree": "record", "ways": [
+  ["get", "drug", "dilevalol"],
+  ["get", "drug", "DILEVALOL"]
+ ]},
+ "gene.get.pdcd1": {"agree": "record", "ways": [
+  ["get", "gene", "PD-1"],
+  ["get", "gene", "PD1"],
+  ["get", "gene", "PDCD1"],
+  ["get", "gene", "CD279"],
+  ["get", "gene", "pdcd1"],
+  {"mcp": {"name": "gene", "arguments": {"action": "get", "get": {"id": "PD-1"}}}}
+ ]},
+ "gene.get.nkx2-1": {"agree": "record", "ways": [
+  ["get", "gene", "TTF-1"],
+  ["get", "gene", "NKX2-1"]
+ ]},
+ "gene.get.nfe2l2": {"agree": "record", "ways": [
+  ["get", "gene", "NRF2"],
+  ["get", "gene", "NFE2L2"]
+ ]},
+ "gene.get.myc": {"agree": "record", "ways": [
+  ["get", "gene", "c-Myc"],
+  ["get", "gene", "C-MYC"],
+  ["get", "gene", "MYC"],
+  ["get", "gene", "cMYC"],
+  ["get", "gene", "c-myc"]
+ ]},
+ "gene.get.tp53-ids": {"agree": "record", "ways": [
+  ["get", "gene", "ENSG00000141510"],
+  ["get", "gene", "ENSG00000141510.18"],
+  ["get", "gene", "TP53"],
+  ["get", "gene", "ensg00000141510"],
+  ["get", "gene", "NCBIGene:7157"],
+  ["get", "gene", "ENTREZ:7157"],
+  ["get", "gene", "7157"]
+ ]},
+ "gene.get.gba1": {"agree": "record", "ways": [
+  ["get", "gene", "GBA"],
+  ["get", "gene", "GBA1"]
+ ]},
+ "gene.clinvar.gba1": {"agree": "record", "ways": [
+  ["get", "gene", "GBA", "clinvar"],
+  ["get", "gene", "GBA1", "clinvar"]
+ ]},
+ "gene.get.erbb3": {"agree": "record", "ways": [
+  ["get", "gene", "HER3"],
+  ["get", "gene", "ERBB3"]
+ ]},
+ "gene.get.erbb4": {"agree": "record", "ways": [
+  ["get", "gene", "HER4"],
+  ["get", "gene", "ERBB4"]
+ ]},
+ "gene.get.ms4a1": {"agree": "record", "ways": [
+  ["get", "gene", "CD20"],
+  ["get", "gene", "MS4A1"]
+ ]},
+ "gene.get.kmt2d": {"agree": "record", "ways": [
+  ["get", "gene", "MLL2"],
+  ["get", "gene", "KMT2D"],
+  {"mcp": {"name": "gene", "arguments": {"action": "get", "get": {"id": "MLL2"}}}}
+ ]},
+ "gene.get.tafazzin": {"agree": "record", "ways": [
+  ["get", "gene", "TAZ"],
+  ["get", "gene", "TAFAZZIN"],
+  {"mcp": {"name": "gene", "arguments": {"action": "get", "get": {"id": "TAZ"}}}}
+ ]},
+ "gene.get.cdkn2a": {"agree": "record", "ways": [
+  ["get", "gene", "p16"],
+  ["get", "gene", "P16"],
+  ["get", "gene", "CDKN2A"],
+  ["get", "gene", "p16INK4a"],
+  ["get", "gene", "INK4A"],
+  ["get", "gene", "p14ARF"],
+  ["get", "gene", "ARF"]
+ ]},
+ "gene.get.mst1": {"agree": "record", "ways": [
+  ["get", "gene", "MST1"],
+  ["get", "gene", "MST-1"]
+ ]},
+ "protein.get.pdcd1": {"agree": "record", "ways": [
+  ["get", "protein", "PD-1"],
+  ["get", "protein", "PDCD1"],
+  ["get", "protein", "Q15116"],
+  ["get", "protein", "PDCD1_HUMAN"],
+  ["get", "protein", "q15116"]
+ ]},
+ "protein.get.p2ry12": {"agree": "record", "ways": [
+  ["get", "protein", "P2RY12"],
+  ["get", "protein", "p2ry12"],
+  ["get", "protein", "Q9H244"],
+  {"mcp": {"name": "protein", "arguments": {"action": "get", "get": {"id": "P2RY12"}}}}
+ ]},
+ "protein.get.egfr-entry": {"agree": "record", "ways": [
+  ["get", "protein", "P00533"],
+  ["get", "protein", "EGFR_HUMAN"]
+ ]},
+ "protein.features.p2ry12": {"agree": "total", "ways": [
+  ["protein", "features", "P2RY12", "--limit", "2"],
+  ["protein", "features", "Q9H244", "--limit", "2"]
+ ]},
+ "protein.features.cdkn2a": {"agree": "total", "refused": {"0": "protein features and domains take a UniProt accession, not a gene symbol"}, "ways": [
+  ["protein", "features", "CDKN2A", "--limit", "3"],
+  ["protein", "features", "P42771", "--limit", "3"]
+ ]},
+ "variant.get.egfr-t790m": {"agree": "record", "refused": {"8": "a genomic HGVS without a reference sequence needs --build", "14": "a ClinGen allele ID keeps its leading zeros"}, "ways": [
+  ["get", "variant", "EGFR T790M"],
+  ["get", "variant", "EGFR p.T790M"],
+  ["get", "variant", "EGFR p.Thr790Met"],
+  ["get", "variant", "rs121434569"],
+  ["get", "variant", "NM_005228.5:c.2369C>T"],
+  ["get", "variant", "NM_005228.4:c.2369C>T"],
+  ["get", "variant", "NM_005228.3:c.2369C>T"],
+  ["get", "variant", "chr7:g.55249071C>T", "--build", "GRCh37"],
+  ["get", "variant", "chr7:g.55181378C>T"],
+  ["get", "variant", "NC_000007.14:g.55181378C>T"],
+  ["get", "variant", "NC_000007.13:g.55249071C>T", "--build", "GRCh37"],
+  ["get", "variant", "7-55181378-C-T"],
+  ["get", "variant", "clinvar:16613"],
+  ["get", "variant", "VCV000016613"],
+  ["get", "variant", "CA90928"],
+  ["get", "variant", "egfr t790m"],
+  ["get", "variant", "Egfr T790M"],
+  {"mcp": {"name": "variant", "arguments": {"action": "get", "get": {"id": "EGFR T790M"}}}}
+ ]},
+ "variant.get.cftr-f508del": {"agree": "record", "ways": [
+  ["get", "variant", "CFTR F508del"],
+  ["get", "variant", "CFTR p.Phe508del"],
+  ["get", "variant", "CFTR p.F508del"],
+  ["get", "variant", "CFTR deltaF508"],
+  ["get", "variant", "rs113993960"],
+  ["get", "variant", "rs199826652"],
+  ["get", "variant", "NM_000492.4:c.1521_1523del"],
+  ["get", "variant", "NM_000492.4:c.1521_1523delCTT"],
+  ["get", "variant", "NM_000492.3:c.1521_1523delCTT"],
+  ["get", "variant", "clinvar:7105"],
+  ["get", "variant", "VCV000007105"],
+  {"mcp": {"name": "variant", "arguments": {"action": "get", "get": {"id": "CFTR F508del"}}}}
+ ]},
+ "variant.get.jak2-v617f": {"agree": "record", "ways": [
+  ["get", "variant", "JAK2 V617F"],
+  ["get", "variant", "rs77375493"],
+  ["get", "variant", "JAK2 p.Val617Phe"],
+  ["get", "variant", "NM_004972.4:c.1849G>T"],
+  ["get", "variant", "jak2 v617f"]
+ ]},
+ "variant.get.tp53-r213": {"agree": "record", "ways": [
+  ["get", "variant", "TP53 R213*"],
+  ["get", "variant", "TP53 R213X"],
+  ["get", "variant", "TP53 p.Arg213Ter"],
+  ["get", "variant", "TP53 p.Arg213*"],
+  ["get", "variant", "TP53 R213Ter"],
+  ["get", "variant", "rs397516436"]
+ ]},
+ "variant.search.tp53-r213": {"agree": "total", "refused": {"1": "--protein refuses X for a stop"}, "ways": [
+  ["search", "variant", "--gene", "TP53", "--protein", "R213*"],
+  ["search", "variant", "--gene", "TP53", "--protein", "R213X"],
+  ["search", "variant", "--gene", "TP53", "--protein", "p.Arg213Ter"],
+  ["search", "variant", "--gene", "TP53", "--protein", "R213Ter"]
+ ]},
+ "variant.get.brca1-185delag": {"agree": "record", "ways": [
+  ["get", "variant", "BRCA1 p.Glu23ValfsTer17"],
+  ["get", "variant", "NM_007294.4:c.68_69del"],
+  ["get", "variant", "rs80357914"],
+  ["get", "variant", "BRCA1 185delAG"],
+  ["get", "variant", "NM_007294.4:c.68_69delAG"]
+ ]},
+ "variant.get.brca1-e23fs": {"agree": "record", "ways": [
+  ["get", "variant", "BRCA1 E23fs"],
+  ["get", "variant", "BRCA1 p.E23fs"],
+  ["get", "variant", "BRCA1 p.Glu23fs"]
+ ]},
+ "variant.get.dpyd-2a": {"agree": "record", "ways": [
+  ["get", "variant", "NM_000110.4:c.1905+1G>A"],
+  ["get", "variant", "rs3918290"],
+  ["get", "variant", "DPYD*2A"],
+  ["get", "variant", "DPYD c.1905+1G>A"]
+ ]},
+ "variant.get.gba1-n370s": {"agree": "record", "ways": [
+  ["get", "variant", "GBA1 N370S"],
+  ["get", "variant", "GBA N370S"],
+  ["get", "variant", "rs76763715"]
+ ]},
+ "variant.get.mthfr-c677t": {"agree": "record", "ways": [
+  ["get", "variant", "MTHFR C677T"],
+  ["get", "variant", "rs1801133"],
+  ["get", "variant", "rs4134713"],
+  ["get", "variant", "MTHFR A222V"],
+  ["get", "variant", "MTHFR p.Ala222Val"],
+  ["get", "variant", "NM_005957.5:c.665C>T"],
+  ["get", "variant", "MTHFR 677C>T"]
+ ]},
+ "variant.get.f5-leiden": {"agree": "record", "refused": {"5": "get variant refuses this name form; it takes a variant ID, RCV/SCV, or gene and protein"}, "ways": [
+  ["get", "variant", "F5 R506Q"],
+  ["get", "variant", "F5 p.Arg534Gln"],
+  ["get", "variant", "rs6025"],
+  ["get", "variant", "rs1801711"],
+  ["get", "variant", "F5 R534Q"],
+  ["get", "variant", "factor V Leiden"]
+ ]},
+ "variant.get.hfe-c282y": {"agree": "record", "ways": [
+  ["get", "variant", "HFE C282Y"],
+  ["get", "variant", "rs1800562"],
+  ["get", "variant", "HFE p.Cys282Tyr"],
+  ["get", "variant", "hfe c282y"]
+ ]},
+ "variant.get.kras-g12v": {"agree": "record", "refused": {"5": "a genomic HGVS without a reference sequence needs --build"}, "ways": [
+  ["get", "variant", "KRAS G12V"],
+  ["get", "variant", "rs121913529"],
+  ["get", "variant", "KRAS p.Gly12Val"],
+  ["get", "variant", "NM_004985.5:c.35G>T"],
+  ["get", "variant", "NM_033360.4:c.35G>T"],
+  ["get", "variant", "chr12:g.25245350C>A"],
+  ["get", "variant", "12-25245350-C-A"]
+ ]},
+ "variant.population.mthfr": {"agree": "record", "refused": {"2": "a genomic HGVS without a reference sequence needs --build"}, "ways": [
+  ["variant", "population", "rs1801133"],
+  ["variant", "population", "rs4134713"],
+  ["variant", "population", "chr1:g.11796321G>A"],
+  ["variant", "population", "1-11796321-G-A"],
+  ["variant", "population", "NM_005957.5:c.665C>T"],
+  ["variant", "population", "chr1:g.11856378G>A", "--build", "GRCh37"],
+  ["get", "variant", "rs1801133", "population"]
+ ]},
+ "variant.assertions.f5-leiden": {"agree": "total", "refused": {"0": "rs6025 names several alleles; ClinVar assertions need one ClinVar ID", "3": "this command takes one allele ID, not a gene and protein change"}, "ways": [
+  ["variant", "assertions", "rs6025", "--source", "clinvar"],
+  ["variant", "assertions", "clinvar:642", "--source", "clinvar"],
+  ["variant", "assertions", "VCV000000642", "--source", "clinvar"],
+  ["variant", "assertions", "F5 R506Q", "--source", "clinvar"]
+ ]},
+ "variant.get.merged-rs": {"agree": "record", "ways": [
+  ["get", "variant", "rs8175347"],
+  ["get", "variant", "rs3064744"]
+ ]},
+ "variant.population.merged-rs": {"agree": "record", "ways": [
+  ["variant", "population", "rs8175347"],
+  ["variant", "population", "rs3064744"]
+ ]},
+ "variant.search.erbb2-clinvar": {"agree": "total", "ways": [
+  ["search", "variant", "--gene", "HER2", "--source", "clinvar", "--limit", "3"],
+  ["search", "variant", "--gene", "ERBB2", "--source", "clinvar", "--limit", "3"]
+ ]},
+ "variant.search.kmt2d-clinvar": {"agree": "total", "ways": [
+  ["search", "variant", "--gene", "MLL2", "--source", "clinvar", "--limit", "3"],
+  ["search", "variant", "--gene", "KMT2D", "--source", "clinvar", "--limit", "3"]
+ ]},
+ "variant.search.tafazzin-clinvar": {"agree": "total", "ways": [
+  ["search", "variant", "--gene", "TAZ", "--source", "clinvar", "--limit", "3"],
+  ["search", "variant", "--gene", "TAFAZZIN", "--source", "clinvar", "--limit", "3"]
+ ]},
+ "variant.search.cdkn2a-a148t": {"agree": "total", "ways": [
+  ["search", "variant", "--gene", "p16", "--protein", "A148T"],
+  ["search", "variant", "--gene", "CDKN2A", "--protein", "A148T"]
+ ]},
+ "variant.get.cdkn2a-a148t": {"agree": "record", "ways": [
+  ["get", "variant", "p16 A148T"],
+  ["get", "variant", "CDKN2A A148T"]
+ ]},
+ "disease.get.als": {"agree": "record", "refused": {"3": "get disease has no route for MeSH IDs", "4": "an NCIt ID needs --source ols", "5": "get disease has no route for this ID prefix", "6": "get disease has no route for this ID prefix", "7": "get disease has no route for this ID prefix", "8": "get disease takes an ID; a disease name goes through search disease", "9": "get disease takes an ID; a disease name goes through search disease", "10": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0004976"],
+  ["get", "disease", "DOID:332"],
+  ["get", "disease", "Orphanet:803"],
+  ["get", "disease", "MESH:D000690"],
+  ["get", "disease", "NCIT:C34373"],
+  ["get", "disease", "UMLS:C0002736"],
+  ["get", "disease", "EFO:0000253"],
+  ["get", "disease", "ICD10:G12.21"],
+  ["get", "disease", "amyotrophic lateral sclerosis"],
+  ["get", "disease", "ALS"],
+  {"mcp": {"name": "disease", "arguments": {"action": "get", "get": {"id": "ALS"}}}}
+ ]},
+ "disease.get.crohn": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease", "4": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0005011"],
+  ["get", "disease", "Crohn disease"],
+  ["get", "disease", "Crohn's disease"],
+  ["get", "disease", "Crohns disease"],
+  {"mcp": {"name": "disease", "arguments": {"action": "get", "get": {"id": "Crohn's disease"}}}}
+ ]},
+ "disease.get.hodgkin": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0004952"],
+  ["get", "disease", "Hodgkin lymphoma"],
+  ["get", "disease", "Hodgkin's lymphoma"]
+ ]},
+ "disease.get.aml": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0018874"],
+  ["get", "disease", "acute myeloid leukaemia"],
+  ["get", "disease", "acute myeloid leukemia"],
+  ["get", "disease", "AML"]
+ ]},
+ "disease.get.gbm": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0018177"],
+  ["get", "disease", "glioblastoma"],
+  ["get", "disease", "glioblastoma multiforme"],
+  ["get", "disease", "GBM"]
+ ]},
+ "disease.get.t2d": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0005148"],
+  ["get", "disease", "type 2 diabetes mellitus"],
+  ["get", "disease", "type 2 diabetes"],
+  ["get", "disease", "T2D"]
+ ]},
+ "disease.get.mi": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0005068"],
+  ["get", "disease", "myocardial infarction"],
+  ["get", "disease", "heart attack"],
+  {"mcp": {"name": "disease", "arguments": {"action": "get", "get": {"id": "heart attack"}}}}
+ ]},
+ "disease.get.lynch": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0005835"],
+  ["get", "disease", "Lynch syndrome"],
+  ["get", "disease", "HNPCC"]
+ ]},
+ "disease.get.dmd": {"agree": "record", "refused": {"2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0010679"],
+  ["get", "disease", "OMIM:310200"],
+  ["get", "disease", "Duchenne muscular dystrophy"]
+ ]},
+ "disease.get.down": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "MONDO:0008608"],
+  ["get", "disease", "Down syndrome"],
+  ["get", "disease", "trisomy 21"]
+ ]},
+ "disease.genes.als": {"agree": "total", "refused": {"0": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "ALS", "genes", "--section-limit", "5", "--source", "monarch"],
+  ["get", "disease", "MONDO:0004976", "genes", "--section-limit", "5", "--source", "monarch"]
+ ]},
+ "disease.phenotypes.crohn": {"agree": "total", "refused": {"0": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+  ["get", "disease", "Crohn's disease", "phenotypes", "--section-limit", "5", "--source", "monarch"],
+  ["get", "disease", "MONDO:0005011", "phenotypes", "--section-limit", "5", "--source", "monarch"]
+ ]},
+ "disease.prevalence.dmd": {"agree": "total", "refused": {"0": "get disease takes an ID; a disease name goes through search disease", "1": "prevalence for a MONDO ID needs --source orphadata"}, "ways": [
+  ["get", "disease", "Duchenne muscular dystrophy", "prevalence"],
+  ["get", "disease", "MONDO:0010679", "prevalence"],
+  ["get", "disease", "ORPHA:98896", "prevalence"]
+ ]},
+ "disease.search.crohn": {"agree": "total", "ways": [
+  ["search", "disease", "Crohn's disease", "--limit", "3"],
+  ["search", "disease", "Crohn disease", "--limit", "3"]
+ ]},
+ "disease.search.alzheimer": {"agree": "total", "ways": [
+  ["search", "disease", "Alzheimer disease", "--limit", "5"],
+  ["search", "disease", "Alzheimer's disease", "--limit", "5"],
+  ["search", "disease", "Alzheimer\u2019s disease", "--limit", "5"]
+ ]},
+ "disease.search.parkinson": {"agree": "total", "ways": [
+  ["search", "disease", "Parkinson disease", "--limit", "5"],
+  ["search", "disease", "Parkinson's disease", "--limit", "5"],
+  ["search", "disease", "Parkinson\u2019s disease", "--limit", "5"]
+ ]},
+ "phenotype.get.seizure-alt": {"agree": "record", "ways": [
+  ["get", "phenotype", "HP:0001250"],
+  ["get", "phenotype", "HP:0001275"]
+ ]},
+ "phenotype.diseases.seizure-alt": {"agree": "total", "ways": [
+  ["get", "phenotype", "HP:0001250", "diseases", "--section-limit", "3"],
+  ["get", "phenotype", "HP:0001275", "diseases", "--section-limit", "3"]
+ ]},
+ "phenotype.diseases.stature": {"agree": "total", "ways": [
+  ["get", "phenotype", "HP:0004322", "diseases", "--section-limit", "3"],
+  ["get", "phenotype", "hp:0004322", "diseases", "--section-limit", "3"]
+ ]},
+ "phenotype.genes.stature": {"agree": "total", "ways": [
+  ["get", "phenotype", "HP:0004322", "genes", "--section-limit", "3"],
+  ["get", "phenotype", "HP_0004322", "genes", "--section-limit", "3"]
+ ]},
+ "phenotype.search.stature": {"agree": "total", "ways": [
+  ["search", "phenotype", "short stature"],
+  ["search", "phenotype", "Short stature"]
+ ]},
+ "trial.idsearch.keynote-189": {"agree": "total", "refused": {"1": "--id takes an NCT ID", "2": "--id takes an NCT ID", "3": "--id takes an NCT ID"}, "ways": [
+  ["search", "trial", "--id", "NCT02578680"],
+  ["search", "trial", "--id", "KEYNOTE-189"],
+  ["search", "trial", "--id", "2015-003694-15"],
+  ["search", "trial", "--id", "MK-3475-189"]
+ ]},
+ "trial.cond.mi": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "myocardial infarction", "--count-only"],
+  ["search", "trial", "--condition", "Myocardial Infarction", "--count-only"]
+ ]},
+ "trial.cond.leukemia": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "leukaemia", "--count-only"],
+  ["search", "trial", "--condition", "leukemia", "--count-only"]
+ ]},
+ "trial.cond.tumor": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "tumour", "--count-only"],
+  ["search", "trial", "--condition", "tumor", "--count-only"]
+ ]},
+ "trial.phase.gbm": {"agree": "total", "refused": {"1": "roman phase numbers need --source nci", "4": "--phase takes only its listed values"}, "ways": [
+  ["search", "trial", "--condition", "glioblastoma", "--phase", "3", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--phase", "III", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--phase", "phase3", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--phase", "PHASE3", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--phase", "Phase 3", "--count-only"]
+ ]},
+ "trial.country.us": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "glioblastoma", "--country", "United States", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--country", "USA", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--country", "US", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--country", "united states of america", "--count-only"],
+  {"mcp": {"name": "trial", "arguments": {"action": "search", "search": {"condition": ["glioblastoma"], "country": ["USA"], "count_only": true}}}}
+ ]},
+ "trial.country.uk": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "glioblastoma", "--country", "UK", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--country", "GB", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--country", "United Kingdom", "--count-only"]
+ ]},
+ "trial.status.nyr": {"agree": "total", "refused": {"0": "--status takes only its listed values"}, "ways": [
+  ["search", "trial", "--condition", "glioblastoma", "--status", "not yet recruiting", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--status", "not_yet_recruiting", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--status", "NOT_YET_RECRUITING", "--count-only"]
+ ]},
+ "trial.intervention.tdxd": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "trastuzumab deruxtecan", "--count-only"],
+  ["search", "trial", "--intervention", "Enhertu", "--count-only"],
+  ["search", "trial", "--intervention", "DS-8201a", "--count-only"],
+  ["search", "trial", "--intervention", "T-DXd", "--count-only"],
+  ["search", "trial", "--intervention", "DS-8201", "--count-only"],
+  ["search", "trial", "--intervention", "fam-trastuzumab deruxtecan-nxki", "--count-only"]
+ ]},
+ "trial.intervention.acetaminophen": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "acetaminophen", "--count-only"],
+  ["search", "trial", "--intervention", "paracetamol", "--count-only"],
+  ["search", "trial", "--intervention", "Tylenol", "--count-only"]
+ ]},
+ "trial.intervention.hydrocortisone": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "hydrocortisone", "--count-only"],
+  ["search", "trial", "--intervention", "Cortef", "--count-only"]
+ ]},
+ "trial.sex.gbm": {"agree": "total", "refused": {"2": "--sex takes only its listed values"}, "ways": [
+  ["search", "trial", "--condition", "glioblastoma", "--sex", "female", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--sex", "FEMALE", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--sex", "f", "--count-only"]
+ ]},
+ "trial.age.gbm": {"agree": "total", "refused": {"1": "--age takes only its listed values"}, "ways": [
+  ["search", "trial", "--condition", "glioblastoma", "--age", "65", "--count-only"],
+  ["search", "trial", "--condition", "glioblastoma", "--age", "65 years", "--count-only"]
+ ]},
+ "trial.gene.cd274": {"agree": "total", "ways": [
+  ["search", "trial", "--gene", "PD-L1", "--count-only"],
+  ["search", "trial", "--gene", "CD274", "--count-only"],
+  ["search", "trial", "--gene", "PDL1", "--count-only"]
+ ]},
+ "trial.gene.kmt2d": {"agree": "total", "ways": [
+  ["search", "trial", "--gene", "MLL2", "--count-only"],
+  ["search", "trial", "--gene", "KMT2D", "--count-only"]
+ ]},
+ "article.get.retracted": {"agree": "record", "refused": {"4": "get article takes a bare PMID, PMCID or DOI", "6": "get article takes a bare PMID, PMCID or DOI"}, "ways": [
+  ["get", "article", "9500320"],
+  ["get", "article", "10.1016/S0140-6736(97)11096-0"],
+  ["get", "article", "10.1016/s0140-6736(97)11096-0"],
+  ["get", "article", "https://doi.org/10.1016/S0140-6736(97)11096-0"],
+  ["get", "article", "PMID9500320"],
+  ["get", "article", "PMID: 9500320"],
+  ["get", "article", "https://pubmed.ncbi.nlm.nih.gov/9500320/"]
+ ]},
+ "article.get.covid": {"agree": "record", "refused": {"2": "get article takes a bare PMID, PMCID or DOI", "4": "get article takes a bare PMID, PMCID or DOI"}, "ways": [
+  ["get", "article", "31978945"],
+  ["get", "article", "PMC7092803"],
+  ["get", "article", "PMC7092803.1"],
+  ["get", "article", "10.1056/NEJMoa2001017"],
+  ["get", "article", "https://dx.doi.org/10.1056/NEJMoa2001017"],
+  ["get", "article", "pmc7092803"]
+ ]},
+ "article.text.covid": {"agree": "record", "ways": [
+  ["article", "text", "31978945"],
+  ["article", "text", "PMC7092803"]
+ ]},
+ "article.get.pmc-only": {"agree": "record", "ways": [
+  ["get", "article", "PMC6711238"],
+  ["get", "article", "10.3201/eid2509.ac2509"]
+ ]},
+ "article.search.cd274": {"agree": "total", "ways": [
+  ["search", "article", "--gene", "PD-L1", "--limit", "5"],
+  ["search", "article", "--gene", "CD274", "--limit", "5"],
+  ["search", "article", "--gene", "PDL1", "--limit", "5"]
+ ]},
+ "article.search.infliximab": {"agree": "total", "ways": [
+  ["search", "article", "--disease", "Crohn's disease", "--drug", "infliximab", "--limit", "5"],
+  ["search", "article", "--disease", "Crohn disease", "--drug", "Remicade", "--limit", "5"]
+ ]},
+ "article.search.hydrocortisone": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "hydrocortisone", "--disease", "adrenal insufficiency", "--limit", "5"],
+  ["search", "article", "--drug", "Cortef", "--disease", "adrenal insufficiency", "--limit", "5"]
+ ]},
+ "drug.get.acetaminophen": {"agree": "record", "ways": [
+  ["get", "drug", "acetaminophen"],
+  ["get", "drug", "paracetamol"],
+  ["get", "drug", "Tylenol"],
+  ["get", "drug", "APAP"],
+  ["get", "drug", "Acetaminophen"],
+  {"mcp": {"name": "drug", "arguments": {"action": "get", "get": {"id": "paracetamol"}}}}
+ ]},
+ "drug.get.albuterol": {"agree": "record", "ways": [
+  ["get", "drug", "albuterol"],
+  ["get", "drug", "salbutamol"],
+  ["get", "drug", "Ventolin"]
+ ]},
+ "drug.get.epinephrine": {"agree": "record", "ways": [
+  ["get", "drug", "epinephrine"],
+  ["get", "drug", "adrenaline"],
+  ["get", "drug", "EpiPen"]
+ ]},
+ "drug.get.norepinephrine": {"agree": "record", "ways": [
+  ["get", "drug", "norepinephrine"],
+  ["get", "drug", "noradrenaline"]
+ ]},
+ "drug.get.tdm1": {"agree": "record", "ways": [
+  ["get", "drug", "trastuzumab emtansine"],
+  ["get", "drug", "ado-trastuzumab emtansine"],
+  ["get", "drug", "Kadcyla"],
+  ["get", "drug", "T-DM1"],
+  {"mcp": {"name": "drug", "arguments": {"action": "get", "get": {"id": "Kadcyla"}}}}
+ ]},
+ "drug.get.tdxd": {"agree": "record", "ways": [
+  ["get", "drug", "trastuzumab deruxtecan"],
+  ["get", "drug", "fam-trastuzumab deruxtecan-nxki"],
+  ["get", "drug", "Enhertu"],
+  ["get", "drug", "DS-8201a"],
+  ["get", "drug", "T-DXd"]
+ ]},
+ "drug.get.sacubitril-valsartan": {"agree": "record", "ways": [
+  ["get", "drug", "sacubitril/valsartan"],
+  ["get", "drug", "Entresto"],
+  ["get", "drug", "sacubitril and valsartan"]
+ ]},
+ "drug.get.esomeprazole": {"agree": "record", "ways": [
+  ["get", "drug", "esomeprazole"],
+  ["get", "drug", "Nexium"]
+ ]},
+ "drug.get.omeprazole": {"agree": "record", "ways": [
+  ["get", "drug", "omeprazole"],
+  ["get", "drug", "Prilosec"]
+ ]},
+ "drug.get.escitalopram": {"agree": "record", "ways": [
+  ["get", "drug", "escitalopram"],
+  ["get", "drug", "Lexapro"]
+ ]},
+ "drug.get.metoprolol": {"agree": "record", "ways": [
+  ["get", "drug", "metoprolol"],
+  ["get", "drug", "Lopressor"],
+  ["get", "drug", "Toprol XL"],
+  ["get", "drug", "Toprol-XL"]
+ ]},
+ "drug.get.doxorubicin": {"agree": "record", "ways": [
+  ["get", "drug", "doxorubicin"],
+  ["get", "drug", "Adriamycin"]
+ ]},
+ "drug.get.paclitaxel": {"agree": "record", "ways": [
+  ["get", "drug", "paclitaxel"],
+  ["get", "drug", "Taxol"]
+ ]},
+ "drug.get.cholecalciferol": {"agree": "record", "ways": [
+  ["get", "drug", "cholecalciferol"],
+  ["get", "drug", "vitamin D3"]
+ ]},
+ "drug.get.leucovorin": {"agree": "record", "ways": [
+  ["get", "drug", "leucovorin"],
+  ["get", "drug", "folinic acid"]
+ ]},
+ "drug.get.insulin-glargine": {"agree": "record", "ways": [
+  ["get", "drug", "insulin glargine"],
+  ["get", "drug", "Lantus"]
+ ]},
+ "drug.get.insulin-lispro": {"agree": "record", "ways": [
+  ["get", "drug", "insulin lispro"],
+  ["get", "drug", "Humalog"]
+ ]},
+ "drug.get.methotrexate": {"agree": "record", "ways": [
+  ["get", "drug", "methotrexate"],
+  ["get", "drug", "MTX"]
+ ]},
+ "drug.get.fluorouracil": {"agree": "record", "ways": [
+  ["get", "drug", "fluorouracil"],
+  ["get", "drug", "5-FU"]
+ ]},
+ "drug.get.mercaptopurine": {"agree": "record", "ways": [
+  ["get", "drug", "mercaptopurine"],
+  ["get", "drug", "6-MP"]
+ ]},
+ "drug.get.aspirin": {"agree": "record", "ways": [
+  ["get", "drug", "aspirin"],
+  ["get", "drug", "ASA"],
+  ["get", "drug", "acetylsalicylic acid"]
+ ]},
+ "drug.get.hydrochlorothiazide": {"agree": "record", "ways": [
+  ["get", "drug", "hydrochlorothiazide"],
+  ["get", "drug", "HCTZ"]
+ ]},
+ "drug.get.zidovudine": {"agree": "record", "ways": [
+  ["get", "drug", "zidovudine"],
+  ["get", "drug", "AZT"]
+ ]},
+ "drug.get.adalimumab": {"agree": "record", "ways": [
+  ["get", "drug", "adalimumab"],
+  ["get", "drug", "Humira"]
+ ]},
+ "drug.get.nivolumab": {"agree": "record", "ways": [
+  ["get", "drug", "nivolumab"],
+  ["get", "drug", "Opdivo"],
+  ["get", "drug", "BMS-936558"]
+ ]},
+ "drug.get.imatinib-codes": {"agree": "record", "ways": [
+  ["get", "drug", "STI571"],
+  ["get", "drug", "STI-571"],
+  ["get", "drug", "STI 571"],
+  ["get", "drug", "imatinib"]
+ ]},
+ "drug.get.vemurafenib-codes": {"agree": "record", "ways": [
+  ["get", "drug", "vemurafenib"],
+  ["get", "drug", "RG7204"],
+  ["get", "drug", "PLX-4032"],
+  ["get", "drug", "PLX4032"]
+ ]},
+ "drug.get.osimertinib-codes": {"agree": "record", "ways": [
+  ["get", "drug", "osimertinib"],
+  ["get", "drug", "AZD-9291"],
+  ["get", "drug", "AZD9291"]
+ ]},
+ "drug.get.pembrolizumab-codes": {"agree": "record", "ways": [
+  ["get", "drug", "pembrolizumab"],
+  ["get", "drug", "MK3475"],
+  ["get", "drug", "MK-3475"]
+ ]},
+ "drug.get.hydrocortisone": {"agree": "record", "ways": [
+  ["get", "drug", "hydrocortisone"],
+  ["get", "drug", "cortisol"],
+  ["get", "drug", "Cortef"],
+  {"mcp": {"name": "drug", "arguments": {"action": "get", "get": {"id": "hydrocortisone"}}}},
+  {"mcp": {"name": "biomcp", "arguments": {"args": ["get", "drug", "hydrocortisone"]}}, "mode": "single"}
+ ]},
+ "drug.get.nitroglycerin": {"agree": "record", "ways": [
+  ["get", "drug", "nitroglycerin"],
+  ["get", "drug", "glyceryl trinitrate"]
+ ]},
+ "drug.xrefs.metformin": {"agree": "total", "ways": [
+  ["get", "drug", "Glucophage", "xrefs", "--section-limit", "5"],
+  ["get", "drug", "metformin", "xrefs", "--section-limit", "5"]
+ ]},
+ "drug.targets.metformin": {"agree": "total", "ways": [
+  ["get", "drug", "Glucophage", "targets", "--source", "chembl"],
+  ["get", "drug", "metformin", "targets", "--source", "chembl"]
+ ]},
+ "drug.targets.ondansetron": {"agree": "total", "ways": [
+  ["get", "drug", "Zofran", "targets", "--source", "chembl"],
+  ["get", "drug", "ondansetron", "targets", "--source", "chembl"]
+ ]},
+ "drug.targets.hydrocortisone": {"agree": "total", "ways": [
+  ["get", "drug", "hydrocortisone", "targets", "--source", "chembl"],
+  ["get", "drug", "Cortef", "targets", "--source", "chembl"],
+  ["get", "drug", "Solu-Cortef", "targets", "--source", "chembl"]
+ ]},
+ "drug.indications.warfarin": {"agree": "total", "ways": [
+  ["get", "drug", "Coumadin", "indications", "--source", "chembl", "--section-limit", "3"],
+  ["get", "drug", "warfarin", "indications", "--source", "chembl", "--section-limit", "3"]
+ ]},
+ "drug.label.boxed.bupropion": {"agree": "record", "ways": [
+  ["get", "drug", "bupropion", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "Wellbutrin", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "WELLBUTRIN", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "Wellbutrin XL", "label", "--label-section", "boxed_warning"]
+ ]},
+ "drug.label.boxed.ketorolac": {"agree": "record", "ways": [
+  ["get", "drug", "ketorolac", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "ketorolac tromethamine", "label", "--label-section", "boxed_warning"]
+ ]},
+ "drug.label.boxed.minoxidil": {"agree": "record", "ways": [
+  ["get", "drug", "minoxidil", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "MINOXIDIL", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", " minoxidil ", "label", "--label-section", "boxed_warning"]
+ ]},
+ "drug.label.boxed.metformin": {"agree": "record", "ways": [
+  ["get", "drug", "metformin", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "Glucophage", "label", "--label-section", "boxed_warning"]
+ ]},
+ "drug.label.boxed.adalimumab": {"agree": "record", "ways": [
+  ["get", "drug", "adalimumab", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "Humira", "label", "--label-section", "boxed_warning"]
+ ]},
+ "drug.label.boxed.divalproex": {"agree": "record", "ways": [
+  ["get", "drug", "divalproex sodium", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "Depakote", "label", "--label-section", "boxed_warning"],
+  ["get", "drug", "divalproex", "label", "--label-section", "boxed_warning"]
+ ]},
+ "drug.approvals.hydrocortisone": {"agree": "total", "ways": [
+  ["get", "drug", "hydrocortisone", "approvals", "--source", "drugsfda", "--section-limit", "3"],
+  ["get", "drug", "Cortef", "approvals", "--source", "drugsfda", "--section-limit", "3"]
+ ]},
+ "drug.recall.potassium-chloride": {"agree": "total", "ways": [
+  ["search", "drug", "potassium chloride", "--source", "fda-drug-recall", "--limit", "3"],
+  ["search", "drug", "Klor-Con", "--source", "fda-drug-recall", "--limit", "3"]
+ ]},
+ "ae.faers.acetaminophen": {"agree": "total", "ways": [
+  ["search", "adverse-event", "acetaminophen", "--limit", "1"],
+  ["search", "adverse-event", "paracetamol", "--limit", "1"],
+  ["search", "adverse-event", "Tylenol", "--limit", "1"],
+  ["search", "adverse-event", "APAP", "--limit", "1"],
+  ["search", "adverse-event", "ACETAMINOPHEN", "--limit", "1"]
+ ]},
+ "ae.faers.albuterol": {"agree": "total", "ways": [
+  ["search", "adverse-event", "albuterol", "--limit", "1"],
+  ["search", "adverse-event", "salbutamol", "--limit", "1"]
+ ]},
+ "ae.faers.epinephrine": {"agree": "total", "ways": [
+  ["search", "adverse-event", "epinephrine", "--limit", "1"],
+  ["search", "adverse-event", "adrenaline", "--limit", "1"]
+ ]},
+ "ae.faers.aspirin": {"agree": "total", "ways": [
+  ["search", "adverse-event", "aspirin", "--limit", "1"],
+  ["search", "adverse-event", "acetylsalicylic acid", "--limit", "1"]
+ ]},
+ "ae.faers.tdxd": {"agree": "total", "ways": [
+  ["search", "adverse-event", "trastuzumab deruxtecan", "--limit", "1"],
+  ["search", "adverse-event", "Enhertu", "--limit", "1"]
+ ]},
+ "ae.faers.hydrocortisone": {"agree": "total", "ways": [
+  ["search", "adverse-event", "hydrocortisone", "--limit", "1"],
+  ["search", "adverse-event", "Cortef", "--limit", "1"]
+ ]},
+ "ae.faers.warfarin-sjs": {"agree": "total", "ways": [
+  ["search", "adverse-event", "warfarin", "--reaction", "stevens-johnson syndrome", "--limit", "1"],
+  ["search", "adverse-event", "warfarin", "--reaction", "Stevens-Johnson syndrome", "--limit", "1"],
+  ["search", "adverse-event", "warfarin", "--reaction", "STEVENS-JOHNSON SYNDROME", "--limit", "1"],
+  ["search", "adverse-event", "Coumadin", "--reaction", "Stevens-Johnson syndrome", "--limit", "1"]
+ ]},
+ "ae.faers.acetaminophen-agg": {"agree": "total", "ways": [
+  ["search", "adverse-event", "acetaminophen", "--aggregate", "reactions", "--limit", "5"],
+  ["search", "adverse-event", "paracetamol", "--aggregate", "reactions", "--limit", "5"],
+  ["search", "adverse-event", "Tylenol", "--aggregate", "reactions", "--limit", "5"]
+ ]},
+ "ae.maude.pacemaker": {"agree": "total", "ways": [
+  ["search", "adverse-event", "pacemaker", "--source", "maude", "--limit", "1"],
+  ["search", "adverse-event", "Pacemaker", "--source", "maude", "--limit", "1"],
+  ["search", "adverse-event", "PACEMAKER", "--source", "maude", "--limit", "1"]
+ ]},
+ "ae.vaers.mmr": {"agree": "total", "ways": [
+  ["search", "adverse-event", "MMR", "--source", "vaers"],
+  ["search", "adverse-event", "mmr", "--source", "vaers"]
+ ]},
+ "diag.pma.foundationone": {"agree": "record", "refused": {"2": "a PMA or 510(k) number needs --source"}, "ways": [
+  ["get", "diagnostic", "P170019", "--source", "fda-pma"],
+  ["get", "diagnostic", "p170019", "--source", "fda-pma"],
+  ["get", "diagnostic", "P170019"]
+ ]},
+ "diag.pma.search-foundationone": {"agree": "total", "ways": [
+  ["search", "diagnostic", "--source", "fda-pma", "--name", "FoundationOne CDx", "--limit", "3"],
+  ["search", "diagnostic", "--source", "fda-pma", "--name", "foundationone cdx", "--limit", "3"],
+  ["search", "diagnostic", "--source", "fda-pma", "--name", "FOUNDATIONONE CDX", "--limit", "3"]
+ ]},
+ "diag.cdx.erbb2": {"agree": "total", "ways": [
+  ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "HER2", "--limit", "5"],
+  ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "her2", "--limit", "5"]
+ ]},
+ "diag.510k.search-glucose": {"agree": "total", "ways": [
+  ["search", "diagnostic", "--source", "fda-510k", "--name", "glucose meter", "--limit", "3"],
+  ["search", "diagnostic", "--source", "fda-510k", "--name", "Glucose Meter", "--limit", "3"]
+ ]},
+ "pgx.cpic.clopidogrel": {"agree": "total", "ways": [
+  ["search", "pgx", "--drug", "clopidogrel", "--source", "cpic"],
+  ["search", "pgx", "--drug", "Plavix", "--source", "cpic"],
+  ["search", "pgx", "--drug", "CLOPIDOGREL", "--source", "cpic"]
+ ]},
+ "pgx.cpic.cyp2c19": {"agree": "total", "ways": [
+  ["search", "pgx", "--gene", "CYP2C19", "--source", "cpic"],
+  ["search", "pgx", "--gene", "cyp2c19", "--source", "cpic"]
+ ]},
+ "pgx.clinpgx.clopidogrel": {"agree": "total", "ways": [
+  ["search", "pgx", "--drug", "clopidogrel", "--source", "clinpgx"],
+  ["search", "pgx", "--drug", "Plavix", "--source", "clinpgx"],
+  ["search", "pgx", "--drug", "Clopidogrel", "--source", "clinpgx"]
+ ]},
+ "pgx.clinpgx.rs4244285": {"agree": "total", "ways": [
+  ["search", "pgx", "--variant", "rs4244285", "--source", "clinpgx"],
+  ["search", "pgx", "--variant", "RS4244285", "--source", "clinpgx"]
+ ]},
+ "pgx.clinpgx.acetaminophen": {"agree": "total", "ways": [
+  ["search", "pgx", "--drug", "acetaminophen", "--source", "clinpgx"],
+  ["search", "pgx", "--drug", "paracetamol", "--source", "clinpgx"]
+ ]},
+ "pgx.cpic.warfarin": {"agree": "total", "ways": [
+  ["search", "pgx", "--drug", "warfarin", "--source", "cpic"],
+  ["search", "pgx", "--drug", "Coumadin", "--source", "cpic"],
+  ["search", "pgx", "--drug", "Jantoven", "--source", "cpic"]
+ ]},
+ "pgx.clinpgx.warfarin": {"agree": "total", "ways": [
+  ["search", "pgx", "--drug", "warfarin", "--source", "clinpgx"],
+  ["search", "pgx", "--drug", "Warfarin", "--source", "clinpgx"],
+  ["search", "pgx", "--drug", "Coumadin", "--source", "clinpgx"],
+  ["search", "pgx", "--drug", "WARFARIN", "--source", "clinpgx"]
+ ]},
+ "pgx.clinpgx.metformin": {"agree": "total", "ways": [
+  ["search", "pgx", "--drug", "Metformin", "--source", "clinpgx"],
+  ["search", "pgx", "--drug", "metformin", "--source", "clinpgx"]
+ ]},
+ "cell.search.hela": {"agree": "total", "ways": [
+  ["search", "cell-line", "HeLa"],
+  ["search", "cell-line", "Hela"],
+  ["search", "cell-line", "HELA"]
+ ]},
+ "cell.get.hela": {"agree": "record", "refused": {"1": "a Cellosaurus ID takes the CVCL_ form only"}, "ways": [
+  ["get", "cell-line", "CVCL_0030"],
+  ["get", "cell-line", "Cellosaurus:CVCL_0030"]
+ ]},
+ "pathway.search.cd274": {"agree": "total", "ways": [
+  ["search", "pathway", "--gene", "PD-L1"],
+  ["search", "pathway", "--gene", "CD274"]
+ ]},
+ "pathway.get.wp382": {"agree": "record", "refused": {"1": "a WikiPathways ID takes no WP: prefix"}, "ways": [
+  ["get", "pathway", "WP382"],
+  ["get", "pathway", "WP:WP382"]
+ ]},
+ "trial.cond.exact-case": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "breast cancer", "--exact-condition", "--count-only"],
+  ["search", "trial", "--condition", "Breast Cancer", "--exact-condition", "--count-only"]
+ ]},
+ "trial.cond.heart-attack": {"agree": "total", "ways": [
+  ["search", "trial", "--condition", "heart attack", "--count-only"],
+  {"mcp": {"name": "trial", "arguments": {"action": "search", "search": {"condition": "heart attack", "count_only": true}}}}
+ ]},
+ "cell.search.hela-case": {"agree": "total", "ways": [
+  ["search", "cell-line", "hela", "--limit", "3"],
+  ["search", "cell-line", "HeLa", "--limit", "3"]
+ ]},
+ "drug.get.ibuprofen": {"agree": "record", "ways": [
+  ["get", "drug", "ibuprofen"],
+  ["get", "drug", "Advil"],
+  ["get", "drug", "Motrin"]
+ ]},
+ "drug.get.atorvastatin": {"agree": "record", "ways": [
+  ["get", "drug", "atorvastatin"],
+  ["get", "drug", "Lipitor"]
+ ]},
+ "drug.get.rosuvastatin": {"agree": "record", "ways": [
+  ["get", "drug", "rosuvastatin"],
+  ["get", "drug", "Crestor"]
+ ]},
+ "drug.get.osimertinib": {"agree": "record", "ways": [
+  ["get", "drug", "osimertinib"],
+  ["get", "drug", "Tagrisso"]
+ ]},
+ "drug.get.semaglutide": {"agree": "record", "ways": [
+  ["get", "drug", "semaglutide"],
+  ["get", "drug", "Ozempic"],
+  ["get", "drug", "Wegovy"]
+ ]},
+ "drug.get.apixaban": {"agree": "record", "ways": [
+  ["get", "drug", "apixaban"],
+  ["get", "drug", "Eliquis"]
+ ]},
+ "drug.get.rivaroxaban": {"agree": "record", "ways": [
+  ["get", "drug", "rivaroxaban"],
+  ["get", "drug", "Xarelto"]
+ ]},
+ "drug.get.sitagliptin": {"agree": "record", "ways": [
+  ["get", "drug", "sitagliptin"],
+  ["get", "drug", "Januvia"]
+ ]},
+ "drug.get.clopidogrel": {"agree": "record", "ways": [
+  ["get", "drug", "clopidogrel"],
+  ["get", "drug", "Plavix"]
+ ]},
+ "drug.get.sertraline": {"agree": "record", "ways": [
+  ["get", "drug", "sertraline"],
+  ["get", "drug", "Zoloft"]
+ ]},
+ "drug.get.fluoxetine": {"agree": "record", "ways": [
+  ["get", "drug", "fluoxetine"],
+  ["get", "drug", "Prozac"]
+ ]},
+ "drug.get.sildenafil": {"agree": "record", "ways": [
+  ["get", "drug", "sildenafil"],
+  ["get", "drug", "Viagra"]
+ ]},
+ "drug.get.tadalafil": {"agree": "record", "ways": [
+  ["get", "drug", "tadalafil"],
+  ["get", "drug", "Cialis"]
+ ]},
+ "drug.get.levothyroxine": {"agree": "record", "ways": [
+  ["get", "drug", "levothyroxine"],
+  ["get", "drug", "Synthroid"]
+ ]},
+ "drug.get.etanercept": {"agree": "record", "ways": [
+  ["get", "drug", "etanercept"],
+  ["get", "drug", "Enbrel"]
+ ]},
+ "drug.get.infliximab": {"agree": "record", "ways": [
+  ["get", "drug", "infliximab"],
+  ["get", "drug", "Remicade"]
+ ]},
+ "drug.get.rituximab": {"agree": "record", "ways": [
+  ["get", "drug", "rituximab"],
+  ["get", "drug", "Rituxan"]
+ ]},
+ "drug.get.bevacizumab": {"agree": "record", "ways": [
+  ["get", "drug", "bevacizumab"],
+  ["get", "drug", "Avastin"]
+ ]},
+ "drug.get.lenalidomide": {"agree": "record", "ways": [
+  ["get", "drug", "lenalidomide"],
+  ["get", "drug", "Revlimid"]
+ ]},
+ "drug.get.ibrutinib": {"agree": "record", "ways": [
+  ["get", "drug", "ibrutinib"],
+  ["get", "drug", "Imbruvica"]
+ ]},
+ "drug.get.palbociclib": {"agree": "record", "ways": [
+  ["get", "drug", "palbociclib"],
+  ["get", "drug", "Ibrance"]
+ ]},
+ "drug.get.enzalutamide": {"agree": "record", "ways": [
+  ["get", "drug", "enzalutamide"],
+  ["get", "drug", "Xtandi"]
+ ]},
+ "drug.get.olaparib": {"agree": "record", "ways": [
+  ["get", "drug", "olaparib"],
+  ["get", "drug", "Lynparza"]
+ ]},
+ "drug.get.atezolizumab": {"agree": "record", "ways": [
+  ["get", "drug", "atezolizumab"],
+  ["get", "drug", "Tecentriq"]
+ ]},
+ "drug.get.ipilimumab": {"agree": "record", "ways": [
+  ["get", "drug", "ipilimumab"],
+  ["get", "drug", "Yervoy"]
+ ]},
+ "drug.get.metformin": {"agree": "record", "ways": [
+  ["get", "drug", "metformin"],
+  ["get", "drug", "Glucophage"]
+ ]},
+ "drug.get.warfarin": {"agree": "record", "ways": [
+  ["get", "drug", "warfarin"],
+  ["get", "drug", "Coumadin"]
+ ]},
+ "drug.get.furosemide": {"agree": "record", "ways": [
+  ["get", "drug", "furosemide"],
+  ["get", "drug", "Lasix"]
+ ]},
+ "drug.get.ondansetron": {"agree": "record", "ways": [
+  ["get", "drug", "ondansetron"],
+  ["get", "drug", "Zofran"]
+ ]},
+ "drug.get.diphenhydramine": {"agree": "record", "ways": [
+  ["get", "drug", "diphenhydramine"],
+  ["get", "drug", "Benadryl"]
+ ]},
+ "drug.get.naproxen": {"agree": "record", "ways": [
+  ["get", "drug", "naproxen"],
+  ["get", "drug", "Aleve"]
+ ]},
+ "drug.get.cetuximab": {"agree": "record", "ways": [
+  ["get", "drug", "cetuximab"],
+  ["get", "drug", "Erbitux"]
+ ]},
+ "drug.get.durvalumab": {"agree": "record", "ways": [
+  ["get", "drug", "durvalumab"],
+  ["get", "drug", "Imfinzi"]
+ ]},
+ "drug.get.daratumumab": {"agree": "record", "ways": [
+  ["get", "drug", "daratumumab"],
+  ["get", "drug", "Darzalex"]
+ ]},
+ "drug.get.tocilizumab": {"agree": "record", "ways": [
+  ["get", "drug", "tocilizumab"],
+  ["get", "drug", "Actemra"]
+ ]},
+ "drug.get.ustekinumab": {"agree": "record", "ways": [
+  ["get", "drug", "ustekinumab"],
+  ["get", "drug", "Stelara"]
+ ]},
+ "drug.get.secukinumab": {"agree": "record", "ways": [
+  ["get", "drug", "secukinumab"],
+  ["get", "drug", "Cosentyx"]
+ ]},
+ "drug.get.dupilumab": {"agree": "record", "ways": [
+  ["get", "drug", "dupilumab"],
+  ["get", "drug", "Dupixent"]
+ ]},
+ "drug.get.omalizumab": {"agree": "record", "ways": [
+  ["get", "drug", "omalizumab"],
+  ["get", "drug", "Xolair"]
+ ]},
+ "drug.get.liraglutide": {"agree": "record", "ways": [
+  ["get", "drug", "liraglutide"],
+  ["get", "drug", "Victoza"]
+ ]},
+ "drug.get.tirzepatide": {"agree": "record", "ways": [
+  ["get", "drug", "tirzepatide"],
+  ["get", "drug", "Mounjaro"]
+ ]},
+ "drug.get.filgrastim": {"agree": "record", "ways": [
+  ["get", "drug", "filgrastim"],
+  ["get", "drug", "Neupogen"]
+ ]},
+ "drug.get.pegfilgrastim": {"agree": "record", "ways": [
+  ["get", "drug", "pegfilgrastim"],
+  ["get", "drug", "Neulasta"]
+ ]},
+ "drug.get.blinatumomab": {"agree": "record", "ways": [
+  ["get", "drug", "blinatumomab"],
+  ["get", "drug", "Blincyto"]
+ ]},
+ "drug.get.venetoclax": {"agree": "record", "ways": [
+  ["get", "drug", "venetoclax"],
+  ["get", "drug", "Venclexta"]
+ ]},
+ "drug.get.sotorasib": {"agree": "record", "ways": [
+  ["get", "drug", "sotorasib"],
+  ["get", "drug", "Lumakras"]
+ ]},
+ "drug.get.adagrasib": {"agree": "record", "ways": [
+  ["get", "drug", "adagrasib"],
+  ["get", "drug", "Krazati"]
+ ]},
+ "drug.get.gefitinib": {"agree": "record", "ways": [
+  ["get", "drug", "gefitinib"],
+  ["get", "drug", "Iressa"]
+ ]},
+ "drug.get.tofacitinib": {"agree": "record", "ways": [
+  ["get", "drug", "tofacitinib"],
+  ["get", "drug", "Xeljanz"]
+ ]},
+ "drug.get.selpercatinib": {"agree": "record", "ways": [
+  ["get", "drug", "selpercatinib"],
+  ["get", "drug", "Retevmo"]
+ ]},
+ "drug.get.dabrafenib": {"agree": "record", "ways": [
+  ["get", "drug", "dabrafenib"],
+  ["get", "drug", "Tafinlar"]
+ ]},
+ "drug.get.trametinib": {"agree": "record", "ways": [
+  ["get", "drug", "trametinib"],
+  ["get", "drug", "Mekinist"]
+ ]},
+ "drug.get.abemaciclib": {"agree": "record", "ways": [
+  ["get", "drug", "abemaciclib"],
+  ["get", "drug", "Verzenio"]
+ ]},
+ "drug.get.bortezomib": {"agree": "record", "ways": [
+  ["get", "drug", "bortezomib"],
+  ["get", "drug", "Velcade"]
+ ]},
+ "drug.get.letrozole": {"agree": "record", "ways": [
+  ["get", "drug", "letrozole"],
+  ["get", "drug", "Femara"]
+ ]},
+ "drug.get.anastrozole": {"agree": "record", "ways": [
+  ["get", "drug", "anastrozole"],
+  ["get", "drug", "Arimidex"]
+ ]},
+ "drug.get.capecitabine": {"agree": "record", "ways": [
+  ["get", "drug", "capecitabine"],
+  ["get", "drug", "Xeloda"]
+ ]},
+ "drug.get.docetaxel": {"agree": "record", "ways": [
+  ["get", "drug", "docetaxel"],
+  ["get", "drug", "Taxotere"]
+ ]},
+ "drug.get.pictilisib-code": {"agree": "record", "ways": [
+  ["get", "drug", "pictilisib"],
+  ["get", "drug", "GDC-0941"]
+ ]},
+ "drug.get.abemaciclib-code": {"agree": "record", "ways": [
+  ["get", "drug", "abemaciclib"],
+  ["get", "drug", "LY2835219"]
+ ]},
+ "drug.get.palbociclib-code": {"agree": "record", "ways": [
+  ["get", "drug", "palbociclib"],
+  ["get", "drug", "PD-0332991"]
+ ]},
+ "drug.get.venetoclax-code": {"agree": "record", "ways": [
+  ["get", "drug", "venetoclax"],
+  ["get", "drug", "ABT-199"]
+ ]},
+ "drug.get.sotorasib-code": {"agree": "record", "ways": [
+  ["get", "drug", "sotorasib"],
+  ["get", "drug", "AMG 510"]
+ ]},
+ "drug.get.adagrasib-code": {"agree": "record", "ways": [
+  ["get", "drug", "adagrasib"],
+  ["get", "drug", "MRTX849"]
+ ]},
+ "drug.get.sorafenib-code": {"agree": "record", "ways": [
+  ["get", "drug", "sorafenib"],
+  ["get", "drug", "BAY 43-9006"]
+ ]},
+ "drug.get.gefitinib-code": {"agree": "record", "ways": [
+  ["get", "drug", "gefitinib"],
+  ["get", "drug", "ZD1839"]
+ ]},
+ "drug.get.erlotinib-code": {"agree": "record", "ways": [
+  ["get", "drug", "erlotinib"],
+  ["get", "drug", "OSI-774"]
+ ]},
+ "drug.get.tofacitinib-code": {"agree": "record", "ways": [
+  ["get", "drug", "tofacitinib"],
+  ["get", "drug", "CP-690550"]
+ ]},
+ "drug.get.mobocertinib-code": {"agree": "record", "ways": [
+  ["get", "drug", "mobocertinib"],
+  ["get", "drug", "TAK-788"]
+ ]},
+ "drug.get.daratumumab-code": {"agree": "record", "ways": [
+  ["get", "drug", "daratumumab"],
+  ["get", "drug", "JNJ-54767414"]
+ ]},
+ "drug.get.selpercatinib-code": {"agree": "record", "ways": [
+  ["get", "drug", "selpercatinib"],
+  ["get", "drug", "LOXO-292"]
+ ]},
+ "drug.get.osimertinib-case": {"agree": "record", "ways": [
+  ["get", "drug", "osimertinib"],
+  ["get", "drug", "OSIMERTINIB"],
+  ["get", "drug", "Osimertinib"]
+ ]},
+ "drug.get.vemurafenib-case": {"agree": "record", "ways": [
+  ["get", "drug", "vemurafenib"],
+  ["get", "drug", "VEMURAFENIB"],
+  ["get", "drug", "Vemurafenib"]
+ ]},
+ "drug.get.dabrafenib-case": {"agree": "record", "ways": [
+  ["get", "drug", "dabrafenib"],
+  ["get", "drug", "DABRAFENIB"],
+  ["get", "drug", "Dabrafenib"]
+ ]},
+ "drug.get.olaparib-case": {"agree": "record", "ways": [
+  ["get", "drug", "olaparib"],
+  ["get", "drug", "OLAPARIB"],
+  ["get", "drug", "Olaparib"]
+ ]},
+ "drug.get.cisplatin-case": {"agree": "record", "ways": [
+  ["get", "drug", "cisplatin"],
+  ["get", "drug", "CISPLATIN"],
+  ["get", "drug", "Cisplatin"]
+ ]},
+ "drug.get.paclitaxel-case": {"agree": "record", "ways": [
+  ["get", "drug", "paclitaxel"],
+  ["get", "drug", "PACLITAXEL"],
+  ["get", "drug", "Paclitaxel"]
+ ]},
+ "drug.get.methotrexate-case": {"agree": "record", "ways": [
+  ["get", "drug", "methotrexate"],
+  ["get", "drug", "METHOTREXATE"],
+  ["get", "drug", "Methotrexate"]
+ ]},
+ "drug.get.cyclophosphamide-case": {"agree": "record", "ways": [
+  ["get", "drug", "cyclophosphamide"],
+  ["get", "drug", "CYCLOPHOSPHAMIDE"],
+  ["get", "drug", "Cyclophosphamide"]
+ ]},
+ "drug.get.letrozole-case": {"agree": "record", "ways": [
+  ["get", "drug", "letrozole"],
+  ["get", "drug", "LETROZOLE"],
+  ["get", "drug", "Letrozole"]
+ ]},
+ "drug.get.bortezomib-case": {"agree": "record", "ways": [
+  ["get", "drug", "bortezomib"],
+  ["get", "drug", "BORTEZOMIB"],
+  ["get", "drug", "Bortezomib"]
+ ]},
+ "drug.get.lisinopril-case": {"agree": "record", "ways": [
+  ["get", "drug", "lisinopril"],
+  ["get", "drug", "LISINOPRIL"],
+  ["get", "drug", "Lisinopril"]
+ ]},
+ "drug.get.gabapentin-case": {"agree": "record", "ways": [
+  ["get", "drug", "gabapentin"],
+  ["get", "drug", "GABAPENTIN"],
+  ["get", "drug", "Gabapentin"]
+ ]},
+ "ae.faers.clopidogrel": {"agree": "total", "ways": [
+  ["search", "adverse-event", "clopidogrel", "--limit", "1"],
+  ["search", "adverse-event", "Plavix", "--limit", "1"]
+ ]},
+ "trial.intervention.clopidogrel": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "clopidogrel", "--count-only"],
+  ["search", "trial", "--intervention", "Plavix", "--count-only"]
+ ]},
+ "ae.faers.warfarin": {"agree": "total", "ways": [
+  ["search", "adverse-event", "warfarin", "--limit", "1"],
+  ["search", "adverse-event", "Coumadin", "--limit", "1"]
+ ]},
+ "trial.intervention.warfarin": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "warfarin", "--count-only"],
+  ["search", "trial", "--intervention", "Coumadin", "--count-only"]
+ ]},
+ "ae.faers.atorvastatin": {"agree": "total", "ways": [
+  ["search", "adverse-event", "atorvastatin", "--limit", "1"],
+  ["search", "adverse-event", "Lipitor", "--limit", "1"]
+ ]},
+ "trial.intervention.atorvastatin": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "atorvastatin", "--count-only"],
+  ["search", "trial", "--intervention", "Lipitor", "--count-only"]
+ ]},
+ "ae.faers.semaglutide": {"agree": "total", "ways": [
+  ["search", "adverse-event", "semaglutide", "--limit", "1"],
+  ["search", "adverse-event", "Ozempic", "--limit", "1"]
+ ]},
+ "trial.intervention.semaglutide": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "semaglutide", "--count-only"],
+  ["search", "trial", "--intervention", "Ozempic", "--count-only"]
+ ]},
+ "ae.faers.ibuprofen": {"agree": "total", "ways": [
+  ["search", "adverse-event", "ibuprofen", "--limit", "1"],
+  ["search", "adverse-event", "Advil", "--limit", "1"]
+ ]},
+ "trial.intervention.ibuprofen": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "ibuprofen", "--count-only"],
+  ["search", "trial", "--intervention", "Advil", "--count-only"]
+ ]},
+ "ae.faers.sertraline": {"agree": "total", "ways": [
+  ["search", "adverse-event", "sertraline", "--limit", "1"],
+  ["search", "adverse-event", "Zoloft", "--limit", "1"]
+ ]},
+ "trial.intervention.sertraline": {"agree": "total", "ways": [
+  ["search", "trial", "--intervention", "sertraline", "--count-only"],
+  ["search", "trial", "--intervention", "Zoloft", "--count-only"]
+ ]},
+ "gene.get.erbb2-alias-case": {"agree": "record", "ways": [
+  ["get", "gene", "HER2"],
+  ["get", "gene", "Her2"],
+  ["get", "gene", "ERBB2"]
+ ]},
+ "gene.get.cd274-alias": {"agree": "record", "ways": [
+  ["get", "gene", "PD-L1"],
+  ["get", "gene", "CD274"],
+  ["get", "gene", "B7-H1"]
+ ]},
+ "gene.get.egfr-alias": {"agree": "record", "ways": [
+  ["get", "gene", "HER1"],
+  ["get", "gene", "ERBB1"],
+  ["get", "gene", "EGFR"]
+ ]},
+ "gene.get.ctla4-alias": {"agree": "record", "ways": [
+  ["get", "gene", "CTLA-4"],
+  ["get", "gene", "CTLA4"],
+  ["get", "gene", "CD152"]
+ ]},
+ "gene.get.cdkn1a-alias": {"agree": "record", "ways": [
+  ["get", "gene", "p21"],
+  ["get", "gene", "CDKN1A"],
+  ["get", "gene", "WAF1"]
+ ]},
+ "gene.get.tp53-alias": {"agree": "record", "ways": [
+  ["get", "gene", "p53"],
+  ["get", "gene", "TP53"],
+  ["get", "gene", "LFS1"]
+ ]},
+ "trial.gene.erbb2-alias": {"agree": "total", "ways": [
+  ["search", "trial", "--gene", "HER2", "--count-only"],
+  ["search", "trial", "--gene", "ERBB2", "--count-only"]
+ ]},
+ "article.search.erbb2-alias": {"agree": "total", "ways": [
+  ["search", "article", "--gene", "HER2", "--limit", "3"],
+  ["search", "article", "--gene", "ERBB2", "--limit", "3"]
+ ]},
+ "pathway.search.erbb2-alias": {"agree": "total", "ways": [
+  ["search", "pathway", "--gene", "HER2"],
+  ["search", "pathway", "--gene", "ERBB2"]
+ ]},
+ "protein.get.p2ry13": {"agree": "record", "ways": [
+  ["get", "protein", "P2RY13"],
+  ["get", "protein", "Q9BPV8"]
+ ]},
+ "protein.get.b3gat1": {"agree": "record", "ways": [
+  ["get", "protein", "B3GAT1"],
+  ["get", "protein", "Q9P2W7"]
+ ]},
+ "variant.get.cftr-merged-rs": {"agree": "record", "ways": [
+  ["get", "variant", "rs113993960"],
+  ["get", "variant", "rs199826652"]
+ ]},
+ "gene.get.ncbigene": {"agree": "record", "ways": [
+  ["get", "gene", "7157"],
+  ["get", "gene", "NCBIGene:7157"]
+ ]},
+ "pgx.cpic.vkorc1": {"agree": "total", "ways": [
+  ["search", "pgx", "--gene", "vkorc1", "--source", "cpic"],
+  ["search", "pgx", "--gene", "VKORC1", "--source", "cpic"]
+ ]},
+ "drug.get.hydrocortisone-acetate": {"agree": "record", "ways": [
+  ["get", "drug", "hydrocortisone acetate"],
+  ["get", "drug", "HYDROCORTISONE ACETATE"]
+ ]},
+ "drug.get.prednisolone": {"agree": "record", "ways": [
+  ["get", "drug", "prednisolone"],
+  ["get", "drug", "PREDNISOLONE"],
+  {"mcp": {"name": "drug", "arguments": {"action": "get", "get": {"id": "Prednisolone"}}}}
+ ]},
+ "drug.get.metformin-hydrochloride": {"agree": "record", "ways": [
+  ["get", "drug", "metformin hydrochloride"],
+  ["get", "drug", "Metformin Hydrochloride"]
+ ]},
+ "drug.get.noradrenaline": {"agree": "record", "ways": [
+  ["get", "drug", "noradrenaline"],
+  ["get", "drug", "norepinephrine"]
+ ]},
+ "drug.get.trastuzumab": {"agree": "record", "ways": [
+  ["get", "drug", "trastuzumab"],
+  ["get", "drug", "Herceptin"],
+  ["get", "drug", "P188ANX8CK"]
+ ]},
+ "article.pubmed.atorvastatin": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "atorvastatin", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Lipitor", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.warfarin": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "warfarin", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Coumadin", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.clopidogrel": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "clopidogrel", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Plavix", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.metformin": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "metformin", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Glucophage", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.omeprazole": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "omeprazole", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Prilosec", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.sertraline": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "sertraline", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Zoloft", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.fluoxetine": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "fluoxetine", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Prozac", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.methotrexate": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "methotrexate", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Trexall", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.hydroxychloroquine": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "hydroxychloroquine", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Plaquenil", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.estradiol": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "estradiol", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Estrace", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.fludrocortisone": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "fludrocortisone", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Florinef", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.hydrocortisone": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "hydrocortisone", "--source", "pubmed", "--limit", "1"],
+  ["search", "article", "--drug", "Cortef", "--source", "pubmed", "--limit", "1"]
+ ]},
+ "article.pubmed.gabapentin": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "gabapentin", "--disease", "neuropathic pain", "--source", "pubmed", "--limit", "3"],
+  ["search", "article", "--drug", "Neurontin", "--disease", "neuropathic pain", "--source", "pubmed", "--limit", "3"]
+ ]},
+ "article.pubmed.insulin-glargine": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "insulin glargine", "--disease", "diabetes", "--source", "pubmed", "--limit", "3"],
+  ["search", "article", "--drug", "Lantus", "--disease", "diabetes", "--source", "pubmed", "--limit", "3"]
+ ]},
+ "article.pubmed.cyclosporine": {"agree": "total", "ways": [
+  ["search", "article", "--drug", "cyclosporine", "--disease", "kidney transplantation", "--source", "pubmed", "--limit", "3"],
+  ["search", "article", "--drug", "Neoral", "--disease", "kidney transplantation", "--source", "pubmed", "--limit", "3"]
+ ]},
+ "study.gene.erbb2-alias": {"agree": "total", "ways": [
+  ["get", "study", "brca_tcga_pan_can_atlas_2018", "mutations", "--gene", "ERBB2", "--section-limit", "2"],
+  ["get", "study", "brca_tcga_pan_can_atlas_2018", "mutations", "--gene", "HER2", "--section-limit", "2"]
+ ]},
+ "pgx.cpic.slco1b1-alias": {"agree": "total", "ways": [
+  ["search", "pgx", "--gene", "SLCO1B1", "--source", "cpic"],
+  ["search", "pgx", "--gene", "OATP1B1", "--source", "cpic"]
+ ]},
+ "pgx.cpic.gba-previous": {"agree": "total", "ways": [
+  ["search", "pgx", "--gene", "GBA", "--source", "cpic"],
+  ["search", "pgx", "--gene", "gba", "--source", "cpic"],
+  ["search", "pgx", "--gene", "GBA1", "--source", "cpic"]
+ ]},
+ "pgx.clinpgx.erbb2-alias": {"agree": "total", "ways": [
+  ["get", "pgx", "annotations", "--gene", "ERBB2", "--source", "clinpgx"],
+  ["get", "pgx", "annotations", "--gene", "HER2", "--source", "clinpgx"]
+ ]},
+ "protein.search.erbb2-alias": {"agree": "total", "ways": [
+  ["search", "protein", "--gene", "ERBB2"],
+  ["search", "protein", "--gene", "HER2"]
+ ]},
+ "pathway.search.slco1b1-alias": {"agree": "total", "ways": [
+  ["search", "pathway", "--gene", "SLCO1B1"],
+  ["search", "pathway", "--gene", "OATP1B1"]
+ ]},
+ "diag.gtr.erbb2-alias": {"agree": "total", "sync": ["gtr"], "ways": [
+  ["search", "diagnostic", "--source", "gtr", "--gene", "ERBB2", "--limit", "3"],
+  ["search", "diagnostic", "--source", "gtr", "--gene", "HER2", "--limit", "3"]
+ ]},
+ "cell.search.erbb2-alias": {"agree": "total", "ways": [
+  ["search", "cell-line", "--gene", "ERBB2", "--limit", "3"],
+  ["search", "cell-line", "--gene", "HER2", "--limit", "3"]
+ ]},
+ "gene.get.ttf1": {"agree": "record", "ways": [
+  ["get", "gene", "TTF1"],
+  ["get", "gene", "ttf1"],
+  ["get", "gene", "HGNC:12397"],
+  {"mcp": {"name": "gene", "arguments": {"action": "get", "get": {"id": "TTF1"}}}}
+ ]},
+ "diag.cdx.cd274": {"agree": "total", "ways": [
+  ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "PD-L1", "--limit", "5"],
+  ["search", "diagnostic", "--source", "fda-cdx", "--biomarker", "pd-l1", "--limit", "5"],
+  {"mcp": {"name": "diagnostic", "arguments": {"action": "search", "search": {"source": "fda-cdx", "biomarker": "PD-L1", "limit": 5}}}}
+ ]}
+}

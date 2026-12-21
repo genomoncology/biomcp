@@ -1,0 +1,16 @@
+feature: drug-name-search
+story: "An article search whose drug-name lookup falls back to ChEMBL's salt record, as Pepaxto's does when MyChem fails its read of melphalan flufenamide's record, sends every name to PubMed as one tagged phrase, so a code with a salt word such as \"J1 hydrochloride\" is never searched as J1 and hydrochloride apart, and also searches the salt record's molecule, melphalan flufenamide."
+live_check: "Replays replies recorded live on 2026-12-10 (relay job m5:263), with one reply written by hand: MyChem answers its read of melphalan flufenamide's record (YQZNKYXGZSVEHI-VXKWHMMOSA-N) 503. Recorded live, Pepaxto's lookup ran out of time before that read; after ticket 1442 it reads that record second and finishes in time, so the fallback is reached by the read failing instead."
+verified: "On main the same fallback sent the names untagged: PubMed searched \"CK 1535\" as ck and 1535, \"J-1 HYDROCHLORIDE\" as j 1 and hydrochloride, and \"J1 hydrochloride\" as j1 and hydrochloride, and the reply counted 122 articles, 36 of them matched only through those split words (job m5:263, two rounds each). Main sends that untagged term, for which this replay holds no reply, so the case fails on main. Tagged, the names find the 86 articles that hold one of them."
+replay: article/salt-name-fallback
+steps:
+  - run: [search, article, Pepaxto, --limit, "3"]
+    expect:
+      /status: partial
+      /page/total: 86
+      /sources/0/source: mychem
+      /sources/1/source: chembl
+      /sources/2/source: pubmed
+      /sources/2/count: 86
+      /sources/0/notices/0/names: {includes: "MELPHALAN FLUFENAMIDE", excludes: "J1"}
+      /sources/0/notices/0/message: "Searched the names stated by chembl record CHEMBL4297403. Left out 2 of 12 names: \"J1\" (short code), \"J-1\" (short code). The name lookup failed: these are the names this source states for the typed name, and the drug's other names may be missing."

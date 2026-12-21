@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "cellosaurus",
+  "url": "https://api.cellosaurus.org/search/cell-line?q=var%3A%22MLL2%22&format=json&fields=ac%2Cid%2Csy%2Cox%2Cdi%2Cca%2Cvar&rows=3",
+  "exchanges": [
+    {
+      "fetched": 1796779100,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 368,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "Cellosaurus": {
+    "cell-line-list": []
+  }
+}
+      }
+    }
+  ]
+}

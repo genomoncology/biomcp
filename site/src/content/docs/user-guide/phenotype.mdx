@@ -1,0 +1,35 @@
+---
+title: "Phenotype entity"
+description: "The phenotype entity in BioMCP 1.0: its commands, sections, sources and one example with seizure (HP:0001250)."
+goal: The reader finds the commands, sections and sources for the phenotype entity and runs one example.
+reader: A BioMCP user or agent working with phenotype records
+kind: reference
+verified: 2026-10-27
+sidebar:
+  label: phenotype
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+import CommandTable from '../../../components/CommandTable.astro';
+
+A Human Phenotype Ontology term, with its disease and gene associations from the Monarch Initiative. Terms are terminology. Associations are the publisher's assertions, not diagnoses.
+
+## Commands
+
+<CommandTable entity="phenotype" />
+
+## Sections of get phenotype
+
+See [get phenotype](/reference/commands/get-phenotype/#sections) for supported sections, and [entities](/reference/entities/) for related commands.
+
+## Sources
+
+The [source reference](/reference/data-sources/) lists source terms and links to the commands each source supports.
+
+## Example
+
+<Example id="phenotype-search" />
+
+## Next
+
+[Diseases and phenotypes](/diseases-and-phenotypes/) walks through these commands with more examples. All <Fact k="counts.entities" /> entities are listed in the [entities reference](/reference/entities/).

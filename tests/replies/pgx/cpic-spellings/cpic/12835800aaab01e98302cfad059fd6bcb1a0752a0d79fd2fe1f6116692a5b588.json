@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=%2A&genesymbol=eq.G6PD&order=pairid.asc&limit=5&offset=0&cpiclevel=eq.c",
+  "exchanges": [
+    {
+      "fetched": 1792918640,
+      "status": 200,
+      "content_type": "application/json",
+      "content_range": "*/0",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": []
+      }
+    }
+  ]
+}

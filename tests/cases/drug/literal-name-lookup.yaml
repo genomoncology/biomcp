@@ -1,0 +1,34 @@
+feature: drug-name-get
+story: Each spelling of a drug name resolves to the same record, including names shaped like a MyChem key and an antibody whose first-ranked record MyChem keys by digits alone. A real key still reads its exact record.
+live_check: public
+replay: drug/literal-name-lookup/upper
+steps:
+  - run: [get, drug, NELARABINE]
+    expect:
+      /status: complete
+      /result/header/source: mychem
+      /result/header/id: IXOXBSCIXZEQEQ-UHTZMRCNSA-N
+      /result/header/name_resolution/input: NELARABINE
+    max_bytes: 9000
+  - run: [get, drug, AVOBENZONE]
+    expect:
+      /status: complete
+      /result/header/source: mychem
+      /result/header/id: XNEFYCZVKIDDMS-UHFFFAOYSA-N
+      /result/header/name_resolution/input: AVOBENZONE
+    max_bytes: 9000
+  - run: [get, drug, PEMBROLIZUMAB]
+    expect:
+      /status: complete
+      /result/header/source: mychem
+      /result/header/id: '187051801'
+      /result/header/name_resolution/input: PEMBROLIZUMAB
+    max_bytes: 9000
+  - run: [get, drug, DPT0O3T46P]
+    expect:
+      /status: complete
+      /query/input: DPT0O3T46P
+      /result/header: {omits: [name_resolution]}
+      /result/header/source: mychem
+      /result/header/id: DPT0O3T46P
+    max_bytes: 9000

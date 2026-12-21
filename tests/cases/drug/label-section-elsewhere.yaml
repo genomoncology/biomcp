@@ -1,0 +1,42 @@
+{
+  "verified": "tests/replies/drug/label-section-elsewhere/provenance.json records the live openFDA replies of 2026-12-08 (job j57622) and their body hashes; openFDA held 279 minoxidil labels, 26 with a boxed_warning field. The base commit 6c875b51a answered the same command complete with no boxed warning and no word of the other labels (job j57591). The Drugs@FDA reference-drug lookup the label rule adds was recorded live on 2026-12-08 (job j58425) and is listed in the same provenance file.",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "An agent asking whether minoxidil has a boxed warning is not told no: the name matches several FDA reference products, so the reply is partial and opens the first by application number, a topical Rogaine, which has no boxed warning; it says how many of the labels under the name carry one and offers the first of them as next reads, each asking for the same section. The label identity shows the route, so a topical label reads as topical.",
+  "replay": "drug/label-section-elsewhere",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "minoxidil",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/incomplete/1/at": "/result/label",
+        "/result/identity/id": "8bf0000c-95f3-4a4d-830b-f5ac1539823d",
+        "/result/identity/route": [
+          "TOPICAL"
+        ],
+        "/result/identity/name_resolution/total": 279,
+        "/result/label/state": "empty",
+        "/result/hint": "Womens Rogaine Unscented's label (set 8bf0000c-95f3-4a4d-830b-f5ac1539823d, version 4) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; 26 of the 279 labels under this name carry a boxed_warning section; next reads the first 5 of them",
+        "/next": {
+          "count": 5
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "--label-section",
+            "boxed_warning"
+          ]
+        }
+      },
+      "max_bytes": 4300
+    }
+  ]
+}

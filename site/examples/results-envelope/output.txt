@@ -1,0 +1,52 @@
+{
+  "schema": "biomcp.trial-page/20",
+  "status": "complete",
+  "query": {
+    "condition": [
+      "melanoma"
+    ],
+    "offset": 0,
+    "limit": 2
+  },
+  "sources": [
+    {
+      "source": "ctgov",
+      "use": "attribution",
+      "state": "ok",
+      "count": 3795,
+      "retrieved_count": 2,
+      "notices": [
+        {
+          "kind": "registry-release",
+          "data_date": "2026-12-09T10:00:05Z",
+          "message": "Separate registry release check reported 2026-12-09T10:00:05Z."
+        },
+        {
+          "kind": "request-guidance",
+          "message": "Trial NCT00730639: interventions omitted: 2; read all registered interventions with biomcp get trial NCT00730639 arms."
+        },
+        {
+          "kind": "request-guidance",
+          "message": "--condition is matched as registry text, so another spelling of a disease can return other trials; --condition-id with a MONDO or DOID ID searches one concept."
+        }
+      ]
+    }
+  ],
+  "next": [
+    {
+      "kind": "page",
+      "args": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma",
+        "--limit",
+        "2",
+        "--next-page",
+        "biomcp:ctgov-page:v1:76eaaac725102a7f0695e08e2343d715fc3c9faac8f54cbc8d66b4d3a94067d2",
+        "--offset",
+        "2"
+      ]
+    }
+  ]
+}

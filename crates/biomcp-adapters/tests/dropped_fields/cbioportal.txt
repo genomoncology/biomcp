@@ -1,0 +1,15 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/*/sortOrder
+/*/study
+/*/study/cancerTypeId
+/*/study/citation
+/*/study/description
+/*/study/groups
+/*/study/importDate
+/*/study/name
+/*/study/pmid
+/*/study/publicStudy
+/*/study/readPermission
+/*/study/referenceGenome
+/*/study/status
+/*/study/studyId

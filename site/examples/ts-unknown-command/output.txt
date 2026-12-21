@@ -1,0 +1,39 @@
+biomcp: usage.unknown_command: Unknown command "serach". Try biomcp help search.
+{
+  "schema": "biomcp.error/5",
+  "status": "usage",
+  "error": {
+    "option": "serach",
+    "code": "usage.unknown_command",
+    "message": "unknown command; use the suggested help command"
+  },
+  "next": [
+    {
+      "kind": "configure",
+      "args": [
+        "help",
+        "search"
+      ]
+    }
+  ]
+}
+exit code 2
+biomcp: usage.unknown_command: Unknown command "discover". Try biomcp help.
+{
+  "schema": "biomcp.error/5",
+  "status": "usage",
+  "error": {
+    "option": "discover",
+    "code": "usage.unknown_command",
+    "message": "unknown command; use the suggested help command"
+  },
+  "next": [
+    {
+      "kind": "configure",
+      "args": [
+        "help"
+      ]
+    }
+  ]
+}
+exit code 2

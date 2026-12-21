@@ -1,0 +1,117 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/product-information/scan-doc-epar-product-information_en.pdf",
+  "exchanges": [
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "1cb9f420a4294792a626c18205e9cc6b561efc6210b67488393de46554f02fc1-0.bin"
+      }
+    }
+  ]
+}

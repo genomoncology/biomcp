@@ -1,0 +1,289 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "drug-who-medicines",
+  "story": "WHO date-only ranges include every 2020 product newest first; names and inclusive year, month and day bounds filter the same local bundle, retaining native date cells.",
+  "replay": "drug/who-dates",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "who-pq"
+      ],
+      "expect": {
+        "/result/rows": 657
+      },
+      "max_bytes": 500
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "who-pq",
+        "--prequalified-from",
+        "2020",
+        "--prequalified-to",
+        "2020",
+        "--limit",
+        "50",
+        "--offset",
+        "0"
+      ],
+      "expect": {
+        "/page/total": 51,
+        "/page/returned": 50,
+        "/result/items/*/reference": [
+          "SYN-0088",
+          "SYN-0300",
+          "SYN-0301",
+          "SYN-0375",
+          "SYN-0625",
+          "SYN-0093",
+          "SYN-0241",
+          "SYN-0208",
+          "SYN-0298",
+          "SYN-0299",
+          "SYN-0493",
+          "SYN-0494",
+          "SYN-0079",
+          "SYN-0080",
+          "SYN-0373",
+          "SYN-0451",
+          "SYN-0611",
+          "SYN-0612",
+          "SYN-0219",
+          "SYN-0509",
+          "SYN-0082",
+          "SYN-0083",
+          "SYN-0084",
+          "SYN-0085",
+          "SYN-0485",
+          "SYN-0075",
+          "SYN-0076",
+          "SYN-0315",
+          "SYN-0316",
+          "SYN-0317",
+          "SYN-0220",
+          "SYN-0221",
+          "SYN-0222",
+          "SYN-0237",
+          "SYN-0238",
+          "SYN-0081",
+          "SYN-0077",
+          "SYN-0078",
+          "SYN-0112",
+          "SYN-0223",
+          "SYN-0236",
+          "SYN-0497",
+          "SYN-0498",
+          "SYN-0240",
+          "SYN-0508",
+          "SYN-0603",
+          "SYN-0614",
+          "SYN-0212",
+          "SYN-0623",
+          "SYN-0225"
+        ],
+        "/result/items/*/date_of_prequalification": [
+          "24  Dec,  2020",
+          "8  Dec,  2020",
+          "8  Dec,  2020",
+          "26  Nov,  2020",
+          "26  Nov,  2020",
+          "16  Nov,  2020",
+          "16  Nov,  2020",
+          "7  Nov,  2020",
+          "16  Oct,  2020",
+          "16  Oct,  2020",
+          "16  Oct,  2020",
+          "16  Oct,  2020",
+          "24  Sep,  2020",
+          "24  Sep,  2020",
+          "8  Sep,  2020",
+          "8  Sep,  2020",
+          "8  Sep,  2020",
+          "8  Sep,  2020",
+          "16  Aug,  2020",
+          "16  Aug,  2020",
+          "24  Jul,  2020",
+          "24  Jul,  2020",
+          "24  Jul,  2020",
+          "24  Jul,  2020",
+          "15  Jul,  2020",
+          "5  Jul,  2020",
+          "5  Jul,  2020",
+          "5  Jul,  2020",
+          "5  Jul,  2020",
+          "5  Jul,  2020",
+          "24  Jun,  2020",
+          "24  Jun,  2020",
+          "24  Jun,  2020",
+          "24  Jun,  2020",
+          "24  Jun,  2020",
+          "8  Jun,  2020",
+          "23  May,  2020",
+          "23  May,  2020",
+          "23  May,  2020",
+          "8  May,  2020",
+          "15  Apr,  2020",
+          "15  Apr,  2020",
+          "15  Apr,  2020",
+          "24  Mar,  2020",
+          "24  Mar,  2020",
+          "24  Mar,  2020",
+          "24  Mar,  2020",
+          "9  Mar,  2020",
+          "9  Mar,  2020",
+          "16  Feb,  2020"
+        ]
+      },
+      "max_bytes": 40000
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "who-pq",
+        "--prequalified-from",
+        "2020",
+        "--prequalified-to",
+        "2020",
+        "--limit",
+        "50",
+        "--offset",
+        "50"
+      ],
+      "expect": {
+        "/page/total": 51,
+        "/page/returned": 1,
+        "/result/items/*/reference": [
+          "SYN-0507"
+        ],
+        "/result/items/*/date_of_prequalification": [
+          "16  Feb,  2020"
+        ]
+      },
+      "max_bytes": 40000
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "who-pq",
+        "Trastuzumab",
+        "--prequalified-from",
+        "2020",
+        "--prequalified-to",
+        "2020"
+      ],
+      "expect": {
+        "/page/total": 6,
+        "/result/items/*/reference": [
+          "SYN-0075",
+          "SYN-0076",
+          "SYN-0081",
+          "SYN-0082",
+          "SYN-0083",
+          "SYN-0088"
+        ],
+        "/result/items/*/date_of_prequalification": [
+          "5  Jul,  2020",
+          "5  Jul,  2020",
+          "8  Jun,  2020",
+          "24  Jul,  2020",
+          "24  Jul,  2020",
+          "24  Dec,  2020"
+        ]
+      },
+      "max_bytes": 40000
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "who-pq",
+        "Trastuzumab",
+        "--prequalified-from",
+        "2020-07",
+        "--prequalified-to",
+        "2020-07"
+      ],
+      "expect": {
+        "/page/total": 4,
+        "/result/items/*/reference": [
+          "SYN-0075",
+          "SYN-0076",
+          "SYN-0082",
+          "SYN-0083"
+        ],
+        "/result/items/*/date_of_prequalification": [
+          "5  Jul,  2020",
+          "5  Jul,  2020",
+          "24  Jul,  2020",
+          "24  Jul,  2020"
+        ]
+      },
+      "max_bytes": 40000
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "who-pq",
+        "Trastuzumab",
+        "--prequalified-from",
+        "2020-07-05",
+        "--prequalified-to",
+        "2020-07-05"
+      ],
+      "expect": {
+        "/page/total": 2,
+        "/result/items/*/reference": [
+          "SYN-0075",
+          "SYN-0076"
+        ],
+        "/result/items/*/date_of_prequalification": [
+          "5  Jul,  2020",
+          "5  Jul,  2020"
+        ]
+      },
+      "max_bytes": 40000
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "who-pq"
+      ],
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/message": "WHO PQ search requires a name, --therapeutic-area or a --prequalified-from/--prequalified-to date range"
+      },
+      "max_bytes": 40000,
+      "exit": 2
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "who-pq",
+        "--prequalified-from",
+        "2021",
+        "--prequalified-to",
+        "2020"
+      ],
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "max_bytes": 40000,
+      "exit": 2
+    }
+  ],
+  "verified": "Synthetic finished-product CSV in the shape of the WHO export: same columns, quoting, row count, blank cells and date cell format, with every reference, name, applicant and category invented. Date cells keep the export's padded format, but each date moves to an invented day in the same month that no real WHO row uses, keeping order and ties, and each strength is an invented 17mg (0910). Dosage forms use five common terms. Expected 2020 products are projected from that synthetic file."
+}

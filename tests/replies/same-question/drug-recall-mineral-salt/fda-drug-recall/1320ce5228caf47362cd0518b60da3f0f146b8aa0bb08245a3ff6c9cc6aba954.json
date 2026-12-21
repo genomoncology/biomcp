@@ -1,0 +1,258 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22potassium%20chloride%22%20OR%20openfda.brand_name%3A%22potassium%20chloride%22%20OR%20openfda.generic_name%3A%22potassium%20chloride%22%20OR%20product_description%3A%22KCl%22%20OR%20openfda.brand_name%3A%22KCl%22%20OR%20openfda.generic_name%3A%22KCl%22%20OR%20product_description%3A%22E508%22%20OR%20openfda.brand_name%3A%22E508%22%20OR%20openfda.generic_name%3A%22E508%22%20OR%20product_description%3A%22K%2B10%22%20OR%20openfda.brand_name%3A%22K%2B10%22%20OR%20openfda.generic_name%3A%22K%2B10%22%20OR%20product_description%3A%22Nu-k%22%20OR%20openfda.brand_name%3A%22Nu-k%22%20OR%20openfda.generic_name%3A%22Nu-k%22%20OR%20product_description%3A%22B1653%22%20OR%20openfda.brand_name%3A%22B1653%22%20OR%20openfda.generic_name%3A%22B1653%22%20OR%20product_description%3A%22E%20508%22%20OR%20openfda.brand_name%3A%22E%20508%22%20OR%20openfda.generic_name%3A%22E%20508%22%20OR%20product_description%3A%22E-508%22%20OR%20openfda.brand_name%3A%22E-508%22%20OR%20openfda.generic_name%3A%22E-508%22%20OR%20product_description%3A%22K-tab%22%20OR%20openfda.brand_name%3A%22K-tab%22%20OR%20openfda.generic_name%3A%22K-tab%22%20OR%20product_description%3A%22Leo%20k%22%20OR%20openfda.brand_name%3A%22Leo%20k%22%20OR%20openfda.generic_name%3A%22Leo%20k%22%20OR%20product_description%3A%22Ten-k%22%20OR%20openfda.brand_name%3A%22Ten-k%22%20OR%20openfda.generic_name%3A%22Ten-k%22%20OR%20product_description%3A%22Duro-k%22%20OR%20openfda.brand_name%3A%22Duro-k%22%20OR%20openfda.generic_name%3A%22Duro-k%22%20OR%20product_description%3A%22Kloref%22%20OR%20openfda.brand_name%3A%22Kloref%22%20OR%20openfda.generic_name%3A%22Kloref%22%20OR%20product_description%3A%22Slow-k%22%20OR%20openfda.brand_name%3A%22Slow-k%22%20OR%20openfda.generic_name%3A%22Slow-k%22%20OR%20product_description%3A%22Diffu-k%22%20OR%20openfda.brand_name%3A%22Diffu-k%22%20OR%20openfda.generic_name%3A%22Diffu-k%22%20OR%20product_description%3A%22INS-508%22%20OR%20openfda.brand_name%3A%22INS-508%22%20OR%20openfda.generic_name%3A%22INS-508%22%20OR%20product_description%3A%22K-lease%22%20OR%20openfda.brand_name%3A%22K-lease%22%20OR%20openfda.generic_name%3A%22K-lease%22%20OR%20product_description%3A%22Kaon%20cl%22%20OR%20openfda.brand_name%3A%22Kaon%20cl%22%20OR%20openfda.generic_name%3A%22Kaon%20cl%22%20OR%20product_description%3A%22Klotrix%22%20OR%20openfda.brand_name%3A%22Klotrix%22%20OR%20openfda.generic_name%3A%22Klotrix%22%20OR%20product_description%3A%22Micro%20k%22%20OR%20openfda.brand_name%3A%22Micro%20k%22%20OR%20openfda.generic_name%3A%22Micro%20k%22%20OR%20product_description%3A%22Micro-k%22%20OR%20openfda.brand_name%3A%22Micro-k%22%20OR%20openfda.generic_name%3A%22Micro-k%22%20OR%20product_description%3A%22Pokonza%22%20OR%20openfda.brand_name%3A%22Pokonza%22%20OR%20openfda.generic_name%3A%22Pokonza%22%20OR%20product_description%3A%22Sando-k%22%20OR%20openfda.brand_name%3A%22Sando-k%22%20OR%20openfda.generic_name%3A%22Sando-k%22%20OR%20product_description%3A%22Sylvine%22%20OR%20openfda.brand_name%3A%22Sylvine%22%20OR%20openfda.generic_name%3A%22Sylvine%22%20OR%20product_description%3A%22Sylvite%22%20OR%20openfda.brand_name%3A%22Sylvite%22%20OR%20openfda.generic_name%3A%22Sylvite%22%20OR%20product_description%3A%22K-contin%22%20OR%20openfda.brand_name%3A%22K-contin%22%20OR%20openfda.generic_name%3A%22K-contin%22%20OR%20product_description%3A%22K-dur%2020%22%20OR%20openfda.brand_name%3A%22K-dur%2020%22%20OR%20openfda.generic_name%3A%22K-dur%2020%22%20OR%20product_description%3A%22Kaleorid%22%20OR%20openfda.brand_name%3A%22Kaleorid%22%20OR%20openfda.generic_name%3A%22Kaleorid%22%20OR%20product_description%3A%22Klor-con%22%20OR%20openfda.brand_name%3A%22Klor-con%22%20OR%20openfda.generic_name%3A%22Klor-con%22%20OR%20product_description%3A%22Kloref-s%22%20OR%20openfda.brand_name%3A%22Kloref-s%22%20OR%20openfda.generic_name%3A%22Kloref-s%22%29&limit=3&skip=0&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796999482,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 410,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-02",
+    "results": {
+      "skip": 0,
+      "limit": 3,
+      "total": 70
+    }
+  },
+  "results": [
+    {
+      "status": "Ongoing",
+      "city": "Allentown",
+      "state": "PA",
+      "country": "United States",
+      "classification": "Class I",
+      "openfda": {
+        "application_number": [
+          "NDA019632"
+        ],
+        "brand_name": [
+          "LACTATED RINGERS"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, POTASSIUM CHLORIDE, AND CALCIUM CHLORIDE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7750"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "POTASSIUM CHLORIDE",
+          "CALCIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "847630"
+        ],
+        "spl_id": [
+          "13f7b9a6-d2da-49fe-b7c2-11a4953b2aed"
+        ],
+        "spl_set_id": [
+          "d3d29c8f-c326-4097-814a-7f4e08c67068"
+        ],
+        "package_ndc": [
+          "0264-7750-00",
+          "0264-7750-10",
+          "0264-7750-20"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "451W47IQ8X",
+          "TU7HW0W0QT",
+          "660YQ98I10",
+          "M4I0D6VV5M"
+        ]
+      },
+      "product_type": "Drugs",
+      "event_id": "99633",
+      "recalling_firm": "B BRAUN MEDICAL INC",
+      "address_1": "861 Marcon Blvd",
+      "address_2": "N/A",
+      "postal_code": "18109-9577",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "initial_firm_notification": "Letter",
+      "distribution_pattern": "U.S. Nationwide",
+      "recall_number": "D-0832-2026",
+      "product_description": "Lactated Ringer's Injection USP, 1000 mL EXCEL container, Rx only, L7500, B. Braun Medical, Inc., Bethlehem, PA 18018-3524 USA, NDC 0264-7750-00",
+      "product_quantity": "23,688 bags",
+      "reason_for_recall": "Presence of Particulate matter.",
+      "recall_initiation_date": "20260812",
+      "center_classification_date": "20260903",
+      "report_date": "20260902",
+      "code_info": "Lot#: J4H077, Exp 30NOV2026."
+    },
+    {
+      "status": "Ongoing",
+      "city": "Allentown",
+      "state": "PA",
+      "country": "United States",
+      "classification": "Class I",
+      "openfda": {
+        "application_number": [
+          "NDA019632"
+        ],
+        "brand_name": [
+          "LACTATED RINGERS"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, POTASSIUM CHLORIDE, AND CALCIUM CHLORIDE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7750"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "POTASSIUM CHLORIDE",
+          "CALCIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "847630"
+        ],
+        "spl_id": [
+          "ace2a888-779f-426d-9ea4-592dd862e3cc"
+        ],
+        "spl_set_id": [
+          "f6d82772-638c-4584-b9d3-8833669f5963"
+        ],
+        "package_ndc": [
+          "0264-7750-07"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "451W47IQ8X",
+          "TU7HW0W0QT",
+          "660YQ98I10",
+          "M4I0D6VV5M"
+        ]
+      },
+      "product_type": "Drugs",
+      "event_id": "98795",
+      "recalling_firm": "B BRAUN MEDICAL INC",
+      "address_1": "861 Marcon Blvd",
+      "address_2": "",
+      "postal_code": "18109-9577",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "initial_firm_notification": "Press Release",
+      "distribution_pattern": "U.S.A. Nationwide",
+      "recall_number": "D-0540-2026",
+      "product_description": "Lactated Ringer's Injection USP, 1000 mL container, Rx only, B. Braun Medical, Inc., Bethlehem, PA 18018-3524 USA, NDC 0264-7750-07.",
+      "product_quantity": "95,412 containers",
+      "reason_for_recall": "Presence of Particulate Matter.",
+      "recall_initiation_date": "20260428",
+      "center_classification_date": "20260518",
+      "report_date": "20260513",
+      "code_info": "Lot #:J4P756, J4S843, Exp 5/31/2027",
+      "more_code_info": ""
+    },
+    {
+      "status": "Ongoing",
+      "city": "Allentown",
+      "state": "PA",
+      "country": "United States",
+      "classification": "Class II",
+      "openfda": {
+        "application_number": [
+          "NDA018681"
+        ],
+        "brand_name": [
+          "LACTATED RINGERS IRRIGATION"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, POTASSIUM CHLORIDE AND CALCIUM CHLORIDE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7389"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "IRRIGATION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "POTASSIUM CHLORIDE",
+          "CALCIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "847628"
+        ],
+        "spl_id": [
+          "4bf1e3a5-1742-4843-ad41-f4e7c9c2936e"
+        ],
+        "spl_set_id": [
+          "0db56c7a-2b8f-4593-8591-2c481c92b2cf"
+        ],
+        "package_ndc": [
+          "0264-7389-60"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "451W47IQ8X",
+          "TU7HW0W0QT",
+          "660YQ98I10",
+          "M4I0D6VV5M"
+        ]
+      },
+      "product_type": "Drugs",
+      "event_id": "98693",
+      "recalling_firm": "B BRAUN MEDICAL INC",
+      "address_1": "861 Marcon Blvd",
+      "address_2": "N/A",
+      "postal_code": "18109-9577",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "initial_firm_notification": "Letter",
+      "distribution_pattern": "US Nationwide.",
+      "recall_number": "D-0498-2026",
+      "product_description": "LACTATED RINGER'S IRRIGATION, 3000 mL bags, Sterile, Ex only, B. Braun Medical Inc., Bethlehem, PA 18018-3524, USA, NDC: 0264-7389-60.",
+      "product_quantity": "54,540 bags",
+      "reason_for_recall": "Lack of Assurance of Sterility; potential for leakage from the diaphragm port once the foil is removed.",
+      "recall_initiation_date": "20260402",
+      "center_classification_date": "20260428",
+      "report_date": "20260429",
+      "code_info": "Lot # J5E234, J5E236, Exp Date: 30APR2028; Lot # J5H158, J5H159, J5H160, J5H161,  J5H162, J5H163, J5H174, J5H175, Exp Date: 31MAY2028.",
+      "more_code_info": ""
+    }
+  ]
+}
+      }
+    }
+  ]
+}

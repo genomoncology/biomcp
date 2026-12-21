@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "total": 177,
+  "items": [
+    {
+      "project": "5R00CA276700-05",
+      "core_project": "R00CA276700",
+      "fiscal_year": 2027,
+      "title": "Mechanistic Basis for ERK in driving KRAS-dependent pancreatic cancer",
+      "activity": "R00",
+      "award_amount": 224100,
+      "start": "2023-07-01",
+      "end": "2027-11-30",
+      "url": "https://reporter.nih.gov/project-details/11463852"
+    },
+    {
+      "project": "5R21CA295906-02",
+      "core_project": "R21CA295906",
+      "fiscal_year": 2026,
+      "title": "Targeting SMARCA2 to overcome resistance of SMARCA4-mutant lung cancer to KRAS G12C inhibitors",
+      "activity": "R21",
+      "award_amount": 152873,
+      "start": "2025-01-01",
+      "end": "2026-12-31",
+      "url": "https://reporter.nih.gov/project-details/11251746"
+    },
+    {
+      "project": "5R01CA279264-04",
+      "core_project": "R01CA279264",
+      "fiscal_year": 2026,
+      "title": "Mechanisms of adaptation and resistance to emerging therapies for lung cancer",
+      "activity": "R01",
+      "award_amount": 514185,
+      "start": "2023-05-01",
+      "end": "2028-04-30",
+      "url": "https://reporter.nih.gov/project-details/11319754"
+    }
+  ]
+}

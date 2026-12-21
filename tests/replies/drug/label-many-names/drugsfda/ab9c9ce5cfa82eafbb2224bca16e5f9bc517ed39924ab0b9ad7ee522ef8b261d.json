@@ -1,0 +1,327 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA213320%22%20OR%20%22ANDA213344%22%20OR%20%22ANDA213359%22%20OR%20%22ANDA213651%22%20OR%20%22ANDA213962%22%20OR%20%22ANDA215008%22%20OR%20%22ANDA215629%22%20OR%20%22ANDA217631%22%20OR%20%22ANDA219151%22%20OR%20%22NDA021748%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-07",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "10",
+                  "submission_status": "AP",
+                  "submission_status_date": "20110413",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "37577",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2011/021748s010lbl.pdf",
+                      "date": "20110415",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "6111",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2011/021748s010ltr.pdf",
+                      "date": "20110419",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20100225",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "28515",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/021748s008ltr.pdf",
+                      "date": "20100303",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "4",
+                  "submission_status": "AP",
+                  "submission_status_date": "20071228",
+                  "review_priority": "N/A",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "19",
+                  "submission_status": "AP",
+                  "submission_status_date": "20151027",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "20061101",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "6110",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/021748s002ltr.pdf",
+                      "date": "20061106",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "37575",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2006/021748s002lbl.pdf",
+                      "date": "20061106",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "25",
+                  "submission_status": "AP",
+                  "submission_status_date": "20181107",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "56400",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/021748s025lbl.pdf",
+                      "date": "20181109",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "56459",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/021748Orig1s025ltr.pdf",
+                      "date": "20181115",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "31",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260811",
+                  "review_priority": "901 REQUIRED",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "86902",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/021748Orig1s031ltr.pdf",
+                      "date": "20260814",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "86915",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021748s031lbl.pdf",
+                      "date": "20260818",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "20090616",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "28514",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/021748s005ltr.pdf",
+                      "date": "20090623",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "37576",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021748s005lbl.pdf",
+                      "date": "20090622",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20050603",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 5",
+                  "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+                  "application_docs": [
+                    {
+                      "id": "16302",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2005/021748lbl.pdf",
+                      "date": "20050607",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "21802",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2005/021748s000_GlumetzaTOC.html",
+                      "date": "20060907",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "28513",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/021748ltr.pdf",
+                      "date": "20050607",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "20",
+                  "submission_status": "AP",
+                  "submission_status_date": "20170405",
+                  "review_priority": "901 REQUIRED",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "47927",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/021748s020lbl.pdf",
+                      "date": "20170411",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA021748",
+              "sponsor_name": "SANTARUS INC",
+              "openfda": {
+                "application_number": [
+                  "NDA021748"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE",
+                  "GLUMETZA"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Oceanside Pharmaceuticals",
+                  "Santarus, Inc."
+                ],
+                "product_ndc": [
+                  "68682-018",
+                  "68682-021",
+                  "68682-017",
+                  "68012-002",
+                  "68012-003",
+                  "68012-004"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1807888",
+                  "1807915",
+                  "861015",
+                  "861018"
+                ],
+                "spl_id": [
+                  "26e1cf7e-cc48-cc39-e063-6394a90a62cc",
+                  "8aee004e-3e08-4791-a09a-cb17bb5230ca"
+                ],
+                "spl_set_id": [
+                  "74d32a8a-c4c2-4dbb-b376-eea3f8fa64d7",
+                  "fb832474-88d9-4e29-95cd-fbc446944cc4"
+                ],
+                "package_ndc": [
+                  "68682-021-50",
+                  "68682-017-10",
+                  "68682-018-90",
+                  "68012-002-13",
+                  "68012-002-92",
+                  "68012-003-16",
+                  "68012-003-97",
+                  "68012-004-50"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "002",
+                  "reference_drug": "Yes",
+                  "brand_name": "GLUMETZA",
+                  "active_ingredients": [
+                    {
+                      "name": "METFORMIN HYDROCHLORIDE",
+                      "strength": "1GM"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "TABLET, EXTENDED RELEASE",
+                  "route": "ORAL",
+                  "marketing_status": "Discontinued",
+                  "te_code": "AB3"
+                },
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "GLUMETZA",
+                  "active_ingredients": [
+                    {
+                      "name": "METFORMIN HYDROCHLORIDE",
+                      "strength": "500MG"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "TABLET, EXTENDED RELEASE",
+                  "route": "ORAL",
+                  "marketing_status": "Discontinued",
+                  "te_code": "AB3"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"method":"GET","source":"cellosaurus","url":"https://api.cellosaurus.org/search/cell-line?q=dr%3A%221%22&format=txt&fields=ac&rows=0","exchanges":[{"fetched":1796264150,"status":200,"content_type":"text/plain; charset=utf-8","delay_ms":0,"retry_after_ms":null,"body":{"kind":"sidecar","value":"fa1b87f41ee1454350bb6de86e28626ebd412d4db08cc9be1b168fb1daecc12e-0.bin"}}]}

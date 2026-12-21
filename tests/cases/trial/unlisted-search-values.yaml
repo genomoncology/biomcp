@@ -1,0 +1,18 @@
+{
+  "feature": "trial-search",
+  "story": "A search row keeps a registry status or phase that is not on the registry's published list as written, beside the row's other values, instead of dropping it.",
+  "replay": "trial/unlisted-values",
+  "verified": "Synthetic edit of the row-fields recording; the changed values are listed in tests/replies/trial/unlisted-values/README.md.",
+  "steps": [
+    {
+      "run": ["search", "trial", "--condition", "uveal melanoma", "--phase", "3", "--limit", "3"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/nct_id": "NCT01974752",
+        "/result/items/0/status": "SYNTHETIC_NEW_STATUS",
+        "/result/items/0/phases": {"equals": ["PHASE3", "SYNTHETIC_PHASE"]},
+        "/result/items/1/status": "UNKNOWN"
+      }
+    }
+  ]
+}

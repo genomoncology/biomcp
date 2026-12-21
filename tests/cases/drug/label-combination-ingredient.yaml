@@ -1,0 +1,26 @@
+feature: drug-name-get
+story: A label read for sacubitril stays absent and offers a search for the requested ingredient. Following it finds labels for combination products.
+live_check: public
+verified: BioMCP recorded the public openFDA drug-label and Drugs@FDA replies and the MyChem.info identity replies on 2026-11-30 in job j51012. Both commands shared one MyChem request with identical replies. The replay keeps the two exchanges from the label read for that request.
+replay: drug/label-combination-ingredient
+steps:
+  - run: [get, drug, sacubitril, label, --label-section, boxed_warning]
+    mcp: [get, drug, sacubitril, label, --label-section, boxed_warning]
+    exit: 1
+    expect:
+      /status: absent
+      /query/input: sacubitril
+      /query/source: openfda-label
+      "": {omits: [result]}
+      /sources/0/notices/*/message:
+        includes: 'openFDA could not verify a label for "sacubitril". Search openFDA labels for that name to find candidates, including possible combination products.'
+      /next/0/kind: disambiguate
+      /next/0/args:
+        includes_all_of: [search, drug, sacubitril, --source, openfda-label]
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /query/query: sacubitril
+      /query/source: openfda-label
+      /result/items/*/name:
+        includes_all_of: [Sacubitril and Valsartan, ENTRESTO]

@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=10.22541%2Fau.173561968.84978762%2Fv1%5Bdoi%5D&retmax=9999&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796045984,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 1,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "esearchresult": {
+            "count": "0",
+            "idlist": []
+          }
+        }
+      }
+    }
+  ]
+}

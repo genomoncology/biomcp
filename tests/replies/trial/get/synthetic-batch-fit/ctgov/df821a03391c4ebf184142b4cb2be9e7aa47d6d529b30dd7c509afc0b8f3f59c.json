@@ -1,0 +1,575 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies/NCT03548987",
+  "exchanges": [
+    {
+      "fetched": 1797300000,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "protocolSection": {
+            "identificationModule": {
+              "nctId": "NCT03548987",
+              "briefTitle": "Synthetic Fit Study 1 (SYN-FIT-1)",
+              "acronym": "SYN-FIT-1",
+              "officialTitle": "A Phase 3, Randomized, Double-Blind, Placebo-Controlled Study Evaluating Efficacy and Safety in SYN-FIT-1",
+              "secondaryIdInfos": [
+                {
+                  "id": "SYN-FIT-2026-001",
+                  "type": "OTHER"
+                }
+              ]
+            },
+            "statusModule": {
+              "overallStatus": "COMPLETED",
+              "startDateStruct": {
+                "date": "2020-01-10",
+                "type": "ACTUAL"
+              },
+              "primaryCompletionDateStruct": {
+                "date": "2022-01-15",
+                "type": "ACTUAL"
+              },
+              "completionDateStruct": {
+                "date": "2022-10-11",
+                "type": "ACTUAL"
+              },
+              "resultsFirstPostDateStruct": {
+                "date": "2023-01-11",
+                "type": "ACTUAL"
+              },
+              "lastUpdatePostDateStruct": {
+                "date": "2024-06-11",
+                "type": "ACTUAL"
+              }
+            },
+            "sponsorCollaboratorsModule": {
+              "leadSponsor": {
+                "name": "Synthetic Sponsor 1 Pharma"
+              }
+            },
+            "descriptionModule": {
+              "briefSummary": "[SYN-FIT-1] Synthetic Phase 3 multicenter clinical study evaluating investigational therapy versus placebo over 72 weeks. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. "
+            },
+            "conditionsModule": {
+              "conditions": [
+                "Obesity",
+                "Overweight"
+              ]
+            },
+            "designModule": {
+              "studyType": "INTERVENTIONAL",
+              "phases": [
+                "PHASE3"
+              ],
+              "designInfo": {
+                "primaryPurpose": "TREATMENT"
+              },
+              "enrollmentInfo": {
+                "count": 1961,
+                "type": "ACTUAL"
+              }
+            },
+            "armsInterventionsModule": {
+              "armGroups": [
+                {
+                  "label": "SYN-FIT-1 Active Arm 1",
+                  "type": "EXPERIMENTAL",
+                  "description": "Participants receive synthetic active agent dose level 1 once weekly for 72 weeks with standardized counseling and periodic metabolic assessments.",
+                  "interventionNames": [
+                    "Drug: Synthetic Agent 1"
+                  ]
+                },
+                {
+                  "label": "SYN-FIT-1 Active Arm 2",
+                  "type": "EXPERIMENTAL",
+                  "description": "Participants receive synthetic active agent dose level 2 once weekly for 72 weeks with standardized counseling and periodic metabolic assessments.",
+                  "interventionNames": [
+                    "Drug: Synthetic Agent 2"
+                  ]
+                },
+                {
+                  "label": "SYN-FIT-1 Active Arm 3",
+                  "type": "EXPERIMENTAL",
+                  "description": "Participants receive synthetic active agent dose level 3 once weekly for 72 weeks with standardized counseling and periodic metabolic assessments.",
+                  "interventionNames": [
+                    "Drug: Synthetic Agent 3"
+                  ]
+                },
+                {
+                  "label": "SYN-FIT-1 Placebo Arm",
+                  "type": "PLACEBO_COMPARATOR",
+                  "description": "Participants receive matching placebo once weekly for 72 weeks with standardized counseling.",
+                  "interventionNames": [
+                    "Drug: Matching Placebo"
+                  ]
+                }
+              ],
+              "interventions": [
+                {
+                  "type": "DRUG",
+                  "name": "Synthetic Agent 1",
+                  "description": "Once-weekly subcutaneous synthetic investigational therapy at dose level 1 for SYN-FIT-1.",
+                  "armGroupLabels": [
+                    "SYN-FIT-1 Active Arm 1"
+                  ]
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Synthetic Agent 2",
+                  "description": "Once-weekly subcutaneous synthetic investigational therapy at dose level 2 for SYN-FIT-1.",
+                  "armGroupLabels": [
+                    "SYN-FIT-1 Active Arm 2"
+                  ]
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Synthetic Agent 3",
+                  "description": "Once-weekly subcutaneous synthetic investigational therapy at dose level 3 for SYN-FIT-1.",
+                  "armGroupLabels": [
+                    "SYN-FIT-1 Active Arm 3"
+                  ]
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Matching Placebo",
+                  "description": "Matched subcutaneous placebo administered once weekly in SYN-FIT-1.",
+                  "armGroupLabels": [
+                    "SYN-FIT-1 Placebo Arm"
+                  ]
+                }
+              ]
+            },
+            "outcomesModule": {
+              "primaryOutcomes": [
+                {
+                  "measure": "SYN-FIT-1 Primary Endpoint 1: Percent Change in Body Weight from Baseline to Week 72",
+                  "description": "Mean percent change from baseline in body weight assessed at Week 72 across all randomized participants in SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-1 Primary Endpoint 2: Percent Change in Body Weight from Baseline to Week 72",
+                  "description": "Mean percent change from baseline in body weight assessed at Week 72 across all randomized participants in SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                }
+              ],
+              "secondaryOutcomes": [
+                {
+                  "measure": "SYN-FIT-1 Secondary Endpoint 1: Cardiometabolic Marker 1 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 1 measured at Week 72 for SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-1 Secondary Endpoint 2: Cardiometabolic Marker 2 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 2 measured at Week 72 for SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-1 Secondary Endpoint 3: Cardiometabolic Marker 3 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 3 measured at Week 72 for SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-1 Secondary Endpoint 4: Cardiometabolic Marker 4 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 4 measured at Week 72 for SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-1 Secondary Endpoint 5: Cardiometabolic Marker 5 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 5 measured at Week 72 for SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-1 Secondary Endpoint 6: Cardiometabolic Marker 6 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 6 measured at Week 72 for SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-1 Secondary Endpoint 7: Cardiometabolic Marker 7 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 7 measured at Week 72 for SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-1 Secondary Endpoint 8: Cardiometabolic Marker 8 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 8 measured at Week 72 for SYN-FIT-1.",
+                  "timeFrame": "Baseline to Week 72"
+                }
+              ]
+            }
+          },
+          "resultsSection": {
+            "participantFlowModule": {
+              "preAssignmentDetails": "Participants screened for SYN-FIT-1 before randomization.",
+              "recruitmentDetails": "Multicenter recruitment for SYN-FIT-1 across North America and Europe.",
+              "groups": [
+                {
+                  "id": "FG000",
+                  "title": "SYN-FIT-1 Cohort 1",
+                  "description": "Synthetic flow group 1 for SYN-FIT-1. Receiving assigned synthetic once-weekly regimen with standardized lifestyle counseling and scheduled efficacy assessments through Week 72."
+                },
+                {
+                  "id": "FG001",
+                  "title": "SYN-FIT-1 Cohort 2",
+                  "description": "Synthetic flow group 2 for SYN-FIT-1. Receiving assigned synthetic once-weekly regimen with standardized lifestyle counseling and scheduled efficacy assessments through Week 72."
+                },
+                {
+                  "id": "FG002",
+                  "title": "SYN-FIT-1 Cohort 3",
+                  "description": "Synthetic flow group 3 for SYN-FIT-1. Receiving assigned synthetic once-weekly regimen with standardized lifestyle counseling and scheduled efficacy assessments through Week 72."
+                },
+                {
+                  "id": "FG003",
+                  "title": "SYN-FIT-1 Cohort 4",
+                  "description": "Synthetic flow group 4 for SYN-FIT-1. Receiving assigned synthetic once-weekly regimen with standardized lifestyle counseling and scheduled efficacy assessments through Week 72."
+                }
+              ],
+              "periods": [
+                {
+                  "title": "SYN-FIT-1 Period 1 (Weeks 0-12)",
+                  "milestones": [
+                    {
+                      "type": "STARTED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "50"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "50"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "50"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "50"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "8"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "8"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "SYN-FIT-1 Period 2 (Weeks 12-24)",
+                  "milestones": [
+                    {
+                      "type": "STARTED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "40"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "40"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "40"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "40"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "8"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "8"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "SYN-FIT-1 Period 3 (Weeks 24-36)",
+                  "milestones": [
+                    {
+                      "type": "STARTED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "30"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "30"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "30"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "30"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "8"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "numSubjects": "8"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

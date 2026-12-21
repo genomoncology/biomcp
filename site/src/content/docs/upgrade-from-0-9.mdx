@@ -1,0 +1,99 @@
+---
+title: Upgrade from BioMCP 0.9
+description: What changes when you move from BioMCP 0.9 to 1.0, with a table from old commands to new, the MCP tool change, JSON output, configuration and keys, and the steps to upgrade.
+goal: The reader upgrades a 0.9 installation, updates scripts and MCP clients to the 1.0 commands, and checks the result.
+reader: A BioMCP 0.9 user with scripts, agents or MCP clients that call it
+kind: how-to
+verified: 2026-10-27
+---
+import Example from '../../components/Example.astro';
+import Fact from '../../components/Fact.astro';
+
+This page moves a BioMCP 0.9 setup to BioMCP <Fact k="version" />. The package name `biomcp-cli`, the `biomcp` command and the stdio `serve` argument stay the same. Commands, output and the MCP tools change.
+
+## Who is affected
+
+- Scripts that call `biomcp` commands or parse its output.
+- MCP clients bound to the 0.9 per-[entity](/reference/entities/) tools.
+- Anyone with a 0.9 configuration file or keys.
+
+## What changed
+
+| Area | 0.9 | 1.0 |
+| --- | --- | --- |
+| Default output | Markdown | JSON. Add `--format md` or set `"format": "md"` in `config.json`. |
+| MCP tools | Several typed tools | <Fact k="counts.mcp_tools" /> tools by default: <Fact k="mcp_tools" />. To list the entity tools or keep the `biomcp` tool, see [choose the MCP tools](#choose-the-mcp-tools). |
+| Grammar | Helper commands such as `variant articles` and `disease drugs` | `search ENTITY`, `get ENTITY ID [section...]`, `ENTITY RELATION ID`. Helpers became search filters. |
+| Sources | Fallbacks between sources | `--source` is explicit and never falls back. |
+| [Bundles](/local-data/) | `X sync`, such as `ema sync` | `sync X`, such as `biomcp sync ema`. |
+| HTTP server | `serve-http` | `serve --http ADDR` with `--allow-host HOST`. |
+| Cache | `cache clean`, `cache path`, `cache stats`, `cache clear` | `store clean`. |
+| Keys | Environment variables | `biomcp key set SOURCE`, or the same environment variables. |
+| Updates | `biomcp update`, `biomcp uninstall` | Your package manager or installer. |
+
+## Choose the MCP tools
+
+`biomcp mcp-config` prints `"args": ["serve"]`, which lists `search_tools` and `call_tool`. The agent finds the tool it needs with the first and runs it with the second. A client or prompt that names other tools needs one of these changes:
+
+| To list | Client arguments | Or in `config.json` |
+| --- | --- | --- |
+| The `biomcp` tool, which takes the same words as the command line, with `search` and `fetch` | `["serve", "--tool-mode", "single"]` | `"mcp_tool_mode": "single"` |
+| Every typed tool, such as `gene` and `trial` | `["serve", "--catalog", "full"]` | `"mcp_catalog": "full"` |
+
+Use the first row to keep a setup that calls the `biomcp` tool. A setup that already selects `"mcp_tool_mode": "typed"` now lists the two compact tools as well, so it needs the second row to keep the full list.
+
+## Old command to new command
+
+| 0.9 | 1.0 |
+| --- | --- |
+| `biomcp search trial --mutation "BRAF V600E"` | `biomcp search trial --variant "BRAF V600E"` |
+| `biomcp variant articles BRAF V600E` | `biomcp search article --gene BRAF --variant V600E` |
+| `biomcp disease articles melanoma` | `biomcp search article --disease melanoma` |
+| `biomcp drug interactions NAME` | `biomcp get drug ID interactions --source ddinter` |
+| `biomcp drug adverse-events NAME` | `biomcp search adverse-event NAME` |
+| `biomcp get article ID --pdf` | `biomcp article pdf ID --save PATH` |
+| `biomcp ema sync` | `biomcp sync ema` |
+| `biomcp serve-http` | `biomcp serve --http ADDR` |
+| `biomcp cache clean` | `biomcp store clean` |
+| `biomcp list` | `biomcp help` |
+| `biomcp mcp tools` | your client's tool list, or the [MCP tools reference](/reference/mcp-server/) |
+
+The [command map](/reference/upgrade-map/) lists every 0.9 command with its outcome and the options 1.0 drops. Dropped commands include `discover`, `search all`, every `chart` command, study analytics, `update`, `uninstall` and `cvx sync`.
+
+## What an old flag returns
+
+A retired option names its replacement:
+
+<Example id="ts-retired" />
+
+An unrecognized command such as `discover` returns `usage.unknown_command`. The retired `search all` command points to the entity searches:
+
+<Example id="ts-dropped-search" />
+
+See [fix BioMCP usage errors](/troubleshooting/usage-errors/#an-unknown-or-dropped-command).
+
+## Steps
+
+1. Upgrade with the channel that installed 0.9: `uv tool upgrade biomcp-cli`, `brew upgrade biomcp`, a new container tag, or the installer script. See [install](/getting-started/installation/).
+2. Run `biomcp version` and check it prints <Fact k="version" />.
+3. Replace MCP client configuration with the output of `biomcp mcp-config`. Remove bindings to the old per-entity tools. To keep the `biomcp` tool or list every typed tool, add the arguments from [choose the MCP tools](#choose-the-mcp-tools). See [connect an agent](/getting-started/mcp-clients/).
+4. Store keys with `biomcp key set SOURCE`. See [keys and configuration](/getting-started/api-keys/) for environment variables, including `ALPHAGENOME_API_KEY` for AlphaGenome.
+5. Write a new `config.json` from the [settings table](/getting-started/api-keys/config-file/#settings). 1.0 rejects unknown settings, so do not copy a 0.9 file whole.
+6. Update scripts to the new commands and to JSON output, or add `--format md`.
+7. Run `biomcp sync` for each bundle you use; see [local data](/local-data/).
+8. Reinstall the agent skill with `biomcp skill install DIR --force`.
+
+## Checks
+
+- `biomcp version` prints the new version.
+- `biomcp get gene BRAF` returns `"status": "complete"`.
+- A client that starts plain `biomcp serve` lists `search_tools` and `call_tool`.
+
+## Known issues
+
+- Use the command map to find replacements for dropped commands.
+- 1.0 has no CVX vaccine lookup, KEGG, MedlinePlus, DGIdb or PharmacoDB data, and no charts.
+
+## Next
+
+Look up the details of any command in the [reference](/reference/). To keep using 0.9 for now, read the [BioMCP 0.9 documentation](/archive-0-9/).

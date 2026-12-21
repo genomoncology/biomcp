@@ -1,0 +1,128 @@
+{
+ "projection": "openFDA label name pages keep native identity, harmonized fields, product data and the indications section only (effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage); every other reply, meta and request identity are the original live reply's.",
+ "job": "j57691",
+ "originals": [
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA020357%22&limit=1",
+   "sha256": "eed01c0ede6da7a425fa9bd87845fd591cdb9c8305453c96b0596d3faa8cc82f",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22Glucophage%22%20OR%20products.active_ingredients.name%3A%22Glucophage%22&limit=50",
+   "sha256": "a2ca3433ba45dc161078ce9c70dc753da7f8d6e7fab57fc6377f325b1d4a0b2a",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22NDA020357%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "9f449d4bcc512159a7a17cce4545fd74fa68c71c1f19472fd285b5b697d17b0b",
+   "status": 404,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Glucophage%22%20OR%20openfda.generic_name%3A%22Glucophage%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "a6a5a6cd8595d07efaa1e8bbb4ff4a239302e05fd126ffbd9ccf16085e3dd11f",
+   "status": 404,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22METFORMIN%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22METFORMIN%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "987e559af0d8616e5953446ddc50a9828c7f513d7f031cf834aa84cfa6370efc",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22METFORMIN%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22METFORMIN%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "f41ad19d22db385483ef9669d8454566fd627521fab663d12ccaa86cfcb96654",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22METFORMIN%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22METFORMIN%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=150",
+   "sha256": "34a7c582c591eb5f71bb521ec9538c25d6fc0a2b366597643a587f83fd18a2eb",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22METFORMIN%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22METFORMIN%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=200",
+   "sha256": "1dbd9677f2d509e74144125fa6d6225b12c6faa3330fdd52aac031553c89c90d",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22METFORMIN%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22METFORMIN%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=250",
+   "sha256": "9447408382dd3f4c5ba6ba5ad5d842c5a1f62f3fc820603b9d9baa8b7dc99072",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22METFORMIN%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22METFORMIN%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=300",
+   "sha256": "c43fa06d03ec446dc94923c3c53ed89e9e45c7161f4f0de2f5238e7be70ec223",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22METFORMIN%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22METFORMIN%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=350",
+   "sha256": "bb15b5d5b1dce7f9eaaca62b16a1cb0a0a6d9882320ae87985c03ca3f1b4ce8b",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22METFORMIN%20HYDROCHLORIDE%22%20OR%20openfda.generic_name%3A%22METFORMIN%20HYDROCHLORIDE%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "607eddd2a2b3ef0dcdd5e160d132bfa9d68daad8831232d80a6fcb2676073b05",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22fb832474-88d9-4e29-95cd-fbc446944cc4%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "0468298b995a1fec3051028f94ccb1211f815397b02a5d077790de91fb806375",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA020357",
+   "sha256": "98c4190df124d7fe2a15f9fa6a6c8b070e683acc6e9a42cac8a214e6c82c1f84",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Glucophage",
+   "sha256": "06006219ef3bd2ca8fa173336abccaa722f7e706ea74951e945a82786349d441",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=fb832474-88d9-4e29-95cd-fbc446944cc4",
+   "sha256": "fd571c6394909c125d9cb73c3922934f0f6cb717e7db97982bcfffac310baa6e",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://mychem.info/v1/query?q=Glucophage&size=50&from=0&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+   "sha256": "684b49ccfee5147d38b63c24391b7c73d5de028a243da35138cd9eec73cb5e13",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22Glucophage%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Glucophage%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+   "sha256": "4c57a1d8168cebdaf79d3a11049218c18578924c460aea9021e769919b5bf50b",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA213334%22%20OR%20%22ANDA213344%22%20OR%20%22ANDA213359%22%20OR%20%22ANDA213651%22%20OR%20%22ANDA213962%22%20OR%20%22ANDA214629%22%20OR%20%22ANDA215008%22%20OR%20%22ANDA215629%22%20OR%20%22ANDA217631%22%20OR%20%22ANDA219151%22%20OR%20%22NDA021748%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "54bd8a947c781a7385f05f8833123c9f74fd87b10daf320158d08ceafeea4960",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58425"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA075965%22%20OR%20%22ANDA075972%22%20OR%20%22ANDA075973%22%20OR%20%22ANDA076756%22%20OR%20%22ANDA077060%22%20OR%20%22ANDA077078%22%20OR%20%22ANDA077095%22%20OR%20%22ANDA077336%22%20OR%20%22ANDA077880%22%20OR%20%22ANDA078321%22%20OR%20%22ANDA078596%22%20OR%20%22ANDA079118%22%20OR%20%22ANDA090295%22%20OR%20%22ANDA090564%22%20OR%20%22ANDA090692%22%20OR%20%22ANDA090888%22%20OR%20%22ANDA091664%22%20OR%20%22ANDA200690%22%20OR%20%22ANDA201991%22%20OR%20%22ANDA202306%22%20OR%20%22ANDA203686%22%20OR%20%22ANDA203769%22%20OR%20%22ANDA203832%22%20OR%20%22ANDA205096%22%20OR%20%22ANDA205330%22%20OR%20%22ANDA206145%22%20OR%20%22ANDA206955%22%20OR%20%22ANDA207427%22%20OR%20%22ANDA209303%22%20OR%20%22ANDA209694%22%20OR%20%22ANDA209882%22%20OR%20%22ANDA209993%22%20OR%20%22ANDA211052%22%20OR%20%22ANDA211163%22%20OR%20%22ANDA211309%22%20OR%20%22ANDA212448%22%20OR%20%22ANDA212677%22%20OR%20%22ANDA212681%22%20OR%20%22ANDA212969%22%20OR%20%22ANDA213320%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404,
+   "retrieved": "2026-12-08",
+   "job": "j58425"
+  }
+ ]
+}

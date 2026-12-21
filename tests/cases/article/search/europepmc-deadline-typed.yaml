@@ -1,0 +1,24 @@
+feature: article-search
+story: A typed Europe PMC deadline names the wait that expired and gives a runnable PubMed search.
+live_check: Synthetic source deadline and restart.
+replay: article/search/synthetic-europepmc-deadline
+config:
+  mcp_tool_mode: typed
+steps:
+  - mcp_call:
+      name: article
+      arguments:
+        action: search
+        search: {query: tebentafusp, source: [europepmc], exact_term: true, limit: 3}
+    is_error: true
+    expect:
+      /status: failed
+      /sources/0/reason: deadline-exceeded
+      /sources/0/notices/*/message:
+        includes: The Europe PMC search exceeded BioMCP's wait limit before a usable reply arrived.
+      /next/0/arguments/search/source: [pubmed]
+      /next/1/kind: restart
+      /next/1/name: article
+      /next/1/arguments/search/source: [europepmc]
+      /next/*/kind:
+        excludes: fresh

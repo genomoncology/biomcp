@@ -1,0 +1,19 @@
+feature: drug-label
+story: A DailyMed label that names another application is refused, even when DailyMed listed its set under the application asked for.
+live_check: Local synthetic replay only. The label is the recorded Abrysvo label with its application number changed to the made-up BLA999999.
+replay: drug/label-dailymed-other-application
+steps:
+  - run: [get, drug, BLA125769, label, --label-section, warnings_and_cautions]
+    exit: 4
+    expect:
+      /status: failed
+      /problems/*/field: {includes: openfda.application_number}
+      "": {omits: [result]}
+  - mcp_call:
+      name: biomcp
+      arguments: {args: [get, drug, BLA125769, label, --label-section, warnings_and_cautions]}
+    is_error: true
+    expect:
+      /status: failed
+      /problems/*/field: {includes: openfda.application_number}
+      "": {omits: [result]}

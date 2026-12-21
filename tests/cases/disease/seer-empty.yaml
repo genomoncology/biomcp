@@ -1,0 +1,32 @@
+{
+  "feature": "disease-seer",
+  "live_check": "synthetic authored empty SEER catalog; exclude from live calls",
+  "story": "A successful empty native catalog is a complete search answer.",
+  "replay": "disease/seer-empty",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "disease",
+        "--source",
+        "seer"
+      ],
+      "exit": 0,
+      "full_output_bytes": true,
+      "max_bytes": 574,
+      "expect": {
+        "/status": "complete",
+        "/page/total": 0,
+        "/page/returned": 0,
+        "/result/items": [],
+        "/sources/0/source": "seer",
+        "/sources/0/state": "ok",
+        "/sources/0/count": 0,
+        "/problems/*/field": {
+          "includes_all_of": ["catalog.publisher_date", "catalog.publisher_version"]
+        }
+      }
+    }
+  ],
+  "verified": "The source count identifies the native catalog as empty. The full CLI reply is capped at 574 bytes."
+}

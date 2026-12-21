@@ -1,0 +1,119 @@
+{
+  "$defs": {
+    "AdverseEventSection": {
+      "description": "One source-owned section; no all or reporter section.",
+      "enum": [
+        "drugs",
+        "reactions",
+        "unii",
+        "rxcui",
+        "product-ndc",
+        "package-ndc",
+        "spl-id",
+        "spl-set-id",
+        "application-number",
+        "devices",
+        "narrative"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Independent native drug rows.",
+        " Independent native reaction rows.",
+        " Native UNII strings.",
+        " Native RxCUI strings.",
+        " Native product NDC strings.",
+        " Native package NDC strings.",
+        " Native SPL IDs.",
+        " Native SPL set IDs.",
+        " Native application numbers.",
+        " Native device rows.",
+        " Complete native MAUDE narrative rows; openFDA's public FAERS data carries no case narrative."
+      ]
+    },
+    "ReportId": {
+      "description": "Opaque published digits with source carried separately, never a prefixed wrapper.",
+      "pattern": "^[0-9]+$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.adverse-event-get/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Exact native report identity and an optional independently paged section.",
+  "properties": {
+    "drug_index": {
+      "description": "Absolute source-array index; required only for identifier sections.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "id": {
+      "$ref": "#/$defs/ReportId",
+      "description": "Published report ID with no source prefix.",
+      "x-positional": 0
+    },
+    "section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AdverseEventSection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FAERS owns drugs, reactions and identifiers; MAUDE owns; help get adverse-event",
+      "x-positional": 1,
+      "x-section-rule": "FAERS owns drugs, reactions and identifiers; MAUDE owns devices and narrative. openFDA's public FAERS data carries no case narrative; the FAERS card's case_event_date holds the case event date. Omitted means card only."
+    },
+    "section_limit": {
+      "default": 5,
+      "description": "Whole source rows per section page.",
+      "format": "uint32",
+      "maximum": 200,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "section_offset": {
+      "default": 0,
+      "description": "Offset within the selected native section.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Checked retained report snapshot for provider-free continuation."
+    },
+    "source": {
+      "default": "faers",
+      "description": "FAERS by default; MAUDE is explicit; help get adverse-event\nFAERS by default; MAUDE is explicit.",
+      "enum": [
+        "faers",
+        "maude"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "AdverseEventGet",
+  "type": "object"
+}

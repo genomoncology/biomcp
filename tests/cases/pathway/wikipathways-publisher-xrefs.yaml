@@ -1,0 +1,16 @@
+feature: pathway-wikipathways-genes
+story: Malformed entries in the publisher's cross-reference export leave usable genes and identify the skipped entries.
+replay: pathway/empty-relations
+live_check: public
+steps:
+- run: [sync, wikipathways]
+  expect:
+    /status: complete
+- run: [pathway, genes, WP5098, --limit, '200']
+  expect:
+    /status: partial
+    /sources/0/state: ok
+    /result/gene_count/distinct: 85
+    /result/items/*/gene: {count: 85, includes: "HGNC:4947"}
+    /problems/*/record: {includes_all_of: ["736167", "890310"]}
+    /problems/*/field: {includes: genes.xrefs}

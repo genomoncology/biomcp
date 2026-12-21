@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796701163,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5953,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:23168\tFANCM\tFA complementation group M\tprotein-coding gene\tgene with protein product\tApproved\t14q21.2\tFAAP250\t\tKIAA1596\t\"KIAA1596|Fanconi anemia complementation group M\"\t\"DEAH-box helicases|FA complementation groups|FA core complex\"\t\"500|548|1751\"\t2003-11-21\t2005-09-01\t2018-05-09\t2023-01-20\t57697\tENSG00000187790\tOTTHUMG00000170807\tuc001wwd.5\tAK001672\tNM_020937\t\"CCDS32070|CCDS76677|CCDS81802\"\tQ8IYD8\t\"10997877|16116422\"\tMGI:2442306\tRGD:1307897\t\"Fanconi Anaemia Mutation Database|http://www2.rockefeller.edu/fanconi|Global Variome shared LOVD|https://databases.lovd.nl/shared/genes/FANCM|LRG_502|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_502.xml\"\t\t609644\t\t\t\t\t121730\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:23168\t\"ENST00000267430.10|NM_020937.4\"\tHGNC:23168\n"
+      }
+    }
+  ]
+}

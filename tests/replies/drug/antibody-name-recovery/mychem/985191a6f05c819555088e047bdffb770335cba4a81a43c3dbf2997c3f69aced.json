@@ -1,0 +1,230 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=adalimumab&size=50&from=0&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+  "exchanges": [
+    {
+      "fetched": 1795811179,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "took": 14,
+          "total": 50,
+          "max_score": 29.695503,
+          "hits": [
+            {
+              "_id": "KFZMGEQAYNKOFK-UHFFFAOYSA-N",
+              "_score": 29.695503
+            },
+            {
+              "_id": "103771314",
+              "_score": 27.617659
+            },
+            {
+              "_id": "135335742",
+              "_score": 27.617659
+            },
+            {
+              "_id": "440790468",
+              "_score": 27.617659
+            },
+            {
+              "_id": "46504982",
+              "_score": 27.617659
+            },
+            {
+              "_id": "354355035",
+              "_score": 27.617659
+            },
+            {
+              "_id": "384647094",
+              "_score": 27.617659
+            },
+            {
+              "_id": "50070208",
+              "_score": 27.560966
+            },
+            {
+              "_id": "385327551",
+              "_score": 27.560966
+            },
+            {
+              "_id": "387061214",
+              "_score": 27.560966
+            },
+            {
+              "_id": "329976965",
+              "_score": 27.560966
+            },
+            {
+              "_id": "178101561",
+              "_score": 27.455338,
+              "gtopdb": {
+                "_license": "https://www.guidetopharmacology.org/download.jsp",
+                "name": "adalimumab",
+                "synonyms": "D2E7|Humira&reg;",
+                "type": "antibody"
+              }
+            },
+            {
+              "_id": "441072525",
+              "_score": 27.455338
+            },
+            {
+              "_id": "83457-186",
+              "_score": 22.269089
+            },
+            {
+              "_id": "83457-187",
+              "_score": 22.269089
+            },
+            {
+              "_id": "61314-327",
+              "_score": 22.269089
+            },
+            {
+              "_id": "61314-332",
+              "_score": 22.269089
+            },
+            {
+              "_id": "61314-325",
+              "_score": 22.18303
+            },
+            {
+              "_id": "61314-391",
+              "_score": 22.18303
+            },
+            {
+              "_id": "72511-399",
+              "_score": 19.627247
+            },
+            {
+              "_id": "72511-479",
+              "_score": 19.627247
+            },
+            {
+              "_id": "72511-482",
+              "_score": 19.627247
+            },
+            {
+              "_id": "78206-187",
+              "_score": 19.627247
+            },
+            {
+              "_id": "55513-399",
+              "_score": 19.627247
+            },
+            {
+              "_id": "55513-410",
+              "_score": 19.627247
+            },
+            {
+              "_id": "71288-818",
+              "_score": 19.627247
+            },
+            {
+              "_id": "50090-6706",
+              "_score": 19.627247
+            },
+            {
+              "_id": "51759-361",
+              "_score": 19.627247
+            },
+            {
+              "_id": "84612-479",
+              "_score": 19.627247
+            },
+            {
+              "_id": "0597-0565",
+              "_score": 19.627247
+            },
+            {
+              "_id": "0597-0575",
+              "_score": 19.627247
+            },
+            {
+              "_id": "83457-101",
+              "_score": 19.627247
+            },
+            {
+              "_id": "83457-103",
+              "_score": 19.627247
+            },
+            {
+              "_id": "83457-107",
+              "_score": 19.627247
+            },
+            {
+              "_id": "50090-6707",
+              "_score": 19.58329
+            },
+            {
+              "_id": "50090-8167",
+              "_score": 19.58329
+            },
+            {
+              "_id": "71288-815",
+              "_score": 19.58329
+            },
+            {
+              "_id": "71288-816",
+              "_score": 19.58329
+            },
+            {
+              "_id": "55513-411",
+              "_score": 19.58329
+            },
+            {
+              "_id": "55513-413",
+              "_score": 19.58329
+            },
+            {
+              "_id": "55513-479",
+              "_score": 19.58329
+            },
+            {
+              "_id": "55513-480",
+              "_score": 19.58329
+            },
+            {
+              "_id": "55513-482",
+              "_score": 19.58329
+            },
+            {
+              "_id": "83257-020",
+              "_score": 19.58329
+            },
+            {
+              "_id": "51759-310",
+              "_score": 19.58329
+            },
+            {
+              "_id": "51759-311",
+              "_score": 19.58329
+            },
+            {
+              "_id": "83457-113",
+              "_score": 19.58329
+            },
+            {
+              "_id": "61314-473",
+              "_score": 19.58329
+            },
+            {
+              "_id": "61314-476",
+              "_score": 19.58329
+            },
+            {
+              "_id": "82009-144",
+              "_score": 19.58329
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

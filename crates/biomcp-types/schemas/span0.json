@@ -1,0 +1,27 @@
+{
+  "$id": "biodata.span0/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A zero-based half-open span with ordered bounds; empty spans are valid.",
+  "properties": {
+    "end": {
+      "description": "Zero-based interbase end offset, excluded from the span.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "start": {
+      "description": "Zero-based interbase start offset, included in the span.",
+      "format": "uint32",
+      "maximum": 4294967295,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "start",
+    "end"
+  ],
+  "title": "Span0",
+  "type": "object"
+}

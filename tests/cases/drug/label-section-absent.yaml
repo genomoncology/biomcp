@@ -1,0 +1,30 @@
+{
+  "feature": "drug-label",
+  "live_check": "public",
+  "story": "A label section the label does not carry says so, naming the label by brand, set ID and version, and lists the sections the label has, instead of coming back as a bare empty section.",
+  "verified": "openFDA label reply for the RASONQUE (daraxonrasib) SPL set 13a65923-d072-4dac-8620-8eabbf8c3641, recorded 2026-11-12 by biomcp --record; openFDA's own record has no boxed_warning field. Before 0858 the reply was label state empty with no reason (bench 0039 life-sciences-ci log :40-43).",
+  "replay": "drug/label-section-absent",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "13a65923-d072-4dac-8620-8eabbf8c3641",
+        "--source",
+        "openfda-label",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "empty",
+        "/result/hint": "RASONQUE's label (set 13a65923-d072-4dac-8620-8eabbf8c3641, version 1) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one",
+        "/result/sections": {
+          "includes": "warnings_and_cautions"
+        }
+      },
+      "max_bytes": 4000
+    }
+  ]
+}

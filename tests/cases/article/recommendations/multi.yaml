@@ -1,0 +1,29 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "article-recommendations",
+  "story": "multi",
+  "verified": "Synthetic Semantic Scholar recommendations and PubMed summaries in the shape of the source replies; proves native order, whole bibliographic metadata and the DOI fallback.",
+  "replay": "article/recommendations/multi",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "recommendations",
+        "34096690",
+        "32955176",
+        "--negative",
+        "33433946",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 5,
+        "/result/items/0/pmid": "99300002",
+        "/result/items/1/pmid": "99300001",
+        "/result/scope": "Semantic Scholar recommends from its pool of recent papers and gives no total; the page total counts the papers it returned"
+      },
+      "max_bytes": 5200
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+feature: mcp-research
+live_check: "synthetic authored or response-edited replies; no live provider observation"
+story: Research search gives a Semantic Scholar search row with no PubMed, PMC or DOI identity no result, because no `get article` command accepts its ID; the row stays in the envelope, keyed by its Semantic Scholar ID, and is counted as omitted.
+verified: The PM accepted ArticleIdentity as the row key on condition that every string an agent passes back stays the same. The earlier key gave such a row the namespace semantic-scholar and no research hit; review (2026-12-10) asked for this through research search rather than the biomcp tool.
+replay: article/search/synthetic-semantic-only
+steps:
+  - mcp_call:
+      name: search
+      arguments:
+        query: article semanticonly --source semantic-scholar --exact-term --no-access-lookup
+    expect:
+      /results: {count: 0}
+      /metadata/omitted_rows: 1
+      /metadata/envelope/result/items/*/key:
+        equals:
+          - {semantic_scholar_id: "0000000000000000000000000000000000000004"}

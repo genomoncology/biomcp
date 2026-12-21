@@ -1,0 +1,12 @@
+feature: phenotype-associations
+live_check: public
+story: A Monarch phenotype disease page states that it reads direct links to the requested phenotype.
+replay: phenotype/monarch-scope
+steps:
+  - run: [get, phenotype, "HP:0002197", diseases]
+    expect:
+      /status: complete
+      /result/direct: true
+      /result/items/0/association/object/id: "HP:0002197"
+      /sources/0/notices/*/message:
+        includes: Monarch reads only direct links to this phenotype.

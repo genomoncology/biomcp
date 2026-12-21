@@ -1,0 +1,869 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=Aisle%20therapy&size=50&from=0&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "took": 9,
+          "total": 53,
+          "max_score": 30.0,
+          "hits": [
+            {
+              "_id": "00000-0301",
+              "_score": 40.0,
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Store Aisle therapy"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAAAAAAAA-UHFFFAOYSA-N",
+              "_score": 30.0,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 0"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 0, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 0"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPABAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.9,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 1"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 1, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 1"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPACAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.8,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 2"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 2, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 2"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPADAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.7,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 3"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 3, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 3"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAEAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.6,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 4"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 4, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 4"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAFAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.5,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 5"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 5, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 5"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAGAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.4,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 6"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 6, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 6"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAHAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.3,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 7"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 7, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 7"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAIAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.2,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 8"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 8, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 8"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAJAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.1,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 9"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 9, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 9"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAKAAAAAA-UHFFFAOYSA-N",
+              "_score": 29.0,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 10"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 10, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 10"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPALAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.9,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 11"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 11, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 11"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAMAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.8,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 12"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 12, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 12"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPANAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.7,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 13"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 13, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 13"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAOAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.6,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 14"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 14, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 14"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAPAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.5,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 15"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 15, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 15"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAQAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.4,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 16"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 16, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 16"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPARAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.3,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 17"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 17, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 17"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPASAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.2,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 18"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 18, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 18"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPATAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.1,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 19"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 19, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 19"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAUAAAAAA-UHFFFAOYSA-N",
+              "_score": 28.0,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 20"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 20, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 20"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAVAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.9,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 21"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 21, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 21"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAWAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.8,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 22"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 22, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 22"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAXAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.7,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 23"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 23, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 23"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAYAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.6,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 24"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 24, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 24"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPAZAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.5,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 25"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 25, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 25"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBAAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.4,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 26"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 26, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 26"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBBAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.3,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 27"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 27, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 27"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBCAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.2,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 28"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 28, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 28"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBDAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.1,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 29"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 29, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 29"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBEAAAAAA-UHFFFAOYSA-N",
+              "_score": 27.0,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 30"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 30, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 30"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBFAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.9,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 31"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 31, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 31"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBGAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.8,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 32"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 32, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 32"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBHAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.7,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 33"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 33, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 33"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBIAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.6,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 34"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 34, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 34"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBJAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.5,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 35"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 35, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 35"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBKAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.4,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 36"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 36, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 36"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBLAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.3,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 37"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 37, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 37"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBMAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.2,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 38"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 38, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 38"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBNAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.1,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 39"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 39, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 39"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBOAAAAAA-UHFFFAOYSA-N",
+              "_score": 26.0,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 40"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 40, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 40"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBPAAAAAA-UHFFFAOYSA-N",
+              "_score": 25.9,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 41"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 41, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 41"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBQAAAAAA-UHFFFAOYSA-N",
+              "_score": 25.8,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 42"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 42, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 42"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBRAAAAAA-UHFFFAOYSA-N",
+              "_score": 25.7,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 43"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 43, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 43"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBSAAAAAA-UHFFFAOYSA-N",
+              "_score": 25.6,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 44"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 44, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 44"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBTAAAAAA-UHFFFAOYSA-N",
+              "_score": 25.5,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 45"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 45, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 45"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBUAAAAAA-UHFFFAOYSA-N",
+              "_score": 25.4,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 46"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 46, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 46"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBVAAAAAA-UHFFFAOYSA-N",
+              "_score": 25.3,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 47"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 47, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 47"
+                }
+              ]
+            },
+            {
+              "_id": "AISLEPBWAAAAAA-UHFFFAOYSA-N",
+              "_score": 25.2,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_type": "Small molecule",
+                "pref_name": "Partner 48"
+              },
+              "ndc": [
+                {
+                  "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                  "nonproprietaryname": "Partner 48, Aisle therapy",
+                  "producttypename": "HUMAN OTC DRUG",
+                  "proprietaryname": "Aisle therapy plus 48"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

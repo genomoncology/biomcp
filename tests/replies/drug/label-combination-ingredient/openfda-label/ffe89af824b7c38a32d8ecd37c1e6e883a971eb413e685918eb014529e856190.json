@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22SACUBITRIL%22%20OR%20openfda.generic_name.exact%3A%22SACUBITRIL%22%20OR%20openfda.brand_name.exact%3A%22Sacubitril%22%20OR%20openfda.generic_name.exact%3A%22Sacubitril%22%20OR%20openfda.brand_name.exact%3A%22sacubitril%22%20OR%20openfda.generic_name.exact%3A%22sacubitril%22%20OR%20openfda.brand_name.exact%3A%22AHU377%22%20OR%20openfda.generic_name.exact%3A%22AHU377%22%20OR%20openfda.brand_name.exact%3A%22Ahu377%22%20OR%20openfda.generic_name.exact%3A%22Ahu377%22%20OR%20openfda.brand_name.exact%3A%22ahu377%22%20OR%20openfda.generic_name.exact%3A%22ahu377%22%20OR%20openfda.brand_name.exact%3A%22AHU-377%22%20OR%20openfda.generic_name.exact%3A%22AHU-377%22%20OR%20openfda.brand_name.exact%3A%22Ahu-377%22%20OR%20openfda.generic_name.exact%3A%22Ahu-377%22%20OR%20openfda.brand_name.exact%3A%22ahu-377%22%20OR%20openfda.generic_name.exact%3A%22ahu-377%22%20OR%20openfda.brand_name.exact%3A%22SUCABITRIL%22%20OR%20openfda.generic_name.exact%3A%22SUCABITRIL%22%20OR%20openfda.brand_name.exact%3A%22Sucabitril%22%20OR%20openfda.generic_name.exact%3A%22Sucabitril%22%20OR%20openfda.brand_name.exact%3A%22sucabitril%22%20OR%20openfda.generic_name.exact%3A%22sucabitril%22%20OR%20openfda.brand_name.exact%3A%22SACUBITRILO%22%20OR%20openfda.generic_name.exact%3A%22SACUBITRILO%22%20OR%20openfda.brand_name.exact%3A%22Sacubitrilo%22%20OR%20openfda.generic_name.exact%3A%22Sacubitrilo%22%20OR%20openfda.brand_name.exact%3A%22sacubitrilo%22%20OR%20openfda.generic_name.exact%3A%22sacubitrilo%22&limit=10&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796707382,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 451,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    }
+  ]
+}

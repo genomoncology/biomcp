@@ -1,0 +1,1 @@
+# Paths whose removal leaves the adapter projection unchanged.

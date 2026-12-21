@@ -1,0 +1,3 @@
+# Never checked against a publisher reply because no credential was available.
+# Paths whose removal leaves the adapter projection unchanged.
+/*/highestResistancelevel

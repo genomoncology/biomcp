@@ -1,0 +1,140 @@
+{
+  "feature": "drug-approvals",
+  "story": "A date window on Drugs@FDA regulatory leads to approvals within those dates and keeps the chosen submission fields.",
+  "live_check": "Replay only",
+  "replay": "drug/approval-window-retry",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA203214",
+        "regulatory",
+        "--source",
+        "drugsfda",
+        "--decision-from",
+        "2021-09-01",
+        "--decision-to",
+        "2022-02-01",
+        "--fields",
+        "submission_number,supplement_purpose"
+      ],
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/next/0/args/0": "--fields=submission_number,supplement_purpose"
+      },
+      "exit": 2
+    },
+    {
+      "follow": "configure",
+      "expect": {
+        "/status": "partial",
+        "/query/input": "NDA203214",
+        "/query/decision_from": "2021-09-01",
+        "/query/decision_to": "2022-02-01",
+        "/result/approvals/data/records/*/submission_number": [
+          "28",
+          "31"
+        ],
+        "/result/approvals/data/records/0": {
+          "omits": [
+            "application_docs"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "NDA203214",
+            "section": "regulatory",
+            "source": "drugsfda",
+            "decision_from": "2021-09-01",
+            "decision_to": "2022-02-01"
+          },
+          "fields": [
+            "submission_number",
+            "supplement_purpose"
+          ]
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/next/0/arguments/fields": [
+          "submission_number",
+          "supplement_purpose"
+        ],
+        "/next/0/arguments/get/section": [
+          "approvals"
+        ]
+      }
+    },
+    {
+      "follow": "configure",
+      "expect": {
+        "/status": "partial",
+        "/query/input": "NDA203214",
+        "/query/decision_from": "2021-09-01",
+        "/query/decision_to": "2022-02-01",
+        "/result/approvals/data/records/*/submission_number": [
+          "28",
+          "31"
+        ],
+        "/result/approvals/data/records/0": {
+          "omits": [
+            "application_docs"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": [
+              "NDA203214",
+              "NDA207924"
+            ],
+            "section": "regulatory",
+            "source": "drugsfda",
+            "decision_from": "2021-09-01",
+            "decision_to": "2022-02-01"
+          },
+          "fields": [
+            "submission_number",
+            "supplement_purpose"
+          ]
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/option": "--decision-from",
+        "/next/0/arguments/fields": [
+          "submission_number",
+          "supplement_purpose"
+        ],
+        "/next/0/arguments/get/section": [
+          "approvals"
+        ],
+        "/next/0/arguments/get/id": [
+          "NDA203214",
+          "NDA207924"
+        ],
+        "/next/0/arguments/get/decision_from": "2021-09-01",
+        "/next/0/arguments/get/decision_to": "2022-02-01"
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

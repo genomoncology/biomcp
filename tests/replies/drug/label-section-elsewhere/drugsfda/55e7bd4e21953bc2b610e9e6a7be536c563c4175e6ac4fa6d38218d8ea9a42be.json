@@ -1,0 +1,994 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA071344%22%20OR%20%22ANDA071345%22%20OR%20%22ANDA071826%22%20OR%20%22ANDA071839%22%20OR%20%22ANDA072708%22%20OR%20%22ANDA072709%22%20OR%20%22ANDA074588%22%20OR%20%22ANDA074767%22%20OR%20%22ANDA075357%22%20OR%20%22ANDA075438%22%20OR%20%22ANDA075518%22%20OR%20%22ANDA075598%22%20OR%20%22ANDA076239%22%20OR%20%22ANDA078176%22%20OR%20%22ANDA091344%22%20OR%20%22ANDA208092%22%20OR%20%22ANDA209074%22%20OR%20%22ANDA218616%22%20OR%20%22NDA019501%22%20OR%20%22NDA020834%22%20OR%20%22NDA021812%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1796742724,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 131,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-07",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 3
+            }
+          },
+          "results": [
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20060522",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "6234",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/021812s001LTR.pdf",
+                      "date": "20060524",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "23",
+                  "submission_status": "AP",
+                  "submission_status_date": "20261113",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "87715",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019501Orig1s038;020834Orig1s022;021812Orig1s023lbl.pdf",
+                      "date": "20261117",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "87716",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/019501Orig1s038;020834Orig1s022;021812Orig1s023ltr.pdf",
+                      "date": "20261117",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "15",
+                  "submission_status": "AP",
+                  "submission_status_date": "20200131",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "61764",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/021812Orig1s015ltr.pdf",
+                      "date": "20200204",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "61766",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/021812s015lbl.pdf",
+                      "date": "20200204",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "11",
+                  "submission_status": "AP",
+                  "submission_status_date": "20150210",
+                  "submission_public_notes": "Label for Womens Rogaine",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "16410",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021812Orig1s011lbl.pdf",
+                      "date": "20150217",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "28638",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/021812Orig1s011ltr.pdf",
+                      "date": "20150212",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20121130",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "16",
+                  "submission_status": "AP",
+                  "submission_status_date": "20201229",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "65780",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/021812Orig1s016ltr.pdf",
+                      "date": "20210426",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "65837",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/021812Orig1s016lbl.pdf",
+                      "date": "20210107",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "14",
+                  "submission_status": "AP",
+                  "submission_status_date": "20190611",
+                  "submission_public_notes": "Label for Womens Rogaine",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "59016",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/021812Orig1s014ltr.pdf",
+                      "date": "20190612",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "59096",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/021812Orig1s014lbl.pdf",
+                      "date": "20190617",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "20",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260114",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "84763",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/019501Orig1s036,020834Orig1s021,021812Orig1s020ltr.pdf",
+                      "date": "20260115",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "84764",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019501Orig1s036,020834Orig1s021,021812Orig1s020lbl.pdf",
+                      "date": "20260115",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "10",
+                  "submission_status": "AP",
+                  "submission_status_date": "20131213",
+                  "submission_public_notes": "Label for Mens Rogaine",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "28637",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2013/021812Orig1s010ltr.pdf",
+                      "date": "20131217",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "37688",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2013/021812Orig1s010lbl.pdf",
+                      "date": "20140113",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20060120",
+                  "submission_public_notes": "Label for Men's Rogaine",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form",
+                  "application_docs": [
+                    {
+                      "id": "21825",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/021812s000TOC.html",
+                      "date": "20080506",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "28636",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/021812s000ltr.pdf",
+                      "date": "20060130",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "37687",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2006/021812s000LBL.pdf",
+                      "date": "20060127",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "20140228",
+                  "submission_public_notes": "Label for Women's Rogaine",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "6235",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/021812Orig1s009ltr.pdf",
+                      "date": "20140304",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "16409",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/021812Orig1s009lbl.pdf",
+                      "date": "20140327",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA021812",
+              "sponsor_name": "KENVUE BRANDS",
+              "openfda": {
+                "application_number": [
+                  "NDA021812"
+                ],
+                "brand_name": [
+                  "WOMENS ROGAINE UNSCENTED",
+                  "MENS ROGAINE MINOXIDIL UNSCENTED FORMULA"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "69968-0030",
+                  "69968-0031"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146",
+                  "702354"
+                ],
+                "spl_id": [
+                  "2160c309-2fc9-b8c7-e063-6294a90ae132",
+                  "2163626e-0033-3de8-e063-6294a90a9cfd"
+                ],
+                "spl_set_id": [
+                  "4d328537-b7f5-43cc-9837-c5a0c6c390f8",
+                  "1b5e2860-6855-4a65-8bbc-e064172a1adf"
+                ],
+                "package_ndc": [
+                  "69968-0030-1",
+                  "69968-0030-2",
+                  "69968-0030-3",
+                  "69968-0031-1",
+                  "69968-0031-3",
+                  "69968-0031-4"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "MEN'S ROGAINE",
+                  "active_ingredients": [
+                    {
+                      "name": "MINOXIDIL",
+                      "strength": "5%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "AEROSOL, FOAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Over-the-counter"
+                },
+                {
+                  "product_number": "002",
+                  "reference_drug": "Yes",
+                  "brand_name": "WOMEN'S ROGAINE",
+                  "active_ingredients": [
+                    {
+                      "name": "MINOXIDIL",
+                      "strength": "5%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "AEROSOL, FOAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Over-the-counter"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19880824",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "11",
+                  "submission_status": "AP",
+                  "submission_status_date": "19930728",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "38",
+                  "submission_status": "AP",
+                  "submission_status_date": "20261113",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "87711",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019501Orig1s038;020834Orig1s022;021812Orig1s023lbl.pdf",
+                      "date": "20261117",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "87712",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/019501Orig1s038;020834Orig1s022;021812Orig1s023ltr.pdf",
+                      "date": "20261117",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "36",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260114",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "84759",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/019501Orig1s036,020834Orig1s021,021812Orig1s020ltr.pdf",
+                      "date": "20260115",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "84766",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019501Orig1s036,020834Orig1s021,021812Orig1s020lbl.pdf",
+                      "date": "20260115",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "19940408",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "24",
+                  "submission_status": "AP",
+                  "submission_status_date": "20040625",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "17419",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/19501scs024ltr.pdf",
+                      "date": "20040630",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "6",
+                  "submission_status": "AP",
+                  "submission_status_date": "19900223",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "16",
+                  "submission_status": "AP",
+                  "submission_status_date": "19980416",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "30",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160524",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "4",
+                  "submission_status": "AP",
+                  "submission_status_date": "19900323",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "14",
+                  "submission_status": "AP",
+                  "submission_status_date": "19960311",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "19890919",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "20",
+                  "submission_status": "AP",
+                  "submission_status_date": "20050621",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "1345",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/019501s020,025ltr.pdf",
+                      "date": "20050623",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "33760",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2005/019501s020,025lbl.pdf",
+                      "date": "20050623",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "12",
+                  "submission_status": "AP",
+                  "submission_status_date": "19960209",
+                  "review_priority": "UNKNOWN",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "10",
+                  "submission_status": "AP",
+                  "submission_status_date": "19930728",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "29",
+                  "submission_status": "AP",
+                  "submission_status_date": "20150427",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "11514",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/019501Orig1s029lbl.pdf",
+                      "date": "20150429",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "1347",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/019501Orig1s029ltr.pdf",
+                      "date": "20150429",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "19920924",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19880817",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "25",
+                  "submission_status": "AP",
+                  "submission_status_date": "20050621",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "40914",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2005/019501s025.pdf",
+                      "date": "20110922",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "1346",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/019501s020,025ltr.pdf",
+                      "date": "20050623",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "33761",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2005/019501s020,025lbl.pdf",
+                      "date": "20050623",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "19901005",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "19900212",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "19910813",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "13",
+                  "submission_status": "AP",
+                  "submission_status_date": "19941201",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                }
+              ],
+              "application_number": "NDA019501",
+              "sponsor_name": "KENVUE BRANDS",
+              "openfda": {
+                "application_number": [
+                  "NDA019501"
+                ],
+                "brand_name": [
+                  "WOMENS ROGAINE UNSCENTED"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "69968-0090"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "207371",
+                  "311723"
+                ],
+                "spl_id": [
+                  "216dc8a4-5da7-7a49-e063-6294a90a6333"
+                ],
+                "spl_set_id": [
+                  "8bf0000c-95f3-4a4d-830b-f5ac1539823d"
+                ],
+                "package_ndc": [
+                  "69968-0090-1",
+                  "69968-0090-3"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "003",
+                  "reference_drug": "Yes",
+                  "brand_name": "ROGAINE (FOR WOMEN)",
+                  "active_ingredients": [
+                    {
+                      "name": "MINOXIDIL",
+                      "strength": "2%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "TOPICAL",
+                  "marketing_status": "Over-the-counter"
+                },
+                {
+                  "product_number": "002",
+                  "reference_drug": "Yes",
+                  "brand_name": "ROGAINE (FOR MEN)",
+                  "active_ingredients": [
+                    {
+                      "name": "MINOXIDIL",
+                      "strength": "2%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "TOPICAL",
+                  "marketing_status": "Over-the-counter"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19971114",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form",
+                  "application_docs": [
+                    {
+                      "id": "20993",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/97/020834_rogaine_toc.html",
+                      "date": "20030808",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "21",
+                  "submission_status": "AP",
+                  "submission_status_date": "20260114",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "84761",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/019501Orig1s036,020834Orig1s021,021812Orig1s020ltr.pdf",
+                      "date": "20260115",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "84765",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019501Orig1s036,020834Orig1s021,021812Orig1s020lbl.pdf",
+                      "date": "20260115",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "11",
+                  "submission_status": "AP",
+                  "submission_status_date": "20060912",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "25995",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/020834s011ltr.pdf",
+                      "date": "20060920",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "20050531",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "3502",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/020834s009ltr.pdf",
+                      "date": "20050607",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "20040625",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "25994",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/20834scs007ltr.pdf",
+                      "date": "20040630",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "22",
+                  "submission_status": "AP",
+                  "submission_status_date": "20261113",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "87713",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/019501Orig1s038;020834Orig1s022;021812Orig1s023ltr.pdf",
+                      "date": "20261117",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "87714",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019501Orig1s038;020834Orig1s022;021812Orig1s023lbl.pdf",
+                      "date": "20261117",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "14",
+                  "submission_status": "AP",
+                  "submission_status_date": "20150427",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13555",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/020834Orig1s014lbl.pdf",
+                      "date": "20150429",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "3503",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/020834Orig1s014ltr.pdf",
+                      "date": "20150429",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20030214",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "3501",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20834slr003ltr.pdf",
+                      "date": "20030214",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "35468",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/020834s003lbl.pdf",
+                      "date": "20030529",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19980416",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                }
+              ],
+              "application_number": "NDA020834",
+              "sponsor_name": "KENVUE BRANDS",
+              "openfda": {
+                "application_number": [
+                  "NDA020834"
+                ],
+                "brand_name": [
+                  "MENS ROGAINE EXTRA STRENGTH UNSCENTED"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "69968-0089"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724",
+                  "809031"
+                ],
+                "spl_id": [
+                  "5fd72f72-2416-bce7-e063-6394a90a4142"
+                ],
+                "spl_set_id": [
+                  "ccaecec5-5348-4b24-9190-5464c50f6d80"
+                ],
+                "package_ndc": [
+                  "69968-0089-1",
+                  "69968-0089-3"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "ROGAINE EXTRA STRENGTH (FOR MEN)",
+                  "active_ingredients": [
+                    {
+                      "name": "MINOXIDIL",
+                      "strength": "5%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "TOPICAL",
+                  "marketing_status": "Over-the-counter"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

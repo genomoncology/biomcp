@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "7431fc6183ebb1750970749e0a80292fc0a93ef8016d05d82291268bc4dca724"
+  },
+  "exchanges": [
+    {
+      "fetched": 1792839535,
+      "status": 200,
+      "content_type": "text/xml; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>33123537</PMID><Article><ArticleTitle>Synthetic article for a missing PMC license.</ArticleTitle></Article></MedlineCitation><PubmedData><ArticleIdList><ArticleId IdType=\"pubmed\">33123537</ArticleId><ArticleId IdType=\"pmc\">PMC7573235</ArticleId></ArticleIdList></PubmedData></PubmedArticle></PubmedArticleSet>"
+      }
+    }
+  ]
+}

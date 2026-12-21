@@ -1,0 +1,68 @@
+feature: article-fulltext
+live_check: synthetic article with inline body table
+story: Article text reads and searches body tables, gives the part number and total on every text reply, names what it searched on no match, and rejects parts past the end over CLI and MCP.
+replay: article/fulltext/synthetic-body-table
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [article, text, PMC5606870, --part, "1"]
+    expect: &part_one
+      /status: complete
+      /result/content/data/part: 1
+      /result/content/data/total_parts: 3
+      /result/content/data/scope: "PMC body sections and tables"
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, part: 1}
+    expect: *part_one
+  - run: [article, text, PMC5606870, --find, "78.5%"]
+    expect: &table_hit
+      /status: complete
+      /page/total: 1
+      /result/content/data/total_parts: 3
+      /result/content/data/scope: "PMC body sections and tables"
+      /result/content/data/hits/0/part: 2
+      /result/content/data/hits/0/markdown: |-
+        **Table 1.** Measured endpoints
+
+        | Arm | Response |
+        | --- | --- |
+        | Treatment | 78.5% |
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, find: "78.5%"}
+    expect: *table_hit
+  - run: [article, text, PMC5606870, --find, MissingPhrase]
+    expect: &no_match
+      /status: complete
+      /page/total: 0
+      /page/returned: 0
+      /result/content/data/total_parts: 3
+      /result/content/data/scope: "PMC body sections and tables"
+      /result/content/data/search_message: 'No match for "MissingPhrase" in PMC body sections and tables (3 parts).'
+      /sources/0/notices/0/message: 'No match for "MissingPhrase" in PMC body sections and tables (3 parts).'
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, find: MissingPhrase}
+    expect: *no_match
+  - run: [article, text, PMC5606870, --part, "4"]
+    exit: 2
+    expect: &past_end
+      /error/code: usage.arguments
+      /error/option: --part
+      /error/count: 3
+      /error/valid_values: ["1..3"]
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {id: PMC5606870, part: 4}
+    is_error: true
+    expect: *past_end

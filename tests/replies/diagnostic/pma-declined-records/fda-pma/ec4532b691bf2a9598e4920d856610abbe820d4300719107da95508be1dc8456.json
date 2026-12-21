@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "fda-pma",
+  "url": "https://api.fda.gov/device/pma.json?limit=50&skip=0&sort=decision_date%3Adesc&search=decision_date%3A%5B2026-11-01%20TO%20%2A%5D",
+  "exchanges": [
+    {
+      "fetched": 1797609370,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 1,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "ec4532b691bf2a9598e4920d856610abbe820d4300719107da95508be1dc8456-0.bin"
+      }
+    }
+  ]
+}

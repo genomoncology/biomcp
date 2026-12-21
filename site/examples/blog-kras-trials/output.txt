@@ -1,0 +1,2 @@
+{"query":"variant KRAS G12C","count":76}
+{"query":"gene KRAS","count":103}

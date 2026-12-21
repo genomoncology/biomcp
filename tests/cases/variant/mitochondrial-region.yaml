@@ -1,0 +1,98 @@
+{
+  "feature": "variant-search",
+  "live_check": "public",
+  "replay": "variant/mitochondrial-region",
+  "story": "Four mitochondrial chromosome spellings search the same MyVariant region.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "variant",
+        "--region",
+        "chrM:1000-2000",
+        "--build",
+        "GRCh37",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/region": "chrMT:1000-2000",
+        "/result/source_query": "chrMT:1000-2000",
+        "/result/items/0/record/id": "chrMT:g.1021T>C",
+        "/sources/0/source": "myvariant"
+      },
+      "mcp": [
+        "search",
+        "variant",
+        "--region",
+        "chrM:1000-2000",
+        "--build",
+        "GRCh37",
+        "--limit",
+        "1"
+      ]
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--region",
+        "chrMT:1000-2000",
+        "--build",
+        "GRCh37",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/region": "chrMT:1000-2000",
+        "/result/source_query": "chrMT:1000-2000",
+        "/result/items/0/record/id": "chrMT:g.1021T>C",
+        "/sources/0/source": "myvariant"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--region",
+        "MT:1000-2000",
+        "--build",
+        "GRCh37",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/region": "chrMT:1000-2000",
+        "/result/source_query": "chrMT:1000-2000",
+        "/result/items/0/record/id": "chrMT:g.1021T>C",
+        "/sources/0/source": "myvariant"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--region",
+        "M:1000-2000",
+        "--build",
+        "GRCh37",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/region": "chrMT:1000-2000",
+        "/result/source_query": "chrMT:1000-2000",
+        "/result/items/0/record/id": "chrMT:g.1021T>C",
+        "/sources/0/source": "myvariant"
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

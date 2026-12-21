@@ -1,0 +1,23 @@
+{
+  "live_check": "synthetic response case",
+  "feature": "article-fulltext",
+  "story": "bounded-source-text",
+  "replay": "article/fulltext/synthetic",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "text",
+        "PMC5606870",
+        "--find",
+        "AXIN2",
+        "--offset",
+        "999"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    }
+  ]
+}

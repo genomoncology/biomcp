@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796764980,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5916,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:2615\tCYP2B6\tcytochrome P450 family 2 subfamily B member 6\tprotein-coding gene\tgene with protein product\tApproved\t19q13.2\t\"CPB6|CYPIIB6\"\t\tCYP2B\t\"cytochrome P450, subfamily IIB (phenobarbital-inducible), polypeptide 6|cytochrome P450, family 2, subfamily B|cytochrome P450, subfamily IIB (phenobarbital-inducible)|cytochrome P450, family 2, subfamily B, polypeptide 6\"\tCytochrome P450 family 2\t1001\t1995-12-13\t\t2015-12-09\t2026-06-10\t1555\tENSG00000197408\tOTTHUMG00000182714\tuc002opr.2\tAF182277\tNM_000767\tCCDS12570\tP20813\t\"7668294|15128046\"\t\"MGI:88598|MGI:88599|MGI:88600|MGI:107303|MGI:3646735\"\tRGD:628627\t\"PharmVar Human Cytochrome P450 (CYP) Allele Nomenclature|https://www.pharmvar.org/gene/CYP2B6|LRG_1267|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_1267.xml\"\t\t123930\t\t\t\t\t241987\t\t\t\t\tHGNC:2615\t\t\t\t\t1.14.14.1\t\t\t\t\tHGNC:2615\t\"ENST00000324071.10|NM_000767.5\"\t\n"
+      }
+    }
+  ]
+}

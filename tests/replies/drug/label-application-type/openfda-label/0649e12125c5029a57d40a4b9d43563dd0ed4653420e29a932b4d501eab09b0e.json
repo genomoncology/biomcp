@@ -1,0 +1,49 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22CD3%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=10&sort=effective_time%3Adesc&skip=3",
+  "exchanges": [
+    {
+      "fetched": 1797685246,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 3,
+              "limit": 10,
+              "total": 4
+            }
+          },
+          "results": [
+            {
+              "id": "d82c287f-a94e-4831-9991-4742cdd17348",
+              "set_id": "e9fd0739-1b3f-4b8b-824a-1f0a902384d3",
+              "version": "6",
+              "effective_time": "20250702",
+              "openfda": {},
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Linvoseltamab-gcpt is a bispecific T-cell engaging antibody that binds to the CD3 receptor expressed on the surface of T-cells and B-cell maturation antigen (BCMA) expressed on the surface of multiple myeloma cells and some healthy B-lineage cells. In vitro, linvoseltamab-gcpt activated T-cells, caused the release of various proinflammatory cytokines, and resulted in the lysis of multiple myeloma cells. Linvoseltamab-gcpt had anti-tumor activity in mouse models of multiple myeloma."
+              ],
+              "spl_product_data_elements": [
+                "LYNOZYFIC linvoseltamab-gcpt LINVOSELTAMAB LINVOSELTAMAB HISTIDINE HISTIDINE HYDROCHLORIDE MONOHYDRATE POLYSORBATE 80 SUCROSE WATER LYNOZYFIC linvoseltamab-gcpt LINVOSELTAMAB LINVOSELTAMAB HISTIDINE HISTIDINE HYDROCHLORIDE MONOHYDRATE POLYSORBATE 80 SUCROSE WATER"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 5 mg / 2.5 mL Vial Carton NDC 61755-054-01 Rx only LYNOZYFIC\u2122 (linvoseltamab-gcpt) Injection 5 mg / 2.5 mL (2 mg/mL) For Intravenous Infusion after Dilution Single-Dose Vial. Discard unused portion. ATTENTION: Dispense the enclosed Medication Guide to each patient. One 2.5 mL Vial REGENERON PRINCIPAL DISPLAY PANEL - 5 mg / 2.5 mL Vial Carton",
+                "PRINCIPAL DISPLAY PANEL - 200 mg / 10 mL Vial Carton NDC 61755-056-01 Rx only LYNOZYFIC\u2122 (linvoseltamab-gcpt) Injection 200 mg / 10 mL (20 mg/mL) For Intravenous Infusion after Dilution Single-Dose Vial. Discard unused portion. ATTENTION: Dispense the enclosed Medication Guide to each patient. One 10 mL Vial REGENERON PRINCIPAL DISPLAY PANEL - 200 mg / 10 mL Vial Carton"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

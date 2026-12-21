@@ -1,0 +1,16 @@
+feature: article-search
+story: A Europe PMC search that outlasts the source's own time limit names the limit and the setting that raises it.
+live_check: Synthetic source delay.
+replay: article/search/synthetic-europepmc-slow
+# A longer command budget leaves the source's own limit to end the wait.
+config:
+  command_timeout_seconds: 60
+steps:
+  - run: [search, article, tebentafusp, --source, europepmc, --exact-term, --limit, "3"]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/0/source: europepmc
+      /sources/0/reason: deadline-exceeded
+      /sources/0/notices/*/message:
+        includes: BioMCP stopped waiting for Europe PMC at its 20 s limit for this source. To wait longer, set source_timeout_seconds.europepmc (or source_timeout_seconds.all) in config.json.

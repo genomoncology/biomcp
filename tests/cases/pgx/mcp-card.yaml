@@ -1,0 +1,13 @@
+feature: mcp-parity
+story: The CPIC gene card directs callers to the pair level.
+live_check: Authored CPIC reply fixtures.
+replay: pgx/cpic-spellings
+config: {mcp_tool_mode: typed}
+steps:
+  - mcp_call: {name: gene, arguments: {action: pgx_get, pgx_get: {gene: G6PD, source: cpic}}}
+    expect:
+      /result/identity/symbol: G6PD
+      /next/0/name: gene
+      /next/0/description: "For CPIC gene and drug pairs, use gene (action pgx) with source cpic and either drug or gene. Read genesymbol and cpiclevel in result.items. Recommendations and guidelines require a gene."
+      /next/0/arguments:
+        equals: {action: pgx, pgx: {gene: G6PD, source: cpic}}

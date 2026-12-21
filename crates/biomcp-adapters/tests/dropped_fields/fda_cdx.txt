@@ -1,0 +1,2 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/table/tbody/tr/td[2]/a

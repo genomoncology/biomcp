@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=%22PRN2246%22%20OR%20drugbank.synonyms%3A%22PRN2246%22%20OR%20gtopdb.synonyms%3A%22PRN2246%22%20OR%20drugcentral.synonyms%3A%22PRN2246%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22PRN2246%22&size=50&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name",
+  "exchanges": [
+    {
+      "fetched": 1797692439,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 92,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":9,"total":1,"max_score":14.364577,"hits":[{"_id":"KOEUOFPEZFUWRF-LJQANCHMSA-N","_score":14.364577,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_synonyms":[{"molecule_synonym":"PRN-2246","syn_type":"RESEARCH_CODE","synonyms":"PRN-2246"},{"molecule_synonym":"PRN2246","syn_type":"RESEARCH_CODE","synonyms":"PRN2246"},{"molecule_synonym":"SAR-442168","syn_type":"RESEARCH_CODE","synonyms":"SAR-442168"},{"molecule_synonym":"Sar442168","syn_type":"OTHER","synonyms":"SAR442168"},{"molecule_synonym":"SAR442168","syn_type":"RESEARCH_CODE","synonyms":"SAR442168"},{"molecule_synonym":"Tolebrutinib","syn_type":"INN","synonyms":"TOLEBRUTINIB"},{"molecule_synonym":"Tolebrutinib","syn_type":"OTHER","synonyms":"TOLEBRUTINIB"},{"molecule_synonym":"Tolebrutinib","syn_type":"USAN","synonyms":"TOLEBRUTINIB"}],"molecule_type":"Small molecule","pref_name":"TOLEBRUTINIB"},"drugbank":{"_license":"https://bit.ly/3Hikpvm","name":"Tolebrutinib","synonyms":["2h-imidazo(4,5-c)pyridin-2-one, 4-amino-1,3-dihydro-1-((3r)-1-(1-oxo-2-propen-1-yl)-3-piperidinyl)-3-(4-phenoxyphenyl)-","4-amino-1,3-dihydro-1-((3r)-1-(1-oxo-2-propen-1-yl)-3-piperidinyl)-3-(4-phenoxyphenyl)-2h-imidazo(4,5-c)pyridin-2-one","Tolebrutinib"]},"gtopdb":{"_license":"https://www.guidetopharmacology.org/download.jsp","name":"tolebrutinib","synonyms":"BTK'168|Cenrifki&reg;|example 3 [WO2016196840A1]|PRN-2246|PRN2246|SAR442168","type":"synthetic organic"},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"TOLEBRUTINIB","ingredient_type":"INGREDIENT SUBSTANCE"}}]}
+      }
+    }
+  ]
+}

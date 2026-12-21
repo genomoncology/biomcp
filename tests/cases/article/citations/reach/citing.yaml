@@ -1,0 +1,26 @@
+{
+  "live_check": "public",
+  "feature": "article-citations",
+  "story": "The recorded citing-paper pool has 1045 papers; the reply says its order is most-cited-first and its first page is ordered by distinct citing counts; the warm page is offline.",
+  "replay": "article/citations/live",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citations",
+        "17611497"
+      ],
+      "expect": {
+        "/page/total": 1045,
+        "/result/order": "most-cited-first",
+        "/result/items/0/pmid": "28431241",
+        "/result/items/0/counts/cited_by": 3084,
+        "/result/items/*/counts/cited_by": {
+          "nonincreasing": true
+        }
+      },
+      "max_bytes": 5378
+    }
+  ],
+  "verified": "The retained iCite record for 17611497 lists 1045 citing PMIDs. The retained iCite counts for those papers rank PMID 28431241 first with 3084. The reply with disclosed PubMed optional-field problems measured 4676 comparable bytes in j19520. Both fresh and offline ceilings add fifteen percent to that measurement and remain below the recorded 0.9 JSON 7.2KB for this command."
+}

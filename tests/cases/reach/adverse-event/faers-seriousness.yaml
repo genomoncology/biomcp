@@ -1,0 +1,174 @@
+{
+  "feature": "adverse-event-get",
+  "story": "The FAERS card keeps the report's serious code with its published meaning, and each independent seriousness flag carries its status and native code.",
+  "live_check": "public",
+  "replay": "adverse-event/faers-recorded-labels",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "adverse-event",
+        "22814945"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "22814945",
+        "/result/header/serious": {
+          "equals": {
+            "meaning": "not_serious",
+            "code": "2"
+          }
+        },
+        "/result/received": {
+          "equals": {
+            "kind": "source_text",
+            "value": "20230810"
+          }
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "adverse-event",
+        "27298481"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "27298481",
+        "/result/header/serious": {
+          "equals": {
+            "meaning": "serious",
+            "code": "1"
+          }
+        },
+        "/result/patient/age/value": 76.0,
+        "/result/patient/age/unit": {
+          "equals": {
+            "meaning": "year",
+            "code": "801"
+          }
+        },
+        "/result/patient/sex": {
+          "equals": {
+            "meaning": "male",
+            "code": "1"
+          }
+        },
+        "/result/case_event_date": "CASE EVENT DATE: 20260810",
+        "/result/available_sections": {
+          "equals": [
+            "drugs",
+            "reactions"
+          ]
+        },
+        "/result": {
+          "omits": [
+            "unmapped_codes",
+            "first_received",
+            "first_received_format"
+          ]
+        },
+        "/result/seriousness/death": {
+          "equals": {
+            "status": "recorded",
+            "code": "1"
+          }
+        },
+        "/result/seriousness/life_threatening": {
+          "equals": {
+            "status": "not_recorded",
+            "code": "2"
+          }
+        },
+        "/result/seriousness/hospitalization": {
+          "equals": {
+            "status": "not_recorded",
+            "code": "2"
+          }
+        },
+        "/result/seriousness/disability": {
+          "equals": {
+            "status": "not_recorded",
+            "code": "2"
+          }
+        },
+        "/result/seriousness/congenital_anomaly": {
+          "equals": {
+            "status": "not_recorded",
+            "code": "2"
+          }
+        },
+        "/result/seriousness/other": {
+          "equals": {
+            "status": "not_recorded",
+            "code": "2"
+          }
+        },
+        "/result/seriousness": {
+          "omits": [
+            "death_label",
+            "lifethreatening_label",
+            "hospitalization_label",
+            "disabling_label",
+            "congenitalanomali_label",
+            "other_label"
+          ]
+        },
+        "/result/received_format": "102",
+        "/result/received": "2026-09-22"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "adverse-event",
+        "22814945",
+        "drugs"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "22814945",
+        "/result/header/serious": {
+          "equals": {
+            "meaning": "not_serious",
+            "code": "2"
+          }
+        },
+        "/result/drugs/records/1/role": {
+          "equals": {
+            "meaning": "unrecognized",
+            "code": "5"
+          }
+        },
+        "/result/drugs/records/1": {
+          "omits": [
+            "role_label",
+            "unmapped_codes"
+          ]
+        },
+        "/result/drugs/records/0/start_date_format": "610",
+        "/result/drugs/records/0/start_date": "2022-04"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "adverse-event",
+        "27298481",
+        "reactions"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "27298481",
+        "/result/header/serious": {
+          "equals": {
+            "meaning": "serious",
+            "code": "1"
+          }
+        },
+        "/result/reactions/total": 13
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796741993,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 4528,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:18124\tP2RY12\tpurinergic receptor P2Y12\tprotein-coding gene\tgene with protein product\tApproved\t3q25.1\t\"P2Y12|SP1999|HORK3\"\t\t\tpurinergic receptor P2Y, G-protein coupled, 12\tP2Y receptors\t213\t2002-12-10\t\t2016-02-05\t2024-01-15\t64805\tENSG00000169313\tOTTHUMG00000159863\tuc003eyx.3\tAJ320495\tNM_022788\tCCDS3159\tQ9H244\t\"11502873|11104774\"\tMGI:1918089\tRGD:621681\tLRG_569|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_569.xml\t\t600515\t\t\t\t\t124046\t\t\t\t\tHGNC:18124\t\t\t\t\t\t\t\t\t\tHGNC:18124\t\"ENST00000302632.4|NM_022788.5\"\tHGNC:18124\nHGNC:921\tB3GAT1\tbeta-1,3-glucuronyltransferase 1\tprotein-coding gene\tgene with protein product\tApproved\t11q25\tGlcAT-P\t\"galactosylgalactosylxylosylprotein 3-beta-glucuronosyltransferase 1|glucuronosyltransferase P\"\t\"CD57|LEU7\"\tCD57 antigen\t\"Beta-1,3-glucuronyltransferases|CD molecules\"\t\"423|471\"\t2000-01-07\t\t2014-07-08\t2023-07-24\t27087\tENSG00000109956\tOTTHUMG00000167180\tuc001qhq.4\tAB029396\tNM_018644\tCCDS8500\tQ9P2W7\t\"10783264|17567734|36309510\"\tMGI:1924148\tRGD:70880\t\t\t151290\t\t\t\t\t\t\t\t\t\t\t\t\tCD57\t\t2.4.1.135\t\t\t\t\tHGNC:921\t\"ENST00000312527.9|NM_054025.3\"\t\nHGNC:15685\tB4GAT1\tbeta-1,4-glucuronyltransferase 1\tprotein-coding gene\tgene with protein product\tApproved\t11q13.2\t\"IGnT|iGAT|BETA3GNTI|B3GN-T1\"\tN-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase\t\"B3GNT6|B3GNT1\"\t\"UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 6|UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1\"\t\t\t2001-05-22\t2014-12-17\t2014-12-17\t2023-01-20\t11041\tENSG00000174684\tOTTHUMG00000167082\t\tAF029893\tNM_006876\tCCDS8136\tO43505\t\"9405606|25279697|25279699\"\tMGI:1919680\tRGD:1309541\t\t\t605517\t\t\t\t\t332043\t\t\t\t\t\t\t\t\t\t2.4.1.-\t\t\t\t\tHGNC:15685\t\"ENST00000311181.5|NM_006876.3\"\tHGNC:15685\nHGNC:25559\tRESF1\tretroelement silencing factor 1\tprotein-coding gene\tgene with protein product\tApproved\t12p11.21\t\"FLJ20696|FLJ10652|UTA2-1|GET\"\tgonad expressed transcript\t\"C12orf35|KIAA1551\"\t\"chromosome 12 open reading frame 35|KIAA1551\"\tMinor histocompatibility antigens\t870\t2006-01-23\t2018-10-30\t2018-10-30\t2023-01-20\t55196\tENSG00000174718\tOTTHUMG00000128501\tuc001rks.4\tAK001514\tNM_018169\tCCDS8725\tQ9HCM1\t\"15861396|23079962|29728365\"\tMGI:1914496\tRGD:1309621\t\t\t615621\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:25559\t\"ENST00000312561.9|NM_018169.4\"\t\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+feature: variant-identity
+story: A gene with a variant name ClinVar files under one record, TP53 R213X, resolves to that record, clinvar:43590, when MyVariant does not answer in time for the allele lookup that follows and the record is read from ClinVar instead; the reply is partial and names MyVariant's failure.
+live_check: Replays the ClinVar name replies of same-question/variant-clinvar-names, the ClinVar record recorded live, a synthetic MyVariant delay, and an HGNC copy read without delay, as when it is already stored.
+verified: A nightly live check at core main 8b1ff03 got this reply unresolved, with MyVariant deadline-exceeded, while every other spelling of the variant resolved to CA000301 (sdlc ticket 1496).
+replay: variant/clinvar-name-myvariant-timeout
+steps:
+  - run: [get, variant, "TP53 R213X"]
+    expect:
+      /status: partial
+      /result/resolution: resolved
+      /result/source: clinvar
+      /result/candidates: {count: 1}
+      /result/candidates/0/record/id: "clinvar:43590"
+      /result/candidates/0/identity/ids: {includes: "clinvar:43590"}
+      /result/candidates/0/sections/clinvar/state: data
+      /sources/*/notices/*/message: {includes: "ClinVar files R213X for TP53 under one variant, clinvar:43590; this answer is that record."}
+      /incomplete/0/source: myvariant
+      /incomplete/0/reason: deadline-exceeded

@@ -1,0 +1,1 @@
+These authored ClinicalTrials.gov replies reuse the request identities from ../synthetic-rate-limit. The HTTP 429 carries a 300-second Retry-After, and the second trial returns HTTP 404. The required replay delay is zero. No capture timestamps are present.

@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3ABRAF%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1796714788,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 1,
+        "next": null
+      },
+      "delay_ms": 2037,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"P15056","uniProtkbId":"BRAF_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"evidences":[{"evidenceCode":"ECO:0000305"}],"value":"Serine/threonine-protein kinase B-raf"},"ecNumbers":[{"evidences":[{"evidenceCode":"ECO:0000269","source":"PubMed","id":"21441910"},{"evidenceCode":"ECO:0000269","source":"PubMed","id":"29433126"}],"value":"2.7.11.1"}]},"alternativeNames":[{"fullName":{"value":"Proto-oncogene B-Raf"}},{"fullName":{"value":"p94"}},{"fullName":{"value":"v-Raf murine sarcoma viral oncogene homolog B1"}}]},"genes":[{"geneName":{"evidences":[{"evidenceCode":"ECO:0000312","source":"HGNC","id":"HGNC:1097"}],"value":"BRAF"},"synonyms":[{"value":"BRAF1"},{"value":"RAFB1"}]}],"sequence":{"length":766},"extraAttributes":{"uniParcId":"UPI000013DF26"}}]}
+      }
+    }
+  ]
+}

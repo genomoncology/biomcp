@@ -1,0 +1,622 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/KSGXQBZTULBEEQ-UHFFFAOYSA-N?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796746885,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 81,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "_id": "KSGXQBZTULBEEQ-UHFFFAOYSA-N",
+          "_version": 1,
+          "chembl": {
+            "_license": "http://bit.ly/2KAUCAm",
+            "atc_classifications": "B01AE07",
+            "molecule_chembl_id": "CHEMBL539697",
+            "molecule_hierarchy": {
+              "active_chembl_id": "CHEMBL48361",
+              "molecule_chembl_id": "CHEMBL539697",
+              "parent_chembl_id": "CHEMBL539697"
+            },
+            "molecule_synonyms": [
+              {
+                "molecule_synonym": "BIBR 1048",
+                "syn_type": "RESEARCH_CODE",
+                "synonyms": "BIBR 1048"
+              },
+              {
+                "molecule_synonym": "BIBR-1048",
+                "syn_type": "RESEARCH_CODE",
+                "synonyms": "BIBR-1048"
+              },
+              {
+                "molecule_synonym": "BIBR1048",
+                "syn_type": "RESEARCH_CODE",
+                "synonyms": "BIBR1048"
+              },
+              {
+                "molecule_synonym": "BIBR 1048 BS RS1",
+                "syn_type": "RESEARCH_CODE",
+                "synonyms": "BIBR 1048 BS RS1"
+              },
+              {
+                "molecule_synonym": "BIBR-1048-BS-RS1",
+                "syn_type": "RESEARCH_CODE",
+                "synonyms": "BIBR-1048-BS-RS1"
+              },
+              {
+                "molecule_synonym": "Dabigatran etexilate",
+                "syn_type": "ATC",
+                "synonyms": "DABIGATRAN ETEXILATE"
+              },
+              {
+                "molecule_synonym": "Dabigatran etexilate",
+                "syn_type": "BNF",
+                "synonyms": "DABIGATRAN ETEXILATE"
+              },
+              {
+                "molecule_synonym": "Dabigatran etexilate",
+                "syn_type": "INN",
+                "synonyms": "DABIGATRAN ETEXILATE"
+              },
+              {
+                "molecule_synonym": "Dabigatran etexilate",
+                "syn_type": "MERCK_INDEX",
+                "synonyms": "DABIGATRAN ETEXILATE"
+              },
+              {
+                "molecule_synonym": "Dabigatran etexilate",
+                "syn_type": "OTHER",
+                "synonyms": "DABIGATRAN ETEXILATE"
+              },
+              {
+                "molecule_synonym": "Dabigatran etexilate",
+                "syn_type": "USAN",
+                "synonyms": "DABIGATRAN ETEXILATE"
+              },
+              {
+                "molecule_synonym": "Dabigatran etexilate methanesulfonate",
+                "syn_type": "JAN",
+                "synonyms": "DABIGATRAN ETEXILATE METHANESULFONATE"
+              },
+              {
+                "molecule_synonym": "Dabigatran etexilato",
+                "syn_type": "INN_SPANISH",
+                "synonyms": "DABIGATRAN ETEXILATO"
+              },
+              {
+                "molecule_synonym": "Pradaxa",
+                "syn_type": "TRADE_NAME",
+                "synonyms": "PRADAXA"
+              },
+              {
+                "molecule_synonym": "Prazaxa",
+                "syn_type": "TRADE_NAME",
+                "synonyms": "PRAZAXA"
+              }
+            ],
+            "molecule_type": "Small molecule",
+            "pref_name": "DABIGATRAN ETEXILATE"
+          },
+          "drugbank": {
+            "_license": "https://bit.ly/3Hikpvm",
+            "id": "DB06695",
+            "name": "Dabigatran etexilate",
+            "synonyms": [
+              "Dabigatran etexilate"
+            ]
+          },
+          "drugcentral": {
+            "_license": "http://bit.ly/2SeEhUy",
+            "id": "776",
+            "synonyms": [
+              "BIBR 1048",
+              "BIBR-1048",
+              "dabigatran etexilate mesilate",
+              "dabigatran etexilate",
+              "pradaxa",
+              "dabigatran etexilate mesylate",
+              "dabigatran etexilate methanesulfonate"
+            ],
+            "xrefs": {
+              "chebi": [
+                "CHEBI:70746",
+                "CHEBI:70752"
+              ],
+              "chembl_id": [
+                "CHEMBL539697",
+                "CHEMBL1615369",
+                "CHEMBL48361"
+              ],
+              "drugbank_id": [
+                "DB06695",
+                "DB14726"
+              ],
+              "inn_id": [
+                "8028",
+                "8027"
+              ],
+              "inxight drugs": [
+                "2E18WX195X",
+                "I0VM4M70GC"
+              ],
+              "iuphar_ligand_id": [
+                "6379",
+                "6380"
+              ],
+              "kegg_drug": "D07082",
+              "mesh_descriptor_ui": "D000069604",
+              "mmsl": [
+                "136711",
+                "25762",
+                "360089",
+                "41106",
+                "41303",
+                "d07137"
+              ],
+              "nddf": [
+                "012668",
+                "012669"
+              ],
+              "nui": "N0000181837",
+              "pdb_chem_id": "A1IO4",
+              "pubchem_cid": [
+                "135565674",
+                "216210"
+              ],
+              "rxnorm": "1037041",
+              "secondary_cas_rn": [
+                "872728-81-9",
+                "211914-51-1"
+              ],
+              "snomedct_us": [
+                "698871007",
+                "700029008",
+                "700039002",
+                "714788005"
+              ],
+              "umlscui": [
+                "C1571583",
+                "C2348066"
+              ],
+              "unii": [
+                "2E18WX195X",
+                "I0VM4M70GC"
+              ],
+              "vandf": [
+                "4030254",
+                "4030255"
+              ],
+              "vuid": "4030255"
+            }
+          },
+          "gtopdb": {
+            "_license": "https://www.guidetopharmacology.org/download.jsp",
+            "chembl_id": "CHEMBL539697",
+            "ligand_id": "6379",
+            "name": "dabigatran etexilate",
+            "synonyms": "BIBR 1048|Pradaxa&reg;",
+            "type": "synthetic organic",
+            "xrefs": {
+              "cas": "211915-06-9",
+              "pubchem_cid": "135565674",
+              "pubchem_sid": "178102997"
+            }
+          },
+          "ndc": [
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "ANDA207961",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "Dabigatran Etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "72865-273-60",
+                  "packagedescription": "60 CAPSULE in 1 BOTTLE (72865-273-60) "
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20230801"
+              },
+              "product_id": "72865-273_3f2f2d85-443a-46a1-a637-69b106156df4",
+              "productndc": "72865-273",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Dabigatran Etexilate"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "ANDA207961",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "Dabigatran Etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "72865-272-60",
+                  "packagedescription": "60 CAPSULE in 1 BOTTLE (72865-272-60) "
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20230801"
+              },
+              "product_id": "72865-272_3f2f2d85-443a-46a1-a637-69b106156df4",
+              "productndc": "72865-272",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Dabigatran Etexilate"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "ANDA208040",
+              "dosageformname": "CAPSULE, COATED PELLETS",
+              "nonproprietaryname": "Dabigatran Etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "67877-475-60",
+                  "packagedescription": "60 CAPSULE, COATED PELLETS in 1 BOTTLE (67877-475-60) "
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20220620"
+              },
+              "product_id": "67877-475_d2fd635f-6c0f-4509-8c91-348c1b73ca45",
+              "productndc": "67877-475",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Dabigatran Etexilate"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "ANDA208040",
+              "dosageformname": "CAPSULE, COATED PELLETS",
+              "nonproprietaryname": "Dabigatran Etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "67877-474-60",
+                  "packagedescription": "60 CAPSULE, COATED PELLETS in 1 BOTTLE (67877-474-60) "
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20220620"
+              },
+              "product_id": "67877-474_d2fd635f-6c0f-4509-8c91-348c1b73ca45",
+              "productndc": "67877-474",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Dabigatran Etexilate"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "ANDA208070",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "dabigatran etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "60505-4349-6",
+                  "packagedescription": "60 CAPSULE in 1 BOTTLE (60505-4349-6) "
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20240213"
+              },
+              "product_id": "60505-4349_a6e65f41-054f-4c6a-dc8d-ec2fd71a6c79",
+              "productndc": "60505-4349",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "dabigatran etexilate"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "ANDA208070",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "dabigatran etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "60505-4348-6",
+                  "packagedescription": "60 CAPSULE in 1 BOTTLE (60505-4348-6) "
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20240213"
+              },
+              "product_id": "60505-4348_a6e65f41-054f-4c6a-dc8d-ec2fd71a6c79",
+              "productndc": "60505-4348",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "dabigatran etexilate"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "ANDA208070",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "dabigatran etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "60505-4347-6",
+                  "packagedescription": "60 CAPSULE in 1 BOTTLE (60505-4347-6) "
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20240213"
+              },
+              "product_id": "60505-4347_a6e65f41-054f-4c6a-dc8d-ec2fd71a6c79",
+              "productndc": "60505-4347",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "dabigatran etexilate"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "ANDA207961",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "Dabigatran Etexilate",
+              "package": [
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "31722-622-32",
+                    "packagedescription": "10 BLISTER PACK in 1 CARTON (31722-622-32)  / 6 CAPSULE in 1 BLISTER PACK"
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20250203"
+                },
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "31722-622-60",
+                    "packagedescription": "60 CAPSULE in 1 BOTTLE (31722-622-60) "
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20200506"
+                }
+              ],
+              "product_id": "31722-622_3b236998-0037-d34f-e063-6294a90a03f5",
+              "productndc": "31722-622",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Dabigatran Etexilate"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "ANDA207961",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "Dabigatran Etexilate",
+              "package": [
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "31722-621-32",
+                    "packagedescription": "10 BLISTER PACK in 1 CARTON (31722-621-32)  / 6 CAPSULE in 1 BLISTER PACK"
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20250203"
+                },
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "31722-621-60",
+                    "packagedescription": "60 CAPSULE in 1 BOTTLE (31722-621-60) "
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20200506"
+                }
+              ],
+              "product_id": "31722-621_3b236998-0037-d34f-e063-6294a90a03f5",
+              "productndc": "31722-621",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Dabigatran Etexilate"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "NDA214358",
+              "dosageformname": "PELLET",
+              "nonproprietaryname": "dabigatran etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "0597-0450-16",
+                  "packagedescription": "1 BAG in 1 CARTON (0597-0450-16)  / 60 PELLET in 1 BAG"
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20220316"
+              },
+              "product_id": "0597-0450_56b1a7c2-0afd-40c6-bda5-563e234a9f28",
+              "productndc": "0597-0450",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Pradaxa"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "NDA214358",
+              "dosageformname": "PELLET",
+              "nonproprietaryname": "dabigatran etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "0597-0445-87",
+                  "packagedescription": "1 BAG in 1 CARTON (0597-0445-87)  / 60 PELLET in 1 BAG"
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20220316"
+              },
+              "product_id": "0597-0445_56b1a7c2-0afd-40c6-bda5-563e234a9f28",
+              "productndc": "0597-0445",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Pradaxa"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "NDA214358",
+              "dosageformname": "PELLET",
+              "nonproprietaryname": "dabigatran etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "0597-0440-53",
+                  "packagedescription": "1 BAG in 1 CARTON (0597-0440-53)  / 60 PELLET in 1 BAG"
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20220316"
+              },
+              "product_id": "0597-0440_56b1a7c2-0afd-40c6-bda5-563e234a9f28",
+              "productndc": "0597-0440",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Pradaxa"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "NDA214358",
+              "dosageformname": "PELLET",
+              "nonproprietaryname": "dabigatran etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "0597-0435-96",
+                  "packagedescription": "1 BAG in 1 CARTON (0597-0435-96)  / 60 PELLET in 1 BAG"
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20220316"
+              },
+              "product_id": "0597-0435_56b1a7c2-0afd-40c6-bda5-563e234a9f28",
+              "productndc": "0597-0435",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Pradaxa"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "NDA214358",
+              "dosageformname": "PELLET",
+              "nonproprietaryname": "dabigatran etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "0597-0430-18",
+                  "packagedescription": "1 BAG in 1 CARTON (0597-0430-18)  / 60 PELLET in 1 BAG"
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20220316"
+              },
+              "product_id": "0597-0430_56b1a7c2-0afd-40c6-bda5-563e234a9f28",
+              "productndc": "0597-0430",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Pradaxa"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "NDA214358",
+              "dosageformname": "PELLET",
+              "nonproprietaryname": "dabigatran etexilate",
+              "package": {
+                "ndc_exclude_flag": "N",
+                "package": {
+                  "ndcpackagecode": "0597-0425-78",
+                  "packagedescription": "1 BAG in 1 CARTON (0597-0425-78)  / 60 PELLET in 1 BAG"
+                },
+                "sample_package": "N",
+                "startmarketingdate": "20220316"
+              },
+              "product_id": "0597-0425_56b1a7c2-0afd-40c6-bda5-563e234a9f28",
+              "productndc": "0597-0425",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Pradaxa"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "NDA022512",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "dabigatran etexilate mesylate",
+              "package": [
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "0597-0360-55",
+                    "packagedescription": "1 BOTTLE in 1 CARTON (0597-0360-55)  / 60 CAPSULE in 1 BOTTLE"
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20170728"
+                },
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "0597-0360-82",
+                    "packagedescription": "60 BLISTER PACK in 1 CARTON (0597-0360-82)  / 1 CAPSULE in 1 BLISTER PACK"
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20170728"
+                }
+              ],
+              "product_id": "0597-0360_ecf1aa06-c610-4fdb-a380-2e716d7e63c2",
+              "productndc": "0597-0360",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Pradaxa"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "NDA022512",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "dabigatran etexilate mesylate",
+              "package": [
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "0597-0355-09",
+                    "packagedescription": "1 BOTTLE in 1 CARTON (0597-0355-09)  / 60 CAPSULE in 1 BOTTLE"
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20170728"
+                },
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "0597-0355-56",
+                    "packagedescription": "60 BLISTER PACK in 1 CARTON (0597-0355-56)  / 1 CAPSULE in 1 BLISTER PACK"
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20170728"
+                }
+              ],
+              "product_id": "0597-0355_ecf1aa06-c610-4fdb-a380-2e716d7e63c2",
+              "productndc": "0597-0355",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Pradaxa"
+            },
+            {
+              "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+              "applicationnumber": "NDA022512",
+              "dosageformname": "CAPSULE",
+              "nonproprietaryname": "dabigatran etexilate mesylate",
+              "package": [
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "0597-0108-54",
+                    "packagedescription": "1 BOTTLE in 1 CARTON (0597-0108-54)  / 60 CAPSULE in 1 BOTTLE"
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20170707"
+                },
+                {
+                  "ndc_exclude_flag": "N",
+                  "package": {
+                    "ndcpackagecode": "0597-0108-60",
+                    "packagedescription": "10 BLISTER PACK in 1 CARTON (0597-0108-60)  / 6 CAPSULE in 1 BLISTER PACK"
+                  },
+                  "sample_package": "N",
+                  "startmarketingdate": "20151123"
+                }
+              ],
+              "product_id": "0597-0108_ecf1aa06-c610-4fdb-a380-2e716d7e63c2",
+              "productndc": "0597-0108",
+              "producttypename": "HUMAN PRESCRIPTION DRUG",
+              "proprietaryname": "Pradaxa"
+            }
+          ],
+          "unii": {
+            "_license": "http://bit.ly/2Pg8Oo9",
+            "display_name": "DABIGATRAN ETEXILATE",
+            "ingredient_type": "INGREDIENT SUBSTANCE",
+            "ncit": "C87480",
+            "rxcui": "1037042",
+            "unii": "2E18WX195X"
+          }
+        }
+      }
+    }
+  ]
+}

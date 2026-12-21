@@ -1,0 +1,40 @@
+{
+  "feature": "variant-help",
+  "live_check": "synthetic response using existing actual CLI recording identity",
+  "replay": "variant/recurrence",
+  "story": "An explicit first cohort page retains the recorded sample-set bounds.",
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "recurrence",
+        "NC_000007.13:g.140494253G>A",
+        "--source",
+        "cbioportal",
+        "--gene",
+        "BRAF",
+        "--study",
+        "msk_impact_2017",
+        "--profile",
+        "msk_impact_2017_mutations",
+        "--sample-set",
+        "msk_impact_2017_all",
+        "--limit",
+        "3",
+        "--page",
+        "0"
+      ],
+      "expect": {
+        "/schema": "biomcp.variant-recurrence/14",
+        "/result/observed_sample_count": 1,
+        "/result/examined_rows": 3,
+        "/result/all_pages_read": false,
+        "/result/more": true,
+        "/result/terms/unverified": false,
+        "/result/study/description": "Synthetic notice: commercial reuse requires separate permission",
+        "/result/matching_granularity": "exact-genomic-allele",
+        "/result/selected_sample_count": 1234
+      }
+    }
+  ]
+}

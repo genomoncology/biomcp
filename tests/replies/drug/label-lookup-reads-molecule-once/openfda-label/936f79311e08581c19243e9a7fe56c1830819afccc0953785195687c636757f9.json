@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22MELPHALAN%20FLUFENAMIDE%22%20OR%20openfda.generic_name.exact%3A%22MELPHALAN%20FLUFENAMIDE%22%20OR%20openfda.brand_name.exact%3A%22Melphalan%20Flufenamide%22%20OR%20openfda.generic_name.exact%3A%22Melphalan%20Flufenamide%22%20OR%20openfda.brand_name.exact%3A%22Melphalan%20flufenamide%22%20OR%20openfda.generic_name.exact%3A%22Melphalan%20flufenamide%22%20OR%20openfda.brand_name.exact%3A%22melphalan%20flufenamide%22%20OR%20openfda.generic_name.exact%3A%22melphalan%20flufenamide%22%20OR%20openfda.brand_name.exact%3A%22CK%201535%22%20OR%20openfda.generic_name.exact%3A%22CK%201535%22%20OR%20openfda.brand_name.exact%3A%22Ck%201535%22%20OR%20openfda.generic_name.exact%3A%22Ck%201535%22%20OR%20openfda.brand_name.exact%3A%22ck%201535%22%20OR%20openfda.generic_name.exact%3A%22ck%201535%22%20OR%20openfda.brand_name.exact%3A%22PEPAXTI%22%20OR%20openfda.generic_name.exact%3A%22PEPAXTI%22%20OR%20openfda.brand_name.exact%3A%22Pepaxti%22%20OR%20openfda.generic_name.exact%3A%22Pepaxti%22%20OR%20openfda.brand_name.exact%3A%22pepaxti%22%20OR%20openfda.generic_name.exact%3A%22pepaxti%22%20OR%20openfda.brand_name.exact%3A%22PEPAXTO%22%20OR%20openfda.generic_name.exact%3A%22PEPAXTO%22%20OR%20openfda.brand_name.exact%3A%22Pepaxto%22%20OR%20openfda.generic_name.exact%3A%22Pepaxto%22%20OR%20openfda.brand_name.exact%3A%22pepaxto%22%20OR%20openfda.generic_name.exact%3A%22pepaxto%22%20OR%20openfda.brand_name.exact%3A%22MELFLUFEN%22%20OR%20openfda.generic_name.exact%3A%22MELFLUFEN%22%20OR%20openfda.brand_name.exact%3A%22Melflufen%22%20OR%20openfda.generic_name.exact%3A%22Melflufen%22%20OR%20openfda.brand_name.exact%3A%22melflufen%22%20OR%20openfda.generic_name.exact%3A%22melflufen%22%20OR%20openfda.brand_name.exact%3A%22PRODRUG%20J1%22%20OR%20openfda.generic_name.exact%3A%22PRODRUG%20J1%22%20OR%20openfda.brand_name.exact%3A%22Prodrug%20J1%22%20OR%20openfda.generic_name.exact%3A%22Prodrug%20J1%22%20OR%20openfda.brand_name.exact%3A%22Prodrug%20j1%22%20OR%20openfda.generic_name.exact%3A%22Prodrug%20j1%22%20OR%20openfda.brand_name.exact%3A%22prodrug%20j1%22%20OR%20openfda.generic_name.exact%3A%22prodrug%20j1%22%20OR%20openfda.brand_name.exact%3A%22PRODRUG%20J%201%22%20OR%20openfda.generic_name.exact%3A%22PRODRUG%20J%201%22%20OR%20openfda.brand_name.exact%3A%22Prodrug%20J%201%22%20OR%20openfda.generic_name.exact%3A%22Prodrug%20J%201%22%20OR%20openfda.brand_name.exact%3A%22Prodrug%20j%201%22%20OR%20openfda.generic_name.exact%3A%22Prodrug%20j%201%22%20OR%20openfda.brand_name.exact%3A%22prodrug%20j%201%22%20OR%20openfda.generic_name.exact%3A%22prodrug%20j%201%22%20OR%20openfda.brand_name.exact%3A%22PRODRUG%20J-1%22%20OR%20openfda.generic_name.exact%3A%22PRODRUG%20J-1%22%20OR%20openfda.brand_name.exact%3A%22Prodrug%20J-1%22%20OR%20openfda.generic_name.exact%3A%22Prodrug%20J-1%22%20OR%20openfda.brand_name.exact%3A%22Prodrug%20j-1%22%20OR%20openfda.generic_name.exact%3A%22Prodrug%20j-1%22%20OR%20openfda.brand_name.exact%3A%22prodrug%20j-1%22%20OR%20openfda.generic_name.exact%3A%22prodrug%20j-1%22%20OR%20openfda.brand_name.exact%3A%22MELFALAN%20FLUFENAMIDA%22%20OR%20openfda.generic_name.exact%3A%22MELFALAN%20FLUFENAMIDA%22%20OR%20openfda.brand_name.exact%3A%22Melfalan%20Flufenamida%22%20OR%20openfda.generic_name.exact%3A%22Melfalan%20Flufenamida%22%20OR%20openfda.brand_name.exact%3A%22Melfalan%20flufenamida%22%20OR%20openfda.generic_name.exact%3A%22Melfalan%20flufenamida%22%20OR%20openfda.brand_name.exact%3A%22melfalan%20flufenamida%22%20OR%20openfda.generic_name.exact%3A%22melfalan%20flufenamida%22&limit=10&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796949896,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 503,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    }
+  ]
+}

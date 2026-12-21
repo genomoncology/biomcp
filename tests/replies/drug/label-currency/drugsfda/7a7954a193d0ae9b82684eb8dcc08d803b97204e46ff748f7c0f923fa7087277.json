@@ -1,0 +1,358 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA213721%22&limit=1",
+  "exchanges": [
+    {
+      "fetched": 1796231090,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 530,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-01",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20220202",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "70066",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/213721Orig1s005ltr.pdf",
+              "date": "20220203",
+              "type": "Letter"
+            },
+            {
+              "id": "70069",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/213721s005lbl.pdf",
+              "date": "20220204",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "20240322",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "77931",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/213721s015lbl.pdf",
+              "date": "20240325",
+              "type": "Label"
+            },
+            {
+              "id": "77943",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/213721Orig1s015ltr.pdf",
+              "date": "20240325",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20200904",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "application_docs": [
+            {
+              "id": "64520",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/213721s000lbl.pdf",
+              "date": "20200908",
+              "type": "Label"
+            },
+            {
+              "id": "64531",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/213721Orig1s000ltr.pdf",
+              "date": "20200908",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "20230630",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "74678",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/213721Orig1s011ltr.pdf",
+              "date": "20230703",
+              "type": "Letter"
+            },
+            {
+              "id": "74682",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/213721s011lbl.pdf",
+              "date": "20230703",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "18",
+          "submission_status": "AP",
+          "submission_status_date": "20261110",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "87681",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213721s018lbl.pdf",
+              "date": "20261112",
+              "type": "Label"
+            },
+            {
+              "id": "87682",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213721s018lbl.pdf#page=18",
+              "date": "20261112",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "87688",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213721Orig1s018ltr.pdf",
+              "date": "20261112",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "16",
+          "submission_status": "AP",
+          "submission_status_date": "20251222",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "84541",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/213721Orig1s016ltr.pdf",
+              "date": "20251223",
+              "type": "Letter"
+            },
+            {
+              "id": "84660",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/213721s016lbl.pdf",
+              "date": "20260106",
+              "type": "Label"
+            },
+            {
+              "id": "84661",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/213721s016lbl.pdf#page=30",
+              "date": "20260106",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20211110",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "69297",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/213721Orig1s004ltr.pdf",
+              "date": "20211112",
+              "type": "Letter"
+            },
+            {
+              "id": "69300",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/213721s004lbl.pdf",
+              "date": "20211112",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "14",
+          "submission_status": "AP",
+          "submission_status_date": "20230720",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "74844",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/213721Orig1s014ltr.pdf",
+              "date": "20230721",
+              "type": "Letter"
+            },
+            {
+              "id": "74854",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/213721s014lbl.pdf",
+              "date": "20230721",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "20230809",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "75030",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/213721Orig1s009ltr.pdf",
+              "date": "20230810",
+              "type": "Letter"
+            },
+            {
+              "id": "75037",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/213721s009lbl.pdf",
+              "date": "20230810",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20200904",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "64757",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2020/213721Orig1s000TOC.html",
+              "date": "20200929",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "7",
+          "submission_status": "AP",
+          "submission_status_date": "20220928",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "submission_property_type": [
+            {
+              "code": "Orphan"
+            }
+          ],
+          "application_docs": [
+            {
+              "id": "72280",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/213721s007lbl.pdf",
+              "date": "20221011",
+              "type": "Label"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA213721",
+      "sponsor_name": "RIGEL PHARMS",
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "GAVRETO",
+          "active_ingredients": [
+            {
+              "name": "PRALSETINIB",
+              "strength": "100MG"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "CAPSULE",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        }
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

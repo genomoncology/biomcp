@@ -1,0 +1,205 @@
+{
+  "feature": "variant-identity",
+  "story": "A gene with a variant name in another form, as clinicians write it (CFTR F508del, three-letter p.Phe508del, TP53 R213X with X for stop, BRCA1 185delAG, F5 R506Q in older numbering, MTHFR 677C>T, DPYD*2A), under the gene HGNC names (GBA as GBA1), resolves only through the names ClinVar files for its records: one allele that carries the name is the answer, a name ClinVar's text alone matches (MTHFR C677T) or that several alleles share (BRCA1 E23fs) is offered as candidates, a name ClinVar does not carry is absent with a notice, and text not written in variant notation (V600bogus) is refused before any source is asked. Nothing is translated locally.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/same_question_sweep.py --record tests/probes/1417-cases.json variant-clinvar-names (pm job j59180). Before the fix, the sweep in pm job j59112 got absent for MTHFR C677T and F5 R506Q and usage refusals for CFTR F508del, CFTR p.Phe508del, TP53 R213X, BRCA1 185delAG, BRCA1 E23fs, MTHFR 677C>T and DPYD*2A. The absent step for BRAF 99999delAG was recorded in pm job j59338. The GBA N370S step, read under HGNC's GBA1, was recorded in pm job j59463; before the fix it was absent under the typed GBA (pm job j59450).",
+  "replay": "same-question/variant-clinvar-names",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "CFTR F508del"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files F508del for CFTR under one variant, clinvar:7105; this answer is that record."
+        },
+        "/result/candidates/0/identity/ids": {
+          "includes": "clinvar:7105"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CFTR p.Phe508del"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files p.Phe508del for CFTR under one variant, clinvar:7105; this answer is that record."
+        },
+        "/result/candidates/0/identity/ids": {
+          "includes": "clinvar:7105"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "TP53 R213X"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files R213X for TP53 under one variant, clinvar:43590; this answer is that record."
+        },
+        "/result/candidates/0/identity/ids": {
+          "includes": "clinvar:43590"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRCA1 185delAG"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files 185delAG for BRCA1 under one variant, clinvar:17662; this answer is that record."
+        },
+        "/result/candidates/0/identity/ids": {
+          "includes": "clinvar:17662"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "F5 R506Q"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files R506Q for F5 under one variant, clinvar:642; this answer is that record."
+        },
+        "/result/candidates/0/identity/ids": {
+          "includes": "clinvar:642"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "MTHFR 677C>T"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files 677C>T for MTHFR under one variant, clinvar:3520; this answer is that record."
+        },
+        "/result/candidates/0/identity/ids": {
+          "includes": "clinvar:3520"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "DPYD*2A"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files DPYD*2A for DPYD under one variant, clinvar:432; this answer is that record."
+        },
+        "/result/candidates/0/identity/ids": {
+          "includes": "clinvar:432"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "GBA N370S"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "resolved",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files N370S for GBA1 under one variant, clinvar:4290; this answer is that record."
+        },
+        "/result/candidates/0/identity/ids": {
+          "includes": "clinvar:4290"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "MTHFR C677T"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/resolution": "candidates",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar's text search finds one MTHFR variant for C677T, clinvar:3520, but does not list C677T among its names, so it is offered, not chosen."
+        },
+        "/result/candidates/0/identity/ids": {
+          "includes": "clinvar:3520"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRCA1 E23fs"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/resolution": "candidates",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files E23fs for BRCA1 under 8 records; none is chosen. Read one with get variant and its ClinVar ID."
+        },
+        "/result/candidates": {
+          "count": 8
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF 99999delAG"
+      ],
+      "expect": {
+        "/status": "absent",
+        "/result/resolution": "absent",
+        "/sources/*/notices/*/message": {
+          "includes": "ClinVar files no single variant named 99999delAG for BRAF. Other names, legacy or DNA-level ones included, resolve only when ClinVar carries them; search variant --gene BRAF lists the gene's variants."
+        }
+      },
+      "exit": 1
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600bogus"
+      ],
+      "exit": 2,
+      "expect": {
+        "/status": "usage"
+      }
+    }
+  ]
+}

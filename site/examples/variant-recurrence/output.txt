@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "study": "MSK-IMPACT Clinical Sequencing Cohort (MSK, Nat Med 2017)",
+  "matching_granularity": "exact-genomic-allele",
+  "examined_rows": 3,
+  "observed_sample_count": 1,
+  "selected_sample_count": 10945,
+  "more": true
+}

@@ -1,0 +1,21 @@
+{
+  "feature": "article-search",
+  "live_check": "Europe PMC, MyChem and PubMed replies recorded live (copies of article/search/europepmc-window, re-recorded 2026-12-08); Semantic Scholar replies synthetic (noncommercial source, per 0920)",
+  "story": "When Europe PMC and Semantic Scholar both search a drug name, Semantic Scholar's per-name counts are not added and Europe PMC's own count does not become the page total: the total counts the distinct articles read, as Semantic Scholar's sentence says.",
+  "verified": "pm job j41491: live, search article tebentafusp --source europepmc --source semantic-scholar --limit 3 gave total 260, the pool held, with Europe PMC's count 1,178 kept on its own row. Before the fix the merged Semantic Scholar row had no rows-read number, so it was not counted as searched and the total became 1,178. On 2026-12-08, after the 1420 review made the drug-name resolver read the record by its key, the replies were replaced with the re-recorded Europe PMC window and Semantic Scholar stubs for the record's names.",
+  "replay": "article/search/expanded-name-window",
+  "steps": [
+    {
+      "run": ["search", "article", "tebentafusp", "--source", "europepmc", "--source", "semantic-scholar", "--limit", "3"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 100,
+        "/page/pool/size": 100,
+        "/sources/8/source": "europepmc",
+        "/sources/8/count": 1198,
+        "/sources/9/source": "semantic-scholar",
+        "/sources/9/notices/0/message": "Semantic Scholar was searched once per drug name. Its counts per name (\"IMCgp 100\" 6, \"IMCgp100\" 7, \"kimmtrak\" 3, \"tebentafusp\" 25) overlap, so BioMCP does not add them; the page total counts the distinct articles read."
+      }
+    }
+  ]
+}

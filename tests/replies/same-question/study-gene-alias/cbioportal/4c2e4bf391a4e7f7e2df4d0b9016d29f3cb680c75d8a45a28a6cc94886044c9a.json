@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "cbioportal",
+  "url": "https://www.cbioportal.org/api/genes/MLL2",
+  "exchanges": [
+    {
+      "fetched": 1796778930,
+      "status": 404,
+      "content_type": "application/json",
+      "delay_ms": 71,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"message":"Gene not found: MLL2"}
+      }
+    }
+  ]
+}

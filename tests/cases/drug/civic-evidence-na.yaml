@@ -1,0 +1,18 @@
+feature: drug-civic
+story: CIViC therapy evidence retains an explicit NA direction without marking the page partial.
+live_check: Synthetic CIViC claim from the evidence fixture generator.
+replay: drug/civic-evidence-streams
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, drug, '5', civic, --source, civic, --civic-kind, evidence, --section-limit, '3', --evidence-level, A, --evidence-status, accepted]
+    expect: &known
+      /status: complete
+      /result/civic/data/evidence/records/0/claim/direction: NA
+      /result/civic/data/evidence/records/0/claim/statement_unmapped: true
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: '5', section: civic, source: civic, civic_kind: evidence, section_limit: 3, evidence_level: [A], evidence_status: accepted}
+    expect: *known

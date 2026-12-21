@@ -1,0 +1,46 @@
+---
+title: Give a shell agent the BioMCP skill
+description: Install the BioMCP 1.0 skill into an agent's skills folder so an agent that runs shell commands can use the biomcp command without an MCP server, or read the same skill from the MCP server.
+goal: The reader installs the BioMCP skill for a shell agent, checks it is current, and lists its worked examples.
+reader: A developer whose agent runs shell commands, such as Claude Code or another coding agent
+kind: how-to
+verified: 2026-12-18
+---
+import Example from '../../../../components/Example.astro';
+
+An agent that runs shell commands can call the `biomcp` command directly, with no MCP server. The BioMCP skill teaches it the command grammar and points to worked examples.
+
+## Requirements
+
+- BioMCP installed on the machine where the agent runs shell commands. See [install](/getting-started/installation/).
+- `jq` to format the example replies.
+
+## Install the skill
+
+`biomcp skill install DIR` writes the skill under `DIR/skills/biomcp`:
+
+<Example id="skill-install" />
+
+Replace `~/.claude` with your agent's configuration folder if it differs.
+
+## Check and read it
+
+After upgrading BioMCP, run `biomcp skill status DIR`. A normal install leaves existing files alone. If the copy is out of date or modified, review and save any edits you want to keep before replacing it with `biomcp skill install DIR --force`.
+
+`biomcp skill render` prints the guide, and `biomcp skill list` lists the worked examples:
+
+<Example id="skill-list" lines={8} />
+
+The list continues with the rest of the worked examples.
+
+## Read the skill over MCP
+
+An agent connected to the MCP server does not need the install step. The server serves the same skill, `biomcp-research`, over stdio and HTTP: clients that support Skills over MCP discover it, and any client can list and read its Markdown resources, starting at `skill://biomcp-research/SKILL.md`:
+
+<Example id="mcp-skill-resources" />
+
+A server you run with `--hosted`, and the hosted service, list only the worked examples their source policy allows. Set `"mcp_skills": false` in `config.json` to stop serving the skill; see the [MCP server reference](/reference/mcp-server/).
+
+## Next
+
+[Run worked examples from the BioMCP skill](/how-to/guide-workflows/) runs the commands each worked example starts with.

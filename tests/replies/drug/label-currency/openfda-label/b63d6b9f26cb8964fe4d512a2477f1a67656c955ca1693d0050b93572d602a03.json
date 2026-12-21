@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22EXKIVITY%22%20OR%20openfda.generic_name.exact%3A%22EXKIVITY%22%20OR%20openfda.brand_name.exact%3A%22Exkivity%22%20OR%20openfda.generic_name.exact%3A%22Exkivity%22%20OR%20openfda.brand_name.exact%3A%22exkivity%22%20OR%20openfda.generic_name.exact%3A%22exkivity%22&limit=10&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796230266,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 335,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "b63d6b9f26cb8964fe4d512a2477f1a67656c955ca1693d0050b93572d602a03-0.bin"
+      }
+    }
+  ]
+}

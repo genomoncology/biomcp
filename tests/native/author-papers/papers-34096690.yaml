@@ -1,0 +1,36 @@
+{
+  "feature": "author-papers",
+  "story": "Retained exact native author paper page preserves source identifiers and disclosure",
+  "live_check": "Live Semantic Scholar check (0973): it must reach a real record, so it names the first-author record of PMID 34096690; Semantic Scholar is noncommercial, and no reply is kept in Git.",
+  "steps": [
+    {
+      "run": [
+        "author",
+        "papers",
+        "semantic-scholar:9845886"
+      ],
+      "mcp": [
+        "author",
+        "papers",
+        "semantic-scholar:9845886"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/author": "semantic-scholar:9845886",
+        "/result/items/*/paper_id": [
+          "1bab55cc9321b768db14ed158b32ce4cbed571a3",
+          "2ac85962e12032bb938f605a6744beb9aca3682c",
+          "3e00b537eb70774bff9f91c80530c77f2b1af728",
+          "3eb22b1e8a2cbf19508f11ca60fac83a594577f5",
+          "4311d203c6c4138f10c4cd9a78d8fa6079f66358"
+        ],
+        "/next/5/kind": "page",
+        "/query/id": "semantic-scholar:9845886",
+        "/query/limit": 5,
+        "/query/offset": 0
+      },
+      "full_output_bytes": true,
+      "max_bytes": 2869
+    }
+  ]
+}

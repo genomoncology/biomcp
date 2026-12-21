@@ -1,0 +1,427 @@
+{
+  "$defs": {
+    "Reply_AbstractPart": {
+      "description": "One source-labelled abstract paragraph.",
+      "properties": {
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Heading that identifies the abstract section, such as Methods or Results."
+        },
+        "text": {
+          "$ref": "#/$defs/Reply_Markdown",
+          "description": "Whole paragraph text."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "Reply_Doi": {
+      "description": "DOI preserving source spelling with ASCII-insensitive equality.",
+      "pattern": "^10\\.[0-9]+/[^\\x09-\\x0d\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\x00-\\x1f\\x7f-\\x9f]+$",
+      "type": "string"
+    },
+    "Reply_EuropePmcId": {
+      "description": "Europe PMC source prefix followed by its positive numeric local identifier.",
+      "pattern": "^(?=.{1,64}$)[A-Z]{1,8}[0-9]*[1-9][0-9]*$",
+      "type": "string"
+    },
+    "Reply_Markdown": {
+      "description": "Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.",
+      "format": "markdown",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Reply_Pmcid": {
+      "description": "Canonical PMC identifier, with an explicit namespace.",
+      "pattern": "^PMC(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "Reply_Pmid": {
+      "description": "Positive PubMed identifier.",
+      "pattern": "^(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})$",
+      "type": "string"
+    },
+    "Reply_PublicationRelation": {
+      "description": "One publisher-stated relationship to another publication.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/Reply_PublicationRelationKind",
+          "description": "Correction category."
+        },
+        "pmid": {
+          "$ref": "#/$defs/Reply_Pmid",
+          "description": "Related PMID, when supplied."
+        },
+        "raw_relation": {
+          "$ref": "#/$defs/Reply_Text",
+          "description": "Publisher’s relationship term."
+        },
+        "relation": {
+          "$ref": "#/$defs/Reply_PublicationRelationDirection",
+          "description": "Whether the related record is a notice or original."
+        }
+      },
+      "required": [
+        "kind",
+        "relation"
+      ],
+      "type": "object"
+    },
+    "Reply_PublicationRelationDirection": {
+      "description": "Direction of a source correction relationship.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " The related record is the notice.",
+        " The related record is the original.",
+        " Publisher relation without a mapped direction."
+      ],
+      "x-extensible-enum": [
+        "notice",
+        "original",
+        "unknown"
+      ]
+    },
+    "Reply_PublicationRelationKind": {
+      "description": "Source correction relationship kind.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Retraction relationship.",
+        " Erratum relationship.",
+        " Expression of concern relationship.",
+        " Publisher relation without a mapped correction kind."
+      ],
+      "x-extensible-enum": [
+        "retraction",
+        "erratum",
+        "expression-of-concern",
+        "unknown"
+      ]
+    },
+    "Reply_PublicationType": {
+      "description": "Publication categories.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " Randomized controlled trial.",
+        " Clinical trial.",
+        " Phase one trial.",
+        " Phase two trial.",
+        " Phase three trial.",
+        " Phase four trial.",
+        " Meta-analysis.",
+        " Systematic review.",
+        " Review.",
+        " Practice guideline.",
+        " Guideline.",
+        " Case report.",
+        " Observational study.",
+        " Multicenter study.",
+        " Letter.",
+        " Comment.",
+        " Editorial.",
+        " Preprint.",
+        " Retracted publication.",
+        " Retraction notice.",
+        " Erratum."
+      ],
+      "x-extensible-enum": [
+        "randomized-controlled-trial",
+        "clinical-trial",
+        "clinical-trial-phase-1",
+        "clinical-trial-phase-2",
+        "clinical-trial-phase-3",
+        "clinical-trial-phase-4",
+        "meta-analysis",
+        "systematic-review",
+        "review",
+        "practice-guideline",
+        "guideline",
+        "case-report",
+        "observational-study",
+        "multicenter-study",
+        "letter",
+        "comment",
+        "editorial",
+        "preprint",
+        "retracted-publication",
+        "retraction-notice",
+        "erratum"
+      ]
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Reply_Reason": {
+      "description": "Why a source could not supply data.",
+      "type": "string",
+      "x-enum-descriptions": [
+        " The requested record was not found.",
+        " The public bucket does not hold an open text record.",
+        " Publisher response is not a PDF.",
+        " The local reader does not support the file or container format.",
+        " The response exceeds an explicit reader resource bound.",
+        " The source limited the request rate.",
+        " The local source quota refused admission without a network request.",
+        " The source was unavailable.",
+        " Platform or configured certificate verification failed.",
+        " Connecting to or negotiating the configured proxy failed.",
+        " The source rejected the request.",
+        " The reply could not be used.",
+        " The request exhausted its deadline.",
+        " Network access was disabled.",
+        " A required credential was absent.",
+        " The source was disabled.",
+        " No recording matched the request.",
+        " The source data was being synchronized.",
+        " Identity lacks the identifier required to join this source.",
+        " The selected dataset does not cover this class of record.",
+        " The source document was read but does not state the value."
+      ],
+      "x-extensible-enum": [
+        "not-found",
+        "not-open",
+        "not-pdf",
+        "unsupported",
+        "too-large",
+        "rate-limited",
+        "local-quota",
+        "unavailable",
+        "tls",
+        "proxy",
+        "rejected",
+        "bad-reply",
+        "deadline-exceeded",
+        "offline",
+        "no-key",
+        "disabled",
+        "replay-miss",
+        "syncing",
+        "no-join-id",
+        "out-of-scope",
+        "not-stated"
+      ]
+    },
+    "Reply_SemanticScholarId": {
+      "description": "Semantic Scholar's stable 40-character hexadecimal paper identifier.",
+      "pattern": "^[A-Fa-f0-9]{40}$",
+      "type": "string"
+    },
+    "Reply_Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_WithheldArticleText": {
+      "description": "Why article text was withheld, with a public reading destination.",
+      "properties": {
+        "reason": {
+          "$ref": "#/$defs/Reply_Reason",
+          "description": "`disabled` when the use policy refuses the record's text; `unavailable`\nwhen its license could not be checked, so body text was left out."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Public record where the caller can read the paper."
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "biomcp.article/5",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "required": [
+        "europepmc_id"
+      ]
+    },
+    {
+      "required": [
+        "pmid"
+      ]
+    },
+    {
+      "required": [
+        "doi"
+      ]
+    },
+    {
+      "required": [
+        "pmcid"
+      ]
+    },
+    {
+      "required": [
+        "semantic_scholar_id"
+      ]
+    }
+  ],
+  "description": "Publication content and the result of applying text access terms.",
+  "properties": {
+    "abstract_parts": {
+      "description": "Whole abstract, preserving labels and source order.",
+      "items": {
+        "$ref": "#/$defs/Reply_AbstractPart"
+      },
+      "type": "array"
+    },
+    "authors": {
+      "description": "Authors in source order.",
+      "items": {
+        "$ref": "#/$defs/Reply_Text"
+      },
+      "type": "array"
+    },
+    "book_title": {
+      "$ref": "#/$defs/Reply_Text",
+      "description": "Title of the containing book for a PubMed chapter."
+    },
+    "bookshelf_url": {
+      "$ref": "#/$defs/Reply_Text",
+      "description": "The NCBI Bookshelf chapter identified by the PubMed book accession.",
+      "format": "uri"
+    },
+    "corrections": {
+      "description": "Publisher-stated relationships to other publications.",
+      "items": {
+        "$ref": "#/$defs/Reply_PublicationRelation"
+      },
+      "type": "array"
+    },
+    "date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Publication date at source precision."
+    },
+    "doi": {
+      "$ref": "#/$defs/Reply_Doi",
+      "description": "Digital Object Identifier assigned to the publication, when available."
+    },
+    "electronic_date": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Electronic publication date when different from the publication date."
+    },
+    "europepmc_id": {
+      "$ref": "#/$defs/Reply_EuropePmcId",
+      "description": "Checked Europe PMC identifier when supplied."
+    },
+    "journal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Name of the journal in which the article was published."
+    },
+    "pmcid": {
+      "$ref": "#/$defs/Reply_Pmcid",
+      "description": "Checked PMC identifier when supplied."
+    },
+    "pmid": {
+      "$ref": "#/$defs/Reply_Pmid",
+      "description": "Checked PubMed identifier when supplied."
+    },
+    "semantic_scholar_id": {
+      "$ref": "#/$defs/Reply_SemanticScholarId",
+      "description": "Checked Semantic Scholar paper identifier when supplied."
+    },
+    "text_withheld": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_WithheldArticleText"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Text access notice for this reply."
+    },
+    "title": {
+      "$ref": "#/$defs/Reply_Text",
+      "description": "Whole title with inline text preserved."
+    },
+    "types": {
+      "description": "Publication categories supplied by the source.",
+      "items": {
+        "$ref": "#/$defs/Reply_PublicationType"
+      },
+      "type": "array"
+    },
+    "unlisted_types": {
+      "description": "Publication categories outside the listed types, kept as the source wrote them.",
+      "items": {
+        "$ref": "#/$defs/Reply_Text"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "authors"
+  ],
+  "title": "Article",
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+{
+  "$id": "biodata.locus-group/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "HGNC locus group, separate from a missing source value.",
+  "enum": [
+    "protein_coding",
+    "non_coding_rna",
+    "pseudogene",
+    "phenotype",
+    "other"
+  ],
+  "title": "LocusGroup",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Protein coding.",
+    " Non-coding RNA.",
+    " Pseudogene.",
+    " Phenotype.",
+    " HGNC's stated other group."
+  ],
+  "x-enum-open": true
+}

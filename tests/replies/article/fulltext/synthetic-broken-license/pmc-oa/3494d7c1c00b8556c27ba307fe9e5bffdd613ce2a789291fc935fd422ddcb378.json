@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "pmc-oa",
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7573235.1/PMC7573235.1.json",
+  "exchanges": [
+    {
+      "fetched": 1792843178,
+      "status": 200,
+      "content_type": "binary/octet-stream",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "pmid": 33123537,
+          "pmcid": "PMC7573235",
+          "xml_url": "s3://pmc-oa-opendata/PMC7573235.1/PMC7573235.1.xml?md5=ac4033b8821f44dff8e515f4eb67a48e"
+        }
+      }
+    }
+  ]
+}

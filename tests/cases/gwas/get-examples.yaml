@@ -1,0 +1,32 @@
+{
+  "feature": "gwas-get",
+  "story": "Synthetic exact association and study examples preserve native identities.",
+  "live_check": "synthetic command examples",
+  "replay": "gwas/synthetic",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gwas",
+        "association:6114"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/association/id": "association:6114"
+      },
+      "max_bytes": 851
+    },
+    {
+      "run": [
+        "get",
+        "gwas",
+        "GCST000035"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/id": "GCST000035"
+      },
+      "max_bytes": 831
+    }
+  ]
+}

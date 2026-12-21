@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "bdcd5d53e4ed91441c88727f63598d04ed606b8f6b3efce2b3c0190468572e2d"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795980280,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 651,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":30,"pageInfo":{"hasNextPage":false,"endCursor":"MzA"},"nodes":[{"id":5175,"name":"BRAF V600E AND MSI Low"},{"id":4170,"name":"BRAF V600E AND BRAF V600M"},{"id":4173,"name":"BRAF V600E AND BRAF Amplification"},{"id":4241,"name":"BRAF V600E AND EZH2 Y646F"},{"id":4251,"name":"BRAF V600E AND EGFR L858R AND EGFR T790M"},{"id":4452,"name":"BRAF V600E AND CDKN2A Deletion AND CDKN2B Deletion AND TET2 E796K AND BAX L76R AND AXIN2 P455K"},{"id":4765,"name":"BRAF V600E AND ERBB2 Amplification AND SMAD4 LOSS AND TP53 V218E"},{"id":5379,"name":"BRAF V600E AND NF1 Loss"},{"id":5480,"name":"BRAF V600E AND AKT1 Overexpression"},{"id":5481,"name":"BRAF V600E AND AKT3 E17K"},{"id":5482,"name":"BRAF V600E AND AKT1 Q79K"},{"id":5483,"name":"BRAF V600E AND AKT3 Overexpression"},{"id":5490,"name":"BRAF V600E AND MAP2K1 C121S"},{"id":5491,"name":"BRAF V600E AND GNAS R201C"},{"id":5492,"name":"BRAF V600E AND ARAF S490T"},{"id":5493,"name":"BRAF V600E AND MAP2K1 K57T"},{"id":5670,"name":"BRAF V600E AND NF1 Mutation"},{"id":5697,"name":"BRAF V600E AND PIK3CA E545K"},{"id":5698,"name":"BRAF V600E AND PIK3R2 Overexpression"},{"id":5699,"name":"BRAF V600E AND PIK3CA E545G"},{"id":5700,"name":"BRAF V600E AND NRAS Q61L"},{"id":5701,"name":"BRAF V600E AND PIK3CA D350G"},{"id":5702,"name":"BRAF V600E AND PIK3R2 N561D"},{"id":5703,"name":"BRAF V600E AND NRAS Mutation"},{"id":5704,"name":"BRAF V600E AND PTEN Loss"},{"id":5739,"name":"BRAF V600E AND MSI High"},{"id":5804,"name":"BRAF V600E AND PIK3CA Overexpression"},{"id":5806,"name":"BRAF V600E AND KRAS G12D"},{"id":5837,"name":"BRAF V600E AND KRAS Mutation"},{"id":5981,"name":"BRAF V600E AND ( KRAS G12C OR KRAS G12R OR KRAS Q61H )"}]}}}
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+feature: variant-search
+live_check: public
+replay: variant/search/synonymous-fancm
+story: A synonymous FANCM Q1701 search drops the stop-gain candidate at the same codon
+steps:
+  - run: [search, variant, --gene, FANCM, --protein, Q1701=]
+    expect:
+      /status: complete
+      /sources/1/source: clinvar
+      /page/total: 2
+      /page/returned: 1
+      /result/items:
+        count: 1
+      /result/items/0/identity/ids/0: clinvar:1578170
+      /result/excluded:
+        equals: {count: 1, reason: protein-unconfirmed}
+      /next:
+        count: 1
+      /next/0/args:
+        equals: [get, variant, "clinvar:1578170"]

@@ -1,0 +1,64 @@
+{
+  "feature": "variant-normalization",
+  "live_check": "synthetic response-only edit of the named replay",
+  "story": "A refused source mapping counts toward the total and leaves normalization unresolved.",
+  "replay": "variant/normalization/mutalyzer-refusals",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "mutalyzer",
+        "--hgvs",
+        "NM_004333.4:c.1799T>A"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/results/0/outcome": "unresolved",
+        "/result/results/0/total_mappings": 4,
+        "/problems/*/field": [
+          "equivalent_descriptions.g.1"
+        ],
+        "/incomplete/0/source": "mutalyzer",
+        "/result/results/0/mappings": {
+          "count": 3
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "normalize",
+          "normalize": {
+            "source": "mutalyzer",
+            "hgvs": "NM_004333.4:c.1799T>A",
+            "limit": 3
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/results/0/outcome": "unresolved",
+        "/result/results/0/total_mappings": 4,
+        "/problems/*/field": [
+          "equivalent_descriptions.g.1"
+        ],
+        "/incomplete/0/source": "mutalyzer",
+        "/result/results/0/mappings": {
+          "count": 3
+        },
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    }
+  ]
+}

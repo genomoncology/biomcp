@@ -1,0 +1,196 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22Neosporin%22%20OR%20products.active_ingredients.name%3A%22Neosporin%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1796865397,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 406,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-08",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 3
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "19680703",
+          "application_docs": [
+            {
+              "id": "42757",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/060582_original_approval_package.pdf",
+              "date": "19550411",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "20060913",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "19990723",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "19951027",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        }
+      ],
+      "application_number": "ANDA060582",
+      "sponsor_name": "MONARCH PHARMS",
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "NEOSPORIN",
+          "active_ingredients": [
+            {
+              "name": "GRAMICIDIN",
+              "strength": "0.025MG/ML"
+            },
+            {
+              "name": "NEOMYCIN SULFATE",
+              "strength": "EQ 1.75MG BASE/ML"
+            },
+            {
+              "name": "POLYMYXIN B SULFATE",
+              "strength": "10,000 UNITS/ML"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "SOLUTION/DROPS",
+          "route": "OPHTHALMIC",
+          "marketing_status": "Discontinued",
+          "te_code": "AT"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "19990723",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "19970218",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "19660628"
+        }
+      ],
+      "application_number": "ANDA060707",
+      "sponsor_name": "MONARCH PHARMS",
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "NEOSPORIN G.U. IRRIGANT",
+          "active_ingredients": [
+            {
+              "name": "NEOMYCIN SULFATE",
+              "strength": "EQ 40MG BASE/ML"
+            },
+            {
+              "name": "POLYMYXIN B SULFATE",
+              "strength": "200,000 UNITS/ML"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "SOLUTION",
+          "route": "IRRIGATION",
+          "marketing_status": "Discontinued",
+          "te_code": "AT"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "NEOSPORIN G.U. IRRIGANT",
+          "active_ingredients": [
+            {
+              "name": "NEOMYCIN SULFATE",
+              "strength": "EQ 800MG BASE/20ML"
+            },
+            {
+              "name": "POLYMYXIN B SULFATE",
+              "strength": "4,000,000 UNITS/20ML (EQ 40MG BASE/ML"
+            }
+          ],
+          "dosage_form": "SOLUTION",
+          "route": "IRRIGATION",
+          "marketing_status": "Prescription",
+          "te_code": "AT"
+        }
+      ]
+    },
+    {
+      "application_number": "NDA050176",
+      "sponsor_name": "GLAXOSMITHKLINE",
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "No",
+          "brand_name": "NEOSPORIN",
+          "active_ingredients": [
+            {
+              "name": "NEOMYCIN SULFATE",
+              "strength": "EQ 3.5MG BASE/GM"
+            },
+            {
+              "name": "POLYMYXIN B SULFATE",
+              "strength": "10,000 UNITS/GM"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "CREAM",
+          "route": "TOPICAL",
+          "marketing_status": "Discontinued"
+        }
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

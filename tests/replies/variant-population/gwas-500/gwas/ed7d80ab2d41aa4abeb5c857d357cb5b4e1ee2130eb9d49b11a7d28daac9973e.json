@@ -1,0 +1,46 @@
+{
+  "method": "GET",
+  "source": "gwas",
+  "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations?direction=asc&page=0&rs_id=rs113488022&size=3&sort=p_value",
+  "exchanges": [
+    {
+      "fetched": 1792871322,
+      "status": 500,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "synthetic_error": "500"
+        }
+      }
+    },
+    {
+      "fetched": 1792871322,
+      "status": 500,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "synthetic_error": "500"
+        }
+      }
+    },
+    {
+      "fetched": 1792871322,
+      "status": 500,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "synthetic_error": "500"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# 0231 — Document the study commands and close the study accounting
+
+Status: COMPLETE.
+Landed: d13636349125d3f1ad67a2c0d173596a9e740676
+
+Milestone: 4
+
+Depends on: 0227
+
+## Outcome
+
+Generated help and the MCP tool description cover `search study`, `get study` and `sync cbioportal-studies` with their sections, `--cancer-type` and paging options, with examples taken from case run steps. Help states that no frequency, denominator, survival or comparison is calculated and that source counts keep their native names. `list study` and catalog discovery describe the new commands. The 0.9 parity ledger has a row for every study leaf, option, alias, chart option and `BIOMCP_STUDY_DIR` in study.md's accounting, naming the 1.0 spelling, the deferral or the retirement. Every study case asserts a measured `max_bytes` from its CLI and MCP output under the existing headroom rule, and study.md's budget table replaces each offline projection with the measured envelope. Each question S01 to S26 keeps its answered, partial or unanswered status, updated only where a landed command now answers it. The landing commit gives ROADMAP.md's Study block the checklist that the pharmacogenomics block carries and ticks the boxes this work completes.
+
+- Why: the slice delivers docs, cases with ceilings and full 0.9 accounting, as `planning/slices.md` says.
+- Starts from: 0169 and 0177 as the pattern; study.md's case map, measured disclosure budget, harvested questions and 0.9 accounting; the generated help and MCP description code; ROADMAP.md's Study block.
+- Rules: the `counts` section and `--gene` are recorded as landed if 0223 landed, or as deferred with the PM's cost ruling if 0207 found no gene-filtered request. The DataHub `study_list.json` catalog and per-study use labels stay recorded as deferred with their reason. New analysis engines, plots, local aggregation, institutional portals, private datasets, whole-database exports and tool installation move to the dropped line with the entity boundary ruling. 0.9 timings and output sizes stay marked unmeasured, and the milestone 5 comparison measures them. A measured size over its projection ceiling is fixed or raised to the PM before landing. PM ruling 2026-10-26: the offline projections were lower bounds that excluded envelopes, so the landed full-envelope measurements from 0213, 0238 and 0221 replace them with their current per-case headroom ceilings, and study.md states that comparison basis. This adds no output and no provider call. The token budget box ticks when every row has its measured 1.0 size and a stated reason that 0.9 was not measured.
+- Proof: a help case asserts each study command lists its sections, options and two parsed examples; an MCP `tools/list` case asserts the study tree within the existing description ceiling. A reviewer checks that every accounting row has a ledger row, every design case has a case file or an outside-repo case, and every case has a measured `max_bytes`. The landing commit ticks Biodata types and schema, Search, Get and sections, Outside-in cases, Token budget, MCP parity, Docs and 0.9 accounting, and the cBioPortal studies (bundle) source box, each only after its check passes, and ticks Slice complete only when every accepted section has landed or carries a recorded PM deferral. This ticket adds no filter or exact-ID get and makes no provider call; the study filters and exact-ID gets keep their known-positive captures from one bounded keyless pm job each. No licensed content enters the repo, and replies whose terms bar storage replay from outside the repo. Then make landing-gate runs through pm job.
+- Defers: the contained 0.9 study comparison, which the milestone 5 comparison measures.

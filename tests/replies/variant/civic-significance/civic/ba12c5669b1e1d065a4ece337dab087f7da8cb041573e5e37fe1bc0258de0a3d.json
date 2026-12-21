@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "b4cbd9f1ff7e3b83840d953680b13910c0668837e05835b7c98776b1d528b093"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795975138,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 84,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":12,"pageInfo":{"hasNextPage":false,"endCursor":"MTI"},"nodes":[{"id":34,"name":"EGFR T790M","isComplex":false},{"id":4659,"name":"EGFR T790M AND EGFR Exon 19 Deletion","isComplex":true},{"id":4660,"name":"EGFR L858R AND EGFR T790M","isComplex":true},{"id":5927,"name":"EGFR T790M AND EGFR Exon 19 del","isComplex":true},{"id":4251,"name":"BRAF V600E AND EGFR L858R AND EGFR T790M","isComplex":true},{"id":4581,"name":"EGFR L858R AND EGFR T790M AND MET Exon 14 Skipping Mutation","isComplex":true},{"id":4736,"name":"EGFR T790M AND EGFR Exon 19 Deletion AND MET Splice Site (c.3027_3028+21delAGGTATATTTCAGTTTATTGTTC","isComplex":true},{"id":5306,"name":"EGFR L858R OR EGFR T790M","isComplex":true},{"id":5513,"name":"EGFR T790M AND EGFR Exon 19 Deletion AND EGFR C797S","isComplex":true},{"id":5592,"name":"EGFR T790M AND VOPP1::EGFR Fusion","isComplex":true},{"id":5593,"name":"EGFR L858R AND EGFR T790M AND VOPP1::EGFR Fusion","isComplex":true},{"id":5993,"name":"BRAF V600E OR EGFR L858R OR EGFR T790M","isComplex":true}]}}}
+      }
+    }
+  ]
+}

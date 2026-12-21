@@ -1,0 +1,1 @@
+Live PubMed and PubTator responses for a PMID outside the PubTator index. The HGNC lookup reuses the recorded approved and withdrawn table subsets from the EGFR LitVar and gene-card cases. Neither subset contains NOTAGENEXYZ.

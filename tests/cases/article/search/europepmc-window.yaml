@@ -1,0 +1,40 @@
+{
+  "feature": "article-search",
+  "live_check": "public",
+  "story": "A Europe PMC search with drug names keeps Europe PMC's own count as the total, and its last page inside the read window says why rows past it can't be paged",
+  "verified": "Captured live 2026-11-15 in pm job j41438: Europe PMC's search for tebentafusp and its ChEMBL names states hitCount 1,178 and returns the first 100 rows; MyChem resolved the names and PubMed gave titles. On main the total was 100, because the name sources counted as extra sources, and the page at offset 97 had no page step and no sentence. Re-recorded on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: tebentafusp's record states six names, Europe PMC now counts 1,198, and the name lookup's attribution rows come before Europe PMC's row. Europe PMC timed out on the new name group's first request twice and answered the same request on the next step, so that answer serves both steps.",
+  "replay": "article/search/europepmc-window",
+  "steps": [
+    {
+      "run": ["search", "article", "tebentafusp", "--source", "europepmc", "--limit", "3"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1198,
+        "/page/truncated": true,
+        "/page/pool/size": 100,
+        "/sources/8/source": "europepmc",
+        "/sources/8/count": 1198,
+        "/sources/8": {
+          "omits": ["notices"]
+        },
+        "/next/*/kind": {
+          "includes": "page"
+        }
+      }
+    },
+    {
+      "run": ["search", "article", "tebentafusp", "--source", "europepmc", "--limit", "3", "--offset", "97"],
+      "expect": {
+        "/status": "complete",
+        "/page/offset": 97,
+        "/page/returned": 3,
+        "/page/total": 1198,
+        "/sources/8/source": "europepmc",
+        "/sources/8/notices/0/message": "Europe PMC matched 1198, but BioMCP reads only its first 100, so rows past those can't be paged. Narrow the search to reach them.",
+        "/next/*/kind": {
+          "excludes": "page"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "seer",
+  "url": "https://seer.cancer.gov/statistics-network/explorer/source/content_writers/render_region_5.php?site=999&data_type=1&graph_type=10&compareBy=sex&sex=1&race=1&age_range=1&year_range=5&data_model=4",
+  "exchanges": [
+    {
+      "fetched": 1796095003,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 247,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": "{\"info\":{\"y-axis\":\"rate\",\"secondary_series\":null,\"x-axis\":\"stage\",\"key-order\":[\"sex\",\"race\",\"age_range\",\"stage\",\"subtype\",\"site\"],\"data-fields\":[\"rate\",\"rate_se\",\"rate_lower_ci\",\"rate_upper_ci\",\"count\"],\"trend-fields\":[]},\"data\":{\"1_1_1_101_1_1\":{\"data_series\":[[\"450.674521\",\"0.229377\",\"450.225061\",\"451.124333\",4022635]],\"year_range\":5}}}"
+      }
+    }
+  ]
+}

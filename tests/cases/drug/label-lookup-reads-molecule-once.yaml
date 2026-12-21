@@ -1,0 +1,15 @@
+feature: drug-name-search
+story: "A brand whose name MyChem states on a molecule and on its own salt form, as Pepaxto on melphalan flufenamide and its hydrochloride, is searched under the molecule's names after one phrase read and one record read, so its name lookup finishes inside its share of the command at MyChem's one-read-a-second pace and the label search says complete."
+live_check: "Replays replies recorded live. Replay keeps MyChem's published pace of one read a second, so a lookup that needs more reads than its share fits runs out of time here as it does live."
+verified: "On main the same search read MyChem eight times to reach melphalan flufenamide's record (phrase read, name ranking, ChEMBL's copy, the hydrochloride's ranking and record, then the molecule's phrase read, ranking and record) and replied partial with \"name lookup ran out of time\" (ticket 1442)."
+replay: drug/label-lookup-reads-molecule-once
+steps:
+  - run: [search, drug, Pepaxto, --source, openfda-label]
+    expect:
+      /status: complete
+      /sources/*/source: {unique: true}
+      /sources/0/source: openfda-label
+      /sources/1/source: mychem
+      /sources/1/state: ok
+      /page/total: 1
+      /sources/0/notices/*/names: {includes: ["Melphalan flufenamide", "CK 1535", "Pepaxti", "Pepaxto", "Melflufen", "PRODRUG J1", "PRODRUG J 1", "PRODRUG J-1", "Melfalan flufenamida"]}

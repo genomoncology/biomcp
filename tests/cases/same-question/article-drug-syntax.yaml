@@ -1,0 +1,73 @@
+{
+  "feature": "article-search",
+  "story": "An article search for hydrocortisone in adrenal insufficiency finds the literature, not a complete zero: the source synonyms \"Hc #1\" and \"Hc #4\" hold PubMed's earlier-search syntax, so they are left out of every widened search with the reason \"query syntax\", and a PubMed term PubMed could not run, such as a typed \"Hc #1\", fails rather than reading as zero articles. Hydrocortisone's names include Cortef and hydrocortisone, so its total holds Cortef's.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-07 with scripts/same_question_sweep.py --record, at the commit before the fix and after it; the replies are their union. Before the fix the first step was complete with total 0 (PubMed answered \"Wrong subquery #1\") and the third complete with total 0. After it, hydrocortisone found 6,082 and Cortef 4,668; hydrocortisone's group also holds Cortisol, which PubMed counts beyond Cortef's two names. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: the names now come from MyChem's hydrocortisone record, so hydrocortisone and Cortef both find 6,098 articles. Re-recorded whole on 2026-12-10 (ticket 1450) after PubMed names were sent as tagged phrases: four of the 32 names (Cortenem, Eurax-hc, Nybadex, U-cort) are not in PubMed's phrase index, and untagged, PubMed had mapped U-cort to the hydrocortisone MeSH heading and added 114 articles that hold none of the names; tagged, each name is searched as written and both find 5,985. Re-recorded whole on 2026-12-11 (ticket 1473) after short names were measured in any letter case: \"Hc\", which PubMed holds in 91,383 articles of which 1,386 name hydrocortisone, is left out, and both find 5,971.",
+  "replay": "same-question/article-drug-syntax",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "article",
+        "--drug",
+        "hydrocortisone",
+        "--disease",
+        "adrenal insufficiency",
+        "--source",
+        "pubmed",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 5971,
+        "/sources/0/notices/0/names": {
+          "includes": "Cortef",
+          "excludes": "Hc #1"
+        },
+        "/sources/0/notices/0/message": "Searched the names stated by mychem record JYGXADMDTFJGBT-VWUMJDOOSA-N. Left out 3 of 127 names: \"Hc #1\" (query syntax), \"Hc #4\" (query syntax), \"Hc\" (short name mostly of other things). Left out 94 of 127 names, past the drug_search_name_limit setting.",
+        "/sources/8/source": "pubmed",
+        "/sources/2/state": "ok",
+        "/sources/8/count": 5971
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "--drug",
+        "Cortef",
+        "--disease",
+        "adrenal insufficiency",
+        "--source",
+        "pubmed",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 5971
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "Hc #1",
+        "--exact-term",
+        "--source",
+        "pubmed",
+        "--limit",
+        "3"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/source": "pubmed",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "bad-reply"
+      }
+    }
+  ]
+}

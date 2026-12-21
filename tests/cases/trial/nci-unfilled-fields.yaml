@@ -1,0 +1,46 @@
+{
+  "feature": "trial-nci",
+  "live_check": "local-only generated reply schemas",
+  "story": "NCI's trial reply schemas list no field an NCI row never fills: sponsor, primary completion, the last update and its qualifier, and the brief summary, conditions and interventions NCI cards carry elsewhere.",
+  "verified": "NCI's v2 trial record (retained get reply for NCT05136196, 2026-10-24) has no sponsor, primary completion date or last-update date; its lead_org (SWOG) is the lead organization, while ClinicalTrials.gov names the National Cancer Institute as this trial's lead sponsor. NCI cards carry the summary, diseases and arms in their own fields and sections.",
+  "steps": [
+    {
+      "run": [
+        "schema",
+        "biomcp.nci-trial-cards/15"
+      ],
+      "expect": {
+        "/$defs/Reply_NciTrial/properties": {
+          "omits": [
+            "sponsor",
+            "primary_completion",
+            "updated",
+            "updated_kind",
+            "brief_summary",
+            "conditions",
+            "interventions"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "schema",
+        "biomcp.nci-trial-page/17"
+      ],
+      "expect": {
+        "/$defs/Reply_NciTrial/properties": {
+          "omits": [
+            "sponsor",
+            "primary_completion",
+            "updated",
+            "updated_kind",
+            "brief_summary",
+            "conditions",
+            "interventions"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/B3GAT1.json",
+  "exchanges": [
+    {
+      "fetched": 1796741971,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 563,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"entryType":"Inactive","primaryAccession":"B3GAT1","uniProtkbId":"B3GAT1_9LECA","annotationScore":0.0,"inactiveReason":{"inactiveReasonType":"DELETED","deletedReason":"Not part of a reference proteome"},"extraAttributes":{"uniParcId":"UPI00017699BE"}}
+      }
+    }
+  ]
+}

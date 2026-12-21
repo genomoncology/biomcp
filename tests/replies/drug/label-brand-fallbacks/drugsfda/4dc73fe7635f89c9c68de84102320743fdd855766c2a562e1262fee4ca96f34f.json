@@ -1,0 +1,901 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA020711%22&limit=1",
+  "exchanges": [
+    {
+      "fetched": 1796742717,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 139,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-07",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "24",
+                  "submission_status": "AP",
+                  "submission_status_date": "20060428",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "25603",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/020711s024LTR.pdf",
+                      "date": "20060502",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "16",
+                  "submission_status": "AP",
+                  "submission_status_date": "20030214",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "35197",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/20711slr013,014,016,018_zyban_lbl.pdf",
+                      "date": "20040701",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "3164",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20711slr013,014,016,018ltr.pdf",
+                      "date": "20040701",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "22",
+                  "submission_status": "AP",
+                  "submission_status_date": "20060313",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "25602",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/020711s022ltr.pdf",
+                      "date": "20060407",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "14",
+                  "submission_status": "AP",
+                  "submission_status_date": "20030214",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13263",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/20711slr013,014,016,018_zyban_lbl.pdf",
+                      "date": "20040701",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "3163",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20711slr013,014,016,018ltr.pdf",
+                      "date": "20040701",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "20",
+                  "submission_status": "AP",
+                  "submission_status_date": "20041103",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13264",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2004/20711s019,020lbl.pdf",
+                      "date": "20041108",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "25601",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/20711s019,020ltr.pdf",
+                      "date": "20041108",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "12",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010207",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "41604",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2001/20-711s12_Zyban.html",
+                      "date": "20010207",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "25597",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2001/20-711SE8-012_Zyban_Approv.pdf",
+                      "date": "20010207",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "35195",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2001/20711s12lbl.pdf",
+                      "date": "20010207",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20001128",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "10",
+                  "submission_status": "AP",
+                  "submission_status_date": "20001128",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "6",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990407",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "47",
+                  "submission_status": "AP",
+                  "submission_status_date": "20170504",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "48251",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020711s045s046s047lbl.pdf",
+                      "date": "20170505",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "48294",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/020711Orig1s045,s046,s047ltr.pdf",
+                      "date": "20170509",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "39",
+                  "submission_status": "AP",
+                  "submission_status_date": "20140327",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13272",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/020711s039lbl.pdf",
+                      "date": "20140401",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "3173",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/020711Orig1s039ltr.pdf",
+                      "date": "20140328",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "4",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990224",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "20870",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/99/020711_s002s004_ZybanTOC.html",
+                      "date": "20060516",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "45",
+                  "submission_status": "AP",
+                  "submission_status_date": "20170504",
+                  "review_priority": "N/A",
+                  "submission_class_code": "REMS",
+                  "submission_class_code_description": "REMS",
+                  "application_docs": [
+                    {
+                      "id": "48249",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020711s045s046s047lbl.pdf",
+                      "date": "20170505",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "48292",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/020711Orig1s045,s046,s047ltr.pdf",
+                      "date": "20170509",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990224",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "20869",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/99/020711_s002s004_ZybanTOC.html",
+                      "date": "20060516",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "29",
+                  "submission_status": "AP",
+                  "submission_status_date": "20070802",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13268",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2007/020711s029lbl.pdf",
+                      "date": "20070803",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "25605",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2007/018644s036, 020358s043, 021515s020, 020711s029ltr.pdf",
+                      "date": "20070807",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "43",
+                  "submission_status": "AP",
+                  "submission_status_date": "20140813",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "25609",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/020711Orig1s043ltr.pdf",
+                      "date": "20140814",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "35203",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/020711s043lbl.pdf",
+                      "date": "20140815",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "35",
+                  "submission_status": "AP",
+                  "submission_status_date": "20110822",
+                  "review_priority": "UNKNOWN",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "3171",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2011/020711s026,s035ltr.pdf",
+                      "date": "20110826",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "13271",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2011/020711s035lbl.pdf",
+                      "date": "20110822",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "27",
+                  "submission_status": "AP",
+                  "submission_status_date": "20061116",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13266",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2006/020711s027lbl.pdf",
+                      "date": "20061122",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "25604",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/020711s027ltr.pdf",
+                      "date": "20061122",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "19",
+                  "submission_status": "AP",
+                  "submission_status_date": "20041103",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "3165",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/20711s019,020ltr.pdf",
+                      "date": "20041108",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "35199",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2004/20711s019,020lbl.pdf",
+                      "date": "20041108",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "33",
+                  "submission_status": "AP",
+                  "submission_status_date": "20090701",
+                  "review_priority": "901 REQUIRED",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13270",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/020711s032s033lbl.pdf",
+                      "date": "20090709",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "25607",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/020711s032,s033ltr.pdf",
+                      "date": "20090708",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "17",
+                  "submission_status": "AP",
+                  "submission_status_date": "20020215",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "31",
+                  "submission_status": "AP",
+                  "submission_status_date": "20100920",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "35201",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/0020711s031lbl.pdf",
+                      "date": "20100920",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "25606",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/020711s031ltr.pdf",
+                      "date": "20100923",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "15",
+                  "submission_status": "AP",
+                  "submission_status_date": "20020221",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "41605",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/020711_S015_ZYBAN.pdf",
+                      "date": "20070709",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "25599",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2002/20711s15ltr.pdf",
+                      "date": "20020221",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "21",
+                  "submission_status": "AP",
+                  "submission_status_date": "20050112",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13265",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2005/18644s030,20358s034,21515s009,20711s021lbl.pdf",
+                      "date": "20050113",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "3166",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/18644s030,20358s034,21515s009,20711s021ltr.pdf",
+                      "date": "20050113",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "13",
+                  "submission_status": "AP",
+                  "submission_status_date": "20030214",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "25598",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20711slr013,014,016,018ltr.pdf",
+                      "date": "20040701",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "35196",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/20711slr013,014,016,018_zyban_lbl.pdf",
+                      "date": "20040701",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "20001128",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "11",
+                  "submission_status": "AP",
+                  "submission_status_date": "20000803",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990305",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "48",
+                  "submission_status": "AP",
+                  "submission_status_date": "20190719",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "59394",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/020711Orig1s048ltr.pdf",
+                      "date": "20190722",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "59396",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/020711s048lbl.pdf",
+                      "date": "20190722",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990305",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "46",
+                  "submission_status": "AP",
+                  "submission_status_date": "20170504",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "48250",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020711s045s046s047lbl.pdf",
+                      "date": "20170505",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "48293",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/020711Orig1s045,s046,s047ltr.pdf",
+                      "date": "20170509",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990910",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "52",
+                  "submission_status": "AP",
+                  "submission_status_date": "20210309",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "66711",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/020711Orig1s052ltr.pdf",
+                      "date": "20210310",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "66742",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/020711s052lbl.pdf",
+                      "date": "20210311",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "66743",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/020711s052lbl.pdf#page=38",
+                      "date": "20210311",
+                      "type": "Medication Guide"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "44",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160601",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "25610",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2016/020711Orig1s044ltr.pdf",
+                      "date": "20160602",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "35204",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/020711s044lbl.pdf",
+                      "date": "20160602",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990910",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "36",
+                  "submission_status": "AP",
+                  "submission_status_date": "20120118",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "3172",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/020711s036ltr.pdf",
+                      "date": "20120120",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "35202",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/020711s036lbl.pdf",
+                      "date": "20120201",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19970514",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form",
+                  "application_docs": [
+                    {
+                      "id": "20868",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/97/020711_zyban_toc.html",
+                      "date": "20030808",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "23594",
+                      "url": "http://www.fda.gov/Drugs/DrugSafety/PostmarketDrugSafetyInformationforPatientsandProviders/ucm103318.htm",
+                      "date": "20050728",
+                      "type": "Other Important Information from FDA"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "28",
+                  "submission_status": "AP",
+                  "submission_status_date": "20070322",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13267",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2007/020711s028lbl.pdf",
+                      "date": "20070323",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "3168",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2007/020711s028ltr.pdf",
+                      "date": "20070323",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "42",
+                  "submission_status": "AP",
+                  "submission_status_date": "20141224",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13273",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/020711s042lbl.pdf",
+                      "date": "20150109",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "25608",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/020711Orig1s042ltr.pdf",
+                      "date": "20141230",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "34",
+                  "submission_status": "AP",
+                  "submission_status_date": "20100226",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "3170",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/020711s034ltr.pdf",
+                      "date": "20100303",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "26",
+                  "submission_status": "AP",
+                  "submission_status_date": "20110822",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "35200",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2011/020711s026lbl.pdf",
+                      "date": "20110822",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "3167",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2011/020711s026,s035ltr.pdf",
+                      "date": "20110826",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "18",
+                  "submission_status": "AP",
+                  "submission_status_date": "20030214",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "35198",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/20711slr013,014,016,018_zyban_lbl.pdf",
+                      "date": "20040701",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "25600",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/20711slr013,014,016,018ltr.pdf",
+                      "date": "20040701",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "32",
+                  "submission_status": "AP",
+                  "submission_status_date": "20090701",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "13269",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/020711s032s033lbl.pdf",
+                      "date": "20090709",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "3169",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/020711s032,s033ltr.pdf",
+                      "date": "20090708",
+                      "type": "Letter"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA020711",
+              "sponsor_name": "GLAXOSMITHKLINE",
+              "products": [
+                {
+                  "product_number": "003",
+                  "reference_drug": "Yes",
+                  "brand_name": "ZYBAN",
+                  "active_ingredients": [
+                    {
+                      "name": "BUPROPION HYDROCHLORIDE",
+                      "strength": "150MG **Federal Register determination that product was not discontinued or withdrawn for safety or effectiveness reasons**"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "TABLET, EXTENDED RELEASE",
+                  "route": "ORAL",
+                  "marketing_status": "Discontinued"
+                },
+                {
+                  "product_number": "002",
+                  "reference_drug": "No",
+                  "brand_name": "ZYBAN",
+                  "active_ingredients": [
+                    {
+                      "name": "BUPROPION HYDROCHLORIDE",
+                      "strength": "100MG"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "TABLET, EXTENDED RELEASE",
+                  "route": "ORAL",
+                  "marketing_status": "Discontinued"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

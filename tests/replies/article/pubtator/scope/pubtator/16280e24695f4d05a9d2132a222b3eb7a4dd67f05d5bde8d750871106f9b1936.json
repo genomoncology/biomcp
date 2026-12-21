@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "pubtator",
+  "url": "https://www.ncbi.nlm.nih.gov/research/pubtator3-api/publications/export/biocjson?pmids=43102389",
+  "exchanges": [
+    {
+      "fetched": 1796093704,
+      "status": 400,
+      "content_type": "application/json",
+      "delay_ms": 148,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"detail":"Could not retrieve publications"}
+      }
+    }
+  ]
+}

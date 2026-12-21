@@ -1,0 +1,1 @@
+Unchanged Monarch v3 association reply recorded live without a key on 2026-11-30. The phenotype page for MONDO:0019064 contains associations for descendant MONDO:0014644. The rows carry HPO annotations sourced from Orphanet. See [HPO terms](https://human-phenotype-ontology.github.io/license.html) and [Orphadata terms](https://sciences.orphadata.com/faq/).

@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "cbioportal",
+  "url": "https://api.github.com/repos/cBioPortal/datahub/contents/public/missing_datahub_study",
+  "exchanges": [
+    {
+      "fetched": 1796107052,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 176,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+          "status": "404"
+        }
+      }
+    }
+  ]
+}

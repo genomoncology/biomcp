@@ -1,0 +1,36 @@
+feature: drug-name-get
+story: A verified MyChem winner completes as soon as later scores cannot tie, even when the native match count exceeds the read cap.
+live_check: MyChem public replies captured for aspirin and metformin with product lists omitted.
+replay: drug/mychem-common-names
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, aspirin]
+    exit: 0
+    expect: &aspirin
+      /status: complete
+      /sources/0/count: 305
+      /sources/0/retrieved_count: 50
+      /result/header/id: BSYNRYMUTXBXSQ-UHFFFAOYSA-N
+      /result/header/name_resolution/basis: generic
+      /result/header/name_resolution/reason: "The verified name match scored 28.713108, above the last examined MyChem hit (20.854216). Lower-scoring matches could not win or tie."
+    max_bytes: 9000
+  - mcp_call:
+      name: drug
+      arguments: {action: get, get: {id: aspirin}}
+    expect: *aspirin
+    max_bytes: 9000
+  - run: [get, drug, metformin]
+    exit: 0
+    expect: &metformin
+      /status: complete
+      /sources/0/count: 259
+      /sources/0/retrieved_count: 50
+      /result/header/id: XZWYZXLIPXDOLR-UHFFFAOYSA-N
+      /result/header/name_resolution/basis: generic
+      /result/header/name_resolution/reason: "The verified name match scored 28.709976, above the last examined MyChem hit (21.010271). Lower-scoring matches could not win or tie."
+    max_bytes: 9000
+  - mcp_call:
+      name: drug
+      arguments: {action: get, get: {id: metformin}}
+    expect: *metformin
+    max_bytes: 9000

@@ -1,0 +1,417 @@
+{
+ "disease.alzheimer": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Alzheimer disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Alzheimer's disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Alzheimer’s disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.parkinson": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Parkinson disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Parkinson's disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Parkinson’s disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.huntington": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Huntington disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Huntington's disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Huntington’s disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.crohn": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Crohn disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Crohn's disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Crohn’s disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.hodgkin": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Hodgkin lymphoma",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Hodgkin's lymphoma",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Hodgkin’s lymphoma",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.wilson": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Wilson disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Wilson's disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.addison": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Addison disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Addison's disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.cushing": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Cushing syndrome",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Cushing's syndrome",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.graves": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Graves disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Graves' disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.hashimoto": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Hashimoto thyroiditis",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Hashimoto's thyroiditis",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.paget": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Paget disease of bone",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Paget's disease of bone",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.behcet": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Behcet disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Behcet's disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.sjogren": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Sjogren syndrome",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Sjogren's syndrome",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.tourette": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Tourette syndrome",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Tourette's syndrome",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.raynaud": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Raynaud disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Raynaud's disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.meniere": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Meniere disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Meniere's disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.hirschsprung": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Hirschsprung disease",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Hirschsprung's disease",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.ewing": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Ewing sarcoma",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Ewing's sarcoma",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.burkitt": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Burkitt lymphoma",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Burkitt's lymphoma",
+    "--limit",
+    "5"
+   ]
+  ]
+ },
+ "disease.kaposi": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "disease",
+    "Kaposi sarcoma",
+    "--limit",
+    "5"
+   ],
+   [
+    "search",
+    "disease",
+    "Kaposi's sarcoma",
+    "--limit",
+    "5"
+   ]
+  ]
+ }
+}

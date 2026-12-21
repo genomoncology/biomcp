@@ -1,0 +1,16 @@
+{
+  "source": "gwas",
+  "method": "GET",
+  "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits?efo_id=efo_0000305&page=0&size=1",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "body": {
+        "kind": "text",
+        "value": "{\"_links\":{\"self\":{\"href\":\"https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits?efo_id=efo_0000305&page=0&size=1\"}},\"page\":{\"size\":1,\"totalElements\":0,\"totalPages\":0,\"number\":0}}"
+      }
+    }
+  ]
+}

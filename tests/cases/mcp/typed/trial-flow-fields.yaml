@@ -1,0 +1,175 @@
+{
+  "live_check": "Replay only",
+  "feature": "section-fields",
+  "story": "A typed trial get that names its row fields inside the get object, where every other option goes, passes the advertised schema and returns the same narrowed flow rows as the call with the list beside action. Two different lists are refused, and so is a nested value that is not a list, each saying what to give.",
+  "replay": "trial/skill-examples",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "mcp_call": {
+        "name": "trial",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": [
+              "NCT05209464",
+              "NCT05006261"
+            ],
+            "section": "flow",
+            "fields": [
+              "record",
+              "data.title",
+              "data.milestones"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/fields": [
+          "record",
+          "data.title",
+          "data.milestones"
+        ],
+        "/result/items/*/input": {
+          "equals": [
+            "NCT05209464",
+            "NCT05006261"
+          ]
+        },
+        "/result/items/*/sections/flow/data/items/1/record": {
+          "equals": [
+            "flow-period",
+            "flow-period"
+          ]
+        },
+        "/result/items/*/sections/flow/data/items/1/data/milestones/0/type": {
+          "equals": [
+            "STARTED",
+            "STARTED"
+          ]
+        },
+        "/result/items/0/sections/flow/data/items/1/data": {
+          "omits": [
+            "dropWithdraws"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "trial",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": [
+              "NCT05209464",
+              "NCT05006261"
+            ],
+            "section": "flow"
+          },
+          "fields": [
+            "record",
+            "data.title",
+            "data.milestones"
+          ]
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/fields": [
+          "record",
+          "data.title",
+          "data.milestones"
+        ],
+        "/result/items/*/input": {
+          "equals": [
+            "NCT05209464",
+            "NCT05006261"
+          ]
+        },
+        "/result/items/*/sections/flow/data/items/1/record": {
+          "equals": [
+            "flow-period",
+            "flow-period"
+          ]
+        },
+        "/result/items/*/sections/flow/data/items/1/data/milestones/0/type": {
+          "equals": [
+            "STARTED",
+            "STARTED"
+          ]
+        },
+        "/result/items/0/sections/flow/data/items/1/data": {
+          "omits": [
+            "dropWithdraws"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "trial",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": [
+              "NCT05209464",
+              "NCT05006261"
+            ],
+            "section": "flow",
+            "fields": [
+              "record",
+              "data.title",
+              "data.milestones"
+            ]
+          },
+          "fields": [
+            "record"
+          ]
+        }
+      },
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "fields",
+        "/error/valid_values": [
+          "one list, beside action"
+        ],
+        "/error/message": "option repeated: give error.option once, in the form valid_values shows"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "trial",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": [
+              "NCT05209464",
+              "NCT05006261"
+            ],
+            "section": "flow",
+            "fields": "record"
+          }
+        }
+      },
+      "offline": true,
+      "is_error": true,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "fields",
+        "/error/valid_values": [
+          "a list of field names"
+        ],
+        "/error/message": "value not accepted: give error.option a value valid_values accepts"
+      }
+    }
+  ]
+}

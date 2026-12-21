@@ -1,0 +1,60 @@
+{
+  "feature": "drug-ema",
+  "live_check": "public",
+  "story": "EMA drug lookups explain that veterinary products are out of scope. Looking up a veterinary reference needs no local data, and a name match never offers that reference as a next command.",
+  "replay": "drug/ema-veterinary",
+  "steps": [
+    {
+      "run": ["get", "drug", "EMEA/V/C/000131", "--source", "ema"],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/state": "skipped",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/0/message": "EMA veterinary products are out of scope. BioMCP covers human medicines.",
+        "": {"omits": ["result", "next"]}
+      }
+    },
+    {
+      "run": ["sync", "ema"],
+      "expect": {"/status": "complete"}
+    },
+    {
+      "run": ["get", "drug", "Kexxtone", "regulatory", "--source", "ema"],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/*/message": {"includes": "EMA veterinary products are out of scope. BioMCP covers human medicines."},
+        "": {"omits": ["result", "next"]}
+      }
+    },
+    {
+      "run": ["search", "drug", "Kexxtone", "--source", "ema", "--exact-term"],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/*/message": {"includes": "EMA veterinary products are out of scope. BioMCP covers human medicines."},
+        "/page/total": 0,
+        "": {"omits": ["next"]}
+      }
+    },
+    {
+      "run": ["get", "drug", "Kexxtone", "markets", "--source", "ema"],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/reason": "out-of-scope",
+        "": {"omits": ["next"]}
+      }
+    },
+    {
+      "run": ["get", "drug", "Glivec", "regulatory", "--source", "ema"],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "EMEA/H/C/000406"
+      }
+    }
+  ]
+}

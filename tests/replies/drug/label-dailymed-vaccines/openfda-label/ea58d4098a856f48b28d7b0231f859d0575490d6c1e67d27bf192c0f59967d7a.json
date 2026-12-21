@@ -1,0 +1,51 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Shingrix",
+  "exchanges": [
+    {
+      "fetched": 1797685000,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 24,
+              "published_date": "Sep 07, 2026",
+              "title": "SHINGRIX (ZOSTER VACCINE RECOMBINANT, ADJUVANTED) KIT SHINGRIX (ZOSTER VACCINE RECOMBINANT, ADJUVANTED) INJECTION, SOLUTION [GLAXOSMITHKLINE BIOLOGICALS SA]",
+              "setid": "0280849d-5c78-4a9d-8941-4eab429f6bd8"
+            },
+            {
+              "spl_version": 1,
+              "published_date": "Mar 09, 2026",
+              "title": "SHINGRIX (ZOSTER VACCINE RECOMBINANT, ADJUVANTED) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+              "setid": "c46e8702-5680-462b-a093-0c7720f77020"
+            },
+            {
+              "spl_version": 2,
+              "published_date": "Apr 16, 2021",
+              "title": "SHINGRIX (ZOSTER VACCINE RECOMBINANT, ADJUVANTED) KIT [A-S MEDICATION SOLUTIONS]",
+              "setid": "e9ba0102-8cbb-4c4c-810e-292119095a8a"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 18, 2026 07:52:36PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Shingrix",
+            "next_page_url": "null",
+            "total_elements": 3,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

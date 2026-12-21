@@ -1,14 +1,29 @@
-# Pattern: Treatment / approved-drug lookup
+# Find published evidence for a treatment question
 
-Use this when the question is "what drugs treat X?" and you need approved-drug signal before broader literature.
+## Question
 
-```bash
-biomcp search drug --indication "myasthenia gravis" --limit 5
-biomcp get drug pyridostigmine
-biomcp search article -d "myasthenia gravis" --type review --limit 5
+Which articles match the stated KRAS G12C and sotorasib question?
+
+## 1. Retrieve and inspect
+
+```sh
+biomcp search article 'KRAS G12C sotorasib' --since 2024 --sort date --limit 5
 ```
 
-Interpretation:
-- A structured indication hit is the fastest approved-drug answer.
-- A structured miss is still informative for approved-drug questions.
-- Use review literature next when you need investigational or off-label context.
+Typed tool: `article` `{"action":"search","search":{"query":"KRAS G12C sotorasib","since":"2024","sort":"date","limit":5}}`.
+
+Read the echoed query, publication dates, titles and source outcomes. The date selector can match either electronic or print dates. Keep the returned publication identifiers.
+
+## 2. Retrieve and inspect
+
+```sh
+biomcp search article 'KRAS G12C sotorasib' --since 2024 --sort date --limit 5 --offset 5
+```
+
+Read the next page of the same dated query. Keep the original filters, inspect the returned publication identifiers and continue through returned page commands. Open a relevant returned article before drawing a conclusion.
+
+## Next
+
+Use each response’s returned article commands and page commands. A search match does not establish a treatment indication, benefit or patient fit.
+
+Read response status, problems and source terms at every step. Live replies can change.

@@ -1,0 +1,188 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele?hgvs=NM_004333.6%3Ac.1799T%3D&fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1797598214,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 118,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "@id": "http://reg.genome.network/allele/CA1747710005",
+  "communityStandardTitle": [
+    "NM_004333.6(BRAF):c.1799T= (p.Val600=)"
+  ],
+  "externalRecords": {
+    "dbSNP": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/snp/113488022",
+        "rs": 113488022
+      }
+    ]
+  },
+  "genomicAlleles": [
+    {
+      "chromosome": "7",
+      "coordinates": [
+        {
+          "allele": "A",
+          "end": 140753336,
+          "referenceAllele": "A",
+          "start": 140753335
+        }
+      ],
+      "hgvs": [
+        "NC_000007.14:g.140753336A=",
+        "CM000669.2:g.140753336A="
+      ],
+      "referenceGenome": "GRCh38",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000055"
+    },
+    {
+      "chromosome": "7",
+      "coordinates": [
+        {
+          "allele": "A",
+          "end": 140453136,
+          "referenceAllele": "A",
+          "start": 140453135
+        }
+      ],
+      "hgvs": [
+        "NC_000007.13:g.140453136A=",
+        "CM000669.1:g.140453136A="
+      ],
+      "referenceGenome": "GRCh37",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000031"
+    },
+    {
+      "chromosome": "7",
+      "coordinates": [
+        {
+          "allele": "A",
+          "end": 140099605,
+          "referenceAllele": "A",
+          "start": 140099604
+        }
+      ],
+      "hgvs": [
+        "NC_000007.12:g.140099605A="
+      ],
+      "referenceGenome": "NCBI36",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000007"
+    },
+    {
+      "coordinates": [
+        {
+          "allele": "T",
+          "end": 176429,
+          "referenceAllele": "T",
+          "start": 176428
+        }
+      ],
+      "hgvs": [
+        "NG_007873.3:g.176429T=",
+        "LRG_299:g.176429T="
+      ],
+      "referenceSequence": "http://reg.genome.network/refseq/RS000682"
+    }
+  ],
+  "transcriptAlleles": [
+    {
+      "MANE": {
+        "maneVersion": "1.3",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000646891.2:c.1799T="
+          },
+          "RefSeq": {
+            "hgvs": "NM_004333.6:c.1799T="
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000493543.1:p.Val600="
+          },
+          "RefSeq": {
+            "hgvs": "NP_004324.2:p.Val600="
+          }
+        }
+      }
+    },
+    {
+      "MANE": {
+        "maneVersion": "1.3",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000646891.2:c.1799T="
+          },
+          "RefSeq": {
+            "hgvs": "NM_004333.6:c.1799T="
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000493543.1:p.Val600="
+          },
+          "RefSeq": {
+            "hgvs": "NP_004324.2:p.Val600="
+          }
+        }
+      }
+    },
+    {
+      "MANE": {
+        "maneVersion": "1.3",
+        "maneStatus": "MANE Plus Clinical",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000644969.2:c.1919T="
+          },
+          "RefSeq": {
+            "hgvs": "NM_001374258.1:c.1919T="
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000496776.1:p.Val640="
+          },
+          "RefSeq": {
+            "hgvs": "NP_001361187.1:p.Val640="
+          }
+        }
+      }
+    },
+    {
+      "MANE": {
+        "maneVersion": "1.3",
+        "maneStatus": "MANE Plus Clinical",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000644969.2:c.1919T="
+          },
+          "RefSeq": {
+            "hgvs": "NM_001374258.1:c.1919T="
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000496776.1:p.Val640="
+          },
+          "RefSeq": {
+            "hgvs": "NP_001361187.1:p.Val640="
+          }
+        }
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

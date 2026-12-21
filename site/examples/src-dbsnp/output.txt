@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "input": "rs4134713",
+  "sources": [
+    {
+      "source": "dbsnp",
+      "state": "ok",
+      "notices": [
+        "dbSNP merged rs4134713 into rs1801133; this answer is for rs1801133."
+      ]
+    }
+  ],
+  "candidates": [
+    "chr1:g.11796321G>C",
+    "chr1:g.11796321G>A"
+  ]
+}

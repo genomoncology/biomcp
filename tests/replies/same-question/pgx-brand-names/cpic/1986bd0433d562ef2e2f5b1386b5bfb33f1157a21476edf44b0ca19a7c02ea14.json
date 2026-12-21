@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/drug?select=name%2Cclinpgxid&name=imatch.%5E%28warfarin%7CMarevan%7CCoumadin%7CCoumafene%7CNSC-59813%7Cpanwarfin%7CWarfarina%7CWarfarine%7CZoocoumarin%7Cwarfarin%20sodium%7Cwarfarin%20potassium%7C4-Hydroxy-3-%5C%283-oxo-1-phenylbutyl%5C%29coumarin%29%24&order=name.asc&limit=5",
+  "exchanges": [
+    {
+      "fetched": 1796923515,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "0-0/*",
+      "delay_ms": 105,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"name":"warfarin","clinpgxid":"PA451906"}]
+      }
+    }
+  ]
+}

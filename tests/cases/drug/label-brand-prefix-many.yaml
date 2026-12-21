@@ -1,0 +1,28 @@
+{
+  "verified": "tests/replies/drug/label-brand-prefix-many/provenance.json records the live openFDA and DailyMed replies of 2026-12-08 (job j57890) and their body hashes; openFDA held no label named Sudafed and 17 whose brand names begin with it, under 14 distinct brand names. Before the cap the reason listed every brand name, and Vicks (143 labels) measured 8,045 bytes (job j57871). The Drugs@FDA reference-drug lookup the label rule adds was recorded live on 2026-12-08 (job j58425) and is listed in the same provenance file. Since the 1422 review each OTC monograph (M012) label is its own product, so the first by application number, then set ID, is SUDAFED OM Sinus Severe Original; its label read was recorded live on 2026-12-08 (job j58926) and is listed there too.",
+  "live_check": "public",
+  "feature": "drug-name-get",
+  "story": "A brand that begins many brand names, Sudafed, still reads one of them as partial, but the reason lists only the first ten brand names and says how many more there are, so a name such as Vicks, which begins over a hundred, keeps the reply small.",
+  "replay": "drug/label-brand-prefix-many",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Sudafed",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/result/identity/name_resolution/reason",
+        "/result/identity/id": "1d089074-3969-ce6e-e063-6294a90aa70c",
+        "/result/identity/name_resolution/total": 17,
+        "/result/identity/name_resolution/reason": "no label carries this name as a whole brand or generic name; 17 labels carry a brand name that begins with it: SUDAFED OM SINUS SEVERE ORIGINAL, SUDAFED PE HEAD CONGESTION PLUS FLU SEVERE, SUDAFED PE SINUS CONGESTION, SUDAFED OM SINUS SEVERE NO DRIP NASAL MIST, SUDAFED OM SINUS SEVERE NO DRIP NASAL MIST WITH COOLING MENTHOL, SUDAFED SINUS CONGESTION PLUS COLD SEVERE DAY, SUDAFED SINUS CONGESTION PLUS COLD SEVERE DAY AND NIGHT, SUDAFED PE SINUS PRESSURE PLUS PAIN, SUDAFED PE PRESSURE PLUS PAIN, SUDAFED SINUS CONGESTION, and 4 more; chose SUDAFED OM Sinus Severe Original (1d089074-3969-ce6e-e063-6294a90aa70c) of 17 labels: 17 carry a brand name that begins with the asked name; none of those is marked a Reference Listed Drug in Drugs@FDA or a reference product in the Purple Book; the name matches 16 FDA products: SUDAFED OM Sinus Severe Original (M012, NASAL, set 1d089074-3969-ce6e-e063-6294a90aa70c); SUDAFED PE Head Congestion Plus Flu Severe (M012, ORAL, set 1e528f78-0ced-4a06-935a-84056c921727); Sudafed PE Sinus Congestion (M012, ORAL, set 2ca08917-1a75-4365-8520-c083e6a4225a); SUDAFED OM Sinus Severe No Drip Nasal Mist (M012, NASAL, set 33e6239b-364a-0e62-e063-6294a90a5047); SUDAFED OM Sinus Severe No Drip Nasal Mist with Cooling Menthol (M012, NASAL, set 33fe0e49-3de5-8afd-e063-6294a90a0ad5), and 11 more; the first by application number is shown, as one of several"
+      },
+      "max_bytes": 4400
+    }
+  ]
+}

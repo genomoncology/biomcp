@@ -1,0 +1,87 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=lymphoma&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 1313,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 7,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C3208",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C3208",
+        "label": "Lymphoma",
+        "obo_id": "NCIT:C3208",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0005062",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0005062",
+        "label": "lymphoma",
+        "obo_id": "MONDO:0005062",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0060058",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_0060058",
+        "label": "lymphoma",
+        "obo_id": "DOID:0060058",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0003659",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0003659",
+        "label": "pediatric lymphoma",
+        "obo_id": "MONDO:0003659",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0003660",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0003660",
+        "label": "adult lymphoma",
+        "obo_id": "MONDO:0003660",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C5165",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C5165",
+        "label": "Childhood Lymphoma",
+        "obo_id": "NCIT:C5165",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C7587",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C7587",
+        "label": "Adult Lymphoma",
+        "obo_id": "NCIT:C7587",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

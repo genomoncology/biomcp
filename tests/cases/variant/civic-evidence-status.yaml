@@ -1,0 +1,123 @@
+{
+  "feature": "variant-civic",
+  "live_check": "synthetic",
+  "story": "An accepted assertion page for one CIViC profile gives the same assertion set and native-only status through the variant and drug routes.",
+  "verified": "Both routes use controlled replies with the public CC0 CIViC profile 12 and therapy 138 metadata. Assertion IDs, status combinations and the unknown assertion direction are synthetic.",
+  "replay": "variant/civic-evidence-status",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "12",
+        "civic",
+        "--civic-kind",
+        "assertions",
+        "--evidence-status",
+        "accepted",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/assertion_page/total": 2,
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "AID9101291"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/status": "ACCEPTED",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/statement/attribution/record": "AID9101291"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "138",
+        "civic",
+        "--source",
+        "civic",
+        "--civic-profile",
+        "12",
+        "--civic-kind",
+        "assertions",
+        "--evidence-status",
+        "accepted",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/civic/data/assertions/page/total": 2,
+        "/result/civic/data/assertions/records/*/claim/record/id": [
+          "AID9101291"
+        ],
+        "/result/civic/data/assertions/records/0/claim/status": "ACCEPTED",
+        "/result/civic/data/assertions/records/0/claim/statement/attribution/record": "AID9101291"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "12",
+        "civic",
+        "--civic-kind",
+        "assertions",
+        "--evidence-status",
+        "accepted",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/candidates/0/sections/civic/data/profiles/0/assertion_page/total": 2,
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/*/record/id": [
+          "AID9101291",
+          "AID9101292"
+        ],
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/status": "ACCEPTED",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/statement/attribution/record": "AID9101291",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/1/status": "ACCEPTED",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/1/statement_unmapped": true,
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/1/native/attribution/record": "AID9101292",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/1/direction": "UNKNOWN",
+        "/problems/*/field": {
+          "includes": "assertionDirection"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "138",
+        "civic",
+        "--source",
+        "civic",
+        "--civic-profile",
+        "12",
+        "--civic-kind",
+        "assertions",
+        "--evidence-status",
+        "accepted",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/civic/data/assertions/page/total": 2,
+        "/result/civic/data/assertions/records/*/claim/record/id": [
+          "AID9101291",
+          "AID9101292"
+        ],
+        "/result/civic/data/assertions/records/0/claim/status": "ACCEPTED",
+        "/result/civic/data/assertions/records/0/claim/statement/attribution/record": "AID9101291",
+        "/result/civic/data/assertions/records/1/claim/status": "ACCEPTED",
+        "/result/civic/data/assertions/records/1/claim/statement_unmapped": true,
+        "/problems/*/field": {
+          "includes": "assertionDirection"
+        }
+      }
+    }
+  ]
+}

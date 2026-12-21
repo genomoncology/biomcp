@@ -1,0 +1,200 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation; reuses the ddinter-synthetic recording",
+  "feature": "drug-ddinter",
+  "story": "One call answers whether DDInter lists a drug pair across all fifteen published partitions: a partner by DDInter ID or complete name keeps only that pair's rows and level, a pair DDInter does not list returns no row and offers a search for each drug's openFDA label, an unresolved partner makes the reply partial and offers the DDInter name search, and every reply says the files carry levels only, no management text.",
+  "replay": "drug/ddinter-synthetic",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/rows": 16
+      },
+      "max_bytes": 179
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9001",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "DDInter9005"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/interactions/data/total": 1,
+        "/result/interactions/data/records/0/partner/id": "DDInter9005",
+        "/result/interactions/data/records/0/level": "Minor",
+        "/result/partners/*/id": [
+          "DDInter9005"
+        ],
+        "/result/hint": "DDInter's published files give each listed pair a level and no management or mechanism text. A pair with no row is one these files do not list, which does not show the drugs are safe together."
+      },
+      "max_bytes": 3000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9001",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "synthetic partnertwenty"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/interactions/data/total": 1,
+        "/result/interactions/data/records/0/partner/id": "DDInter9020",
+        "/result/interactions/data/records/0/level": "Major",
+        "/result/interactions/data/records/0/attribution/record": "ddinter_downloads_code_N.csv:2"
+      },
+      "max_bytes": 3000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9001",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "DDInter9004"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/interactions/data/total": 0,
+        "/result/interactions/data": {
+          "omits": [
+            "records"
+          ]
+        },
+        "/result/partners/*/id": [
+          "DDInter9004"
+        ],
+        "/result/hint": "DDInter's published files give each listed pair a level and no management or mechanism text. A pair with no row is one these files do not list, which does not show the drugs are safe together.",
+        "/next": {
+          "equals": [
+            {
+              "args": [
+                "search",
+                "drug",
+                "Synthetic Anchor One",
+                "--source",
+                "openfda-label"
+              ],
+              "kind": "disambiguate"
+            },
+            {
+              "args": [
+                "search",
+                "drug",
+                "Synthetic PartnerFour",
+                "--source",
+                "openfda-label"
+              ],
+              "kind": "disambiguate"
+            }
+          ]
+        }
+      },
+      "max_bytes": 3000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Synthetic Anchor Three",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "Synthetic PartnerFour"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "DDInter9003",
+        "/result/interactions/data/total": 1,
+        "/result/interactions/data/records/0/partner/id": "DDInter9004",
+        "/result/interactions/data/records/0/level": "Major"
+      },
+      "max_bytes": 4000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9001",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "DDInter9099"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/query/partner": "DDInter9099",
+        "/incomplete/0": {"equals": {"at": "/query/partner", "source": "ddinter", "reason": "not-found"}},
+        "/result/interactions/data/total": 0,
+        "/result": {
+          "omits": [
+            "partners"
+          ]
+        },
+        "/result/hint": "DDInter's files name no drug \"DDInter9099\", so this reply cannot say whether they list the pair; search drug with --source ddinter shows the names they use. DDInter's published files give each listed pair a level and no management or mechanism text. A pair with no row is one these files do not list, which does not show the drugs are safe together.",
+        "/next/0/args": [
+          "search",
+          "drug",
+          "DDInter9099",
+          "--source",
+          "ddinter"
+        ]
+      },
+      "max_bytes": 3000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9001",
+        "interactions",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/result/interactions/data/total": 4,
+        "/result/hint": "DDInter's published files give each listed pair a level and no management or mechanism text. A pair with no row is one these files do not list, which does not show the drugs are safe together.",
+        "/result": {
+          "omits": [
+            "partners"
+          ]
+        }
+      },
+      "max_bytes": 3538
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9001",
+        "--source",
+        "ddinter",
+        "--partner",
+        "DDInter9005"
+      ],
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "max_bytes": 3000,
+      "exit": 2
+    }
+  ]
+}

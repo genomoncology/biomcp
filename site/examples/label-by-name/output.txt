@@ -1,0 +1,23 @@
+{
+  "status": "partial",
+  "incomplete": [
+    {
+      "at": "/result/identity/name_resolution/reason",
+      "source": "openfda-label"
+    },
+    {
+      "at": "/result/label",
+      "source": "openfda-label"
+    }
+  ],
+  "chosen": "Womens Rogaine Unscented",
+  "route": [
+    "TOPICAL"
+  ],
+  "reason": "chose Womens Rogaine Unscented (8bf0000c-95f3-4a4d-830b-f5ac1539823d) of 279 labels: 279 carry the asked name as their own brand or generic name; 4 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; the name matches 3 FDA reference products: Womens Rogaine Unscented (NDA019501, TOPICAL, set 8bf0000c-95f3-4a4d-830b-f5ac1539823d); Mens Rogaine Extra Strength Unscented (NDA020834, TOPICAL, set ccaecec5-5348-4b24-9190-5464c50f6d80); Womens Rogaine Unscented (NDA021812, TOPICAL, set 4d328537-b7f5-43cc-9837-c5a0c6c390f8); the first by application number is shown, as one of several",
+  "hint": "Womens Rogaine Unscented's label (set 8bf0000c-95f3-4a4d-830b-f5ac1539823d, version 4) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; 26 of the 279 labels under this name carry a boxed_warning section; next reads the first 5 of them",
+  "next": [
+    "get drug 8f3800f0-b6da-4dfe-8c32-39bb5eb0262a label --label-section boxed_warning --source openfda-label",
+    "get drug 0354a7f5-5917-44dc-9963-411104008cb5 label --label-section boxed_warning --source openfda-label"
+  ]
+}

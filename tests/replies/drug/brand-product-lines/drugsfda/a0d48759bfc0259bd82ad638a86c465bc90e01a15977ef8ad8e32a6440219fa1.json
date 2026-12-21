@@ -1,0 +1,546 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22Akynzeo%22%20OR%20products.active_ingredients.name%3A%22Akynzeo%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1796811598,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 360,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-08",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 2
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20210602",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "67685",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/210493s004lbl.pdf",
+              "date": "20210603",
+              "type": "Label"
+            },
+            {
+              "id": "67696",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/210493Orig1s004ltr.pdf",
+              "date": "20210603",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20180419",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 1/4",
+          "submission_class_code_description": "Type 1 - New Molecular Entity and Type 4 - New Combination",
+          "application_docs": [
+            {
+              "id": "53747",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/210493s000lbl.pdf",
+              "date": "20180420",
+              "type": "Label"
+            },
+            {
+              "id": "53774",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/210493Orig1s000ltr.pdf",
+              "date": "20180423",
+              "type": "Letter"
+            },
+            {
+              "id": "54390",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2018/210493Orig1s000ApprovTOC.html",
+              "date": "20180531",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20200527",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "64205",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/210493Orig1s002ltr.pdf",
+              "date": "20200805",
+              "type": "Letter"
+            },
+            {
+              "id": "64206",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/210493Orig1s002lbl.pdf",
+              "date": "20200805",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20230215",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "73524",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/210493Orig1s005ltr.pdf",
+              "date": "20230216",
+              "type": "Letter"
+            },
+            {
+              "id": "73532",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/210493Orig1s005lbl.pdf",
+              "date": "20230414",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20201027",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "65084",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/210493Orig1s003lbl.pdf",
+              "date": "20201030",
+              "type": "Label"
+            },
+            {
+              "id": "65106",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/210493Orig1s003ltr.pdf",
+              "date": "20201030",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20200224",
+          "review_priority": "N/A",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        }
+      ],
+      "application_number": "NDA210493",
+      "sponsor_name": "HELSINN HLTHCARE",
+      "openfda": {
+        "application_number": [
+          "NDA210493"
+        ],
+        "brand_name": [
+          "AKYNZEO"
+        ],
+        "generic_name": [
+          "FOSNETUPITANT AND PALONOSETRON"
+        ],
+        "manufacturer_name": [
+          "Pharmacosmos Therapeutics Inc.",
+          "Helsinn Therapeutics (U.S.), Inc."
+        ],
+        "product_ndc": [
+          "73594-0231",
+          "73594-0311",
+          "69639-105",
+          "69639-101",
+          "69639-102",
+          "69639-106"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "FOSNETUPITANT",
+          "PALONOSETRON HYDROCHLORIDE"
+        ],
+        "rxcui": [
+          "1552343",
+          "1552349",
+          "2374366",
+          "2374368",
+          "2044429",
+          "2044431"
+        ],
+        "spl_id": [
+          "f415af2f-1c09-43ef-9368-9e2665dde26a",
+          "c1a46993-d1bf-4f84-8fac-e9c04a7d6bf1"
+        ],
+        "spl_set_id": [
+          "d53aad46-1dc6-4b09-a44c-8c175ffa53e6",
+          "8e47618e-af46-4d82-94e8-1507c042252d"
+        ],
+        "package_ndc": [
+          "73594-0311-1",
+          "73594-0231-1",
+          "69639-101-01",
+          "69639-101-04",
+          "69639-102-01",
+          "69639-105-01",
+          "69639-106-01"
+        ],
+        "nui": [
+          "N0000175817",
+          "N0000175818",
+          "N0000010262",
+          "N0000175786",
+          "N0000182141",
+          "N0000185503",
+          "N0000190113"
+        ],
+        "pharm_class_moa": [
+          "Serotonin 3 Receptor Antagonists [MoA]",
+          "Neurokinin 1 Antagonists [MoA]",
+          "Cytochrome P450 3A4 Inhibitors [MoA]",
+          "P-Glycoprotein Inhibitors [MoA]",
+          "Breast Cancer Resistance Protein Inhibitors [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Serotonin-3 Receptor Antagonist [EPC]",
+          "Substance P/Neurokinin-1 Receptor Antagonist [EPC]"
+        ],
+        "unii": [
+          "5D06587D6R",
+          "23310D4I19",
+          "T672P80L2S",
+          "7732P08TIR"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "AKYNZEO",
+          "active_ingredients": [
+            {
+              "name": "FOSNETUPITANT CHLORIDE HYDROCHLORIDE",
+              "strength": "EQ 235MG BASE/20ML (EQ 11.75MG BASE/ML)"
+            },
+            {
+              "name": "PALONOSETRON HYDROCHLORIDE",
+              "strength": "EQ 0.25MG BASE/20ML (EQ 0.0125MG BASE/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "INTRAVENOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "AKYNZEO",
+          "active_ingredients": [
+            {
+              "name": "FOSNETUPITANT CHLORIDE HYDROCHLORIDE",
+              "strength": "EQ 235MG BASE/VIAL"
+            },
+            {
+              "name": "PALONOSETRON HYDROCHLORIDE",
+              "strength": "EQ 0.25MG BASE/VIAL"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "POWDER",
+          "route": "INTRAVENOUS",
+          "marketing_status": "Discontinued"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "8",
+          "submission_status": "AP",
+          "submission_status_date": "20161228",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "20160412",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20150513",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20150429",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "19676",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/205718s002lbl.pdf",
+              "date": "20150506",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20141010",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 1/4",
+          "submission_class_code_description": "Type 1 - New Molecular Entity and Type 4 - New Combination",
+          "application_docs": [
+            {
+              "id": "19675",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/205718s000lbl.pdf",
+              "date": "20141014",
+              "type": "Label"
+            },
+            {
+              "id": "23000",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2014/205718Orig1s000TOC.html",
+              "date": "20141107",
+              "type": "Review"
+            },
+            {
+              "id": "24502",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2014/205718Orig1s000SumR.pdf",
+              "date": "20141107",
+              "type": "Summary Review"
+            },
+            {
+              "id": "32709",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/205718Orig1s000ltr.pdf",
+              "date": "20141010",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "20210602",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "67686",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/205718s009lbl.pdf",
+              "date": "20210603",
+              "type": "Label"
+            },
+            {
+              "id": "67691",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/205718Orig1s009ltr.pdf",
+              "date": "20210603",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20150720",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20150427",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "19677",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2015/205718Orig1s003lbl.pdf",
+              "date": "20150504",
+              "type": "Label"
+            },
+            {
+              "id": "32710",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/205718Orig1s003ltr.pdf",
+              "date": "20150429",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20150216",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        }
+      ],
+      "application_number": "NDA205718",
+      "sponsor_name": "HELSINN HLTHCARE",
+      "openfda": {
+        "application_number": [
+          "NDA205718"
+        ],
+        "brand_name": [
+          "AKYNZEO"
+        ],
+        "generic_name": [
+          "NETUPITANT AND PALONOSETRON"
+        ],
+        "manufacturer_name": [
+          "Pharmacosmos Therapeutics Inc.",
+          "Helsinn Therapeutics (U.S.), Inc."
+        ],
+        "product_ndc": [
+          "73594-0311",
+          "73594-0231",
+          "69639-101",
+          "69639-102",
+          "69639-105",
+          "69639-106"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "NETUPITANT",
+          "PALONOSETRON"
+        ],
+        "rxcui": [
+          "1552343",
+          "1552349",
+          "2374366",
+          "2374368",
+          "2044429",
+          "2044431"
+        ],
+        "spl_id": [
+          "f415af2f-1c09-43ef-9368-9e2665dde26a",
+          "c1a46993-d1bf-4f84-8fac-e9c04a7d6bf1"
+        ],
+        "spl_set_id": [
+          "d53aad46-1dc6-4b09-a44c-8c175ffa53e6",
+          "8e47618e-af46-4d82-94e8-1507c042252d"
+        ],
+        "package_ndc": [
+          "73594-0311-1",
+          "73594-0231-1",
+          "69639-101-01",
+          "69639-101-04",
+          "69639-102-01",
+          "69639-105-01",
+          "69639-106-01"
+        ],
+        "nui": [
+          "N0000175817",
+          "N0000175818",
+          "N0000010262",
+          "N0000175786",
+          "N0000182141",
+          "N0000185503",
+          "N0000190113"
+        ],
+        "pharm_class_moa": [
+          "Serotonin 3 Receptor Antagonists [MoA]",
+          "Neurokinin 1 Antagonists [MoA]",
+          "Cytochrome P450 3A4 Inhibitors [MoA]",
+          "P-Glycoprotein Inhibitors [MoA]",
+          "Breast Cancer Resistance Protein Inhibitors [MoA]"
+        ],
+        "pharm_class_epc": [
+          "Serotonin-3 Receptor Antagonist [EPC]",
+          "Substance P/Neurokinin-1 Receptor Antagonist [EPC]"
+        ],
+        "unii": [
+          "5D06587D6R",
+          "23310D4I19",
+          "T672P80L2S",
+          "7732P08TIR"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "AKYNZEO",
+          "active_ingredients": [
+            {
+              "name": "NETUPITANT",
+              "strength": "300MG"
+            },
+            {
+              "name": "PALONOSETRON HYDROCHLORIDE",
+              "strength": "EQ 0.5MG BASE"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "CAPSULE",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        }
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "feature": "cell-line-identity",
+  "live_check": "Authored malformed identity and optional-field replies for local cache admission; no live provider equivalent.",
+  "story": "A repeated call preserves the native count and refused identity problem.",
+  "replay": "cache-admission",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "MOLM13",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/problems/*/field": {
+          "includes": "accession-list"
+        },
+        "/page/total": 1,
+        "/page/returned": 0,
+        "/result/items": []
+      }
+    },
+    {
+      "run": [
+        "search",
+        "cell-line",
+        "MOLM13",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/problems/*/field": {
+          "includes": "accession-list"
+        },
+        "/page/total": 1,
+        "/page/returned": 0,
+        "/result/items": []
+      }
+    }
+  ]
+}

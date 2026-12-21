@@ -1,0 +1,11 @@
+feature: article-search
+live_check: authored capacity test over recorded request keys
+story: Citation ordering is omitted when the same search has more PubMed records than the citation reader can enrich.
+replay: article/search/citation-window
+steps:
+  - run: [search, article, tebentafusp, --source, 'pubmed,europepmc', --exact-term, --limit, '1']
+    expect:
+      /status: complete
+      /page/pool/size: 10001
+      /result/items/0/pmid: '42162665'
+      /next/*/kind: {excludes: sort}

@@ -1,0 +1,43 @@
+{
+  "feature": "author-papers",
+  "story": "Disabled Semantic Scholar refuses warm papers snapshots and explicit continuations",
+  "live_check": "synthetic control",
+  "replay": "author/papers",
+  "steps": [
+    {
+      "run": [
+        "author",
+        "papers",
+        "semantic-scholar:123"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 1060,
+      "full_output_bytes": true
+    },
+    {
+      "run": [
+        "author",
+        "papers",
+        "semantic-scholar:123",
+        "--disable-sources",
+        "noncommercial",
+        "--offset",
+        "5",
+        "--pool",
+        "<pool>"
+      ],
+      "is_error": true,
+      "exit": 4,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/source": "semantic-scholar",
+        "/sources/0/state": "skipped",
+        "/sources/0/reason": "disabled"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 478
+    }
+  ]
+}

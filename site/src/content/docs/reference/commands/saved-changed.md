@@ -1,0 +1,45 @@
+---
+title: biomcp saved changed
+description: "The BioMCP 1.0.0 command biomcp saved changed: Re-read each saved
+  search from its source, at most once an hour, and report the IDs it gained,
+  lost or changed since its last check."
+goal: Look up the arguments, sections and examples of biomcp saved changed.
+reader: A BioMCP user or agent checking one command
+sidebar:
+  label: saved changed
+kind: reference
+verified: 2026-12-04
+---
+
+Re-read each saved search from its source, at most once an hour, and report the IDs it gained, lost or changed since its last check.
+
+## Usage
+
+```text
+biomcp saved changed [NAME]
+```
+
+## Arguments
+
+| Argument | Type | Required | Limits | Choices | Description |
+| --- | --- | --- | --- | --- | --- |
+| `NAME` | string | no |  |  | Saved search name; without it, every saved search. |
+
+## Examples
+
+```sh
+biomcp search trial --condition 'uveal melanoma' --phase 3 \
+  --save-as uveal-phase3
+```
+
+```sh
+biomcp saved changed uveal-phase3
+```
+
+## Reply
+
+The reply is one JSON object. Its schema is [`biomcp.saved/1`](/reference/schemas/biomcp-saved-1/), whose page lists its fields.
+
+## Next
+
+The [commands index](/reference/commands/) lists every command.

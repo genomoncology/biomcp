@@ -1,0 +1,34 @@
+feature: drug-who-eml
+story: An empty WHO eEML search cannot establish absence when a lookup for other names failed. A lookup the caller turned off is skipped, not failed, so the same empty search reads absent.
+live_check: Recorded only because the name lookup rejection can change.
+replay: drug/who-eml-failed-lookup
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, lopinavir/ritonavir, essential-medicines, --source, who-eml]
+    exit: 4
+    expect:
+      /status: failed
+      /query/input: lopinavir/ritonavir
+      /sources/0/source: who-eml
+      /sources/0/state: ok
+      /sources/1/source: mychem
+      /sources/1/state: failed
+      /sources/1/reason: rejected
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: lopinavir/ritonavir, section: essential-medicines, source: who-eml}
+    exit: 4
+    is_error: true
+    expect:
+      /status: failed
+      /sources/1/source: mychem
+      /sources/1/reason: rejected
+  - run: [get, drug, lopinavir/ritonavir, essential-medicines, --source, who-eml, --disable-sources, mychem]
+    exit: 1
+    expect:
+      /status: absent
+      /sources/0/source: who-eml
+      /sources/0/state: ok
+      /sources/*/state: {excludes: failed}

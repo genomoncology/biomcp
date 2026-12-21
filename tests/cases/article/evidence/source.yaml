@@ -1,0 +1,64 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "article-evidence",
+  "story": "Read source citation evidence without local ranking.",
+  "verified": "Synthetic Semantic Scholar rows in the shape of the source reply; the row for the cited input keeps that input PMID, as its CC BY full text names it. The PubMed locators and CC BY graph/JATS are unchanged captures, and every request identity for them is unchanged.",
+  "replay": "article/evidence/source",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "33123537",
+        "17611497"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/semantic_scholar/data/contexts/total": 6,
+        "/result/semantic_scholar/data/influential": true,
+        "/result/semantic_scholar/data/intents": [
+          "background"
+        ]
+      },
+      "max_bytes": 3600
+    },
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "33123537",
+        "17611497",
+        "--fulltext"
+      ],
+      "expect": {
+        "/result/semantic_scholar/data/contexts/total": 6,
+        "/result/fulltext/state": "data",
+        "/result/fulltext/data/paragraphs/total": 7
+      },
+      "max_bytes": 16000
+    },
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "33123537",
+        "17611497",
+        "--fulltext",
+        "--disable-sources",
+        "semantic-scholar"
+      ],
+      "exit": 0,
+      "max_bytes": 16000,
+      "expect": {
+        "/status": "partial",
+        "/result/semantic_scholar/state": "skipped",
+        "/result/semantic_scholar/reason": "disabled",
+        "/result/fulltext/state": "data",
+        "/result/fulltext/data/paragraphs/total": 7,
+        "/sources/2/source": "semantic-scholar",
+        "/sources/2/state": "skipped",
+        "/sources/2/reason": "disabled"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+---
+title: Data sources and their terms
+description: The public sources BioMCP 1.0 reads, how it groups them by reuse terms (open, attribution, noncommercial, licensed, per-record), how to check them with biomcp health, and how to turn sources off.
+goal: The reader knows where BioMCP's data comes from, what each use group means, how to check source reachability, and how to turn off noncommercial and licensed sources.
+reader: A researcher, developer or compliance reviewer deciding which BioMCP sources to use
+kind: explanation
+verified: 2026-10-27
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+import SourceTable from '../../../components/SourceTable.astro';
+
+Where does BioMCP <Fact k="version" /> get its data, and may you reuse it? BioMCP reads <Fact k="counts.sources" /> public sources. Local and hosted caches retain permitted source replies. A data reply identifies its sources. A **use group** is BioMCP’s reviewed [category](/concepts/glossary/#category) for source terms. Use the [registry](/concepts/glossary/#registry) to look up the publisher’s terms. The [table below](#every-source) lists every source with its use group, key and terms, and links to its page.
+
+## The short answer
+
+On your own computer or server, every source is on by default. The hosted service at biomcp.org runs in restricted mode and uses only sources whose terms allow commercial use, so it leaves out the `noncommercial` and `licensed` groups; [how to use the MCP](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out) names them. Each source has one use group. The category itself grants no reuse rights. You are responsible for the licenses your use needs: read each source's terms, which the [table below](#every-source) links. If you use BioMCP commercially, turn off the `noncommercial` and `licensed` groups, then read the terms of the sources that remain. The publisher's terms are authoritative.
+
+## Use groups
+
+The registry defines five groups. Its schema calls each group a "reviewed source-use category, without inferring rights in individual records".
+
+| Group | The registry's definition | What the group holds |
+| --- | --- | --- |
+| `open` | "Public-domain or unrestricted source data." | Mostly CC0 and US government public-domain data. Several sources carry conditions; see [open sources with conditions](#open-sources-with-conditions). |
+| `attribution` | "Attribution is required." | Sources that require credit. Some add terms, such as ChEMBL's share-alike license. |
+| `noncommercial` | "Commercial use requires separate permission." | Sources whose terms reserve commercial use. |
+| `licensed` | "Separate publisher permission is required." | Check the publisher's terms before reuse. |
+| `per-record` | "Reuse rights are owned by each individual record." | Check the license on each returned record. |
+
+The sources fall into the groups like this:
+
+<SourceTable field="groups" />
+
+Public API access grants no extra reuse rights, and many sources carry records with their own licenses, such as an article's license in PMC.
+
+Sources marked `per-record` carry terms that vary by record; inspect the record's license before reuse.
+
+## Open sources with conditions
+
+The `open` group's definition does not hold for every source in it. The FDA and openFDA sources keep third-party rights and the original rights in labels. GTR keeps submitter and third-party rights. SEER has its own website terms. [Data sources](/reference/data-sources/) gives each source's terms as the registry records them.
+
+## Turn sources off
+
+`--disable-sources` takes source names and the groups `open`, `noncommercial` and `licensed`, separated by commas. `attribution` and `per-record` describe terms; exclude those sources individually by name. With both groups off, HGNC and MyGene.info still answer, and OncoKB is skipped:
+
+<Example id="disable-sources" />
+
+For a lasting setting, put the list in `config.json`:
+
+```json
+{"disable_sources": ["noncommercial", "licensed"]}
+```
+
+The command option and the configuration combine. A disabled source sends no request, and its data cannot come back through the cache. [Keys and configuration](/getting-started/api-keys/) shows where `config.json` lives.
+
+## Check reachability
+
+`biomcp health` reports source reachability and, for stored bundles, local readiness. This sample keeps five rows:
+
+<Example id="health-sample" />
+
+`skipped` with `no-key` means the source needs a key you have not set. `biomcp --offline health` lists the registry with its terms and sends no request.
+
+## Sources that need a key
+
+OncoKB, NCI and AlphaGenome need your own key. NCBI, Semantic Scholar and openFDA work without a key at a public rate limit, and a key raises it. ORCID takes an optional token. BioMCP never buys a license or a key for you, and a source that needs your account sends nothing without it. [Keys and configuration](/getting-started/api-keys/#set-a-key) shows how to set one.
+
+## Sources that read local bundles
+
+The [sync command reference](/reference/commands/sync/) lists the downloadable bundles. [Local data](/local-data/) explains how to refresh and use them offline.
+
+## Every source
+
+[Data sources](/reference/data-sources/) lists all <Fact k="counts.sources" /> sources with their use group, key and terms. Each row links to the source's page, which shows a built example, the commands that reach the source, and its limits.
+
+## Read next
+
+Set keys and the configuration file in [keys and configuration](/getting-started/api-keys/).

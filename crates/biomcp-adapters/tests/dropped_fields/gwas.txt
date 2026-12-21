@@ -1,0 +1,12 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/_links
+/_links/loci
+/_links/loci/href
+/_links/self
+/_links/self/href
+/_links/snp
+/_links/snp/*/href
+/bg_efo_traits
+/multi_snp_haplotype
+/pvalue_description
+/snp_effect_allele

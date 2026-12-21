@@ -1,0 +1,48 @@
+feature: trial-results
+story: Filter posted records before counting and paging, then continue within the same matches.
+live_check: public
+replay: trial/get/NCT02987543
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, trial, NCT02987543, results, --record-type, serious-event, --find, cardiac, --limit, '1']
+    max_bytes: 18000
+    expect: &first
+      /result/items/0/sections/results/data/total: 11
+      /result/items/0/sections/results/data/items/0/record: serious-event
+      /result/items/0/sections/results/data/items/0/data/term: Acute coronary syndrome
+      /result/items/0/sections/results/data/continuation/find: cardiac
+      /result/items/0/sections/results/data/continuation/record_type: serious-event
+  - follow: page
+    expect: &second
+      /result/items/0/sections/results/data/offset: 1
+      /result/items/0/sections/results/data/items/0/data/term: Angina pectoris
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get: {input: [NCT02987543], section: [results], record_type: serious-event, find: cardiac, limit: 1}
+    expect: *first
+  - follow: page
+    expect: *second
+  - run: [get, trial, NCT02987543, results, --record-type, other-event, --find, ANAEM]
+    expect:
+      /result/items/0/sections/results/data/items/*/record: [other-event]
+      /result/items/0/sections/results/data/items/0/data/term: Anaemia
+  - run: [get, trial, NCT02987543, results, --find, objective response rate]
+    expect:
+      /result/items/0/sections/results/data/items/0/record: outcome
+  - run: [get, trial, NCT02987543, results, --record-type, adverse-event-group, --find, olaparib]
+    expect:
+      /result/items/0/sections/results/data/items/*/record: [adverse-event-group]
+  - run: [get, trial, NCT02987543, results, --record-type, serious-event, --limit, '200']
+    max_bytes: 18000
+    expect:
+      /result/items/0/sections/results/data/total: 119
+      /result/items/0/sections/results/data/continuation/record_type: serious-event
+  - run: [get, trial, NCT02987543, results, --find, no-such-event]
+    expect:
+      /result/items/0/sections/results/state: empty
+  - run: [get, trial, NCT02987543, arms, --find, cardiac]
+    exit: 2
+    expect:
+      /status: usage

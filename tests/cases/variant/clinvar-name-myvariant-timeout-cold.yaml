@@ -1,0 +1,17 @@
+feature: variant-identity
+story: A gene with a variant name ClinVar files under one record, TP53 R213X, resolves to that record, clinvar:43590, from ClinVar's own row for the name when MyVariant does not answer in time and no time is left to read the record; the reply is partial and names both failures.
+live_check: Replays the HGNC and ClinVar name replies of same-question/variant-clinvar-names, with HGNC's recorded download time, and a synthetic MyVariant delay.
+replay: variant/clinvar-name-myvariant-timeout-cold
+steps:
+  - run: [get, variant, "TP53 R213X"]
+    expect:
+      /status: partial
+      /result/resolution: resolved
+      /result/source: clinvar
+      /result/candidates: {count: 1}
+      /result/candidates/0/record/id: VCV000043590
+      /result/candidates/0/identity/ids: {includes: "clinvar:43590"}
+      /sources/*/notices/*/message: {includes: "ClinVar files R213X for TP53 under one variant, clinvar:43590; this answer is that record."}
+      /incomplete/0/source: myvariant
+      /incomplete/0/reason: deadline-exceeded
+      /next/0/args: [get, variant, TP53 R213X]

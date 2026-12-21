@@ -1,0 +1,20 @@
+feature: drug-name-get
+story: Lower-case spellings resolve to the same MyChem records as upper-case spellings.
+live_check: public
+replay: drug/literal-name-lookup/lower
+steps:
+  - run: [get, drug, nelarabine]
+    expect:
+      /status: complete
+      /result/header/id: IXOXBSCIXZEQEQ-UHTZMRCNSA-N
+    max_bytes: 9000
+  - run: [get, drug, avobenzone]
+    expect:
+      /status: complete
+      /result/header/id: XNEFYCZVKIDDMS-UHFFFAOYSA-N
+    max_bytes: 9000
+  - run: [get, drug, pembrolizumab]
+    expect:
+      /status: complete
+      /result/header/id: '187051801'
+    max_bytes: 9000

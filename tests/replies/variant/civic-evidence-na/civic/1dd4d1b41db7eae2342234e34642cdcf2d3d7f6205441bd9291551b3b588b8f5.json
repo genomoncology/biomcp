@@ -1,0 +1,53 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "bdece06e6bf8711f9fb660da6ecdf74fa0e03f5bb900de7f1d9a2f30707d6aeb"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795967312,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 202,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "assertions": {
+              "totalCount": 2,
+              "nodes": [
+                {
+                  "id": 9101291,
+                  "status": "ACCEPTED",
+                  "significance": "SENSITIVITYRESPONSE",
+                  "disease": {
+                    "name": "Solid Tumor",
+                    "doid": null
+                  },
+                  "therapies": [
+                    {
+                      "name": "Pembrolizumab"
+                    }
+                  ],
+                  "therapyInteractionType": null,
+                  "assertionType": "PREDICTIVE",
+                  "assertionDirection": "SUPPORTS",
+                  "ampLevel": "TIER_I_LEVEL_A",
+                  "variantOrigin": "SOMATIC"
+                }
+              ],
+              "pageInfo": {
+                "hasNextPage": true,
+                "endCursor": "MQ"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

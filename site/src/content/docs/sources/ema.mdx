@@ -1,0 +1,60 @@
+---
+title: European Medicines Agency (ema)
+description: "How BioMCP 1.0.0 uses European Medicines Agency: what it reads, an
+  example, the key, the use group, terms and limits."
+goal: Find what BioMCP reads from European Medicines Agency, which commands
+  reach it, its key, its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: ema
+kind: reference
+verified: 2026-12-19
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP reads EMA medicine records and regulatory events from a local [bundle](/concepts/glossary/#bundle). A [bundle](/local-data/) is a local copy of the source that `biomcp sync ema` downloads. Replies and `--disable-sources` use the name `ema`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `ema` |
+| Use group | `attribution` |
+| Terms | EMA reproduction and attribution terms; third-party exceptions |
+| Terms page | [https://www.ema.europa.eu/en/about-us/about-website/legal-notice](https://www.ema.europa.eu/en/about-us/about-website/legal-notice) |
+| Key | None. |
+| Local bundle | [`biomcp sync ema`](/reference/commands/sync/#arguments) |
+
+## Example
+
+<Example id="src-ema" />
+
+## Commands
+
+Pick this source with `--source ema` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp search drug`](/reference/commands/search-drug/) | Finds drug records using the query and filters the selected source supports. |
+| [`biomcp get drug`](/reference/commands/get-drug/) | Reads a drug from the selected source and can include sections such as its label or approvals. |
+
+## Limits
+
+BioMCP reads a local copy, current as of your last `biomcp sync ema`. Records cover centrally authorised medicines.
+
+## Cautions
+
+### Veterinary medicines
+
+EMA's medicines file also lists veterinary medicines, whose product numbers start `EMEA/V/C/`. They are out of scope: EMA searches and name lookups leave them out of rows and totals and add a notice saying so, and a lookup whose only EMA matches are veterinary, or a veterinary product number, says `absent` with the EMA source `skipped` for `out-of-scope` and offers no next step.
+
+### Lost symbols
+
+EMA's medicines file holds some `?` characters where a symbol such as `≥` was lost before publication, as in `?10 g/dl`. They cannot be told from a real question mark, so EMA indications show them as published.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources ema`, or add `"ema"` to `disable_sources` in `config.json`. Use the source name to exclude it; this terms category is not a disable group. See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for European Medicines Agency is [Look up drugs, labels, safety reports and pharmacogenomics](/drugs-and-safety/). [Data sources](/sources/) lists every source.

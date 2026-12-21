@@ -1,0 +1,20 @@
+{
+  "live_check": "local-only refusal; no source requests",
+  "feature": "protein-chembl",
+  "story": "search drug --target stays unsupported and names get protein <ID> chembl for ChEMBL mechanisms on a protein or set of proteins.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "--target",
+        "CHEMBL2337"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.retired",
+        "/error/message": "drug search filter --target is not yet supported; use get protein <ID> chembl to list ChEMBL mechanisms acting on a protein or set of proteins."
+      }
+    }
+  ]
+}

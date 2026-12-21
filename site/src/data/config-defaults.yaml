@@ -1,0 +1,59 @@
+article_access_lookup: { default: true, example: false }
+auto_sync_max_bytes: { from: biomcp-fetch/src/config_default.rs#auto_sync_max_bytes, example: 67108864 }
+auto_sync_retry_seconds: { from: biomcp-fetch/src/config_default.rs#auto_sync_retry_seconds, example: 120 }
+ca_bundle: { default: Platform trust roots, example: /etc/ssl/certs/company-root.pem }
+command_timeout_seconds: { from: biomcp/src/config.rs#BUDGET, example: 30 }
+disable_sources: { default: [], example: [noncommercial, licensed] }
+drug_approvals_limit: { from: biomcp-types/src/drug/mod.rs#DEFAULT_DRUG_APPROVALS_LIMIT, example: 20 }
+drug_batch_bytes:
+  from: biomcp-query/src/context.rs#CLI_DRUG_BATCH_BYTES
+  mcp: biomcp-query/src/context.rs#DRUG_BATCH_BYTES
+  example: 32768
+drug_label_bytes: { from: biomcp-query/src/context.rs#LABEL_BYTES, example: 24576 }
+drug_name_lookup_seconds: { from: biomcp-query/src/context.rs#DRUG_NAME_LOOKUP, example: 12 }
+drug_search_name_limit: { from: biomcp-query/src/context.rs#DRUG_NAME_LIMIT, example: 12 }
+format: { default: json, example: md }
+hosted_bundle_refresh: { from: biomcp-fetch/src/config_default.rs#hosted_bundle_refresh, example: true }
+hosted_bundle_refresh_interval_seconds: { default: Each bundle's declared refresh interval, example: 86400 }
+hosted_bundle_recheck_seconds: { from: biomcp-fetch/src/config_default.rs#DEFAULT_HOSTED_BUNDLE_RECHECK_SECONDS, example: 120 }
+hosted_max_use: { default: academic, example: restricted }
+http.allowed_hosts: { default: [], example: [biomcp.example.org] }
+http_max_calls: { from: biomcp/src/config.rs#DEFAULT_HTTP_CAPACITY, example: 4 }
+http_max_connections: { default: Twice http_max_calls, example: 16 }
+keys: { default: Environment fallback where supported, example: { ncbi_api_key: REPLACE_WITH_YOUR_KEY } }
+mcp_catalog: { default: compact, example: full }
+mcp_compact_research_tools: { default: false, example: true }
+mcp_max_calls: { from: biomcp/src/config.rs#DEFAULT_MCP_CAPACITY, example: 16 }
+mcp_queue_max_calls: { from: biomcp/src/config.rs#DEFAULT_QUEUE_LENGTH, example: 64 }
+mcp_queue_wait_seconds: { from: biomcp/src/config.rs#DEFAULT_QUEUE_WAIT, example: 5 }
+mcp_reply_form: { default: both, example: once }
+mcp_skills: { default: true, example: false }
+mcp_tool_mode: { default: typed, example: single }
+mcp_typed_definition_bytes:
+  from: biomcp/src/config/mcp.rs#DEFAULT_TYPED_OUTPUT_DEFINITION_BYTES
+  alternate: biomcp/src/config/mcp.rs#DEFAULT_TYPED_DEFINITION_BYTES
+  example: 180000
+mcp_typed_enum_limit: { from: biomcp/src/config.rs#DEFAULT_TYPED_ENUM_LIMIT, example: 20 }
+mcp_typed_output_schema: { default: true, example: false }
+mcp_typed_tool_limit: { from: biomcp/src/config/mcp.rs#DEFAULT_TYPED_TOOL_LIMIT, example: 24 }
+ncbi_email: { default: Unset, example: researcher@example.org }
+pdf_max_reads: { default: 1 on a hosted server, example: 2 }
+pdf_memory_limit_mib: { from: biomcp/src/pdf_child.rs#DEFAULT_MEMORY_MIB, example: 512 }
+pdf_slot_wait_seconds: { default: 30, example: 15 }
+proxy: { default: Proxy environment variables, example: http://proxy.example.org:3128 }
+reply_cache_max_bytes: { from: biomcp-fetch/src/cache.rs#REPLY_CACHE_MAX_BYTES, example: 536870912 }
+source_data_max_age_days: { from: biomcp-fetch/src/config_default.rs#source_data_max_age_days, example: 90 }
+source_pacing:
+  default: Each source's registered limits
+  example:
+    ncbi-eutils:
+      rate: { requests: 1, seconds: 2 }
+      keyed_rate: { requests: 5, seconds: 1 }
+      in_flight: 1
+source_timeout_seconds: { default: Each source's declared limit, example: { europepmc: 40, all: 20 } }
+sync_timeout_seconds: { from: biomcp-fetch/src/config_default.rs#sync_budget, example: 900 }
+transcript_fit_seconds: { from: biomcp-query/src/context.rs#FIT_DEADLINE, example: 12 }
+trial_batch_bytes:
+  from: biomcp-query/src/context.rs#CLI_TRIAL_BATCH_BYTES
+  mcp: biomcp-query/src/context.rs#TRIAL_BATCH_BYTES
+  example: 32768

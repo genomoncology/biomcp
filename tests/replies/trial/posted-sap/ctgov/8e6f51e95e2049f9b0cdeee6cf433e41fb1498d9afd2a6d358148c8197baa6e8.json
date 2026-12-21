@@ -1,0 +1,45 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies/NCT01467466",
+  "exchanges": [
+    {
+      "fetched": 1795393335,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "protocolSection": {
+            "identificationModule": {
+              "nctId": "NCT01467466",
+              "briefTitle": "Synthetic trial for the posted-plan replay"
+            },
+            "statusModule": {
+              "overallStatus": "COMPLETED"
+            }
+          },
+          "documentSection": {
+            "largeDocumentModule": {
+              "largeDocs": [
+                {
+                  "typeAbbrev": "SAP",
+                  "hasProtocol": false,
+                  "hasSap": true,
+                  "hasIcf": false,
+                  "label": "Statistical Analysis Plan",
+                  "date": "2016-08-26",
+                  "uploadDate": "2018-09-28T07:58",
+                  "filename": "SAP_001.pdf",
+                  "size": 9080
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

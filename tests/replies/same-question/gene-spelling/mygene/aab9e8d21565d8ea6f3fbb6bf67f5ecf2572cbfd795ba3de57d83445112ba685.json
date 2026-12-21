@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "b1b71ed502f2e14cf9be562709ff1637e89d460c8c7277844c82c913480c6df9"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796753880,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 319,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"4609","HGNC":"7553","_id":"4609","_version":2,"entrezgene":"4609","genomic_pos":{"chr":"8","end":127742951,"ensemblgene":"ENSG00000136997","start":127735434,"strand":1},"genomic_pos_hg19":{"chr":"8","end":128753674,"start":128747680,"strand":1},"summary":"This gene is a proto-oncogene and encodes a nuclear phosphoprotein that plays a role in cell cycle progression, apoptosis and cellular transformation. The encoded protein forms a heterodimer with the related transcription factor MAX. This complex binds to the E box DNA consensus sequence and regulates the transcription of specific target genes. Amplification of this gene is frequently observed in numerous human cancers. Translocations involving this gene are associated with Burkitt lymphoma and multiple myeloma in human patients. There is evidence to show that translation initiates both from an upstream, in-frame non-AUG (CUG) and a downstream AUG start site, resulting in the production of two isoforms with distinct N-termini. [provided by RefSeq, Aug 2017]."}]
+      }
+    }
+  ]
+}

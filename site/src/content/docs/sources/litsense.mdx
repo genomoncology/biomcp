@@ -1,0 +1,48 @@
+---
+title: LitSense2 (litsense)
+description: "How BioMCP 1.0.0 uses LitSense2: what it reads, an example, the
+  key, the use group, terms and limits."
+goal: Find what BioMCP reads from LitSense2, which commands reach it, its key,
+  its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: litsense
+kind: reference
+verified: 2026-12-03
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP finds sentences that resemble the query text through LitSense2. Replies and `--disable-sources` use the name `litsense`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `litsense` |
+| Use group | `per-record` |
+| Terms | NCBI policies; publisher rights in input text |
+| Terms page | [https://www.ncbi.nlm.nih.gov/home/about/policies/](https://www.ncbi.nlm.nih.gov/home/about/policies/) |
+| Key | None. |
+
+## Example
+
+<Example id="src-litsense" />
+
+## Commands
+
+Pick this source with `--source litsense` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp search article`](/reference/commands/search-article/) | Finds articles by text, gene, disease, drug, variant, author, journal or date. |
+
+## Limits
+
+LitSense2 returns sentences that resemble the query. A similar sentence is not a confirmed finding.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources litsense`, or add `"litsense"` to `disable_sources` in `config.json`. Use the source name to exclude it; this terms category is not a disable group. See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for LitSense2 is [Search and read biomedical literature](/how-to/find-articles/). [Data sources](/sources/) lists every source.

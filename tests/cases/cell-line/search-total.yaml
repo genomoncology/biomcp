@@ -1,0 +1,34 @@
+{
+  "feature": "cell-line-identity",
+  "live_check": "public",
+  "story": "A full cell-line search page reports Cellosaurus's own match count as its total, beside its next page step.",
+  "verified": "Captured live 2026-11-15 in pm job j41467 and recorded in pm job j41475: Cellosaurus's JSON search reply has only cell-line-list and no count, and rows=0 gives an empty list; the txt format's header states response.numFound (2,355 for idsy:\"HeLa\") and echoes query.q, at 373 bytes in about 0.35 s.",
+  "replay": "cell-line/search-total",
+  "steps": [
+    {
+      "run": ["search", "cell-line", "HeLa", "--limit", "3"],
+      "expect": {
+        "/status": "complete",
+        "/result/items": {
+          "count": 3
+        },
+        "/page/total": 2355,
+        "/page/returned": 3,
+        "/sources/0/count": 2355,
+        "/next/*/kind": {
+          "includes": "page"
+        }
+      }
+    },
+    {
+      "run": ["search", "cell-line", "HeLa", "--offset", "5000", "--limit", "3"],
+      "expect": {
+        "/status": "complete",
+        "/page/offset": 5000,
+        "/page/returned": 0,
+        "/page/total": 2355,
+        "/sources/0/count": 2355
+      }
+    }
+  ]
+}

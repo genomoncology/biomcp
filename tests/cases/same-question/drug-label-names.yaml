@@ -1,0 +1,44 @@
+{
+  "feature": "drug-label",
+  "story": "A label search for the brand Gleevec finds the same 23 FDA labels as imatinib: the brand's names include the salt IMATINIB MESYLATE, whose molecule name imatinib is searched too, and openFDA's phrase match on imatinib already finds labels that name only the salt.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j55090). Before the fix, the sweep in pm job j54943 got 24 labels for imatinib and 23 for Gleevec. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: imatinib and Gleevec both find 23 labels.",
+  "replay": "same-question/drug-label-names",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "imatinib",
+        "--source",
+        "openfda-label",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 23,
+        "/result/items/0/id": "9131b2ce-752d-3a30-e053-2a95a90adaab"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Gleevec",
+        "--source",
+        "openfda-label",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 23,
+        "/result/items/0/id": "9131b2ce-752d-3a30-e053-2a95a90adaab",
+        "/sources/0/notices/1/names": {
+          "includes": "Imatinib"
+        }
+      }
+    }
+  ]
+}

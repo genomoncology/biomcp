@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "maude",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "id": "51244117",
+  "event_type": "Malfunction",
+  "first_received": "20261030"
+}
+{
+  "id": "51244366",
+  "event_type": "Malfunction",
+  "first_received": "20261030"
+}

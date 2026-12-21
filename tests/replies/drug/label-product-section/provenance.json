@@ -1,0 +1,86 @@
+{
+ "projection": "openFDA label search pages keep only identity, harmonized fields and product data; single-set label reads, Drugs@FDA replies and DailyMed replies are whole.",
+ "sha256": "SHA-256 of each original reply body as received",
+ "originals": [
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22fluorouracil%22%20OR%20openfda.generic_name%3A%22fluorouracil%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "469773a48b3a19414732746429cde40d71c40d6d1b76c23638d27fa32fad4b63",
+   "status": 200,
+   "bytes": 1490638,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA040278%22%20OR%20%22ANDA040279%22%20OR%20%22ANDA040743%22%20OR%20%22ANDA040798%22%20OR%20%22ANDA076526%22%20OR%20%22ANDA077524%22%20OR%20%22ANDA090368%22%20OR%20%22ANDA202668%22%20OR%20%22ANDA202669%22%20OR%20%22ANDA203609%22%20OR%20%22ANDA210123%22%20OR%20%22ANDA210124%22%20OR%20%22ANDA214845%22%20OR%20%22ANDA215612%22%20OR%20%22ANDA215699%22%20OR%20%22ANDA216494%22%20OR%20%22ANDA216942%22%20OR%20%22ANDA217295%22%20OR%20%22ANDA217676%22%20OR%20%22NDA016831%22%20OR%20%22NDA020985%22%20OR%20%22NDA022259%22%20OR%20%22NDA220201%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "3dbd2e831a8a5cb20c0e06a165c7a43eb33b8e607e6a716a5fae9a60026ee8f1",
+   "status": 200,
+   "bytes": 36614,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2235de1c1c-bef5-46c5-b6f8-ea032147411c%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "c9f16998ae893cef8f52f3217260c919ca179946c7224c1a6cd3946fe7b3c4e5",
+   "status": 200,
+   "bytes": 19135,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=35de1c1c-bef5-46c5-b6f8-ea032147411c",
+   "sha256": "f17ea3db63b696b243b2acc583515a926d94d720792de7cceb0b4cec16b45d4a",
+   "status": 200,
+   "bytes": 580,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22fluorouracil%22%20OR%20openfda.generic_name%3A%22fluorouracil%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+   "sha256": "e1ce284e5b13193768398423da73d7afb86b2a56e7509eb235d38b5078152986",
+   "status": 200,
+   "bytes": 945336,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22tazarotene%22%20OR%20openfda.generic_name%3A%22tazarotene%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "137bd331920354d50358362c3cd7a7e63586f2e346c25c3f3ab0abc6fc2ce1d9",
+   "status": 200,
+   "bytes": 1474399,
+   "kept_whole": false,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA208258%22%20OR%20%22ANDA208662%22%20OR%20%22ANDA213079%22%20OR%20%22ANDA213644%22%20OR%20%22ANDA214136%22%20OR%20%22ANDA215433%22%20OR%20%22ANDA217075%22%20OR%20%22NDA020600%22%20OR%20%22NDA021184%22%20OR%20%22NDA202428%22%20OR%20%22NDA211882%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "c11091676ffe5ca7a3b48eed8e460cce3f3c220860c79003498d627c655269e8",
+   "status": 200,
+   "bytes": 22832,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%224e4e4b81-420e-4492-8a74-80b692a80057%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "c1e4103e9ff7693e51843ebfb85194d1c303c5d7c85c05e754d80f613628297d",
+   "status": 200,
+   "bytes": 84262,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=4e4e4b81-420e-4492-8a74-80b692a80057",
+   "sha256": "d5f44fdbe75bfe4530bb3e02977057392ecb4d8600b27bc41c2c0e5cc0582623",
+   "status": 200,
+   "bytes": 537,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22tazarotene%22%20OR%20openfda.generic_name%3A%22tazarotene%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+   "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+   "status": 404,
+   "bytes": 80,
+   "kept_whole": true,
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

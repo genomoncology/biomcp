@@ -1,0 +1,79 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "gwas-search",
+  "steps": [
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "query",
+            "--gene",
+            "--variant",
+            "--trait",
+            "--trait-id",
+            "--study",
+            "--pubmed",
+            "--include-child-traits",
+            "--extended-geneset",
+            "--p-value",
+            "--limit",
+            "--offset",
+            "--pool",
+            "--studies"
+          ]
+        },
+        "/result/commands/0/command": [
+          "search",
+          "gwas"
+        ],
+        "/result/commands/0/description": "Search genetic associations in GWAS Catalog. Sources: gwas.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.\nFields: alleles, array_manufacturers, association_count, author, beta, catalog_alleles, ci_lower, ci_upper, discovery_ancestries, exact_p_value, genotyping_technologies, gxe, gxg, id, imputed, initial_sample_description, interval, license_url, locations, mapped_genes, multi_snp_haplotype, odds_ratio, ontology_traits, p_value, platforms, pooled, publication, replication_ancestries, replication_sample_description, reported_traits, risk_frequency, samples, snp_count, snp_interaction, study, summary_statistics_available, summary_statistics_url, traits, unpublished, user_requested. Choose some with --fields a,b or a dotted path a.b (typed: fields list); always kept: id.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "max_bytes": 4270,
+      "run": [
+        "help",
+        "search",
+        "gwas"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "id",
+            "section",
+            "--section-limit",
+            "--section-offset",
+            "--snapshot"
+          ]
+        },
+        "/result/commands/0/command": [
+          "get",
+          "gwas"
+        ],
+        "/result/commands/0/description": "Get GWAS Catalog associations or studies. Sources: gwas.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.\n--fields a,b keeps only those columns of a named section's rows; a.b names a value inside one.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/sections/*/word": [
+          "loci",
+          "associations",
+          "ancestries"
+        ],
+        "/status": "complete"
+      },
+      "max_bytes": 1992,
+      "max_tokens": 498,
+      "run": [
+        "help",
+        "get",
+        "gwas"
+      ]
+    }
+  ],
+  "story": "GWAS help exposes every selector, section, page option and two parsed case examples.",
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

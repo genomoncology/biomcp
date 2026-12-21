@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/gene?select=symbol%2Chgncid%2Cncbiid%2Censemblid%2Cclinpgxid%2Clookupmethod%2Cversion&symbol=eq.MLL2&limit=5&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1796778990,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "*/0",
+      "delay_ms": 214,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": []
+      }
+    }
+  ]
+}

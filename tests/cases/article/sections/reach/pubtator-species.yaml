@@ -1,0 +1,28 @@
+{
+  "live_check": "public",
+  "feature": "article-sections",
+  "story": "An article card requested with repeated annotation sections includes PubTator species and their native identifiers.",
+  "replay": "article/fulltext/live-all",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "33123537",
+        "--section",
+        "annotations",
+        "--section",
+        "annotations"
+      ],
+      "expect": {
+        "/result/items/0/sections/annotations/state": "data",
+        "/sources/*/notices/*/message": {"includes": "BioMCP has no route for PubTator relations. Article annotations cover text-mined entities."},
+        "/result/items/0/sections/annotations/data/items": {
+          "includes": {"kind": "species", "name": "9606", "count": 1, "identifier": "9606"}
+        }
+      },
+      "max_bytes": 4000
+    }
+  ],
+  "verified": "Actual source recordings with synthetic Semantic Scholar citation counts; expanded indexing output measured by0053 development jobs. The enforcing case ceiling retains15 percent headroom and all required card and section data."
+}

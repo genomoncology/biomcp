@@ -1,0 +1,62 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%2227f15fac-7d98-4114-a2ec-92494a91da98%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797610243,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "OZEMPIC oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 1;5;on;one;side;and;novo;on;other;side OZEMPIC oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 4;on;one;side;and;novo;on;other;side OZEMPIC oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 9;on;one;side;and;novo;on;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MICROCRYSTALLINE CELLULOSE POVIDONE K90 MAGNESIUM STEARATE Color of a tablet is white to light yellow. 3;on;one;side;and;novo;on;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MICROCRYSTALLINE CELLULOSE POVIDONE K90 MAGNESIUM STEARATE Color of a tablet is white to light yellow. 7;on;one;side;and;novo;on;the;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MICROCRYSTALLINE CELLULOSE POVIDONE K90 MAGNESIUM STEARATE Color of a tablet is white to light yellow. 14;on;one;side;and;novo;on;the;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 1;5;on;one;side;and;novo;on;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 4;on;one;side;and;novo;on;other;side RYBELSUS oral semaglutide SEMAGLUTIDE SEMAGLUTIDE SALCAPROZATE SODIUM MAGNESIUM STEARATE Color of a tablet is white to light yellow. 9;on;one;side;and;novo;on;other;side"
+              ],
+              "recent_major_changes": [
+                "Indications and Usage ( 1 ) \u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026.\u2026\u2026..10/2025 Dosage and Administration ( 2 )\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026..\u2026\u2026\u2026..12/2025 Warnings and Precautions Acute Pancreatitis ( 5.2 )\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026..\u202610/2025 Acute Kidney Injury Due to Volume Depletion ( 5.5 ) \u2026\u2026\u2026..10/2025 Severe Gastrointestinal Adverse Reactions ( 5.6 ) \u2026.\u2026\u2026\u2026\u2026.10/2025 Acute Gallbladder Disease ( 5.8 )\u2026\u2026\u2026\u2026\u2026.\u2026\u2026\u2026..\u2026\u2026\u2026.10/2025"
+              ],
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE RYBELSUS and OZEMPIC tablets are indicated: \u2022 as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. \u2022 to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus who are at high risk for these events. RYBELSUS and OZEMPIC tablets are glucagon-like peptide-1 (GLP-1) receptor agonists indicated: \u2022 as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 ) \u2022 to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with type 2 diabetes mellitus who are at high risk for these events. ( 1 )"
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 OZEMPIC 1.5 mg tablets NDC 0169-1715-30List 171530 OZEMPIC \u00ae 1.5 mg (semaglutide) Tablets 1.5 mg Rx only DISPENSE WITH MEDICATION GUIDE Note to Pharmacist: Individual strengths of semaglutide are not substitutable on a mg-to-mg basis New Formulation of semaglutide 30 tablets Ozempic_1_5_carton",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 OZEMPIC 4 mg tablets NDC 0169-1704-30List 170430 OZEMPIC \u00ae 4 mg (semaglutide) Tablets 4 mg Rx only DISPENSE WITH MEDICATION GUIDE Note to Pharmacist: Individual strengths of semaglutide are not substitutable on a mg-to-mg basis New Formulation of semaglutide 30 tablets Ozempic_4mg_carton",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 OZEMPIC 9 mg tablets NDC 0169-1709-30List 170930 OZEMPIC \u00ae 9 mg (semaglutide) Tablets 9 mg Rx only DISPENSE WITH MEDICATION GUIDE Note to Pharmacist: Individual strengths of semaglutide are not substitutable on a mg-to-mg basis New Formulation of semaglutide 30 tablets Ozempic_9mg_carton",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 RYBELSUS 3 mg bottle NDC 0169 -4303- 30 List 430330 RYBELSUS \u00ae 3 mg (semaglutide) Tablets 3 mg Once daily Oral use only Rx only DISPENSE WITH MEDICATION GUIDE 30 tablets Rybelsus_3mg_carton",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 RYBELSUS 7 mg bottle NDC 0169 -4307- 30 List 430730 RYBELSUS \u00ae 7 mg (semaglutide) Tablets 7 mg Once daily Oral use only Rx only DISPENSE WITH MEDICATION GUIDE 30 tablets Rybelsus_7mg_carton",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 RYBELSUS 14 mg bottle NDC 0169 -4314- 30 List 431430 RYBELSUS \u00ae 14 mg (semaglutide) Tablets 14 mg Once daily Oral use only Rx only DISPENSE WITH MEDICATION GUIDE 30 tablets Rybelsus_14mg_carton",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 RYBELSUS 3 mg blister NDC 0169 -4303- 13 List 430313 RYBELSUS \u00ae 3 mg (semaglutide) Tablets 3 mg Once daily Each tablet contains 3 mg semaglutide Oral use only Rx only Dispense the Enclosed Medication Guide to Each Patient 30 tablets 3 blister packs. Each pack contains 10 tablets. Open Here Rybelsus_3mg_blister",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 RYBELSUS 7 mg blister NDC 0169 -4307- 13 List 430713 RYBELSUS \u00ae 7 mg (semaglutide) Tablets 7 mg Once daily Each tablet contains 7 mg semaglutide Oral use only Rx only Dispense the Enclosed Medication Guide to Each Patient 30 tablets 3 blister packs. Each pack contains 10 tablets. Open Here Rybelsus_7mg_blister",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 RYBELSUS 14 mg blister NDC 0169 -4314- 13 List 431413 RYBELSUS \u00ae 14 mg (semaglutide) Tablets 14 mg Once daily Each tablet contains 14 mg semaglutide Oral use only Rx only Dispense the Enclosed Medication Guide to Each Patient 30 tablets 3 blister packs. Each pack contains 10 tablets. Open Here Rybelsus_14mg_blister",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 R2 1.5 mg bottle NDC 0169- 4815 -30List 481530 RYBELSUS \u00ae 1.5 mg (semaglutide) Tablets 1.5 mg Rx only DISPENSE WITH MEDICATION GUIDE Note to Pharmacist: Individual strengths of Rybelsus are not substitutable on a mg-to-mg basis New Formulation (Formulation R2) 30 tablets R2_1_5mg_carton",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 R2 4 mg bottle NDC 0169- 4804 -30List 480430 RYBELSUS \u00ae 4 mg (semaglutide) Tablets 4 mg Rx only DISPENSE WITH MEDICATION GUIDE Note to Pharmacist: Individual strengths of Rybelsus are not substitutable on a mg-to-mg basis New Formulation (Formulation R2) 30 tablets R2_4mg_carton",
+                "PACKAGE/LABEL PRINCIPAL DISPLAY PANEL \u2013 R2 9 mg bottle NDC 0169- 4809 -30List 480930 RYBELSUS \u00ae 9 mg (semaglutide) Tablets 9 mg Rx only DISPENSE WITH MEDICATION GUIDE Note to Pharmacist: Individual strengths of Rybelsus are not substitutable on a mg-to-mg basis New Formulation (Formulation R2) 30 tablets R2_9mg_carton"
+              ],
+              "set_id": "27f15fac-7d98-4114-a2ec-92494a91da98",
+              "id": "6834044a-22f1-4f35-b846-b3448ee84c16",
+              "effective_time": "20260130",
+              "version": "14",
+              "openfda": {}
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=insulin&size=50&from=200&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+  "exchanges": [
+    {
+      "fetched": 1796760431,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 81,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":13,"total":616,"max_score":23.3898,"hits":[{"_id":"C0618823","_score":17.185297},{"_id":"C0619003","_score":17.185297},{"_id":"C0625128","_score":17.185297},{"_id":"C0629771","_score":17.185297},{"_id":"C0632718","_score":17.185297},{"_id":"C0632775","_score":17.185297},{"_id":"C0063624","_score":17.185297},{"_id":"C0063626","_score":17.185297},{"_id":"C0063631","_score":17.185297},{"_id":"C0648107","_score":17.185297},{"_id":"C0648110","_score":17.185297},{"_id":"C0083020","_score":17.185297},{"_id":"C0634754","_score":17.185297},{"_id":"C0673450","_score":17.185297},{"_id":"C0636815","_score":17.185297},{"_id":"C0635370","_score":17.185297},{"_id":"C0633110","_score":17.185297},{"_id":"C0063638","_score":17.185297},{"_id":"C0063639","_score":17.185297},{"_id":"C0063640","_score":17.185297},{"_id":"C0063645","_score":17.185297},{"_id":"C0063654","_score":17.185297},{"_id":"C0063655","_score":17.185297},{"_id":"C0063658","_score":17.185297},{"_id":"C0063659","_score":17.185297},{"_id":"C0063660","_score":17.185297},{"_id":"C0063662","_score":17.185297},{"_id":"C0063668","_score":17.185297},{"_id":"C0063669","_score":17.185297},{"_id":"C0643685","_score":17.185297},{"_id":"C0123256","_score":17.185297},{"_id":"C0123682","_score":17.185297},{"_id":"C0209305","_score":17.185297},{"_id":"C1099171","_score":17.185297},{"_id":"C0602919","_score":17.185297},{"_id":"C0607815","_score":17.185297},{"_id":"C3180742","_score":17.185297},{"_id":"C3252671","_score":17.185297},{"_id":"C3179172","_score":17.185297},{"_id":"C0604437","_score":17.185297},{"_id":"C0356369","_score":17.185297},{"_id":"C0381451","_score":17.185297},{"_id":"C0537270","_score":17.185297},{"_id":"C0609900","_score":17.185297},{"_id":"C0610312","_score":17.185297},{"_id":"C0610317","_score":17.185297},{"_id":"135288879","_score":17.044561},{"_id":"404772201","_score":17.044561},{"_id":"CHEBI:145810","_score":17.044561},{"_id":"576O9IZ534","_score":17.044561,"drugbank":{"_license":"https://bit.ly/3Hikpvm","name":"Insulin beef","synonyms":["Insulin (beef)","Insulin bovine","Insulin purified beef"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","synonyms":["insulin (beef)","insulin beef","insulin purified beef","insulin susp isophane beef","insulin susp isophane purified beef","insulin susp protamine zinc beef","insulin susp protamine zinc purified beef","insulin zinc susp beef","insulin zinc susp extended beef","insulin zinc susp extended purified beef","insulin zinc susp prompt beef","insulin zinc susp purified beef"]},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"INSULIN BEEF","ingredient_type":"INGREDIENT SUBSTANCE","unii":"576O9IZ534"}}]}
+      }
+    }
+  ]
+}

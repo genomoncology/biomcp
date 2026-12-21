@@ -1,0 +1,17 @@
+feature: runnable-related-queries
+story: A ten-row PMA search offers five record lookups and a continuation on both surfaces, with no automatic save.
+live_check: recorded public FDA response
+replay: diagnostic/intended-use
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [search, diagnostic, --source, fda-pma, --intended-use, cell-free, --limit, '10']
+    expect: &page
+      /page/returned: 10
+      /result/items/9/header/pma_number: P200006
+      /next/*/kind: [disambiguate, disambiguate, disambiguate, disambiguate, disambiguate, page]
+  - mcp_call:
+      name: diagnostic
+      arguments:
+        action: search
+        search: {source: fda-pma, intended_use: cell-free, limit: 10}
+    expect: *page

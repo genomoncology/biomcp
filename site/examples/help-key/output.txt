@@ -1,0 +1,12 @@
+{
+  "schema": "biomcp.key/6",
+  "status": "complete",
+  "query": {},
+  "result": {
+    "docs_url": "key-set",
+    "guidance": "biomcp key set oncokb",
+    "source": "oncokb",
+    "config": "keys.oncokb_api_key",
+    "environment": "ONCOKB_TOKEN"
+  }
+}

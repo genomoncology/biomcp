@@ -1,0 +1,25 @@
+# 0115 — Capture a positive Cancer Hotspots candidate row
+
+Status: COMPLETE.
+Landed: 1524efb90a59bf9a09ed3056e0f1947486df81cc
+
+Milestone: 2
+
+## Outcome
+
+One bounded keyless capture from landed main shows the hotspots section returning BRAF's V600 residue row as a candidate, with its source transcript and residue and alternate counts, and replays it as a case. The case claims no transcript match, as 0113's review found no source that ties a variant to the hotspot transcript.
+
+- Why: 0110's Hotspots attempt used CA123643, whose ClinGen Allele Registry identity carried no gene, so the section stopped with `no_join_id` before any Hotspots request. The preflight BRAF gene and protein input gives the section the gene it needs.
+- Proof: one pm job from landed main with the preflight BRAF gene and protein input and existing retries only. A success becomes a replay case, from outside the repo if Cancer Hotspots' terms bar storage, and ticks the Cancer Hotspots roadmap box. A failure is recorded through pm progress with the box left unchecked. No refresh loops.
+
+## Capture outcome
+
+The bounded keyless capture ran on landed revision `8d590dccee1b5c036ea5d870cb2d0947f87b0df9` in job `j11349`. The job exited zero. The ordinary product command and its offline replay both exited zero, and their result objects were equal. No product source changed.
+
+The supported command was `get variant chr7:g.140453136A>T --build GRCh37 hotspots --section-limit 50 --format json`. The get grammar has no gene and protein shorthand. The existing local TLS recipe delivered an unchanged retained MyVariant response containing BRAF, the native CIViC name V600E and `NP_004324.2:p.Val600Glu`. Its original provider date was `2026-10-24 17:01:20 GMT`, and its SHA-256 was `8b7a88f653177880527c95ec7ad032d908842e9f476cea0e596bb53566b46b4d`. This identity leg was local delivery of historical bytes. It was not a fresh identity call or a transcript equivalence claim. The recipe retained separate certificate authority and leaf certificates and removed their private keys after use. The environment contained only isolated configuration and cache locations and the operating system executable path. No configured credential was read or passed.
+
+One fresh provider GET reached `https://www.cancerhotspots.org/api/hotspots/single/byGene/BRAF`. The provider returned HTTP 200 and 5,501 bytes with date `2026-10-24 22:38:59 GMT`. The body SHA-256 was `e234c470f630767bb9c086d6c71a6226c83ef8655b1485a0a25f307b92a4279a`. The command returned 12 native candidate rows. Its V600 row retained source transcript `ENST00000288602`, tumor count 897 and alternate E count 833, plus all other native alternates. The response retained `no_join_id` and partial status. These are residue candidate counts, with no exact transcript join, genomic allele join, allele frequency or clinical actionability claim. Fresh clinical review accepted this candidate-only result and its retained missing-join problem. There was no provider retry or refresh loop.
+
+Raw source bodies, actual transport recordings, output, replay output and scripts remain outside Git on Yellow at `{workspace}/data/{repo}/0115-hotspots-candidate/{repo}-0115-3c40b8q6`. All 14 files in the original manifest were independently checked against their sizes and SHA-256 values after transfer. The immutable archive SHA-256 is `cdcdc8b689049b121ec7760ac657c5b0ace9fb3ddc384811678ca0e88a5de6d7`. The original manifest SHA-256 is `f805d049523ddbf37b4fae7f984242fd13b616765d10b4f04300f5d75447b117`. The actual Hotspots recorder file is `record/hotspots/ce16a52f7273398e212b7a2936a6632ef8fd69f2a4c5e4dc750bf38ffdbe4fe8.json`.
+
+A separately hashed `external-case.yaml` beside that evidence asserts the actual V600 candidate row, page total, partial status and missing transcript join. Its SHA-256 is `7b82f2669fa0e42f3c3bcafd0564857c5aa73ee66f406d4c557f323005abcb59`. The direct offline CLI replay passed inside the capture job. The ordinary external case target passed in offline-only job `j11358`: one executed case, zero failures. The case used the retained recording and an unreachable proxy at `http://127.0.0.1:1`; no provider access was available through its configuration. Its copied replay path was relocated to the verification scratch directory. The relocated case SHA-256 was `49dec1fafb0093995dff378dc4686affec8dc92ab6f4582f2249090d2fbbd900`. Verification logs, exact relocated case, summary and separately verified manifest remain on Yellow at `{workspace}/data/{repo}/0115-hotspots-candidate/offline-verification`; that manifest SHA-256 is `a598959f246941290f0b50efaf3409297dd083dc3747254e3af66e45aa985962`. Initial offline setup job `j11356` stopped before tests because the machine Python lacked the requested tar extraction parameter. One setup retry used installed tar after verifying the immutable archive hash. No additional capture or provider request ran. The case remains outside Git because reuse terms remain unverified. Only the Cancer Hotspots source checkbox changes, with a candidate-only note and no exact allele or transcript join claim.

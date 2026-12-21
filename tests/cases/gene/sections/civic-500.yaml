@@ -1,0 +1,49 @@
+{
+  "live_check": "synthetic response case",
+  "feature": "gene-civic",
+  "story": "A synthetic CIViC 500 reply preserves the independent card",
+  "replay": "gene/civic/synthetic-500",
+  "cache_acquired": 42,
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "ERBB2",
+        "civic"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:3430",
+        "/result/items/0/answer/gene/summary/source": "refseq",
+        "/result/items/0/sections/civic/state": "unavailable",
+        "/result/items/0/sections/civic/reason": "unavailable",
+        "/sources/*/source": {
+          "includes": "civic",
+          "excludes": "gnomad"
+        },
+        "/result/items/0/status": "partial",
+        "/sources/0/source": "hgnc",
+        "/sources/0/state": "ok",
+        "/sources/2/source": "civic",
+        "/sources/2/state": "failed"
+      },
+      "max_bytes": 3200
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "ERBB2",
+        "civic"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/sections/civic/reason": "offline",
+        "/result/items/0/answer/gene/summary/source": "refseq"
+      },
+      "max_bytes": 3200,
+      "offline": true
+    }
+  ]
+}

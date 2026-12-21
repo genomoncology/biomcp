@@ -1,0 +1,5 @@
+ctgov	attribution	ok
+hgnc	open	ok
+oncokb	licensed	skipped	no-key
+clinvar	open	ok
+pubmed	open	ok

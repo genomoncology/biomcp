@@ -1,0 +1,45 @@
+---
+title: "Trial entity"
+description: "The trial entity in BioMCP 1.0: its commands, sections, sources and one example with NCT06887088."
+goal: The reader finds the commands, sections and sources for the trial entity and runs one example.
+reader: A BioMCP user or agent working with trial records
+kind: reference
+verified: 2026-11-10
+sidebar:
+  label: trial
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+import CommandTable from '../../../components/CommandTable.astro';
+
+A registered clinical trial, read by NCT identifier from ClinicalTrials.gov, or from NCI with your key. `nct04303780` reads the same record as `NCT04303780`. BioMCP searches text from the trial [registry](/concepts/glossary/#registry). It makes no eligibility judgment.
+
+## Commands
+
+<CommandTable entity="trial" />
+
+For ClinicalTrials.gov search pages, follow the returned `next` command unchanged. The [continuation](/concepts/glossary/#continuation) keeps the original filters and where the search stopped. For a local search, run the next command with the same BioMCP configuration and cache. Several servers you run with `--hosted` can share a private setting that lets another server verify the command. See [paging across several servers](/getting-started/remote-http/#clinicaltrialsgov-paging-across-several-servers).
+
+If the next command fails because the page token is invalid, start the search again with the original filters. In a terminal or an MCP client that accepts CLI arguments, use the first-page command the reply suggests. On the hosted service or with the typed trial tool, repeat your original search. See [usage errors](/troubleshooting/usage-errors/#usagearguments-expected-a-supported-command-with-checked-arguments).
+
+## Trial identifiers
+
+A trial card names its registry identity in `id`, with a `namespace` and an `id`: `{"namespace": "nct", "id": "NCT02563002"}` for ClinicalTrials.gov. Read the NCT ID at `.id.id`. The full card, `get trial NCT` with no section words, lists the registry's other identifiers in `secondary_ids`, such as the sponsor's study ID or a EudraCT number, each with its own `namespace`. A card read with section words leaves them out and sets `more_ids: true`; run `get trial` with the ID alone to read them.
+
+NCI records use NCI's own ID, so their `id` has namespace `nci`. An NCI trial keeps its NCT ID in `secondary_ids` when NCI lists one. A trial NCI lists without an NCT ID still appears in NCI searches under its NCI ID, but `get trial` takes only NCT IDs. ClinicalTrials.gov search rows still name each trial in `nct_id`.
+
+## Sections of get trial
+
+See [get trial](/reference/commands/get-trial/#sections) for supported sections, and [entities](/reference/entities/) for related commands.
+
+## Sources
+
+The [source reference](/reference/data-sources/) lists source terms and links to the commands each source supports.
+
+## Example
+
+<Example id="trial-get" />
+
+## Next
+
+[Find clinical trials by condition, gene or variant](/how-to/find-trials/) walks through these commands with more examples. All <Fact k="counts.entities" /> entities are listed in the [entities reference](/reference/entities/).

@@ -1,0 +1,119 @@
+{
+  "feature": "id-spellings",
+  "story": "An ontology ID typed in its PURL spelling, such as MONDO_0005105, Orphanet_586 or HP_0001250, names the same record as its CURIE, from the command line and from a typed MCP call. A name joined by an underscore, such as breast_cancer, holds no ontology ID and still gets the offer to search by name.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j55086). Before the fix, the sweep in pm job j54943 refused MONDO_0005105 and Orphanet_586 with a retired-option message that told the caller to search by name.",
+  "replay": "same-question/obo-ids",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO:0005105"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0005105",
+        "/result/returned_id": "MONDO:0005105"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO_0005105"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0005105",
+        "/result/returned_id": "MONDO:0005105"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "MONDO_0005105"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0005105",
+        "/result/returned_id": "MONDO:0005105"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "ORPHA:586"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/returned_id": "MONDO:0009061"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "Orphanet_586"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/returned_id": "MONDO:0009061"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0001250"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "HP:0001250",
+        "/result/term/label": "Seizure"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP_0001250"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "HP:0001250",
+        "/result/term/label": "Seizure"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "breast_cancer"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.retired",
+        "/next/0/kind": "configure",
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "disease",
+            "breast_cancer"
+          ]
+        }
+      }
+    }
+  ]
+}

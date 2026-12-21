@@ -1,0 +1,107 @@
+{
+  "live_check": "public",
+  "feature": "gene-clingen",
+  "story": "ClinGen preserves every validity record and dosage label for five Lynch syndrome genes in input order and marks detailed dosage evidence skipped when HGNC supplies no NCBI Gene ID.",
+  "replay": "gene/clingen",
+  "cache_acquired": 42,
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "MLH1",
+        "MSH2",
+        "MSH6",
+        "PMS2",
+        "EPCAM",
+        "clingen"
+      ],
+      "max_bytes": 17500,
+      "expect": {
+        "/sources/*/notices/*/message": {"includes": "ClinGen actionability is read only for a single-gene request."},
+        "/status": "complete",
+        "/result/items/*/answer/gene/symbol": [
+          "MLH1",
+          "MSH2",
+          "MSH6",
+          "PMS2",
+          "EPCAM"
+        ],
+        "/sources/*/source": {
+          "includes": "clingen",
+          "excludes": "gnomad"
+        },
+        "/result/items/0/sections/clingen/state": "data",
+        "/result/items/0/sections/clingen/data/validity/*/mondo_id": {
+          "includes": "MONDO:0005835"
+        },
+        "/result/items/0/sections/clingen/data/validity/*/classification": {
+          "includes": "Definitive"
+        },
+        "/result/items/0/sections/clingen/data/dosage_evidence_status": {"omits": ["notices"]},
+        "/result/items/0/sections/clingen/data/haploinsufficiency_evidence/score": 3,
+        "/result/items/0/sections/clingen": {
+          "max_tokens": 600
+        },
+        "/result/items/1/sections/clingen/state": "data",
+        "/result/items/1/sections/clingen/data/validity/*/mondo_id": {
+          "includes": "MONDO:0005835"
+        },
+        "/result/items/1/sections/clingen/data/validity/*/classification": {
+          "includes": "Definitive"
+        },
+        "/result/items/1/sections/clingen/data/dosage_evidence_status": {"omits": ["notices"]},
+        "/result/items/1/sections/clingen/data/haploinsufficiency_evidence/score": 3,
+        "/result/items/1/sections/clingen": {
+          "max_tokens": 600
+        },
+        "/result/items/2/sections/clingen/state": "data",
+        "/result/items/2/sections/clingen/data/validity/*/mondo_id": {
+          "includes": "MONDO:0005835"
+        },
+        "/result/items/2/sections/clingen/data/validity/*/classification": {
+          "includes": "Definitive"
+        },
+        "/result/items/2/sections/clingen/data/dosage_evidence_status": {"omits": ["notices"]},
+        "/result/items/2/sections/clingen/data/haploinsufficiency_evidence/score": 3,
+        "/result/items/2/sections/clingen": {
+          "max_tokens": 600
+        },
+        "/result/items/3/sections/clingen/state": "data",
+        "/result/items/3/sections/clingen/data/validity/*/mondo_id": {
+          "includes": "MONDO:0005835"
+        },
+        "/result/items/3/sections/clingen/data/validity/*/classification": {
+          "includes": "Definitive"
+        },
+        "/result/items/3/sections/clingen/data/dosage_evidence_status": {"omits": ["notices"]},
+        "/result/items/3/sections/clingen/data/haploinsufficiency_evidence/score": 3,
+        "/result/items/3/sections/clingen": {
+          "max_tokens": 600
+        },
+        "/result/items/4/sections/clingen/state": "data",
+        "/result/items/4/sections/clingen/data/validity/*/mondo_id": {
+          "includes": "MONDO:0005835"
+        },
+        "/result/items/4/sections/clingen/data/validity/*/classification": {
+          "includes": "Definitive"
+        },
+        "/result/items/4/sections/clingen": {
+          "max_tokens": 600
+        }
+      }
+    },
+    {
+      "run": ["get", "gene", "LINC03142", "ASAR9-1", "clingen"],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/gene/symbol": "LINC03142",
+        "/result/items/0/answer/gene": {"omits": ["entrez_id"]},
+        "/result/items/0/sections/clingen/data/validity_status/state": "ok",
+        "/result/items/0/sections/clingen/data/dosage_status/state": "ok",
+        "/result/items/0/sections/clingen/data/dosage_evidence_status/state": "skipped",
+        "/result/items/0/sections/clingen/data/dosage_evidence_status/reason": "no-join-id"
+      }
+    }
+  ]
+}

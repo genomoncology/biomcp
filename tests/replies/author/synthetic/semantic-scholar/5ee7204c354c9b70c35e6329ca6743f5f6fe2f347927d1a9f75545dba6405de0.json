@@ -1,0 +1,35 @@
+{
+  "method": "GET",
+  "source": "semantic-scholar",
+  "url": "https://api.semanticscholar.org/graph/v1/author/search?query=Louis%20Williams&fields=authorId%2Cname%2Caffiliations%2CpaperCount%2CcitationCount%2ChIndex%2Curl&offset=0&limit=5",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "offset": 0,
+          "next": 5,
+          "total": 6,
+          "data": [
+            {
+              "authorId": "901",
+              "name": "Louis Williams",
+              "affiliations": [],
+              "paperCount": 3
+            },
+            {
+              "authorId": "902",
+              "name": "Louis Williams",
+              "affiliations": null,
+              "citationCount": 5
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

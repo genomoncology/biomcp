@@ -1,0 +1,69 @@
+{
+  "method": "GET",
+  "source": "chembl",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL900002.json",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "molecule_chembl_id": "CHEMBL900002",
+          "pref_name": "OFFICIAL THERAPY",
+          "molecule_type": "Small molecule",
+          "molecule_synonyms": [
+            {
+              "molecule_synonym": "Abaxo",
+              "syn_type": "TRADE_NAME",
+              "synonyms": "ABAXO"
+            },
+            {
+              "molecule_synonym": "Becol",
+              "syn_type": "TRADE_NAME",
+              "synonyms": "BECOL"
+            },
+            {
+              "molecule_synonym": "Cidra",
+              "syn_type": "TRADE_NAME",
+              "synonyms": "CIDRA"
+            },
+            {
+              "molecule_synonym": "Official therapy",
+              "syn_type": "FDA",
+              "synonyms": "OFFICIAL THERAPY"
+            },
+            {
+              "molecule_synonym": "Official therapy",
+              "syn_type": "MERCK_INDEX",
+              "synonyms": "OFFICIAL THERAPY"
+            },
+            {
+              "molecule_synonym": "Worldname",
+              "syn_type": "ATC",
+              "synonyms": "WORLDNAME"
+            },
+            {
+              "molecule_synonym": "Worldname",
+              "syn_type": "BNF",
+              "synonyms": "WORLDNAME"
+            },
+            {
+              "molecule_synonym": "Worldname",
+              "syn_type": "INN",
+              "synonyms": "WORLDNAME"
+            },
+            {
+              "molecule_synonym": "Mundonombre",
+              "syn_type": "INN_SPANISH",
+              "synonyms": "MUNDONOMBRE"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+ "projection": "openFDA label name pages keep native identity, harmonized fields, product data and the indications section only (effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage); every other reply, meta and request identity are the original live reply's.",
+ "job": "j57890",
+ "originals": [
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=537e1a0d-820d-c3f7-e063-6294a90a56ea",
+   "sha256": "b19f42515bcd501302edfc36eac96f20a77d88d92b6a51e5437b26ab601c7f37",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22537e1a0d-820d-c3f7-e063-6294a90a56ea%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "19462fc263261089f1b55b9fe7b4814aba476a200b8de7ad78dafa4fae4a02c0",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Sudafed%22%20OR%20openfda.generic_name%3A%22Sudafed%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "8457023016f6115c0de3fbd75fbf2f387875efa53bf8e4bd5f4331cefc7d116e",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22Sudafed%22%20OR%20openfda.generic_name%3A%22Sudafed%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+   "sha256": "c51b27347d285b04ecc07991c90c2c729e3f740ff763af7d8e54e9912a32e900",
+   "status": 404,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA075153%22%20OR%20%22ANDA076518%22%20OR%20%22ANDA203200%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404,
+   "retrieved": "2026-12-08",
+   "job": "j58425"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%221d089074-3969-ce6e-e063-6294a90aa70c%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "656f6158fb50b9d8029e952555ff7f9fb0aff40f29b9193b5ef92a1e5f324a00",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  }
+ ]
+}

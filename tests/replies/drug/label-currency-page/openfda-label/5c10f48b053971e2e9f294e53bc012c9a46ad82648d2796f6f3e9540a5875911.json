@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22PRALSETINIB%22%20OR%20openfda.generic_name.exact%3A%22PRALSETINIB%22%20OR%20openfda.brand_name.exact%3A%22Pralsetinib%22%20OR%20openfda.generic_name.exact%3A%22Pralsetinib%22%20OR%20openfda.brand_name.exact%3A%22pralsetinib%22%20OR%20openfda.generic_name.exact%3A%22pralsetinib%22%20OR%20openfda.brand_name.exact%3A%22BLU667%22%20OR%20openfda.generic_name.exact%3A%22BLU667%22%20OR%20openfda.brand_name.exact%3A%22Blu667%22%20OR%20openfda.generic_name.exact%3A%22Blu667%22%20OR%20openfda.brand_name.exact%3A%22blu667%22%20OR%20openfda.generic_name.exact%3A%22blu667%22%20OR%20openfda.brand_name.exact%3A%22BLU-667%22%20OR%20openfda.generic_name.exact%3A%22BLU-667%22%20OR%20openfda.brand_name.exact%3A%22Blu-667%22%20OR%20openfda.generic_name.exact%3A%22Blu-667%22%20OR%20openfda.brand_name.exact%3A%22blu-667%22%20OR%20openfda.generic_name.exact%3A%22blu-667%22%20OR%20openfda.brand_name.exact%3A%22GAVRETO%22%20OR%20openfda.generic_name.exact%3A%22GAVRETO%22%20OR%20openfda.brand_name.exact%3A%22Gavreto%22%20OR%20openfda.generic_name.exact%3A%22Gavreto%22%20OR%20openfda.brand_name.exact%3A%22gavreto%22%20OR%20openfda.generic_name.exact%3A%22gavreto%22%20OR%20openfda.brand_name.exact%3A%22RG-6396%22%20OR%20openfda.generic_name.exact%3A%22RG-6396%22%20OR%20openfda.brand_name.exact%3A%22Rg-6396%22%20OR%20openfda.generic_name.exact%3A%22Rg-6396%22%20OR%20openfda.brand_name.exact%3A%22rg-6396%22%20OR%20openfda.generic_name.exact%3A%22rg-6396%22%20OR%20openfda.brand_name.exact%3A%22X581238%22%20OR%20openfda.generic_name.exact%3A%22X581238%22%20OR%20openfda.brand_name.exact%3A%22x581238%22%20OR%20openfda.generic_name.exact%3A%22x581238%22%20OR%20openfda.brand_name.exact%3A%22X-581238%22%20OR%20openfda.generic_name.exact%3A%22X-581238%22%20OR%20openfda.brand_name.exact%3A%22x-581238%22%20OR%20openfda.generic_name.exact%3A%22x-581238%22%20OR%20openfda.brand_name.exact%3A%22BLU123244%22%20OR%20openfda.generic_name.exact%3A%22BLU123244%22%20OR%20openfda.brand_name.exact%3A%22Blu123244%22%20OR%20openfda.generic_name.exact%3A%22Blu123244%22%20OR%20openfda.brand_name.exact%3A%22blu123244%22%20OR%20openfda.generic_name.exact%3A%22blu123244%22%20OR%20openfda.brand_name.exact%3A%22BLU-123244%22%20OR%20openfda.generic_name.exact%3A%22BLU-123244%22%20OR%20openfda.brand_name.exact%3A%22Blu-123244%22%20OR%20openfda.generic_name.exact%3A%22Blu-123244%22%20OR%20openfda.brand_name.exact%3A%22blu-123244%22%20OR%20openfda.generic_name.exact%3A%22blu-123244%22%20OR%20openfda.brand_name.exact%3A%22CIS-PRALSETINIB%22%20OR%20openfda.generic_name.exact%3A%22CIS-PRALSETINIB%22%20OR%20openfda.brand_name.exact%3A%22Cis-pralsetinib%22%20OR%20openfda.generic_name.exact%3A%22Cis-pralsetinib%22%20OR%20openfda.brand_name.exact%3A%22cis-pralsetinib%22%20OR%20openfda.generic_name.exact%3A%22cis-pralsetinib%22%20OR%20openfda.brand_name.exact%3A%22CT-BLU667BLU-667BLU667%22%20OR%20openfda.generic_name.exact%3A%22CT-BLU667BLU-667BLU667%22%20OR%20openfda.brand_name.exact%3A%22Ct-blu667blu-667blu667%22%20OR%20openfda.generic_name.exact%3A%22Ct-blu667blu-667blu667%22%20OR%20openfda.brand_name.exact%3A%22ct-blu667blu-667blu667%22%20OR%20openfda.generic_name.exact%3A%22ct-blu667blu-667blu667%22&limit=10&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796747025,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 372,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No matches found!"
+  }
+}
+      }
+    }
+  ]
+}

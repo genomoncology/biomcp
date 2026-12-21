@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "hgnc",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "myvariant",
+      "state": "ok",
+      "reason": null
+    }
+  ]
+}
+{
+  "id": "chr7:g.140753335_140753336delinsTT",
+  "ids": [
+    "rs121913377"
+  ]
+}
+{
+  "id": "chr7:g.140753336A>T",
+  "ids": [
+    "rs113488022",
+    "clinvar:13961"
+  ]
+}

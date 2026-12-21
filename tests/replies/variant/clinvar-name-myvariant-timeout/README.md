@@ -1,0 +1,1 @@
+The HGNC and ClinVar name replies come from the same-question/variant-clinvar-names replay, with HGNC's delay set to 0 to stand for a copy already stored. The ClinVar record for clinvar:43590 was recorded live. The MyVariant response and its delay are synthetic.

@@ -1,0 +1,125 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2221f1bf77-4338-4b75-b513-80a0d98a722a%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796742710,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 140,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "Lamisil AT terbinafine hydrochloride TERBINAFINE HYDROCHLORIDE TERBINAFINE WATER ALCOHOL PROPYLENE GLYCOL POLYOXYL 20 CETOSTEARYL ETHER"
+              ],
+              "active_ingredient": [
+                "Active Ingredient Terbinafine hydrochloride 1% Purpose Antifungal"
+              ],
+              "purpose": [
+                "Purpose Antifungal"
+              ],
+              "indications_and_usage": [
+                "Uses \u2022 cures most athlete\u2019s foot (tinea pedis) between the toes. Effectiveness on the bottom or sides of foot is unknown. \u2022 cures most jock itch (tinea cruris) and ringworm (tinea corporis) \u2022 relieves itching, burning, cracking and scaling which accompany these conditions"
+              ],
+              "warnings": [
+                "Warnings For external use only Do not use \u2022 on nails or scalp \u2022 in or near the mouth or eyes \u2022 for vaginal yeast infections When using this product \u2022 do not get into eyes. If eye contact occurs, rinse thoroughly with water. \u2022 do not puncture or incinerate; contents under pressure. Do not expose to heat or store at temperatures above 120\u00b0F (49\u00b0C). Stop use and ask a doctor if too much irritation occurs or gets worse Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+              ],
+              "do_not_use": [
+                "Do not use \u2022 on nails or scalp \u2022 in or near the mouth or eyes \u2022 for vaginal yeast infections"
+              ],
+              "when_using": [
+                "When using this product \u2022 do not get into eyes. If eye contact occurs, rinse thoroughly with water. \u2022 do not puncture or incinerate; contents under pressure. Do not expose to heat or store at temperatures above 120\u00b0F (49\u00b0C)."
+              ],
+              "stop_use": [
+                "Stop use and ask a doctor if too much irritation occurs or gets worse"
+              ],
+              "keep_out_of_reach_of_children": [
+                "Keep out of reach of children. If swallowed, get medical help or contact a Poison Control Center right away."
+              ],
+              "dosage_and_administration": [
+                "Directions \u2022 adults and children 12 years and over: \u2022 wash the affected area with soap and water and dry completely before applying \u2022 to open remove clear cap \u2022 hold can 4\" to 6\" from skin. Press and hold to spray a thin layer over affected area \u2022 release to stop spray \u2022 wipe excess from spray opening after each use \u2022 return cap to can \u2022 for athlete\u2019s foot between the toes spray twice a day (morning and night) for 1 week or as directed by a doctor. Wear well-fitting, ventilated shoes. Change shoes and socks at least once daily. \u2022 for jock itch and ringworm spray affected area once a day (morning or night) for 1 week or as directed by a doctor \u2022 wash hands after each use \u2022 children under 12 years: ask a doctor"
+              ],
+              "other_safety_information": [
+                "Other Information \u2022 store at 20\u00b0 to 25\u00b0C (68\u00b0 to 77\u00b0F)"
+              ],
+              "inactive_ingredient": [
+                "Inactive Ingredients ethanol, polyoxyl 20 cetostearyl ether, propylene glycol, purified water"
+              ],
+              "questions": [
+                "Questions or comments? call 1-888-544-1880"
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE LABEL.PRINCIPAL DISPLAY LAMISIL AT SPRAY TERBINAFINE HYDROCHLORIDE SOLUTION 1% - ANTIFUNGAL FOR ATHLETE\u2019S FOOT RELIEVES ITCHING, BURNING, CRACKING AND SCALING THE ONLY 1 WEEK (TWICE A DAY) ATHLETE\u2019S FOOT SPRAY \u25ba CLINICALLY PROVEN TO CURE MOST ATHLETE\u2019S FOOT BETWEEN THE TOES \u25ba FULL PRESCRIPTION STRENGTH NET WT 4.20Z (120g) 1-888-544-1880 Distributed By: Karo Healthcare Inc. Morristown, NJ 07960 USA Trademarks owned or Licensed by Karo Healthcare \u00a92024 Karo Healthcare or licensor 2004103_1 Can-Label"
+              ],
+              "set_id": "21f1bf77-4338-4b75-b513-80a0d98a722a",
+              "id": "21f1bf77-4338-4b75-b513-80a0d98a722a",
+              "effective_time": "20251212",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "NDA021124"
+                ],
+                "brand_name": [
+                  "Lamisil AT"
+                ],
+                "generic_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Karo Healthcare Inc."
+                ],
+                "product_ndc": [
+                  "84485-3605"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "TERBINAFINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "992535",
+                  "992536"
+                ],
+                "spl_id": [
+                  "21f1bf77-4338-4b75-b513-80a0d98a722a"
+                ],
+                "spl_set_id": [
+                  "21f1bf77-4338-4b75-b513-80a0d98a722a"
+                ],
+                "package_ndc": [
+                  "84485-3605-4"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "012C11ZU6G"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

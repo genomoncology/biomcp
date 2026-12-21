@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=BRCA1%5Bgene%5D%20AND%20%22E23fs%22%5BVRNM%5D&retmode=json&retmax=50&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796780719,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 206,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"8","retmax":"8","retstart":"0","idlist":["1755509","920945","548217","266568","55660","55651","37691","17662"],"translationset":[],"translationstack":[{"term":"BRCA1[gene]","field":"gene","count":"16172","explode":"N"},{"term":"\"E23fs\"[VRNM]","field":"VRNM","count":"28","explode":"N"},"AND"],"querytranslation":"BRCA1[gene] AND \"E23fs\"[VRNM]"}}
+      }
+    }
+  ]
+}

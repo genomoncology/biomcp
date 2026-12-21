@@ -1,0 +1,248 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=%28%28patient.drug.openfda.generic_name%3A%22Suboxone%22%20OR%20patient.drug.openfda.brand_name%3A%22Suboxone%22%20OR%20patient.drug.medicinalproduct%3A%22Suboxone%22%29%20OR%20%28patient.drug.openfda.generic_name%3A%22buprenorphine%20hydrochloride%2C%20naloxone%20hydrochloride%22%20OR%20patient.drug.openfda.brand_name%3A%22buprenorphine%20hydrochloride%2C%20naloxone%20hydrochloride%22%20OR%20patient.drug.medicinalproduct%3A%22buprenorphine%20hydrochloride%2C%20naloxone%20hydrochloride%22%29%29&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797684871,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 387,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 27012
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "27325774",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20261008",
+      "reporttype": "1",
+      "serious": "2",
+      "seriousnessdeath": "2",
+      "seriousnesslifethreatening": "2",
+      "seriousnesshospitalization": "2",
+      "seriousnessdisabling": "2",
+      "seriousnesscongenitalanomali": "2",
+      "seriousnessother": "2",
+      "receivedateformat": "102",
+      "receivedate": "20260930",
+      "receiptdateformat": "102",
+      "receiptdate": "20260930",
+      "fulfillexpeditecriteria": "2",
+      "companynumb": "US-SUNPHARMA-2026R1-560637",
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "6",
+        "senderorganization": "RANBAXY"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "32",
+        "patientonsetageunit": "801",
+        "patientsex": "2",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Vulvovaginal pruritus",
+            "reactionoutcome": "1"
+          },
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Vaginal mucosal blistering",
+            "reactionoutcome": "1"
+          },
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Skin burning sensation",
+            "reactionoutcome": "1"
+          },
+          {
+            "reactionmeddraversionpt": "29.0",
+            "reactionmeddrapt": "Paraesthesia",
+            "reactionoutcome": "1"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "BUPRENORPHINE\\NALOXONE",
+            "drugbatchnumb": "62756-0970-83",
+            "drugauthorizationnumb": "201633",
+            "drugstructuredosagenumb": "2",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugdosagetext": "2 MILLIGRAM",
+            "drugindication": "Drug dependence",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20260404",
+            "drugenddateformat": "102",
+            "drugenddate": "20260406",
+            "drugtreatmentduration": "3",
+            "drugtreatmentdurationunit": "804",
+            "actiondrug": "1",
+            "drugrecurreadministration": "3",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "BUPRENORPHINE\\NALOXONE"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "SUBOXONE",
+            "drugstructuredosagenumb": "8",
+            "drugstructuredosageunit": "003",
+            "drugseparatedosagenumb": "1",
+            "drugdosagetext": "8 MILLIGRAM",
+            "drugindication": "Drug dependence",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "BUPRENORPHINE HYDROCHLORIDE\\NALOXONE HYDROCHLORIDE"
+            },
+            "openfda": {
+              "application_number": [
+                "NDA022410"
+              ],
+              "brand_name": [
+                "SUBOXONE"
+              ],
+              "generic_name": [
+                "BUPRENORPHINE HYDROCHLORIDE, NALOXONE HYDROCHLORIDE"
+              ],
+              "manufacturer_name": [
+                "INDIVIOR INC."
+              ],
+              "product_ndc": [
+                "12496-1202",
+                "12496-1204",
+                "12496-1208",
+                "12496-1212"
+              ],
+              "product_type": [
+                "HUMAN PRESCRIPTION DRUG"
+              ],
+              "route": [
+                "BUCCAL",
+                "SUBLINGUAL"
+              ],
+              "substance_name": [
+                "BUPRENORPHINE HYDROCHLORIDE",
+                "NALOXONE HYDROCHLORIDE"
+              ],
+              "rxcui": [
+                "1010600",
+                "1010603",
+                "1010604",
+                "1010606",
+                "1307056",
+                "1307058",
+                "1307061",
+                "1307063"
+              ],
+              "spl_id": [
+                "ad5a289a-6285-4b2d-b7ad-e4812169dd58"
+              ],
+              "spl_set_id": [
+                "8a5edcf9-828c-4f97-b671-268ab13a8ecd"
+              ],
+              "package_ndc": [
+                "12496-1202-1",
+                "12496-1202-3",
+                "12496-1204-1",
+                "12496-1204-3",
+                "12496-1208-1",
+                "12496-1208-3",
+                "12496-1212-1",
+                "12496-1212-3"
+              ],
+              "unii": [
+                "56W8MW3EN1",
+                "F850569PQR"
+              ]
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "NALOXONE",
+            "drugseparatedosagenumb": "1",
+            "drugdosagetext": "UNK",
+            "drugadministrationroute": "065",
+            "drugindication": "Drug dependence",
+            "actiondrug": "5",
+            "drugadditional": "3",
+            "activesubstance": {
+              "activesubstancename": "NALOXONE"
+            },
+            "openfda": {
+              "application_number": [
+                "ANDA217992"
+              ],
+              "brand_name": [
+                "NALOXONE HYDROCHLORIDE"
+              ],
+              "generic_name": [
+                "NALOXONE"
+              ],
+              "manufacturer_name": [
+                "Amneal Pharmaceuticals NY LLC"
+              ],
+              "product_ndc": [
+                "60219-2104"
+              ],
+              "product_type": [
+                "HUMAN OTC DRUG"
+              ],
+              "route": [
+                "NASAL"
+              ],
+              "substance_name": [
+                "NALOXONE HYDROCHLORIDE"
+              ],
+              "rxcui": [
+                "1725059"
+              ],
+              "spl_id": [
+                "a79738c5-1989-43c7-856b-f284c654c9c0"
+              ],
+              "spl_set_id": [
+                "8779a073-dc6e-410a-9959-fd370f0079f9"
+              ],
+              "package_ndc": [
+                "60219-2104-1",
+                "60219-2104-7"
+              ],
+              "unii": [
+                "F850569PQR"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

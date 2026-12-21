@@ -1,0 +1,65 @@
+{
+  "verified": "tests/replies/drug/label-continues/provenance.json records the live openFDA reply of 2026-11-13 (job j39048) and its body hash.",
+  "live_check": "public",
+  "feature": "drug-label",
+  "story": "Keytruda's Indications and Usage, 23,683 bytes in four fragments, stays under 18 KiB per reply at the default 16 KiB label budget: the first reply returns two fragments with a page step, and following that page returns the remaining two.",
+  "replay": "drug/label-continues",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "9333c79b-d487-4538-a9f0-71b91a02b287",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "9333c79b-d487-4538-a9f0-71b91a02b287",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/heading": "indications_and_usage",
+        "/result/label/data/offset": 0,
+        "/result/label/data/total": 4,
+        "/result/label/data/remaining": 2,
+        "/page/returned": 2,
+        "/next/0/kind": "page",
+        "/next/0/args": {
+          "includes": "2"
+        }
+      },
+      "max_bytes": 18432
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/heading": "indications_and_usage",
+        "/result/label/data/offset": 2,
+        "/result/label/data/total": 4,
+        "/page/returned": 2,
+        "/result/label/data": {
+          "omits": [
+            "remaining"
+          ]
+        },
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      },
+      "max_bytes": 18432
+    }
+  ]
+}

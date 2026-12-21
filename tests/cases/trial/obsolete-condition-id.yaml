@@ -1,0 +1,19 @@
+feature: trial-search
+story: A retired MONDO ID returns its stated replacement before searching the registry. The offered count uses the replacement ID.
+live_check: public
+verified: BioMCP recorded the public MONDO annotations from MyDisease and the replacement search count from ClinicalTrials.gov in job j50926.
+replay: trial/obsolete-condition-id
+steps:
+  - run: [search, trial, --condition-id, "MONDO:0020668", --count-only]
+    expect:
+      /status: partial
+      /result/condition_resolution/input: "MONDO:0020668"
+      /sources: {count: 1}
+      /sources/0/source: mydisease
+      /sources/0/notices/0/message: MONDO marks MONDO:0020668 obsolete and names MONDO:0010047 as its replacement. The trial registry was not searched.
+      /next/0/args: [search, trial, --condition-id, "MONDO:0010047", --count-only]
+  - follow: disambiguate
+    expect:
+      /status: complete
+      /result/condition_resolution/input: "MONDO:0010047"
+      /page/total: 2

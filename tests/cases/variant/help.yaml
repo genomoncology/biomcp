@@ -1,0 +1,87 @@
+{
+  "feature": "variant-help",
+  "live_check": "local-only generated command help",
+  "story": "Variant help names accepted identifiers, explicit search selectors and bounded source drill-downs without clinical interpretation.",
+  "steps": [
+    {
+      "run": [
+        "help",
+        "get",
+        "variant"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/description": "Get genetic variants. Sources: alphagenome, car, civic, clinvar, dbsnp, erepo, gnomad, gwas, hotspots, mutalyzer, myvariant, oncokb, variantvalidator.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset page the named section, else the candidates; --candidate-limit and --candidate-offset page the candidates when a section is named.\n--fields a,b keeps only those columns of a named section's rows; a.b names a value inside one."
+      },
+      "max_bytes": 7835
+    },
+    {
+      "run": [
+        "help",
+        "search",
+        "variant"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        }
+      },
+      "max_bytes": 4070
+    },
+    {
+      "run": [
+        "help",
+        "variant",
+        "assertions"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        }
+      },
+      "max_bytes": 2583
+    },
+    {
+      "run": [
+        "help",
+        "variant",
+        "population"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        }
+      },
+      "max_bytes": 1980
+    },
+    {
+      "run": [
+        "help",
+        "variant",
+        "normalize"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        }
+      },
+      "max_bytes": 2043
+    },
+    {
+      "run": [
+        "help",
+        "variant",
+        "recurrence"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        }
+      },
+      "max_bytes": 2804
+    }
+  ],
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

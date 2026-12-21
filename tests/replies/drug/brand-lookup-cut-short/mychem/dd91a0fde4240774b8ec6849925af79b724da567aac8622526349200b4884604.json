@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/KTGRHKOEFSJQNS-BDQAORGHSA-N?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796809520,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 104,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"KTGRHKOEFSJQNS-BDQAORGHSA-N","_version":1,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL1200322","molecule_hierarchy":{"active_chembl_id":"CHEMBL1508","molecule_chembl_id":"CHEMBL1200322","parent_chembl_id":"CHEMBL1508"},"molecule_synonyms":[{"molecule_synonym":"Citalopram oxalate, (s)-","syn_type":"OTHER","synonyms":"CITALOPRAM OXALATE, (S)-"},{"molecule_synonym":"Escitalopram (as oxalate)","syn_type":"OTHER","synonyms":"ESCITALOPRAM (AS OXALATE)"},{"molecule_synonym":"Escitalopram oxalate","syn_type":"FDA","synonyms":"ESCITALOPRAM OXALATE"},{"molecule_synonym":"Escitalopram oxalate","syn_type":"JAN","synonyms":"ESCITALOPRAM OXALATE"},{"molecule_synonym":"Escitalopram oxalate","syn_type":"MERCK_INDEX","synonyms":"ESCITALOPRAM OXALATE"},{"molecule_synonym":"Escitalopram oxalate","syn_type":"OTHER","synonyms":"ESCITALOPRAM OXALATE"},{"molecule_synonym":"Escitalopram oxalate","syn_type":"TRADE_NAME","synonyms":"ESCITALOPRAM OXALATE"},{"molecule_synonym":"Escitalopram oxalate","syn_type":"USAN","synonyms":"ESCITALOPRAM OXALATE"},{"molecule_synonym":"Escitalopram oxalate","syn_type":"USP","synonyms":"ESCITALOPRAM OXALATE"},{"molecule_synonym":"Lexapro","syn_type":"TRADE_NAME","synonyms":"LEXAPRO"},{"molecule_synonym":"LU 26-054-0","syn_type":"RESEARCH_CODE","synonyms":"LU 26-054-0"},{"molecule_synonym":"LU-26-054-0","syn_type":"RESEARCH_CODE","synonyms":"LU-26-054-0"},{"molecule_synonym":"LU-26-054-O","syn_type":"RESEARCH_CODE","synonyms":"LU-26-054-O"},{"molecule_synonym":"NSC-758934","syn_type":"RESEARCH_CODE","synonyms":"NSC-758934"}],"molecule_type":"Small molecule","pref_name":"ESCITALOPRAM OXALATE"},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"ESCITALOPRAM OXALATE","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C47518","rxcui":"353108","unii":"5U85DBW7LO"}}
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele?hgvs=NP_000029.2%3Ap.Ile1307Lys&fields=none%2B%40id%2Btype%2BaminoAcidAlleles.matchingRegisteredTranscripts.%40id",
+  "exchanges": [
+    {
+      "fetched": 1796159038,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 243,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "@id": "http://reg.genome.network/allele/PA114555",
+          "aminoAcidAlleles": [
+            {
+              "matchingRegisteredTranscripts": [
+                {
+                  "@id": "http://reg.genome.network/allele/CA008761"
+                }
+              ]
+            }
+          ],
+          "type": "amino-acid"
+        }
+      }
+    }
+  ]
+}

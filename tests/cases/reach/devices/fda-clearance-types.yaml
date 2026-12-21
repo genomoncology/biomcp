@@ -1,0 +1,55 @@
+{
+  "live_check": "openFDA 510(k) native API replies captured 2026-11-12; original bytes retained in sidecars",
+  "feature": "diagnostic-510k",
+  "story": "A De Novo DEN number that openFDA's 510(k) data holds reads back like a K number and says it is a De Novo grant, leaving out openFDA's Unknown description, which the DENG code already stands for; K numbers keep openFDA's description, with no reading added.",
+  "replay": "diagnostic/510k-de-novo",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "DEN170058",
+        "--source",
+        "fda-510k"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/k_number": "DEN170058",
+        "/result/decision_code": "DENG",
+        "/result/applicant": "Memorial Sloan-Kettering Cancer Center",
+        "/sources/0/source": "fda-510k",
+        "/sources/0/notices/*/message": {"includes": "Use get diagnostic <DEN number> --source fda-510k for De Novo records present in the 510(k) dataset. BioMCP has no route to the separate De Novo database."},
+        "/result/decision_reading": "de-novo-granted",
+        "/result": {
+          "omits": [
+            "decision_description"
+          ]
+        }
+      },
+      "max_bytes": 4000
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "K233537",
+        "--source",
+        "fda-510k"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/k_number": "K233537",
+        "/result/decision_code": "SESE",
+        "/result/decision_description": "Substantially Equivalent",
+        "/result/applicant": "Abbott Diabetes Care, Inc.",
+        "/sources/0/source": "fda-510k",
+        "/result": {
+          "omits": [
+            "decision_reading"
+          ]
+        }
+      },
+      "max_bytes": 4000
+    }
+  ]
+}

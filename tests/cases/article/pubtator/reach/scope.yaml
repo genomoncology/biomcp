@@ -1,0 +1,33 @@
+feature: article-named-search
+story: PubTator reports its gene selector and annotation index scope.
+live_check: public
+replay: article/pubtator/scope
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [search, article, --source, pubtator, --gene, NOTAGENEXYZ]
+    exit: 1
+    expect: &missing_gene
+      /status: absent
+      /sources/1/source: pubtator
+      /sources/1/state: skipped
+      /sources/1/reason: out-of-scope
+      /sources/1/notices/0/message: PubTator gene searches require a gene with a checked NCBI Gene ID.
+  - mcp_call:
+      name: article
+      arguments:
+        action: search
+        search: {source: pubtator, gene: NOTAGENEXYZ}
+    expect: *missing_gene
+  - run: [get, article, '43102389', --section, annotations]
+    expect: &missing_annotations
+      /result/items/0/sections/annotations/reason: out-of-scope
+      /sources/1/source: pubtator
+      /sources/1/state: skipped
+      /sources/1/reason: out-of-scope
+      /sources/1/notices/0/message: PubTator exports annotations for articles in its index. Its export did not include a document for the requested PMID.
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        get: {id: '43102389', section: annotations}
+    expect: *missing_annotations

@@ -1,0 +1,36 @@
+{
+  "feature": "drug-mychem",
+  "story": "get drug noradrenaline and get drug norepinephrine open the same MyChem record, L-norepinephrine. MyChem also holds a racemic record whose own name is noradrenaline; it is the same molecule in another stereo form, not a salt or ester, so it gives way to the record MyChem scores higher and stays a next read.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-07 with scripts/same_question_sweep.py --record (pm job j57672 on the fix). On the 1409 branch before the fix (d40e8b8c4), j57672's comparison and j57615 opened the racemic record SFLSHLFXELFNJZ-UHFFFAOYSA-N for noradrenaline; main opens L-norepinephrine.",
+  "replay": "same-question/drug-stereo-name",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "noradrenaline"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "SFLSHLFXELFNJZ-QMMMGPOBSA-N",
+        "/result/header/name": "Norepinephrine",
+        "/result/header/name_resolution/total": 3
+      },
+      "max_bytes": 2800
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "norepinephrine"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "SFLSHLFXELFNJZ-QMMMGPOBSA-N",
+        "/result/header/name": "Norepinephrine"
+      },
+      "max_bytes": 2800
+    }
+  ]
+}

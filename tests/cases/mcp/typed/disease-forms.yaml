@@ -1,0 +1,213 @@
+{
+  "live_check": "offline parser checks after one retained trial replay initializes the isolated case cache; no source requests",
+  "feature": "mcp-parity",
+  "story": "The search and get examples in the disease tool's description and the argument names agents guess for them reach the same commands and queries. No retained reply covers the search or get example, so this offline check is its only proof.",
+  "replay": "trial/condition",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "trial",
+        "--condition",
+        "melanoma"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "melanoma"
+          }
+        }
+      },
+      "expect": {
+        "/query/text": "melanoma",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    },
+    {
+      "unadvertised_arguments": ["text"],
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "text": "melanoma"
+          }
+        }
+      },
+      "expect": {
+        "/query/text": "melanoma",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    },
+    {
+      "unadvertised_arguments": ["keyword"],
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "keyword": "melanoma"
+          }
+        }
+      },
+      "expect": {
+        "/query/text": "melanoma",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    },
+    {
+      "unadvertised_arguments": ["keywords"],
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "keywords": [
+              "melanoma"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/query/text": "melanoma",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    },
+    {
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "MONDO:0005105"
+          }
+        }
+      },
+      "expect": {
+        "/query/id": "MONDO:0005105",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    },
+    {
+      "unadvertised_arguments": ["input"],
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "input": [
+              "MONDO:0005105"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/query/id": "MONDO:0005105",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    },
+    {
+      "unadvertised_arguments": ["input"],
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "input": "MONDO:0005105"
+          }
+        }
+      },
+      "expect": {
+        "/query/id": "MONDO:0005105",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    },
+    {
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": [
+              "MONDO:0005105"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/query/id": "MONDO:0005105",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    },
+    {
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "MONDO:0005105",
+            "section": "synonyms"
+          }
+        }
+      },
+      "expect": {
+        "/query/id": "MONDO:0005105",
+        "/query/section": "synonyms",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    },
+    {
+      "unadvertised_arguments": ["input", "sections"],
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "input": [
+              "MONDO:0005105"
+            ],
+            "sections": [
+              "synonyms"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/query/id": "MONDO:0005105",
+        "/query/section": "synonyms",
+        "/status": "failed"
+      },
+      "offline": true,
+      "is_error": true
+    }
+  ]
+}

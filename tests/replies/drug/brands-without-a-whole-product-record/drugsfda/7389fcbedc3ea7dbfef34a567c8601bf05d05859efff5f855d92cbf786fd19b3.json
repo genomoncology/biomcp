@@ -1,0 +1,183 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22Prepopik%22%20OR%20products.active_ingredients.name%3A%22Prepopik%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1796865405,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 554,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-08",
+    "results": {
+      "skip": 0,
+      "limit": 50,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20120716",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "application_docs": [
+            {
+              "id": "10068",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/202535Orig1s000ltr.pdf",
+              "date": "20120717",
+              "type": "Letter"
+            },
+            {
+              "id": "19358",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/202535lbl.pdf",
+              "date": "20120718",
+              "type": "Label"
+            },
+            {
+              "id": "22891",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/202535_prepopik_toc.html",
+              "date": "20120803",
+              "type": "Review"
+            },
+            {
+              "id": "24419",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/202535Orig1s000SumR.pdf",
+              "date": "20120803",
+              "type": "Summary Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "20230829",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "75321",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/202535Orig1s006ltr.pdf",
+              "date": "20230830",
+              "type": "Letter"
+            },
+            {
+              "id": "75324",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/202535s006lbl.pdf",
+              "date": "20230831",
+              "type": "Label"
+            },
+            {
+              "id": "75325",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/202535s006lbl.pdf#page=15",
+              "date": "20230831",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20140821",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20180815",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "55188",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/202535s005lbl.pdf",
+              "date": "20180816",
+              "type": "Label"
+            },
+            {
+              "id": "55208",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/202535Orig1s005ltr.pdf",
+              "date": "20180820",
+              "type": "Letter"
+            },
+            {
+              "id": "63266",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/461_209589S5 citric acid-magnesium oxide-sodium CDTL clinical prea.pdf",
+              "date": "19000101",
+              "type": "Pediatric CDTL Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20160506",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20130513",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)"
+        }
+      ],
+      "application_number": "NDA202535",
+      "sponsor_name": "FERRING PHARMS INC",
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "PREPOPIK",
+          "active_ingredients": [
+            {
+              "name": "CITRIC ACID",
+              "strength": "12GM/PACKET"
+            },
+            {
+              "name": "MAGNESIUM OXIDE",
+              "strength": "3.5GM/PACKET"
+            },
+            {
+              "name": "SODIUM PICOSULFATE",
+              "strength": "10MG/PACKET **Federal Register determination that product was not discontinued or withdrawn for safety or effectiveness reasons**"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "FOR SOLUTION",
+          "route": "ORAL",
+          "marketing_status": "Discontinued"
+        }
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+feature: trial-get
+story: CLI trial batches default to 40 KiB while MCP keeps 16 KiB, every batch reports how many requested trials returned at the start of the reply, oversized trials do not block later ones that fit, and batch section cards keep enrollment, sponsor and dates.
+live_check: synthetic ClinicalTrials.gov trial batch replies for flow, arms/outcomes and oversized-record skipping
+replay: trial/get/synthetic-batch-fit
+steps:
+  - run:
+      - get
+      - trial
+      - NCT03548987,NCT04184622,NCT04657003,NCT04657016,NCT05822830
+      - flow
+    starts_within:
+      /page/returned: 400
+      /page/total: 400
+    expect:
+      /status: complete
+      /page/offset: 0
+      /page/returned: 5
+      /page/total: 5
+      /page:
+        omits: [truncated]
+      /result/items: {count: 5}
+      /result/items/*/input:
+        - NCT03548987
+        - NCT04184622
+        - NCT04657003
+        - NCT04657016
+        - NCT05822830
+      /result/items/0/card/enrollment/count: 1961
+      /result/items/0/card/enrollment/kind: ACTUAL
+      /result/items/0/card/sponsor: Synthetic Sponsor 1 Pharma
+      /result/items/0/card/start/date: "2020-01-10"
+      /result/items/0/card/primary_completion/date: "2022-01-15"
+      /result/items/0/card/completion/date: "2022-10-11"
+      /result/items/0/card/results_first_posted: "2023-01-11"
+      /result/items/0/card/updated: "2024-06-11"
+      /result/items/0/card/updated_kind: ACTUAL
+      /result/items/0/card:
+        omits:
+          - brief_summary
+          - official_title
+          - conditions
+          - interventions
+          - secondary_ids
+  - run:
+      - get
+      - trial
+      - NCT03548987
+      - flow
+    expect:
+      /status: complete
+      "":
+        omits: [page]
+      /result/items: {count: 1}
+      /result/items/0/card/enrollment/count: 1961
+      /result/items/0/card/sponsor: Synthetic Sponsor 1 Pharma
+      /result/items/0/card/start/date: "2020-01-10"
+      /result/items/0/card/primary_completion/date: "2022-01-15"
+      /result/items/0/card/completion/date: "2022-10-11"
+      /result/items/0/card/results_first_posted: "2023-01-11"
+      /result/items/0/card/updated: "2024-06-11"
+      /result/items/0/card/brief_summary: "[SYN-FIT-1] Synthetic Phase 3 multicenter clinical study evaluating investigational therapy versus placebo over 72 weeks. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. "
+  - mcp:
+      - get
+      - trial
+      - NCT03548987,NCT04184622,NCT04657003,NCT04657016,NCT05822830
+      - flow
+    max_bytes: 18432
+    starts_within:
+      /page/returned: 400
+      /page/total: 400
+    expect:
+      /status: complete
+      /page/offset: 0
+      /page/total: 5
+      /page/truncated: true
+      /next/0/kind: page
+  - run:
+      - get
+      - trial
+      - NCT03548987,NCT04184622,NCT04657003,NCT04657016,NCT05822830
+      - arms
+      - outcomes
+    starts_within:
+      /page/returned: 400
+      /page/total: 400
+    expect:
+      /status: complete
+      /page/offset: 0
+      /page/returned: 5
+      /page/total: 5
+      /page:
+        omits: [truncated]
+      /result/items: {count: 5}
+      /result/items/*/input:
+        - NCT03548987
+        - NCT04184622
+        - NCT04657003
+        - NCT04657016
+        - NCT05822830
+      /result/items/0/card/enrollment/count: 1961
+      /result/items/0/card/sponsor: Synthetic Sponsor 1 Pharma
+      /result/items/0/card/start/date: "2020-01-10"
+      /result/items/0/sections/arms/data/total: 8
+      /result/items/0/sections/outcomes/data/total: 10
+  - mcp:
+      - get
+      - trial
+      - NCT03548987,NCT04184622,NCT04657003,NCT04657016,NCT05822830
+      - arms
+      - outcomes
+    max_bytes: 18432
+    starts_within:
+      /page/returned: 400
+      /page/total: 400
+    expect:
+      /status: complete
+      /page/offset: 0
+      /page/total: 5
+      /page/truncated: true
+      /next/0/kind: page
+  - run:
+      - get
+      - trial
+      - NCT03548987
+      - NCT09999901
+      - NCT04184622
+      - NCT04657003
+      - NCT04657016
+      - flow
+    starts_within:
+      /page/returned: 400
+      /page/total: 400
+    expect:
+      /status: complete
+      /page/offset: 0
+      /page/returned: 4
+      /page/total: 5
+      /page/truncated: true
+      /result/items: {count: 4}
+      /result/items/*/input:
+        - NCT03548987
+        - NCT04184622
+        - NCT04657003
+        - NCT04657016
+      /next/0/kind: page
+      /next/0/args:
+        - get
+        - trial
+        - NCT09999901
+        - flow
+  - follow: page
+    expect:
+      /status: complete
+      "":
+        omits: [page]
+      /result/items: {count: 1}
+      /result/items/0/input: NCT09999901
+  - mcp:
+      - get
+      - trial
+      - NCT03548987
+      - NCT09999901
+      - NCT04184622
+      - NCT04657003
+      - NCT04657016
+      - flow
+    max_bytes: 18432
+    starts_within:
+      /page/returned: 400
+      /page/total: 400
+    expect:
+      /status: complete
+      /page/offset: 0
+      /page/total: 5
+      /page/truncated: true
+      /result/items/*/input:
+        includes: NCT04184622
+      /next/0/kind: page
+      /next/0/args:
+        includes: NCT09999901

@@ -1,0 +1,186 @@
+{
+  "feature": "variant-civic",
+  "live_check": "public",
+  "story": "A CIViC profile name matches after trimming whitespace on both sides and ignoring letter case, so \"BCOR ITD \" and \"bcor itd\" read the BCOR ITD profile, whose own CIViC name ends in a space. A name no profile matches reads no profile in its place: the reply offers the profiles whose names start with it as next steps, keeping the claim kind, and each offered get reads its profile. When more than ten names start with it, the section lists the first ten and says how many there were, and the reply's first five next steps run them.",
+  "verified": "CIViC CC0 https://civicdb.org/releases/licensing. Public keyless replies recorded 2026-11-29 by biomcp --record in pm job j49949: CIViC names profile 4547 \"BCOR ITD \" with a trailing space; no profile is named VHL L128R or KRAS R164Q, while profile 1762 is VHL L128R (c.383T>G) and profiles 1181 and 5937 are KRAS R164Q (exon 5b) and (exon 5a). Recorded 2026-11-29 by biomcp --record in pm job j50067: 30 profile names start with BRAF V600E AND, none is named BRAF V600E AND, and the first, profile 5175, is BRAF V600E AND MSI Low.",
+  "replay": "variant/civic-profile-name",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "BCOR ITD ",
+        "civic",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/input": "BCOR ITD",
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "4547",
+        "/result/candidates/0/sections/civic/data/profiles/0/label": "BCOR ITD"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "bcor itd",
+        "civic",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "4547",
+        "/result/candidates/0/sections/civic/data/profiles/0/label": "BCOR ITD"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "VHL L128R",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--section-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/total": 0,
+        "/next": {
+          "count": 1
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": [
+          "get",
+          "variant",
+          "VHL L128R (c.383T>G)",
+          "civic",
+          "--civic-kind",
+          "evidence",
+          "--limit",
+          "1"
+        ]
+      }
+    },
+    {
+      "follow": "disambiguate",
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "1762",
+        "/result/candidates/0/sections/civic/data/profiles/0/label": "VHL L128R (c.383T>G)",
+        "/result/candidates/0/sections/civic/data/profiles/0/statements/0/record/id": "EID6114"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "KRAS R164Q",
+        "civic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/total": 0,
+        "/next": {
+          "count": 2
+        },
+        "/next/0/args": [
+          "get",
+          "variant",
+          "KRAS R164Q (exon 5b)",
+          "civic"
+        ],
+        "/next/1/args": [
+          "get",
+          "variant",
+          "KRAS R164Q (exon 5a)",
+          "civic"
+        ]
+      }
+    },
+    {
+      "follow": "disambiguate",
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "1181",
+        "/result/candidates/0/sections/civic/data/profiles/0/label": "KRAS R164Q (exon 5b)"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "KRAS R164Q (exon 5a)",
+        "civic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "5937"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "BRAF V600E AND",
+        "civic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/total": 0,
+        "/result/candidates/0/sections/civic/data/near_total": 30,
+        "/result/candidates/0/sections/civic/data/near": {
+          "count": 10
+        },
+        "/next": {
+          "count": 5
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": [
+          "get",
+          "variant",
+          "BRAF V600E AND MSI Low",
+          "civic"
+        ]
+      }
+    },
+    {
+      "follow": "disambiguate",
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/profiles/0/record/id": "5175",
+        "/result/candidates/0/sections/civic/data/profiles/0/label": "BRAF V600E AND MSI Low"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "variant",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "KRAS R164Q",
+            "section": [
+              "civic"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/civic/data/total": 0,
+        "/next": {
+          "count": 2
+        },
+        "/result/candidates/0/sections/civic/data/near/0/input": "KRAS R164Q (exon 5b)",
+        "/result/candidates/0/sections/civic/data/near/1/input": "KRAS R164Q (exon 5a)"
+      }
+    }
+  ]
+}

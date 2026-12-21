@@ -1,0 +1,65 @@
+{
+  "feature": "article-evidence",
+  "story": "An unreadable reference leaves the answer unresolved after continuing through clean references pages.",
+  "live_check": "Synthetic response replay.",
+  "replay": "article/evidence/edge-refused-next",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "33123537",
+        "17611497"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/semantic_scholar/data/complete": false,
+        "/result/semantic_scholar/data/source_cursor": 6
+      }
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/status": "partial",
+        "/result/semantic_scholar/data/complete": true,
+        "/result/semantic_scholar/data/notice": "unresolved-reference",
+        "/result/semantic_scholar/data/contexts/total": 0,
+        "/problems/*/field": {
+          "includes": "paper_id"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "citation_evidence",
+          "citation_evidence": {
+            "citing": "33123537",
+            "cited": "17611497"
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/semantic_scholar/data/complete": false,
+        "/result/semantic_scholar/data/source_cursor": 6
+      }
+    },
+    {
+      "follow": "page",
+      "expect": {
+        "/status": "partial",
+        "/result/semantic_scholar/data/complete": true,
+        "/result/semantic_scholar/data/notice": "unresolved-reference",
+        "/result/semantic_scholar/data/contexts/total": 0,
+        "/problems/*/field": {
+          "includes": "paper_id"
+        }
+      }
+    }
+  ]
+}

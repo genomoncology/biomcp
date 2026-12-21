@@ -1,0 +1,58 @@
+{
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "feature": "diagnostic-who",
+  "story": "Synthetic WHO product rows retain their own complete cells and source order; exact cards do not infer FDA identity or clinical scope.",
+  "replay": "diagnostic/who-synthetic",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "who-ivd"
+      ],
+      "max_bytes": 179,
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/result/rows": 10
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "0999-999-99",
+        "--source",
+        "who-ivd"
+      ],
+      "max_bytes": 2739,
+      "expect": {
+        "/result/kind": "who-ivd-product",
+        "/result/id": "0999-999-99",
+        "/result/native_rows/0/product_name": "Synthetic \"quoted\" product",
+        "/result/native_rows/1/product_code": "two\nlines",
+        "/result/native_rows/8/product_code": "CODE-8",
+        "/result/native_rows/0/prequalification_year": "2024",
+        "/result/native_rows/1/regulatory_version": "",
+        "/result/native_rows": {
+          "count": 9
+        },
+        "/result/native_rows/1/product_name": "Distinct row name",
+        "/next/*/kind": [
+          "sync",
+          "fresh"
+        ]
+      }
+    },
+    {
+      "run": [
+        "sync",
+        "who-ivd",
+        "--fresh"
+      ],
+      "max_bytes": 179,
+      "expect": {
+        "/schema": "biomcp.sync/8",
+        "/result/rows": 10
+      }
+    }
+  ]
+}

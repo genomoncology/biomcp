@@ -1,0 +1,57 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA050176%22&limit=1",
+  "exchanges": [
+    {
+      "fetched": 1797627630,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 100,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "application_number": "NDA050176",
+              "sponsor_name": "GLAXOSMITHKLINE",
+              "products": [
+                {
+                  "product_number": "002",
+                  "reference_drug": "No",
+                  "brand_name": "NEOSPORIN",
+                  "active_ingredients": [
+                    {
+                      "name": "NEOMYCIN SULFATE",
+                      "strength": "EQ 3.5MG BASE/GM"
+                    },
+                    {
+                      "name": "POLYMYXIN B SULFATE",
+                      "strength": "10,000 UNITS/GM"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "CREAM",
+                  "route": "TOPICAL",
+                  "marketing_status": "Discontinued"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

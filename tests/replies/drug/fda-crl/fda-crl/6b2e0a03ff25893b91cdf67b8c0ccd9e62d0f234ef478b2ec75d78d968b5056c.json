@@ -1,0 +1,49 @@
+{
+  "method": "GET",
+  "source": "fda-crl",
+  "url": "https://api.fda.gov/transparency/crl.json?search=%28application_number%3A%22BLA%20125845%22%20OR%20application_number%3A%22BL%20125845%22%29&limit=10&skip=0&sort=letter_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797692397,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 336,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-18",
+    "results": {
+      "skip": 0,
+      "limit": 10,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "letter_date": "07/07/2025",
+      "approver_title": null,
+      "file_name": "CRL_BLA125845_20250707.pdf",
+      "letter_year": "2025",
+      "approval_status": "Unapproved",
+      "approver_name": null,
+      "approver_center": [],
+      "company_rep": "",
+      "company_address": "na Blvd.\nCA 94005",
+      "company_name": "Ultragenyx Pharmaceutical Inc.",
+      "text": "Our STN:\n\ng YN U.S. FOOD & DRUG\n\nADMINISTRATION\n\nBL 125845/0 COMPLETE RESPONSE\nJuly 7, 2025\n\nUltragenyx Pharmaceutical Inc.\n\nAttention:\n5000 Mari\nBrisbane,\n\nJad Adaimi\nna Blvd.\nCA 94005\n\nDear Jad Adaimi:\n\nPlease refer to your Biologics License Application (b) (4)\nfor rebisufligene etisparvovec, b) (4\n\nWe have completed our review of all the submissions you have made relating to this\nBLA with the exception of the information in the amendments submitted | (1b) (4)\n\nAfter our complete review, we have\n\nconcluded that we cannot grant final approval because of the deficiencies outlined\n\nbelow.\n\nChemistry, Manufacturing, and Controls (CMC)\n\n1.\n\nCBER conducted a pre-license inspection (PLI) of Ultragenyx Pharmaceutical\nInc. in (b) (4) , and issued a\nForm FDA 483, List of Inspectional Observations. CBER has reviewed your\nresponses to the Form FDA 483 received through (1b) (4), which do not\nsufficiently address the deficiencies noted during the inspection. Your\ncorrective actions do not appear to be comprehensive enough to address the\nsystemic issues observed during the inspection. Additionally, your\nrepresented corrections may require additional review and verification during\na follow-up inspection and therefore remain unresolved. Pursuant to 21 CFR\n601.20(a) and (d), at this time, CBER cannot determine that the product and\nestablishment listed in the BLA comply with the standards established in the\nBLA and the requirements prescribed in FDA regulations, including Current\nGood Manufacturing Practice requirements.\n\nCBER conducted a pre-license inspection (PLI) of Ultragenyx Pharmaceutical\nInc. in (b) (4) , and issued a\nForm FDA 483, List of Inspectional Observations. CBER has reviewed your\nresponses to the Form FDA 483 received through! (1b) (4), which do not\nsufficiently address the deficiencies noted during the inspection. Your\n\nU.S. Food & Drug Administration\n10903 New Hampshire Avenue\n\nSilver Spring,\nwww.fda.gov\n\nMD 20993\n\nPage 2 — BL 125845/0 — Jad Adaimi\n\ncorrective actions do not appear to be comprehensive enough to address the\nsystemic issues observed during the inspection. Additionally, your\nrepresented corrections may require additional review and verification during\na subsequent inspection and therefore remain unresolved. Pursuant to 21\nCFR 601.20(a) and (d), at this time, CBER cannot determine that the product\nand establishment listed in the BLA comply with the standards established in\nthe BLA and the requirements prescribed in FDA regulations, including\nCurrent Good Manufacturing Practice requirements.\n\n3. CBER conducted a pre-license inspection (PLI) of (b) (4)\n\n, and issued a Form FDA 483, List\nof Inspectional Observations. CBER has reviewed your responses to the\nForm FDA 483 received through! (16) (4) which do not sufficiently\naddress the deficiencies noted during the inspection. Your corrective actions\ndo not appear to be comprehensive enough to address the systemic issues\nobserved during the inspection. Additionally, your represented corrections\nmay require additional review and verification during a subsequent inspection\nand therefore remain unresolved. Pursuant to 21 CFR 601.20(a) and (d), at\nthis time, CBER cannot determine that the product and establishment listed in\nthe BLA comply with the standards established in the BLA and the\nrequirements prescribed in FDA regulations, including Current Good\nManufacturing Practice requirements.\n\n\nPage 3 — BL 125845/0 — Jad Adaimi\n\n\nPage 4 - BL 125845/0 — Jad Adaimi\n\n\nPage 5 — BL 125845/0 — Jad Adaimi\n\n\nPage 6 — BL 125845/0 — Jad Adaimi\n\n\nPage 7 — BL 125845/0 — Jad Adaimi\n\n\nPage 8 — BL 125845/0 — Jad Adaimi\n\nADDITIONAL COMMENTS\nCMC\n\n9. The review of the Lot Release Protocol template will be completed when the\nissues identified in the complete response letter have been addressed.\n\n10.Please address the following CMC comments in your BLA resubmission:\n\nPage 9 — BL 125845/0 — Jad Adaimi\n\n\nPage 10 — BL 125845/0 — Jad Adaimi\n\n\nPage 11 — BL 125845/0 — Jad Adaimi\n\n\nPage 12 — BL 125845/0 — Jad Adaimi\n\nPage 13 — BL 125845/0 — Jad Adaimi\n\nPage 14 — BL 125845/0 — Jad Adaimi\n\nPage 15 — BL 125845/0 — Jad Adaimi\n\nPage 16 — BL 125845/0 — Jad Adaimi\n\nPage 17 — BL 125845/0 — Jad Adaimi\n\nClinical\n\n17.We are currently evaluating the clinical data to determine if it adequately supports\nthe proposed indication. With your resubmission, please provide updated safety\nand efficacy data, including but not limited to Bayley Scales of Infant and Toddler\nDevelopment-Third Edition (BSITD-III) and Vineland Adaptive Behavioral Scales-\nSecond Edition (VABS-II) raw scores from all cognitive and non-cognitive domains,\nbrain magnetic resonance imaging (MRI) results, and cerebrospinal fluid (CSF)\nbiomarkers (heparan sulfate [HS], ganglioside type 2 [GM2] and ganglioside type 3\n[GM3]), from 30 days prior to resubmission for all patients treated across studies\nwith the investigational product.\n\nRegulatory\n\n18.We acknowledge receipt of your proposed labeling and anticipate conducting a\ndetailed labeling review once the above concerns have been fully addressed.\n\nWithin one year after the date of this letter, you are required to resubmit or withdraw the\napplication (21 CFR 601.3(b)). If you do not take one of these actions, we may consider\nyour lack of response a request to withdraw the application under 21 CFR 601.3(c).\n\nYou may also request an extension of time in which to resubmit the application. A\nresubmission must fully address all the deficiencies listed. A partial response to this\nletter will not be processed as a resubmission and will not start a new review cycle.\n\nYou may request a meeting or teleconference with us to discuss the steps necessary for\napproval.\n\nPage 18 — BL 125845/0 — Jad Adaimi\n\nYou may request a Type A post-action meeting within 3 months of the date of this letter.\nPlease submit your meeting request as described in the guidance for industry Formal\nMeetings Between the FDA and Sponsors or Applicants of PDUFA Products at\nhttps://www.fda.gov/downloads/Drugs/GuidanceComplianceRegulatory\nInformation/Guidances/UCM590547.pdf, and CBER’s SOPP 8101.1 Scheduling and\nConduct of Regulatory Review Meetings with Sponsors and Applicants at\nhttp://www.fda.gov/BiologicsBloodVaccines/GuidanceComplianceReqgulatoryInformation\n/ProceduresSOPPs/ucm079448.htm.\n\nWe acknowledge receipt of your amendments received (b) (4)\n\nPlease be aware that we have stopped the\nreview clock with the issuance of this letter. We will reset and start the review clock\nwhen we receive your complete response. You may cross reference applicable\nsections of the amendments dated (b) (4) , in your\ncomplete response to this letter, and we will review those sections as a part of your\ncomplete response.\n\nIf you have any questions regarding the above, please contact the (b) (4)\n\nSincerely,\n\n4\n\nCenter for Biologics Evaluation and Research\n",
+      "application_number": [
+        "BL 125845"
+      ],
+      "letter_type": "COMPLETE RESPONSE"
+    }
+  ]
+}
+      }
+    }
+  ]
+}

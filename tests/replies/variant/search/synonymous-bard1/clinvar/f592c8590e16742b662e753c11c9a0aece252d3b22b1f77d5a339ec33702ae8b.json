@@ -1,0 +1,190 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=2905096&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1797685259,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esummary",
+            "version": "0.3"
+          },
+          "result": {
+            "uids": [
+              "2905096"
+            ],
+            "2905096": {
+              "uid": "2905096",
+              "obj_type": "single nucleotide variant",
+              "accession": "VCV002905096",
+              "accession_version": "VCV002905096.4",
+              "title": "NM_000465.4(BARD1):c.1839A>C (p.Ala613=)",
+              "variation_set": [
+                {
+                  "measure_id": "3065201",
+                  "variation_xrefs": [
+                    {
+                      "db_source": "ClinGen",
+                      "db_id": "CA431145218"
+                    },
+                    {
+                      "db_source": "dbSNP",
+                      "db_id": "2469338246"
+                    }
+                  ],
+                  "variation_name": "NM_000465.4(BARD1):c.1839A>C (p.Ala613=)",
+                  "cdna_change": "c.1839A>C",
+                  "aliases": [],
+                  "variation_loc": [
+                    {
+                      "status": "current",
+                      "assembly_name": "GRCh38",
+                      "chr": "2",
+                      "band": "2q35",
+                      "start": "214745131",
+                      "stop": "214745131",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "214745131",
+                      "display_stop": "214745131",
+                      "assembly_acc_ver": "GCF_000001405.38",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    },
+                    {
+                      "status": "previous",
+                      "assembly_name": "GRCh37",
+                      "chr": "2",
+                      "band": "2q35",
+                      "start": "215609855",
+                      "stop": "215609855",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "215609855",
+                      "display_stop": "215609855",
+                      "assembly_acc_ver": "GCF_000001405.25",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    }
+                  ],
+                  "allele_freq_set": [],
+                  "variant_type": "single nucleotide variant",
+                  "canonical_spdi": "NC_000002.12:214745130:T:G",
+                  "common_name": ""
+                }
+              ],
+              "supporting_submissions": {
+                "scv": [
+                  "SCV004533967",
+                  "SCV007628090"
+                ],
+                "rcv": [
+                  "RCV003607050",
+                  "RCV006714078"
+                ]
+              },
+              "germline_classification": {
+                "description": "Likely benign",
+                "last_evaluated": "2026/05/14 00:00",
+                "review_status": "criteria provided, multiple submitters, no conflicts",
+                "fda_recognized_database": "",
+                "trait_set": [
+                  {
+                    "trait_xrefs": [
+                      {
+                        "db_source": "Orphanet",
+                        "db_id": "140162"
+                      },
+                      {
+                        "db_source": "MedGen",
+                        "db_id": "C0027672"
+                      },
+                      {
+                        "db_source": "MeSH",
+                        "db_id": "D009386"
+                      },
+                      {
+                        "db_source": "MONDO",
+                        "db_id": "MONDO:0015356"
+                      }
+                    ],
+                    "trait_name": "Hereditary cancer-predisposing syndrome"
+                  },
+                  {
+                    "trait_xrefs": [
+                      {
+                        "db_source": "Orphanet",
+                        "db_id": "227535"
+                      },
+                      {
+                        "db_source": "MedGen",
+                        "db_id": "C0346153"
+                      },
+                      {
+                        "db_source": "MONDO",
+                        "db_id": "MONDO:0016419"
+                      },
+                      {
+                        "db_source": "OMIM",
+                        "db_id": "114480"
+                      }
+                    ],
+                    "trait_name": "Familial cancer of breast"
+                  }
+                ]
+              },
+              "clinical_impact_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "oncogenicity_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "record_status": "",
+              "gene_sort": "BARD1",
+              "chr_sort": "02",
+              "location_sort": "00000000000214745131",
+              "variation_set_name": "",
+              "variation_set_id": "",
+              "genes": [
+                {
+                  "symbol": "BARD1",
+                  "geneid": "580",
+                  "strand": "-",
+                  "source": "submitted"
+                }
+              ],
+              "molecular_consequence_list": [
+                "synonymous variant",
+                "non-coding transcript variant",
+                "intron variant"
+              ],
+              "protein_change": "",
+              "fda_recognized_database": ""
+            }
+          }
+        }
+      }
+    }
+  ]
+}

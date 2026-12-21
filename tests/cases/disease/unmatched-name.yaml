@@ -1,0 +1,72 @@
+{
+  "feature": "disease-ols",
+  "story": "A condition the selected ontology has no term for is answered with the terms of that exact name in the other OLS ontologies, each row naming its ontology, or with an empty page whose notice says no disease concept matched. Diseases whose descriptions only mention the typed words are not listed.",
+  "live_check": "public",
+  "verified": "OLS replies recorded live on 2026-12-09 and trimmed to the fields BioMCP reads. Before the fix, the same commands on main got 29 MONDO rows for \"mild cognitive impairment\", the first an X-linked intellectual disability whose description mentions the phrase, and a complete empty page with no notice for the TDP-43 term.",
+  "replay": "disease/unmatched-name",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "disease",
+        "mild cognitive impairment",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page": {
+          "equals": {
+            "offset": 0,
+            "returned": 2,
+            "total": 2
+          }
+        },
+        "/result/items/*/concept/id": [
+          "DOID:0080832",
+          "NCIT:C215366"
+        ],
+        "/result/items/*/ontology": [
+          "doid",
+          "ncit"
+        ],
+        "/result/components/*/component": [
+          "mondo",
+          "doid",
+          "ncit"
+        ],
+        "/sources/0/notices/0/message": "MONDO has no term for \"mild cognitive impairment\". These rows are the terms with exactly that name in DOID and NCIT; each row names its ontology. Disease search matches term names, synonyms and IDs, not description text.",
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "disease",
+            "DOID:0080832"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "limbic-predominant age-related TDP-43 encephalopathy",
+        "--limit",
+        "5"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page": {
+          "equals": {
+            "offset": 0,
+            "returned": 0,
+            "total": 0
+          }
+        },
+        "/result/items": {
+          "count": 0
+        },
+        "/sources/0/notices/0/message": "No disease concept matched \"limbic-predominant age-related TDP-43 encephalopathy\": no term in MONDO, DOID or NCIT has that name, synonym or ID. Disease search matches term names, synonyms and IDs, not description text. For signs or symptoms, use search phenotype TEXT for each sign to get HPO IDs, then search disease --source hpo --phenotype HP:… --phenotype HP:… for diseases annotated with all of them and their genes."
+      }
+    }
+  ]
+}

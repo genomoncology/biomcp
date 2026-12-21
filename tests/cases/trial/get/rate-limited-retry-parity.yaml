@@ -1,0 +1,27 @@
+feature: trial-get
+story: A batch offers the same fresh retry on the CLI and through typed MCP for the rate-limited trial, with the missing trial left out.
+live_check: synthetic response case
+replay: trial/get/synthetic-rate-limit
+config:
+  mcp_tool_mode: typed
+steps:
+  - run: [get, trial, NCT02578680, NCT01811710]
+    expect:
+      /status: partial
+      /sources/0/reason: rate-limited
+      /result/items/1/status: absent
+      /next/0/kind: fresh
+      /next/0/args: [get, trial, NCT02578680, --fresh]
+  - mcp_call:
+      name: trial
+      arguments:
+        action: get
+        get:
+          input: [NCT02578680, NCT01811710]
+    expect:
+      /status: partial
+      /sources/0/reason: rate-limited
+      /result/items/1/status: absent
+      /next/0/kind: fresh
+      /next/0/name: biomcp
+      /next/0/arguments/args: [get, trial, NCT02578680, --fresh]

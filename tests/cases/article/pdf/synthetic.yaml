@@ -1,0 +1,54 @@
+{
+  "live_check": "synthetic",
+  "feature": "article-pdf",
+  "story": "Inspect a publisher link and save only to an explicit destination.",
+  "replay": "article/pdf/synthetic",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "pdf",
+        "41351423",
+        "--save",
+        "owned.pdf",
+        "--replace"
+      ],
+      "max_bytes": 3000,
+      "expect": {
+        "/result/file/state": "data",
+        "/result/file/data/license": "CCBY",
+        "/result/file/data/recognized_license": "cc_by",
+        "/result/file/data/license_terms": "Creative Commons Attribution: you may share and adapt it for any purpose, even commercially, if you give credit, link the license and say what you changed."
+      },
+      "max_tokens": 200
+    },
+    {
+      "run": [
+        "article",
+        "pdf",
+        "41351423",
+        "--save",
+        "second.pdf",
+        "--replace"
+      ],
+      "max_bytes": 3000,
+      "expect": {
+        "/result/file/state": "data"
+      },
+      "max_tokens": 200
+    },
+    {
+      "run": [
+        "article",
+        "pdf",
+        "41351423"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      }
+    }
+  ],
+  "verified": "Synthetic original text proves PDF metadata and explicit-save behavior, not a real-paper content budget. Offline measurement at ecef1096239f8aeee8fcc6cbefc5720e89506035: metadata envelope 1628 compact bytes / 407 estimated tokens; PDF section 186 bytes / 47 tokens. Save receipt 663 compact bytes / 166 tokens for one isolated temporary path; absolute path length varies. Required terms account for 264 and 126 bytes respectively. The unchanged section and save token targets now have explicit case ceilings."
+}

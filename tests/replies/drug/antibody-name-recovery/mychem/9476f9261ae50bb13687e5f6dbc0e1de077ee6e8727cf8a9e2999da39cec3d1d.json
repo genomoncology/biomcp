@@ -1,0 +1,90 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=pembrolizumab&size=50&from=0&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name%2Cchembl.molecule_chembl_id%2Cunii.unii",
+  "exchanges": [
+    {
+      "fetched": 1795811176,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "took": 4,
+          "total": 15,
+          "max_score": 33.14254,
+          "hits": [
+            {
+              "_id": "187051801",
+              "_score": 33.14254,
+              "gtopdb": {
+                "_license": "https://www.guidetopharmacology.org/download.jsp",
+                "name": "pembrolizumab",
+                "synonyms": "Keytruda Qlex&reg; (pembrolizumab + berahyaluronidase alfa-pmph; for subcutaneous injection)|Keytruda&reg;|lambrolizumab|MK-3475",
+                "type": "antibody"
+              }
+            },
+            {
+              "_id": "377483934",
+              "_score": 33.14254
+            },
+            {
+              "_id": "384647091",
+              "_score": 33.14254
+            },
+            {
+              "_id": "385327548",
+              "_score": 33.14254
+            },
+            {
+              "_id": "354355033",
+              "_score": 33.14163
+            },
+            {
+              "_id": "387061105",
+              "_score": 33.14161
+            },
+            {
+              "_id": "194140938",
+              "_score": 33.14161
+            },
+            {
+              "_id": "347910395",
+              "_score": 33.14161
+            },
+            {
+              "_id": "DPT0O3T46P",
+              "_score": 25.289616
+            },
+            {
+              "_id": "0006-3083",
+              "_score": 22.246082
+            },
+            {
+              "_id": "0006-3026",
+              "_score": 22.240448
+            },
+            {
+              "_id": "PA166124615",
+              "_score": 22.239162
+            },
+            {
+              "_id": "0006-5083",
+              "_score": 22.239162
+            },
+            {
+              "_id": "C6049523",
+              "_score": 22.239162
+            },
+            {
+              "_id": "CHEMBL3137343",
+              "_score": 16.33142
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

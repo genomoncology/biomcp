@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "variantvalidator",
+  "url": "https://rest.variantvalidator.org/VariantValidator/variantvalidator/GRCh38/NM_000245.4%3Ac.3028G%3EA/all?content-type=application%2Fjson",
+  "exchanges": [
+    {
+      "fetched": 1797685157,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 1175,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "NM_000245.4:c.3028G>A": {
+            "alt_genomic_loci": [],
+            "annotations": {
+              "chromosome": "7",
+              "db_xref": {
+                "CCDS": "CCDS43636.1",
+                "ensemblgene": null,
+                "hgnc": "HGNC:7029",
+                "ncbigene": "4233",
+                "select": "MANE"
+              },
+              "ensembl_select": false,
+              "mane_plus_clinical": false,
+              "mane_select": true,
+              "map": "7q31.2",
+              "note": "MET proto-oncogene, receptor tyrosine kinase",
+              "refseq_select": true,
+              "variant": "2"
+            },
+            "gene_ids": {
+              "ccds_ids": [
+                "CCDS43636",
+                "CCDS47689"
+              ],
+              "ensembl_gene_id": "ENSG00000105976",
+              "entrez_gene_id": "4233",
+              "hgnc_id": "HGNC:7029",
+              "omim_id": [
+                "164860"
+              ],
+              "ucsc_id": "uc003vij.4"
+            },
+            "gene_symbol": "MET",
+            "genome_context_intronic_sequence": "",
+            "hgvs_lrg_transcript_variant": "",
+            "hgvs_lrg_variant": "",
+            "hgvs_predicted_protein_consequence": {
+              "lrg_slr": "",
+              "lrg_tlr": "",
+              "slr": "NP_000236.2:p.(D1010N)",
+              "tlr": "NP_000236.2:p.(Asp1010Asn)"
+            },
+            "hgvs_refseqgene_variant": "",
+            "hgvs_transcript_variant": "NM_000245.4:c.3028G>A",
+            "lovd_corrections": null,
+            "lovd_messages": null,
+            "primary_assembly_loci": {
+              "grch37": {
+                "hgvs_genomic_description": "NC_000007.13:g.116412043G>A",
+                "vcf": {
+                  "alt": "A",
+                  "chr": "7",
+                  "pos": "116412043",
+                  "ref": "G"
+                }
+              },
+              "grch38": {
+                "hgvs_genomic_description": "NC_000007.14:g.116771989G>A",
+                "vcf": {
+                  "alt": "A",
+                  "chr": "7",
+                  "pos": "116771989",
+                  "ref": "G"
+                }
+              },
+              "hg19": {
+                "hgvs_genomic_description": "NC_000007.13:g.116412043G>A",
+                "vcf": {
+                  "alt": "A",
+                  "chr": "chr7",
+                  "pos": "116412043",
+                  "ref": "G"
+                }
+              },
+              "hg38": {
+                "hgvs_genomic_description": "NC_000007.14:g.116771989G>A",
+                "vcf": {
+                  "alt": "A",
+                  "chr": "chr7",
+                  "pos": "116771989",
+                  "ref": "G"
+                }
+              }
+            },
+            "reference_sequence_records": {
+              "protein": "https://www.ncbi.nlm.nih.gov/nuccore/NP_000236.2",
+              "transcript": "https://www.ncbi.nlm.nih.gov/nuccore/NM_000245.4"
+            },
+            "refseqgene_context_intronic_sequence": "",
+            "rna_variant_descriptions": null,
+            "selected_assembly": "GRCh38",
+            "submitted_variant": "NM_000245.4:c.3028G>A",
+            "transcript_description": "Homo sapiens MET proto-oncogene, receptor tyrosine kinase (MET), transcript variant 2, mRNA",
+            "validation_warnings": [],
+            "variant_exonic_positions": {
+              "NC_000007.13": {
+                "end_exon": "14",
+                "start_exon": "14"
+              },
+              "NC_000007.14": {
+                "end_exon": "14",
+                "start_exon": "14"
+              }
+            }
+          },
+          "flag": "gene_variant",
+          "metadata": {
+            "variantvalidator_hgvs_version": "4.0.0",
+            "variantvalidator_version": "4.0.1.dev7+gbdab9c72f",
+            "vvdb_version": "vvdb_2025_3",
+            "vvseqrepo_db": "VV_SR_2025_02/master",
+            "vvta_version": "vvta_2025_02"
+          }
+        }
+      }
+    }
+  ]
+}

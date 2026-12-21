@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=%2A&drugname=imatch.%5Eoxcarbazepine%24&order=pairid.asc&limit=5&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1797750978,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "0-1/2",
+      "delay_ms": 320,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"pairid":110120,"drugid":"RxNorm:32624","drugname":"oxcarbazepine","genesymbol":"HLA-B","guidelinename":"HLA-A, HLA-B and Carbamazepine and Oxcarbazepine","guidelineurl":"https://www.clinpgx.org/guideline/PA166251448","cpiclevel":"A","clinpgxlevel":"1A","pgxtesting":"Testing Recommended","pmids":["29392710"],"usedforrecommendation":"Yes","provisional":false}, 
+ {"pairid":110376,"drugid":"RxNorm:32624","drugname":"oxcarbazepine","genesymbol":"HLA-A","guidelinename":"HLA-A, HLA-B and Carbamazepine and Oxcarbazepine","guidelineurl":"https://www.clinpgx.org/guideline/PA166251448","cpiclevel":"C","clinpgxlevel":"3","pgxtesting":null,"pmids":["29392710"],"usedforrecommendation":"No","provisional":false}]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+feature: disease-gene-validity
+story: A submitted OMIM or Orphanet ID mapped to an obsolete MONDO record offers only the replacement stated by MyDisease, on the CLI and typed MCP.
+live_check: Synthetic source replies.
+replay: disease/gene-validity-obsolete
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [sync, gencc]
+    expect:
+      /status: complete
+  - run: [get, disease, 'OMIM:999991', gene-validity, --source, gencc, --classification, limited]
+    expect:
+      /status: partial
+      /sources/0/source: mydisease
+      /sources/0/notices/*/message:
+        includes: MONDO marks MONDO:9999991 obsolete and names MONDO:0019391 as its replacement.
+      /next: {count: 1}
+      /next/0/kind: disambiguate
+      /next/0/args: {includes_all_of: [get, disease, 'MONDO:0019391', gene-validity, --source, gencc, --classification, Limited]}
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: 'OMIM:999991', section: gene-validity, source: gencc, classification: limited}
+    expect:
+      /status: partial
+      /sources/0/source: mydisease
+      /sources/0/notices/*/message:
+        includes: MONDO marks MONDO:9999991 obsolete and names MONDO:0019391 as its replacement.
+      /next: {count: 1}
+      /next/0/kind: disambiguate
+      /next/0/arguments/get/id: 'MONDO:0019391'
+      /next/0/arguments/get/section: gene-validity
+      /next/0/arguments/get/source: gencc
+      /next/0/arguments/get/classification: Limited
+  - run: [get, disease, 'ORPHA:999999002', gene-validity, --source, clingen]
+    expect: &no_replacement
+      /status: partial
+      /sources/0/source: mydisease
+      /sources/0/notices/*/message:
+        includes: MONDO marks MONDO:9999992 obsolete and names no replacement.
+      "": {omits: [next, page]}
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: 'ORPHA:999999002', section: gene-validity, source: clingen}
+    expect: *no_replacement

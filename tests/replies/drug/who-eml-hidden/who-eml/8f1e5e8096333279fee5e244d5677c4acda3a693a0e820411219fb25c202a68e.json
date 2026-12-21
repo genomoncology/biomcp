@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "who-eml",
+  "url": "https://list.essentialmeds.org/?query=osimertinib",
+  "exchanges": [
+    {
+      "fetched": 1796093133,
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "delay_ms": 428,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "8f1e5e8096333279fee5e244d5677c4acda3a693a0e820411219fb25c202a68e-0.bin"
+      }
+    }
+  ]
+}

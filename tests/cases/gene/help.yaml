@@ -1,0 +1,68 @@
+{
+  "feature": "gene-help",
+  "live_check": "local-only generated command help; no source requests",
+  "replay": "gene/main",
+  "steps": [
+    {
+      "expect": {
+        "/result/commands/0/arguments/0/maximum": 20,
+        "/result/commands/0/arguments/0/minimum": 1,
+        "/result/commands/0/sections/*/word": [
+          "protein",
+          "civic",
+          "clingen",
+          "gencc",
+          "clinvar",
+          "constraint",
+          "expression",
+          "pathways",
+          "oncokb",
+          "all"
+        ],
+        "/result/commands/0/examples": [
+          [
+            "get",
+            "gene",
+            "KRAS"
+          ]
+        ],
+        "/result/commands/0/section_rule": {
+          "equals": "Requested section words, preserving caller order and repetitions.\nTrailing section words select sections. Use --section WORD to keep inputs that equal a section word as inputs.\nA later word near a section name, or naming another record's section, is refused; give such an ID first or use --section."
+        }
+      },
+      "max_bytes": 2665,
+      "run": [
+        "help",
+        "get",
+        "gene"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": [
+          "--band",
+          "--limit",
+          "--locus-group",
+          "--offset",
+          "query",
+          "--region",
+          "--regions-only"
+        ],
+        "/result/commands/0/examples": [
+          [
+            "search",
+            "gene",
+            "KRAS"
+          ]
+        ]
+      },
+      "max_bytes": 2608,
+      "run": [
+        "help",
+        "search",
+        "gene"
+      ]
+    }
+  ],
+  "story": "Generated help documents the shipped grammar and executable examples; the whole-tree budget follows the measured output as commands are added."
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "cbioportal",
+  "url": "https://www.cbioportal.org/api/molecular-profiles/msk_impact_2017_mutations/mutations?sampleListId=msk_impact_2017_all&entrezGeneId=673&projection=SUMMARY&pageSize=3&pageNumber=0",
+  "exchanges": [
+    {
+      "fetched": 1796714718,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 119,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"uniqueSampleKey":"UC0wMDAwMDMwLVQwMS1JTTM6bXNrX2ltcGFjdF8yMDE3","uniquePatientKey":"UC0wMDAwMDMwOm1za19pbXBhY3RfMjAxNw","molecularProfileId":"msk_impact_2017_mutations","sampleId":"P-0000030-T01-IM3","patientId":"P-0000030","entrezGeneId":673,"studyId":"msk_impact_2017","center":"NA","mutationStatus":"NA","validationStatus":"NA","tumorAltCount":330,"tumorRefCount":169,"chr":"7","startPosition":140494253,"endPosition":140494253,"referenceAllele":"G","variantAllele":"A","proteinChange":"T332I","mutationType":"Missense_Mutation","ncbiBuild":"GRCh37","variantType":"SNP","refseqMrnaId":"NM_004333.4","proteinPosStart":332,"proteinPosEnd":332,"keyword":"BRAF T332 missense"},{"uniqueSampleKey":"UC0wMDAwMjE3LVQwMS1JTTM6bXNrX2ltcGFjdF8yMDE3","uniquePatientKey":"UC0wMDAwMjE3Om1za19pbXBhY3RfMjAxNw","molecularProfileId":"msk_impact_2017_mutations","sampleId":"P-0000217-T01-IM3","patientId":"P-0000217","entrezGeneId":673,"studyId":"msk_impact_2017","center":"NA","mutationStatus":"NA","validationStatus":"NA","tumorAltCount":253,"tumorRefCount":298,"chr":"7","startPosition":140487379,"endPosition":140487379,"referenceAllele":"C","variantAllele":"G","proteinChange":"L382F","mutationType":"Missense_Mutation","ncbiBuild":"GRCh37","variantType":"SNP","refseqMrnaId":"NM_004333.4","proteinPosStart":382,"proteinPosEnd":382,"keyword":"BRAF L382 missense"},{"uniqueSampleKey":"UC0wMDAwMjE5LVQwMS1JTTM6bXNrX2ltcGFjdF8yMDE3","uniquePatientKey":"UC0wMDAwMjE5Om1za19pbXBhY3RfMjAxNw","molecularProfileId":"msk_impact_2017_mutations","sampleId":"P-0000219-T01-IM3","patientId":"P-0000219","entrezGeneId":673,"studyId":"msk_impact_2017","center":"NA","mutationStatus":"NA","validationStatus":"NA","tumorAltCount":116,"tumorRefCount":918,"chr":"7","startPosition":140481433,"endPosition":140481433,"referenceAllele":"C","variantAllele":"A","proteinChange":"V459L","mutationType":"Missense_Mutation","ncbiBuild":"GRCh37","variantType":"SNP","refseqMrnaId":"NM_004333.4","proteinPosStart":459,"proteinPosEnd":459,"keyword":"BRAF V459 missense"}]
+      }
+    }
+  ]
+}

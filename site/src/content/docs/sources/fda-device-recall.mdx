@@ -1,0 +1,71 @@
+---
+title: FDA device recalls (fda-device-recall)
+description: "How BioMCP 1.0.0 uses FDA device recalls: what it reads, an
+  example, the key, the use group, terms and limits."
+goal: Find what BioMCP reads from FDA device recalls, which commands reach it,
+  its key, its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: fda-device-recall
+kind: reference
+verified: 2026-12-08
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP reads FDA device recall records through openFDA. Replies and `--disable-sources` use the name `fda-device-recall`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `fda-device-recall` |
+| Use group | `open` |
+| Terms | openFDA terms and license; third-party exceptions |
+| Terms page | [https://open.fda.gov/terms/](https://open.fda.gov/terms/) |
+| Key | Optional; raises the rate limit. Set it with `biomcp key set openfda` or the environment variable `OPENFDA_API_KEY`. See [`help key openfda`](/reference/commands/help-key-openfda/). |
+
+## Example
+
+<Example id="src-fda-device-recall" />
+
+## Commands
+
+Pick this source with `--source fda-device-recall` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp search diagnostic`](/reference/commands/search-diagnostic/) | Finds records in one source, such as tests, device decisions, recalls or companion diagnostics. |
+| [`biomcp get diagnostic`](/reference/commands/get-diagnostic/) | Reads one diagnostic test record, and optionally one section such as its genes or conditions. |
+
+## Limits
+
+The recall record preserves the FDA wording and scope.
+
+## Cautions
+
+### Search and cards
+
+`search diagnostic --source fda-device-recall` covers every medical device. It searches the [native](/concepts/glossary/#native) recalling firm phrase (`--manufacturer`, or `--firm` as in the drug recall search), a device name phrase, exact product code and inclusive initiation dates. The [FDA field mapping](https://github.com/FDA/openfda/blob/master/schemas/device_recall_mapping.json) defines `product_code` as a keyword field and `product_res_number.exact` as the exact recall identity. Totals count product recall records, including separate records under one event number. A count makes no claim about harm.
+
+`--name "infusion pump"` matches the words of the recall's native `product_description` as one phrase, ignoring case and punctuation, as openFDA's text search does. It adds no plurals, synonyms or product codes: `infusion pumps` finds fewer records than `infusion pump`, and a name total counts a different set from a `--product-code` total, because a description can name a device whose category code differs, and a product code covers devices whose description never uses the phrase.
+
+The reply's `source_query` shows the exact openFDA expression, and a source notice says which field the phrase matched.
+
+openFDA answers HTTP 400 to `! # $ ; ? ^ | ~` and the backtick even inside a quoted phrase, so BioMCP replaces them with a space, which splits words the same way. openFDA answers HTTP 400 to every character outside ASCII too: a symbol such as ® or ™ becomes a space, so `Alaris® pump` searches `Alaris pump`, and the notice names the phrase searched; an accented letter such as é is sent as its base letter, so `infusion pümp` searches `infusion pump`. The micro sign µ counts as a symbol. A name with no ASCII letter or digit, such as `®` alone, is refused.
+
+Each search row carries the recall's product description and reason beside its firm and classification.
+
+The card preserves the recall's reason, root cause, product description and distribution pattern. Its submission numbers come only from top-level `k_numbers` and `pma_numbers` in the [device recall fields](https://open.fda.gov/apis/device/recall/searchable-fields/). Harmonized `openfda` identifiers describe the product code and never populate the card. One exact [device enforcement](https://open.fda.gov/apis/device/enforcement/) recall-number lookup supplies classification when present; absence leaves classification absent. A failed lookup preserves the recall card and discloses a partial result. A recall number with no recall record but an exact enforcement record returns that enforcement record as the card, with its classification, reason and dates and without the recall-only fields, and a source notice says the recall record is missing.
+
+Search rows carry the same classification. One exact enforcement request per page reads the classes of that page's recall numbers; a row without an enforcement record shows no classification and the source notice counts those rows. BioMCP never infers a class from the recall status.
+
+`--classification "Class I"` selects [device enforcement](https://open.fda.gov/apis/device/enforcement/) records first, because device recall records hold no class, then reads their recall records in one exact request. An enforcement record without a recall record still shows its own `reason_for_recall`, which both datasets publish. Under that filter a source notice says the total counts enforcement records, the firm phrase and initiation dates match the enforcement fields, and `--product-code` is refused because enforcement records carry no product code. A failed join keeps the rows and discloses a partial result.
+
+The MAUDE next step selects the recall's product code across manufacturers. Recall records and adverse-event reports remain separate source facts. Neither establishes product-specific harm or clinical suitability.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources fda-device-recall`, or add `"fda-device-recall"` to `disable_sources` in `config.json`. The group `open` also excludes sources and fields in that [category](/concepts/glossary/#category). See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for FDA device recalls is [Look up drugs, labels, safety reports and pharmacogenomics](/drugs-and-safety/). [Data sources](/sources/) lists every source.

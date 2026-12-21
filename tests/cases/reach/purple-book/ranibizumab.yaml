@@ -1,0 +1,37 @@
+{
+  "feature": "drug-purple-book",
+  "live_check": "Offline shipped roster.",
+  "story": "The shipped Purple Book roster returns every RANIBIZUMAB biosimilar application, each other license with that proper name, and their presentation counts.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "RANIBIZUMAB",
+        "--source",
+        "purple-book",
+        "--offline"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 6,
+        "/result/items/*/bla": [
+          "BLA761165",
+          "BLA761187",
+          "BLA761197",
+          "BLA761202",
+          "BLA761473",
+          "BLA761480"
+        ],
+        "/result/items/*/presentation_count": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          4
+        ]
+      }
+    }
+  ]
+}

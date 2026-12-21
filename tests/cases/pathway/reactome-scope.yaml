@@ -1,0 +1,27 @@
+feature: pathway-reactome
+story: A Reactome reaction has an identity in the source but is outside the human pathway scope for cards, genes and events.
+replay: pathway/reactome-scope
+steps:
+- run: [get, pathway, R-HSA-5675206]
+  exit: 1
+  expect:
+    /status: absent
+    /sources/0/state: skipped
+    /sources/0/reason: out-of-scope
+    /sources/0/notices/*/message:
+      includes_all_of:
+      - BioMCP reads human Reactome pathways only.
+      - BioMCP has no standalone route for Reactome reactions. Pathway events lists reactions within a pathway.
+    "": {omits: [next]}
+- run: [pathway, genes, R-HSA-5675206]
+  exit: 1
+  expect:
+    /status: absent
+    /sources/0/reason: out-of-scope
+    "": {omits: [next]}
+- run: [pathway, events, R-HSA-5675206]
+  exit: 1
+  expect:
+    /status: absent
+    /sources/0/reason: out-of-scope
+    "": {omits: [next]}

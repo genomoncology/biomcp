@@ -1,0 +1,349 @@
+{
+  "$defs": {
+    "DrugFdaSort": {
+      "description": "Drugs@FDA application order; omitted keeps the source's own order.",
+      "enum": [
+        "newest",
+        "original-approval"
+      ],
+      "type": "string"
+    },
+    "DrugNameSelector": {
+      "description": "One explicit ChEMBL name filter without fallback or synonym expansion.",
+      "enum": [
+        "preferred",
+        "synonym"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Match the native preferred name exactly, ignoring case.",
+        " Match an explicit native synonym exactly, ignoring case."
+      ]
+    },
+    "DrugRecallClassification": {
+      "description": "FDA's recall classification as published, with no local ranking.",
+      "enum": [
+        "Class I",
+        "Class II",
+        "Class III"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " FDA's Class I.",
+        " FDA's Class II.",
+        " FDA's Class III."
+      ]
+    },
+    "DrugSource": {
+      "description": "A supported drug data source.",
+      "enum": [
+        "who-pq",
+        "fda-drug-recall",
+        "fda-crl",
+        "mychem",
+        "chembl",
+        "opentargets",
+        "civic",
+        "openfda-label",
+        "drugsfda",
+        "ema",
+        "ddinter",
+        "who-eml",
+        "fda-dsc",
+        "fda-safety-signals",
+        "fda-withdrawn-approvals",
+        "purple-book"
+      ],
+      "type": "string"
+    },
+    "LabelApplicationType": {
+      "description": "An FDA application type, read from the prefix of openFDA's application_number.",
+      "enum": [
+        "nda",
+        "anda",
+        "bla"
+      ],
+      "type": "string"
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.drug-search/4",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Search one drug source. Recalls take a name or firm, classification, status, reason and initiation dates; counts are recall records. WHO PQ takes a name, area or date range. Labels take indication or mechanism wording. EMA takes a name, or indication and disease area wording. Drugs@FDA takes a name, applicant or approval dates. CRLs take a name, company or application number. FDA signals take a drug or report text. Withdrawals take a drug, indication or date. Purple Book takes a name or BLA.",
+  "properties": {
+    "applicant": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Case-insensitive sponsor_name prefix; drug name narrows results.",
+      "x-required-component": "drugsfda"
+    },
+    "application_type": {
+      "description": "Application type. nda,bla excludes ANDA; help search drug\nApplication type. nda,bla excludes ANDA.\nopenFDA labels lacking application numbers follow marked not-stated.",
+      "items": {
+        "$ref": "#/$defs/LabelApplicationType"
+      },
+      "type": "array",
+      "x-comma-separated": true,
+      "x-required-component": [
+        "openfda-label",
+        "drugsfda"
+      ]
+    },
+    "approved_from": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Earliest original_approval (inclusive YYYY[-MM[-DD]]). Without name/applicant, lists all in range, newest first.",
+      "x-required-component": "drugsfda"
+    },
+    "approved_to": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Latest original_approval (inclusive YYYY[-MM[-DD]]).",
+      "x-required-component": "drugsfda"
+    },
+    "classification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrugRecallClassification"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FDA recall classification; help search drug\nFDA recall classification.",
+      "x-required-component": "fda-drug-recall"
+    },
+    "company": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "CRL sponsor company phrase.",
+      "x-required-component": "fda-crl"
+    },
+    "device": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Presentation device (ignores case).",
+      "x-required-component": "purple-book"
+    },
+    "exact_term": {
+      "description": "Use typed text only (no drug-name widening).",
+      "type": "boolean"
+    },
+    "firm": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Exact phrase in recall firm name.",
+      "x-required-component": "fda-drug-recall"
+    },
+    "indication": {
+      "$ref": "#/$defs/Text",
+      "description": "Exact openFDA Indications and Usage or EMA indication and disease area text. No synonyms. Names narrow results.",
+      "x-required-component": [
+        "openfda-label",
+        "ema"
+      ]
+    },
+    "initiated_from": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Earliest recall initiation day, inclusive (YYYY-MM-DD).",
+      "x-required-component": "fda-drug-recall"
+    },
+    "initiated_to": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Latest recall initiation day, inclusive (YYYY-MM-DD).",
+      "x-required-component": "fda-drug-recall"
+    },
+    "limit": {
+      "default": 10,
+      "description": "Rows per page (Purple Book summaries return all rows).",
+      "format": "uint32",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "mechanism_of_action": {
+      "$ref": "#/$defs/Text",
+      "description": "Match exact wording, without synonyms or class inference.\n\"Janus kinase\" misses Jakafi, whose label says \"Janus Associated Kinases\".",
+      "x-required-component": "openfda-label"
+    },
+    "name_selector": {
+      "$ref": "#/$defs/DrugNameSelector",
+      "description": "ChEMBL name field. Default: preferred; help search drug\nChEMBL name field. Default: preferred.",
+      "x-required-component": "chembl"
+    },
+    "name_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "First-page name token. Keep filters unchanged."
+    },
+    "offset": {
+      "default": 0,
+      "description": "Rows to skip (Purple Book: presentation rows only).",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "prequalified_from": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Earliest prequalification (inclusive YYYY[-MM[-DD]]).",
+      "x-required-component": "who-pq"
+    },
+    "prequalified_to": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Latest prequalification (inclusive YYYY[-MM[-DD]]).",
+      "x-required-component": "who-pq"
+    },
+    "presentations": {
+      "description": "Return presentation rows, as do --strength and --device.",
+      "type": "boolean",
+      "x-required-component": "purple-book"
+    },
+    "query": {
+      "$ref": "#/$defs/Text",
+      "description": "Name or text. FDA signals search reports, withdrawals search indications or dates (YYYY[-MM[-DD]]).\nOptional for safety communications or with recall, WHO, label, applicant or approval filters.\nLabels and Drugs@FDA try exact names, then words.\nText search covers the whole label and cannot be limited to the boxed warning.\nRecall aliases keep display names.\nSafety communications match titles, linked names and text.\nZero matches does not establish that FDA issued no communication about this drug.\nFDA index: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications",
+      "x-positional": 0
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Recall reason phrase.",
+      "x-required-component": "fda-drug-recall"
+    },
+    "sort": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrugFdaSort"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Drugs@FDA order: newest (latest submission, incl; help search drug\nDrugs@FDA order: newest (latest submission, incl. supplements) or original-approval; recent first, undated last. Default: FDA order.",
+      "x-required-component": "drugsfda"
+    },
+    "source": {
+      "$ref": "#/$defs/DrugSource",
+      "default": "mychem",
+      "description": "Drug source. An empty name search may retry names from other; help search drug\nDrug source. An empty name search may retry names from other sources."
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Literal recall status.",
+      "x-required-component": "fda-drug-recall"
+    },
+    "strength": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Presentation strength (ignores case and spaces).",
+      "x-required-component": "purple-book"
+    },
+    "therapeutic_area": {
+      "$ref": "#/$defs/Text",
+      "description": "Therapeutic area, whole words ignoring case.",
+      "x-required-component": "who-pq"
+    }
+  },
+  "title": "DrugSearch",
+  "type": "object"
+}

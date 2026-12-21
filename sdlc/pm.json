@@ -1,43 +1,68 @@
 {
+  "ticketsGate": "RUSTUP_TOOLCHAIN=1.95.0 make landing-gate",
   "inertPaths": [
     "sdlc/plan.md",
     "sdlc/planning/*.md",
     "sdlc/tickets/*.md",
     "sdlc/decisions/*.md",
     "sdlc/records/*.md",
-    "sdlc/ideas/*.md"
+    "sdlc/data/*.md",
+    "ROADMAP.md"
   ],
-  "statusMappings": {
-    "resolved": "closed"
-  },
-  "ticketsGate": "make landing-gate",
   "milestones": {
     "file": "planning/milestones.md"
   },
+  "flow": "light",
   "releaseMilestones": [
     {
-      "name": "0.9.2",
-      "targetRef": "main",
-      "state": "settled"
-    },
-    {
-      "name": "0.9.3",
-      "targetRef": "main",
-      "state": "settled"
-    },
-    {
-      "name": "0.9.4",
-      "targetRef": "main",
+      "name": "1",
+      "targetRef": "origin/main",
       "state": "active"
     },
     {
-      "name": "0.9.5",
-      "targetRef": "main",
+      "name": "2",
+      "targetRef": "origin/main",
       "state": "active"
     },
     {
-      "name": "1.0",
-      "state": "settled"
+      "name": "3",
+      "targetRef": "origin/main",
+      "state": "active"
+    },
+    {
+      "name": "4",
+      "targetRef": "origin/main",
+      "state": "active"
+    },
+    {
+      "name": "5",
+      "targetRef": "origin/main",
+      "state": "active"
+    },
+    {
+      "name": "6",
+      "targetRef": "origin/main",
+      "state": "active"
+    },
+    {
+      "name": "7",
+      "targetRef": "origin/main",
+      "state": "active"
+    },
+    {
+      "name": "8",
+      "targetRef": "origin/main",
+      "state": "active"
+    },
+    {
+      "name": "9",
+      "targetRef": "origin/main",
+      "state": "active"
+    },
+    {
+      "name": "10",
+      "targetRef": "origin/main",
+      "state": "active"
     }
   ]
 }

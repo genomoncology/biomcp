@@ -1,6 +1,6 @@
 {
   "title": "BioMCP",
-  "description": "BioMCP is a single-binary CLI and MCP server for querying biomedical databases with one command grammar, compact markdown output, and local study analytics.",
+  "description": "BioMCP retrieves biomedical evidence for cancer care and human health research through a command line and the Model Context Protocol.",
   "license": "MIT",
   "upload_type": "software",
   "creators": [
@@ -20,5 +20,6 @@
     "clinical-trials",
     "genomics",
     "mcp"
-  ]
+  ],
+  "version": "1.0.0"
 }

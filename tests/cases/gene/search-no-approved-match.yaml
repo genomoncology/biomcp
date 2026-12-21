@@ -1,0 +1,26 @@
+feature: gene-search
+live_check: public
+story: An empty HGNC gene search reports the scope of the approved set it searched.
+replay: gene/search-no-approved-match
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [search, gene, RN7SL232P]
+    expect:
+      /status: complete
+      /page/total: 0
+      /page/returned: 0
+      /sources/0/state: ok
+      /sources/0/notices/*/message:
+        includes: HGNC gene search covers approved human gene records.
+      "": {omits: [next]}
+  - mcp_call:
+      name: gene
+      arguments:
+        action: search
+        search: {query: RN7SL232P}
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/notices/*/message:
+        includes: HGNC gene search covers approved human gene records.
+      "": {omits: [next]}

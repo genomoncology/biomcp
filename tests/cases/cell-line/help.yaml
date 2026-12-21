@@ -1,0 +1,95 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "cell-line-identity",
+  "steps": [
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "query",
+            "--limit",
+            "--offset",
+            "--species",
+            "--disease",
+            "--gene",
+            "--mutation",
+            "--protein",
+            "--exclude-derived"
+          ]
+        },
+        "/result/commands/0/description": "Search cell lines by name or identifier. Sources: cellosaurus.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.\nFields: accession, category, diseases, name, species, variations. Choose some with --fields a,b or a dotted path a.b (typed: fields list); always kept: accession, category, name.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 2703,
+      "run": [
+        "help",
+        "search",
+        "cell-line"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "id",
+            "section",
+            "--section-limit",
+            "--section-offset"
+          ]
+        },
+        "/result/commands/0/description": "Get cell line details and cross-references. Sources: cellosaurus.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/2/name": "--section-limit",
+        "/result/commands/0/arguments/2/maximum": 100,
+        "/result/commands/0/section_rule": "Omit for the default card; all returns default first pages without --section-limit or --section-offset, and no assay count.",
+        "/result/commands/0/sections/*/word": {
+          "includes_all_of": [
+            "names",
+            "identity",
+            "xrefs",
+            "variants",
+            "chembl",
+            "all"
+          ]
+        },
+        "/status": "complete"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 2350,
+      "run": [
+        "help",
+        "get",
+        "cell-line"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "id"
+          ]
+        },
+        "/result/commands/0/description": "Get a cell line's ChEMBL assay count. Sources: chembl.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 546,
+      "run": [
+        "help",
+        "cell-line",
+        "assay-count"
+      ]
+    }
+  ],
+  "story": "Cell line commands expose sections, paging, exact source identities and two parsed examples without response inference.",
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

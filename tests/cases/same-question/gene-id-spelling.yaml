@@ -1,0 +1,57 @@
+{
+  "feature": "id-spellings",
+  "story": "An HGNC ID typed in lower case and a cytoband typed in upper case name the same gene and the same band rows as their usual spelling.",
+  "live_check": "public",
+  "verified": "Replays the gene/main recording. Before the fix, the sweep in pm job j54943 got BRAF for HGNC:1097 and 65 genes for --band 9p21.3 but refusals for hgnc:1097 and --band 9P21.3.",
+  "replay": "gene/main",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "HGNC:1097"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:1097"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "hgnc:1097"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:1097"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "gene",
+        "--band",
+        "9p21.3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/band": "9p21.3",
+        "/page/total": 65
+      }
+    },
+    {
+      "run": [
+        "search",
+        "gene",
+        "--band",
+        "9P21.3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/band": "9p21.3",
+        "/page/total": 65
+      }
+    }
+  ]
+}

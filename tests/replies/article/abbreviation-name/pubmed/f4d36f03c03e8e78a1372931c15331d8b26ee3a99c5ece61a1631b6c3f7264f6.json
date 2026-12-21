@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "27d353f7f081cbb5574dc7bf6d67d13d1aa1d5bb67cc911c02551574448fb2aa"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796988106,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 99,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["30000607","30725802","31643550"],"30000607":{"uid":"30000607","pubdate":"2006","epubdate":"","source":"","authors":[],"lastauthor":"","title":"Abacavir.","sorttitle":"abacavir","volume":"","issue":"","pages":"","lang":["eng"],"nlmuniqueid":"","issn":"","essn":"","pubtype":["Review"],"recordstatus":"PubMed","pubstatus":"ppublish","articleids":[{"idtype":"bookaccession","idtypen":8,"value":"NBK501547"},{"idtype":"pubmed","idtypen":1,"value":"30000607"}],"history":[],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"","elocationid":"","doctype":"chapter","srccontriblist":[],"booktitle":"Drugs and Lactation Database (LactMed®)","medium":"Internet","edition":"","publisherlocation":"Bethesda (MD)","publishername":"National Institute of Child Health and Human Development","srcdate":"2006-","reportnumber":"","availablefromurl":"http://www.ncbi.nlm.nih.gov/books/NBK501547/","locationlabel":"","doccontriblist":[],"docdate":"2026 Nov 15","bookname":"lactmed","chapter":"LM656","sortpubdate":"2026/11/15 00:00","sortfirstauthor":"","vernaculartitle":""},"30725802":{"uid":"30725802","pubdate":"2024 Jan","epubdate":"","source":"","authors":[{"name":"Fernandez JVB","authtype":"Author","clusterid":""},{"name":"Munir A","authtype":"Author","clusterid":""}],"lastauthor":"Munir A","title":"Abacavir.","sorttitle":"abacavir","volume":"","issue":"","pages":"","lang":["eng"],"nlmuniqueid":"","issn":"","essn":"","pubtype":["Study Guide"],"recordstatus":"PubMed","pubstatus":"ppublish","articleids":[{"idtype":"bookaccession","idtypen":8,"value":"NBK537117"},{"idtype":"pubmed","idtypen":1,"value":"30725802"}],"history":[],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"","elocationid":"","doctype":"chapter","srccontriblist":[],"booktitle":"StatPearls","medium":"Internet","edition":"","publisherlocation":"Treasure Island (FL)","publishername":"StatPearls Publishing","srcdate":"2024 Jan-","reportnumber":"","availablefromurl":"http://www.ncbi.nlm.nih.gov/books/NBK537117/","locationlabel":"","doccontriblist":[{"name":"Fernandez JVB","authtype":"Author","clusterid":""},{"name":"Munir A","authtype":"Author","clusterid":""}],"docdate":"2024 Feb 1","bookname":"statpearls","chapter":"article-17000","sortpubdate":"2024/02/01 00:00","sortfirstauthor":"Fernandez JVB","vernaculartitle":""},"31643550":{"uid":"31643550","pubdate":"2012","epubdate":"","source":"","authors":[],"lastauthor":"","title":"Abacavir.","sorttitle":"abacavir","volume":"","issue":"","pages":"","lang":["eng"],"nlmuniqueid":"","issn":"","essn":"","pubtype":["Review"],"recordstatus":"PubMed","pubstatus":"ppublish","articleids":[{"idtype":"bookaccession","idtypen":8,"value":"NBK548225"},{"idtype":"pubmed","idtypen":1,"value":"31643550"}],"history":[],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"","elocationid":"","doctype":"chapter","srccontriblist":[],"booktitle":"LiverTox: Clinical and Research Information on Drug-Induced Liver Injury","medium":"Internet","edition":"","publisherlocation":"Bethesda (MD)","publishername":"National Institute of Diabetes and Digestive and Kidney Diseases","srcdate":"2012-","reportnumber":"","availablefromurl":"http://www.ncbi.nlm.nih.gov/books/NBK548225/","locationlabel":"","doccontriblist":[],"docdate":"2016 Jan 4","bookname":"livertox","chapter":"Abacavir","sortpubdate":"2016/01/04 00:00","sortfirstauthor":"","vernaculartitle":""}}}
+      }
+    }
+  ]
+}

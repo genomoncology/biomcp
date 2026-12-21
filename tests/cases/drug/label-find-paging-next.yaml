@@ -1,0 +1,33 @@
+feature: drug-label
+story: A current-label excerpt search with a section offset offers a runnable search for the same text in the same section, starting without paging.
+verified: BioMCP-Eval frozen-core-glm-part1-run, msl-3 call 10, replayed with the existing public openFDA pembrolizumab recording from j40257.
+replay: drug/label-no-boxed-warning
+config: {mcp_tool_mode: typed}
+steps:
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: [pembrolizumab], source: openfda-label, label_section: [clinical_studies], find: [KEYNOTE-189], section_offset: 1}
+    is_error: true
+    expect:
+      /error/code: usage.arguments
+      /error/option: --section-offset
+      /next/0/name: drug
+      /next/0/arguments/action: get
+  - follow: configure
+    expect: &excerpt
+      /status: complete
+      /query/find: [KEYNOTE-189]
+      /result/label/data/heading: clinical_studies
+      /result/label/data/search/matched: true
+  - run: [get, drug, pembrolizumab, --source, openfda-label, --label-section, clinical_studies, --find, KEYNOTE-189, --section-offset, "1"]
+    exit: 2
+    expect:
+      /error/code: usage.arguments
+      /error/option: --section-offset
+      /next/0/args:
+        includes_all_of: [get, drug, pembrolizumab, --source, openfda-label, --label-section, clinical_studies, --find, KEYNOTE-189]
+        excludes: --section-offset
+  - follow: configure
+    expect: *excerpt

@@ -1,0 +1,76 @@
+---
+title: NCI Clinical Trials Search (nci)
+description: "How BioMCP 1.0.0 uses NCI Clinical Trials Search: what it reads,
+  an example, the key, the use group, terms and limits."
+goal: Find what BioMCP reads from NCI Clinical Trials Search, which commands
+  reach it, its key, its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: nci
+kind: reference
+verified: 2026-12-04
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP searches the NCI Clinical Trials Search API and reads NCI trial records with your NCI key. Replies and `--disable-sources` use the name `nci`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `nci` |
+| Use group | `open` |
+| Terms | NCI Clinical Trials Search publisher terms; user's API key required |
+| Terms page | [https://www.cancer.gov/syndication/api](https://www.cancer.gov/syndication/api) |
+| Key | Required. Set it with `biomcp key set nci` or the environment variable `NCI_API_KEY`. See [`help key nci`](/reference/commands/help-key-nci/). |
+
+## Example
+
+<Example id="src-nci" />
+
+NCI was skipped because no key was configured, so the reply's status is `failed` and BioMCP exits with code 4. [Limits](#limits) says what the source needs.
+
+## Commands
+
+Pick this source with `--source nci` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp search biomarker`](/reference/commands/search-biomarker/) | Search NCI biomarker concepts by name or synonym. |
+| [`biomcp get biomarker`](/reference/commands/get-biomarker/) | Get NCI biomarker concepts by code. |
+| [`biomcp search organization`](/reference/commands/search-organization/) | Search clinical research organizations. |
+| [`biomcp search trial`](/reference/commands/search-trial/) | Finds clinical trials with the filters the selected registry supports. |
+| [`biomcp get trial`](/reference/commands/get-trial/) | Reads clinical trials by registry ID and optionally returns sections such as eligibility or locations. |
+
+## Limits
+
+NCI needs your own key. Without it BioMCP sends no request and reports `skipped` with reason `no-key`. BioMCP never falls back to ClinicalTrials.gov.
+
+## Cautions
+
+### Trial fields
+
+NCI trial replies use BioMCP's shared trial field names, not NCI's. A disease or intervention's NCIt code is `ncit_id`, NCI's `inclusion_indicator` is `inclusion`, and `is_lead_disease` is `lead`. Arms carry `label`, `kind` and `description`; `kind` uses the arm kinds NCI shares with ClinicalTrials.gov, and an arm type outside that list is kept as published in `unlisted_kind`. Each outcome carries `kind` (`primary`, `secondary` or `other`), `measure`, `description` and `time_frame`, and keeps NCI's own code in `kind_code`, such as `OTHER_PRE_SPECIFIED`. An outcome with a missing or new code is kept without `kind`, and a new code stays in `kind_code`. Structured eligibility gives `minimum_age`, `maximum_age`, `sex` and `healthy_volunteers` as other trials do, with NCI's text ages, sentinel values such as 999 Years included, kept as published, beside NCI's numeric ages. A sex value outside ALL, FEMALE and MALE is kept in `unlisted_sex`. Arm and outcome descriptions are NCI's plain text.
+
+Organization rows and matched trial sites drop NCI's `org_` prefix: `city`, `state_or_province`, `address_line_1` and so on. Coordinates are `latitude` and `longitude`, and `va` marks a Veterans Affairs site.
+
+### Organizations
+
+`search organization --source nci` needs your NCI key. It sends NCI's documented name, city, state or province, country, postal code, organization family and coordinate radius selectors. `--name` uses the publisher's partial match. Names are not unique, and NCI publishes no organization ID. Each search row includes the exact source name, location, trial count and optional published address, coordinates, family and public contacts. There is no organization get command.
+
+The count covers trials of every status, including closed trials. It does not count recruiting trials alone. BioMCP asks NCI once for every matching organization and keeps that result, and page commands page through it without asking again. When NCI refuses a search as too broad, the reply names the filters that can narrow it. A failed request is reported as a failure, never as zero matches.
+
+NCI trial facility searches use `sites.org_name` for an exact case-insensitive organization name. Each organization row offers this search as its next command. Each trial header shows the first locally equal site in publisher order and the number of equal sites. Site name, city, state and recruitment status retain source values. A listed site is not necessarily enrolling. If no returned site equals the requested name, the trial keeps its position and reports a `sites.org_name` problem. NCI facility searches refuse radius filters because NCI does not document that these filters bind one site.
+
+### Biomarker concepts
+
+`search biomarker --source nci --name PD-L1` searches NCI's [native](/concepts/glossary/#native) concept names and synonyms. `get biomarker C96022` searches by an exact NCIt code, here C96022 (CD274 Gene, PD-L1). Both require the user's NCI key. The public tier returns codes, name, type, trial count, synonyms, parent and ancestor codes, and native `eligibility_criterion` values. A code can return several native rows; BioMCP then returns candidates without choosing one. Counts cover NCI trials across statuses.
+
+These commands return terminology. `search diagnostic --biomarker` filters diagnostic tests, and `search trial --variant` searches literal variant text. Native inclusion and exclusion values remain source assertions and do not establish patient eligibility. BioMCP asks NCI once per search and pages through that result. A broad request can come back with filters to narrow it; a failed request is never reported as zero concepts.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources nci`, or add `"nci"` to `disable_sources` in `config.json`. The group `open` also excludes sources and fields in that [category](/concepts/glossary/#category). See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for NCI Clinical Trials Search is [Find clinical trials by condition, gene or variant](/how-to/find-trials/). [Data sources](/sources/) lists every source.

@@ -1,0 +1,67 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "18a820cea0ea200490462762d694ba44377fed79c665391f53c7691e04274658"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "assertions": {
+              "totalCount": 2,
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": "Mg"
+              },
+              "nodes": [
+                {
+                  "id": 61,
+                  "status": "ACCEPTED",
+                  "assertionType": "PREDICTIVE",
+                  "assertionDirection": "SUPPORTS",
+                  "significance": "SENSITIVITYRESPONSE",
+                  "ampLevel": "TIER_I_LEVEL_A",
+                  "disease": {
+                    "name": "Congenital Mesoblastic Nephroma",
+                    "doid": "4773"
+                  },
+                  "therapies": [
+                    {
+                      "name": "Larotrectinib"
+                    }
+                  ],
+                  "therapyInteractionType": null,
+                  "variantOrigin": "SOMATIC"
+                },
+                {
+                  "id": 71,
+                  "status": "ACCEPTED",
+                  "assertionType": "DIAGNOSTIC",
+                  "assertionDirection": "SUPPORTS",
+                  "significance": "POSITIVE",
+                  "ampLevel": "TIER_I_LEVEL_A",
+                  "disease": {
+                    "name": "Congenital Mesoblastic Nephroma",
+                    "doid": "4773"
+                  },
+                  "therapies": [],
+                  "therapyInteractionType": null,
+                  "variantOrigin": "SOMATIC"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "feature": "drug-native-sources",
+  "story": "Later exact authorities can supply an alias missing from the first exact record.",
+  "verified": "All records, names and cross-source relations in this replay are authored synthetic regression witnesses.",
+  "replay": "drug/source-aliases-review-later",
+  "steps": [
+    {
+      "expect": {
+        "/sources/0/source": "opentargets",
+        "/sources/0/state": "ok",
+        "/status": "complete",
+        "/result/items/0/id": "CHEMBL941",
+        "/query/query": "Canonical therapy"
+      },
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "EX-66",
+            "source": "opentargets",
+            "limit": 1
+          }
+        }
+      }
+    },
+    {
+      "expect": {
+        "/sources/0/source": "opentargets",
+        "/sources/0/state": "ok",
+        "/status": "complete",
+        "/result/header/id": "CHEMBL941",
+        "/query/input": "CHEMBL941"
+      },
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "EX-66",
+            "source": "opentargets"
+          }
+        }
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "live_check": "Authored synthetic alias responses; local replay only, excluded from provider live checks."
+}

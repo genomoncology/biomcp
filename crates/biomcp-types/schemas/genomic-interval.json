@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "Build": {
+      "description": "The assembly stated by the source; no default is inferred.",
+      "enum": [
+        "GRCh37",
+        "GRCh38"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Genome Reference Consortium human build 37.",
+        " Genome Reference Consortium human build 38."
+      ],
+      "x-enum-open": true
+    },
+    "Chromosome": {
+      "description": "A primary chromosome in the caller's reference build.",
+      "pattern": "^([1-9]|1[0-9]|2[0-2]|X|Y|MT)$",
+      "type": "string"
+    },
+    "Span0": {
+      "description": "A zero-based half-open span with ordered bounds; empty spans are valid.",
+      "properties": {
+        "end": {
+          "description": "Zero-based interbase end offset, excluded from the span.",
+          "format": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "start": {
+          "description": "Zero-based interbase start offset, included in the span.",
+          "format": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "Strand": {
+      "description": "Source-stated forward or reverse strand.",
+      "enum": [
+        "+",
+        "-"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Forward strand.",
+        " Reverse strand."
+      ],
+      "x-enum-open": true
+    }
+  },
+  "$id": "biodata.genomic-interval/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An assembly-qualified zero-based half-open source interval.",
+  "properties": {
+    "build": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Build"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source-stated assembly, omitted when absent."
+    },
+    "chromosome": {
+      "$ref": "#/$defs/Chromosome",
+      "description": "Canonical primary chromosome."
+    },
+    "span": {
+      "$ref": "#/$defs/Span0",
+      "description": "Checked zero-based half-open bounds; an empty span remains valid."
+    },
+    "strand": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Strand"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source-stated strand, if available."
+    }
+  },
+  "required": [
+    "chromosome",
+    "span"
+  ],
+  "title": "GenomicInterval",
+  "type": "object"
+}

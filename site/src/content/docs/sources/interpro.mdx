@@ -1,0 +1,55 @@
+---
+title: InterPro (interpro)
+description: "How BioMCP 1.0.0 uses InterPro: what it reads, an example, the
+  key, the use group, terms and limits."
+goal: Find what BioMCP reads from InterPro, which commands reach it, its key,
+  its terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: interpro
+kind: reference
+verified: 2026-12-04
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP reads InterPro domain and family matches for a protein. Replies and `--disable-sources` use the name `interpro`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `interpro` |
+| Use group | `open` |
+| Terms | CC0 |
+| Terms page | [https://interpro-documentation.readthedocs.io/en/latest/license.html](https://interpro-documentation.readthedocs.io/en/latest/license.html) |
+| Key | None. |
+
+## Example
+
+<Example id="src-interpro" />
+
+## Commands
+
+These commands can read InterPro through their own options or sections. They do not take `--source interpro`:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp protein domains`](/reference/commands/protein-domains/) | Lists the InterPro domains of one protein, five at a time. |
+| [`biomcp get protein`](/reference/commands/get-protein/) | Reads UniProt protein records by accession, and optionally sections such as domains or sequence. |
+
+## Limits
+
+Matches come from InterPro's member databases as InterPro reports them.
+
+## Cautions
+
+### Domains
+
+InterPro domain entries keep every location group and fragment. Families, sites and superfamilies retain their original types. The [native](/concepts/glossary/#native) count stays separate from the selected count.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources interpro`, or add `"interpro"` to `disable_sources` in `config.json`. The group `open` also excludes sources and fields in that [category](/concepts/glossary/#category). See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for InterPro is [Look up genes, proteins and pathways](/genes-and-proteins/). [Data sources](/sources/) lists every source.

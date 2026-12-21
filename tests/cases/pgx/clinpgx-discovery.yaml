@@ -1,0 +1,99 @@
+feature: clinpgx-annotations
+story: Find a gene-less clinical annotation by rsID or drug and narrow gene annotations before paging.
+live_check: Authored replay rows, with the gene-less accession from the source reach census.
+replay: pgx/clinpgx-discovery
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [search, pgx, --variant, rs12777823, --source, clinpgx]
+    expect:
+      /status: complete
+      /result/page/total_kind: observed
+      /result/items/0/accessionId: PA166134655
+      /result/items/0/location/rsid: rs12777823
+      /result/items/0/location: {omits: [genes]}
+      /result/items/0/levelOfEvidence/term: 1A
+      /next/0/args: {includes_all_of: [--annotation-id, PA166134655]}
+  - run: [search, pgx, --drug, warfarin, --source, clinpgx, --limit, '1']
+    expect:
+      /status: complete
+      /result/page/total: 4
+      /result/page/returned: 1
+      /result/items/0/accessionId: PA166134655
+      /next/0/args: {includes_all_of: [--drug, warfarin, --offset]}
+  - mcp_call:
+      name: gene
+      arguments:
+        action: pgx
+        pgx: {drug: warfarin, source: clinpgx, limit: 1, offset: 1}
+    expect:
+      /status: complete
+      /result/page/total: 4
+      /result/items/0/accessionId: PA100002
+  - run: [get, pgx, annotations, --gene, CYP2C9, --source, clinpgx, --section-limit, '1', --level, 1A, --drug, warfarin]
+    expect:
+      /status: complete
+      /result/page/total: 2
+      /result/page/returned: 1
+      /result/items/0/accessionId: PA100002
+      /next/1/args: {includes_all_of: [--level, 1A, --drug, warfarin]}
+  - run: [search, pgx, --drug, Warfarin, --source, clinpgx, --limit, '1']
+    expect:
+      /status: complete
+      /result/page/total: 4
+      /result/items/0/accessionId: PA166134655
+      /sources/*/source: {includes_all_of: [cpic, clinpgx]}
+  - run: [search, pgx, --drug, Platinum compounds, --source, clinpgx]
+    expect:
+      /status: complete
+      /result/page/total: 1
+      /result/items/0/accessionId: PA100007
+  - run: [get, pgx, annotations, --gene, CYP2C9, --source, clinpgx, --section-limit, '1', --level, 1A, --drug, Warfarin]
+    expect:
+      /status: complete
+      /result/page/total: 2
+      /result/items/0/accessionId: PA100002
+  - run: [get, pgx, annotations, --gene, nudt15, --source, clinpgx]
+    expect: &nudt15
+      /status: complete
+      /result/header/gene: NUDT15
+      /result/page/total: 1
+      /result/items/0/accessionId: PA100006
+      /sources/*/source: {includes_all_of: [hgnc, clinpgx]}
+  - run: [get, pgx, annotations, --gene, NUDT15, --source, clinpgx]
+    expect: *nudt15
+  - run: [get, pgx, annotations, --gene, MTH2, --source, clinpgx]
+    expect:
+      /status: complete
+      /result/header/gene: NUDT15
+      /result/page/total: 1
+      /result/items/0/accessionId: PA100006
+      /sources/0/source: hgnc
+      /sources/0/notices/0/message: MTH2 is an HGNC alias of NUDT15; this answer is for NUDT15.
+  - run: [get, pgx, annotations, --gene, MLL2, --source, clinpgx]
+    expect:
+      /status: partial
+      /incomplete/0/at: /query/gene
+      /incomplete/0/source: hgnc
+      /sources/0/notices/0/message: "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them."
+      /next/0/kind: disambiguate
+      /next/1/kind: disambiguate
+  - run: [get, pgx, annotations, --gene, NOTAREALGENE, --source, clinpgx]
+    exit: 1
+    expect:
+      /status: absent
+      /result/page/total: 0
+      /sources/0/source: hgnc
+      /sources/0/notices/0/message: HGNC names no current gene NOTAREALGENE; this answer is for NOTAREALGENE as typed.
+      /sources/*/source: {includes_all_of: [clinpgx]}
+  - run: [search, pgx, --drug, not-a-real-drug, --source, clinpgx]
+    exit: 1
+    expect:
+      /status: absent
+      "": {omits: [result, next]}
+  - run: [search, pgx, --variant, rs999999999, --source, clinpgx]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/0/source: clinpgx
+      /sources/0/state: failed
+      /sources/0/reason: bad-reply

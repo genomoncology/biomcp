@@ -1,0 +1,279 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/adec4fd2-6858-4c99-91d4-531f5f2a2d79/packaging.json",
+  "exchanges": [
+    {
+      "fetched": 1797600825,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "spl_version": 20,
+            "products": [
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4136-02",
+                    "package_descriptions": [
+                      "2  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4136-11",
+                    "package_descriptions": [
+                      "1.5 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1.34 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "Ozempic",
+                "product_code": "0169-4136"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4132-11",
+                    "package_descriptions": [
+                      "1.5 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4132-12",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4132-90",
+                    "package_descriptions": [
+                      "1.5 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4132-97",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1.34 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "Ozempic",
+                "product_code": "0169-4132"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4130-01",
+                    "package_descriptions": [
+                      "3 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4130-13",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1.34 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "Ozempic",
+                "product_code": "0169-4130"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4772-11",
+                    "package_descriptions": [
+                      "3 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4772-12",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4772-90",
+                    "package_descriptions": [
+                      "3 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4772-97",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "2.68 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "Ozempic",
+                "product_code": "0169-4772"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4181-03",
+                    "package_descriptions": [
+                      "3 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4181-13",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4181-90",
+                    "package_descriptions": [
+                      "3 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4181-97",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "0.68 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "Ozempic",
+                "product_code": "0169-4181"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1302-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1302-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1302-90",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1302-94",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "0.25 mg in 0.5 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "Ozempic",
+                "product_code": "0169-1302"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1305-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1305-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "0.5 mg in 0.5 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "Ozempic",
+                "product_code": "0169-1305"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1310-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1310-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1 mg in 0.5 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "Ozempic",
+                "product_code": "0169-1310"
+              }
+            ],
+            "published_date": "Jun 10, 2026",
+            "title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+            "setid": "adec4fd2-6858-4c99-91d4-531f5f2a2d79"
+          },
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/adec4fd2-6858-4c99-91d4-531f5f2a2d79/packaging.json"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "verified": "Native Reactome recording retained by the bounded discovery implementation and the existing pathway command tests; ordinary public pathway commands check these replies nightly.",
+  "live_check": "public",
+  "feature": "pathway-reactome",
+  "story": "Generated pathway examples execute through the same checked commands.",
+  "replay": "pathway/native",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "pathway",
+        "Signaling by EGFR"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 1578,
+      "is_error": false
+    },
+    {
+      "run": [
+        "search",
+        "pathway",
+        "Hemostasis"
+      ],
+      "expect": {
+        "/status": "complete"
+      },
+      "max_bytes": 1563,
+      "is_error": false
+    },
+    {
+      "run": [
+        "get",
+        "pathway",
+        "R-HSA-9652817"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/pathway/id": {
+          "equals": {
+            "namespace": "reactome",
+            "id": "R-HSA-9652817"
+          }
+        },
+        "/result/pathway/name": "Signaling by MAPK mutants",
+        "/result/pathway/species": "Homo sapiens",
+        "/result/pathway/version": "R-HSA-9652817.2",
+        "/result/release": "98"
+      },
+      "max_bytes": 887
+    },
+    {
+      "run": [
+        "get",
+        "pathway",
+        "R-HSA-177929"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/pathway/id": {
+          "equals": {
+            "namespace": "reactome",
+            "id": "R-HSA-177929"
+          }
+        },
+        "/result/pathway/name": "Signaling by EGFR",
+        "/result/pathway/species": "Homo sapiens",
+        "/result/pathway/version": "R-HSA-177929.6",
+        "/result/release": "98"
+      },
+      "max_bytes": 871
+    }
+  ]
+}

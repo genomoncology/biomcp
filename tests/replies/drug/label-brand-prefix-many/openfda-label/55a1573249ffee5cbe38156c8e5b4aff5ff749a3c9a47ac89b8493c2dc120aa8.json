@@ -1,0 +1,1251 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Sudafed%22%20OR%20openfda.generic_name%3A%22Sudafed%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1796710138,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 713,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-07",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 20
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "Sudafed Sinus Congestion Plus Cold Severe Day Acetaminophen, Pseudoephedrine MICROCRYSTALLINE CELLULOSE TITANIUM DIOXIDE CANDELILLA WAX CROSPOVIDONE, UNSPECIFIED POVIDONE, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED PSEUDOEPHEDRINE HYDROCHLORIDE PSEUDOEPHEDRINE ZINC STEARATE ACETAMINOPHEN ACETAMINOPHEN CROSCARMELLOSE SODIUM FD&C YELLOW NO. 6 ALUMINUM LAKE HYPROMELLOSE, UNSPECIFIED DT;C"
+              ],
+              "indications_and_usage": [
+                "Uses ■ temporarily relieves these common cold/flu symptoms: ■ minor aches and pains ■ headache ■ sore throat ■ nasal congestion ■ sinus congestion and pressure ■ helps clear nasal passages ■ promotes nasal and sinus drainage ■ temporarily reduces fever"
+              ],
+              "set_id": "537e1a0d-820d-c3f7-e063-6294a90a56ea",
+              "id": "537e1a0d-820e-c3f7-e063-6294a90a56ea",
+              "effective_time": "20260610",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "Sudafed Sinus Congestion Plus Cold Severe Day"
+                ],
+                "generic_name": [
+                  "ACETAMINOPHEN, PSEUDOEPHEDRINE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-659"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE",
+                  "ACETAMINOPHEN"
+                ],
+                "rxcui": [
+                  "1090743"
+                ],
+                "spl_id": [
+                  "537e1a0d-820e-c3f7-e063-6294a90a56ea"
+                ],
+                "spl_set_id": [
+                  "537e1a0d-820d-c3f7-e063-6294a90a56ea"
+                ],
+                "package_ndc": [
+                  "50580-659-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450114105"
+                ],
+                "unii": [
+                  "6V9V2RYJ8N",
+                  "362O9ITL9D"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Sudafed Sinus Congestion plus Cold Severe Day and Night Acetaminophen, Diphenhydramine, Pseudoephedrine Sudafed Sinus Congestion plus Cold Severe Night Acetaminophen, Pseudoephedrine, Diphenhydramine SILICON DIOXIDE CANDELILLA WAX CROSCARMELLOSE SODIUM CROSPOVIDONE, UNSPECIFIED FD&C BLUE NO. 1 ALUMINUM LAKE ACETAMINOPHEN ACETAMINOPHEN PSEUDOEPHEDRINE HYDROCHLORIDE PSEUDOEPHEDRINE HYPROMELLOSE, UNSPECIFIED MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE ZINC STEARATE TITANIUM DIOXIDE DIPHENHYDRAMINE HYDROCHLORIDE DIPHENHYDRAMINE NT;C Sudafed Sinus Congestion plus Cold Severe Day Acetaminophen, Pseudoephedrine CANDELILLA WAX CROSCARMELLOSE SODIUM CROSPOVIDONE, UNSPECIFIED FD&C YELLOW NO. 6 ALUMINUM LAKE ACETAMINOPHEN ACETAMINOPHEN PSEUDOEPHEDRINE HYDROCHLORIDE PSEUDOEPHEDRINE HYPROMELLOSE, UNSPECIFIED MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE ZINC STEARATE TITANIUM DIOXIDE DT;C"
+              ],
+              "indications_and_usage": [
+                "Uses ■ temporarily relieves these common cold/flu symptoms: ■ minor aches and pains ■ headache ■ sore throat ■ nasal congestion ■ sinus congestion and pressure ■ helps clear nasal passages ■ promotes nasal and sinus drainage ■ temporarily reduces fever",
+                "Uses ■ temporarily relieves these common cold/flu symptoms: ■ minor aches and pains ■ headache ■ sore throat ■ nasal congestion ■ sinus congestion and pressure ■ sneezing and runny nose ■ helps clear nasal passages ■ temporarily reduces fever"
+              ],
+              "set_id": "5382dcad-0337-4440-e063-6394a90a706e",
+              "id": "5382e4cc-3fc5-359e-e063-6394a90a169b",
+              "effective_time": "20260610",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "Sudafed Sinus Congestion plus Cold Severe Day and Night"
+                ],
+                "generic_name": [
+                  "ACETAMINOPHEN, DIPHENHYDRAMINE, PSEUDOEPHEDRINE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-660"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "rxcui": [
+                  "1090743",
+                  "1291711",
+                  "2744979"
+                ],
+                "spl_id": [
+                  "5382e4cc-3fc5-359e-e063-6394a90a169b"
+                ],
+                "spl_set_id": [
+                  "5382dcad-0337-4440-e063-6394a90a706e"
+                ],
+                "package_ndc": [
+                  "50580-660-16"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450114006"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Sudafed PE Sinus Pressure Plus Pain Acetaminophen and Phenylephrine hydrochloride CARNAUBA WAX TITANIUM DIOXIDE FD&C YELLOW NO. 6 ALUMINUM OXIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POWDERED CELLULOSE SODIUM STARCH GLYCOLATE TYPE A ACETAMINOPHEN ACETAMINOPHEN PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE PEACH SUPE;WL89"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves these symptoms associated with hay fever or other respiratory allergies, and the common cold: sinus congestion and pressure headache minor aches and pains nasal congestion promotes sinus drainage temporarily reduces fever"
+              ],
+              "set_id": "67428f4b-28be-4682-a9a9-781bf85089ff",
+              "id": "4ca7a50f-d59a-2b4f-e063-6394a90ad7ad",
+              "effective_time": "20260310",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "Sudafed PE Sinus Pressure Plus Pain"
+                ],
+                "generic_name": [
+                  "ACETAMINOPHEN AND PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Sportpharm LLC"
+                ],
+                "product_ndc": [
+                  "85766-183"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "ACETAMINOPHEN",
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1046378"
+                ],
+                "spl_id": [
+                  "4ca7a50f-d59a-2b4f-e063-6394a90ad7ad"
+                ],
+                "spl_set_id": [
+                  "67428f4b-28be-4682-a9a9-781bf85089ff"
+                ],
+                "package_ndc": [
+                  "85766-183-24"
+                ],
+                "original_packager_product_ndc": [
+                  "50580-435"
+                ],
+                "unii": [
+                  "362O9ITL9D",
+                  "04JA59TNSJ"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Sudafed Sinus Congestion 12 Hour Pseudoephedrine Hydrochloride CARNAUBA WAX SILICA CALCIUM PHOSPHATE, DIBASIC, DIHYDRATE HYDROXYPROPYL METHYLCELLULOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED PEG-20 SORBITAN OLEATE CI 77891 PSEUDOEPHEDRINE HYDROCHLORIDE PSEUDOEPHEDRINE SU12"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves nasal congestion due to the common cold, hay fever or other upper respiratory allergies temporarily relieves sinus congestion and pressure"
+              ],
+              "set_id": "0e4717a1-914b-466d-8bf0-d37ebc32fdb3",
+              "id": "51527d7c-26f4-4538-928e-f3ac2bba4f84",
+              "effective_time": "20250915",
+              "version": "12",
+              "openfda": {
+                "application_number": [
+                  "ANDA075153"
+                ],
+                "brand_name": [
+                  "Sudafed Sinus Congestion 12 Hour"
+                ],
+                "generic_name": [
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-4629"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1049154",
+                  "1049668"
+                ],
+                "spl_id": [
+                  "51527d7c-26f4-4538-928e-f3ac2bba4f84"
+                ],
+                "spl_set_id": [
+                  "0e4717a1-914b-466d-8bf0-d37ebc32fdb3"
+                ],
+                "package_ndc": [
+                  "50090-4629-0"
+                ],
+                "original_packager_product_ndc": [
+                  "50580-242"
+                ],
+                "unii": [
+                  "6V9V2RYJ8N"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "SUDAFED OM Sinus Severe No Drip Nasal Mist with Cooling Menthol Oxymetazoline Hydrochloride EUCALYPTOL MENTHOL CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED BENZALKONIUM CHLORIDE POLYETHYLENE GLYCOL, UNSPECIFIED MICROCRYSTALLINE CELLULOSE BENZYL ALCOHOL SODIUM PHOSPHATE, DIBASIC EDETATE DISODIUM SODIUM PHOSPHATE, MONOBASIC POVIDONE PROPYLENE GLYCOL WATER OXYMETAZOLINE HYDROCHLORIDE OXYMETAZOLINE"
+              ],
+              "indications_and_usage": [
+                "Uses ■ temporarily relieves nasal congestion due to: common cold hay fever upper respiratory allergies ■ temporarily relieves sinus congestion and pressure ■ shrinks swollen nasal membranes so you can breathe more freely"
+              ],
+              "set_id": "33fe0e49-3de5-8afd-e063-6294a90a0ad5",
+              "id": "33fe2091-3984-713a-e063-6394a90ad28c",
+              "effective_time": "20250502",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "SUDAFED OM Sinus Severe No Drip Nasal Mist with Cooling Menthol"
+                ],
+                "generic_name": [
+                  "OXYMETAZOLINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-368"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "NASAL"
+                ],
+                "substance_name": [
+                  "OXYMETAZOLINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1000990",
+                  "1001081"
+                ],
+                "spl_id": [
+                  "33fe2091-3984-713a-e063-6394a90ad28c"
+                ],
+                "spl_set_id": [
+                  "33fe0e49-3de5-8afd-e063-6294a90a0ad5"
+                ],
+                "package_ndc": [
+                  "50580-368-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450578020"
+                ],
+                "unii": [
+                  "K89MJ0S5VY"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "SUDAFED OM Sinus Severe No Drip Nasal Mist Oxymetazoline Hydrochloride BENZYL ALCOHOL CARBOXYMETHYLCELLULOSE SODIUM POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE BENZALKONIUM CHLORIDE OXYMETAZOLINE HYDROCHLORIDE OXYMETAZOLINE SODIUM PHOSPHATE, DIBASIC WATER MICROCRYSTALLINE CELLULOSE SODIUM PHOSPHATE, MONOBASIC EDETATE DISODIUM White to Off-White"
+              ],
+              "indications_and_usage": [
+                "Uses ■ temporarily relieves nasal congestion due to: common cold hay fever upper respiratory allergies ■ temporarily relieves sinus congestion and pressure ■ shrinks swollen nasal membranes so you can breathe more freely"
+              ],
+              "set_id": "33e6239b-364a-0e62-e063-6294a90a5047",
+              "id": "33e6239b-364b-0e62-e063-6294a90a5047",
+              "effective_time": "20250429",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "SUDAFED OM Sinus Severe No Drip Nasal Mist"
+                ],
+                "generic_name": [
+                  "OXYMETAZOLINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-364"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "NASAL"
+                ],
+                "substance_name": [
+                  "OXYMETAZOLINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1000990",
+                  "1001081"
+                ],
+                "spl_id": [
+                  "33e6239b-364b-0e62-e063-6294a90a5047"
+                ],
+                "spl_set_id": [
+                  "33e6239b-364a-0e62-e063-6294a90a5047"
+                ],
+                "package_ndc": [
+                  "50580-364-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450578013"
+                ],
+                "unii": [
+                  "K89MJ0S5VY"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Sudafed PE Head Congestion Plus Pain Ibuprofen and Phenylephrine Hydrochloride MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED STEARIC ACID TALC TITANIUM DIOXIDE IBUPROFEN IBUPROFEN PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE SILICON DIOXIDE CROSCARMELLOSE SODIUM LACTOSE MONOHYDRATE SUPE"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves these symptoms associated with the common cold or flu: headache fever sinus pressure nasal congestion minor body aches and pains reduces swelling of the nasal passages temporarily restores freer breathing through the nose"
+              ],
+              "set_id": "76513fb2-7323-4f1f-8a10-92f8f603cf97",
+              "id": "2ffbcc44-0ef3-b149-e063-6394a90ae7f5",
+              "effective_time": "20250310",
+              "version": "5",
+              "openfda": {
+                "application_number": [
+                  "ANDA203200"
+                ],
+                "brand_name": [
+                  "Sudafed PE Head Congestion Plus Pain"
+                ],
+                "generic_name": [
+                  "IBUPROFEN AND PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-436"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "IBUPROFEN",
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1369775"
+                ],
+                "spl_id": [
+                  "2ffbcc44-0ef3-b149-e063-6394a90ae7f5"
+                ],
+                "spl_set_id": [
+                  "76513fb2-7323-4f1f-8a10-92f8f603cf97"
+                ],
+                "package_ndc": [
+                  "50580-436-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450551207"
+                ],
+                "nui": [
+                  "N0000000160",
+                  "M0001335",
+                  "N0000175722"
+                ],
+                "pharm_class_moa": [
+                  "Cyclooxygenase Inhibitors [MoA]"
+                ],
+                "pharm_class_cs": [
+                  "Anti-Inflammatory Agents, Non-Steroidal [CS]"
+                ],
+                "pharm_class_epc": [
+                  "Nonsteroidal Anti-inflammatory Drug [EPC]"
+                ],
+                "unii": [
+                  "WK2XYI10QM",
+                  "04JA59TNSJ"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "SUDAFED OM Sinus Severe Original Oxymetazoline Hydrochloride BENZYL ALCOHOL SODIUM PHOSPHATE, DIBASIC EDETATE DISODIUM SODIUM PHOSPHATE, MONOBASIC POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE PROPYLENE GLYCOL WATER OXYMETAZOLINE HYDROCHLORIDE OXYMETAZOLINE"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves nasal congestion due to: common cold hay fever upper respiratory allergies temporarily relieves sinus congestion and pressure shrinks swollen nasal membranes so you can breathe more freely"
+              ],
+              "set_id": "1d089074-3969-ce6e-e063-6294a90aa70c",
+              "id": "291005be-b77a-be4a-e063-6294a90a04f0",
+              "effective_time": "20241212",
+              "version": "2",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "SUDAFED OM Sinus Severe Original"
+                ],
+                "generic_name": [
+                  "OXYMETAZOLINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-787"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "NASAL"
+                ],
+                "substance_name": [
+                  "OXYMETAZOLINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1000990",
+                  "1001081"
+                ],
+                "spl_id": [
+                  "291005be-b77a-be4a-e063-6294a90a04f0"
+                ],
+                "spl_set_id": [
+                  "1d089074-3969-ce6e-e063-6294a90aa70c"
+                ],
+                "package_ndc": [
+                  "50580-787-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450528018"
+                ],
+                "unii": [
+                  "K89MJ0S5VY"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Childrens SUDAFED PE Cold plus Cough Dextromethorphan hydrobromide and Phenylephrine hydrochloride ANHYDROUS CITRIC ACID CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED EDETATE DISODIUM FD&C BLUE NO. 1 FD&C RED NO. 40 GLYCERIN WATER SODIUM BENZOATE SODIUM CITRATE, UNSPECIFIED FORM SORBITOL SOLUTION SUCRALOSE DEXTROMETHORPHAN HYDROBROMIDE DEXTROMETHORPHAN PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves these symptoms due to the common cold, hay fever, or other upper respiratory allergies: cough nasal congestion sinus congestion and pressure"
+              ],
+              "set_id": "20e45243-3989-413a-bcf1-49d754ff2e44",
+              "id": "23508e92-0823-8827-e063-6394a90aeb9d",
+              "effective_time": "20241112",
+              "version": "12",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "Childrens SUDAFED PE Cold plus Cough"
+                ],
+                "generic_name": [
+                  "DEXTROMETHORPHAN HYDROBROMIDE AND PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-785"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DEXTROMETHORPHAN HYDROBROMIDE",
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1544873"
+                ],
+                "spl_id": [
+                  "23508e92-0823-8827-e063-6394a90aeb9d"
+                ],
+                "spl_set_id": [
+                  "20e45243-3989-413a-bcf1-49d754ff2e44"
+                ],
+                "package_ndc": [
+                  "50580-785-04"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "9D2RTI9KYH",
+                  "04JA59TNSJ"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "SUDAFED PE Head Congestion Plus Flu Severe Acetaminophen, Dextromethorphan Hydrobromide, Guaifenesin, and Phenylephrine Hydrochloride CROSCARMELLOSE SODIUM FD&C YELLOW NO. 5 FD&C YELLOW NO. 6 ALUMINUM OXIDE HYDROXYPROPYL CELLULOSE, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CARNAUBA WAX POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE ACETAMINOPHEN ACETAMINOPHEN DEXTROMETHORPHAN HYDROBROMIDE DEXTROMETHORPHAN GUAIFENESIN GUAIFENESIN PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE POLYSORBATE 80 SUPE;WL92"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves these symptoms due to the common cold: nasal congestion headache minor aches and pains cough sore throat sinus congestion and pressure helps loosen phlegm (mucus) and thin bronchial secretions to drain bronchial tubes and make coughs more productive temporarily reduces fever"
+              ],
+              "set_id": "1e528f78-0ced-4a06-935a-84056c921727",
+              "id": "21c26e65-49b8-35f4-e063-6394a90a8e0b",
+              "effective_time": "20241108",
+              "version": "9",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "SUDAFED PE Head Congestion Plus Flu Severe"
+                ],
+                "generic_name": [
+                  "ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, GUAIFENESIN, AND PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-450"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "ACETAMINOPHEN",
+                  "DEXTROMETHORPHAN HYDROBROMIDE",
+                  "GUAIFENESIN",
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1098435"
+                ],
+                "spl_id": [
+                  "21c26e65-49b8-35f4-e063-6394a90a8e0b"
+                ],
+                "spl_set_id": [
+                  "1e528f78-0ced-4a06-935a-84056c921727"
+                ],
+                "package_ndc": [
+                  "50580-450-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000193956",
+                  "N0000008867",
+                  "N0000009560"
+                ],
+                "pharm_class_epc": [
+                  "Expectorant [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Respiratory Secretion Viscosity [PE]",
+                  "Increased Respiratory Secretions [PE]"
+                ],
+                "unii": [
+                  "362O9ITL9D",
+                  "9D2RTI9KYH",
+                  "495W7451VQ",
+                  "04JA59TNSJ"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Sudafed PE Sinus Congestion Phenylephrine Hydrochloride CARNAUBA WAX D&C YELLOW NO. 10 ALUMINUM LAKE ALUMINUM OXIDE FD&C RED NO. 40 FD&C YELLOW NO. 6 MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POWDERED CELLULOSE SODIUM STARCH GLYCOLATE TYPE A TALC TITANIUM DIOXIDE PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE WL;80;PE"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves sinus congestion and pressure temporarily relieves nasal congestion due to the common cold, hay fever or other upper respiratory allergies"
+              ],
+              "set_id": "2ca08917-1a75-4365-8520-c083e6a4225a",
+              "id": "21ad7bba-a836-8d9d-e063-6294a90a371d",
+              "effective_time": "20241108",
+              "version": "6",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "Sudafed PE Sinus Congestion"
+                ],
+                "generic_name": [
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-437"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1049182",
+                  "1052767"
+                ],
+                "spl_id": [
+                  "21ad7bba-a836-8d9d-e063-6294a90a371d"
+                ],
+                "spl_set_id": [
+                  "2ca08917-1a75-4365-8520-c083e6a4225a"
+                ],
+                "package_ndc": [
+                  "50580-437-01",
+                  "50580-437-02",
+                  "50580-437-03"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450581365"
+                ],
+                "unii": [
+                  "04JA59TNSJ"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Sudafed Sinus 12 Hour Pressure plus Pain Naproxen sodium and Pseudoephedrine Hydrochloride TITANIUM DIOXIDE NAPROXEN SODIUM NAPROXEN PSEUDOEPHEDRINE HYDROCHLORIDE PSEUDOEPHEDRINE SILICON DIOXIDE HYPROMELLOSE, UNSPECIFIED LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POVIDONE, UNSPECIFIED TALC SUDAFED"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves these cold, sinus, and flu symptoms: sinus pressure minor body aches and pains headache nasal and sinus congestion (promotes sinus drainage and restores freer breathing through the nose) fever"
+              ],
+              "set_id": "305adca3-cdae-41e5-a10a-99d9dd0fe390",
+              "id": "21abbf03-2010-4650-e063-6294a90a6edb",
+              "effective_time": "20241108",
+              "version": "6",
+              "openfda": {
+                "application_number": [
+                  "ANDA076518"
+                ],
+                "brand_name": [
+                  "Sudafed Sinus 12 Hour Pressure plus Pain"
+                ],
+                "generic_name": [
+                  "NAPROXEN SODIUM AND PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-434"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "NAPROXEN SODIUM",
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1367426"
+                ],
+                "spl_id": [
+                  "21abbf03-2010-4650-e063-6294a90a6edb"
+                ],
+                "spl_set_id": [
+                  "305adca3-cdae-41e5-a10a-99d9dd0fe390"
+                ],
+                "package_ndc": [
+                  "50580-434-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450358165"
+                ],
+                "unii": [
+                  "9TN87S3A3C",
+                  "6V9V2RYJ8N"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Childrens Sudafed Nasal Decongestant Pseudoephedrine hydrochloride EDETATE DISODIUM FD&C BLUE NO. 1 FD&C RED NO. 40 GLYCERIN MENTHOL, UNSPECIFIED FORM POLOXAMER 407 POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE K90 WATER SACCHARIN SODIUM SODIUM BENZOATE SODIUM CITRATE, UNSPECIFIED FORM SORBITOL SOLUTION PSEUDOEPHEDRINE HYDROCHLORIDE PSEUDOEPHEDRINE ANHYDROUS CITRIC ACID"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves nasal congestion due to the common cold, hay fever or other upper respiratory allergies temporarily relieves sinus congestion and pressure promotes nasal and/or sinus drainage"
+              ],
+              "set_id": "52e9307b-ad38-4f65-bb2f-4fa262e82010",
+              "id": "21732f4a-40b0-b486-e063-6394a90a1536",
+              "effective_time": "20241108",
+              "version": "9",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "Childrens Sudafed Nasal Decongestant"
+                ],
+                "generic_name": [
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-536"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1049143",
+                  "1049770"
+                ],
+                "spl_id": [
+                  "21732f4a-40b0-b486-e063-6394a90a1536"
+                ],
+                "spl_set_id": [
+                  "52e9307b-ad38-4f65-bb2f-4fa262e82010"
+                ],
+                "package_ndc": [
+                  "50580-536-04"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "6V9V2RYJ8N"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Sudafed PE Sinus Pressure Plus Pain Acetaminophen and Phenylephrine hydrochloride CARNAUBA WAX TITANIUM DIOXIDE FD&C YELLOW NO. 6 ALUMINUM OXIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POWDERED CELLULOSE SODIUM STARCH GLYCOLATE TYPE A ACETAMINOPHEN ACETAMINOPHEN PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE PEACH SUPE;WL89"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves these symptoms associated with hay fever or other respiratory allergies, and the common cold: sinus congestion and pressure headache minor aches and pains nasal congestion promotes sinus drainage temporarily reduces fever"
+              ],
+              "set_id": "60183922-bfd3-4377-884a-51b2f0a4c93a",
+              "id": "21acd6b1-eb94-3ebb-e063-6294a90a9578",
+              "effective_time": "20241108",
+              "version": "6",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "Sudafed PE Sinus Pressure Plus Pain"
+                ],
+                "generic_name": [
+                  "ACETAMINOPHEN AND PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-435"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "ACETAMINOPHEN",
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1046378"
+                ],
+                "spl_id": [
+                  "21acd6b1-eb94-3ebb-e063-6294a90a9578"
+                ],
+                "spl_set_id": [
+                  "60183922-bfd3-4377-884a-51b2f0a4c93a"
+                ],
+                "package_ndc": [
+                  "50580-435-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "362O9ITL9D",
+                  "04JA59TNSJ"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "SUDAFED PE Pressure Plus Pain acetaminophen and phenylephrine hydrochloride CARNAUBA WAX FD&C YELLOW NO. 6 ALUMINUM OXIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 POWDERED CELLULOSE SODIUM STARCH GLYCOLATE TYPE A TITANIUM DIOXIDE ACETAMINOPHEN ACETAMINOPHEN PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE Peach SU;PE;WL;89"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves these symptoms associated with hay fever or other respiratory allergies, and the common cold: sinus congestion and pressure headache minor aches and pains nasal congestion promotes sinus drainage temporarily reduces fever"
+              ],
+              "set_id": "8538c291-9ce9-4866-b268-f4cbdb52f5bd",
+              "id": "217318f0-e484-c909-e063-6294a90a1bd1",
+              "effective_time": "20241108",
+              "version": "15",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "SUDAFED PE Pressure Plus Pain"
+                ],
+                "generic_name": [
+                  "ACETAMINOPHEN AND PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-547"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "ACETAMINOPHEN",
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1046378"
+                ],
+                "spl_id": [
+                  "217318f0-e484-c909-e063-6294a90a1bd1"
+                ],
+                "spl_set_id": [
+                  "8538c291-9ce9-4866-b268-f4cbdb52f5bd"
+                ],
+                "package_ndc": [
+                  "50580-547-25",
+                  "50580-547-73"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "362O9ITL9D",
+                  "04JA59TNSJ"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "SUDAFED PE SINUS CONGESTION diphenhydramine hydrochloride and phenylephrine hydrochloride Sudafed PE Siinus Congestion Phenylephrine Hydrochloride CARNAUBA WAX D&C YELLOW NO. 10 ALUMINUM LAKE FD&C RED NO. 40 FD&C YELLOW NO. 6 ALUMINUM OXIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POWDERED CELLULOSE SODIUM STARCH GLYCOLATE TYPE A TALC TITANIUM DIOXIDE PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE WL;80;PE SUDAFED PE SINUS CONGESTION PLUS ALLERGY Diphenhydramine Hydrochloride and Phenylephrine Hydrochloride CARNAUBA WAX FD&C BLUE NO. 1 ALUMINUM LAKE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POWDERED CELLULOSE SODIUM STARCH GLYCOLATE TYPE A TALC TITANIUM DIOXIDE DIPHENHYDRAMINE HYDROCHLORIDE DIPHENHYDRAMINE PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE PE;WL95"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves sinus congestion and pressure temporarily relieves nasal congestion due to the common cold, hay fever or other upper respiratory allergies",
+                "Uses temporarily relieves these symptoms due to hay fever or other upper respiratory allergies: runny nose sneezing itchy, watery eyes itching of the nose or throat nasal congestion temporarily relieves these symptoms due to the common cold: runny nose sneezing nasal congestion temporarily relieves sinus congestion and pressure"
+              ],
+              "set_id": "a38fdfb8-db89-487f-9b68-aa9152b91f5f",
+              "id": "216dcbdd-8eff-4427-e063-6294a90aed52",
+              "effective_time": "20241108",
+              "version": "5",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "SUDAFED PE SINUS CONGESTION"
+                ],
+                "generic_name": [
+                  "DIPHENHYDRAMINE HYDROCHLORIDE AND PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-239"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "rxcui": [
+                  "1049182",
+                  "1052767",
+                  "1052928",
+                  "2639176"
+                ],
+                "spl_id": [
+                  "216dcbdd-8eff-4427-e063-6294a90aed52"
+                ],
+                "spl_set_id": [
+                  "a38fdfb8-db89-487f-9b68-aa9152b91f5f"
+                ],
+                "package_ndc": [
+                  "50580-239-01"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "SUDAFED Sinus Congestion Pseudoephedrine Hydrochloride CARNAUBA WAX SILICON DIOXIDE D&C YELLOW NO. 10 ALUMINUM LAKE FD&C RED NO. 40 ALUMINUM OXIDE FD&C YELLOW NO. 6 HYPROMELLOSE, UNSPECIFIED FERRIC OXIDE RED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED SODIUM STARCH GLYCOLATE TYPE A TALC TITANIUM DIOXIDE PSEUDOEPHEDRINE HYDROCHLORIDE PSEUDOEPHEDRINE SU"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves sinus congestion and pressure temporarily relieves nasal congestion due to the common cold, hay fever or other upper respiratory allergies"
+              ],
+              "set_id": "c05d7e27-6821-468f-b27d-9c0b02a07b0f",
+              "id": "21707bfd-d78e-0f04-e063-6294a90a8945",
+              "effective_time": "20241108",
+              "version": "7",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "SUDAFED Sinus Congestion"
+                ],
+                "generic_name": [
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-363"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1049160",
+                  "1049529"
+                ],
+                "spl_id": [
+                  "21707bfd-d78e-0f04-e063-6294a90a8945"
+                ],
+                "spl_set_id": [
+                  "c05d7e27-6821-468f-b27d-9c0b02a07b0f"
+                ],
+                "package_ndc": [
+                  "50580-363-01",
+                  "50580-363-02",
+                  "50580-363-03"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300810865241"
+                ],
+                "unii": [
+                  "6V9V2RYJ8N"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Sudafed Sinus Congestion 12 Hour Pseudoephedrine Hydrochloride CARNAUBA WAX SILICON DIOXIDE DIBASIC CALCIUM PHOSPHATE DIHYDRATE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 TITANIUM DIOXIDE PSEUDOEPHEDRINE HYDROCHLORIDE PSEUDOEPHEDRINE SU12"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves nasal congestion due to the common cold, hay fever or other upper respiratory allergies temporarily relieves sinus congestion and pressure"
+              ],
+              "set_id": "d600b5d5-7d95-4ad6-a95b-6d73502743d7",
+              "id": "216de8df-46aa-927e-e063-6294a90aa11e",
+              "effective_time": "20241108",
+              "version": "4",
+              "openfda": {
+                "application_number": [
+                  "ANDA075153"
+                ],
+                "brand_name": [
+                  "Sudafed Sinus Congestion 12 Hour"
+                ],
+                "generic_name": [
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-242"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "PSEUDOEPHEDRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1049154",
+                  "1049668"
+                ],
+                "spl_id": [
+                  "216de8df-46aa-927e-e063-6294a90aa11e"
+                ],
+                "spl_set_id": [
+                  "d600b5d5-7d95-4ad6-a95b-6d73502743d7"
+                ],
+                "package_ndc": [
+                  "50580-242-01",
+                  "50580-242-02",
+                  "50580-242-03"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "6V9V2RYJ8N"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "SUDAFED PE Head Congestion Plus Mucus acetaminophen, guaifenesin, and phenylephrine hydrochloride CARNAUBA WAX CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE TITANIUM DIOXIDE TRIACETIN ACETAMINOPHEN ACETAMINOPHEN GUAIFENESIN GUAIFENESIN PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE SUPE;SU02"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves these symptoms associated with hay fever or other respiratory allergies, and the common cold: sinus congestion and pressure headache minor aches and pains nasal congestion helps loosen phlegm (mucus) and thin bronchial secretions to rid the bronchial passageways of bothersome mucus and make coughs more productive temporarily reduces fever"
+              ],
+              "set_id": "f0739186-41b9-4761-adf7-08101b30a18e",
+              "id": "21bd70b6-1f2f-75bc-e063-6294a90a61f3",
+              "effective_time": "20241108",
+              "version": "8",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "SUDAFED PE Head Congestion Plus Mucus"
+                ],
+                "generic_name": [
+                  "ACETAMINOPHEN, GUAIFENESIN, AND PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-447"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "ACETAMINOPHEN",
+                  "GUAIFENESIN",
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1243679"
+                ],
+                "spl_id": [
+                  "21bd70b6-1f2f-75bc-e063-6294a90a61f3"
+                ],
+                "spl_set_id": [
+                  "f0739186-41b9-4761-adf7-08101b30a18e"
+                ],
+                "package_ndc": [
+                  "50580-447-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000193956",
+                  "N0000008867",
+                  "N0000009560"
+                ],
+                "pharm_class_epc": [
+                  "Expectorant [EPC]"
+                ],
+                "pharm_class_pe": [
+                  "Decreased Respiratory Secretion Viscosity [PE]",
+                  "Increased Respiratory Secretions [PE]"
+                ],
+                "unii": [
+                  "362O9ITL9D",
+                  "495W7451VQ",
+                  "04JA59TNSJ"
+                ]
+              }
+            },
+            {
+              "spl_product_data_elements": [
+                "Childrens Sudafed PE NASAL DECONGESTANT Phenylephrine hydrochloride SODIUM CITRATE, UNSPECIFIED FORM SORBITOL SOLUTION SODIUM BENZOATE SUCRALOSE PHENYLEPHRINE HYDROCHLORIDE PHENYLEPHRINE ANHYDROUS CITRIC ACID CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED EDETATE DISODIUM FD&C RED NO. 40 GLYCERIN WATER BERRY"
+              ],
+              "indications_and_usage": [
+                "Uses temporarily relieves nasal congestion due to the common cold, hay fever or other upper respiratory allergies temporarily relieves sinus congestion and pressure"
+              ],
+              "set_id": "4dfd46e4-b9f9-464d-aa47-e8fa9e526a5d",
+              "id": "23506802-1f31-c967-e063-6394a90a2e7f",
+              "effective_time": "20241104",
+              "version": "11",
+              "openfda": {
+                "application_number": [
+                  "M012"
+                ],
+                "brand_name": [
+                  "Childrens Sudafed PE NASAL DECONGESTANT"
+                ],
+                "generic_name": [
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "50580-784"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "PHENYLEPHRINE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "692479"
+                ],
+                "spl_id": [
+                  "23506802-1f31-c967-e063-6394a90a2e7f"
+                ],
+                "spl_set_id": [
+                  "4dfd46e4-b9f9-464d-aa47-e8fa9e526a5d"
+                ],
+                "package_ndc": [
+                  "50580-784-04"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300450537041"
+                ],
+                "unii": [
+                  "04JA59TNSJ"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796764980,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5916,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:3430\tERBB2\terb-b2 receptor tyrosine kinase 2\tprotein-coding gene\tgene with protein product\tApproved\t17q12\t\"NEU|HER-2|CD340|HER2|c-ERB2|c-ERB-2|MLN-19|p185(erbB2)\"\t\"neuro/glioblastoma derived oncogene homolog|human epidermal growth factor receptor 2|metastatic lymph node gene 19\"\tNGL\t\"v-erb-b2 avian erythroblastic leukemia viral oncogene homolog 2 (neuro/glioblastoma derived oncogene homolog)|v-erb-b2 avian erythroblastic leukemia viral oncogene homolog 2\"\t\"CD molecules|Minor histocompatibility antigens|Erb-b2 receptor tyrosine kinases|MicroRNA protein coding host genes\"\t\"471|870|1096|1691\"\t2001-06-22\t\t2014-12-19\t2023-01-20\t2064\tENSG00000141736\tOTTHUMG00000179300\tuc002hso.4\tX03363\tNM_004448\t\"CCDS32642|CCDS45667|CCDS74052|CCDS77016|CCDS77017|CCDS92296\"\tP04626\t\"2903500|2885835|1675005\"\tMGI:95410\tRGD:2561\tLRG_724|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_724.xml\tERBB2\t164870\t\t\t\t\t\t\t\t\t\tHGNC:3430\t\t\tCD340\t\t\t\t\t\t\tHGNC:3430\t\"ENST00000269571.10|NM_004448.4\"\tHGNC:3430\nHGNC:7133\tKMT2D\tlysine methyltransferase 2D\tprotein-coding gene\tgene with protein product\tApproved\t12q13.12\t\"ALR|MLL4|CAGL114\"\t\"histone-lysine N-methyltransferase 2D|ALL1-related\"\t\"TNRC21|MLL2\"\t\"trinucleotide repeat containing 21|myeloid/lymphoid or mixed-lineage leukemia 2|lysine (K)-specific methyltransferase 2D\"\t\"PHD finger proteins|Histone lysine methyltransferases|SET domain containing|MLL3/MLL4 containing histone-lysine N-methyltransferase complex subunits\"\t\"88|487|1399|4178\"\t1998-10-14\t2013-05-09\t2016-02-12\t2023-01-20\t8085\tENSG00000167548\tOTTHUMG00000166524\t\tAF010403\tNM_003482\tCCDS44873\tO14686\t\"9247308|24240169\"\tMGI:2682319\tRGD:2324324\t\tKMT2D\t602113\t\t\t\t\t239011\t\t\t\t\tHGNC:7133\t\t\t\t\t2.1.1.364\t\t\t\t\tHGNC:7133\t\"ENST00000301067.12|NM_003482.4\"\tHGNC:7133\nHGNC:15840\tKMT2B\tlysine methyltransferase 2B\tprotein-coding gene\tgene with protein product\tApproved\t19q13.12\t\"KIAA0304|MLL2|TRX2|HRX2|WBP7|MLL1B|MLL4|CXXC10\"\t\"myeloid/lymphoid or mixed-lineage leukemia (trithorax homolog, Drosophila) 4|Histone-lysine N-methyltransferase 2B\"\t\tlysine (K)-specific methyltransferase 2B\t\"PHD finger proteins|Zinc fingers CXXC-type|Histone lysine methyltransferases|SET domain containing|MLL1/MLL2 containing histone-lysine N-methyltransferase complex subunits\"\t\"88|136|487|1399|4177\"\t2013-05-09\t\t2016-02-12\t2023-01-20\t9757\tENSG00000272333\tOTTHUMG00000048119\t\tAJ007041\tNM_014727\tCCDS46055\tQ9UMN6\t\"10409430|10637508|27839873|25561738\"\tMGI:109565\tRGD:7678027\t\t\t606834\t\t\t\t\t\t\t\t\t\tHGNC:15840\t\t\t\t\t2.1.1.364\t\t\t\t\tHGNC:15840\t\"ENST00000420124.4|NM_014727.3\"\tHGNC:15840\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "10c165bb9f3cd89d71fdbdda248d3d7e5797374bdbd0fcc1f21f67413599ef6c"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796213547,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 69,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"assertions":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":7,"status":"ACCEPTED","assertionType":"PREDICTIVE","assertionDirection":"SUPPORTS","significance":"SENSITIVITYRESPONSE","ampLevel":"TIER_I_LEVEL_A","disease":{"name":"Melanoma","doid":"1909"},"therapies":[{"name":"Trametinib"},{"name":"Dabrafenib"}],"therapyInteractionType":"COMBINATION","variantOrigin":"SOMATIC"}]}}}
+      }
+    }
+  ]
+}

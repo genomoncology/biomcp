@@ -1,0 +1,69 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=breast%20cancer&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 0,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "numFound": 5,
+      "start": 0,
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0007254",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0007254",
+        "label": "breast cancer",
+        "obo_id": "MONDO:0007254",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_1612",
+        "ontology_name": "doid",
+        "ontology_prefix": "DOID",
+        "short_form": "DOID_1612",
+        "label": "breast cancer",
+        "obo_id": "DOID:1612",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0004989",
+        "ontology_name": "mondo",
+        "ontology_prefix": "MONDO",
+        "short_form": "MONDO_0004989",
+        "label": "breast carcinoma",
+        "obo_id": "MONDO:0004989",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C4872",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C4872",
+        "label": "Breast Carcinoma",
+        "obo_id": "NCIT:C4872",
+        "type": "class"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C118809",
+        "ontology_name": "ncit",
+        "ontology_prefix": "NCIT",
+        "short_form": "NCIT_C118809",
+        "label": "Childhood Breast Carcinoma",
+        "obo_id": "NCIT:C118809",
+        "type": "class"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

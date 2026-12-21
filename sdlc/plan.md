@@ -1,40 +1,91 @@
-# BioMCP plan
+# Plan: finish BioMCP 1.0
 
-This plan says what BioMCP builds next, why, and in what order. Read status from pm. Work on the 1.0 line stays paused.
+Ticket state lives in Relay; tickets filed before 2026-12-09 and parked for publication (0294, 0401) finish on pm. This plan gives the promises and the order. Earlier versions of this file are in Git.
 
-## 0.9.4: ship what we know is broken, fixed
+## Promises
 
-1. Release blockers first: the security updates (2308 lock pins, 2309 rmcp 2.1) and the installed-wheel cleanup ownership (2310).
-2. Test reliability from the root cause record 2299, so full checks fail only on product bugs: 2299 to 2304, the advisory-gate scope (2307) and the focused Python environment. Then add the checks that stop new fixed waits and paused clocks mixed with real sockets.
-3. Process fixes from Ian's 2026-10-20 assessment that make the release path cheaper: one release document, release-only checks run earlier, the landing gate booking its real need, and removal of leftover pipeline scripts and re-stamping checkers.
-4. Full FDA approval history (2272), adopted with its recorded provider replies and normal source review.
-5. Feature coverage linked to outside-in behavior, with one valid baseline and a nightly/release floor. Complete records cleanup (2306) before the release rehearsal.
-6. Fixes Ian moved in from 0.9.5 after research's 0.9.4 recheck: the Rust toolchain pin and declared gate tools (2324, landed alone because it changes the gate), recovery of papers from dropped coding spellings (2327), BLENREP approvals for belantamab mafodotin (2328) and PubTator3 row status (2329).
-7. Then the cache hot path (2326), the credential cleanup (2332) and the merged release inventory (2333), which Ian moved in to clear every known issue.
-8. Fresh admission (2330) after all of these: final main check, Linux offline run and full untagged rehearsal on the new candidate. Ian publishes.
+- BioMCP proxies public sources and makes no clinical decisions. A reply that is complete for the wrong thing is a bug (Ian, 2026-12-08).
+- The same question gets the same answer (ticket 1405).
+- 1.0 is done when the release checks pass and Ian, after the persona run he starts, says it ships. Accuracy and efficiency are judged separately, and any wrong fact counts against us ([how it finishes](decisions/2026-12-20-ian-starts-the-last-persona-run.md)), and BioMCP builds on BioData pinned behind the scenes ([decision](decisions/2026-12-03-biomcp-builds-on-biodata-in-1-0.md), [how it finishes](decisions/2026-12-09-finish-the-biodata-move-for-1-0.md), [unpublicized for 1.0](decisions/2026-12-14-biodata-stays-unpublicized-for-1-0.md)).
+- Nothing is published, tagged or deployed without Ian's go. Private main publishes nothing.
+- No check, limit or allow list is loosened to pass, and the release has no allow-list entries.
 
-Exit: every 0.9.4 ticket lands or is withdrawn, main passes its full local check, the Linux fresh-clone offline run passes, and one full manual release rehearsal passes on final main without a tag. Ian then authorizes the tag.
+## Where things stand, 2026-12-09
 
-## 0.9.5: prove BioMCP helps clinicians' agents
+Main 229d86bac passed the full run (landing gate and nightly live check; the same-question sweep had 0 of 394 groups failing). Ian then asked for a whole-project assessment before release. Its records: [architecture and BioData audit](records/2026-12-09-architecture-and-biodata-audit.md), [docs review](records/2026-12-09-docs-review-release-candidate.md), [spot check with a third model](records/2026-12-09-terra-spot-check.md) and the hosting audit in the hosting repository. Old branches and worktrees of landed tickets were removed the same day.
 
-1. Measure whether an agent answers cancer care questions better with BioMCP (ideal-state gap: nobody measures agent success), following `sdlc/planning/2026-10-03-prove-agent-value.md`.
-2. Prove trial answers correct against keys taken from ClinicalTrials.gov itself (ideal-state gap: nothing proves the trial answers are correct).
+What it found:
 
-Lanes run in parallel where their claims do not collide. Accepted tickets land in batches through one lander, with one candidate landing gate per batch. All assessment and reliability work stays in 0.9.4. Run the full main check once on the final candidate before the full untagged rehearsal; nightly qualification will own its additional checks when scheduling is available.
+- Layering, CLI and MCP parity, and generated JSON with schemas are in good shape and enforced by tests.
+- BioData is not finished: 237 content types are still declared in core (222 in `biomcp-types`, 15 in the adapters), and three finished tickets (1393, 1394, 1396) say more than landed.
+- The docs branch had not merged the name-rule work and disagrees with main in about a dozen pages; release notes on main are stale in five places.
+- Six spot-check cases all graded A or A−, with no wrong fact, and five reply faults that cost agents calls.
+- The live hosted service still runs the 2026-11-16 build.
 
-## Hardest problems
+## Order
 
-These are the hardest problems BioMCP faces today, written for readers outside the team.
+1. Now, in parallel: combination names without commas (1433); the docs line lands on main with every docs-review fix (1432); label-history refusals and limits (1434); `fields` inside the MCP action object (1435); then drug search under parallel load (1436, after 1433).
+2. The BioData move, as [planned](planning/biodata-move.md): wave 0 (a guard test that fails when a content type is added to core; BioData carries its published schemas; one document per `biodata.*` schema ID), then seven family pairs in wave 1 and seven in wave 2, then closing (the guard's pending lists are empty and removed, tickets 1393, 1394 and 1396 are true, BioData's move list is closed and versioned, the schema baseline is reset to the main commit the tag is cut from, and the tag must hold exactly those schemas). Core main re-pins BioData once per wave, by the lander.
+2a. BioData stays unpublicized for 1.0 (Ian, 2026-12-14; [decision](decisions/2026-12-14-biodata-stays-unpublicized-for-1-0.md)): BioMCP 1.0 ships with BioData pinned at an exact Git commit behind the scenes and does not wait for a public BioData 1.0 tag. Public website pages, release notes, roadmap, and public schema/field descriptions stop advertising BioData as a standalone product; a schema change still re-cuts the 1.0.0 baseline (`make schema-baseline-recut`). This supersedes the 2026-12-13 wait (Jarvis question 2067).
+3. Each ticket that changes a reply updates its docs pages and saved replies in the same change; site examples are re-recorded once after the last wave.
+4. Qualification on the final commit: the full suite, the nightly live check, one stress run and the full rehearsal. The PM then tells Ian it is ready and stops.
+5. Hosting re-pins to that commit and the final docs commit (hosting 0058) and prepares both images.
+6. The persona run, when Ian says: "Another run of personas will be done by us when I say. And then we will look at accuracy and efficiency. And evaluate agents and CLI" (2026-12-20, via Jarvis question 16036). It is prepared beforehand, and no model runs on it before he starts it. He, Jarvis and the PM read the results together.
+7. Ian's go (2026-12-10, via Jarvis question 862): "happy to publish it once everything's passing and it goes through another adversarial review." So once final qualification passes, a fresh reviewer runs `skills/adversarial-project-review`, blockers are fixed, then, in one release session: deploy hosting from the approved candidate, check that biomcp.org serves the 1.0 installer (`release/check_installer.py`, which the tag workflow requires), join the public history and tag (0294), publish the site. The 2026-12-12 adversarial review (finding R1) found the earlier order, tag before deploy, could not publish.
 
-1. **Many outside sources, one answer.** BioMCP answers from dozens of public biomedical services with different speeds, rate limits and outages. A combined search waits for its slowest source, and one slow service can dominate the reply time.
-2. **Naming variants without guessing.** The same protein change can be written several ways and numbered differently on different transcripts. BioMCP must match the forms a clinician means and refuse rather than return a confident wrong variant.
-3. **Telling drugs, diseases and genes apart.** Brand names, combinations, biosimilars and ambiguous abbreviations such as MM or MF can point to the wrong record. BioMCP must pick the reading a clinician means or say why it cannot.
-4. **Getting full text and supplements.** Many papers sit behind paywalls, publishers refuse scripted downloads, and old scans carry no text. BioMCP must find what is openly available and say plainly when it is not.
-5. **A shared local cache that never breaks a request.** The cache must be fast and safe when many programs and a server use it at once on Windows, macOS and Linux, through upgrades, full disks and damaged files.
-6. **Honoring source licenses.** Users must be able to switch off sources whose terms they cannot accept, including data those sources reach through other services, and BioMCP's records of each source's terms must stay accurate.
-7. **Honest errors.** A user or AI agent needs to know whether a setting is wrong, a source is down, or the data does not exist, because each calls for a different next step.
-8. **Testing against live services without flaky results.** Tests replay recorded provider replies offline, and any test that silently reaches the network or the tester's own files gives results that differ by machine.
-9. **The same results on every platform.** Tests can pass on one operating system and fail on another, and routine testing on Windows is limited.
-10. **Releases that pass on the first rehearsal.** Each full release rehearsal builds every package from a clean machine, and gaps in clean-machine setup have forced repeated rehearsals.
-11. **Build time on a large codebase.** BioMCP has over 300,000 lines of Rust, nearly half of it tests, and development builds got slower in 0.9.3 even as tests got faster.
-12. **Tests that prove what users run.** Some code paths are tested through test-only helpers instead of the code users run, and the suite must keep only tests that prove real behavior.
+## How work lands
+
+- Developers and reviewers follow `repos/agents/skills/team.md` on Relay. A developer runs about three jobs per ticket (`repos/agents/skills/developer.md`): the targeted test red, then green with every focused target in one combined job, then `relay ticket check` once on the final pushed tip; more only for a question it names. A fresh reviewer reads the developer's job logs, runs at most one job for a question it names in the verdict, and accepts or rejects; `relay ticket land` runs `make landing-gate` on the squashed candidate. Nothing lands on a narrower check: on 2026-12-04 hand-landed batches gated with handoff-check let a broken client check reach main.
+- When a ticket changes the shared Rust case runner, run `cargo clippy --locked -p biomcp --test cases --test tools -- -D warnings` first in its focused check.
+- Use the answer, command and reply to find the cause before filing a fix, and put a confirmed gap in the owning tool, reply or guidance. Rewrite a question that asks for something the source does not return ([source fidelity decision](decisions/2026-12-01-review-answers-against-source-apis.md)).
+- The long stress suite runs once at final qualification, not at every landing.
+
+## Efficiency
+
+- Cost: 20 million tokens per landed ticket from December 19, 5 PM to December 20, 8 AM (119 million for six). The dearest was the drug-name redesign, 1608, at 50 million. It is paused until after 1.0.
+- Biggest waste: queued jobs that fail late on structure, lint or stale generated files, and developers waiting for them.
+- What we do: every fix loop uses `quick`; one full check per batch; `make handoff-check` shows every quick failure in one run.
+- Fast check: `quick make handoff-check`.
+- Not cut: a live read for a live-source fix, a fresh review of risky code, and the full check before landing.
+
+## Waiting on Ian
+
+Questions for Ian go through Jarvis, who asks him in chat (Ian, 2026-12-20).
+
+Only Ian can do these before the release:
+
+- Start the persona run, once the release checks have passed, and look at its results.
+- Give the final go after that.
+- Check both PyPI projects ([steps](../release/pypi.md)). Only an owner can allow the 1.0 workflow to upload.
+- Read the new PyPI page for [biomcp-cli](../release/biomcp-cli.md). He approved the one for [biomcp-python](../release/biomcp-python.md) on 2026-12-20.
+
+Decided on 2026-12-20:
+
+- 1.0 ships when it is done: "Software when done. Don't track pr." No press release is planned for here.
+- "Take out fhir": nothing public in 1.0 mentions it, and it is promised for no version.
+- Drug names ship as they are. The redesign (1608) waits until after 1.0 and starts with its answers and design.
+- `biomcp-python` becomes a way to install the new BioMCP. A Python library (1614) is a longer-term goal.
+
+Hosted stays restricted for 1.0 (Ian, 2026-12-10, question 879: "That's fine. Let's keep it in restricted mode.")
+
+Ian answered the publish decisions on 2026-12-10 (Jarvis question 866): the LICENSE names the company (ticket 1466); the hosted legal pages follow GenomOncology's website terms and privacy policy, which the privacy officer and CFO reviewed (hosting 0165); the sign-in provider's test clients are cleaned up just before the deploy; Ian signs in to AWS when the release is tagged (now proposed: at the start of the release session, since the deploy precedes the tag; asked through Jarvis); internal names in public history stay; the old local `biomcp` folder is archived after 1.0.
+
+- BioMCP's own policies v1.2 (2025-06-18) are the hosted legal text: Ian approved on 2026-12-11 (Jarvis question 1258); hosting 0167 landed.
+
+
+## Publication
+
+Prepare one local merge with current public main as first parent and the approved final candidate as second, preserving old history and tags. After explicit approval, push only the `v1.0.0` tag on that merge. Its workflow qualifies, publishes, checks public-channel installs and promotes. Fast-forward public main only after success; failure leaves public main untouched. Ticket 0294 owns this sequence. There is no promised release date.
+
+## After 1.0
+
+- Drug names: replace the live guessing across sources with a local drug-name table, judged by the 1,058 recorded answers (tickets 1608 and 1616).
+
+Ian's direction of 2026-10-29 (relayed in m14819): BioMCP becomes the data and control plane for precision-medicine context for agents. It reaches FHIR servers and OMOP databases through adapters that turn their replies into BioData values, with no ORM and no hand-written API client. FHIR search and FHIRPath become BioMCP getters, and OHDSI's queries become BioMCP commands. None of this changes 1.0, and it is promised for no version (Ian, 2026-12-20: "Take out fhir").
+
+- For clinical records only (FHIR and OMOP), BioData types only the small values: time with precision, decimal, unit, quantity, coded value, identifier, record key, source and loss (BioData's ruling of 2026-10-30, m15631). Record shapes, FHIR and OMOP adapters, SQL on FHIR views and query logic live in BioMCP, because FHIR R4 to R6 and OMOP 5.3 to 5.4 all stay live.
+- FHIR commands: search and get patient with sections, search observation, condition, medication and encounter, get report, each planned from the server's capability statement with fixed fallbacks and echoed requests, and a sync command that fills an offline store through bulk export.
+- OMOP commands: concept search and hierarchy, concept set resolution, person search and profile, Phenotype Library cohorts, counts and attrition, characteristics, incidence, and database summary and quality, running OHDSI's declarative artifacts (Circe, SqlRender, QueryLibrary, Achilles, DataQualityDashboard) natively in Rust, with OHDSI tools only as reference answers in tests.
+- Open questions for planning: cohort counts break get study's promise to calculate no frequencies; real databases need a minimum cell count (OHDSI's default is 5); and whether linking a FHIR library counts as running another tool.
+- BioData's experiments 507 and 508 tested shared clinical records and found that they failed across backends; planning starts from 508's record findings (encounter kind, observation stay, microbiology shape, medication kind).
+- Licensed data stays private: GENIE, UMLS, TCGA, JAX-CKB and all other licensed material live only in private repositories, private experiments or our machines, and public ISCN tests share nothing with the ISCN book's examples.

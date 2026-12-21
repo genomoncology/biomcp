@@ -1,0 +1,437 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ee06186f-2aa3-4990-a760-757579d8f77b/packaging.json",
+  "exchanges": [
+    {
+      "fetched": 1797600814,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "spl_version": 19,
+            "products": [
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4525-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4525-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4525-90",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4525-94",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "0.25 mg in 0.5 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4525"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4505-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4505-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "0.5 mg in 0.5 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4505"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4501-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4501-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1.0 mg in 0.5 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4501"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4517-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4517-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1.7 mg in 0.75 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4517"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4524-01",
+                    "package_descriptions": [
+                      "0.75 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4524-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "2.4 mg in 0.75 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4524"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4572-01",
+                    "package_descriptions": [
+                      "0.75 mL in 1 SYRINGE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4572-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "7.2 mg in 0.75 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4572"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1602-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1602-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1602-90",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1602-94",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "0.5 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-1602"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1605-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1605-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-1605"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1610-01",
+                    "package_descriptions": [
+                      "0.5 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1610-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "2 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-1610"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1617-01",
+                    "package_descriptions": [
+                      "0.75 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1617-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "2.27 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-1617"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-1624-01",
+                    "package_descriptions": [
+                      "0.75 mL in 1 SYRINGE, GLASS"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-1624-14",
+                    "package_descriptions": [
+                      "4  in 1 CARTON"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "3.2 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-1624"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4915-03",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4915-32",
+                    "package_descriptions": [
+                      "3 mL in 1 SYRINGE, GLASS"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "3.2 mg in 1 mL",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4915"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4404-31",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "4 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4404"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4415-31",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  },
+                  {
+                    "ndc": "0169-4415-92",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "1.5 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4415"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4409-31",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "9 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4409"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0169-4425-31",
+                    "package_descriptions": [
+                      "30  in 1 BOTTLE, PLASTIC"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "25 mg",
+                    "name": "SEMAGLUTIDE"
+                  }
+                ],
+                "product_name_generic": "semaglutide",
+                "product_name": "WEGOVY",
+                "product_code": "0169-4425"
+              }
+            ],
+            "published_date": "Jun 30, 2026",
+            "title": "WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION WEGOVY (SEMAGLUTIDE) TABLET [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+            "setid": "ee06186f-2aa3-4990-a760-757579d8f77b"
+          },
+          "metadata": {
+            "db_published_date": "Dec 17, 2026 08:28:05PM EST",
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ee06186f-2aa3-4990-a760-757579d8f77b/packaging.json"
+          }
+        }
+      }
+    }
+  ]
+}

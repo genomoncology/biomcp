@@ -1,0 +1,1952 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies/NCT09999901",
+  "exchanges": [
+    {
+      "fetched": 1797300000,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "protocolSection": {
+            "identificationModule": {
+              "nctId": "NCT09999901",
+              "briefTitle": "Synthetic Fit Study 9 (SYN-FIT-9)",
+              "acronym": "SYN-FIT-9",
+              "officialTitle": "A Phase 3, Randomized, Double-Blind, Placebo-Controlled Study Evaluating Efficacy and Safety in SYN-FIT-9",
+              "secondaryIdInfos": [
+                {
+                  "id": "SYN-FIT-2026-009",
+                  "type": "OTHER"
+                }
+              ]
+            },
+            "statusModule": {
+              "overallStatus": "COMPLETED",
+              "startDateStruct": {
+                "date": "2020-09-10",
+                "type": "ACTUAL"
+              },
+              "primaryCompletionDateStruct": {
+                "date": "2022-09-15",
+                "type": "ACTUAL"
+              },
+              "completionDateStruct": {
+                "date": "2022-10-19",
+                "type": "ACTUAL"
+              },
+              "resultsFirstPostDateStruct": {
+                "date": "2023-01-19",
+                "type": "ACTUAL"
+              },
+              "lastUpdatePostDateStruct": {
+                "date": "2024-06-19",
+                "type": "ACTUAL"
+              }
+            },
+            "sponsorCollaboratorsModule": {
+              "leadSponsor": {
+                "name": "Synthetic Sponsor 9 Pharma"
+              }
+            },
+            "descriptionModule": {
+              "briefSummary": "[SYN-FIT-9] Synthetic Phase 3 multicenter clinical study evaluating investigational therapy versus placebo over 72 weeks. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. Long repeated protocol summary text omitted in multi-trial section reads. "
+            },
+            "conditionsModule": {
+              "conditions": [
+                "Obesity",
+                "Overweight"
+              ]
+            },
+            "designModule": {
+              "studyType": "INTERVENTIONAL",
+              "phases": [
+                "PHASE3"
+              ],
+              "designInfo": {
+                "primaryPurpose": "TREATMENT"
+              },
+              "enrollmentInfo": {
+                "count": 4200,
+                "type": "ACTUAL"
+              }
+            },
+            "armsInterventionsModule": {
+              "armGroups": [
+                {
+                  "label": "SYN-FIT-9 Active Arm 1",
+                  "type": "EXPERIMENTAL",
+                  "description": "Participants receive synthetic active agent dose level 1 once weekly for 72 weeks with standardized counseling and periodic metabolic assessments.",
+                  "interventionNames": [
+                    "Drug: Synthetic Agent 1"
+                  ]
+                },
+                {
+                  "label": "SYN-FIT-9 Active Arm 2",
+                  "type": "EXPERIMENTAL",
+                  "description": "Participants receive synthetic active agent dose level 2 once weekly for 72 weeks with standardized counseling and periodic metabolic assessments.",
+                  "interventionNames": [
+                    "Drug: Synthetic Agent 2"
+                  ]
+                },
+                {
+                  "label": "SYN-FIT-9 Active Arm 3",
+                  "type": "EXPERIMENTAL",
+                  "description": "Participants receive synthetic active agent dose level 3 once weekly for 72 weeks with standardized counseling and periodic metabolic assessments.",
+                  "interventionNames": [
+                    "Drug: Synthetic Agent 3"
+                  ]
+                },
+                {
+                  "label": "SYN-FIT-9 Placebo Arm",
+                  "type": "PLACEBO_COMPARATOR",
+                  "description": "Participants receive matching placebo once weekly for 72 weeks with standardized counseling.",
+                  "interventionNames": [
+                    "Drug: Matching Placebo"
+                  ]
+                }
+              ],
+              "interventions": [
+                {
+                  "type": "DRUG",
+                  "name": "Synthetic Agent 1",
+                  "description": "Once-weekly subcutaneous synthetic investigational therapy at dose level 1 for SYN-FIT-9.",
+                  "armGroupLabels": [
+                    "SYN-FIT-9 Active Arm 1"
+                  ]
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Synthetic Agent 2",
+                  "description": "Once-weekly subcutaneous synthetic investigational therapy at dose level 2 for SYN-FIT-9.",
+                  "armGroupLabels": [
+                    "SYN-FIT-9 Active Arm 2"
+                  ]
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Synthetic Agent 3",
+                  "description": "Once-weekly subcutaneous synthetic investigational therapy at dose level 3 for SYN-FIT-9.",
+                  "armGroupLabels": [
+                    "SYN-FIT-9 Active Arm 3"
+                  ]
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Matching Placebo",
+                  "description": "Matched subcutaneous placebo administered once weekly in SYN-FIT-9.",
+                  "armGroupLabels": [
+                    "SYN-FIT-9 Placebo Arm"
+                  ]
+                }
+              ]
+            },
+            "outcomesModule": {
+              "primaryOutcomes": [
+                {
+                  "measure": "SYN-FIT-9 Primary Endpoint 1: Percent Change in Body Weight from Baseline to Week 72",
+                  "description": "Mean percent change from baseline in body weight assessed at Week 72 across all randomized participants in SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-9 Primary Endpoint 2: Percent Change in Body Weight from Baseline to Week 72",
+                  "description": "Mean percent change from baseline in body weight assessed at Week 72 across all randomized participants in SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                }
+              ],
+              "secondaryOutcomes": [
+                {
+                  "measure": "SYN-FIT-9 Secondary Endpoint 1: Cardiometabolic Marker 1 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 1 measured at Week 72 for SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-9 Secondary Endpoint 2: Cardiometabolic Marker 2 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 2 measured at Week 72 for SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-9 Secondary Endpoint 3: Cardiometabolic Marker 3 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 3 measured at Week 72 for SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-9 Secondary Endpoint 4: Cardiometabolic Marker 4 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 4 measured at Week 72 for SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-9 Secondary Endpoint 5: Cardiometabolic Marker 5 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 5 measured at Week 72 for SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-9 Secondary Endpoint 6: Cardiometabolic Marker 6 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 6 measured at Week 72 for SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-9 Secondary Endpoint 7: Cardiometabolic Marker 7 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 7 measured at Week 72 for SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                },
+                {
+                  "measure": "SYN-FIT-9 Secondary Endpoint 8: Cardiometabolic Marker 8 Change",
+                  "description": "Change from baseline in prespecified cardiometabolic endpoint 8 measured at Week 72 for SYN-FIT-9.",
+                  "timeFrame": "Baseline to Week 72"
+                }
+              ]
+            }
+          },
+          "resultsSection": {
+            "participantFlowModule": {
+              "preAssignmentDetails": "Participants screened for SYN-FIT-9 before randomization.",
+              "recruitmentDetails": "Multicenter recruitment for SYN-FIT-9 across North America and Europe.",
+              "groups": [
+                {
+                  "id": "FG000",
+                  "title": "SYN-FIT-9 Cohort 1",
+                  "description": "Synthetic large flow group 1 for SYN-FIT-9 receiving assigned study regimen through Week 72. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. "
+                },
+                {
+                  "id": "FG001",
+                  "title": "SYN-FIT-9 Cohort 2",
+                  "description": "Synthetic large flow group 2 for SYN-FIT-9 receiving assigned study regimen through Week 72. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. "
+                },
+                {
+                  "id": "FG002",
+                  "title": "SYN-FIT-9 Cohort 3",
+                  "description": "Synthetic large flow group 3 for SYN-FIT-9 receiving assigned study regimen through Week 72. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. "
+                },
+                {
+                  "id": "FG003",
+                  "title": "SYN-FIT-9 Cohort 4",
+                  "description": "Synthetic large flow group 4 for SYN-FIT-9 receiving assigned study regimen through Week 72. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. "
+                },
+                {
+                  "id": "FG004",
+                  "title": "SYN-FIT-9 Cohort 5",
+                  "description": "Synthetic large flow group 5 for SYN-FIT-9 receiving assigned study regimen through Week 72. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. Detailed synthetic cohort protocol prose describing titration schedule, stratification, and follow-up cadence. "
+                }
+              ],
+              "periods": [
+                {
+                  "title": "SYN-FIT-9 Period 1 (Weeks 0-18)",
+                  "milestones": [
+                    {
+                      "type": "STARTED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 1 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 2 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 3 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 4 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 5 period 1.",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 1 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 2 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 3 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 4 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 5 period 1.",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 1 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 2 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 3 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 4 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 5 period 1.",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "STARTED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 1 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 2 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 3 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 4 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 5 period 1.",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 1 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 2 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 3 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 4 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 5 period 1.",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 1 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 2 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 3 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 4 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 5 period 1.",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "STARTED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 1 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 2 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 3 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 4 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 5 period 1.",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 1 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 2 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 3 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 4 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 5 period 1.",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 1 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 2 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 3 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 4 period 1.",
+                          "numSubjects": "200"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 5 period 1.",
+                          "numSubjects": "200"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 1 period 1.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 2 period 1.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 3 period 1.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 4 period 1.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 5 period 1.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 1 period 1.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 2 period 1.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 3 period 1.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 4 period 1.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 5 period 1.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lost to Follow-up",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 1 period 1.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 2 period 1.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 3 period 1.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 4 period 1.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 5 period 1.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Protocol Violation",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 1 period 1.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 2 period 1.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 3 period 1.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 4 period 1.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 5 period 1.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lack of Efficacy",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 1 period 1.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 2 period 1.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 3 period 1.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 4 period 1.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 5 period 1.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "SYN-FIT-9 Period 2 (Weeks 18-36)",
+                  "milestones": [
+                    {
+                      "type": "STARTED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 1 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 2 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 3 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 4 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 5 period 2.",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 1 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 2 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 3 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 4 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 5 period 2.",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 1 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 2 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 3 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 4 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 5 period 2.",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "STARTED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 1 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 2 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 3 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 4 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 5 period 2.",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 1 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 2 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 3 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 4 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 5 period 2.",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 1 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 2 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 3 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 4 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 5 period 2.",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "STARTED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 1 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 2 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 3 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 4 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 5 period 2.",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 1 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 2 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 3 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 4 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 5 period 2.",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 1 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 2 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 3 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 4 period 2.",
+                          "numSubjects": "190"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 5 period 2.",
+                          "numSubjects": "190"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 1 period 2.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 2 period 2.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 3 period 2.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 4 period 2.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 5 period 2.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 1 period 2.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 2 period 2.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 3 period 2.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 4 period 2.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 5 period 2.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lost to Follow-up",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 1 period 2.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 2 period 2.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 3 period 2.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 4 period 2.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 5 period 2.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Protocol Violation",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 1 period 2.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 2 period 2.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 3 period 2.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 4 period 2.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 5 period 2.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lack of Efficacy",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 1 period 2.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 2 period 2.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 3 period 2.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 4 period 2.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 5 period 2.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "SYN-FIT-9 Period 3 (Weeks 36-54)",
+                  "milestones": [
+                    {
+                      "type": "STARTED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 1 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 2 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 3 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 4 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 5 period 3.",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 1 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 2 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 3 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 4 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 5 period 3.",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 1 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 2 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 3 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 4 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 5 period 3.",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "STARTED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 1 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 2 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 3 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 4 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 5 period 3.",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 1 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 2 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 3 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 4 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 5 period 3.",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 1 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 2 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 3 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 4 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 5 period 3.",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "STARTED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 1 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 2 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 3 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 4 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 5 period 3.",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 1 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 2 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 3 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 4 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 5 period 3.",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 1 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 2 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 3 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 4 period 3.",
+                          "numSubjects": "180"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 5 period 3.",
+                          "numSubjects": "180"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 1 period 3.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 2 period 3.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 3 period 3.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 4 period 3.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 5 period 3.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 1 period 3.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 2 period 3.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 3 period 3.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 4 period 3.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 5 period 3.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lost to Follow-up",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 1 period 3.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 2 period 3.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 3 period 3.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 4 period 3.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 5 period 3.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Protocol Violation",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 1 period 3.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 2 period 3.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 3 period 3.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 4 period 3.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 5 period 3.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lack of Efficacy",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 1 period 3.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 2 period 3.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 3 period 3.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 4 period 3.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 5 period 3.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "SYN-FIT-9 Period 4 (Weeks 54-72)",
+                  "milestones": [
+                    {
+                      "type": "STARTED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 1 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 2 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 3 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 4 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 1 cohort 5 period 4.",
+                          "numSubjects": "170"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 1 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 2 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 3 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 4 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 1 cohort 5 period 4.",
+                          "numSubjects": "170"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 1",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 1 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 2 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 3 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 4 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 1 cohort 5 period 4.",
+                          "numSubjects": "170"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "STARTED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 1 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 2 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 3 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 4 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 2 cohort 5 period 4.",
+                          "numSubjects": "170"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 1 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 2 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 3 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 4 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 2 cohort 5 period 4.",
+                          "numSubjects": "170"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 2",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 1 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 2 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 3 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 4 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 2 cohort 5 period 4.",
+                          "numSubjects": "170"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "STARTED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 1 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 2 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 3 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 4 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone STARTED phase 3 cohort 5 period 4.",
+                          "numSubjects": "170"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 1 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 2 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 3 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 4 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone COMPLETED phase 3 cohort 5 period 4.",
+                          "numSubjects": "170"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED Phase 3",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 1 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 2 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 3 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 4 period 4.",
+                          "numSubjects": "170"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic milestone NOT COMPLETED phase 3 cohort 5 period 4.",
+                          "numSubjects": "170"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 1 period 4.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 2 period 4.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 3 period 4.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 4 period 4.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Adverse Event cohort 5 period 4.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 1 period 4.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 2 period 4.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 3 period 4.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 4 period 4.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Withdrawal by Subject cohort 5 period 4.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lost to Follow-up",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 1 period 4.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 2 period 4.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 3 period 4.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 4 period 4.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Lost to Follow-up cohort 5 period 4.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Protocol Violation",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 1 period 4.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 2 period 4.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 3 period 4.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 4 period 4.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Protocol Violation cohort 5 period 4.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Lack of Efficacy",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 1 period 4.",
+                          "numSubjects": "5"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 2 period 4.",
+                          "numSubjects": "6"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 3 period 4.",
+                          "numSubjects": "7"
+                        },
+                        {
+                          "groupId": "FG003",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 4 period 4.",
+                          "numSubjects": "8"
+                        },
+                        {
+                          "groupId": "FG004",
+                          "comment": "Synthetic discontinuation Lack of Efficacy cohort 5 period 4.",
+                          "numSubjects": "9"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

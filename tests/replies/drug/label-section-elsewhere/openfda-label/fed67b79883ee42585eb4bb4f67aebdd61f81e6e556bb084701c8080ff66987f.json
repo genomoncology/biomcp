@@ -1,0 +1,148 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%228bf0000c-95f3-4a4d-830b-f5ac1539823d%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-08",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "Womens Rogaine Unscented Minoxidil ALCOHOL PROPYLENE GLYCOL WATER MINOXIDIL MINOXIDIL"
+              ],
+              "spl_unclassified_section": [
+                "Drug Facts",
+                "Distributed by: JOHNSON & JOHNSON CONSUMER INC. Skillman, NJ 08558"
+              ],
+              "active_ingredient": [
+                "Active ingredient Minoxidil 2% w/v"
+              ],
+              "purpose": [
+                "Purpose Hair regrowth treatment"
+              ],
+              "indications_and_usage": [
+                "Use to regrow hair on the scalp"
+              ],
+              "warnings": [
+                "Warnings For external use only Flammable: Keep away from fire or flame Do not use if your degree of hair loss is different than that shown on the side of this carton, because this product may not work for you you have no family history of hair loss your hair loss is sudden and/or patchy your hair loss is associated with childbirth you do not know the reason for your hair loss you are under 18 years of age. Do not use on babies and children. your scalp is red, inflamed, infected, irritated, or painful you use other medicines on the scalp Ask a doctor before use if you have heart disease When using this product do not apply on other parts of the body avoid contact with the eyes. In case of accidental contact, rinse eyes with large amounts of cool tap water. some people have experienced changes in hair color and/or texture it takes time to regrow hair. You may need to use this product 2 times a day for at least 4 months before you see results. the amount of hair regrowth is different for each person. This product will not work for everyone. Stop use and ask a doctor if chest pain, rapid heartbeat, faintness, or dizziness occurs sudden, unexplained weight gain occurs your hands or feet swell scalp irritation or redness occurs unwanted facial hair growth occurs you do not see hair regrowth in 4 months May be harmful if used when pregnant or breast-feeding. Keep out of reach of children . If swallowed, get medical help or contact a Poison Control Center right away."
+              ],
+              "do_not_use": [
+                "Do not use if your degree of hair loss is different than that shown on the side of this carton, because this product may not work for you you have no family history of hair loss your hair loss is sudden and/or patchy your hair loss is associated with childbirth you do not know the reason for your hair loss you are under 18 years of age. Do not use on babies and children. your scalp is red, inflamed, infected, irritated, or painful you use other medicines on the scalp"
+              ],
+              "ask_doctor": [
+                "Ask a doctor before use if you have heart disease"
+              ],
+              "when_using": [
+                "When using this product do not apply on other parts of the body avoid contact with the eyes. In case of accidental contact, rinse eyes with large amounts of cool tap water. some people have experienced changes in hair color and/or texture it takes time to regrow hair. You may need to use this product 2 times a day for at least 4 months before you see results. the amount of hair regrowth is different for each person. This product will not work for everyone."
+              ],
+              "stop_use": [
+                "Stop use and ask a doctor if chest pain, rapid heartbeat, faintness, or dizziness occurs sudden, unexplained weight gain occurs your hands or feet swell scalp irritation or redness occurs unwanted facial hair growth occurs you do not see hair regrowth in 4 months"
+              ],
+              "pregnancy_or_breast_feeding": [
+                "May be harmful if used when pregnant or breast-feeding."
+              ],
+              "keep_out_of_reach_of_children": [
+                "Keep out of reach of children . If swallowed, get medical help or contact a Poison Control Center right away."
+              ],
+              "dosage_and_administration": [
+                "Directions apply one mL with dropper 2 times a day directly onto the scalp in the hair loss area using more or more often will not improve results continued use is necessary to increase and keep your hair regrowth, or hair loss will begin again"
+              ],
+              "storage_and_handling": [
+                "Other information see hair loss pictures on side of this carton before use, read all information on carton and enclosed booklet keep the carton. It contains important information. In clinical studies of mostly white women aged 18-45 years with mild to moderate degrees of hair loss, the following response to 2% minoxidil topical solution was reported: 19% of women reported moderate hair regrowth after using 2% minoxidil topical solution for 8 months (19% had moderate regrowth; 40% had minimal regrowth). This compares with 7% of women reporting moderate hair regrowth after using the placebo, the liquid without minoxidil in it, for 8 months (7% had moderate regrowth; 33% had minimal regrowth). store at controlled room temperature 20\u00b0 to 25\u00b0 C (68\u00b0 to 77\u00b0 F)"
+              ],
+              "inactive_ingredient": [
+                "Inactive ingredients alcohol, propylene glycol, purified water"
+              ],
+              "questions": [
+                "Questions? call toll-free 800-764-2463 or 215-273-8755 (collect) visit www.rogaine.com"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 60 mL Bottle Carton #1 DERMATOLOGIST RECOMMENDED BRAND WOMEN\u2019S Rogaine \u00ae 2% Minoxidil Topical Solution Hair Regrowth Treatment REACTIVATES HAIR FOLLICLES TO STIMULATE REGROWTH CLINICALLY PROVEN TO HELP REGROW HAIR Topical Solution UNSCENTED One Month Supply One 60 mL (2 fl oz) Bottle Rogaine_01"
+              ],
+              "set_id": "8bf0000c-95f3-4a4d-830b-f5ac1539823d",
+              "id": "216dc8a4-5da7-7a49-e063-6294a90a6333",
+              "effective_time": "20240906",
+              "version": "4",
+              "openfda": {
+                "application_number": [
+                  "NDA019501"
+                ],
+                "brand_name": [
+                  "Womens Rogaine Unscented"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Kenvue Brands LLC"
+                ],
+                "product_ndc": [
+                  "69968-0090"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "207371",
+                  "311723"
+                ],
+                "spl_id": [
+                  "216dc8a4-5da7-7a49-e063-6294a90a6333"
+                ],
+                "spl_set_id": [
+                  "8bf0000c-95f3-4a4d-830b-f5ac1539823d"
+                ],
+                "package_ndc": [
+                  "69968-0090-1",
+                  "69968-0090-3"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0312547780209"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

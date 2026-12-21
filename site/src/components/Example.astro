@@ -1,0 +1,25 @@
+---
+// Shows an example's code and the output saved from its last run in the build.
+import { Code } from '@astrojs/starlight/components';
+import { readExample, trimOutput, unverifiedLabel } from '../lib/examples.mjs';
+interface Props { id: string; title?: string; lines?: number; status?: string }
+const { id, title, lines } = Astro.props;
+const ex = readExample(id);
+---
+<div class="example" data-example={id}>
+  <Code code={ex.show} lang={ex.lang} title={title} frame={ex.lang === 'sh' ? 'terminal' : 'code'} />
+  {ex.unverified ? (
+    <>
+      <p class="example-label">{unverifiedLabel(ex)}</p>
+      {ex.output && <Code code={trimOutput(ex.output, lines)} lang="text" frame="none" />}
+    </>
+  ) : (
+    <>
+      <p class="example-label">Output{ex.exit !== 0 && <> (exit code {ex.exit})</>}</p>
+      <Code code={trimOutput(ex.output, lines)} lang="text" frame="none" />
+    </>
+  )}
+</div>
+<style>
+  .example-label { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); margin-block: 0.5rem 0.25rem; }
+</style>

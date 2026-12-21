@@ -1,0 +1,19 @@
+feature: variant-search
+live_check: public
+replay: variant/search/synonymous-cdkn2a
+story: A synonymous CDKN2A P3 search withholds records that name two genes and names each one as a problem
+steps:
+  - run: [search, variant, --gene, CDKN2A, --protein, P3=]
+    expect:
+      /status: complete
+      /sources/1/source: clinvar
+      /page/total: 7
+      /page/returned: 0
+      /result/items:
+        count: 0
+      /result/excluded:
+        equals: {count: 7, reason: protein-unconfirmed}
+      /problems:
+        count: 7
+      /problems/0:
+        equals: {source: clinvar, record: "clinvar:4294105", field: GeneList, code: filter.unsupported}

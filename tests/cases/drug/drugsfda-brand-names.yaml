@@ -1,0 +1,35 @@
+feature: drug-name-get
+story: "A plain brand name no drug record holds still opens a drug record from Drugs@FDA's products, never a usage error or absent: a brand sold only with a strength or device word after it (Stalevo 50, Breo Ellipta) is a combination when every product lists the same ingredients, so it says partial and names them; a brand whose products all list one ingredient (Proventil HFA) opens that ingredient's record. A product whose added words name another ingredient (Fioricet W/ Codeine) is not the brand. A word no record read carries as its own, read only to the cap (insulin), says partial, because an unread record of that name would still win."
+live_check: public
+verified: "Recorded live on 2026-12-08 with scripts/fill_replays.py --replace in the second 1420 review. Before the fix Stalevo and Breo were usage errors, Proventil was absent and insulin was complete on Insulin human with 366 of 616 MyChem matches unread. Drugs@FDA lists Fioricet only as FIORICET W/ CODEINE (NDA020232); a first version of the fix read that product as Fioricet and named codeine as one of Fioricet's ingredients."
+replay: drug/drugsfda-brand-names
+steps:
+  - run: [get, drug, Stalevo]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/id: TZFNLOMSOLWIDK-JTQLQIEISA-N
+      /result/header/name_resolution/reason: 'Stalevo is a combination product of carbidopa, entacapone and levodopa, so no one drug record is its own; this is carbidopa''s record, and the alternatives open the other ingredients.'
+      /result/header/name_resolution/alternatives/0/args: [get, drug, entacapone]
+  - run: [get, drug, Breo]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/id: XTULMSXFIHGYFS-VLSRWLAYSA-N
+      /result/header/name_resolution/alternatives/0/args: [get, drug, vilanterol]
+  - run: [get, drug, Proventil]
+    exit: 0
+    expect:
+      /status: complete
+      /result/header/id: NDAUXUAQIAJITI-UHFFFAOYSA-N
+      /result/header/name_resolution/reason: 'Drugs@FDA lists Proventil only as products of one ingredient, albuterol, so this is albuterol''s drug record, as `get drug albuterol` gives.'
+  - run: [get, drug, Fioricet]
+    exit: 0
+    expect:
+      /result/header/name_resolution/alternatives/*/args/2:
+        excludes: codeine
+  - run: [get, drug, insulin]
+    exit: 0
+    expect:
+      /status: partial
+      /result/header/id: PBGKTOXHQIOBKM-FHFVDXKLSA-N

@@ -1,0 +1,13 @@
+{
+  "kind": "skill",
+  "action": "install",
+  "status": "installed",
+  "changed": true,
+  "skill_status": {
+    "state": "current"
+  }
+}
+{
+  "state": "current",
+  "current_version": "1.0.0"
+}

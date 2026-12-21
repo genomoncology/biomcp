@@ -1,0 +1,100 @@
+{
+  "feature": "variant-search",
+  "live_check": "public",
+  "replay": "variant/search/Arg117Gly",
+  "story": "Explicit MyVariant Arg117Gly candidates retain the source identities and query",
+  "harvest": "sdlc/planning/slices/variant.md",
+  "verified": "2026-11-24; compact SnpEff identity projection retaining source chromosome and coordinate metadata.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "CHEK2",
+        "--protein",
+        "Arg117Gly",
+        "--build",
+        "GRCh37"
+      ],
+      "max_bytes": 1463,
+      "expect": {
+        "/schema": "biomcp.variant-page/20",
+        "/status": "complete",
+        "/query": {
+          "equals": {
+            "gene": "CHEK2",
+            "protein": "Arg117Gly",
+            "limit": 10,
+            "offset": 0,
+            "build": "GRCh37"
+          }
+        },
+        "/result": {
+          "equals": {
+            "source_query": "snpeff.ann.genename:CHEK2 AND snpeff.ann.hgvs_p:(\"R117G\" OR \"Arg117Gly\" OR \"p.R117G\" OR \"p.Arg117Gly\")",
+            "build": "GRCh37",
+            "items": [
+              {
+                "identity": {
+                  "ids": [
+                    "rs28909982",
+                    "clinvar:128071"
+                  ],
+                  "representations": [
+                    {
+                      "source": "myvariant",
+                      "expression": {
+                        "syntax": "hgvs.g",
+                        "value": "chr22:g.29121326T>C"
+                      },
+                      "build": "GRCh37"
+                    }
+                  ],
+                  "genes": [
+                    {
+                      "label": "CHEK2"
+                    }
+                  ]
+                },
+                "source": "myvariant",
+                "record": {
+                  "id": "chr22:g.29121326T>C",
+                  "namespace": "unknown"
+                },
+                "component_terms": [
+                  {
+                    "component": "clinvar",
+                    "terms": {
+                      "usage": "open",
+                      "name": "NCBI policy; submission rights remain source-specific",
+                      "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/"
+                    }
+                  }
+                ]
+              }
+            ],
+            "selector_terms": {
+              "usage": "open",
+              "name": "SnpEff MIT",
+              "url": "https://github.com/pcingola/SnpEff/blob/master/LICENSE.md"
+            }
+          }
+        },
+        "/page": {
+          "equals": {
+            "offset": 0,
+            "returned": 1,
+            "total": 1
+          }
+        },
+        "/sources/1/source": "myvariant",
+        "": {
+          "omits": [
+            "problems"
+          ]
+        }
+      }
+    }
+  ]
+}

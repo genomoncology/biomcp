@@ -1,0 +1,50 @@
+{
+  "method": "GET",
+  "source": "semantic-scholar",
+  "url": "https://api.semanticscholar.org/graph/v1/author/777/papers?fields=paperId%2CexternalIds%2Ctitle%2Cyear%2Cvenue&offset=0&limit=5",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "offset": 0,
+          "data": [
+            {
+              "paperId": "dddddddddddddddddddddddddddddddddddddddd",
+              "externalIds": {
+                "DOI": "10.1234/doi-only"
+              },
+              "title": "Synthetic paper with only a DOI",
+              "year": 2025,
+              "venue": "Synthetic venue"
+            },
+            {
+              "paperId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "externalIds": {
+                "PubMedCentral": "1234567",
+                "DOI": "10.1234/pmc"
+              },
+              "title": "Synthetic paper with a PMCID",
+              "year": 2025,
+              "venue": "Synthetic venue"
+            },
+            {
+              "paperId": "ffffffffffffffffffffffffffffffffffffffff",
+              "externalIds": {
+                "PubMed": "12345678",
+                "DOI": "10.1234/pmid"
+              },
+              "title": "Synthetic paper with a PMID",
+              "year": 2025,
+              "venue": "Synthetic venue"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

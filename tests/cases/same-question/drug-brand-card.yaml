@@ -1,0 +1,42 @@
+{
+  "feature": "drug-mychem",
+  "story": "get drug Keytruda opens pembrolizumab's drug record, as get drug pembrolizumab does: MyChem lists Keytruda only as packaged products of one ingredient, so the reply names the ingredient, says why, and keeps each product record as a next read.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j55090). Before the fix, the sweep in pm job j54943 got the product-only NDC card 0006-3026 for Keytruda and the substance card DPT0O3T46P for pembrolizumab. The pembrolizumab record read was recorded again on 2026-12-07 after MyChem's all-digit record keys were read by key: both names now open pembrolizumab's GtoPdb record 187051801, the first-ranked name match, which the record endpoint had answered with HTTP 404. Recorded again on 2026-12-08 (pm job j57994) after 1420 opened the richest MyChem record for the drug: with 1410 alone both names opened the thin Guide to Pharmacology record 187051801 (3 cross-reference records); both now open DPT0O3T46P, as before 1410 (10).",
+  "replay": "same-question/drug-brand-card",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "pembrolizumab"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/input": "DPT0O3T46P",
+        "/result/header/id": "DPT0O3T46P"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Keytruda"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/input": "DPT0O3T46P",
+        "/result/header/id": "DPT0O3T46P",
+        "/result/header/name_resolution/input": "Keytruda",
+        "/result/header/name_resolution/basis": "brand",
+        "/next/1/args": [
+          "get",
+          "drug",
+          "0006-3026",
+          "--source",
+          "mychem"
+        ]
+      }
+    }
+  ]
+}

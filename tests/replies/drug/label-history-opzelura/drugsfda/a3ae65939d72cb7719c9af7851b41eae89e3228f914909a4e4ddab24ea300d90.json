@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215309s001lbl.pdf",
+  "exchanges": [
+    {
+      "fetched": 1796394464,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 152,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "a3ae65939d72cb7719c9af7851b41eae89e3228f914909a4e4ddab24ea300d90-0.bin"
+      }
+    }
+  ]
+}

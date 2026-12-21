@@ -1,0 +1,13 @@
+feature: author-orcid
+live_check: synthetic control
+story: ORCID works offer article reads only for a work's own PMID or PMCID; a DOI-only work stays listed without a step.
+replay: orcid/pivot-ids
+steps:
+  - run: [author, papers, 'orcid:0000-0000-0000-0925']
+    expect:
+      /status: complete
+      /result/groups/0/assertions/0/external_ids/0/id: 10.1000/synthetic-doi-only
+      /next/*/args:
+        equals:
+          - [get, article, PMC1234567]
+          - [get, article, '123']

@@ -1,16 +1,37 @@
-# Pattern: Cellular process regulation
+# Inspect pathway membership and events
 
-Use this when the question asks which cellular processes a gene regulates or participates in.
+## Question
 
-```bash
-biomcp get gene NANOG
-biomcp get gene NANOG ontology
-biomcp gene pathways NANOG --limit 5
-biomcp search article -g NANOG -k "cell cycle G1 S transition" --limit 5
+What genes and events does the source list within an exact human pathway?
+
+## 1. Retrieve and inspect
+
+```sh
+biomcp pathway genes R-HSA-5673001
 ```
 
-Interpretation:
-- Use the gene card first to confirm the symbol and primary biology.
-- Use ontology and pathway sections to collect normalized process terms.
-- Search articles only after structured terms show the likely process family.
-- Report uncertainty when articles discuss a process but structured annotations are weak.
+Typed tool: `pathway` `{"action":"genes","genes":{"id":"R-HSA-5673001"}}`.
+
+Read the pathway identity, native gene identifiers and pagination. Retain the source’s membership scope.
+
+## 2. Retrieve and inspect
+
+```sh
+biomcp pathway genes R-HSA-5673001 details
+```
+
+Read expanded source fields for the same pathway and preserve each gene’s identity.
+
+## 3. Retrieve and inspect
+
+```sh
+biomcp pathway events R-HSA-5673001
+```
+
+Read event identities and source relationships separately from gene membership.
+
+## Next
+
+Follow returned pages and source event links. Membership and event listings do not measure regulation or patient-specific pathway activity. BioMCP does not run pathway analysis tools.
+
+Read response status, problems and source terms at every step. Live replies can change.

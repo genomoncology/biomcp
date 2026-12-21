@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%2836809080%5Buid%5D%20OR%2032150489%5Buid%5D%20OR%2033894335%5Buid%5D%29%20AND%20%22pubmed%20pmc%20open%20access%22%5Bfilter%5D&retmax=9999&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1797612474,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 137,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"1","retmax":"1","retstart":"0","idlist":["36809080"],"translationset":[],"querytranslation":"(36809080[UID] OR 32150489[UID] OR 33894335[UID]) AND \"pubmed pmc open access\"[Filter]"}}
+      }
+    }
+  ]
+}

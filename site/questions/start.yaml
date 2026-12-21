@@ -1,0 +1,241 @@
+# Setup, agents and configuration. source: product = listed from the 1.0 help (long-tail method 3);
+# public = a public GitHub issue on genomoncology/biomcp (method 4); cases = the 1.0 skill's use cases (method 5).
+# frequency records the evidence; rank orders the whole list across files.
+- id: install-biomcp
+  question: How do I install BioMCP?
+  source: product
+  frequency: every new user; install page is the second spine page
+  rank: 1
+  page: /getting-started/installation/
+  reference: /reference/commands/version/
+- id: first-query
+  question: How do I run my first BioMCP query?
+  source: product
+  frequency: every new user
+  rank: 2
+  page: /getting-started/first-query/
+  reference: /reference/commands/get-gene/
+- id: add-to-claude
+  question: How do I add BioMCP to Claude Desktop, Claude Code, Cursor or Codex?
+  source: public
+  frequency: "issues #239, #293 and the 0.9 mcp-clients page"
+  rank: 3
+  page: /getting-started/mcp-clients/
+  reference: /reference/commands/mcp-config/
+- id: what-is-biomcp
+  question: What is BioMCP and what data can it reach?
+  source: product
+  frequency: the home page question
+  rank: 4
+  page: /
+  reference: /reference/entities/
+- id: mcp-server-for-pubmed
+  description: Connect BioMCP to an MCP client and search PubMed from that client.
+  question: Is there an MCP server for PubMed?
+  source: public
+  frequency: common agent search phrase; BioMCP's PubMed source
+  rank: 9
+  page: /getting-started/mcp-clients/
+  reference: /reference/mcp-server/
+  answers_page: true
+  example: a-pubmed-mcp
+  answer: |
+    Yes. BioMCP 1.0 is an MCP server whose `article` tool searches PubMed by default. Add it to your client with the output of `biomcp mcp-config`; your client then runs the tool through `call_tool`. This exchange starts the server over stdio and searches PubMed for KRAS G12C, as a client would.
+  why: |
+    `biomcp serve` speaks MCP over stdio. A plain server lists two tools: `search_tools` finds a tool and loads its inputs, and `call_tool` runs it. Here it runs `article` with the action `search`, and returns the same JSON reply as `biomcp search article`. PubMed is the default source, so the call names none. The same tool also reaches Europe PMC, PMC full text, iCite citations and Semantic Scholar.
+  limits: |
+    BioMCP sends your words to PubMed as written and returns PubMed's order. It does not summarize papers. Without an NCBI key PubMed applies its public rate limit; `biomcp key set ncbi` raises it.
+  explain:
+    pmid: "The PubMed ID of each article the `article` tool returned."
+    title: "The title, cut to 56 characters by the `cut` filter."
+- id: mcp-server-for-clinicaltrials-gov
+  description: Connect BioMCP to an MCP client and search ClinicalTrials.gov trials, eligibility criteria and site locations from that client.
+  question: Is there an MCP server for ClinicalTrials.gov?
+  source: public
+  frequency: common agent search phrase; BioMCP's ClinicalTrials.gov source
+  rank: 56
+  page: /how-to/find-trials/
+  reference: /reference/mcp-server/
+  more:
+    - /getting-started/use-the-mcp/
+    - /getting-started/mcp-clients/
+    - /sources/clinicaltrials-gov/
+  answers_page: true
+  example: a-clinicaltrials-mcp
+  answer: |
+    Yes, BioMCP 1.0 runs as an MCP server whose `trial` tool searches ClinicalTrials.gov by default. Connect a local client using the entry from `biomcp mcp-config`, then let your client call `trial` through `call_tool`. This stdio session asks ClinicalTrials.gov for three recruiting melanoma trials that mention BRAF V600E.
+  why: |
+    Starting `biomcp serve` exposes `search_tools` to inspect tool schemas and `call_tool` to execute them. Passing `trial` with `action: "search"` sends your condition, variant and status filters to ClinicalTrials.gov and returns the same JSON reply as `biomcp search trial`. Follow any returned NCT ID with `action: "get"` and a section such as `eligibility`, `locations` or `results`. With an NCI key, setting `source: "nci"` queries the NCI Clinical Trials Search API instead.
+  limits: |
+    A trial listing shows what a sponsor registered; it is not eligibility advice or an enrollment recommendation. Variant filters match registry text and eligibility criteria rather than a molecular profile, so trials that name only a gene or drug can be missed. Sponsor entries can lag behind site recruitment status, and an empty reply describes only that query and its filters.
+  explain:
+    nct_id: 'The ClinicalTrials.gov identifier. Pass it to `trial` with `action: "get"` to read eligibility or sites.'
+    status: "The study's overall recruitment status as ClinicalTrials.gov reports it."
+    title: "The registered study title, shortened to 52 characters by `cut`."
+- id: mcp-server-for-openfda-faers
+  description: Connect BioMCP to an MCP client and search openFDA drug labels, approvals and FAERS adverse event reports from that client.
+  question: Is there an MCP server for openFDA and FAERS?
+  source: public
+  frequency: common agent search phrase; BioMCP's openFDA and FAERS sources
+  rank: 57
+  page: /how-to/faers-reports/
+  reference: /reference/mcp-server/
+  more:
+    - /getting-started/use-the-mcp/
+    - /getting-started/mcp-clients/
+    - /drugs-and-safety/
+    - /sources/faers/
+    - /sources/openfda/
+  answers_page: true
+  example: a-openfda-faers-mcp
+  answer: |
+    Yes, BioMCP 1.0 serves openFDA data over MCP: `adverse_event` searches FAERS drug safety reports by default, and `drug` reads FDA labels, Drugs@FDA approvals and recalls. Add the configuration from `biomcp mcp-config` to your MCP client so it can run those tools via `call_tool`. This stdio exchange asks openFDA FAERS for the total report count and two recent report headers for vemurafenib.
+  why: |
+    The `adverse_event` tool defaults to FAERS through openFDA and widens a drug name with its other names unless you set `exact_term: true`. You can filter by `serious`, MedDRA `reaction`, FDA receipt dates or `drug_role: "suspect"`, or aggregate top reaction terms and yearly counts. The same tool reads FDA MAUDE device reports with `source: "maude"`. Use the `drug` tool with `source: "openfda-label"` or `source: "drugsfda"` to read FDA label headings and approval histories from openFDA.
+  limits: |
+    FAERS counts are voluntary, unverified reports, not incidence rates, patient counts or proof of cause. One event can be reported more than once, and by default a drug search includes reports where the drug was concomitant rather than suspect. BioMCP returns openFDA totals and label sections as published and calculates no risk or drug comparisons. An optional openFDA key (`biomcp key set openfda`) raises the public rate limit.
+  explain:
+    total: "The FAERS report total openFDA returned for the vemurafenib query, across all drug roles."
+    id: 'The FAERS safety report ID. Pass it to `adverse_event` with `action: "get"` to inspect its sections.'
+    serious: "The report-level seriousness meaning from openFDA (`serious` or `not_serious`)."
+    first_received: "The date the FDA first received the report, in openFDA's `YYYYMMDD` format."
+- id: mcp-server-for-clinvar-gnomad
+  description: Connect BioMCP to an MCP client and look up ClinVar classifications and gnomAD population counts from that client.
+  question: Is there an MCP server for ClinVar and gnomAD?
+  source: public
+  frequency: common agent search phrase; BioMCP's ClinVar and gnomAD sources
+  rank: 58
+  page: /how-to/annotate-variants/
+  reference: /reference/mcp-server/
+  more:
+    - /getting-started/use-the-mcp/
+    - /getting-started/mcp-clients/
+    - /how-to/clinvar-classification/
+    - /how-to/gnomad-frequency/
+    - /sources/clinvar/
+    - /sources/gnomad/
+  answers_page: true
+  example: a-clinvar-gnomad-mcp
+  answer: |
+    Yes, BioMCP 1.0 provides an MCP server whose `variant` tool reads both ClinVar classifications and gnomAD population counts in one request. Register the server in your client using `biomcp mcp-config`, then invoke `variant` through `call_tool`. This stdio exchange asks for ClinVar variation-level classifications and gnomAD v4 exome counts for BRAF V600E (`clinvar:13961`).
+  why: |
+    Requesting the `clinvar` and `population` sections on `variant` with `action: "get"` queries ClinVar and gnomAD together for one unambiguous allele. ClinVar keeps germline pathogenicity, somatic clinical impact and oncogenicity separate, while gnomAD returns raw exome and genome allele counts for GRCh38 short variants. For submitted ClinVar records, call `variant` with `action: "assertions"`; for gnomAD ancestry groups, call `action: "population"` with `detail: true`; for gene-level pLI and LOEUF scores, request the `constraint` section on `gene`.
+  limits: |
+    ClinVar classifications belong to ClinVar and its submitters on the date evaluated; BioMCP never resolves conflicting classifications. gnomAD counts describe only the people sequenced in that release, and a missing record is not a zero frequency. BioMCP leaves exome and genome counts separate and computes no allele frequency itself. Mitochondrial, structural, copy-number and tandem-repeat variants are outside the gnomAD lookup.
+  explain:
+    domain: "The ClinVar classification domain: `germline`, `somatic_clinical_impact` or `oncogenicity`."
+    label: "ClinVar's aggregate classification label for that domain, kept verbatim."
+    dataset: "The gnomAD dataset queried (`gnomad_r4` on GRCh38)."
+    ac: "Number of times gnomAD observed the allele in exomes."
+    an: "Total number of allele copies gnomAD examined at that site in exomes."
+- id: mcp-server-for-rare-disease
+  description: Connect BioMCP to an MCP client and look up HPO phenotypes, Orphanet disorders, Monarch associations and ClinGen gene validity from that client.
+  question: Is there an MCP server for rare disease data?
+  source: public
+  frequency: common agent search phrase; BioMCP's HPO, Orphadata, Monarch and ClinGen sources
+  rank: 59
+  page: /diseases-and-phenotypes/
+  reference: /reference/mcp-server/
+  more:
+    - /getting-started/use-the-mcp/
+    - /getting-started/mcp-clients/
+    - /sources/hpo/
+    - /sources/orphadata/
+    - /sources/monarch-initiative/
+    - /sources/clingen/
+  answers_page: true
+  example: a-rare-disease-mcp
+  answer: |
+    Yes, BioMCP 1.0 acts as an MCP server across Human Phenotype Ontology (HPO), Orphadata, Monarch Initiative, ClinGen and GenCC rare disease records. Connect your MCP client using the entry from `biomcp mcp-config`, then call the `disease`, `phenotype` and `gene` tools through `call_tool`. This stdio session queries HPO for rare diseases annotated with ectopia lentis (`HP:0001083`).
+  why: |
+    Passing `source: "hpo"` and one or more `phenotype` IDs to `disease` with `action: "search"` returns diseases whose HPO annotations include each finding or a more specific term under it. From there, `phenotype` with `action: "search"` ranks genes or diseases in Monarch for a comma-separated set of HP IDs, `disease` with `action: "get"` reads Orphanet prevalence from a local Orphadata [bundle](/local-data/), and `gene` with section `clingen` or `gencc` reads curated gene-disease validity.
+  limits: |
+    Phenotype annotations, similarity rankings and gene-disease associations are source assertions, not a clinical diagnosis. HPO lookups include electronically inferred annotations, and a missing match does not rule out a condition. Orphadata prevalence estimates come from a local copy whose release date appears in the reply and are neither ranked nor combined by BioMCP. Monarch similarity search returns at most 50 candidates in hybrid mode by default.
+  explain:
+    total: "Total diseases in that HPO release annotated with `HP:0001083` or a child term."
+    id: "The disease identifier from HPO annotations, such as an OMIM or Orphanet ID."
+    label: "The disease name as HPO lists it."
+- id: chatgpt-search-fetch
+  question: Does BioMCP work with ChatGPT search and fetch?
+  source: product
+  frequency: listed MCP tools search and fetch
+  rank: 19
+  page: /getting-started/mcp-clients/
+  reference: /reference/mcp-server/
+- id: skill-install
+  question: How do I give a coding agent the BioMCP skill?
+  source: public
+  frequency: "issue #239 'turn this into a skill' (6 comments)"
+  rank: 17
+  page: /getting-started/mcp-clients/
+  reference: /reference/commands/skill-install/
+- id: set-api-key
+  question: How do I set an API key for OncoKB, NCBI or Semantic Scholar in BioMCP?
+  source: public
+  frequency: "issue #225 (Semantic Scholar without key); key commands in help"
+  rank: 13
+  page: /getting-started/api-keys/
+  reference: /reference/commands/key-set/
+- id: disable-licensed-sources
+  question: How do I turn off sources that need a commercial license?
+  source: public
+  frequency: "issue #290 (3 comments)"
+  rank: 15
+  page: /sources/
+  reference: /reference/data-sources/
+- id: corporate-proxy-ca
+  question: How do I use BioMCP behind a corporate proxy or with a custom CA certificate?
+  source: public
+  frequency: "issue #250"
+  rank: 20
+  page: /getting-started/api-keys/
+  reference: /reference/global-options/
+- id: serve-http-remote
+  question: How do I run BioMCP as a remote HTTP MCP server?
+  source: public
+  frequency: "issue #240 (4 comments)"
+  rank: 18
+  page: /getting-started/remote-http/
+  reference: /reference/commands/serve/
+- id: docker
+  question: How do I run BioMCP in Docker?
+  source: public
+  frequency: "issues #241, #281"
+  rank: 25
+  page: /getting-started/installation/
+  reference: /reference/commands/serve/
+- id: exit-codes
+  question: What do BioMCP's exit codes mean?
+  source: product
+  frequency: listed from exit codes
+  rank: 31
+  page: /results/
+  reference: /reference/error-codes/
+- id: empty-result
+  question: Does an empty BioMCP result mean the record does not exist?
+  source: product
+  frequency: listed from statuses; skill guide warns about it
+  rank: 14
+  page: /results/
+  reference: /reference/envelope/
+- id: offline
+  question: Can BioMCP work offline?
+  source: product
+  frequency: listed from --offline
+  rank: 36
+  page: /local-data/
+  reference: /reference/global-options/
+- id: upgrade-09
+  question: How do I upgrade from BioMCP 0.9 to 1.0?
+  source: product
+  frequency: every 0.9 user
+  rank: 16
+  page: /upgrade-from-0-9/
+  reference: /reference/upgrade-map/
+- id: local-failure
+  question: What does "local.failure local configuration, cache or recording failed" mean?
+  source: product
+  frequency: listed from error codes; seen in local.failure replies on cloud machines
+  rank: 34
+  page: /troubleshooting/
+  reference: /reference/error-codes/

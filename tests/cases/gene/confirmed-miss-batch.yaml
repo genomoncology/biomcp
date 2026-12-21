@@ -1,0 +1,19 @@
+feature: gene-identity
+story: A found gene and a confirmed missing symbol answer the entire batch.
+live_check: synthetic HGNC subset
+replay: gene/main
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, gene, BRAF, NOTAREALGENEX]
+    expect: &confirmed-miss
+      /status: complete
+      /absent: [NOTAREALGENEX]
+      /result/items/*/status: [complete, absent]
+      /result/items/0/answer/gene/symbol: BRAF
+      "": {omits: [incomplete]}
+  - mcp_call:
+      name: gene
+      arguments:
+        action: get
+        get: {id: [BRAF, NOTAREALGENEX]}
+    expect: *confirmed-miss

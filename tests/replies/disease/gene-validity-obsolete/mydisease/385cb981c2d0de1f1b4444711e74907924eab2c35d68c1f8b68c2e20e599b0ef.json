@@ -1,0 +1,1 @@
+{"method":"GET","source":"mydisease","url":"https://mydisease.info/v1/disease/MONDO%3A9999993?fields=mondo%2Cdisease_ontology","exchanges":[{"status":404,"content_type":"application/json","delay_ms":0,"body":{"kind":"json","value":{"error":"not found"}}}]}

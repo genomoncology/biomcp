@@ -1,0 +1,42 @@
+{
+  "feature": "author-search",
+  "story": "Exact retained source metadata preserves provider identity and record-scoped counts",
+  "live_check": "Live Semantic Scholar check (0973): each expected ID is a real record the source returns for this name; Semantic Scholar is noncommercial, and no reply is kept in Git.",
+  "harvest": "sdlc/planning/slices/author.md",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "author",
+        "Louis Williams",
+        "--offset",
+        "5"
+      ],
+      "mcp": [
+        "search",
+        "author",
+        "Louis Williams",
+        "--offset",
+        "5"
+      ],
+      "exit": 0,
+      "is_error": false,
+      "expect": {
+        "/status": "complete",
+        "/page/offset": 5,
+        "/page/returned": 5,
+        "/result/items/*/id": [
+          "semantic-scholar:145303270",
+          "semantic-scholar:2269573451",
+          "semantic-scholar:2111171955",
+          "semantic-scholar:2209863317",
+          "semantic-scholar:2112865127"
+        ],
+        "/result/matching_records": 61,
+        "/next/5/kind": "page"
+      },
+      "full_output_bytes": true,
+      "max_bytes": 2112
+    }
+  ]
+}

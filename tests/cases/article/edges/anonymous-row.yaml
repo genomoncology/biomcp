@@ -1,0 +1,43 @@
+{
+  "feature": "article-semantic-sections",
+  "story": "Semantic Scholar native references retain every source row and distinguish reported empty contexts from missing fields.",
+  "verified": "Synthetic Semantic Scholar rows in the shape of the source reply: one anonymous row with no identifiers among typed rows, and reported empty contexts on the second paper.",
+  "replay": "article/edges/live",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "references",
+        "33123537",
+        "--source",
+        "semantic-scholar",
+        "--offset",
+        "112",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 116,
+        "/page/offset": 112,
+        "/result/items/0/header": {
+          "equals": {
+            "title": "Synthetic a reference 113",
+            "date": "2009",
+            "types_unknown": true,
+            "author_count": 0
+          }
+        },
+        "/result/items/0/contexts/total": 3,
+        "/result/items/0/intents": [
+          "background"
+        ],
+        "/result/items/0/influential": false,
+        "/next/*/kind": [
+          "page"
+        ]
+      }
+    }
+  ],
+  "live_check": "synthetic authored or response-edited replies; no live provider observation"
+}

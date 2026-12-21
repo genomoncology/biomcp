@@ -1,0 +1,45 @@
+---
+title: How do I find the newest articles on a topic since a given year?
+description: Add `--since YEAR` and `--sort date` to `biomcp search article`.
+  PubMed then returns matches published in or after that year, with the most
+  recently added first. This BioMCP 1.0 run finds the three newest PubMed
+  articles that match "KRAS G12C sotorasib" since 2024.
+goal: "Answer: How do I find the newest articles on a topic since a given year?"
+reader: Someone who searched for this question
+kind: answer
+verified: 2026-12-09
+sidebar:
+  hidden: true
+pagefind: true
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Add `--since YEAR` and `--sort date` to `biomcp search article`. PubMed then returns matches published in or after that year, with the most recently added first. This BioMCP 1.0 run finds the three newest PubMed articles that match "KRAS G12C sotorasib" since 2024.
+
+## Command
+
+<Example id="a-recent-articles" />
+
+## Reading the output
+
+| Field | In this run | Meaning |
+| --- | --- | --- |
+| `pmid` | `43139946` | The PubMed ID. |
+| `date` | `2026-12-05` | The publication date, as precise as PubMed gives it. |
+| `title` | `CSF-tissue discordance of sotorasib exp…` | The title, cut to 56 characters by the `cut` filter. |
+
+## Why it works
+
+`--since` and `--until` set inclusive publication-date bounds; PubMed matches either the electronic or the print date. `--sort date` uses PubMed's date-added order, and Europe PMC's newest-first order.
+
+## Limits
+
+Other sources refuse `--sort date`. Date order is not relevance: add `--type review` or other filters to narrow it. Results change daily, so record the date you searched.
+
+## Read next
+
+- [Search and read biomedical literature](/how-to/find-articles/)
+- [biomcp search article](/reference/commands/search-article/)
+
+Verified on 2026-12-09 with BioMCP 1.0.0.

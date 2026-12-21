@@ -1,0 +1,48 @@
+{
+  "feature": "id-spellings",
+  "story": "HP:0001275 is an alternate ID of seizure, HP:0001250. Monarch holds no entity for it, so its diseases section points to HP:0001250 as the card does, instead of answering absent.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/same_question_sweep.py --record tests/probes/1417-cases.json (pm job j59142). Before the fix, the sweep in pm job j59112 got 2,561 diseases for HP:0001250 and absent for HP:0001275.",
+  "replay": "same-question/phenotype-alternate-id",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0001250",
+        "diseases",
+        "--section-limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2561
+      }
+    },
+    {
+      "run": [
+        "get",
+        "phenotype",
+        "HP:0001275",
+        "diseases",
+        "--section-limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/*/notices/*/message": {
+          "includes": "HPO returns HP:0001250 when asked for HP:0001275."
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": [
+          "get",
+          "phenotype",
+          "HP:0001250",
+          "diseases",
+          "--limit",
+          "3"
+        ]
+      }
+    }
+  ]
+}

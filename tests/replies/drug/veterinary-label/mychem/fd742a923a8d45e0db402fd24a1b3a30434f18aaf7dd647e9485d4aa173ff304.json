@@ -1,0 +1,29 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22carprofen%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22carprofen%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1796118505,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 67,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":1,"max_score":24.448116,"hits":[{"_id":"PUXBGTOOZJQSKH-UHFFFAOYSA-N","_score":24.448116,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL1316","molecule_synonyms":[{"molecule_synonym":"Carprofen","syn_type":"BAN","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofen","syn_type":"FDA","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofen","syn_type":"INN","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofen","syn_type":"USAN","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofene","syn_type":"INN_FRENCH","synonyms":"CARPROFENE"},{"molecule_synonym":"Carprofen for veterinary use","syn_type":"OTHER","synonyms":"CARPROFEN FOR VETERINARY USE"},{"molecule_synonym":"Carprofeno","syn_type":"INN_SPANISH","synonyms":"CARPROFENO"},{"molecule_synonym":"NSC-297935","syn_type":"RESEARCH_CODE","synonyms":"NSC-297935"},{"molecule_synonym":"Rimadyl","syn_type":"TRADE_NAME","synonyms":"RIMADYL"},{"molecule_synonym":"Ro-20-5720-000","syn_type":"RESEARCH_CODE","synonyms":"Ro-20-5720-000"},{"molecule_synonym":"RO 20-5720/000","syn_type":"RESEARCH_CODE","synonyms":"RO 20-5720/000"},{"molecule_synonym":"RO-20-5720/000","syn_type":"RESEARCH_CODE","synonyms":"RO-20-5720/000"}],"pref_name":"CARPROFEN"}}]}
+      }
+    },
+    {
+      "fetched": 1796118506,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 70,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":1,"max_score":24.448116,"hits":[{"_id":"PUXBGTOOZJQSKH-UHFFFAOYSA-N","_score":24.448116,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL1316","molecule_synonyms":[{"molecule_synonym":"Carprofen","syn_type":"BAN","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofen","syn_type":"FDA","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofen","syn_type":"INN","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofen","syn_type":"USAN","synonyms":"CARPROFEN"},{"molecule_synonym":"Carprofene","syn_type":"INN_FRENCH","synonyms":"CARPROFENE"},{"molecule_synonym":"Carprofen for veterinary use","syn_type":"OTHER","synonyms":"CARPROFEN FOR VETERINARY USE"},{"molecule_synonym":"Carprofeno","syn_type":"INN_SPANISH","synonyms":"CARPROFENO"},{"molecule_synonym":"NSC-297935","syn_type":"RESEARCH_CODE","synonyms":"NSC-297935"},{"molecule_synonym":"Rimadyl","syn_type":"TRADE_NAME","synonyms":"RIMADYL"},{"molecule_synonym":"Ro-20-5720-000","syn_type":"RESEARCH_CODE","synonyms":"Ro-20-5720-000"},{"molecule_synonym":"RO 20-5720/000","syn_type":"RESEARCH_CODE","synonyms":"RO 20-5720/000"},{"molecule_synonym":"RO-20-5720/000","syn_type":"RESEARCH_CODE","synonyms":"RO-20-5720/000"}],"pref_name":"CARPROFEN"}}]}
+      }
+    }
+  ]
+}

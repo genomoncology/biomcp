@@ -1,0 +1,24 @@
+feature: article-get
+story: A long multipart abstract keeps its first heading, explains the cut and leaves the next PMID readable.
+live_check: synthetic abstract and sibling
+replay: article/get/synthetic-long
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, article, '21882399', '33123537']
+    max_bytes: 12000
+    expect: &batch
+      /status: complete
+      /result/items/0/answer/card/abstract_parts: {max_bytes: 8000}
+      /result/items/0/answer/card/abstract_parts/0/label: AIM
+      /result/items/0/answer/card/abstract_parts/1/label: RESULTS
+      /result/items/0/abstract_truncated: "Abstract truncated. Read the full abstract at https://pubmed.ncbi.nlm.nih.gov/21882399/ or try biomcp article text 21882399 for open full text."
+      /result/items/1/answer/card/pmid: '33123537'
+      /result/items/1/answer/card/abstract_parts/0/text: Short abstract.
+      /result/items/1: {omits: [abstract_truncated]}
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        fields: [answer.card]
+        get: {input: ['21882399', '33123537']}
+    expect: *batch

@@ -1,0 +1,38 @@
+{
+  "nct_id": "NCT03734029",
+  "title": "Trastuzumab Deruxtecan (DS-8201a) Versus Investigator's Choice for HER2-low Breast Cancer That Has Spread or Cannot be Surgically Removed [DESTINY-Breast04]",
+  "status": "COMPLETED",
+  "phases": [
+    "PHASE3"
+  ],
+  "study_type": "INTERVENTIONAL",
+  "conditions": [
+    "Breast Cancer"
+  ],
+  "interventions": [
+    "Trastuzumab deruxtecan (DS-8201a)",
+    "Capecitabine",
+    "Eribulin",
+    "Gemcitabine",
+    "Paclitaxel",
+    "Nab-paclitaxel"
+  ],
+  "sponsor": "Daiichi Sankyo",
+  "start": {
+    "date": "2018-12-27",
+    "kind": "ACTUAL"
+  },
+  "primary_completion": {
+    "date": "2022-01-11",
+    "kind": "ACTUAL"
+  },
+  "completion": {
+    "date": "2026-05-19",
+    "kind": "ACTUAL"
+  },
+  "updated": "2026-09-28",
+  "brief_summary": "This study will compare DS-8201a to physician choice standard treatment.\n\nParticipants must have HER2-low breast cancer that has been treated before.\n\nParticipants' cancer:\n\n* Cannot be removed by an operation\n* Has spread to other parts of the body",
+  "url": "https://clinicaltrials.gov/study/NCT03734029",
+  "updated_kind": "ACTUAL",
+  "results_first_posted": "2023-06-15"
+}

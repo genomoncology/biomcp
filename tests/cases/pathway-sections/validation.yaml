@@ -1,0 +1,35 @@
+{
+  "live_check": "local-only unsupported WikiPathways events refusals; every step exits before source access",
+  "feature": "pathway-reactome",
+  "story": "validation",
+  "replay": "pathway/sections",
+  "steps": [
+    {
+      "run": [
+        "pathway",
+        "events",
+        "WP382"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "max_bytes": 417
+    },
+    {
+      "run": [
+        "get",
+        "pathway",
+        "WP382",
+        "events"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments"
+      },
+      "max_bytes": 370
+    }
+  ]
+}

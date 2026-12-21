@@ -1,0 +1,44 @@
+{
+  "feature": "drug-fda-withdrawn-approvals",
+  "story": "The FDA withdrawals reader accounts for a second matching table.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "drug/fda-withdrawn-table-refused",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "Example medicine",
+        "--source",
+        "fda-withdrawn-approvals"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/problems/*/code": {
+          "includes": "record.declined"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "Example medicine",
+            "source": "fda-withdrawn-approvals"
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/problems/*/code": {
+          "includes": "record.declined"
+        }
+      }
+    }
+  ]
+}

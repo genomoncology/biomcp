@@ -1,0 +1,77 @@
+{
+  "$defs": {
+    "PathwaySection": {
+      "description": "Supported source-owned pathway disclosures.",
+      "enum": [
+        "summary",
+        "genes",
+        "events",
+        "all"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "Complete native source description.",
+        "Namespaced native participants with exact resolved gene joins.",
+        "Native Reactome event objects and unresolved database references.",
+        "Each source-supported section's bounded first page."
+      ]
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.pathway-get/3",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Get a human Reactome R-HSA or WikiPathways WP card, summary, genes, Reactome events or bounded all sections. Reactome genes includes database release and pre-page HGNC counts. Membership implies no therapy, response or actionability. No enrichment is calculated.",
+  "properties": {
+    "fresh": {
+      "description": "Request a new source observation.",
+      "type": "boolean"
+    },
+    "gene_products": {
+      "description": "With the genes or all section: keep only gene-product references, as `pathway genes --gene-products` does.",
+      "type": "boolean"
+    },
+    "id": {
+      "description": "Exact human Reactome or WikiPathways identity without version suffixes. Events need an R-HSA ID.",
+      "pattern": "^(R-HSA-|WP)[1-9][0-9]*$",
+      "type": "string",
+      "x-positional": 0
+    },
+    "pool": {
+      "$ref": "#/$defs/Text",
+      "description": "Retained snapshot, when continuing a source relation."
+    },
+    "section": {
+      "$ref": "#/$defs/PathwaySection",
+      "description": "Omit for the card; WikiPathways has summary and genes; help get pathway",
+      "x-positional": 1,
+      "x-section-rule": "Omit for the card; WikiPathways has summary and genes sections."
+    },
+    "section_limit": {
+      "default": 5,
+      "description": "Bounded initial section size; each all section has its own first page.",
+      "format": "uint32",
+      "maximum": 200,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "section_offset": {
+      "default": 0,
+      "description": "Native relation offset for a selected genes or events section.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "PathwayGet",
+  "type": "object"
+}

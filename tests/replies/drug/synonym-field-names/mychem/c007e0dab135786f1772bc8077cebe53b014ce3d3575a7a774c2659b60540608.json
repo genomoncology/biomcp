@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/5384HK7574?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796797485,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 105,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"5384HK7574","_version":1,"drugbank":{"_license":"https://bit.ly/3Hikpvm","id":"DB14962","name":"Trastuzumab deruxtecan","synonyms":["fam-trastuzumab deruxtecan-nxki","T- DXd","T-DXd","TDXd","Trastuzumab deruxtecan","Trastuzumab-deruxtecan"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","id":"5367","synonyms":["trastuzumab deruxtecan","enhertu","DS-8201a","fam-trastuzumab deruxtecan-nxki"],"xrefs":{"chebi":"CHEBI:757286","chembl_id":"CHEMBL4297844","drugbank_id":"DB14962","inn_id":"10516","kegg_drug":"D11529","mesh_supplemental_record_ui":"C000614160","mmsl":["328684","37925"],"nddf":"018237","pubchem_cid":[],"rxnorm":"2267574","snomedct_us":["838469001","838478007"],"umlscui":"C4726900","unii":"5384HK7574","vandf":"4039045"}},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"TRASTUZUMAB DERUXTECAN","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C128799","rxcui":"2267582","unii":"5384HK7574"}}
+      }
+    }
+  ]
+}

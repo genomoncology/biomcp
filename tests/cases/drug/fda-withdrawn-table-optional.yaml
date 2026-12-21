@@ -1,0 +1,40 @@
+{
+  "feature": "drug-fda-withdrawn-approvals",
+  "story": "A missing optional indication link does not decline the FDA withdrawal.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "drug/fda-withdrawn-table-optional",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "Example medicine",
+        "--source",
+        "fda-withdrawn-approvals"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "Example medicine",
+            "source": "fda-withdrawn-approvals"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1
+      }
+    }
+  ]
+}

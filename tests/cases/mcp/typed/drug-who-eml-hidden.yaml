@@ -1,0 +1,53 @@
+{
+  "feature": "drug-who-eml",
+  "live_check": "Recorded WHO search page.",
+  "story": "The typed MCP drug tool answers a WHO eEML match that the source hides with the same absent get and zero search as the CLI.",
+  "replay": "drug/who-eml-hidden",
+  "steps": [
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "osimertinib",
+            "section": "essential-medicines",
+            "source": "who-eml"
+          }
+        }
+      },
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "who-eml",
+        "/sources/0/state": "ok",
+        "/sources/0/notices/0/message": "eEML Model List listings only. Removed medicines and rejected applications are hidden. WHO's PDF lists are binding.",
+        "": {"omits": ["next", "problems"]}
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "osimertinib",
+            "source": "who-eml"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/page/total": 0,
+        "/result/items": [],
+        "/sources/0/notices/0/message": "eEML Model List listings only. Removed medicines and rejected applications are hidden. WHO's PDF lists are binding.",
+        "/sources/0/state": "ok",
+        "": {"omits": ["next", "problems"]}
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

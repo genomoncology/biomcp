@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "cbioportal",
+  "url": "https://www.cbioportal.org/api/studies/brca_tcga_pan_can_atlas_2018/sample-lists?projection=SUMMARY",
+  "exchanges": [
+    {
+      "fetched": 1796778915,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 117,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"sampleListId":"brca_tcga_pan_can_atlas_2018_3way_complete","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_mutation_and_cna_and_mrna_data","name":"Complete samples","description":"Samples with mutation, CNA and expression data (994 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_all","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_in_study","name":"All samples","description":"All samples (1084 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_cna","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_cna_data","name":"Samples with CNA data","description":"Samples with CNA data (1070 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_cnaseq","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_mutation_and_cna_data","name":"Samples with mutation and CNA data","description":"Samples with mutation and CNA data (996 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_log2CNA","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_log2_cna_data","name":"Samples with log2 copy-number data","description":"Samples with log2 copy-number data (1070 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_methylation_all","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_methylation_data","name":"Samples with methylation data","description":"Samples with methylation data (1066 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_methylation_hm450","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_methylation_data","name":"Samples with methylation data (HM450)","description":"Samples with methylation (HM450) data (779 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_phosphoprotein_quantification","studyId":"brca_tcga_pan_can_atlas_2018","category":"other","name":"Samples with phosphoprotein quantification data (mass spectrometry by CPTAC)","description":"Tumor samples with phosphoprotein quantification data (105 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_protein_quantification","studyId":"brca_tcga_pan_can_atlas_2018","category":"other","name":"Samples with protein data (Mass Spec)","description":"Samples with protein data (Mass Spec) (105 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_rna_seq_v2_mrna","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_mrna_rnaseq_data","name":"Samples with mRNA data (RNA Seq V2)","description":"Samples with mRNA expression data (1082 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_rppa","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_rppa_data","name":"Samples with protein data (RPPA)","description":"Samples with protein data (RPPA) (876 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_sequenced","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_mutation_data","name":"Samples with mutation data","description":"Samples with mutation data (1066 samples)"},{"sampleListId":"brca_tcga_pan_can_atlas_2018_sv","studyId":"brca_tcga_pan_can_atlas_2018","category":"all_cases_with_sv_data","name":"Samples with SV data","description":"All samples"}]
+      }
+    }
+  ]
+}

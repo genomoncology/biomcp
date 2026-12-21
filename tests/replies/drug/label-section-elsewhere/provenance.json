@@ -1,0 +1,87 @@
+{
+ "projection": "openFDA label name pages keep native identity, harmonized fields, product data and the indications section only (effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage); every other reply, meta and request identity are the original live reply's.",
+ "job": "j57622",
+ "originals": [
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+   "sha256": "b81210c9e3af29b514a0e9879022e35e5c58082d469cde4f81d6f54369b590f3",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "1b62f0d6985889d35406f4a6966f2e7f365d40bc1878dbb4a77d6a192c2a180d",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "4e1dfa5c4bab2dc117e84969a7433bcb44777979ec43bbdff66f8e160b095ce3",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc&skip=150",
+   "sha256": "3df686342b8f23dd3e8d7a6efbf32745d8366841788f7be0e723c9fd3994ccb3",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc&skip=200",
+   "sha256": "9d671c5abe929e4e30302638ad6baa1cb8238d7c365be06d5d1c5ce4ac3f7497",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc&skip=250",
+   "sha256": "de0b36253b637df909b89e2a9b968ec330f07c619be56d26449b18bc6322625a",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc&skip=300",
+   "sha256": "a69c27ee3fbe0fa0a0bed55c30b1005c40bf120f6b4180961efdf870032e760a",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc&skip=350",
+   "sha256": "3a45ef7654af67ec725df8dfceaf3d81387f73f0f2eda4dddcb007b5e1559c9b",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "26c6c6b02b23514ad87aa6d308ea84eb62ffbfbc9ea14637ffb88ba440099d83",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22ccaecec5-5348-4b24-9190-5464c50f6d80%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "347fd6fd48756008ce062a723848ebe15abb6914265cfe0c15cd476e9c24f813",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=ccaecec5-5348-4b24-9190-5464c50f6d80",
+   "sha256": "2a9d2cdd4c781f95336eea97467d11ff4625a414e777988cafcdc6d4045b86b2",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA071344%22%20OR%20%22ANDA071345%22%20OR%20%22ANDA071826%22%20OR%20%22ANDA071839%22%20OR%20%22ANDA072708%22%20OR%20%22ANDA072709%22%20OR%20%22ANDA074588%22%20OR%20%22ANDA074767%22%20OR%20%22ANDA075357%22%20OR%20%22ANDA075438%22%20OR%20%22ANDA075518%22%20OR%20%22ANDA075598%22%20OR%20%22ANDA076239%22%20OR%20%22ANDA078176%22%20OR%20%22ANDA091344%22%20OR%20%22ANDA208092%22%20OR%20%22ANDA209074%22%20OR%20%22ANDA218616%22%20OR%20%22NDA019501%22%20OR%20%22NDA020834%22%20OR%20%22NDA021812%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "f881edf4280299fd123fac09e324521b98a8f27f832b9d929ba339bc4d805a59",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58425"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%228bf0000c-95f3-4a4d-830b-f5ac1539823d%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "c4757a23c99c5e87c5e257cce0fe1be99d791baec2a5856212a0d89d6835fcb5",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58765",
+   "note": "label read the label rule opens, fetched live for this folder"
+  }
+ ]
+}

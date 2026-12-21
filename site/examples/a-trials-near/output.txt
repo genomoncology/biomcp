@@ -1,0 +1,12 @@
+{
+  "nct_id": "NCT05373823",
+  "title": "MySmartSkin Online Skin Self-exam Intervention for Melan…"
+}
+{
+  "nct_id": "NCT05059444",
+  "title": "ORACLE: Observation of ResiduAl Cancer With Liquid Biops…"
+}
+{
+  "nct_id": "NCT02775461",
+  "title": "Pancreas Registry and High Risk Registry"
+}

@@ -1,0 +1,47 @@
+{
+  "feature": "drug-civic",
+  "live_check": "public",
+  "story": "--evidence-significance asks CIViC for one evidence significance before paging, so the therapy's evidence total counts only matching items.",
+  "verified": "CIViC CC0 https://civicdb.org/releases/licensing. Public keyless response for imatinib has 122 non-rejected resistance items.",
+  "replay": "drug/civic-significance",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "5",
+        "civic",
+        "--source",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--section-limit",
+        "2",
+        "--evidence-significance",
+        "resistance"
+      ],
+      "expect": {
+        "/result/civic/data/evidence/page/total": 122,
+        "/result/civic/data/evidence/page/returned": 2,
+        "/next/*/args": {
+          "includes": [
+            "get",
+            "drug",
+            "5",
+            "civic",
+            "--civic-cursor",
+            "0:Mg",
+            "--civic-kind",
+            "evidence",
+            "--evidence-significance",
+            "resistance",
+            "--limit",
+            "2",
+            "--source",
+            "civic"
+          ]
+        }
+      }
+    }
+  ]
+}

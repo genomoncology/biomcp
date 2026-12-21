@@ -1,0 +1,62 @@
+{
+  "feature": "drug-label",
+  "story": "An exact CBER product name can find its own openFDA label without harmonized names, and a vaccine missing from openFDA points to FDA and DailyMed.",
+  "replay": "drug/cber-coverage",
+  "config": {
+    "disable_sources": [
+      "mychem",
+      "chembl"
+    ]
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Kymriah",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "aad3ba54-dfd3-4cb3-9e2b-c5ef89559189",
+        "/result/label/source": "openfda-label",
+        "/sources/1/source": "purple-book"
+      },
+      "max_bytes": 4700
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Shingrix",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 5,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/source": "openfda-label",
+        "/sources/0/notices/*/message": {
+          "includes": "openFDA does not carry this label, and DailyMed could not be read. Search DailyMed: https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=BLA125614"
+        },
+        "/sources/1/source": "dailymed",
+        "/sources/1/state": "failed",
+        "/sources/2/source": "purple-book",
+        "/next/0/args": [
+          "search",
+          "drug",
+          "BLA125614",
+          "--limit",
+          "1",
+          "--source",
+          "purple-book"
+        ],
+        "/sources/2/notices/0/message": "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125614&event=productdetails"
+      },
+      "max_bytes": 2400
+    }
+  ]
+}

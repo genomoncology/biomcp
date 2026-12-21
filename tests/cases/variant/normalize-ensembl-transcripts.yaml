@@ -1,0 +1,161 @@
+{
+  "feature": "variant-identity",
+  "live_check": "VariantValidator and ClinGen Allele Registry replies captured unchanged on 2026-12-19 for MET c.3028G>A on NM_000245.4, ENST00000397752.8, and wrong version ENST00000397752.1.",
+  "replay": "variant/normalization/ensembl",
+  "story": "VariantValidator routes ENST transcripts to its Ensembl endpoint while keeping RefSeq on its RefSeq endpoint, a wrong version reports the available versions when the source gives them, a missing version asks for one instead of advising gene search, and CAR's Unknown reference is a rejection with no retry.",
+  "steps": [
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "variantvalidator",
+        "--hgvs",
+        "NM_000245.4:c.3028G>A",
+        "--build",
+        "GRCh38"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "variantvalidator",
+        "/sources/0/state": "ok",
+        "/result/results/0/outcome": "resolved",
+        "/result/results/0/mappings/0/value": "NM_000245.4:c.3028G>A",
+        "/result/results/0/mappings/2/value": "NP_000236.2:p.(Asp1010Asn)",
+        "/result/results/0/mappings/4/value": "NC_000007.14:g.116771989G>A"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "variantvalidator",
+        "--hgvs",
+        "ENST00000397752.8:c.3028G>A",
+        "--build",
+        "GRCh38"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/source": "variantvalidator",
+        "/sources/0/state": "ok",
+        "/result/results/0/outcome": "resolved",
+        "/result/results/0/mappings/0/value": "ENST00000397752.8:c.3028G>A",
+        "/result/results/0/mappings/2/value": "ENSP00000380860.3:p.(Asp1010Asn)",
+        "/result/results/0/mappings/3/value": "NC_000007.14:g.116771989G>A"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "variantvalidator",
+        "--hgvs",
+        "ENST00000397752.1:c.3028G>A",
+        "--build",
+        "GRCh38"
+      ],
+      "exit": 4,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/source": "variantvalidator",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "rejected",
+        "/result/results/0/outcome": "rejected",
+        "/result/results/0/total_mappings": 0,
+        "/result/results/0/messages/0/text": "The transcript ENST00000397752.1 is not in our database. Please check the transcript ID",
+        "/result/results/0/messages/1/text": "The following versions of the requested transcript are available in our database: ENST00000397752.3|ENST00000397752.7|ENST00000397752.8",
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "variantvalidator",
+        "--hgvs",
+        "ENST00000397752:c.3028G>A",
+        "--build",
+        "GRCh38"
+      ],
+      "exit": 2,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "--hgvs",
+        "/error/message": "this HGVS reference needs a version number, such as NM_000245.4:c.3028G>A or ENST00000397752.8:c.3028G>A"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "variantvalidator",
+        "--hgvs",
+        "NM_000245:c.3028G>A",
+        "--build",
+        "GRCh38"
+      ],
+      "exit": 2,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "--hgvs",
+        "/error/message": "this HGVS reference needs a version number, such as NM_000245.4:c.3028G>A or ENST00000397752.8:c.3028G>A"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "variantvalidator",
+        "--hgvs",
+        "MET:c.3028G>A",
+        "--build",
+        "GRCh38"
+      ],
+      "exit": 2,
+      "expect": {
+        "/status": "usage",
+        "/error/code": "usage.arguments",
+        "/error/option": "--hgvs",
+        "/error/message": "normalization needs reference-qualified HGVS; for gene shorthand use search variant --gene <SYMBOL> --coding <CHANGE> or --protein <CHANGE>, then get variant <ID>"
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "normalize",
+        "--source",
+        "car",
+        "--hgvs",
+        "ENST00000397752.1:c.3028G>A"
+      ],
+      "exit": 4,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/source": "car",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "rejected",
+        "/result/results/0/outcome": "rejected",
+        "/result/results/0/total_mappings": 0,
+        "/result/results/0/messages/0/code": "InternalServerError",
+        "/result/results/0/messages/1/text": "Unknown reference: ENST00000397752.1",
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    }
+  ]
+}

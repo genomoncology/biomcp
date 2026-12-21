@@ -1,0 +1,33 @@
+{
+  "$id": "biomcp.drug-section/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Explicit drug disclosures; identity cards never expand into these sections.",
+  "title": "DrugSection",
+  "type": "string",
+  "x-enum-descriptions": [
+    " Paged identity cross-references and product links. MyChem includes ChEMBL ATC codes.",
+    " Native target and mechanism relations.",
+    " Native indication wording.",
+    " Native CIViC therapy evidence and profile context.",
+    " Exact label heading, application numbers and recent major changes.",
+    " Native application and product history rows.",
+    " Drugs@FDA and DailyMed label versions newest first; add --find to search label PDFs.",
+    " Source-scoped regulator events.",
+    " DDInter partners and levels (default five per page). `levels` counts pairs across all pages. For management and mechanism text, follow `next` to the openFDA drug_interactions label field.",
+    " One row per market (Drugs@FDA, EMA, WHO prequalification). Use --source for one market.",
+    " eEML listings: core or complementary, section, indication, date added, therapeutic alternatives and Expert Committee text (default five per page)."
+  ],
+  "x-extensible-enum": [
+    "xrefs",
+    "targets",
+    "indications",
+    "civic",
+    "label",
+    "approvals",
+    "label-history",
+    "regulatory",
+    "interactions",
+    "markets",
+    "essential-medicines"
+  ]
+}

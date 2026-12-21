@@ -1,0 +1,46 @@
+feature: article-fulltext
+story: The body reader and the outline name the same scope when PMC Open Access has no copy.
+live_check: public
+replay: article/fulltext/scope
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [article, text, '38376333']
+    expect: &no_link
+      /result/items/0/answer/card/pmid: '38376333'
+      /result/items/0/sections/fulltext/reason: not-open
+      /sources/1/source: pmc-oa
+      /sources/1/state: skipped
+      /sources/1/reason: not-open
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {input: '38376333'}
+    expect: *no_link
+  - run: [article, text, '40073356']
+    expect: &no_copy
+      /result/items/0/status: complete
+      /result/items/0/sections/fulltext/reason: not-open
+      /sources/1/source: pmc-oa
+      /sources/1/state: skipped
+      /sources/1/reason: not-open
+  - mcp_call:
+      name: article
+      arguments:
+        action: text
+        text: {input: '40073356'}
+    expect: *no_copy
+  - run: [get, article, '40073356', --section, fulltext]
+    expect: &outline
+      /result/items/0/status: complete
+      /result/items/0/sections/fulltext/reason: not-open
+      /sources/1/source: pmc-oa
+      /sources/1/state: skipped
+      /sources/1/reason: not-open
+      /sources/1/notices/0/message: PMC Open Access serves full text for articles in its open-access collection. No open copy was found for the requested article.
+  - mcp_call:
+      name: article
+      arguments:
+        action: get
+        get: {id: '40073356', section: fulltext}
+    expect: *outline

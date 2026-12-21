@@ -1,0 +1,327 @@
+{
+  "$defs": {
+    "AdverseEventAggregate": {
+      "description": "Source-native aggregation of matching FAERS or MAUDE reports.",
+      "enum": [
+        "reactions",
+        "received-year",
+        "received-month"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Exact reaction-term buckets from openFDA; reports may contribute to several terms.",
+        " FDA receipt-date report counts summed to calendar years.",
+        " FDA receipt-date report counts summed to calendar months."
+      ]
+    },
+    "AdverseEventDrugRole": {
+      "description": "Role of the named drug on a FAERS report.",
+      "enum": [
+        "any",
+        "suspect"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Count reports listing the drug in any role.",
+        " Count reports listing the drug as suspect."
+      ]
+    },
+    "AdverseEventSerious": {
+      "description": "Report-level seriousness filter, independent of reaction outcome.",
+      "enum": [
+        "any",
+        "death",
+        "hospitalization",
+        "lifethreatening",
+        "disabling",
+        "congenital-anomaly",
+        "other"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Native report seriousness flag.",
+        " Native report death flag.",
+        " Native report hospitalization flag.",
+        " Native report life-threatening flag.",
+        " Native report disabling flag.",
+        " Native report congenital anomaly flag.",
+        " Native report other serious flag."
+      ]
+    },
+    "AdverseEventSource": {
+      "description": "An explicit source; never probe the other family.",
+      "enum": [
+        "faers",
+        "maude",
+        "vaers"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Drug event reports.",
+        " Device event reports.",
+        " Explicit CDC WONDER vaccine aggregate tables."
+      ]
+    },
+    "MaudeEventType": {
+      "description": "MAUDE report event type, matched on native event_type.",
+      "enum": [
+        "malfunction",
+        "injury",
+        "death",
+        "other"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Native Malfunction reports.",
+        " Native Injury reports.",
+        " Native Death reports.",
+        " Native Other reports."
+      ]
+    },
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "VaersSection": {
+      "description": "One independent CDC WONDER grouping.",
+      "enum": [
+        "symptoms",
+        "seriousness",
+        "age"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Native reported symptom rows.",
+        " Reports classified by native seriousness.",
+        " Native age groups."
+      ]
+    },
+    "VaersSort": {
+      "description": "Local VAERS row order; omitted keeps CDC WONDER's own order.",
+      "enum": [
+        "reports"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " Most Events Reported first across the whole source table; equal counts and rows without a count keep the source's order."
+      ]
+    }
+  },
+  "$id": "biomcp.adverse-event-search-command/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Search five report headers by default. MAUDE accepts device text or a manufacturer, product-code, problem or event-type filter. One report may list several devices; filters may match different devices. VAERS accepts MMR, COVID19, COVID-19 vaccine or one exact qualified native influenza code, matched without case; use influenza to list codes and labels. Tables remain separate and are never summed. One report may list several vaccines. VAERS returns five reported symptom rows by default; seriousness and age select independent tables. Counts are reports, not people. Reports do not show that a vaccine caused an event and cannot measure risk or compare vaccine safety.",
+  "properties": {
+    "aggregate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AdverseEventAggregate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Report counts; help search adverse-event\nReport counts.\nreactions: FAERS reaction-term buckets; needs MedDRA. received-year or received-month: FAERS or MAUDE reports per FDA receipt period between --received-from and --received-to, same names and filters as the search; partly covered periods are marked partial. Counts are reports, not rates or causes. Requires offset zero."
+    },
+    "drug": {
+      "description": "FAERS drug names; OR.\nFAERS: repeat --drug to OR names. Each value takes one name. Other filters AND with the name group. FAERS_QUERY_MAX_BYTES caps the escaped query at 4096 bytes.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array"
+    },
+    "drug_role": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AdverseEventDrugRole"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FAERS drug role; help search adverse-event\nFAERS drug role.\nAny (default) counts all roles, including concomitant. Suspect checks whole names on suspect entries. Narrow by receipt date. Report searches only for suspect."
+    },
+    "event_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MaudeEventType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "MAUDE event type; help search adverse-event\nMAUDE event type.\nMAUDE report event type on native event_type: malfunction, injury, death or other. Reports with an empty or \"No answer provided\" event type match no value and fall outside every event-type count.",
+      "x-required-component": "gmdn"
+    },
+    "exact_term": {
+      "description": "Search typed drug names only.\nFAERS searches other names by default. This keeps the typed names, as MAUDE and VAERS always do.",
+      "type": "boolean"
+    },
+    "limit": {
+      "default": 5,
+      "description": "Report headers, reaction terms or VAERS rows; default five.",
+      "format": "uint32",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "manufacturer": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "MAUDE manufacturer.\nMAUDE manufacturer phrase on device.manufacturer_d_name. A report may list several devices; filters may match different devices.",
+      "x-required-component": "gmdn"
+    },
+    "name_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FAERS name snapshot.\nKeep the returned FAERS name resolution and filters."
+    },
+    "offset": {
+      "default": 0,
+      "description": "Report row offset; counts need zero. VAERS needs its snapshot.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "problem": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "MAUDE product problem.\nMAUDE phrase on native product_problems.",
+      "x-required-component": "gmdn"
+    },
+    "product_code": {
+      "description": "MAUDE product codes; OR.\nMAUDE exact native device.device_report_product_code; repeated codes join with OR.",
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array",
+      "x-required-component": "gmdn"
+    },
+    "reaction": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FAERS MedDRA phrase.\nFAERS MedDRA term phrase match, not exact equality.",
+      "x-required-component": "meddra"
+    },
+    "received_from": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "First date, YYYY-MM[-DD].\nInclusive FAERS or MAUDE FDA receipt lower bound, YYYY-MM-DD, YYYY-MM or YYYY; a month or year starts on its first day."
+    },
+    "received_to": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Last date, YYYY-MM[-DD].\nInclusive FAERS or MAUDE FDA receipt upper bound, YYYY-MM-DD, YYYY-MM or YYYY; a month or year ends on its last day."
+    },
+    "section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VaersSection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "VAERS table; help search adverse-event",
+      "title": "VAERS table.",
+      "x-positional": 1,
+      "x-section-rule": "Independent VAERS table; omitted means reported symptoms."
+    },
+    "serious": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AdverseEventSerious"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "FAERS seriousness flag; help search adverse-event\nFAERS seriousness flag.\nFAERS report flag: any uses the source seriousness flag; the specific flags can overlap. Never a reaction outcome."
+    },
+    "snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "VAERS snapshot.\nRetained VAERS table for provider-free continuation."
+    },
+    "sort": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VaersSort"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "VAERS order; help search adverse-event\nVAERS order.\nreports sorts the whole table by decreasing event count, preserving source order for ties. Default: source order (alphabetical for symptoms).",
+      "x-required-component": "vaers"
+    },
+    "source": {
+      "$ref": "#/$defs/AdverseEventSource",
+      "default": "faers",
+      "description": "Source; default FAERS; help search adverse-event\nSource; default FAERS.\nVAERS requires an exact supported vaccine name.",
+      "x-required-components": {
+        "maude": "gmdn"
+      }
+    },
+    "text": {
+      "$ref": "#/$defs/Text",
+      "description": "Drug, device or vaccine.\nFAERS drug name, searched with the drug's other names unless --exact-term; MAUDE device phrase or exact supported VAERS vaccine, both searched as typed.",
+      "x-positional": 0
+    }
+  },
+  "title": "AdverseEventSearchCommand",
+  "type": "object",
+  "x-reply-query-titles": [
+    "AdverseEventSearch"
+  ]
+}

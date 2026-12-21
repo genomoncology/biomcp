@@ -1,0 +1,55 @@
+feature: gene-identity
+story: An HGNC status, locus group or locus type BioMCP does not list is kept as HGNC spells it, on a gene and on a withdrawn record, instead of refusing the record; a listed status, including HGNC's Entry Withdrawn, reads as before.
+live_check: Synthetic HGNC files; no public record has the synthetic status.
+replay: gene/unlisted-status
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [search, gene, ZZUNLISTEDX]
+    expect:
+      /status: complete
+      /page/total: 1
+      /result/items/0/hgnc_id: 'HGNC:990010'
+      /result/items/0/unlisted_status: Synthetic Later Status
+      /result/items/0: {omits: [status]}
+  - run: [search, gene, ZZLISTEDX]
+    expect:
+      /status: complete
+      /result/items/0/status: approved
+      /result/items/0: {omits: [unlisted_status]}
+  - run: [search, gene, ZZENTRYWDX]
+    expect:
+      /status: complete
+      /result/items/0/hgnc_id: 'HGNC:990014'
+      /result/items/0/status: withdrawn
+      /result/items/0: {omits: [unlisted_status]}
+  - run: [get, gene, ZZWITHDRAWNY]
+    expect: &withdrawn
+      /status: complete
+      /result/items/0/answer/resolution: withdrawn
+      /result/items/0/answer/hgnc_id: 'HGNC:990011'
+      /result/items/0/answer/unlisted_hgnc_status: Synthetic Later Status
+      /result/items/0/answer: {omits: [hgnc_status]}
+  - mcp_call:
+      name: gene
+      arguments:
+        action: get
+        get: {id: ZZWITHDRAWNY}
+    expect: *withdrawn
+  - run: [get, gene, ZZWITHDRAWNZ]
+    expect:
+      /status: complete
+      /result/items/0/answer/hgnc_status: entry_withdrawn
+      /result/items/0/answer: {omits: [unlisted_hgnc_status]}
+  - run: [search, gene, ZZUNLISTEDLOCUSX]
+    expect:
+      /status: complete
+      /result/items/0/hgnc_id: 'HGNC:990016'
+      /result/items/0/unlisted_locus_group: synthetic later group
+      /result/items/0: {omits: [locus_group]}
+      "": {omits: [problems]}
+  - run: [get, gene, ZZUNLISTEDLOCUSX, --disable-sources, 'mygene,clingen,uniprot']
+    expect:
+      /result/items/0/answer/gene/hgnc_id: 'HGNC:990016'
+      /result/items/0/answer/gene/unlisted_locus_group: synthetic later group
+      /result/items/0/answer/gene/unlisted_locus_type: synthetic later type
+      /result/items/0/answer/gene: {omits: [locus_group, locus_type]}

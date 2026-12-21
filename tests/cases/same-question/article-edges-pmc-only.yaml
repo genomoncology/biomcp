@@ -1,0 +1,25 @@
+{
+  "feature": "article-citations",
+  "story": "PMC6711238 is in PMC with a DOI and no PubMed ID. Semantic Scholar citations read it through Europe PMC's record, as get article does, and are asked by its DOI instead of answering absent.",
+  "live_check": "public",
+  "verified": "PubMed and Europe PMC replies recorded live on 2026-12-09 with scripts/same_question_sweep.py --record tests/probes/1417-cases.json (pm job j59142). Before the fix, article citations PMC6711238 --source semantic-scholar asked only PubMed and failed with not found (1423 review). The Semantic Scholar reply is synthetic; see its README.",
+  "replay": "same-question/article-edges-pmc-only",
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citations",
+        "PMC6711238",
+        "--source",
+        "semantic-scholar"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/sources/*/notices/*/message": {
+          "includes": "PubMed holds no PMID for PMC6711238; Europe PMC's record for it gives 10.3201/eid2509.ac2509, which Semantic Scholar is asked for."
+        }
+      }
+    }
+  ]
+}

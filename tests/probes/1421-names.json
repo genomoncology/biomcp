@@ -1,0 +1,1221 @@
+{
+ "n.HER1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "EGFR",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "HER1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.ERBB1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "EGFR",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "ERBB1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.HER3": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "ERBB3",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "HER3",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.HER4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "ERBB4",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "HER4",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.NEU": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "ERBB2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "NEU",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.P53": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "TP53",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "P53",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.PDL1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "CD274",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "PDL1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.PD1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "PDCD1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "PD1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.HGFR": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "MET",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "HGFR",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.RNF53": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "BRCA1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "RNF53",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.FANCD1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "BRCA2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "FANCD1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.FANCJ": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "BRIP1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "FANCJ",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.MLL": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "KMT2A",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "MLL",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.SCFR": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "KIT",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "SCFR",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.VEGFR2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "KDR",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "VEGFR2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.NRF2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "NFE2L2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "NRF2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.MMAC1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "PTEN",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "MMAC1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.KRAS2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "KRAS",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "KRAS2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.MTS1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "CDKN2A",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "MTS1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.MADH4": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "SMAD4",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "MADH4",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.CHK2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "CHEK2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "CHK2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.KGFR": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "FGFR2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "KGFR",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.TAN1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "NOTCH1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "TAN1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.FANCN": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "PALB2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "FANCN",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.FANCO": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "RAD51C",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "FANCO",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.RTT": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "MECP2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "RTT",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.ABCC7": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "CFTR",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "ABCC7",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.GBA": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "GBA1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "GBA",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.FMRP": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "FMR1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "FMRP",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.PARK2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "PRKN",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "PARK2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.PARK8": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "LRRK2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "PARK8",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.TAZ": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "TAFAZZIN",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "TAZ",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.ARF": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "CDKN2A",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "ARF",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "n.B7-H1": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "CD274",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "B7-H1",
+    "--source",
+    "clinvar",
+    "--limit",
+    "1"
+   ]
+  ]
+ },
+ "p.HER1": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "EGFR L858R"
+   ],
+   [
+    "get",
+    "variant",
+    "HER1 L858R"
+   ]
+  ]
+ },
+ "p.ERBB1": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "EGFR L858R"
+   ],
+   [
+    "get",
+    "variant",
+    "ERBB1 L858R"
+   ]
+  ]
+ },
+ "p.P53": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "TP53 R175H"
+   ],
+   [
+    "get",
+    "variant",
+    "P53 R175H"
+   ]
+  ]
+ },
+ "p.NEU": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "ERBB2 S310F"
+   ],
+   [
+    "get",
+    "variant",
+    "NEU S310F"
+   ]
+  ]
+ },
+ "g.P2RY12": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "p2ry12"
+   ],
+   [
+    "get",
+    "protein",
+    "P2RY12"
+   ]
+  ]
+ },
+ "g.P2RY13": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "p2ry13"
+   ],
+   [
+    "get",
+    "protein",
+    "P2RY13"
+   ]
+  ]
+ },
+ "g.P2RY14": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "p2ry14"
+   ],
+   [
+    "get",
+    "protein",
+    "P2RY14"
+   ]
+  ]
+ },
+ "g.P2RY11": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "p2ry11"
+   ],
+   [
+    "get",
+    "protein",
+    "P2RY11"
+   ]
+  ]
+ },
+ "g.B3GAT1": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "b3gat1"
+   ],
+   [
+    "get",
+    "protein",
+    "B3GAT1"
+   ]
+  ]
+ },
+ "g.B3GAT2": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "b3gat2"
+   ],
+   [
+    "get",
+    "protein",
+    "B3GAT2"
+   ]
+  ]
+ },
+ "g.B3GAT3": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "b3gat3"
+   ],
+   [
+    "get",
+    "protein",
+    "B3GAT3"
+   ]
+  ]
+ },
+ "g.B4GAT1": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "b4gat1"
+   ],
+   [
+    "get",
+    "protein",
+    "B4GAT1"
+   ]
+  ]
+ },
+ "g.B3GNT2": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "b3gnt2"
+   ],
+   [
+    "get",
+    "protein",
+    "B3GNT2"
+   ]
+  ]
+ },
+ "g.B3GNT3": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "b3gnt3"
+   ],
+   [
+    "get",
+    "protein",
+    "B3GNT3"
+   ]
+  ]
+ },
+ "g.H2AC11": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "h2ac11"
+   ],
+   [
+    "get",
+    "protein",
+    "H2AC11"
+   ]
+  ]
+ },
+ "g.H2BC11": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "h2bc11"
+   ],
+   [
+    "get",
+    "protein",
+    "H2BC11"
+   ]
+  ]
+ },
+ "g.H2BC12": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "h2bc12"
+   ],
+   [
+    "get",
+    "protein",
+    "H2BC12"
+   ]
+  ]
+ },
+ "g.H2AC12": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "h2ac12"
+   ],
+   [
+    "get",
+    "protein",
+    "H2AC12"
+   ]
+  ]
+ },
+ "g.H2BC21": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "h2bc21"
+   ],
+   [
+    "get",
+    "protein",
+    "H2BC21"
+   ]
+  ]
+ },
+ "g.H2AC20": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "h2ac20"
+   ],
+   [
+    "get",
+    "protein",
+    "H2AC20"
+   ]
+  ]
+ },
+ "r.HER2": {
+  "agree": "record",
+  "ways": [
+   [
+    "variant",
+    "recurrence",
+    "NC_000017.10:g.37868208C>T",
+    "--source",
+    "cbioportal",
+    "--study",
+    "msk_impact_2017",
+    "--profile",
+    "msk_impact_2017_mutations",
+    "--sample-set",
+    "msk_impact_2017_all",
+    "--limit",
+    "500",
+    "--gene",
+    "ERBB2"
+   ],
+   [
+    "variant",
+    "recurrence",
+    "NC_000017.10:g.37868208C>T",
+    "--source",
+    "cbioportal",
+    "--study",
+    "msk_impact_2017",
+    "--profile",
+    "msk_impact_2017_mutations",
+    "--sample-set",
+    "msk_impact_2017_all",
+    "--limit",
+    "500",
+    "--gene",
+    "HER2"
+   ]
+  ]
+ },
+ "a.ERBB2": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "P04626"
+   ],
+   [
+    "get",
+    "protein",
+    "ERBB2"
+   ]
+  ]
+ },
+ "a.BRAF": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "P15056"
+   ],
+   [
+    "get",
+    "protein",
+    "BRAF"
+   ]
+  ]
+ }
+}

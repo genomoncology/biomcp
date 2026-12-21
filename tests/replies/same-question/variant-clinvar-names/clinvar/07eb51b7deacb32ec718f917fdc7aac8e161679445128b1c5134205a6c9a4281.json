@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=TP53%5Bgene%5D%20AND%20%22R213X%22%5BVRNM%5D&retmode=json&retmax=50&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796780715,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 303,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"1","retmax":"1","retstart":"0","idlist":["43590"],"translationset":[],"translationstack":[{"term":"TP53[gene]","field":"gene","count":"4072","explode":"N"},{"term":"\"R213X\"[VRNM]","field":"VRNM","count":"35","explode":"N"},"AND"],"querytranslation":"TP53[gene] AND \"R213X\"[VRNM]"}}
+      }
+    }
+  ]
+}

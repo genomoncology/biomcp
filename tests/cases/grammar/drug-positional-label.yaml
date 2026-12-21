@@ -1,0 +1,15 @@
+feature: query-validation
+story: A drug label read accepts --section=label like other batch get commands, and rejects a bare --section without a value.
+live_check: retained replay; no source requests
+replay: drug/label-discovery
+steps:
+  - run: [get, drug, 98b197ea-bca4-427e-8737-97f70a3262bc, --section=label, --source, openfda-label, --label-section, warnings_and_cautions]
+    expect:
+      /status: complete
+      /result/identity/id: 98b197ea-bca4-427e-8737-97f70a3262bc
+      /result/label/state: empty
+  - run: [get, drug, 98b197ea-bca4-427e-8737-97f70a3262bc, --section]
+    exit: 2
+    expect:
+      /status: usage
+      /error/option: --section

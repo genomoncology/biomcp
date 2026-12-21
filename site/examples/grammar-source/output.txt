@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "europepmc",
+      "state": "ok",
+      "count": 31706
+    },
+    {
+      "source": "pubmed",
+      "state": "ok",
+      "count": null
+    }
+  ],
+  "pmids": [
+    "PMC13827218",
+    "43131116"
+  ]
+}

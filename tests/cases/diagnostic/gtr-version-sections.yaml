@@ -1,0 +1,71 @@
+{
+  "live_check": "recorded version and relation exports with a synthetic XML stub",
+  "feature": "diagnostic-gtr",
+  "story": "Exact GTR gets keep native version status. GTR marks both a deleted-only version and a version with a known successor as non-current. Exact gets keep the version in the link and read that version's section data when the relation report has no rows for it.",
+  "verified": "NCBI's GTR test_version.gz and test_condition_gene.txt were recorded on 2026-11-23 and cut to GTR000527948.3, GTR000527948.7 and GTR000004542.11, with cells unchanged. The held test_version.gz (SHA-256 b9d49d8284fe122245cd3bc39d31a7576702d1ad7a4bb04239906e0b55aec850) supplied the unchanged GTR000004062.1 cells. The published and held exports (SHA-256 af93476f8145db9337f4837baa59e8f45e21bfbb32c3a39064c6207a276f4849) supplied the unchanged GTR000500168.1 cells. The held export and live export checked on 2026-12-01 both list only .1 for accession GTR000004062. The XML stub contains one unrelated synthetic lab. NCBI's /gtr/tests/527948.3/ lists 70 genes and Solid tumor.",
+  "replay": "diagnostic/gtr-version-sections",
+  "steps": [
+    {
+      "run": ["sync", "gtr"],
+      "expect": {"/status": "complete"}
+    },
+    {
+      "run": ["get", "diagnostic", "GTR000004062.1", "--source", "gtr"],
+      "mcp": ["get", "diagnostic", "GTR000004062.1", "--source", "gtr"],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "GTR000004062.1",
+        "/result/native_status": {"equals": {"now_current": "0", "test_currStat": "72", "test_pubStat": "3", "lab_currStat": "72", "lab_pubStat": "3"}},
+        "/result/test_deletion_date": "2021-07-01",
+        "/sources/0/source": "gtr",
+        "/sources/0/notices/*/message": ["GTR marks this exact test version as non-current."]
+      }
+    },
+    {
+      "run": ["get", "diagnostic", "GTR000527948.3", "--source", "gtr"],
+      "expect": {
+        "/result/header/url": "https://www.ncbi.nlm.nih.gov/gtr/tests/527948.3/",
+        "/result/native_status/now_current": "0",
+        "/result/test_deletion_date": "",
+        "/sources/0/notices/*/message": ["GTR marks this exact test version as non-current."]
+      }
+    },
+    {
+      "run": ["get", "diagnostic", "GTR000527948.7", "--source", "gtr"],
+      "expect": {
+        "/result/header/id": "GTR000527948.7",
+        "/result/native_status/now_current": "1",
+        "/sources/0": {"omits": ["notices"]}
+      }
+    },
+    {
+      "run": ["get", "diagnostic", "GTR000527948.3", "--source", "gtr", "genes", "--section-limit", "70"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 70,
+        "/page/returned": 70,
+        "/result/test_id": "GTR000527948.3",
+        "/result/items/0/gene": {"equals": {"label": "AKT1"}},
+        "/result/items/69/gene/label": "VHL"
+      }
+    },
+    {
+      "run": ["get", "diagnostic", "GTR000527948.3", "--source", "gtr", "conditions"],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/0/condition": {"equals": {"label": "Solid tumor"}}
+      }
+    },
+    {
+      "run": ["get", "diagnostic", "GTR000004542.11", "--source", "gtr", "genes"],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/result/items",
+        "/incomplete/0/source": "gtr",
+        "/page/total": 0,
+        "/result/test_id": "GTR000004542.11"
+      }
+    }
+  ]
+}

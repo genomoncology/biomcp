@@ -1,0 +1,168 @@
+{
+  "feature": "drug-label",
+  "live_check": "recorded only; synthetic label fixtures",
+  "story": "Search a current label across its text page boundaries and cite its exact revision. In a batch, search selected sections for each label, return a matching table row with its header, and distinguish no match from a missing section and a malformed section.",
+  "replay": "drug/label-find",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "clinical_studies",
+        "--find",
+        "study-189"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "clinical_studies",
+        "--find",
+        "study-189"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "11111111-1111-1111-1111-111111111111",
+        "/result/label/data/label/attribution/record": "11111111-1111-1111-1111-111111111113",
+        "/result/label/data/text": "",
+        "/result/label/data/search/excerpts/0/text": "STUDY-189 met its endpoint.",
+        "/result/label/data/search/excerpts/0/section_offset": 0,
+        "/result/label/data/search/matched": true
+      },
+      "max_bytes": 2600
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "11111111-1111-1111-1111-111111111111,22222222-2222-2222-2222-222222222222",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "clinical_studies,clinical_studies_table",
+        "--find",
+        "study-189",
+        "--find",
+        "phrase not present"
+      ],
+      "exit": 0,
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "11111111-1111-1111-1111-111111111111",
+        "/result/parts/*/reply/input": [
+          "11111111-1111-1111-1111-111111111111",
+          "11111111-1111-1111-1111-111111111111",
+          "22222222-2222-2222-2222-222222222222",
+          "22222222-2222-2222-2222-222222222222"
+        ],
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/text": "STUDY-189 | Met endpoint",
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/section_offset": 0,
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/table_header": "Trial | Outcome",
+        "/result/parts/2/reply/identity/id": "22222222-2222-2222-2222-222222222222",
+        "/result/parts/3/reply/result/label/state": "empty",
+        "/result/parts/3/reply/result/hint": "Example label 2's label (set 22222222-2222-2222-2222-222222222222, version 1) has no clinical_studies_table section; sections lists the sections it has, and label_section (--label-section on the command line) reads one",
+        "/result/parts/1/reply/result/label/data/search/excerpts": {
+          "count": 1
+        },
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/table_caption": "Study outcomes",
+        "/result/parts/2/reply/result/label/data/search/matched": false,
+        "/result/parts/2/reply/result/label/data/search/total_matches": 0,
+        "/result/parts/2/reply/result/label/data/search": {
+          "omits": [
+            "excerpts"
+          ]
+        }
+      },
+      "max_bytes": 6100
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "11111111-1111-1111-1111-111111111111,22222222-2222-2222-2222-222222222222",
+            "source": "openfda-label",
+            "section": "label",
+            "label_section": [
+              "clinical_studies",
+              "clinical_studies_table"
+            ],
+            "find": [
+              "study-189",
+              "phrase not present"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "11111111-1111-1111-1111-111111111111",
+        "/result/parts/*/reply/input": [
+          "11111111-1111-1111-1111-111111111111",
+          "11111111-1111-1111-1111-111111111111",
+          "22222222-2222-2222-2222-222222222222",
+          "22222222-2222-2222-2222-222222222222"
+        ],
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/text": "STUDY-189 | Met endpoint",
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/section_offset": 0,
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/table_header": "Trial | Outcome",
+        "/result/parts/2/reply/identity/id": "22222222-2222-2222-2222-222222222222",
+        "/result/parts/3/reply/result/label/state": "empty",
+        "/result/parts/3/reply/result/hint": "Example label 2's label (set 22222222-2222-2222-2222-222222222222, version 1) has no clinical_studies_table section; sections lists the sections it has, and label_section (--label-section on the command line) reads one",
+        "/result/parts/1/reply/result/label/data/search/excerpts": {
+          "count": 1
+        },
+        "/result/parts/1/reply/result/label/data/search/excerpts/0/table_caption": "Study outcomes",
+        "/result/parts/2/reply/result/label/data/search/matched": false,
+        "/result/parts/2/reply/result/label/data/search/total_matches": 0,
+        "/result/parts/2/reply/result/label/data/search": {
+          "omits": [
+            "excerpts"
+          ]
+        }
+      },
+      "max_bytes": 6100
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "22222222-2222-2222-2222-222222222222",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "dosage_and_administration",
+        "--find",
+        "study-189"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/identity/id": "22222222-2222-2222-2222-222222222222",
+        "/result/label/state": "unavailable",
+        "/result/label/reason": "bad-reply",
+        "/result/label": {
+          "omits": [
+            "data"
+          ]
+        }
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

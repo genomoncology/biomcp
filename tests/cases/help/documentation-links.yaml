@@ -1,0 +1,62 @@
+{
+  "feature": "schema-discovery",
+  "live_check": "offline help and argument validation",
+  "story": "A JSON caller can follow a missing-argument error to help and open the command reference on the CLI or through typed MCP.",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": ["help"],
+      "expect": {
+        "/result/docs_url": "https://biomcp.org/reference/commands/"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "": {
+          "omits": [
+            "docs_url"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "/result/docs_url": "get-gene"
+      },
+      "follow": "configure"
+    },
+    {
+      "mcp_call": {
+        "name": "gene",
+        "arguments": {
+          "action": "get",
+          "get": {}
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "": {
+          "omits": [
+            "docs_url"
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "/result/docs_url": "get-gene"
+      },
+      "follow": "configure"
+    }
+  ]
+}

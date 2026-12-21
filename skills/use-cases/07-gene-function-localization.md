@@ -1,16 +1,37 @@
-# Pattern: Gene function and localization
+# Inspect protein features after gene resolution
 
-Use this when the question asks what a protein does, where it localizes, or which cellular compartment supports its role.
+## Question
 
-```bash
-biomcp get gene OPA1 protein hpa
-biomcp get gene OPA1 ontology
-biomcp gene pathways OPA1 --limit 5
-biomcp search article -g OPA1 -k "mitochondrial intermembrane space localization" --type review --limit 5
+Which protein record and annotated features can I inspect for EGFR?
+
+## 1. Retrieve and inspect
+
+```sh
+biomcp get protein EGFR
 ```
 
-Interpretation:
-- Pull protein, HPA, and ontology sections before relying on free-text literature.
-- Treat HPA localization and UniProt protein summaries as structured evidence when present.
-- Use pathway results to connect molecular function to biological process.
-- Add a targeted review search when the question needs finer localization than the gene card provides.
+Typed tool: `protein` `{"action":"get","get":{"id":["EGFR"]}}`.
+
+Inspect the gene match and returned protein accession. If the reply lists candidates, resolve the identity before selecting a protein.
+
+## 2. Retrieve and inspect
+
+```sh
+biomcp protein features P00533
+```
+
+Read source feature types, positions and qualifiers against the exact accession. Retain source coordinate conventions and any sequence version.
+
+## 3. Retrieve and inspect
+
+```sh
+biomcp protein domains P00533
+```
+
+Read each source domain identifier and interval. Keep domain records distinct from a statement about a particular variant’s effect.
+
+## Next
+
+Follow returned protein section and page commands. An annotation’s position does not establish a clinical consequence.
+
+Read response status, problems and source terms at every step. Live replies can change.

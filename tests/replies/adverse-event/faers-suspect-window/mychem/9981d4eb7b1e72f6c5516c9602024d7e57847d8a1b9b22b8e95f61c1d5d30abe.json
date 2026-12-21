@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/DPT0O3T46P?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796987261,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 93,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"DPT0O3T46P","_version":1,"drugbank":{"_license":"https://bit.ly/3Hikpvm","id":"DB09037","name":"Pembrolizumab","synonyms":["ABP 234","GME751","Lambrolizumab","Pembrolizumab"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","id":"4924","synonyms":["pembrolizumab","keytruda","lambrolizumab","SCH-900475","MK-3475","pembrolizumab (genetical recombination)"],"xrefs":{"chebi":[],"chembl_id":"CHEMBL3137343","drugbank_id":"DB09037","inn_id":"9798","iuphar_ligand_id":"7499","kegg_drug":"D10574","mesh_supplemental_record_ui":"C582435","mmsl":["228586","30533","d08287"],"nddf":"015666","nui":"N0000191088","pubchem_cid":"166078561","rxnorm":"1547545","snomedct_us":["716125002","763541003"],"umlscui":"C3658706","unii":"DPT0O3T46P","vandf":"4033703","vuid":"4033703"}},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"PEMBROLIZUMAB","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C106432","rxcui":"1547545","unii":"DPT0O3T46P"}}
+      }
+    }
+  ]
+}

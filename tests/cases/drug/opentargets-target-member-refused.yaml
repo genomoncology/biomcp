@@ -1,0 +1,50 @@
+{
+  "feature": "drug-native-sources",
+  "story": "Open Targets counts a refused target alongside a mapped target.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "drug/opentargets-target-member-refused",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "CHEMBL3301579",
+        "targets",
+        "--source",
+        "opentargets"
+      ],
+      "expect": {
+        "/page/total": 2,
+        "/page/returned": 1,
+        "/status": "partial",
+        "/problems/*/field": {
+          "includes": "targets"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "CHEMBL3301579",
+            "section": "targets",
+            "source": "opentargets"
+          }
+        }
+      },
+      "expect": {
+        "/page/total": 2,
+        "/page/returned": 1,
+        "/status": "partial",
+        "/problems/*/field": {
+          "includes": "targets"
+        }
+      }
+    }
+  ]
+}

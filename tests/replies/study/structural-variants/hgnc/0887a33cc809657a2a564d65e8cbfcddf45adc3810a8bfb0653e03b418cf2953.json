@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796764980,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5916,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:1316\tEML4\tEMAP like 4\tprotein-coding gene\tgene with protein product\tApproved\t2p21\t\"ROPP120|ELP120\"\t\tC2orf2\techinoderm microtubule associated protein like 4\t\"WD repeat domain containing|EMAP like\"\t\"362|1679\"\t2000-01-31\t2002-02-15\t2018-11-12\t2023-01-20\t27436\tENSG00000143924\tOTTHUMG00000128603\tuc002rsi.3\tAF177377\tNM_019063\t\"CCDS1807|CCDS46266|CCDS92747\"\tQ9HC35\t\tMGI:1926048\tRGD:1304690\t\tEML4\t607442\t\t\t\t\t358452\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:1316\t\"ENST00000318522.10|NM_019063.5\"\t\n"
+      }
+    }
+  ]
+}

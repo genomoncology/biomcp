@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22tolebrutinib%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22tolebrutinib%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1797692407,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 79,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":1,"max_score":25.353683,"hits":[{"_id":"KOEUOFPEZFUWRF-LJQANCHMSA-N","_score":25.353683,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL4650323","molecule_synonyms":[{"molecule_synonym":"PRN-2246","syn_type":"RESEARCH_CODE","synonyms":"PRN-2246"},{"molecule_synonym":"PRN2246","syn_type":"RESEARCH_CODE","synonyms":"PRN2246"},{"molecule_synonym":"SAR-442168","syn_type":"RESEARCH_CODE","synonyms":"SAR-442168"},{"molecule_synonym":"Sar442168","syn_type":"OTHER","synonyms":"SAR442168"},{"molecule_synonym":"SAR442168","syn_type":"RESEARCH_CODE","synonyms":"SAR442168"},{"molecule_synonym":"Tolebrutinib","syn_type":"INN","synonyms":"TOLEBRUTINIB"},{"molecule_synonym":"Tolebrutinib","syn_type":"OTHER","synonyms":"TOLEBRUTINIB"},{"molecule_synonym":"Tolebrutinib","syn_type":"USAN","synonyms":"TOLEBRUTINIB"}],"pref_name":"TOLEBRUTINIB"}}]}
+      }
+    }
+  ]
+}

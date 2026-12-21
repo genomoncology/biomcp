@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "9de299546f6a53ee4724a014da94a6dfd2fc63ad5c83c7b8359cb8d8f5fe0763"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796213547,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 79,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":12,"name":"BRAF V600E","rawName":"#VID12","link":"/molecular-profiles/12","isComplex":false,"variants":[{"id":12,"name":"V600E","link":"/variants/12","feature":{"id":5,"name":"BRAF","featureType":"GENE","featureInstance":{}},"alleleRegistryId":"CA123643","hgvsDescriptions":["NM_004333.4:c.1799T\u003eA","NP_004324.2:p.Val600Glu","NC_000007.13:g.140453136A\u003eT","ENST00000288602.6:c.1799T\u003eA","NC_000007.14:g.140753336A\u003eT","ENSP00000493543.1:p.Val600Glu","ENSP00000496776.1:p.Val640Glu"]}],"evidenceItems":{"totalCount":224,"pageInfo":{"hasNextPage":true,"endCursor":null},"nodes":[]},"assertions":{"totalCount":12,"pageInfo":{"hasNextPage":true,"endCursor":null},"nodes":[]}}]}}}
+      }
+    }
+  ]
+}

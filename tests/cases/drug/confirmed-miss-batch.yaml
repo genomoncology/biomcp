@@ -1,0 +1,18 @@
+feature: drug-label
+story: An exact label batch names the missing set alongside the found set.
+live_check: Replay only.
+replay: drug/label-discovery
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, "98b197ea-bca4-427e-8737-97f70a3262bc,00000000-0000-4000-8000-000000000608", label, --source, openfda-label, --find, example]
+    expect: &confirmed-miss
+      /status: complete
+      /absent: [00000000-0000-4000-8000-000000000608]
+      /result/parts/*/reply/status: [complete, absent]
+      "": {omits: [incomplete]}
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: "98b197ea-bca4-427e-8737-97f70a3262bc,00000000-0000-4000-8000-000000000608", source: openfda-label, section: label, find: [example]}
+    expect: *confirmed-miss

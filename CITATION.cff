@@ -3,11 +3,10 @@ message: "If you use BioMCP in research, please cite the software using this met
 title: BioMCP
 type: software
 abstract: >-
-  BioMCP is a single-binary CLI and MCP server for querying biomedical
-  databases with one command grammar, compact markdown output, and local study
-  analytics.
-version: 0.9.4
-date-released: 2026-10-19
+  BioMCP retrieves biomedical evidence for cancer care and human health research
+  through a command line and the Model Context Protocol.
+version: 1.0.0
+date-released: '2026-12-21'
 license: MIT
 repository-code: https://github.com/genomoncology/biomcp
 url: https://biomcp.org

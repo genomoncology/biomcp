@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "id": "CHEMBL941",
+  "name": "IMATINIB",
+  "sources": [
+    {
+      "source": "chembl",
+      "state": "ok",
+      "reason": null,
+      "notices": []
+    },
+    {
+      "source": "mychem",
+      "state": "skipped",
+      "reason": "disabled",
+      "notices": [
+        "MyChem.info could not resolve the requested name. Resolved the requested name through ChEMBL."
+      ]
+    }
+  ]
+}

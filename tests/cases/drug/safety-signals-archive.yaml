@@ -1,0 +1,28 @@
+feature: drug-fda-safety-signals
+story: A search with missing archive coverage offers one sync and can find archived rows after running it.
+live_check: Synthetic FDA current and archive index plus retained report.
+replay: drug/safety-signals-archive
+cache_acquired: 42
+steps:
+  - run: [help, sync, fda-safety-signals]
+    expect:
+      /result/commands/0/command: [sync, fda-safety-signals]
+  - run: [help, sync, fda-safety-signals, --unknown-option]
+    exit: 2
+    is_error: true
+    expect:
+      /error/code: usage.arguments
+  - run: [search, drug, Example archive medicine, --source, fda-safety-signals]
+    expect:
+      /status: partial
+      /result/unread_quarter_ids:
+        includes: Q3 2026
+      /next/0/args: [sync, fda-safety-signals]
+  - follow: sync
+    expect:
+      /status: complete
+  - run: [search, drug, Example archive medicine, --source, fda-safety-signals]
+    expect:
+      /status: complete
+      /result/unread_quarters: 0
+      /result/items/0/quarter: October - December 2026

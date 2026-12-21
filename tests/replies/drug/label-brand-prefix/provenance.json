@@ -1,0 +1,39 @@
+{
+ "projection": "openFDA label name pages keep native identity, harmonized fields, product data and the indications section only (effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage); every other reply, meta and request identity are the original live reply's.",
+ "job": "j57622",
+ "originals": [
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Wellbutrin%22%20OR%20openfda.generic_name%3A%22Wellbutrin%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "ff9ba0aedc77ba38fbbd6fefe0b8e605f344e07e490e2cbdcd0534d1345e4ede",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22a435da9d-f6e8-4ddc-897d-8cd2bf777b21%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "942d325ae1199ab02fad22e07f3a3e7752f60b40f3973b88b4fded9a3c39b81e",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=a435da9d-f6e8-4ddc-897d-8cd2bf777b21",
+   "sha256": "22f792871285167b00b290f663de85b6191f6e8a7d325939416b452f354af132",
+   "status": 200,
+   "retrieved": "2026-12-08"
+  },
+  {
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22NDA020358%22%20OR%20%22NDA021515%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "c43d04c7156473cdd9b36be5e041aaba2131780f4715fbfabb079dda4e42a2b8",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58425"
+  },
+  {
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22cbc8c074-f080-4489-a5ae-207b5fadeba3%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "33c044aae5ae9675e2841a7f334d71cdcc2f91eed8f6aaafe9c5cd756fbef4d0",
+   "status": 200,
+   "retrieved": "2026-12-08",
+   "job": "j58765",
+   "note": "label read the label rule opens, fetched live for this folder"
+  }
+ ]
+}

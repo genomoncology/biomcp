@@ -1,0 +1,56 @@
+{
+  "live_check": "public",
+  "feature": "gene-search",
+  "story": "band",
+  "replay": "gene/main",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "gene",
+        "--band",
+        "9p21.3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 65,
+        "/result/items": {
+          "count": 10
+        },
+        "/next/0/kind": "page",
+        "/next/0/args": [
+          "search",
+          "gene",
+          "--band",
+          "9p21.3",
+          "--offset",
+          "10"
+        ]
+      },
+      "max_bytes": 2800
+    },
+    {
+      "run": [
+        "search",
+        "gene",
+        "--band",
+        "9p21.3",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/page/total": 65,
+        "/result/items": {
+          "count": 50
+        },
+        "/result/items/*/symbol": {
+          "rank_of": {
+            "MTAP": 22,
+            "CDKN2A": 23,
+            "CDKN2B": 24
+          }
+        }
+      }
+    }
+  ]
+}

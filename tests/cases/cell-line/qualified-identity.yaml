@@ -1,0 +1,33 @@
+feature: cell-line-identity
+story: A broad accession search needs the exact database and accession to verify a cell line. A capped native result cannot establish absence.
+live_check: Cellosaurus public API recording.
+replay: cell-line/qualified-identity
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, cell-line, 'PharmacoDB:1']
+    exit: 4
+    expect: &unresolved
+      /status: failed
+      /sources/0/count: 1667
+      /sources/0/retrieved_count: 5
+      /sources/0/notices/*/message: {includes: 'Checked 5 of 1667 Cellosaurus accession matches for the exact database and accession.'}
+      "": {omits: [result]}
+  - mcp_call:
+      name: cell_line
+      arguments:
+        action: get
+        get: {id: 'PharmacoDB:1'}
+    is_error: true
+    expect: *unresolved
+  - run: [get, cell-line, 'DepMap:ACH-000362']
+    expect: &verified
+      /status: complete
+      /sources/0/count: 1
+      /result/input: 'DepMap:ACH-000362'
+      /result/header/accession: CVCL_2119
+  - mcp_call:
+      name: cell_line
+      arguments:
+        action: get
+        get: {id: 'DepMap:ACH-000362'}
+    expect: *verified

@@ -1,0 +1,1116 @@
+{
+ "merged.rs630496": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs630496"
+   ],
+   [
+    "get",
+    "variant",
+    "rs429358"
+   ]
+  ]
+ },
+ "merged.rs3200542": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs3200542"
+   ],
+   [
+    "get",
+    "variant",
+    "rs7412"
+   ]
+  ]
+ },
+ "merged.rs4134660": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs4134660"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1800562"
+   ]
+  ]
+ },
+ "merged.rs17515604": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs17515604"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1799945"
+   ]
+  ]
+ },
+ "merged.rs3198471": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs3198471"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1057910"
+   ]
+  ]
+ },
+ "merged.rs17879456": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs17879456"
+   ],
+   [
+    "get",
+    "variant",
+    "rs4244285"
+   ]
+  ]
+ },
+ "merged.rs1800716": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs1800716"
+   ],
+   [
+    "get",
+    "variant",
+    "rs3892097"
+   ]
+  ]
+ },
+ "merged.rs1801205": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs1801205"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1142345"
+   ]
+  ]
+ },
+ "merged.rs3168321": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs3168321"
+   ],
+   [
+    "get",
+    "variant",
+    "rs334"
+   ]
+  ]
+ },
+ "merged.rs76171189": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs76171189"
+   ],
+   [
+    "get",
+    "variant",
+    "rs80357906"
+   ]
+  ]
+ },
+ "merged.rs4134712": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs4134712"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1801131"
+   ]
+  ]
+ },
+ "merged.rs17442305": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs17442305"
+   ],
+   [
+    "get",
+    "variant",
+    "rs12248560"
+   ]
+  ]
+ },
+ "merged.rs52816141": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs52816141"
+   ],
+   [
+    "get",
+    "variant",
+    "rs4149056"
+   ]
+  ]
+ },
+ "merged.rs17878363": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs17878363"
+   ],
+   [
+    "get",
+    "variant",
+    "rs9923231"
+   ]
+  ]
+ },
+ "merged.rs58862176": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs58862176"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1065852"
+   ]
+  ]
+ },
+ "merged.rs10361242": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs10361242"
+   ],
+   [
+    "get",
+    "variant",
+    "rs776746"
+   ]
+  ]
+ },
+ "merged.rs3736117": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs3736117"
+   ],
+   [
+    "get",
+    "variant",
+    "rs2231142"
+   ]
+  ]
+ },
+ "merged.rs165688": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs165688"
+   ],
+   [
+    "get",
+    "variant",
+    "rs4680"
+   ]
+  ]
+ },
+ "merged.rs4134623": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs4134623"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1800497"
+   ]
+  ]
+ },
+ "merged.rs3829232": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs3829232"
+   ],
+   [
+    "get",
+    "variant",
+    "rs6265"
+   ]
+  ]
+ },
+ "merged.rs59514310": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs59514310"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1801133"
+   ]
+  ]
+ },
+ "merged.rs143939460": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "rs143939460"
+   ],
+   [
+    "get",
+    "variant",
+    "rs3064744"
+   ]
+  ]
+ },
+ "name.HFE H63D": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "HFE H63D"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1799945"
+   ]
+  ]
+ },
+ "name.F2 G20210A": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "F2 G20210A"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1799963"
+   ]
+  ]
+ },
+ "name.MTHFR A1298C": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "MTHFR A1298C"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1801131"
+   ]
+  ]
+ },
+ "name.CYP2C19*2": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "CYP2C19*2"
+   ],
+   [
+    "get",
+    "variant",
+    "rs4244285"
+   ]
+  ]
+ },
+ "name.CYP2C9*3": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "CYP2C9*3"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1057910"
+   ]
+  ]
+ },
+ "name.CYP2D6*4": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "CYP2D6*4"
+   ],
+   [
+    "get",
+    "variant",
+    "rs3892097"
+   ]
+  ]
+ },
+ "name.TPMT*3A": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "TPMT*3A"
+   ],
+   [
+    "get",
+    "variant",
+    "rs1142345"
+   ]
+  ]
+ },
+ "name.DPYD*13": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "DPYD*13"
+   ],
+   [
+    "get",
+    "variant",
+    "rs55886062"
+   ]
+  ]
+ },
+ "name.UGT1A1*28": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "UGT1A1*28"
+   ],
+   [
+    "get",
+    "variant",
+    "rs3064744"
+   ]
+  ]
+ },
+ "name.BRCA2 6174delT": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "BRCA2 6174delT"
+   ],
+   [
+    "get",
+    "variant",
+    "rs80359550"
+   ]
+  ]
+ },
+ "name.BRCA1 5382insC": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "BRCA1 5382insC"
+   ],
+   [
+    "get",
+    "variant",
+    "rs80357906"
+   ]
+  ]
+ },
+ "name.CFTR G542X": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "CFTR G542X"
+   ],
+   [
+    "get",
+    "variant",
+    "rs113993959"
+   ]
+  ]
+ },
+ "name.CFTR W1282X": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "CFTR W1282X"
+   ],
+   [
+    "get",
+    "variant",
+    "rs77010898"
+   ]
+  ]
+ },
+ "name.CFTR R117H": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "CFTR R117H"
+   ],
+   [
+    "get",
+    "variant",
+    "rs78655421"
+   ]
+  ]
+ },
+ "name.HBB E6V": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "HBB E6V"
+   ],
+   [
+    "get",
+    "variant",
+    "rs334"
+   ]
+  ]
+ },
+ "name.SERPINA1 E342K": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "SERPINA1 E342K"
+   ],
+   [
+    "get",
+    "variant",
+    "rs28929474"
+   ]
+  ]
+ },
+ "name.GJB2 35delG": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "GJB2 35delG"
+   ],
+   [
+    "get",
+    "variant",
+    "rs80338939"
+   ]
+  ]
+ },
+ "name.HEXA 1278insTATC": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "HEXA 1278insTATC"
+   ],
+   [
+    "get",
+    "variant",
+    "rs387906309"
+   ]
+  ]
+ },
+ "name.LRRK2 G2019S": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "LRRK2 G2019S"
+   ],
+   [
+    "get",
+    "variant",
+    "rs34637584"
+   ]
+  ]
+ },
+ "name.APOE C112R": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "APOE C112R"
+   ],
+   [
+    "get",
+    "variant",
+    "rs429358"
+   ]
+  ]
+ },
+ "name.CYP2C19*17": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "CYP2C19*17"
+   ],
+   [
+    "get",
+    "variant",
+    "rs12248560"
+   ]
+  ]
+ },
+ "name.VKORC1 -1639G>A": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "VKORC1 -1639G>A"
+   ],
+   [
+    "get",
+    "variant",
+    "rs9923231"
+   ]
+  ]
+ },
+ "gene.NCBIGene:673": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "gene",
+    "NCBIGene:673"
+   ],
+   [
+    "get",
+    "gene",
+    "BRAF"
+   ]
+  ]
+ },
+ "gene.NCBIGene:1956": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "gene",
+    "NCBIGene:1956"
+   ],
+   [
+    "get",
+    "gene",
+    "EGFR"
+   ]
+  ]
+ },
+ "gene.Entrez:3845": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "gene",
+    "Entrez:3845"
+   ],
+   [
+    "get",
+    "gene",
+    "KRAS"
+   ]
+  ]
+ },
+ "gene.GeneID:672": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "gene",
+    "GeneID:672"
+   ],
+   [
+    "get",
+    "gene",
+    "BRCA1"
+   ]
+  ]
+ },
+ "gene.ncbigene:2064": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "gene",
+    "ncbigene:2064"
+   ],
+   [
+    "get",
+    "gene",
+    "ERBB2"
+   ]
+  ]
+ },
+ "protein.BRAF_HUMAN": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "BRAF_HUMAN"
+   ],
+   [
+    "get",
+    "protein",
+    "P15056"
+   ]
+  ]
+ },
+ "protein.KRAS_HUMAN": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "KRAS_HUMAN"
+   ],
+   [
+    "get",
+    "protein",
+    "P01116"
+   ]
+  ]
+ },
+ "protein.P53_HUMAN": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "P53_HUMAN"
+   ],
+   [
+    "get",
+    "protein",
+    "P04637"
+   ]
+  ]
+ },
+ "protein.BRCA1_HUMAN": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "BRCA1_HUMAN"
+   ],
+   [
+    "get",
+    "protein",
+    "P38398"
+   ]
+  ]
+ },
+ "protein.ALK_HUMAN": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "ALK_HUMAN"
+   ],
+   [
+    "get",
+    "protein",
+    "Q9UM73"
+   ]
+  ]
+ },
+ "protein.tnr6_human": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "protein",
+    "tnr6_human"
+   ],
+   [
+    "get",
+    "protein",
+    "P25445"
+   ]
+  ]
+ },
+ "features.P2RY13": {
+  "agree": "total",
+  "ways": [
+   [
+    "protein",
+    "features",
+    "P2RY13",
+    "--limit",
+    "2"
+   ],
+   [
+    "protein",
+    "features",
+    "Q9BPV8",
+    "--limit",
+    "2"
+   ]
+  ]
+ },
+ "features.B3GAT1": {
+  "agree": "total",
+  "ways": [
+   [
+    "protein",
+    "features",
+    "B3GAT1",
+    "--limit",
+    "2"
+   ],
+   [
+    "protein",
+    "features",
+    "Q9P2W7",
+    "--limit",
+    "2"
+   ]
+  ]
+ },
+ "features.P2RX7": {
+  "agree": "total",
+  "ways": [
+   [
+    "protein",
+    "features",
+    "P2RX7",
+    "--limit",
+    "2"
+   ],
+   [
+    "protein",
+    "features",
+    "Q99572",
+    "--limit",
+    "2"
+   ]
+  ]
+ },
+ "features.C5AR1": {
+  "agree": "total",
+  "ways": [
+   [
+    "protein",
+    "features",
+    "C5AR1",
+    "--limit",
+    "2"
+   ],
+   [
+    "protein",
+    "features",
+    "P21730",
+    "--limit",
+    "2"
+   ]
+  ]
+ },
+ "study.BRCA_TCGA_PAN_CAN_ATLAS_2018": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "study",
+    "BRCA_TCGA_PAN_CAN_ATLAS_2018"
+   ],
+   [
+    "get",
+    "study",
+    "brca_tcga_pan_can_atlas_2018"
+   ]
+  ]
+ },
+ "study.LUAD_TCGA_PAN_CAN_ATLAS_2018": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "study",
+    "LUAD_TCGA_PAN_CAN_ATLAS_2018"
+   ],
+   [
+    "get",
+    "study",
+    "luad_tcga_pan_can_atlas_2018"
+   ]
+  ]
+ },
+ "study.Msk_Impact_2017": {
+  "agree": "record",
+  "ways": [
+   [
+    "get",
+    "study",
+    "Msk_Impact_2017"
+   ],
+   [
+    "get",
+    "study",
+    "msk_impact_2017"
+   ]
+  ]
+ },
+ "phenotype.HP:0001366": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:0001366",
+    "diseases",
+    "--section-limit",
+    "3"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:0000252",
+    "diseases",
+    "--section-limit",
+    "3"
+   ]
+  ]
+ },
+ "phenotype.HP:0000754": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:0000754",
+    "diseases",
+    "--section-limit",
+    "3"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:0001263",
+    "diseases",
+    "--section-limit",
+    "3"
+   ]
+  ]
+ },
+ "phenotype.HP:0001393": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:0001393",
+    "diseases",
+    "--section-limit",
+    "3"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:0002240",
+    "diseases",
+    "--section-limit",
+    "3"
+   ]
+  ]
+ },
+ "phenotype.HP:0001509": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:0001509",
+    "diseases",
+    "--section-limit",
+    "3"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:0004322",
+    "diseases",
+    "--section-limit",
+    "3"
+   ]
+  ]
+ },
+ "phenotype.HP:0001630": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:0001630",
+    "diseases",
+    "--section-limit",
+    "3"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:0001631",
+    "diseases",
+    "--section-limit",
+    "3"
+   ]
+  ]
+ },
+ "phenotype.HP:0001333": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:0001333",
+    "diseases",
+    "--section-limit",
+    "3"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:0000707",
+    "diseases",
+    "--section-limit",
+    "3"
+   ]
+  ]
+ },
+ "phenotype.HP:0000730": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:0000730",
+    "diseases",
+    "--section-limit",
+    "3"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:0001249",
+    "diseases",
+    "--section-limit",
+    "3"
+   ]
+  ]
+ },
+ "phenotype.HP:0001303": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "phenotype",
+    "HP:0001303",
+    "diseases",
+    "--section-limit",
+    "3"
+   ],
+   [
+    "get",
+    "phenotype",
+    "HP:0001250",
+    "diseases",
+    "--section-limit",
+    "3"
+   ]
+  ]
+ }
+}

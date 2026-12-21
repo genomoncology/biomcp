@@ -1,0 +1,62 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?limit=1",
+  "exchanges": [
+    {
+      "fetched": 1797692411,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 138,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-18",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 29520
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20080417"
+        }
+      ],
+      "application_number": "ANDA077845",
+      "sponsor_name": "SCIEGEN PHARMS",
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "No",
+          "brand_name": "DICLOFENAC SODIUM",
+          "active_ingredients": [
+            {
+              "name": "DICLOFENAC SODIUM",
+              "strength": "0.1%"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "SOLUTION/DROPS",
+          "route": "OPHTHALMIC",
+          "marketing_status": "Discontinued",
+          "te_code": "AT"
+        }
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "61fbf06f5e84a816ba186209ec52009b7da024da1d6fdd2bb27a85b8584b3391"
+  },
+  "exchanges": [
+    {
+      "fetched": 1796161047,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 338,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "query": "100873408",
+            "HGNC": "43041",
+            "_id": "100873408",
+            "_version": 1,
+            "entrezgene": "100873408",
+            "genomic_pos": {
+              "chr": "3",
+              "end": 134783555,
+              "ensemblgene": "ENSG00000201413",
+              "start": 134783436,
+              "strand": -1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

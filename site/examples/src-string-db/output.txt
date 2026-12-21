@@ -1,0 +1,42 @@
+{
+  "state": "data",
+  "source": "string-db",
+  "total": 561,
+  "min_score": 0.4,
+  "version": "12.5",
+  "string_id": "9606.ENSP00000419060",
+  "first": [
+    {
+      "name": "YWHAH",
+      "string_id": "9606.ENSP00000248975",
+      "score": 0.999,
+      "evidence": {
+        "experiments": 0.999,
+        "databases": 0.9,
+        "textmining": 0.411
+      }
+    },
+    {
+      "name": "KRAS",
+      "string_id": "9606.ENSP00000256078",
+      "score": 0.999,
+      "evidence": {
+        "experiments": 0.999,
+        "databases": 0.9,
+        "textmining": 0.975,
+        "coexpression": 0.087
+      }
+    },
+    {
+      "name": "MAP2K2",
+      "string_id": "9606.ENSP00000262948",
+      "score": 0.999,
+      "evidence": {
+        "experiments": 0.999,
+        "databases": 0.9,
+        "textmining": 0.317,
+        "coexpression": 0.099
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "feature": "variant-population",
+  "live_check": "public",
+  "story": "The GWAS section states its whole-set total at the top, equal to the nested page total, beside one page of associations (1026).",
+  "verified": "GWAS Catalog v2 REST reply for rs1801133 with ascending p-value order, recorded live on 2026-11-28. The catalog still reported 50 associations.",
+  "replay": "variant-population/gwas-rs1801133",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs1801133",
+        "gwas",
+        "--section-limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/candidates/0/sections/gwas/data/total": 50,
+        "/result/candidates/0/sections/gwas/data/page/total": 50,
+        "/result/candidates/0/sections/gwas/data/page/returned": 2,
+        "/result/candidates/0/sections/gwas/data/continuation/section_offset": 2
+      }
+    }
+  ]
+}

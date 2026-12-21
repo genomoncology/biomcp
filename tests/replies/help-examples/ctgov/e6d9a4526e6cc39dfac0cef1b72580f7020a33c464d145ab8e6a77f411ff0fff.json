@@ -1,0 +1,49 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/version",
+  "exchanges": [
+    {
+      "fetched": 1796715186,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 78,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "apiVersion" : "2.0.5",
+  "dataTimestamp" : "2026-12-07T10:00:05"
+}
+      }
+    },
+    {
+      "fetched": 1796715189,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 75,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "apiVersion" : "2.0.5",
+  "dataTimestamp" : "2026-12-07T10:00:05"
+}
+      }
+    },
+    {
+      "fetched": 1796715192,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 77,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "apiVersion" : "2.0.5",
+  "dataTimestamp" : "2026-12-07T10:00:05"
+}
+      }
+    }
+  ]
+}

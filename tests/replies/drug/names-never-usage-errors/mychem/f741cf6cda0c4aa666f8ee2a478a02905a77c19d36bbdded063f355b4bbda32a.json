@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22sacubitril%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22sacubitril%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1796785600,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 66,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":1,"max_score":27.200378,"hits":[{"_id":"PYNXFZCZUAOOQC-UTKZUKDTSA-N","_score":27.200378,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL3137301","molecule_synonyms":[{"molecule_synonym":"AHU-377","syn_type":"RESEARCH_CODE","synonyms":"AHU-377"},{"molecule_synonym":"AHU377","syn_type":"RESEARCH_CODE","synonyms":"AHU377"},{"molecule_synonym":"Sacubitril","syn_type":"FDA","synonyms":"SACUBITRIL"},{"molecule_synonym":"Sacubitril","syn_type":"INN","synonyms":"SACUBITRIL"},{"molecule_synonym":"Sacubitril","syn_type":"JAN","synonyms":"SACUBITRIL"},{"molecule_synonym":"Sacubitril","syn_type":"MERCK_INDEX","synonyms":"SACUBITRIL"},{"molecule_synonym":"Sacubitril","syn_type":"OTHER","synonyms":"SACUBITRIL"},{"molecule_synonym":"Sacubitril","syn_type":"USAN","synonyms":"SACUBITRIL"},{"molecule_synonym":"Sacubitril component of entresto","syn_type":"TRADE_NAME","synonyms":"SACUBITRIL COMPONENT OF ENTRESTO"},{"molecule_synonym":"Sacubitrilo","syn_type":"INN_SPANISH","synonyms":"SACUBITRILO"}],"pref_name":"SACUBITRIL"}}]}
+      }
+    }
+  ]
+}

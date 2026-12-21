@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=4977567e-3525-44ac-9ff5-f1e74b053950",
+  "exchanges": [
+    {
+      "fetched": 1796742692,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 91,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 4,
+              "published_date": "Feb 26, 2026",
+              "title": "HUMIRA (ADALIMUMAB) KIT [CORDAVIS LIMITED]",
+              "setid": "4977567e-3525-44ac-9ff5-f1e74b053950"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 07, 2026 11:07:36PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=4977567e-3525-44ac-9ff5-f1e74b053950",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

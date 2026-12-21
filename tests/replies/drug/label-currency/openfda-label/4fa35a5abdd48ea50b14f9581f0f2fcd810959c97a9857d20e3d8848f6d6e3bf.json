@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Gavreto",
+  "exchanges": [
+    {
+      "fetched": 1796230269,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 97,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "4fa35a5abdd48ea50b14f9581f0f2fcd810959c97a9857d20e3d8848f6d6e3bf-0.bin"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/contextIri
+/geneOmim
+/interventionScoringGroup
+/lastAuthor
+/lastUpdated
+/latestSearchDate
+/omim
+/outcomeScoringGroup
+/release
+/releaseDate
+/status-scoring
+/status-stg2
+/topicIri

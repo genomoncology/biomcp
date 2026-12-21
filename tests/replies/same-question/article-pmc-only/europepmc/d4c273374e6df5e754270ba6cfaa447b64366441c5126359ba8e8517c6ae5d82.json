@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "europepmc",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID%3APMC6711238&format=json&resultType=lite&pageSize=100",
+  "exchanges": [
+    {
+      "fetched": 1796723035,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 2231,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"version":"6.9","hitCount":1,"request":{"queryString":"PMCID:PMC6711238","internalQuery":"PMCID:PMC6711238","resultType":"LITE","cursorMark":"*","pageSize":100,"sort":"","synonym":false},"resultList":{"result":[{"id":"PMC6711238","source":"PMC","pmcid":"PMC6711238","fullTextIdList":{"fullTextId":["PMC6711238"]},"doi":"10.3201/eid2509.ac2509","title":"Beatrix Potter, Author, Naturalist, Mycologist","journalTitle":"Emerg Infect Dis","issue":"9","journalVolume":"25","pubYear":"2019","journalIssn":"1080-6040; 1080-6059; ","pageInfo":"1786-1787","pubType":"other","isOpenAccess":"Y","inEPMC":"Y","inPMC":"Y","citedByCount":0,"hasReferences":"Y","hasTextMinedTerms":"Y","hasDbCrossReferences":"N","hasPDF":"Y","hasBook":"N","hasSuppl":"N","hasLabsLinks":"Y","hasTMAccessionNumbers":"N","firstPublicationDate":"2019-09-01","firstIndexDate":"2019-09-05"}]}}
+      }
+    }
+  ]
+}

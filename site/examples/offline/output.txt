@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "hgnc",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "mygene",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "oncokb",
+      "state": "skipped",
+      "reason": "no-key"
+    }
+  ]
+}
+biomcp: offline: Inspect the source outcomes before retrying.
+{
+  "status": "failed",
+  "sources": [
+    {
+      "source": "ctgov",
+      "state": "failed",
+      "reason": "offline"
+    }
+  ]
+}

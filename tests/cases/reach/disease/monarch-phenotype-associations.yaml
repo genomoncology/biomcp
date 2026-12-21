@@ -1,0 +1,12 @@
+feature: disease-monarch
+live_check: public replay
+story: Monarch returns a direct phenotype association page with its original endpoints.
+verified: "Sampled all five rows from the direct MONDO:0007363 phenotype page recorded on November 19 in disease/orphanet-id."
+replay: disease/orphanet-id
+steps:
+  - run: [get, disease, "MONDO:0007363", phenotypes, --source, monarch, --section-limit, "5"]
+    expect:
+      /status: complete
+      /sources/*/source: [monarch]
+      /result/items/0/association/subject/id: "MONDO:0007363"
+      /result/items/*/association/object/id: ["HP:0000218", "HP:0001166", "HP:0002804", "HP:0008453", "HP:0008544"]

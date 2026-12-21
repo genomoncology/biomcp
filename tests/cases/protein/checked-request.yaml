@@ -1,0 +1,38 @@
+{
+  "live_check": "synthetic input boundaries",
+  "feature": "protein-search",
+  "story": "Protein input and retained-pool boundaries fail before source requests",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "protein",
+        "EGFR",
+        "--offset",
+        "-1"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "expect": {
+        "/schema": "biomcp.error/5"
+      },
+      "max_bytes": 388
+    },
+    {
+      "run": [
+        "search",
+        "protein",
+        "EGFR",
+        "--pool",
+        "00000000000000000000000000000000"
+      ],
+      "exit": 3,
+      "is_error": true,
+      "expect": {
+        "/error/code": "pool.expired",
+        "/next/0/kind": "restart"
+      },
+      "max_bytes": 216
+    }
+  ]
+}

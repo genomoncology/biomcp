@@ -1,0 +1,12 @@
+biomcp: no-key: Try biomcp help key nci.
+{
+  "status": "failed",
+  "sources": [
+    {
+      "source": "nci",
+      "state": "skipped",
+      "reason": "no-key"
+    }
+  ]
+}
+"help key nci"

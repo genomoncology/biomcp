@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22CK%201535%22%5BAll%20Fields%5D%20OR%20%22CK-1535%22%5BAll%20Fields%5D%20OR%20%22J-1%20HYDROCHLORIDE%22%5BAll%20Fields%5D%20OR%20%22J1%20hydrochloride%22%5BAll%20Fields%5D%20OR%20%22Melflufen%22%5BAll%20Fields%5D%20OR%20%22Melflufen%20hydrochloride%22%5BAll%20Fields%5D%20OR%20%22MELPHALAN%20FLUFENAMIDE%22%5BAll%20Fields%5D%20OR%20%22MELPHALAN%20FLUFENAMIDE%20HYDROCHLORIDE%22%5BAll%20Fields%5D%20OR%20%22Pepaxti%22%5BAll%20Fields%5D%20OR%20%22Pepaxto%22%5BAll%20Fields%5D%29&sort=relevance&retmax=9999&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1796895916,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 281,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"86","retmax":"86","retstart":"0","idlist":["33961277","42749136","40646707","35723075","32924646","32992506","37968873","39988462","35880395","35148457","35358436","34150958","37142342","34680358","37244325","36768967","35358437","29029544","34750805","33296242","35983927","28448171","37355418","32717133","41207923","32774473","33439689","37752623","35196605","34262262","33028132","35243210","34671975","37646657","35563880","42514927","34641586","37032581","31076371","35215334","42192911","42270486","35640130","33863601","34136753","33403663","39651792","40127320","42215355","34680184","38426292","35032433","36417082","32955186","34680303","34070213","33810334","35764490","27098276","27528037","27974676","34660279","36087383","35032434","23933387","36648884","38490927","26827254","37906232","27044263","41813608","34963319","41710577","23584492","41065854","41437395","39246181","43075291","26553306","43094788","42706433","37646660","32141766","43093657","32213344","43128207"],"translationset":[],"querytranslation":"\"Melflufen\"[All Fields] OR \"MELPHALAN FLUFENAMIDE\"[All Fields] OR \"Pepaxto\"[All Fields]","warninglist":{"phrasesignored":[],"quotedphrasesnotfound":["\"CK 1535\"[All Fields]","\"CK-1535\"[All Fields]","\"J-1 HYDROCHLORIDE\"[All Fields]","\"J1 hydrochloride\"[All Fields]","\"Melflufen hydrochloride\"[All Fields]","\"MELPHALAN FLUFENAMIDE HYDROCHLORIDE\"[All Fields]","\"Pepaxti\"[All Fields]"],"outputmessages":[]}}}
+      }
+    }
+  ]
+}

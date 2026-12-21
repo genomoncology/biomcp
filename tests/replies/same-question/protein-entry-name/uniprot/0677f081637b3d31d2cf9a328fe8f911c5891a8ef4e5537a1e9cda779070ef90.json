@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28id%3APDCD1_HUMAN%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1796779098,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 1,
+        "next": null
+      },
+      "delay_ms": 495,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"Q15116","uniProtkbId":"PDCD1_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"evidences":[{"evidenceCode":"ECO:0000303","source":"PubMed","id":"7851902"}],"value":"Programmed cell death protein 1"},"shortNames":[{"evidences":[{"evidenceCode":"ECO:0000303","source":"PubMed","id":"7851902"}],"value":"Protein PD-1"},{"evidences":[{"evidenceCode":"ECO:0000303","source":"PubMed","id":"26602187"},{"evidenceCode":"ECO:0000303","source":"PubMed","id":"9332365"}],"value":"hPD-1"}]},"cdAntigenNames":[{"value":"CD279"}],"flag":"Precursor"},"genes":[{"geneName":{"evidences":[{"evidenceCode":"ECO:0000303","source":"PubMed","id":"7851902"},{"evidenceCode":"ECO:0000312","source":"HGNC","id":"HGNC:8760"}],"value":"PDCD1"},"synonyms":[{"evidences":[{"evidenceCode":"ECO:0000303","source":"PubMed","id":"7851902"}],"value":"PD1"}]}],"sequence":{"length":288},"extraAttributes":{"uniParcId":"UPI0000061E11"}}]}
+      }
+    }
+  ]
+}

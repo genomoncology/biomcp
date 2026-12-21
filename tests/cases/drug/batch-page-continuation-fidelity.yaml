@@ -1,0 +1,56 @@
+feature: drug-name-get
+story: Following a batch get drug page continuation keeps the default MyChem source implicit so ChEMBL fallback still recovers antibody names like pembrolizumab for both scalar and multi-item continuations.
+live_check: "derived control: uses antibody-name-recovery replay where MyChem misses pembrolizumab and adalimumab so ChEMBL recovery runs only when source stays implicit"
+replay: drug/antibody-name-recovery
+config:
+  drug_batch_bytes: 4096
+  mcp_tool_mode: typed
+steps:
+  - run: [get, drug, adalimumab, pembrolizumab]
+    exit: 0
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: partial
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: adalimumab
+      /result/items/0/result/data/header/id: CHEMBL1201580
+      /next/0/kind: page
+      /next/0/args: [get, drug, pembrolizumab]
+  - follow: page
+    exit: 0
+    expect:
+      /schema: biomcp.drug-card/9
+      /status: partial
+      /query/source: chembl
+      /result/header/id: CHEMBL3137343
+      /result/header/name_resolution/input: pembrolizumab
+  - run: [get, drug, adalimumab, pembrolizumab, adalimumab]
+    exit: 0
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: partial
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 3
+      /page/truncated: true
+      /result/items: {count: 1}
+      /next/0/kind: page
+      /next/0/args: [get, drug, pembrolizumab, adalimumab]
+  - follow: page
+    exit: 0
+    expect:
+      /schema: biomcp.drug-batch/1
+      /status: partial
+      /page/offset: 0
+      /page/returned: 1
+      /page/total: 2
+      /page/truncated: true
+      /result/items: {count: 1}
+      /result/items/0/input: pembrolizumab
+      /result/items/0/result/data/header/id: CHEMBL3137343
+      /next/0/kind: page
+      /next/0/args: [get, drug, adalimumab]

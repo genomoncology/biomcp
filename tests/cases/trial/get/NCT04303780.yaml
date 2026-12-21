@@ -1,0 +1,43 @@
+{
+  "live_check": "public",
+  "feature": "trial-get",
+  "story": "Exact NCT04303780 card retains the clinically reviewed study identity and whole registry summary",
+  "replay": "trial/get/NCT04303780",
+  "verified": "Source collected 2026-10-24 in trial investigation; unchanged reply delivered through local TLS to actual CLI --record. Fetch timestamp is local delivery. Ceiling is measured compact CLI bytes plus 15 percent. No eligibility inference. Section ceilings use the largest measured page plus 15 percent; FLAURA eligibility/outcomes, CodeBreaK eligibility, OlympiA outcomes, VISION eligibility and DESTINY arms stay below their comparable released 0.9 outputs. The section walker checks every character and whole record against the original response, including later pages. Card ceilings retain the stricter original bound after adding native date qualifiers; final card bytes remain below it. 0083 card ceiling remeasured after adding available locations/contact selectors. The exact NCT03734029 card stays below its released comparator; other cards have no matching card-only baseline. Explicit all now includes locations and contacts; its ceiling uses the complete five-section envelope measurement plus 15 percent. The all-section bound now includes native references and the document manifest, plus section-owned typed continuations; ceilings use measured output plus 15 percent. The FLAURA all response stays below its released 0.9 all response of 71851 bytes. tests/replies/trial/get/README.md identifies unchanged public registry GET replies. Local TLS delivered those bodies to the recorder; ordinary public trial get commands check them nightly.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT04303780"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/input": "NCT04303780",
+        "/result/items/0/card": {
+          "equals_file": "NCT04303780-card.json"
+        }
+      },
+      "max_bytes": 2587
+    },
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT04303780",
+        "arms"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/card/id/id": "NCT04303780",
+        "/result/items/0/sections/arms/data/items/0/record": "arm",
+        "/result/items/0/sections/arms/data/items/0/data/label": "AMG 510",
+        "/result/items/0/sections/arms/data/items/0/data/intervention_names": [
+          "Drug: AMG 510"
+        ]
+      },
+      "max_bytes": 3046
+    }
+  ],
+  "harvest": "Reviewed question bank: T10, T11, T12"
+}

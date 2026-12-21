@@ -1,0 +1,28 @@
+feature: drug-ema
+story: "An EMA flag left empty in EMA's file is omitted as not stated rather than reported as false, while stated Yes and No flags appear as true and false with no problems."
+live_check: "synthetic authored or response-edited replies; no live provider observation"
+replay: drug/ema-empty-flag
+steps:
+  - run: [sync, ema]
+    expect:
+      /status: complete
+      /result/rows: 2
+  - run: [get, drug, EMEA/H/C/009999, regulatory, --source, ema]
+    expect:
+      /status: complete
+      /result/flags/orphan_medicine: true
+      /result/flags/accelerated_assessment: false
+      /result/flags:
+        omits:
+          - conditional_approval
+          - prime_priority_medicine
+          - exceptional_circumstances
+          - additional_monitoring
+          - advanced_therapy
+          - biosimilar
+          - generic
+          - patient_safety
+      /result/therapeutic_areas: ["Example Condition"]
+      /result/atc_codes: ["L01XX"]
+      /result/pharmacotherapeutic_groups: ["Antineoplastic agents"]
+      "": {omits: [problems]}

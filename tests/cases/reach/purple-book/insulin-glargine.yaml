@@ -1,0 +1,37 @@
+{
+  "feature": "drug-purple-book",
+  "live_check": "Offline shipped roster.",
+  "story": "The shipped Purple Book roster returns every INSULIN GLARGINE biosimilar application, each other license with that proper name, and their presentation counts.",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "INSULIN GLARGINE",
+        "--source",
+        "purple-book",
+        "--offline"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 6,
+        "/result/items/*/bla": [
+          "BLA205692",
+          "BLA206538",
+          "BLA210605",
+          "BLA761201",
+          "BLA761215",
+          "BLA761412"
+        ],
+        "/result/items/*/presentation_count": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

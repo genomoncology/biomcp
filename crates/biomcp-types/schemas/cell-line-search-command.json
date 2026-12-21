@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "ProteinQuery": {
+      "description": "A protein change in one- or three-letter residue codes, with or without p.: V600E, p.Val600Glu, R213* or R213Ter for a stop, V600= for no change. X is not read, since sources write it both for a stop and for any change.",
+      "pattern": "^(p\\.)?(A|Ala|R|Arg|N|Asn|D|Asp|C|Cys|E|Glu|Q|Gln|G|Gly|H|His|I|Ile|L|Leu|K|Lys|M|Met|F|Phe|P|Pro|S|Ser|T|Thr|W|Trp|Y|Tyr|V|Val|U|Sec|O|Pyl|\\*|Ter)(?:4294967295|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4][0-9]{0})(A|Ala|R|Arg|N|Asn|D|Asp|C|Cys|E|Glu|Q|Gln|G|Gly|H|His|I|Ile|L|Leu|K|Lys|M|Met|F|Phe|P|Pro|S|Ser|T|Thr|W|Trp|Y|Tyr|V|Val|U|Sec|O|Pyl|\\*|Ter|=)$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.cell-line-search-command/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "required": [
+        "species"
+      ]
+    },
+    {
+      "required": [
+        "disease"
+      ]
+    },
+    {
+      "required": [
+        "gene"
+      ]
+    },
+    {
+      "required": [
+        "mutation"
+      ]
+    },
+    {
+      "required": [
+        "protein"
+      ]
+    }
+  ],
+  "description": "One native cell line search with optional text, species, disease, variation and derived-line filters.",
+  "properties": {
+    "disease": {
+      "$ref": "#/$defs/Text",
+      "description": "Cellosaurus disease: NCIt name or ID, such as Melanoma or C3224 (melanoma); a name matches as a phrase, without narrower NCIt diseases."
+    },
+    "exclude_derived": {
+      "description": "Leave out lines derived from a parent line; needs another search term.",
+      "type": "boolean"
+    },
+    "gene": {
+      "$ref": "#/$defs/Text",
+      "description": "Gene symbol, alias or previous symbol (for example KRAS); looked up in HGNC first and matched under the approved symbol."
+    },
+    "limit": {
+      "default": 5,
+      "description": "Native page size.",
+      "format": "uint32",
+      "maximum": 25,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "mutation": {
+      "$ref": "#/$defs/Text",
+      "description": "Cellosaurus variation text, as the source writes it (for example p.Gly12Asp)."
+    },
+    "offset": {
+      "default": 0,
+      "description": "Native start offset.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "protein": {
+      "$ref": "#/$defs/ProteinQuery",
+      "description": "Protein change, sent in the source's spelling (G12D is sent as p.Gly12Asp)."
+    },
+    "query": {
+      "$ref": "#/$defs/Text",
+      "description": "Literal source query from the positional argument.",
+      "x-positional": 0
+    },
+    "species": {
+      "$ref": "#/$defs/Text",
+      "description": "Cellosaurus species: NCBI Taxonomy name or ID (for example Homo sapiens or 9606)."
+    }
+  },
+  "title": "CellLineSearchCommand",
+  "type": "object"
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/ZCMWSKHHXLCVHI-VROPFNGYSA-N?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796895913,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 94,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"ZCMWSKHHXLCVHI-VROPFNGYSA-N","_version":1,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL4297403","molecule_hierarchy":{"active_chembl_id":"CHEMBL852","molecule_chembl_id":"CHEMBL4297403","parent_chembl_id":"CHEMBL4303060"},"molecule_synonyms":[{"molecule_synonym":"CK 1535","syn_type":"RESEARCH_CODE","synonyms":"CK 1535"},{"molecule_synonym":"CK-1535","syn_type":"RESEARCH_CODE","synonyms":"CK-1535"},{"molecule_synonym":"J1 hydrochloride","syn_type":"RESEARCH_CODE","synonyms":"J1 hydrochloride"},{"molecule_synonym":"J-1 HYDROCHLORIDE","syn_type":"RESEARCH_CODE","synonyms":"J-1 HYDROCHLORIDE"},{"molecule_synonym":"Melflufen","syn_type":"OTHER","synonyms":"MELFLUFEN"},{"molecule_synonym":"Melflufen hydrochloride","syn_type":"OTHER","synonyms":"MELFLUFEN HYDROCHLORIDE"},{"molecule_synonym":"Melphalan flufenamide hydrochloride","syn_type":"EMA","synonyms":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},{"molecule_synonym":"Melphalan flufenamide hydrochloride","syn_type":"OTHER","synonyms":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},{"molecule_synonym":"Melphalan flufenamide hydrochloride","syn_type":"USAN","synonyms":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},{"molecule_synonym":"Pepaxti","syn_type":"TRADE_NAME","synonyms":"PEPAXTI"},{"molecule_synonym":"Pepaxto","syn_type":"TRADE_NAME","synonyms":"PEPAXTO"}],"molecule_type":"Small molecule","pref_name":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE"},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"MELPHALAN FLUFENAMIDE HYDROCHLORIDE","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C175815","rxcui":"2531370","unii":"3412470A0V"}}
+      }
+    }
+  ]
+}

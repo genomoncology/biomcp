@@ -1,0 +1,15 @@
+{
+  "status": "partial",
+  "incomplete": [
+    {
+      "at": "/result/identity/name_resolution/reason",
+      "source": "openfda-label"
+    }
+  ],
+  "chosen": "WELLBUTRIN SR",
+  "route": [
+    "ORAL"
+  ],
+  "reason": "no label carries this name as a whole brand or generic name; 2 labels carry a brand name that begins with it: WELLBUTRIN SR, WELLBUTRIN XL; chose WELLBUTRIN SR (cbc8c074-f080-4489-a5ae-207b5fadeba3) of 2 labels: 2 carry a brand name that begins with the asked name; 2 of those carry an application Drugs@FDA marks as the Orange Book Reference Listed Drug; the name matches 2 FDA reference products: WELLBUTRIN SR (NDA020358, ORAL, set cbc8c074-f080-4489-a5ae-207b5fadeba3); WELLBUTRIN XL (NDA021515, ORAL, set a435da9d-f6e8-4ddc-897d-8cd2bf777b21); the first by application number is shown, as one of several",
+  "text": "WARNING: SUICIDAL THOUGHTS AND BEHAVIORS SUICIDALITY AND ANTIDEPRESSANT DRUGS Antidepressants increased the risk of suic..."
+}

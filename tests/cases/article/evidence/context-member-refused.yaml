@@ -1,0 +1,65 @@
+{
+  "feature": "article-evidence",
+  "story": "An unreadable citation context counts toward the total.",
+  "live_check": "Response-only replay using synthetic edits.",
+  "replay": "article/evidence/context-member-refused",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "article",
+        "citation-evidence",
+        "33123537",
+        "17611497"
+      ],
+      "expect": {
+        "/result/semantic_scholar/data/contexts/total": 6,
+        "/result/semantic_scholar/data/contexts/items": {
+          "count": 5
+        },
+        "/result/semantic_scholar/data/contexts/items/2/position": 4,
+        "/status": "partial",
+        "/problems/*/field": {
+          "includes": "contexts.3"
+        },
+        "/result/semantic_scholar/data": {
+          "omits": [
+            "notice"
+          ]
+        },
+        "/result/semantic_scholar/data/complete": true
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "citation_evidence",
+          "citation_evidence": {
+            "citing": "33123537",
+            "cited": "17611497"
+          }
+        }
+      },
+      "expect": {
+        "/result/semantic_scholar/data/contexts/total": 6,
+        "/result/semantic_scholar/data/contexts/items": {
+          "count": 5
+        },
+        "/result/semantic_scholar/data/contexts/items/2/position": 4,
+        "/status": "partial",
+        "/problems/*/field": {
+          "includes": "contexts.3"
+        },
+        "/result/semantic_scholar/data": {
+          "omits": [
+            "notice"
+          ]
+        },
+        "/result/semantic_scholar/data/complete": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+---
+title: "Adverse event entity"
+description: "The adverse-event entity in BioMCP 1.0: its commands, sections, sources and one example with vemurafenib."
+goal: The reader finds the commands, sections and sources for the adverse-event entity and runs one example.
+reader: A BioMCP user or agent working with adverse-event records
+kind: reference
+verified: 2026-10-27
+sidebar:
+  label: adverse-event
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+import CommandTable from '../../../components/CommandTable.astro';
+
+An adverse event report from FAERS or MAUDE, or a VAERS report summary from CDC WONDER. Report counts are reports, not people. They do not show that a product caused an event.
+
+## Commands
+
+<CommandTable entity="adverse-event" />
+
+## Sections of get adverse-event
+
+See [get adverse-event](/reference/commands/get-adverse-event/#sections) for supported sections, and [entities](/reference/entities/) for related commands.
+
+## Sources
+
+The [source reference](/reference/data-sources/) lists source terms and links to the commands each source supports.
+
+## Example
+
+<Example id="ae-search" />
+
+## Next
+
+[Drugs and safety](/drugs-and-safety/) walks through these commands with more examples. All <Fact k="counts.entities" /> entities are listed in the [entities reference](/reference/entities/).

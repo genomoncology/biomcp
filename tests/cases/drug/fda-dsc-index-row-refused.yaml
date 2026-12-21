@@ -1,0 +1,84 @@
+{
+  "feature": "drug-fda-dsc",
+  "story": "A skipped FDA communications index row is disclosed when it could be the requested id, and leaves a readable row complete.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "drug/fda-dsc-index-row-refused",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "00000000-0000-4000-8000-000000000003",
+        "--source",
+        "fda-dsc"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/problems/*/code": {
+          "includes": "record.declined"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "source": "fda-dsc"
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/problems/*/code": {
+          "includes": "record.declined"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "00000000-0000-4000-8000-000000000002",
+        "--source",
+        "fda-dsc"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/page_read": true,
+        "": {
+          "omits": [
+            "problems"
+          ]
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "source": "fda-dsc"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/header/page_read": true,
+        "": {
+          "omits": [
+            "problems"
+          ]
+        }
+      }
+    }
+  ],
+  "cache_acquired": 42
+}

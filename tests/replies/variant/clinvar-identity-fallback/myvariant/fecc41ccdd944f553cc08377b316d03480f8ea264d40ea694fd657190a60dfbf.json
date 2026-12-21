@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=clinvar.variant_id%3A1527616&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg19",
+  "exchanges": [
+    {
+      "fetched": 1796044683,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 72,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":1,"max_score":1.0,"hits":[{"_id":"chr10:(?_128465436)_(135427143_?)del","_score":1.0,"chrom":"10","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":1527616}}]}
+      }
+    }
+  ]
+}

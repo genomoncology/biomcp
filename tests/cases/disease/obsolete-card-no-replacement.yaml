@@ -1,0 +1,13 @@
+feature: disease-mydisease
+live_check: public
+verified: BioMCP recorded the public MyDisease term reply in job j51476.
+story: An obsolete MONDO card with a consider link and no replacement offers no next command.
+replay: disease/monarch-obsolete
+steps:
+  - run: [get, disease, "MONDO:0002125"]
+    expect:
+      /status: partial
+      /result/obsolete: true
+      /result/consider: ["HP:0002133"]
+      /sources/0/notices/0/message: MONDO marks MONDO:0002125 obsolete and names no replacement.
+      "": {omits: [next]}

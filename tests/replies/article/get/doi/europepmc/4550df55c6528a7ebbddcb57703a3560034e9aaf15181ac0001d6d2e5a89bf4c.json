@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "europepmc",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.22541%2Fau.173561968.84978762%2Fv1%22&format=json&resultType=lite&pageSize=100",
+  "exchanges": [
+    {
+      "fetched": 1796046001,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 435,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"version":"6.9","hitCount":1,"request":{"queryString":"DOI:\"10.22541/au.173561968.84978762/v1\"","resultType":"lite","cursorMark":"*","pageSize":100,"sort":"","synonym":false},"resultList":{"result":[{"id":"PPR1191464","source":"PPR","doi":"10.22541/au.173561968.84978762/v1","title":"Misoprostol vaginal tablet and Dinoprostone pessary for induction of labor at term ——propensity score matching method(PSM).","authorString":"Jiang W, Liu D.","pubYear":"2024","pubType":"preprint","bookOrReportDetails":{"publisher":"Authorea Preprints","yearOfPublication":2024},"isOpenAccess":"N","inEPMC":"N","inPMC":"N","citedByCount":0,"hasReferences":"N","hasTextMinedTerms":"Y","hasDbCrossReferences":"N","hasPDF":"N","hasBook":"N","hasSuppl":"N","hasLabsLinks":"N","hasTMAccessionNumbers":"N","firstPublicationDate":"2024-12-31","firstIndexDate":"2026-05-13","versionNumber":1}]}}
+      }
+    }
+  ]
+}

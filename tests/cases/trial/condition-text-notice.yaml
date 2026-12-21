@@ -1,0 +1,15 @@
+feature: trial-search
+story: A free-text condition search says the registry matched it as text, so another spelling of the disease can return other trials, and points to --condition-id for one concept.
+live_check: public
+verified: Reuses the ClinicalTrials.gov melanoma capture of the README trial case.
+replay: trial/condition
+config:
+  disable_sources: [noncommercial, licensed]
+steps:
+  - run: [search, trial, --condition, melanoma]
+    expect:
+      /status: complete
+      /page/total: 3780
+      /sources/0/source: ctgov
+      /sources/0/notices/*/message:
+        includes: "--condition is matched as registry text, so another spelling of a disease can return other trials; --condition-id with a MONDO or DOID ID searches one concept."

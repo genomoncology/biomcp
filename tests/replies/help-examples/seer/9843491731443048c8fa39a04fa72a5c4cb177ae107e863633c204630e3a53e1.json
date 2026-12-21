@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "seer",
+  "url": "https://seer.cancer.gov/statistics-network/explorer/source/content_writers/render_region_5.php?site=47&data_type=1&graph_type=10&compareBy=sex&sex=1&race=1&age_range=1&year_range=5&data_model=4",
+  "exchanges": [
+    {
+      "fetched": 1796715026,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 215,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": "{\"info\":{\"y-axis\":\"rate\",\"secondary_series\":null,\"x-axis\":\"stage\",\"key-order\":[\"sex\",\"race\",\"age_range\",\"stage\",\"subtype\",\"site\"],\"data-fields\":[\"rate\",\"rate_se\",\"rate_lower_ci\",\"rate_upper_ci\",\"count\"],\"trend-fields\":[]},\"data\":{\"1_1_1_101_47_47\":{\"data_series\":[[\"47.172044\",\"0.072713\",\"47.029634\",\"47.314797\",434448]],\"year_range\":5},\"1_1_1_104_47_47\":{\"data_series\":[[\"13.624780\",\"0.039120\",\"13.548212\",\"13.701692\",125024]],\"year_range\":5},\"1_1_1_105_47_47\":{\"data_series\":[[\"9.142729\",\"0.031809\",\"9.080489\",\"9.205309\",85310]],\"year_range\":5},\"1_1_1_106_47_47\":{\"data_series\":[[\"21.287262\",\"0.048834\",\"21.191654\",\"21.383213\",196442]],\"year_range\":5},\"1_1_1_107_47_47\":{\"data_series\":[[\"3.117272\",\"0.018979\",\"3.080182\",\"3.154712\",27672]],\"year_range\":5}}}"
+      }
+    }
+  ]
+}

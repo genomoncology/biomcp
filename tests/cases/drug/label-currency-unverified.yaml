@@ -1,0 +1,87 @@
+{
+  "feature": "drug-label",
+  "story": "Free-text discovery and set reads identify Exkivity label text that cannot be verified as current.",
+  "replay": "drug/label-currency",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "--source",
+        "openfda-label",
+        "--limit",
+        "10",
+        "Exkivity",
+        "--exact-term"
+      ],
+      "expect": {
+        "/result/items/0/id": "f1a91500-a944-4cb8-b4a8-ae278bcf728d",
+        "/result/items/0/currency_notice": "DailyMed does not list this set as current.",
+        "/sources/*/notices/*/message": {
+          "includes": "DailyMed does not list these sets as current: f1a91500-a944-4cb8-b4a8-ae278bcf728d."
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "source": "openfda-label",
+            "limit": 10,
+            "query": "Exkivity",
+            "exact_term": true
+          }
+        }
+      },
+      "expect": {
+        "/result/items/0/id": "f1a91500-a944-4cb8-b4a8-ae278bcf728d",
+        "/result/items/0/currency_notice": "DailyMed does not list this set as current.",
+        "/sources/*/notices/*/message": {
+          "includes": "DailyMed does not list these sets as current: f1a91500-a944-4cb8-b4a8-ae278bcf728d."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "f1a91500-a944-4cb8-b4a8-ae278bcf728d",
+        "label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "expect": {
+        "/result/identity/id": "f1a91500-a944-4cb8-b4a8-ae278bcf728d",
+        "/sources/*/notices/*/message": {
+          "includes": "DailyMed does not list this set as current."
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "f1a91500-a944-4cb8-b4a8-ae278bcf728d",
+            "section": "label",
+            "label_section": "indications_and_usage"
+          }
+        }
+      },
+      "expect": {
+        "/result/identity/id": "f1a91500-a944-4cb8-b4a8-ae278bcf728d",
+        "/sources/*/notices/*/message": {
+          "includes": "DailyMed does not list this set as current."
+        }
+      }
+    }
+  ],
+  "verified": "Unmodified openFDA and DailyMed response bytes captured in pm job j52600. DailyMed's set filter returned an empty listing for Exkivity's archived set."
+}

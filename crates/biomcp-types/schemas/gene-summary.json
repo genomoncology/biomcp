@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartialDate"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "description": "Selects whether the value holds a checked calendar date or the publisher's text. This branch uses `source_text`.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Unchanged text that does not read as a date, including a present empty value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "SummarySource": {
+      "description": "The attribution on a source-provided summary, independent of fetch providers.",
+      "enum": [
+        "refseq"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        " RefSeq attribution."
+      ],
+      "x-enum-open": true
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biodata.gene-summary/4",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A whole source-provided summary with attribution and stated date precision.",
+  "properties": {
+    "dated": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date stated by the source, if any."
+    },
+    "source": {
+      "$ref": "#/$defs/SummarySource",
+      "description": "The summary's attribution, independent of the fetching provider."
+    },
+    "text": {
+      "$ref": "#/$defs/Text",
+      "description": "Entire summary text."
+    }
+  },
+  "required": [
+    "text",
+    "source"
+  ],
+  "title": "Summary",
+  "type": "object"
+}

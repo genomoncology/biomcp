@@ -1,0 +1,11 @@
+feature: article-search
+story: A configured Europe PMC time limit lets a slow search finish, past the default source limit and command budget.
+live_check: Synthetic source delay.
+replay: article/search/synthetic-europepmc-slow
+config:
+  source_timeout_seconds: {europepmc: 30}
+steps:
+  - run: [search, article, tebentafusp, --source, europepmc, --exact-term, --limit, "3"]
+    expect:
+      /sources/0/source: europepmc
+      /sources/0/state: ok

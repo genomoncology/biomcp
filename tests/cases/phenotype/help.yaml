@@ -1,0 +1,79 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "phenotype-identity",
+  "steps": [
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/choices/*": {
+          "includes_all_of": [
+            "monarch"
+          ]
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "text",
+            "--source",
+            "--limit",
+            "--offset"
+          ]
+        },
+        "/result/commands/0/description": "Search human phenotypes in HPO. Sources: monarch.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.\nFields: attribution, best_matches, category, id, label, match_score, match_type, matched_field, object_to_subject_score, rank, score, subject_to_object_score. Choose some with --fields a,b or a dotted path a.b (typed: fields list); always kept: attribution, id, rank, score.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "max_bytes": 2605,
+      "run": [
+        "help",
+        "search",
+        "phenotype"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/choices/*": {
+          "includes_all_of": [
+            "hpo",
+            "monarch"
+          ]
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "id",
+            "--source",
+            "section",
+            "--section-limit",
+            "--section-offset",
+            "--snapshot"
+          ]
+        },
+        "/result/commands/0/description": "Get human phenotype details and relationships. Sources: hpo, monarch, ols.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.\n--fields a,b keeps only those columns of a named section's rows; a.b names a value inside one.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/sections/*/word": {
+          "equals": [
+            "synonyms",
+            "xrefs",
+            "hierarchy",
+            "diseases",
+            "genes",
+            "ancestors"
+          ]
+        },
+        "/result/commands/0/sections/3/description": "Direct disease links.",
+        "/result/commands/0/sections/4/description": "Direct human gene links.",
+        "/status": "complete"
+      },
+      "max_bytes": 2796,
+      "run": [
+        "help",
+        "get",
+        "phenotype"
+      ]
+    }
+  ],
+  "story": "Phenotype help and Markdown expose the same checked source arguments.",
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "be4984b853c4ffc3401f1175300a20f97d4def92320eb355a310e452a6140baf"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795975016,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 75,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":4,"pageInfo":{"hasNextPage":false,"endCursor":"NA"},"nodes":[{"id":4344,"name":"EZH2 Y646S OR EZH2 Y646F OR EZH2 Y646H OR EZH2 Y646C OR EZH2 Y646N OR EZH2 A692V OR EZH2 A682G","isComplex":true},{"id":4399,"name":"EZH2 Y646S AND EZH2 Y646F AND EZH2 Y646H AND EZH2 Y646C AND EZH2 Y646N AND EZH2 A692V AND EZH2 A682G","isComplex":true},{"id":3475,"name":"EZH2 Y646C","isComplex":false},{"id":5904,"name":"EZH2 Y646S OR EZH2 Y646F OR EZH2 Y646H OR EZH2 Y646C OR EZH2 Y646N OR EZH2 A692V OR EZH2 A682G OR EZH2 K634E OR EZH2 V637A OR EZH2 V679M","isComplex":true}]}}}
+      }
+    }
+  ]
+}

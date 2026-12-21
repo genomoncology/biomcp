@@ -1,0 +1,112 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=mechanism_of_action%3A%22Janus%20kinase%22%20AND%20NOT%20_exists_%3Aopenfda.application_number&limit=36&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797804838,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 216,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 36,
+              "total": 5
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "Tofacitinib Tofacitinib TOFACITINIB CITRATE TOFACITINIB POVIDONE, UNSPECIFIED HYPROMELLOSE 2208 (100 MPA.S) MAGNESIUM STEARATE SILICA DIMETHYL SILYLATE LACTOSE MONOHYDRATE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED TITANIUM DIOXIDE TALC FERRIC OXIDE RED FERRIC OXIDE YELLOW TF Tofacitinib Tofacitinib TOFACITINIB CITRATE TOFACITINIB POVIDONE, UNSPECIFIED HYPROMELLOSE 2208 (100 MPA.S) MAGNESIUM STEARATE SILICA DIMETHYL SILYLATE LACTOSE MONOHYDRATE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED TITANIUM DIOXIDE TALC FERRIC OXIDE RED FERRIC OXIDE YELLOW FERROSOFERRIC OXIDE TF2"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Tofacitinib is a Janus kinase (JAK) inhibitor. JAKs are intracellular enzymes which transmit signals arising from cytokine or growth factor-receptor interactions on the cellular membrane to influence cellular processes of hematopoiesis and immune cell function. Within the signaling pathway, JAKs phosphorylate and activate Signal Transducers and Activators of Transcription (STATs) which modulate intracellular activity including gene expression. Tofacitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. JAK enzymes transmit cytokine signaling through pairing of JAKs (e.g., JAK1/JAK3, JAK1/JAK2, JAK1/TyK2, JAK2/JAK2). Tofacitinib inhibited the in vitro activities of JAK1/JAK2, JAK1/JAK3, and JAK2/JAK2 combinations with IC 50 of 406 nM, 56 nM, and 1,377 nM, respectively. However, the relevance of specific JAK combinations to therapeutic effectiveness is not known."
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE LABEL.PRINCIPAL DISPLAY PANEL NDC 27241-270-30 30 Tablets Tofacitinib Extended-Release Tablets 11 mg PHARMACIST: Dispense the accompanying Medication Guide to each patient Rx Only ajanta NDC 27241-271-30 30 Tablets Tofacitinib Extended-Release Tablets 22 mg PHARMACIST: Dispense the accompanying Medication Guide to each patient Rx Only ajanta 11mg 22mg"
+              ],
+              "set_id": "0fd4f3cc-409a-4609-affc-29947714461e",
+              "id": "d3366dcc-4b6e-4d7d-9855-89293bb5c59d",
+              "effective_time": "20261117",
+              "version": "11",
+              "openfda": {}
+            },
+            {
+              "spl_product_data_elements": [
+                "Tofacitinib XR Tofacitinib TOFACITINIB CITRATE TOFACITINIB HYPROMELLOSE 2208 (100 MPA.S) HYPROMELLOSE 2208 (4000 MPA.S) HYPROMELLOSE 2910 (3 MPA.S) LACTOSE MONOHYDRATE MAGNESIUM STEARATE SODIUM LAURYL SULFATE FERRIC OXIDE RED POLYETHYLENE GLYCOL 3350 POLYVINYL ALCOHOL, UNSPECIFIED TALC TITANIUM DIOXIDE pink T1 Figure-1 Figure-2 Figure-3 Figure-4 Figure-5 Figure-6 Tofacitinib-11mg"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Tofacitinib is a Janus kinase (JAK) inhibitor. JAKs are intracellular enzymes which transmit signals arising from cytokine or growth factor-receptor interactions on the cellular membrane to influence cellular processes of hematopoiesis and immune cell function. Within the signaling pathway, JAKs phosphorylate and activate Signal Transducers and Activators of Transcription (STATs) which modulate intracellular activity including gene expression. Tofacitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. JAK enzymes transmit cytokine signaling through pairing of JAKs (e.g., JAK1/JAK3, JAK1/JAK2, JAK1/TyK2, JAK2/JAK2). Tofacitinib inhibited the in vitro activities of JAK1/JAK2, JAK1/JAK3, and JAK2/JAK2 combinations with IC 50 of 406, 56, and 1377 nM, respectively. However, the relevance of specific JAK combinations to therapeutic effectiveness is not known."
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 11 mg Tablet Bottle Label NDC 70377-057-11 Tofacitinib Extended-Release Tablets 11 mg* Dispense the accompanying Medication Guide to each patient. Rx only 30 Tablets"
+              ],
+              "set_id": "f0160e3d-63ea-75fb-4b88-fe3d6a6ce030",
+              "id": "93a2a5ce-b75f-77df-ec07-ccc1b238e0d7",
+              "effective_time": "20261007",
+              "version": "13",
+              "openfda": {}
+            },
+            {
+              "spl_product_data_elements": [
+                "Tofacitinib Tofacitinib TOFACITINIB CITRATE TOFACITINIB POVIDONE, UNSPECIFIED HYPROMELLOSE 2208 (100 MPA.S) MAGNESIUM STEARATE SILICA DIMETHYL SILYLATE LACTOSE MONOHYDRATE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED TITANIUM DIOXIDE TALC FERRIC OXIDE RED FERRIC OXIDE YELLOW TF"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Tofacitinib is a Janus kinase (JAK) inhibitor. JAKs are intracellular enzymes which transmit signals arising from cytokine or growth factor-receptor interactions on the cellular membrane to influence cellular processes of hematopoiesis and immune cell function. Within the signaling pathway, JAKs phosphorylate and activate Signal Transducers and Activators of Transcription (STATs) which modulate intracellular activity including gene expression. Tofacitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. JAK enzymes transmit cytokine signaling through pairing of JAKs (e.g., JAK1/JAK3, JAK1/JAK2, JAK1/TyK2, JAK2/JAK2). Tofacitinib inhibited the in vitro activities of JAK1/JAK2, JAK1/JAK3, and JAK2/JAK2 combinations with IC 50 of 406 nM, 56 nM, and 1,377 nM, respectively. However, the relevance of specific JAK combinations to therapeutic effectiveness is not known."
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE LABEL.PRINCIPAL DISPLAY PANEL NDC 27241-270-30 30 Tablets Tofacitinib Extended-Release Tablets 11 mg PHARMACIST: Dispense the accompanying Medication Guide to each patient. Rx Only ajanta 11mg"
+              ],
+              "set_id": "024bb9f2-8c26-4d9d-a33b-eb3c0a7c59ed",
+              "id": "1b5bd6e9-633d-4260-8811-8f46d50d36c4",
+              "effective_time": "20261005",
+              "version": "9",
+              "openfda": {}
+            },
+            {
+              "spl_product_data_elements": [
+                "TOFACITINIB TOFACITINIB TOFACITINIB CITRATE TOFACITINIB BUTYLATED HYDROXYTOLUENE CELLULOSE ACETATE SILICON DIOXIDE COPOVIDONE K25-31 HYDROXYETHYL CELLULOSE (140 MPA.S AT 5%) HYDROXYPROPYL CELLULOSE (110000 WAMW) HYPROMELLOSE 2208 (4000 MPA.S) HYPROMELLOSE 2910 (15 MPA.S) FERRIC OXIDE RED LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE OXIDE 200000 TITANIUM DIOXIDE TRIACETIN FERROSOFERRIC OXIDE PROPYLENE GLYCOL SHELLAC bevel edged TI11"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Tofacitinib is a Janus kinase (JAK) inhibitor. JAKs are intracellular enzymes which transmit signals arising from cytokine or growth factor-receptor interactions on the cellular membrane to influence cellular processes of hematopoiesis and immune cell function. Within the signaling pathway, JAKs phosphorylate and activate Signal Transducers and Activators of Transcription (STATs) which modulate intracellular activity including gene expression. Tofacitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. JAK enzymes transmit cytokine signaling through pairing of JAKs (e.g., JAK1/JAK3, JAK1/JAK2, JAK1/TyK2, JAK2/JAK2). Tofacitinib inhibited the in vitro activities of JAK1/JAK2, JAK1/JAK3, and JAK2/JAK2 combinations with IC 50 of 406, 56, and 1377 nM, respectively. However, the relevance of specific JAK combinations to therapeutic effectiveness is not known."
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE LABEL-PRINCIPAL DISPLAY PANEL - 11 mg - (30 Tablets Bottle) NDC 84677-048-30 Tofacitinib Extended-Release Tablets 11 mg* Pharmacist: Dispense the Medication Guide provided separately to each patient. Rx only 30 Tablets 84677-048-30LB Tofacitinib 11mg 30ct.jpg"
+              ],
+              "set_id": "58b94979-55ad-839a-e063-6294a90ad812",
+              "id": "59d14038-b721-16e2-e063-6294a90a3f2a",
+              "effective_time": "20260824",
+              "version": "2",
+              "openfda": {}
+            },
+            {
+              "spl_product_data_elements": [
+                "Tofacitinib Tofacitinib TOFACITINIB CITRATE TOFACITINIB SILICON DIOXIDE HYPROMELLOSE 2208 (100 MPA.S) MANNITOL HYDROXYPROPYL CELLULOSE (90000 WAMW) MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) TITANIUM DIOXIDE TRIACETIN FERRIC OXIDE RED Brownish red 11"
+              ],
+              "mechanism_of_action": [
+                "12.1 Mechanism of Action Tofacitinib is a Janus kinase (JAK) inhibitor. JAKs are intracellular enzymes which transmit signals arising from cytokine or growth factor-receptor interactions on the cellular membrane to influence cellular processes of hematopoiesis and immune cell function. Within the signaling pathway, JAKs phosphorylate and activate Signal Transducers and Activators of Transcription (STATs) which modulate intracellular activity including gene expression. Tofacitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. JAK enzymes transmit cytokine signaling through pairing of JAKs (e.g., JAK1/JAK3, JAK1/JAK2, JAK1/TyK2, JAK2/JAK2). Tofacitinib inhibited the in vitro activities of JAK1/JAK2, JAK1/JAK3, and JAK2/JAK2 combinations with IC 50 of 406, 56, and 1377 nM, respectively. However, the relevance of specific JAK combinations to therapeutic effectiveness is not known."
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE LABEL.PRINCIPAL DISPLAY PANEL 1"
+              ],
+              "set_id": "576722e5-6639-452d-a5c3-33a064f19481",
+              "id": "9160be6c-f78e-4f91-be7f-ab89ae9acac9",
+              "effective_time": "20260817",
+              "version": "7",
+              "openfda": {}
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

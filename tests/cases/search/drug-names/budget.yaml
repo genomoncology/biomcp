@@ -1,0 +1,55 @@
+{
+  "feature": "drug-name-search",
+  "live_check": "synthetic names in real source reply shapes; no clinical or live completeness claim",
+  "story": "A lookup that outlasts its share of the command still leaves the search its time, searches the typed term, and says partial because the drug's other names may be missing.",
+  "replay": "search/drug-names-budget",
+  "config": {
+    "command_timeout_seconds": 2
+  },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "trial",
+        "Canonical therapy"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/source": "mychem",
+        "/sources/0/state": "skipped",
+        "/sources/0/notices/0/names": [
+          "Canonical therapy"
+        ],
+        "/sources/3/source": "ctgov",
+        "/sources/3/state": "ok",
+        "/page/total": 1,
+        "/incomplete/*/source": {
+          "includes": "mychem"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "Canonical therapy"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/source": "mychem",
+        "/sources/0/state": "skipped",
+        "/sources/0/notices/0/names": [
+          "Canonical therapy"
+        ],
+        "/sources/3/source": "pubmed",
+        "/sources/3/state": "ok",
+        "/page/total": 1,
+        "/result/items/0/pmid": "99000001",
+        "/result/items/0/header/title": "Synthetic article 99000001",
+        "/incomplete/*/source": {
+          "includes": "mychem"
+        }
+      }
+    }
+  ]
+}

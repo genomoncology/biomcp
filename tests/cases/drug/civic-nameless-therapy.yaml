@@ -1,0 +1,45 @@
+{
+  "feature": "drug-civic",
+  "live_check": "synthetic",
+  "story": "A CIViC claim whose therapy and disease arrive without names still states both, by CIViC therapy ID and Disease Ontology ID, so the reply is complete and still lists the missing therapy and disease names as problems.",
+  "verified": "Synthetic record declared by scripts/civic_evidence_fixtures.py: a public CIViC evidence item with a synthetic ID and its therapy and disease names removed. No clinical claim is made.",
+  "replay": "drug/civic-nameless-therapy",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "5",
+        "civic",
+        "--source",
+        "civic",
+        "--civic-kind",
+        "evidence",
+        "--section-limit",
+        "2",
+        "--evidence-level",
+        "A",
+        "--evidence-status",
+        "accepted"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/problems/*/field": {
+          "includes_all_of": [
+            "therapies.name",
+            "disease.name"
+          ]
+        },
+        "/result/civic/data/evidence/records/0/claim/statement/attribution/record": "EID900010",
+        "/result/civic/data/evidence/records/0/claim/statement/therapies/*/id": [
+          "civic.tid:5"
+        ],
+        "/result/civic/data/evidence/records/0/claim/statement/therapies/*/label": [
+          "civic.tid:5"
+        ],
+        "/result/civic/data/evidence/records/0/claim/statement/condition/id": "DOID:9119",
+        "/result/civic/data/evidence/records/0/claim/statement/condition/label": "DOID:9119"
+      }
+    }
+  ]
+}

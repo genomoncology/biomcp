@@ -1,0 +1,382 @@
+{
+ "p.clinvar.her2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "ERBB2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "HER2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "her2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "HGNC:3430",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ],
+   {
+    "mcp": {
+     "name": "variant",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "gene": "HER2",
+       "source": "clinvar",
+       "limit": 3
+      }
+     }
+    }
+   }
+  ]
+ },
+ "p.clinvar.mll2": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "KMT2D",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "MLL2",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "p.clinvar.taz": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "TAFAZZIN",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "TAZ",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "p.clinvar.p16": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "CDKN2A",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "p16",
+    "--source",
+    "clinvar",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "p.protein.p16": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "CDKN2A",
+    "--protein",
+    "A148T"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "p16",
+    "--protein",
+    "A148T"
+   ],
+   [
+    "get",
+    "variant",
+    "CDKN2A A148T"
+   ],
+   [
+    "get",
+    "variant",
+    "p16 A148T"
+   ],
+   {
+    "mcp": {
+     "name": "variant",
+     "arguments": {
+      "action": "get",
+      "get": {
+       "id": "p16 A148T"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "p.coding": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "ERBB2",
+    "--coding",
+    "c.929C>T"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "HER2",
+    "--coding",
+    "c.929C>T"
+   ]
+  ]
+ },
+ "p.filters": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "variant",
+    "--gene",
+    "ERBB2",
+    "--source",
+    "clinvar",
+    "--classification",
+    "pathogenic",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "variant",
+    "--gene",
+    "HER2",
+    "--source",
+    "clinvar",
+    "--classification",
+    "pathogenic",
+    "--limit",
+    "3"
+   ]
+  ]
+ },
+ "p.sections": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "variant",
+    "HER2 S310F",
+    "clinvar"
+   ],
+   [
+    "variant",
+    "assertions",
+    "HER2 S310F"
+   ],
+   [
+    "variant",
+    "assertions",
+    "ERBB2 S310F"
+   ],
+   [
+    "variant",
+    "population",
+    "HER2 S310F"
+   ],
+   [
+    "variant",
+    "population",
+    "ERBB2 S310F"
+   ],
+   [
+    "get",
+    "variant",
+    "MLL2 R5432W"
+   ],
+   [
+    "get",
+    "variant",
+    "KMT2D R5432W"
+   ]
+  ]
+ },
+ "p.recurrence": {
+  "agree": "total",
+  "ways": [
+   [
+    "variant",
+    "recurrence",
+    "ERBB2 S310F",
+    "--limit",
+    "3"
+   ],
+   [
+    "variant",
+    "recurrence",
+    "HER2 S310F",
+    "--limit",
+    "3"
+   ],
+   [
+    "variant",
+    "recurrence",
+    "--gene",
+    "ERBB2",
+    "--study",
+    "brca_tcga_pan_can_atlas_2018",
+    "--limit",
+    "3"
+   ],
+   [
+    "variant",
+    "recurrence",
+    "--gene",
+    "HER2",
+    "--study",
+    "brca_tcga_pan_can_atlas_2018",
+    "--limit",
+    "3"
+   ],
+   [
+    "variant",
+    "recurrence",
+    "--help"
+   ]
+  ]
+ },
+ "p.gwas": {
+  "agree": "total",
+  "ways": [
+   [
+    "search",
+    "gwas",
+    "--gene",
+    "ERBB2",
+    "--limit",
+    "3"
+   ],
+   [
+    "search",
+    "gwas",
+    "--gene",
+    "HER2",
+    "--limit",
+    "3"
+   ],
+   [
+    "variant",
+    "--help"
+   ],
+   [
+    "variant",
+    "gwas",
+    "--help"
+   ],
+   [
+    "search",
+    "variant",
+    "--help"
+   ]
+  ]
+ },
+ "p.getgene": {
+  "agree": "total",
+  "ways": [
+   [
+    "get",
+    "gene",
+    "MLL2"
+   ],
+   [
+    "get",
+    "gene",
+    "p16"
+   ],
+   [
+    "get",
+    "gene",
+    "TAZ"
+   ],
+   [
+    "search",
+    "trial",
+    "--gene",
+    "MLL2",
+    "--count-only"
+   ],
+   [
+    "search",
+    "article",
+    "--gene",
+    "MLL2",
+    "--limit",
+    "2"
+   ]
+  ]
+ }
+}

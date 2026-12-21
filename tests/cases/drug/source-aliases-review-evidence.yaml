@@ -1,0 +1,73 @@
+{
+  "feature": "drug-native-sources",
+  "story": "A real failed authority leg survives earlier successful component metadata. A drug search whose name lookups failed is partial and names them at the top (1059). A drug get that finds nothing while a name lookup that could have resolved it failed is failed, not absent (1059).",
+  "verified": "All records, names and cross-source relations in this replay are authored synthetic regression witnesses.",
+  "replay": "drug/source-aliases-review-evidence",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "EX-66",
+        "--source",
+        "opentargets",
+        "--limit",
+        "1"
+      ],
+      "mcp": [
+        "search",
+        "drug",
+        "EX-66",
+        "--source",
+        "opentargets",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/sources/0/source": "opentargets",
+        "/sources/0/state": "ok",
+        "/sources/3/source": "chembl",
+        "/sources/3/state": "failed",
+        "/page/total": 0,
+        "/page/returned": 0,
+        "/status": "partial",
+        "": {"omits": ["next"]},
+        "/incomplete/*/source": {
+          "equals": [
+            "mychem",
+            "chembl"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "EX-66",
+        "--source",
+        "opentargets"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "EX-66",
+        "--source",
+        "opentargets"
+      ],
+      "expect": {
+        "/sources/0/source": "opentargets",
+        "/sources/0/state": "ok",
+        "/sources/3/source": "chembl",
+        "/sources/3/state": "failed",
+        "/status": "failed",
+        "/query/input": "EX-66",
+        "/query/source": "opentargets",
+        "": {"omits": ["next"]}
+      },
+      "exit": 4,
+      "is_error": true
+    }
+  ],
+  "live_check": "Authored synthetic alias responses; local replay only, excluded from provider live checks."
+}

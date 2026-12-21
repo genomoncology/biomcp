@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1796701163,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 5953,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:9588\tPTEN\tphosphatase and tensin homolog\tprotein-coding gene\tgene with protein product\tApproved\t10q23.31\t\"MMAC1|TEP1|PTEN1\"\t\"mutated in multiple advanced cancers 1|Phosphatidylinositol 3,4,5-trisphosphate 3-phosphatase and dual-specificity protein phosphatase PTEN\"\t\"BZS|MHAM\"\t\t\"C2 tensin-type domain containing|PTEN protein phosphatases|Phosphoinositide phosphatases\"\t\"837|902|1079\"\t1997-04-21\t\t2008-07-31\t2023-11-09\t5728\tENSG00000171862\tOTTHUMG00000018688\tuc001kfb.4\tU92436\tNM_000314\tCCDS31238\tP60484\t9090379\tMGI:109583\tRGD:61995\tLRG_311|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_311.xml\tPTEN\t601728\t\t\t\t\t118128\t\t\t\t\tHGNC:9588\t\t\t\t\t\"3.1.3.16|3.1.3.48|3.1.3.67\"\t\t\t\t\tHGNC:9588\t\"ENST00000371953.8|NM_000314.8\"\tHGNC:9588\n"
+      }
+    }
+  ]
+}

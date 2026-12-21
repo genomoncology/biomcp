@@ -1,0 +1,143 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/be18292e-b1a2-4815-a0ed-003efaa6bea3/packaging.json",
+  "exchanges": [
+    {
+      "fetched": 1797685000,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "spl_version": 15,
+            "products": [
+              {
+                "packaging": [
+                  {
+                    "ndc": "0069-0344-01",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0069-0344-05",
+                    "package_descriptions": [
+                      "5  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0069-0344-10",
+                    "package_descriptions": [
+                      "10  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0069-0344-21",
+                    "package_descriptions": [
+                      "1  in 1 TRAY"
+                    ]
+                  }
+                ],
+                "active_ingredients": [],
+                "parts": {
+                  "1": {
+                    "part_number": 1,
+                    "active_ingredients": [
+                      {
+                        "strength": "0.06 mg in 0.5mL",
+                        "name": "RECOMBINANT STABILIZED RSV A PREFUSION F ANTIGEN"
+                      },
+                      {
+                        "strength": "0.06 mg in 0.5mL",
+                        "name": "RECOMBINANT STABILIZED RSV B PREFUSION F ANTIGEN"
+                      }
+                    ],
+                    "packaging": [
+                      {
+                        "ndc": "0069-0207-01",
+                        "package_descriptions": [
+                          "0.5 mL in 1 VIAL, GLASS"
+                        ]
+                      }
+                    ],
+                    "part_name": "Abrysvo",
+                    "part_name_generic": "Respiratory Syncytial Virus Vaccine",
+                    "package_quantity": "1 VIAL, GLASS",
+                    "part_code": "0069-0207",
+                    "total_product_quantity": "0.5 mL"
+                  },
+                  "2": {
+                    "part_number": 2,
+                    "active_ingredients": [],
+                    "packaging": [
+                      {
+                        "ndc": "0069-0250-01",
+                        "package_descriptions": [
+                          "0.69 mL in 1 SYRINGE, GLASS"
+                        ]
+                      }
+                    ],
+                    "part_name": "Diluent Syringe for Abrysvo",
+                    "part_name_generic": "Sterile Water Diluent",
+                    "package_quantity": "1 SYRINGE, GLASS",
+                    "part_code": "0069-0250",
+                    "total_product_quantity": "0.69 mL"
+                  }
+                },
+                "product_name_generic": "Respiratory Syncytial Virus Vaccine",
+                "product_name": "Abrysvo",
+                "product_code": "0069-0344"
+              },
+              {
+                "packaging": [
+                  {
+                    "ndc": "0069-2465-01",
+                    "package_descriptions": [
+                      "1  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0069-2465-10",
+                    "package_descriptions": [
+                      "10  in 1 CARTON"
+                    ]
+                  },
+                  {
+                    "ndc": "0069-2465-19",
+                    "package_descriptions": [
+                      "0.5 mL in 1 VIAL"
+                    ]
+                  }
+                ],
+                "active_ingredients": [
+                  {
+                    "strength": "0.06 mg in 0.5 mL",
+                    "name": "RECOMBINANT STABILIZED RSV A PREFUSION F ANTIGEN"
+                  },
+                  {
+                    "strength": "0.06 mg in 0.5 mL",
+                    "name": "RECOMBINANT STABILIZED RSV B PREFUSION F ANTIGEN"
+                  }
+                ],
+                "product_name_generic": "Respiratory Syncytial Virus Vaccine",
+                "product_name": "Abrysvo",
+                "product_code": "0069-2465"
+              }
+            ],
+            "published_date": "Jul 20, 2026",
+            "title": "ABRYSVO (RESPIRATORY SYNCYTIAL VIRUS VACCINE) KIT ABRYSVO (RESPIRATORY SYNCYTIAL VIRUS VACCINE) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION [PFIZER LABORATORIES DIV PFIZER INC]",
+            "setid": "be18292e-b1a2-4815-a0ed-003efaa6bea3"
+          },
+          "metadata": {
+            "db_published_date": "Dec 18, 2026 07:52:36PM EST",
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/be18292e-b1a2-4815-a0ed-003efaa6bea3/packaging.json"
+          }
+        }
+      }
+    }
+  ]
+}

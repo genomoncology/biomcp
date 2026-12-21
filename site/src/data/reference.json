@@ -1,0 +1,152 @@
+{
+  "envelope": {
+    "status": [
+      {
+        "value": "complete",
+        "meaning": "Every source the command needed answered, or was skipped on purpose (turned off, no key, out of scope), and nothing asked for is marked missing.",
+        "exit": 0
+      },
+      {
+        "value": "partial",
+        "meaning": "There is an answer, but part of it is missing or may be out of date. A source failed, answered from an older local copy (`stale`) or is still downloading (`syncing`), or a requested section or row could not be read. The `incomplete` list says where each gap is. A partial reply can name no failed source at all.",
+        "exit": 0
+      },
+      {
+        "value": "absent",
+        "meaning": "The sources answered and found no record for the input. A search never returns `absent`; an empty search is `complete` with no rows.",
+        "exit": 1
+      },
+      {
+        "value": "failed",
+        "meaning": "No source the command needed answered. Each one failed or was skipped, or a lookup failed so a miss could not be confirmed.",
+        "exit": 4
+      }
+    ],
+    "state": [
+      {
+        "value": "ok",
+        "meaning": "The source answered."
+      },
+      {
+        "value": "stale",
+        "meaning": "The source answered from an older local copy."
+      },
+      {
+        "value": "syncing",
+        "meaning": "The source reads a local copy that is still downloading. The reply's `next` list names the `sync` command."
+      },
+      {
+        "value": "failed",
+        "meaning": "The source gave no answer, either because it failed when asked or because BioMCP could not ask it, as with `--offline`. The `reason` says why."
+      },
+      {
+        "value": "skipped",
+        "meaning": "BioMCP did not ask the source, because of your settings or a missing key. The `reason` says why."
+      }
+    ],
+    "kind": [
+      {
+        "value": "restart",
+        "meaning": "Runs the query again to make a new pool or snapshot, for example after one expired."
+      },
+      {
+        "value": "section",
+        "meaning": "Fetches sections this card left out."
+      },
+      {
+        "value": "sort",
+        "meaning": "Reads the same search in another order the source supports."
+      },
+      {
+        "value": "page",
+        "meaning": "Reads another page."
+      },
+      {
+        "value": "fresh",
+        "meaning": "Runs the command again without the cached reply."
+      },
+      {
+        "value": "disambiguate",
+        "meaning": "Picks one record when a name matched several."
+      },
+      {
+        "value": "pivot",
+        "meaning": "Follows an exact link to a record of another kind, such as from a variant to its gene."
+      },
+      {
+        "value": "sync",
+        "meaning": "Downloads a missing or stale local copy of a source."
+      },
+      {
+        "value": "key",
+        "meaning": "Explains how to set a source key."
+      },
+      {
+        "value": "configure",
+        "meaning": "Points at a setting or help page to fix the request, such as the proxy setting or the help for a command whose arguments were wrong."
+      }
+    ]
+  },
+  "commands": 252,
+  "entities": 19,
+  "entity_names": [
+    "biomarker",
+    "author",
+    "organization",
+    "cell-line",
+    "gwas",
+    "protein",
+    "phenotype",
+    "pathway",
+    "study",
+    "pgx",
+    "diagnostic",
+    "adverse-event",
+    "disease",
+    "drug",
+    "gene",
+    "article",
+    "trial",
+    "variant",
+    "grant"
+  ],
+  "sources": 70,
+  "tools": 2,
+  "keys": [
+    {
+      "source": "ncbi",
+      "environment": "NCBI_API_KEY",
+      "config": "keys.ncbi_api_key"
+    },
+    {
+      "source": "semantic-scholar",
+      "environment": "S2_API_KEY",
+      "config": "keys.semantic_scholar_api_key"
+    },
+    {
+      "source": "orcid",
+      "environment": "ORCID_ACCESS_TOKEN",
+      "config": "keys.orcid_access_token"
+    },
+    {
+      "source": "oncokb",
+      "environment": "ONCOKB_TOKEN",
+      "config": "keys.oncokb_api_key"
+    },
+    {
+      "source": "alphagenome",
+      "environment": "ALPHAGENOME_API_KEY",
+      "config": "keys.alphagenome_api_key"
+    },
+    {
+      "source": "nci",
+      "environment": "NCI_API_KEY",
+      "config": "keys.nci_api_key"
+    },
+    {
+      "source": "openfda",
+      "environment": "OPENFDA_API_KEY",
+      "config": "keys.openfda_api_key"
+    }
+  ]
+}

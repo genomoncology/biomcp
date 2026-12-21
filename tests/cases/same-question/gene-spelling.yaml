@@ -1,0 +1,80 @@
+{
+  "feature": "gene-identity",
+  "story": "A clinician types cMYC or MST-1, common spellings of MYC and MST1 that HGNC lists neither as a symbol nor as an alias. Before giving up on a name, the one gene rule reads it in one other spelling, dropping hyphens, spaces and a leading c before a symbol, and says which spelling matched, so get gene and get protein answer for the gene.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json gene-spelling. Before the change, get gene cMYC and get gene MST-1 were absent.",
+  "replay": "same-question/gene-spelling",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "MYC"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:7553"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "cMYC"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:7553",
+        "/sources/0/notices/0/message": "HGNC does not list cMYC; spelled MYC, it names MYC, so this answer is for MYC."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "c-MYC"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:7553"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "MST1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:7380"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "MST-1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:7380",
+        "/sources/0/notices/0/message": "HGNC does not list MST-1; spelled MST1, it names MST1, so this answer is for MST1."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "cMYC"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "P01106",
+        "/sources/*/notices/*/message": {
+          "includes": "HGNC does not list cMYC; spelled MYC, it names MYC, so this answer is for MYC."
+        }
+      }
+    }
+  ]
+}

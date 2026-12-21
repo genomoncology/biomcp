@@ -1,0 +1,21 @@
+{
+  "clinvar": [
+    {
+      "domain": "germline",
+      "label": "Conflicting classifications of pathogenicity"
+    },
+    {
+      "domain": "somatic_clinical_impact",
+      "label": "Tier I - Strong"
+    },
+    {
+      "domain": "oncogenicity",
+      "label": "Oncogenic"
+    }
+  ],
+  "gnomad": {
+    "dataset": "gnomad_r4",
+    "ac": 2,
+    "an": 1460618
+  }
+}

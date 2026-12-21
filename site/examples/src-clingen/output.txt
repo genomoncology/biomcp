@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "sources": [
+    {
+      "source": "hgnc",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "mygene",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "clingen",
+      "state": "ok",
+      "reason": null
+    },
+    {
+      "source": "oncokb",
+      "state": "skipped",
+      "reason": "no-key"
+    }
+  ]
+}
+{
+  "report_url": "https://actionability.clinicalgenome.org/ac/ui/Pediatric/ui/stg2SummaryRpt/AC010",
+  "early_rule_out": "Complete"
+}

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/N658GY6L3E?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796748075,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 78,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"N658GY6L3E","_version":1,"drugbank":{"_license":"https://bit.ly/3Hikpvm","id":"DB15283","name":"Tebentafusp","synonyms":["Tebentafusp","Tebentafusp-tebn"]},"drugcentral":{"_license":"http://bit.ly/2SeEhUy","id":"5513","synonyms":["tebentafusp","tebentafusp-tebn","kimmtrak","IMCgp100","IMCgp 100","ImmTAC IMCgpgp 100"],"xrefs":{"chebi":"CHEBI:757417","chembl_id":["CHEMBL4297990","CHEMBL2109434"],"drugbank_id":"DB15283","inn_id":"10664","iuphar_ligand_id":"7378","kegg_drug":"D12296","mesh_supplemental_record_ui":"C000719808","mmsl":["355621","40399","d09847"],"nddf":"018939","pubchem_cid":[],"rxnorm":"2590743","snomedct_us":"1025311000122109","umlscui":"C5139666","unii":"N658GY6L3E","vandf":["4041128","4041129"]}},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"TEBENTAFUSP","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C94208","rxcui":"2590743","unii":"N658GY6L3E"}}
+      }
+    }
+  ]
+}

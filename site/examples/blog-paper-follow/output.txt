@@ -1,0 +1,19 @@
+{
+  "pmid": "21639808",
+  "pmcid": "PMC3549296",
+  "journal": "The New England journal of medicine",
+  "date": "2011-06-30"
+}
+{
+  "status": "complete",
+  "source": "pmc-oa",
+  "state": "data",
+  "reason": null,
+  "hits": 8,
+  "first": [
+    "",
+    "",
+    "Methods > Patients",
+    "Methods > Study Design and Treatment"
+  ]
+}

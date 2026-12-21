@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "3011366a12cd5323b4237342dd1a13adfa155942dd48ff105d93d1e0d5c1535c"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795974744,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 81,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":1181,"name":"KRAS R164Q (exon 5b)","rawName":"#VID1207","link":"/molecular-profiles/1181","isComplex":false,"variants":[{"id":1207,"name":"R164Q (exon 5b)","link":"/variants/1207","feature":{"id":30,"name":"KRAS","featureType":"GENE","featureInstance":{}},"alleleRegistryId":"CA135580","hgvsDescriptions":["NC_000012.11:g.25362805C\u003eT","NC_000012.12:g.25209871C\u003eT","NM_004985.5:c.491G\u003eA","NP_004976.2:p.Arg164Gln","ENST00000311936.8:c.491G\u003eA","ENSP00000308495.3:p.Arg164Gln"]}],"evidenceItems":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":7935,"status":"ACCEPTED","evidenceType":"ONCOGENIC","evidenceLevel":"D","evidenceDirection":"DOES_NOT_SUPPORT","significance":"ONCOGENICITY","disease":{"name":"Cancer","doid":"162"},"therapies":[],"therapyInteractionType":null,"source":{"citationId":"20147967","sourceType":"PUBMED"}}]},"assertions":{"totalCount":2,"pageInfo":{"hasNextPage":true,"endCursor":"MQ"},"nodes":[{"id":54,"status":"SUBMITTED","assertionType":"ONCOGENIC","assertionDirection":"SUPPORTS","significance":"LIKELY_BENIGN","ampLevel":null,"disease":{"name":"Cancer","doid":"162"},"therapies":[],"therapyInteractionType":null,"variantOrigin":"SOMATIC"}]}}]}}}
+      }
+    }
+  ]
+}

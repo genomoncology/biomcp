@@ -1,0 +1,110 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "diagnostic-cdx",
+  "story": "Diagnostic help describes source-owned commands and safety boundaries with two executable examples per command.",
+  "steps": [
+    {
+      "run": [
+        "help",
+        "search",
+        "diagnostic"
+      ],
+      "expect": {
+        "/result/commands/0/description": "Search diagnostic laboratory tests and devices. FDA CDx rows of both tables start with row_date, diagnostic, indication, device and drug; individual-table rows add biomarker and biomarker_details. Sources: fda-510k, fda-cdx, fda-device-recall, fda-pma, gtr, who-ivd.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.\nFields: biomarker, biomarker_details, biomarker_negated, classification, device, device_ids, diagnostic, drug, drug_applications, header, id, identity_status, index, indication, kind, links, manufacturer, marker, matched, name_match, prequalification_year, problem, product_description, product_name, reason, row_date. Choose some with --fields a,b or a dotted path a.b (typed: fields list); always kept: biomarker_negated, header, id, identity_status, index, kind, manufacturer, marker, matched, prequalification_year, problem, product_name.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "--source",
+            "--bundle-revision",
+            "--gene",
+            "--gene-id",
+            "--condition-id",
+            "--type",
+            "--device-id",
+            "--drug-application",
+            "--biomarker",
+            "--limit",
+            "--offset",
+            "--product-code",
+            "--initiated-from",
+            "--initiated-to",
+            "--name",
+            "--decision-from",
+            "--decision-to"
+          ]
+        }
+      },
+      "max_bytes": 10944
+    },
+    {
+      "run": [
+        "help",
+        "get",
+        "diagnostic"
+      ],
+      "expect": {
+        "/result/commands/0/description": "Get diagnostic test or device details. Sources: fda-510k, fda-device-recall, fda-pma, gtr, who-ivd.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.\n--fields a,b keeps only those columns of a named section's rows; a.b names a value inside one.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "--source",
+            "--bundle-revision",
+            "--find",
+            "id",
+            "section",
+            "--supplement",
+            "--section-limit",
+            "--section-offset"
+          ]
+        },
+        "/result/commands/0/arguments/6/choices": [
+          "gtr",
+          "who-ivd",
+          "fda-pma",
+          "fda-510k",
+          "fda-device-recall"
+        ],
+        "/result/commands/0/sections/*/word": [
+          "genes",
+          "conditions",
+          "methods",
+          "summary",
+          "regulatory",
+          "supplements"
+        ]
+      },
+      "max_bytes": 3617
+    },
+    {
+      "run": [
+        "help",
+        "sync",
+        "gtr"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        }
+      },
+      "max_bytes": 502
+    },
+    {
+      "run": [
+        "help",
+        "sync",
+        "fda-cdx"
+      ],
+      "expect": {
+        "/result/commands/0/examples": {
+          "count": 1
+        }
+      },
+      "max_bytes": 395
+    }
+  ],
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

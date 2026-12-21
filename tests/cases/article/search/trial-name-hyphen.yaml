@@ -1,0 +1,61 @@
+feature: article-search
+story: "Searching articles for a hyphenated trial name checks PubMed title/abstract and de-hyphenated forms when All Fields returns at most one hit, reports unmatched names with Europe PMC and simpler next steps, quotes hyphenated name-plus-number tokens on Europe PMC so Lucene does not split them, and leaves working names and user-quoted text unchanged."
+live_check: "Replays replies recorded live on 2026-12-18 with scripts/fill_replays.py --replace (ticket 1575)."
+verified: "Recorded live on 2026-12-18 from PubMed and Europe PMC. SERENA-4 has no PubMed title/abstract matches (only an author-affiliation match on PMID 15488657) while Europe PMC indexes 481 open full-text papers mentioning SERENA-4 and 49 with camizestrant. KEYNOTE-189 keeps its unchanged PubMed term and first result, and user-quoted \"SERENA-4\" stays exact."
+replay: article/search/trial-name-hyphen
+steps:
+  - run: [search, article, SERENA-4, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 0
+      /page/returned: 0
+      /sources/0/source: pubmed
+      /sources/0/term: '("SERENA-4"[Title/Abstract] OR "SERENA4"[Title/Abstract])'
+      /sources/0/notices/2/message: '"SERENA-4" was not matched in PubMed titles or abstracts (searched "SERENA-4"[Title/Abstract] and "SERENA4"[Title/Abstract]; 1 All Fields match was outside titles and abstracts). Try Europe PMC for full-text mentions, or quote "SERENA-4" for an exact PubMed All Fields search.'
+      /next/0/args: {includes_all_of: [search, article, SERENA-4, --source, europepmc]}
+  - run: [search, article, "SERENA-4 camizestrant", --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 0
+      /page/returned: 0
+      /sources/0/source: pubmed
+      /sources/0/term: '("SERENA-4"[Title/Abstract] OR "SERENA4"[Title/Abstract]) camizestrant'
+      /sources/0/notices/2/message: '"SERENA-4" was not matched in PubMed titles or abstracts (searched "SERENA-4"[Title/Abstract] and "SERENA4"[Title/Abstract]). Try Europe PMC for full-text mentions, or search without "SERENA-4".'
+      /next/0/args: {includes_all_of: [search, article, "SERENA-4 camizestrant", --source, europepmc]}
+      /next/1/args: {includes_all_of: [search, article, camizestrant]}
+  - run: [search, article, SERENA-4, --source, europepmc, --sort, date, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 481
+      /sources/0/source: europepmc
+      /sources/0/term: '("SERENA-4")'
+      /sources/0/count: 481
+      /sources/0/notices/0/message: 'Europe PMC splits unquoted hyphenated names, so BioMCP searched "SERENA-4" as ("SERENA-4").'
+      /result/items/0/key/pmid: "43185490"
+  - run: [search, article, "SERENA-4 camizestrant", --source, europepmc, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 49
+      /sources/0/source: europepmc
+      /sources/0/term: '("SERENA-4") camizestrant'
+      /sources/0/count: 49
+      /sources/0/notices/0/message: 'Europe PMC splits unquoted hyphenated names, so BioMCP searched "SERENA-4" as ("SERENA-4").'
+      /result/items/*/key/pmid: {equals: ["43188257", "42755923", "41836676"]}
+  - run: [search, article, KEYNOTE-189, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 68
+      /sources/0/source: pubmed
+      /sources/0/term: KEYNOTE-189
+      /sources/0/count: 68
+      /sources/0: {omits: [notices]}
+      /result/items/*/key/pmid: {equals: ["36809080", "32150489", "33894335"]}
+  - run: [search, article, '"SERENA-4"', --source, europepmc, --limit, "3"]
+    expect:
+      /status: complete
+      /page/total: 481
+      /sources/0/source: europepmc
+      /sources/0/term: '"SERENA-4"'
+      /sources/0/count: 481
+      /sources/0: {omits: [notices]}
+      /result/items/*/key/pmid: {equals: ["43185490", "41836676", "42755923"]}

@@ -1,0 +1,91 @@
+{
+  "feature": "drug-fda-dsc",
+  "story": "A communication FDA added after the shipped list, whose page cannot be read yet, is still returned from FDA's index with its title, date and address and marked page_read false, never left out; a shipped communication FDA's index no longer lists is kept.",
+  "live_check": "synthetic authored or response-edited replies; no live provider observation",
+  "replay": "drug/fda-dsc-unread",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "tofacitinib",
+        "--source",
+        "fda-dsc",
+        "--exact-term"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/total": 3,
+        "/result/items/0/id": "00000000-0000-4000-8000-000000000001",
+        "/result/items/0/date": "2026-11-19",
+        "/result/items/0/page_read": false,
+        "/result/items/0/url": "https://www.fda.gov/drugs/drug-safety-communications/synthetic-tofacitinib-communication",
+        "/result/items/1/id": "4ec3359d-b7fe-41ca-9724-9602b68d8ca6",
+        "/result/items/1/page_read": true,
+        "/result/items/1/matched_in": [
+          "text"
+        ],
+        "/result/items/2/id": "760e4ace-aa81-4112-8779-efb5725411df",
+        "/result/searched": 44,
+        "/sources/0/notices/*/message": {
+          "includes": "Unread communication: Synthetic communication naming tofacitinib, not yet read (https://www.fda.gov/drugs/drug-safety-communications/synthetic-tofacitinib-communication)"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "query": "tofacitinib",
+            "source": "fda-dsc",
+            "exact_term": true
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/result/total": 3,
+        "/result/items/0/id": "00000000-0000-4000-8000-000000000001",
+        "/result/items/0/date": "2026-11-19",
+        "/result/items/0/page_read": false,
+        "/result/items/0/url": "https://www.fda.gov/drugs/drug-safety-communications/synthetic-tofacitinib-communication",
+        "/result/items/1/id": "4ec3359d-b7fe-41ca-9724-9602b68d8ca6",
+        "/result/items/1/page_read": true,
+        "/result/items/1/matched_in": [
+          "text"
+        ],
+        "/result/items/2/id": "760e4ace-aa81-4112-8779-efb5725411df",
+        "/result/searched": 44,
+        "/sources/0/notices/*/message": {
+          "includes": "Unread communication: Synthetic communication naming tofacitinib, not yet read (https://www.fda.gov/drugs/drug-safety-communications/synthetic-tofacitinib-communication)"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "tofacitinib",
+        "--source",
+        "fda-dsc",
+        "--exact-term",
+        "--format",
+        "md"
+      ],
+      "expect": {
+        "": {
+          "includes_all_of": [
+            "Zero matches does not establish that FDA issued no communication about this drug.",
+            "Searched the full text of 44 of 45 communications.",
+            "https\\://www\\.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications"
+          ]
+        }
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed"
+  }
+}

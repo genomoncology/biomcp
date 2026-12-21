@@ -1,0 +1,20 @@
+feature: variant-identity
+story: The typed MCP candidate search names the same index as the command line, and following it finds the candidate.
+live_check: Recorded public MyVariant.info identity and exact-record search replies.
+replay: variant/candidate-search-build
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [get, variant, rs35054928]
+    mcp: [get, variant, rs35054928]
+    expect:
+      /query/build: GRCh38
+      /result/candidates/0/record/id: 'chr10:g.121580919del'
+  - follow: disambiguate
+    expect:
+      /query/query: '_id:"chr10\:g.121580919del"'
+      /query/source: myvariant
+      /query/build: GRCh38
+      /page/returned: 1
+      /result/items/0/record/id: 'chr10:g.121580919del'

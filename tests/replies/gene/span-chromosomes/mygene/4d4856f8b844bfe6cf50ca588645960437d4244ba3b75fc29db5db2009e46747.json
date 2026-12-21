@@ -1,0 +1,51 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "b1f03d3e5363837ca42f87b5a18f4051c61c7ed3707bb38d376819250c3e37d7"
+  },
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 1,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "query": "3020",
+            "HGNC": "4764",
+            "_id": "3020",
+            "_version": 2,
+            "entrezgene": "3020",
+            "genomic_pos": {
+              "chr": "1",
+              "end": 226073207,
+              "ensemblgene": "ENSG00000163041",
+              "start": 226061571,
+              "strand": 1
+            },
+            "genomic_pos_hg19": [
+              {
+                "chr": "1",
+                "end": 226259702,
+                "start": 226249552,
+                "strand": 1
+              },
+              {
+                "chr": "17",
+                "end": 73781974,
+                "start": 73772515,
+                "strand": -1
+              }
+            ],
+            "summary": "Histones are basic nuclear proteins that are responsible for the nucleosome structure of the chromosomal fiber in eukaryotes. Two molecules of each of the four core histones (H2A, H2B, H3, and H4) form an octamer, around which approximately 146 bp of DNA is wrapped in repeating units, called nucleosomes. The linker histone, H1, interacts with linker DNA between nucleosomes and functions in the compaction of chromatin into higher order structures. This gene contains introns and its mRNA is polyadenylated, unlike most histone genes. The protein encoded is a replication-independent member of the histone H3 family. [provided by RefSeq, Jul 2008]."
+          }
+        ]
+      }
+    }
+  ]
+}

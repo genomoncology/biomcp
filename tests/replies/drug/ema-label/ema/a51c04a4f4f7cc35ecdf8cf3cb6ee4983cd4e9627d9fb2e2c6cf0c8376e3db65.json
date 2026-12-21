@@ -1,0 +1,95 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/smop-initial/chmp-summary-opinion-darzalex_en.pdf",
+  "exchanges": [
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "a51c04a4f4f7cc35ecdf8cf3cb6ee4983cd4e9627d9fb2e2c6cf0c8376e3db65-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "a51c04a4f4f7cc35ecdf8cf3cb6ee4983cd4e9627d9fb2e2c6cf0c8376e3db65-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "a51c04a4f4f7cc35ecdf8cf3cb6ee4983cd4e9627d9fb2e2c6cf0c8376e3db65-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "a51c04a4f4f7cc35ecdf8cf3cb6ee4983cd4e9627d9fb2e2c6cf0c8376e3db65-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "a51c04a4f4f7cc35ecdf8cf3cb6ee4983cd4e9627d9fb2e2c6cf0c8376e3db65-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "a51c04a4f4f7cc35ecdf8cf3cb6ee4983cd4e9627d9fb2e2c6cf0c8376e3db65-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "a51c04a4f4f7cc35ecdf8cf3cb6ee4983cd4e9627d9fb2e2c6cf0c8376e3db65-0.bin"
+      }
+    },
+    {
+      "fetched": 1797676800,
+      "status": 200,
+      "content_type": "application/pdf",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "a51c04a4f4f7cc35ecdf8cf3cb6ee4983cd4e9627d9fb2e2c6cf0c8376e3db65-0.bin"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=set_id%3A%2273412138-6d8f-4ea6-bb72-a740190470ff%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797610244,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-18",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "Evkeeza evinacumab EVINACUMAB EVINACUMAB HISTIDINE HISTIDINE HYDROCHLORIDE MONOHYDRATE PROLINE POLYSORBATE 80 ARGININE HYDROCHLORIDE WATER Evkeeza evinacumab EVINACUMAB EVINACUMAB HISTIDINE HISTIDINE HYDROCHLORIDE MONOHYDRATE PROLINE POLYSORBATE 80 ARGININE HYDROCHLORIDE WATER"
+              ],
+              "recent_major_changes": [
+                "Indications and Usage ( 1 ) 9/2025 Dosage and Administration, Preparation Instructions of Intravenous Infusion ( 2.2 ) 9/2025"
+              ],
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE EVKEEZA is indicated as an adjunct to diet and exercise and other low-density lipoprotein-cholesterol (LDL-C) lowering therapies to reduce LDL-C in adults and pediatric patients, aged 1 year and older, with homozygous familial hypercholesterolemia (HoFH). EVKEEZA is an angiopoietin-like 3 (ANGPTL3) inhibitor indicated as an adjunct to diet and exercise and other low-density lipoprotein-cholesterol (LDL-C) lowering therapies to reduce LDL-C in adults and pediatric patients, aged 1 year and older, with homozygous familial hypercholesterolemia (HoFH). ( 1 )"
+              ],
+              "package_label_principal_display_panel": [
+                "PRINCIPAL DISPLAY PANEL - 345 mg/2.3 mL Vial Carton NDC 61755-013-01 Rx only Evkeeza \u00ae (evinacumab-dgnb) Injection 345 mg/2.3 mL (150 mg/mL) For Intravenous Infusion after Dilution Single-Dose Vial \u2013 Discard Unused Portion Must dilute before use. Do not use vial if seal is broken or missing. Do not use after expiration. Store in the original carton to protect from light. PRINCIPAL DISPLAY PANEL - 345 mg/2.3 mL Vial Carton",
+                "PRINCIPAL DISPLAY PANEL - 1200 mg/8 mL Vial Carton NDC 61755-010-01 Rx only Evkeeza \u00ae (evinacumab-dgnb) Injection 1200 mg/8 mL (150 mg/mL) For Intravenous Infusion after Dilution Single-Dose Vial \u2013 Discard Unused Portion Must dilute before use. Do not use vial if seal is broken or missing. Do not use after expiration. Store in the original carton to protect from light. PRINCIPAL DISPLAY PANEL - 1200 mg/8 mL Vial Carton"
+              ],
+              "set_id": "73412138-6d8f-4ea6-bb72-a740190470ff",
+              "id": "8639be1c-06d0-4be7-a9dc-9223bd065c3e",
+              "effective_time": "20261209",
+              "version": "6",
+              "openfda": {}
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

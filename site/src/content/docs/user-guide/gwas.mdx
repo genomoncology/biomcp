@@ -1,0 +1,35 @@
+---
+title: "GWAS entity"
+description: "The gwas entity in BioMCP 1.0: its commands, sections, sources and one example with rs7903146."
+goal: The reader finds the commands, sections and sources for the gwas entity and runs one example.
+reader: A BioMCP user or agent working with gwas records
+kind: reference
+verified: 2026-10-27
+sidebar:
+  label: gwas
+---
+import Example from '../../../components/Example.astro';
+import Fact from '../../../components/Fact.astro';
+import CommandTable from '../../../components/CommandTable.astro';
+
+GWAS Catalog studies and associations, searched by variant, gene, trait, study or PubMed ID. Rows report published associations. They give no personal risk and name no causal gene.
+
+## Commands
+
+<CommandTable entity="gwas" />
+
+## Sections of get gwas
+
+See [get gwas](/reference/commands/get-gwas/#sections) for supported sections, and [entities](/reference/entities/) for related commands.
+
+## Sources
+
+The [source reference](/reference/data-sources/) lists source terms and links to the commands each source supports.
+
+## Example
+
+<Example id="gwas-variant" />
+
+## Next
+
+[Diseases and phenotypes](/diseases-and-phenotypes/) walks through these commands with more examples. All <Fact k="counts.entities" /> entities are listed in the [entities reference](/reference/entities/).

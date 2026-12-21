@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3AMLL2%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1796779033,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 2,
+        "next": null
+      },
+      "delay_ms": 425,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"O14686","uniProtkbId":"KMT2D_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Histone-lysine N-methyltransferase 2D"},"shortNames":[{"value":"Lysine N-methyltransferase 2D"}],"ecNumbers":[{"evidences":[{"evidenceCode":"ECO:0000269","source":"PubMed","id":"25561738"}],"value":"2.1.1.364"}]},"alternativeNames":[{"fullName":{"value":"ALL1-related protein"}},{"fullName":{"value":"Myeloid/lymphoid or mixed-lineage leukemia protein 2"}}]},"genes":[{"geneName":{"value":"KMT2D"},"synonyms":[{"value":"ALR"},{"value":"MLL2"},{"value":"MLL4"}]}],"sequence":{"length":5537},"extraAttributes":{"uniParcId":"UPI0000EE84D6"}},
+{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"Q9UMN6","uniProtkbId":"KMT2B_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Histone-lysine N-methyltransferase 2B"},"shortNames":[{"value":"Lysine N-methyltransferase 2B"}],"ecNumbers":[{"evidences":[{"evidenceCode":"ECO:0000269","source":"PubMed","id":"25561738"}],"value":"2.1.1.364"}]},"alternativeNames":[{"fullName":{"value":"Myeloid/lymphoid or mixed-lineage leukemia protein 4"}},{"fullName":{"value":"Trithorax homolog 2"}},{"fullName":{"value":"WW domain-binding protein 7"},"shortNames":[{"value":"WBP-7"}]}]},"genes":[{"geneName":{"value":"KMT2B"},"synonyms":[{"value":"HRX2"},{"value":"KIAA0304"},{"value":"MLL2"},{"value":"MLL4"},{"value":"TRX2"},{"value":"WBP7"}]}],"sequence":{"length":2715},"extraAttributes":{"uniParcId":"UPI00001376B5"}}]}
+      }
+    }
+  ]
+}

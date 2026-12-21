@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "DiagnosticGetSource": {
+      "description": "One explicit exact diagnostic record source.",
+      "enum": [
+        "gtr",
+        "who-ivd",
+        "fda-pma",
+        "fda-510k",
+        "fda-device-recall"
+      ],
+      "type": "string"
+    },
+    "DiagnosticSection": {
+      "description": "Source-supported diagnostic sections; no all section.",
+      "enum": [
+        "genes",
+        "conditions",
+        "methods",
+        "summary",
+        "regulatory",
+        "supplements"
+      ],
+      "type": "string",
+      "x-enum-descriptions": [
+        "GTR native gene rows; five per page.",
+        "GTR native condition rows; five per page.",
+        "GTR native method entries; five per page.",
+        "FDA SSED PDF text: 25 MiB, 100 pages and 6144 escaped bytes per fragment; scans without text are explicit.",
+        "Selected PMA submission statement; one fragment per page.",
+        "PMA base application supplement headers; five per page."
+      ]
+    },
+    "PmaSupplement": {
+      "description": "Explicit native PMA supplement selector; no invented base alias.",
+      "pattern": "^S(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2})$",
+      "type": "string"
+    },
+    "Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.diagnostic-get/2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Get one source record or supported section. A listing is not authorization; a companion row is not a treatment recommendation.",
+  "properties": {
+    "bundle_revision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Immutable stored bundle revision retained by a continuation."
+    },
+    "find": {
+      "$ref": "#/$defs/Text",
+      "description": "PMA summary: case-insensitive literal text to find; section offset then counts passages."
+    },
+    "id": {
+      "$ref": "#/$defs/Text",
+      "description": "Native identity. Omit the GTR version to look up the current version.",
+      "x-positional": 0
+    },
+    "section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DiagnosticSection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "GTR: genes, conditions, methods. PMA: regulatory,; help get diagnostic",
+      "x-positional": 1,
+      "x-section-rule": "GTR: genes, conditions, methods. PMA: regulatory, supplements, summary.\nWHO, 510(k) and device recalls have no sections; omit for the card."
+    },
+    "section_limit": {
+      "description": "Maximum native rows; omitted means five rows, or one regulatory fragment.",
+      "format": "uint32",
+      "maximum": 200,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "section_offset": {
+      "default": 0,
+      "description": "Zero-based native row or fragment offset.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "source": {
+      "$ref": "#/$defs/DiagnosticGetSource",
+      "description": "Explicit source: GTR accession with optional version, WHO; help get diagnostic\nExplicit source: GTR accession with optional version, WHO Product ID, PMA P number,\n510(k) K or De Novo DEN number or device recall Z-NNNN-YYYY or Z-NNNN-YY."
+    },
+    "supplement": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PmaSupplement"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Exact native PMA supplement; absent selects the base row."
+    }
+  },
+  "required": [
+    "id",
+    "source"
+  ],
+  "title": "DiagnosticGet",
+  "type": "object"
+}

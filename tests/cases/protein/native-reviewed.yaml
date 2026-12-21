@@ -1,0 +1,23 @@
+{
+  "feature": "protein-search",
+  "live_check": "public",
+  "story": "A caller explicitly keeps reviewed human scope while searching the existing exact gene.",
+  "verified": "UniProt CC BY 4.0. Original body SHA256 6973935686786bc3c36a1eb6124efdbb0b655b03724459c06fc124185baffbfb. Pagination comes from the original X-Total-Results header. Captured 2026-11-06.",
+  "replay": "protein/native-reviewed",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "protein",
+        "--gene",
+        "EGFR",
+        "--reviewed"
+      ],
+      "expect": {
+        "/result/items/0/protein/accession": "P00533",
+        "/page/total": 1,
+        "/query/reviewed": true
+      }
+    }
+  ]
+}

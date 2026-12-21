@@ -1,0 +1,1 @@
+Unchanged Monarch v3 association reply recorded live without a key on 2026-11-30. The request for diseases linked to HP:0002197 specifies `direct=true`. The row carries an HPO annotation sourced from Orphanet. See [HPO terms](https://human-phenotype-ontology.github.io/license.html) and [Orphadata terms](https://sciences.orphadata.com/faq/).

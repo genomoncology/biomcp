@@ -1,0 +1,18 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/meta/disclaimer
+/meta/last_updated
+/meta/license
+/meta/terms
+/results/*/address_1
+/results/*/address_2
+/results/*/center_classification_date
+/results/*/city
+/results/*/country
+/results/*/event_id
+/results/*/initial_firm_notification
+/results/*/openfda
+/results/*/postal_code
+/results/*/product_quantity
+/results/*/product_type
+/results/*/state
+/results/*/termination_date

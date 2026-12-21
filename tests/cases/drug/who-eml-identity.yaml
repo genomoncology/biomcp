@@ -1,0 +1,30 @@
+feature: drug-who-eml
+story: The eEML cannot answer a listing request with a recommendation filed under a different identifier.
+live_check: Response-edited WHO recording.
+replay: drug/who-eml-identity
+config: {mcp_tool_mode: typed}
+steps:
+  - run: [get, drug, dabigatran, essential-medicines]
+    exit: 4
+    expect: &refused
+      /status: failed
+      /sources/0/source: who-eml
+      /sources/0/reason: bad-reply
+      "": {omits: [result]}
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: dabigatran, section: essential-medicines}
+    is_error: true
+    expect: *refused
+  - run: [get, drug, '480', essential-medicines, --source, who-eml]
+    exit: 4
+    expect: *refused
+  - mcp_call:
+      name: drug
+      arguments:
+        action: get
+        get: {id: '480', section: essential-medicines, source: who-eml}
+    is_error: true
+    expect: *refused

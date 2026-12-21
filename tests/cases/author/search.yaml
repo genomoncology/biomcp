@@ -1,0 +1,26 @@
+{
+  "live_check": "synthetic control",
+  "feature": "author-search",
+  "story": "An author search keeps provider records separate and offers exact disambiguation",
+  "replay": "author/synthetic",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "author",
+        "Louis Williams"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/schema": "biomcp.author-page/7",
+        "/result/items/*/id": [
+          "semantic-scholar:901",
+          "semantic-scholar:902"
+        ],
+        "/next/0/kind": "disambiguate"
+      },
+      "max_bytes": 1191,
+      "full_output_bytes": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "feature": "diagnostic-pma",
+  "live_check": "Local scope refusal and a synthetic mixed search page.",
+  "story": "The typed MCP diagnostic tool gives the same FDA PMA scope reply as the CLI for an HDE get and pages past HDE rows in a native search.",
+  "replay": "diagnostic/pma-scope",
+  "steps": [
+    {
+      "mcp_call": {
+        "name": "diagnostic",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "H140006",
+            "source": "fda-pma"
+          }
+        }
+      },
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "fda-pma",
+        "/sources/0/state": "skipped",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/0/message": "FDA premarket approval covers P-number applications and their supplements. BioMCP has no route for FDA humanitarian device exemptions.",
+        "": {"omits": ["next", "result"]}
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "diagnostic",
+        "arguments": {
+          "action": "search",
+          "search": {
+            "source": "fda-pma",
+            "manufacturer": "Example",
+            "limit": 2
+          }
+        }
+      },
+      "expect": {
+        "/status": "partial",
+        "/page/returned": 1,
+        "/page/total": 3,
+        "/result/items/*/header/pma_number": ["P000001"],
+        "/incomplete/0/reason": "out-of-scope",
+        "/next/1/kind": "page"
+      }
+    }
+  ],
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

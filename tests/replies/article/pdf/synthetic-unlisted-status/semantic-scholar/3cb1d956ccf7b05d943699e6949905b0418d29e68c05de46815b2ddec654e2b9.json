@@ -1,0 +1,24 @@
+{
+  "method": "GET",
+  "source": "semantic-scholar",
+  "url": "https://api.semanticscholar.org/graph/v1/paper/PMID%3A19282848?fields=openAccessPdf",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "body": {
+        "kind": "json",
+        "value": {
+          "paperId": "0000000000000000000000000000000000000001",
+          "openAccessPdf": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2705918/",
+            "status": "DIAMOND",
+            "license": "SYNTHETIC-NEW-LICENSE"
+          }
+        }
+      },
+      "delay_ms": 0,
+      "retry_after_ms": null
+    }
+  ]
+}

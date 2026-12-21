@@ -1,0 +1,35 @@
+{
+  "method": "GET",
+  "source": "interpro",
+  "url": "https://www.ebi.ac.uk/interpro/api/entry/interpro/protein/uniprot/P02340/?page_size=25",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "count": 1,
+          "next": null,
+          "results": [
+            {
+              "metadata": {
+                "accession": "IPR000001",
+                "source_database": "interpro"
+              },
+              "proteins": [
+                {
+                  "accession": "p02340",
+                  "organism": "10090",
+                  "source_database": "reviewed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

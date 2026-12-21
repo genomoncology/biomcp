@@ -1,112 +1,118 @@
 [advisories]
-ignore = [
-  { id = "RUSTSEC-2024-0384", reason = "instant 0.1.13 is still pulled in transitively through reqwest-retry's parking_lot/wasm-timer stack; this ticket does not replace that retry chain." },
-  { id = "RUSTSEC-2026-0186", reason = "The Windows release-comparison fixture retains cacache 13.1.0 and its memmap2 0.5.10 dependency to inspect the legacy store. The runtime cache uses SQLite. The fixture does not call advise_range or flush_range." },
-  { id = "RUSTSEC-2026-0192", reason = "ttf-parser 0.25.1 is an unmaintained transitive dependency of fontdue in kuva's PNG renderer. The advisory offers no safe upgrade; BioMCP keeps this visible until kuva replaces its font parser." },
-  { id = "RUSTSEC-2026-0367", reason = "zip 8.6.0 rides in only through calamine 0.36.1 (the workbook reader behind the supplement text search); calamine pins zip ^8.6 and no calamine release builds on zip 9. The advisory affects extraction preserving SUID/SGID/sticky permission bits from archive entries; neither calamine nor BioMCP extracts zip 8 archives to the filesystem - members are read into memory - and BioMCP's own archive handling stays on the fixed zip 9.0.4." },
-  { id = "RUSTSEC-2026-0368", reason = "zip 8.6.0 rides in only through calamine 0.36.1 (the workbook reader behind the supplement text search); calamine pins zip ^8.6 and no calamine release builds on zip 9. The advisory affects ZipArchive::extract() creating symlinks that escape the destination; neither calamine nor BioMCP extracts zip 8 archives to the filesystem - members are read into memory - and BioMCP's own archive handling stays on the fixed zip 9.0.4." },
-  { id = "RUSTSEC-2026-0369", reason = "zip 8.6.0 rides in only through calamine 0.36.1 (the workbook reader behind the supplement text search); calamine pins zip ^8.6 and no calamine release builds on zip 9. The advisory affects ZipStreamReader::extract() applying Unix permissions through extracted symlinks; neither calamine nor BioMCP extracts zip 8 archives to the filesystem - members are read into memory - and BioMCP's own archive handling stays on the fixed zip 9.0.4." },
-]
-unmaintained = "all"
-unsound = "all"
-unused-ignored-advisory = "deny"
+version = 2
 
 [licenses]
-version = 2
-allow = [
-  "Apache-2.0",
-  "MIT",
-  "BSD-2-Clause",
-  "BSD-3-Clause",
-  "ISC",
-  "MPL-2.0",
-  "Zlib",
-]
+allow = ["MIT", "Apache-2.0"]
 
-[[licenses.exceptions]]
-name = "constant_time_eq"
-allow = ["CC0-1.0"]
-
-[[licenses.exceptions]]
-name = "webpki-roots"
-allow = ["CDLA-Permissive-2.0"]
-
-[[licenses.exceptions]]
-name = "xxhash-rust"
-allow = ["BSL-1.0"]
-
-[[licenses.exceptions]]
-name = "icu_collections"
-allow = ["Unicode-3.0"]
-
-[[licenses.exceptions]]
-name = "icu_locale_core"
-allow = ["Unicode-3.0"]
-
-[[licenses.exceptions]]
-name = "icu_normalizer"
-allow = ["Unicode-3.0"]
-
-[[licenses.exceptions]]
-name = "icu_normalizer_data"
-allow = ["Unicode-3.0"]
-
-[[licenses.exceptions]]
-name = "icu_properties"
-allow = ["Unicode-3.0"]
-
-[[licenses.exceptions]]
-name = "icu_properties_data"
-allow = ["Unicode-3.0"]
-
-[[licenses.exceptions]]
-name = "icu_provider"
-allow = ["Unicode-3.0"]
-
-[[licenses.exceptions]]
-name = "litemap"
-allow = ["Unicode-3.0"]
-
-[[licenses.exceptions]]
-name = "potential_utf"
-allow = ["Unicode-3.0"]
-
-[[licenses.exceptions]]
-name = "tinystr"
-allow = ["Unicode-3.0"]
-
+# Serde derives use Unicode identifier tables under this additional license.
 [[licenses.exceptions]]
 name = "unicode-ident"
-allow = ["Unicode-3.0"]
+version = "=1.0.27"
+allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
+
+# Approved TLS dependencies retain their upstream permissive licenses.
+[[licenses.exceptions]]
+name = "ring"
+version = "=0.17.14"
+allow = ["Apache-2.0", "ISC"]
 
 [[licenses.exceptions]]
-name = "writeable"
-allow = ["Unicode-3.0"]
+name = "rustls-webpki"
+version = "=0.103.16"
+allow = ["ISC"]
 
 [[licenses.exceptions]]
-name = "yoke"
-allow = ["Unicode-3.0"]
+name = "untrusted"
+version = "=0.9.0"
+allow = ["ISC"]
 
 [[licenses.exceptions]]
-name = "yoke-derive"
-allow = ["Unicode-3.0"]
+name = "subtle"
+version = "=2.6.1"
+allow = ["BSD-3-Clause"]
 
 [[licenses.exceptions]]
-name = "zerofrom"
-allow = ["Unicode-3.0"]
+name = "webpki-root-certs"
+version = "=1.0.11"
+allow = ["CDLA-Permissive-2.0"]
+
+# The approved build-time YAML parser reads encoded input through encoding_rs.
+# Its WHATWG tables retain the upstream BSD notice alongside MIT/Apache code.
+[[licenses.exceptions]]
+name = "encoding_rs"
+version = "=0.8.42"
+allow = ["MIT", "Apache-2.0", "BSD-3-Clause"]
+
+# The approved ZIP deflate reader selects the pure Rust zlib backend.
+[[licenses.exceptions]]
+name = "zlib-rs"
+version = "=0.6.8"
+allow = ["Zlib"]
+
+# serde_json's preserve_order feature hashes its ordered maps with foldhash (0972).
+[[licenses.exceptions]]
+name = "foldhash"
+version = "=0.2.0"
+allow = ["Zlib"]
+
+# Approved bounded tensor decompression retains the upstream BSD terms.
+[[licenses.exceptions]]
+name = "zstd"
+version = "=0.14.3"
+allow = ["BSD-3-Clause"]
 
 [[licenses.exceptions]]
-name = "zerofrom-derive"
-allow = ["Unicode-3.0"]
+name = "zstd-safe"
+version = "=8.2.0"
+allow = ["BSD-3-Clause"]
 
 [[licenses.exceptions]]
-name = "zerotrie"
-allow = ["Unicode-3.0"]
+name = "zstd-sys"
+version = "=2.1.2+zstd.1.5.7"
+allow = ["BSD-3-Clause"]
+
+# Native bounded FDA PDF reader dependencies retain their permissive upstream licenses.
+# https://crates.io/crates/alloc-no-stdlib/2.0.4 and alloc-stdlib/0.2.4
+[[licenses.exceptions]]
+name = "alloc-no-stdlib"
+version = "=2.0.4"
+allow = ["BSD-3-Clause"]
 
 [[licenses.exceptions]]
-name = "zerovec"
-allow = ["Unicode-3.0"]
+name = "alloc-stdlib"
+version = "=0.2.4"
+allow = ["BSD-3-Clause"]
+
+# https://crates.io/crates/unicode-normalization/0.1.26 and unicode-properties/0.1.5
+[[licenses.exceptions]]
+name = "unicode-normalization"
+version = "=0.1.26"
+allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
 
 [[licenses.exceptions]]
-name = "zerovec-derive"
-allow = ["Unicode-3.0"]
+name = "unicode-properties"
+version = "=0.1.5"
+allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
+
+# Test-only GFM reference renderer that proves source text renders inert (0925).
+[[licenses.exceptions]]
+name = "comrak"
+version = "=0.57.0"
+allow = ["BSD-2-Clause"]
+
+[[licenses.exceptions]]
+name = "finl_unicode"
+version = "=1.5.1"
+allow = ["MIT", "Apache-2.0", "Unicode-DFS-2016"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+required-git-spec = "rev"
+# The dependency ratchet also checks these revisions; cargo-deny compares repository paths.
+allow-git = ["https://github.com/genomoncology/biodata?rev=537a0cf4086045ff7fbd2a81a5c72e356e56d6ff"]

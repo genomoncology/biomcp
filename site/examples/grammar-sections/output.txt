@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "symbol": "BRAF",
+  "sections": {
+    "constraint": {
+      "source": "gnomad",
+      "state": "data",
+      "total": null
+    },
+    "pathways": {
+      "source": "reactome",
+      "state": "data",
+      "total": 16
+    }
+  }
+}

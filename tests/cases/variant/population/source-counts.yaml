@@ -1,0 +1,30 @@
+{
+  "feature": "variant-population",
+  "live_check": "synthetic response-only projection of reviewed public source facts",
+  "story": "Source counts retain a missing genome and every separately qualified ancestry row",
+  "replay": "variant-population/main",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "CA123643",
+        "population"
+      ],
+      "expect": {
+        "/query/dataset": "gnomad_r4/4.1.0",
+        "/result/candidates/0/sections/population/state": "data",
+        "/result/candidates/0/sections/population/data/exome/ac": 2,
+        "/result/candidates/0/sections/population/data/exome/an": 1460618,
+        "/problems/0/field": "dataset_version",
+        "/status": "complete",
+        "/result/candidates/0/sections/population/data": {
+          "omits": [
+            "genome"
+          ]
+        }
+      },
+      "max_bytes": 1227
+    }
+  ]
+}

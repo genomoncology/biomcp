@@ -1,0 +1,76 @@
+---
+title: ClinVar (clinvar)
+description: "How BioMCP 1.0.0 uses ClinVar: what it reads, an example, the key,
+  the use group, terms and limits."
+goal: Find what BioMCP reads from ClinVar, which commands reach it, its key, its
+  terms and its limits.
+reader: A BioMCP user checking one data source
+sidebar:
+  label: clinvar
+kind: reference
+verified: 2026-12-09
+---
+
+import Example from '../../../components/Example.astro';
+
+BioMCP reads ClinVar assertions for a variant. Replies and `--disable-sources` use the name `clinvar`.
+
+| Field | Value |
+| --- | --- |
+| Source name | `clinvar` |
+| Use group | `open` |
+| Terms | NCBI policy; submission rights remain source-specific |
+| Terms page | [https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/](https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/) |
+| Key | Optional; raises the rate limit. Set it with `biomcp key set ncbi` or the environment variable `NCBI_API_KEY`. See [`help key ncbi`](/reference/commands/help-key-ncbi/). |
+
+## Example
+
+<Example id="src-clinvar" />
+
+## Commands
+
+Pick this source with `--source clinvar` on these commands:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp variant assertions`](/reference/commands/variant-assertions/) | Lists the assertions one source makes about a variant, a page at a time. |
+| [`biomcp search variant`](/reference/commands/search-variant/) | Finds variants by gene, protein change, region or another single selector. |
+
+These commands can read ClinVar through their own options or sections. They do not take `--source clinvar`:
+
+| Command | Description |
+| --- | --- |
+| [`biomcp get gene`](/reference/commands/get-gene/) | Reads one to twenty human genes, in the order you give, and optionally sections such as constraint or expression. |
+| [`biomcp get variant`](/reference/commands/get-variant/) | Reads a variant by rsID, ClinVar ID, CAid or HGVS, and optionally sections such as ClinVar or population. |
+
+## Limits
+
+Each assertion keeps its submitter's classification. Conflicting classifications stay as ClinVar reports them.
+
+## Cautions
+
+### Record kinds
+
+ClinVar pages list the variant record (VCV), then its per-condition records (RCV), then each submitter's record (SCV); `--kind scv` on `variant assertions`, or `--clinvar-kind scv` on the ClinVar section, keeps one kind and counts only it. Select a [native](/concepts/glossary/#native) assertion ID and version to inspect its source details. Source-local absence does not establish allele absence. Selected historical records include an exact version link and compact native assessments. A conflict flag preserves disagreements between source outcome labels and identifiers; the original nested evidence remains behind the source link.
+
+### Gene counts
+
+`get gene BRCA1 clinvar` counts ClinVar variation records (VCV) that list the gene's NCBI Gene ID, each record once whatever its assemblies. Records that also list other genes count too: most BRCA1 records that list a second gene name a small variant that ClinVar also places in an overlapping regulatory element, not a large deletion.
+
+Classification buckets follow the terms in each record's aggregate germline label, which ClinVar joins with `/` and `;`: "Pathogenic; risk factor" counts as pathogenic, "Conflicting classifications of pathogenicity; risk factor" as conflicting, and a label with no classification term, such as "risk factor", "Pathogenic, low penetrance" or a bare "VUS-high", as other. The buckets do not overlap except for the rare label that lists terms from two of them; somatic clinical impact and oncogenicity are not counted.
+
+`pathogenic_or_likely_grch38` keeps the pathogenic or likely pathogenic records that have a GRCh38 position, which is what a GRCh38 row count of ClinVar's `variant_summary.txt.gz` gives; the rest are mostly exon-level deletions and duplications placed only on GRCh37.
+
+The counts come from E-utilities searches with `retmax=0`. ClinVar's review status search also matches somatic review statuses, so the pathogenic or likely pathogenic review buckets come from Variation ID lists, and the few records listed under more than one status are summarized to read their germline review status. `build` and `build_updated` name the ClinVar release that answered. Counts can differ by a few from a summary file of another release.
+
+### Variant names
+
+`get variant` reads a gene with a variant name in another form, such as `CFTR F508del`, `TP53 R213X`, `BRCA1 185delAG`, `MTHFR 677C>T` or `DPYD*2A`, only through the names ClinVar files for its records: first its variant-name index, then the other names submitters gave each single-allele record. BioMCP translates no name itself. When one allele carries the name, that record is the answer and a notice names it. When ClinVar's text matches one record that does not list the name, as for `MTHFR C677T`, or several records share it, as for `BRCA1 E23fs`, the reply is partial and offers them as candidates. A name ClinVar does not carry is absent, and star alleles that name a haplotype rather than one variant, such as `TPMT*3A`, usually are.
+
+## Turn it off
+
+Leave this source out of one command with `--disable-sources clinvar`, or add `"clinvar"` to `disable_sources` in `config.json`. The group `open` also excludes sources and fields in that [category](/concepts/glossary/#category). See [keys and configuration](/getting-started/api-keys/).
+
+## Next
+
+The task guide for ClinVar is [Look up a variant](/how-to/annotate-variants/). [Data sources](/sources/) lists every source.

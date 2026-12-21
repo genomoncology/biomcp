@@ -1,0 +1,161 @@
+{
+  "live_check": "local-only command help, validation or stored-state behavior; no recorded source replies",
+  "feature": "pathway-help",
+  "steps": [
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "--fresh",
+            "--gene",
+            "--limit",
+            "--offset",
+            "--pool",
+            "query",
+            "--source",
+            "--top-level"
+          ]
+        },
+        "/result/commands/0/arguments/6/choices": {
+          "includes_all_of": [
+            "reactome",
+            "wikipathways"
+          ]
+        },
+        "/result/commands/0/command": [
+          "search",
+          "pathway"
+        ],
+        "/result/commands/0/description": "Search human biological pathways. Sources: reactome, wikipathways.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.\nFields: id, name, revision, species, version. Choose some with --fields a,b or a dotted path a.b (typed: fields list); always kept: id, species.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "max_bytes": 2712,
+      "run": [
+        "help",
+        "search",
+        "pathway"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "--fresh",
+            "id",
+            "--pool",
+            "section",
+            "--section-limit",
+            "--section-offset"
+          ]
+        },
+        "/result/commands/0/command": [
+          "get",
+          "pathway"
+        ],
+        "/result/commands/0/description": "Get human pathway details. Sources: reactome, wikipathways.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset; --section-limit and --section-offset are the same options.\n--fields a,b keeps only those columns of a named section's rows; a.b names a value inside one.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/result/commands/0/sections/*/word": {
+          "includes_all_of": [
+            "summary",
+            "genes",
+            "events",
+            "all"
+          ]
+        },
+        "/status": "complete"
+      },
+      "max_bytes": 2915,
+      "run": [
+        "help",
+        "get",
+        "pathway"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "details",
+            "id",
+            "--limit",
+            "--offset",
+            "--pool"
+          ]
+        },
+        "/result/commands/0/command": [
+          "pathway",
+          "genes"
+        ],
+        "/result/commands/0/description": "List genes in a biological pathway. Sources: reactome, wikipathways.\nListed choices accept any letter case; replies use their listed spelling.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.\nFields: gene, name, node_id, participants, physical_context_count, reference, schema_class, source_url. Choose some with --fields a,b or a dotted path a.b (typed: fields list); always kept: physical_context_count, reference.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "max_bytes": 2042,
+      "run": [
+        "help",
+        "pathway",
+        "genes"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/arguments/*/name": {
+          "includes_all_of": [
+            "id",
+            "--limit",
+            "--offset",
+            "--pool"
+          ]
+        },
+        "/result/commands/0/command": [
+          "pathway",
+          "events"
+        ],
+        "/result/commands/0/description": "List events within a biological pathway. Sources: reactome.\nOptions apply to every listed source unless noted.\nPaging: --limit and --offset.\nFields: db_id, id, kind, name, schema_class, source_url, version. Choose some with --fields a,b or a dotted path a.b (typed: fields list); always kept: db_id, kind.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete"
+      },
+      "max_bytes": 1345,
+      "run": [
+        "help",
+        "pathway",
+        "events"
+      ]
+    },
+    {
+      "expect": {
+        "/result/commands/0/command": [
+          "sync",
+          "wikipathways"
+        ],
+        "/result/commands/0/description": "Atomically replace WikiPathways search/get metadata catalogs. Reads fetch missing catalogs only. Membership names source and release without implying therapy, response or actionability. No enrichment.",
+        "/result/commands/0/examples": {
+          "count": 1
+        },
+        "/status": "complete",
+        "/result/commands/0": {
+          "omits": [
+            "arguments"
+          ]
+        }
+      },
+      "max_bytes": 463,
+      "run": [
+        "help",
+        "sync",
+        "wikipathways"
+      ]
+    }
+  ],
+  "story": "Every pathway command documents its sources, selectors, sections, paging and two parsed case examples.",
+  "verified": "scripts/refresh_help_cases.py reports complete offline CLI stdout sizes for review."
+}

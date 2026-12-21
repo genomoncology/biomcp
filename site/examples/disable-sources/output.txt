@@ -1,0 +1,20 @@
+[
+  {
+    "source": "hgnc",
+    "use": "open",
+    "state": "ok",
+    "reason": null
+  },
+  {
+    "source": "mygene",
+    "use": "open",
+    "state": "ok",
+    "reason": null
+  },
+  {
+    "source": "oncokb",
+    "use": "licensed",
+    "state": "skipped",
+    "reason": "disabled"
+  }
+]

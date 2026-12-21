@@ -1,0 +1,17 @@
+{
+  "method": "GET",
+  "source": "clingen",
+  "url": "https://actionability.clinicalgenome.org/ac/Adult/api/summ?format=tsv",
+  "exchanges": [
+    {
+      "status": 501,
+      "content_type": "text/plain",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": ""
+      }
+    }
+  ]
+}

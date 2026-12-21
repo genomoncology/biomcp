@@ -1,0 +1,26 @@
+{
+  "verified": "tests/replies/trial/get/README.md identifies unchanged public registry GET replies. Local TLS delivered those bodies to the recorder; ordinary public trial section commands check them nightly.",
+  "live_check": "public",
+  "feature": "trial-publications",
+  "story": "VISION retains registry publication identity and type without classifying its references",
+  "replay": "trial/get/NCT03511664",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "trial",
+        "NCT03511664",
+        "references"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/sections/references/data/items/5/pmid": "34161051",
+        "/result/items/0/sections/references/data/items/5/kind": "RESULT",
+        "/next/1/args": {
+          "includes": "34161051"
+        }
+      },
+      "max_bytes": 7808
+    }
+  ]
+}

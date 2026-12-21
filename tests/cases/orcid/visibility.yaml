@@ -1,0 +1,42 @@
+{
+  "feature": "author-orcid",
+  "story": "visibility",
+  "live_check": "synthetic control",
+  "replay": "orcid/visibility",
+  "steps": [
+    {
+      "run": ["get", "author", "orcid:0000-0000-0000-0925"],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/0/message": "ORCID cards show the public name only. Author papers lists public works. BioMCP has no route for ORCID employment or funding records. Each ORCID reply is limited to 8 MiB."
+      }
+    },
+    {
+      "run": [
+        "author",
+        "papers",
+        "orcid:0000-0000-0000-0925"
+      ],
+      "exit": 0,
+      "is_error": false,
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/0/message": "ORCID returns public works. Reply cap 8 MiB.",
+        "/result/collection_scope": "whole-public-works-reply",
+        "/result/observed_groups": 1,
+        "/result/groups/0/assertions/1/put_code": 2,
+        "/result/groups/0/assertions/0/external_ids/1/relationship": "part-of",
+        "/next/0/args": [
+          "get",
+          "article",
+          "123"
+        ],
+        "/result/groups/0/assertions": {
+          "count": 2
+        }
+      },
+      "full_output_bytes": true,
+      "max_bytes": 1568
+    }
+  ]
+}

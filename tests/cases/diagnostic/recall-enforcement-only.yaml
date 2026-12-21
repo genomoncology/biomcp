@@ -1,0 +1,83 @@
+{
+  "feature": "diagnostic-device-recall",
+  "live_check": "public",
+  "story": "Following the first exact get offered by a Class I device recall search returns the enforcement record when the recall dataset has no match; a number neither dataset holds stays absent.",
+  "verified": "Public openFDA replies recorded without a key via biomcp --record on 2026-11-30. The fixture README describes the projection.",
+  "replay": "diagnostic/recall-enforcement-only",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "diagnostic",
+        "--source",
+        "fda-device-recall",
+        "--classification",
+        "Class I",
+        "--limit",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/recall_number": "Z-0409-2027",
+        "/next/0/args": [
+          "get",
+          "diagnostic",
+          "Z-0409-2027",
+          "--source",
+          "fda-device-recall"
+        ],
+        "/sources/0/notices/*/message": {
+          "includes": "1 of 3 returned rows have no exact openFDA device recall record and show only the recall number, classification and reason."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "Z-0409-2027",
+        "--source",
+        "fda-device-recall"
+      ],
+      "mcp": [
+        "get",
+        "diagnostic",
+        "Z-0409-2027",
+        "--source",
+        "fda-device-recall"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/recall_number": "Z-0409-2027",
+        "/result/classification": "Class I",
+        "/result/voluntary_mandated": "Voluntary: Firm initiated",
+        "/result/classified": "2026-11-12",
+        "/result/reported": "2026-11-18",
+        "/result/header": {
+          "omits": [
+            "product_code",
+            "event_number"
+          ]
+        },
+        "/sources/0/state": "ok",
+        "/sources/0/notices/*/message": {
+          "includes": "No exact openFDA device recall record was found. This card shows the exact openFDA device enforcement record."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "diagnostic",
+        "Z-9999-2099",
+        "--source",
+        "fda-device-recall"
+      ],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/state": "ok"
+      }
+    }
+  ]
+}

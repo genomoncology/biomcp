@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/YBSJFWOBGCMAKL-UHFFFAOYSA-N?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1796745045,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 79,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"YBSJFWOBGCMAKL-UHFFFAOYSA-N","_version":1,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL48361","molecule_hierarchy":{"active_chembl_id":"CHEMBL48361","molecule_chembl_id":"CHEMBL48361","parent_chembl_id":"CHEMBL48361"},"molecule_synonyms":[{"molecule_synonym":"BIBR-953","syn_type":"RESEARCH_CODE","synonyms":"BIBR-953"},{"molecule_synonym":"BIBR 953 ZW","syn_type":"RESEARCH_CODE","synonyms":"BIBR 953 ZW"},{"molecule_synonym":"BIBR-953-ZW","syn_type":"RESEARCH_CODE","synonyms":"BIBR-953-ZW"},{"molecule_synonym":"Dabigatran","syn_type":"INN","synonyms":"DABIGATRAN"},{"molecule_synonym":"Dabigatran","syn_type":"MERCK_INDEX","synonyms":"DABIGATRAN"},{"molecule_synonym":"Dabigatran","syn_type":"OTHER","synonyms":"DABIGATRAN"},{"molecule_synonym":"Dabigatran","syn_type":"USAN","synonyms":"DABIGATRAN"},{"molecule_synonym":"Pradaxa (dabigatran)","syn_type":"OTHER","synonyms":"PRADAXA (DABIGATRAN)"}],"molecule_type":"Small molecule","pref_name":"DABIGATRAN"},"drugbank":{"_license":"https://bit.ly/3Hikpvm","id":"DB14726","name":"Dabigatran","synonyms":["Dabigatran"]},"gtopdb":{"_license":"https://www.guidetopharmacology.org/download.jsp","chembl_id":"CHEMBL48361","ligand_id":"6380","name":"dabigatran","type":"synthetic organic","xrefs":{"pubchem_cid":"216210","pubchem_sid":"178102998"}},"unii":{"_license":"http://bit.ly/2Pg8Oo9","display_name":"DABIGATRAN","ingredient_type":"INGREDIENT SUBSTANCE","ncit":"C73224","rxcui":"1546356","unii":"I0VM4M70GC"}}
+      }
+    }
+  ]
+}

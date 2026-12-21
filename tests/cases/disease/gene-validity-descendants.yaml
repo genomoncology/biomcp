@@ -1,0 +1,86 @@
+feature: disease-gene-validity
+story: Fanconi anemia includes gene validity assertions submitted under its MONDO descendants on the CLI and the typed disease tool.
+live_check: Replay of the saved 2026-11-27 ClinGen export. The OLS descendant IDs match 16 rows in addition to the exact FANCM Refuted row. The cancer OLS pages are trimmed live replies from 2026-12-02. GenCC rows and the ambiguous MONDO label are synthetic.
+replay: reach/clingen
+config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
+steps:
+  - run: [get, disease, Fanconi anemia, gene-validity, --source, clingen]
+    expect: &curations
+      /status: complete
+      /page/total: 17
+      /result/items/*/gene_symbol: [BRCA2, BRIP1, FANCA, FANCB, FANCC]
+      /next/0/kind: page
+      /sources/*/notices/*/message: {includes: "Matching curations on MONDO descendants of MONDO:0019391 total 16."}
+  - follow: page
+    expect:
+      /page/offset: 5
+      /page/total: 17
+      /result/items/0/gene_symbol: FANCD2
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: Fanconi anemia, section: gene-validity, source: clingen}
+    expect: *curations
+  - follow: page
+    expect:
+      /page/offset: 5
+      /page/total: 17
+      /result/items/0/gene_symbol: FANCD2
+  - run: [get, disease, Fanconi anemia complementation group A, gene-validity, --source, clingen]
+    expect:
+      /status: complete
+      /page/total: 1
+      /result/items/*/gene_symbol: [FANCA]
+      /result/items/0/assertion/classification: Definitive
+  - run: [sync, gencc]
+    expect:
+      /status: complete
+      /result/rows: 3
+  - run: [get, disease, Fanconi anemia, gene-validity, --source, gencc]
+    expect:
+      /status: complete
+      /page/total: 2
+      /result/items/*/gene_symbol: [FANCA, FANCM]
+  - run: [get, disease, Fanconi anemia, gene-validity, --source, clingen, --disable-sources, ols]
+    expect:
+      /status: partial
+      /page/total: 1
+      /result/items/*/gene_symbol: [FANCM]
+      /sources/*/notices/*/message:
+        includes: OLS could not check MONDO descendants (disabled).
+  - run: [get, disease, cancer, gene-validity, --source, clingen]
+    expect:
+      /status: partial
+      /sources/0/source: ols
+      /sources/*/notices/*/message:
+        includes: MONDO:0004992 has 2266 MONDO descendants, more than the 200 one read expands. Query a narrower MONDO term for their curations.
+  - run: [get, disease, Fixture ambiguous disorder, gene-validity, --source, clingen, --classification, Definitive, --section-limit, '2', --section-offset, '1']
+    expect:
+      /status: partial
+      /page/total: 0
+      /sources/*/notices/*/message:
+        includes: Several MONDO terms match this disease name. Choose a MONDO ID to check its descendants.
+      /next/*/kind: [disambiguate, disambiguate]
+      /next/0/args: {includes_all_of: ['MONDO:0019391', gene-validity, --source, clingen, --classification, Definitive]}
+      /next/1/args: {includes_all_of: ['MONDO:0009215', gene-validity, --source, clingen, --classification, Definitive]}
+  - follow: disambiguate
+    expect: &chosen
+      /status: complete
+      /query/id: 'MONDO:0019391'
+      /query/classification: Definitive
+      /page/offset: 0
+      /page/returned: 2
+      /result/items/*/gene_symbol: [BRCA2, BRIP1]
+  - mcp_call:
+      name: disease
+      arguments:
+        action: get
+        get: {id: Fixture ambiguous disorder, section: gene-validity, source: clingen, classification: Definitive, section_limit: 2, section_offset: 1}
+    expect:
+      /status: partial
+      /next/*/kind: [disambiguate, disambiguate]
+      /next/*/arguments/get/id: ['MONDO:0019391', 'MONDO:0009215']
+      /next/*/arguments/get/section: [gene-validity, gene-validity]
+  - follow: disambiguate
+    expect: *chosen

@@ -1,0 +1,123 @@
+{
+  "feature": "drug-label-history",
+  "story": "Opzelura's original label draws its full boxed warning as an image, and its later labels number their contents `1.` or list them in two columns. The original's highlights still print the box's summary as text, naming major adverse cardiovascular events (MACE), so the long phrase and the short search both give the original, approved 2021-09-21, as complete, and the reply stays under 3 KB. Text only in the full box, cryptococcosis, first shows in SUPPL 1; the reply says the original's box could not be read, so the text may be older, links the original's PDF, and offers the same search in warnings and precautions.",
+  "live_check": "public",
+  "replay": "drug/label-history-opzelura",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA215309",
+        "label-history",
+        "--find",
+        "major adverse cardiovascular events",
+        "--label-section",
+        "boxed_warning",
+        "--source",
+        "drugsfda"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "NDA215309",
+        "label-history",
+        "--find",
+        "major adverse cardiovascular events",
+        "--label-section",
+        "boxed_warning",
+        "--source",
+        "drugsfda"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/section": "boxed_warning",
+        "/result/versions": 5,
+        "/result/first/submission": "ORIG 1",
+        "/result/first/approved": "2021-09-21",
+        "/result/first/state": "match",
+        "/result/read/0/state": "match"
+      },
+      "max_bytes": 3000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA215309",
+        "label-history",
+        "--find",
+        "MACE",
+        "--label-section",
+        "boxed_warning",
+        "--source",
+        "drugsfda"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "NDA215309",
+        "label-history",
+        "--find",
+        "MACE",
+        "--label-section",
+        "boxed_warning",
+        "--source",
+        "drugsfda"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/section": "boxed_warning",
+        "/result/versions": 5,
+        "/result/first/submission": "ORIG 1",
+        "/result/first/approved": "2021-09-21",
+        "/result/first/state": "match",
+        "/result/read/0/state": "match"
+      },
+      "max_bytes": 3000
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "NDA215309",
+        "label-history",
+        "--find",
+        "cryptococcosis",
+        "--label-section",
+        "boxed_warning",
+        "--source",
+        "drugsfda"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "NDA215309",
+        "label-history",
+        "--find",
+        "cryptococcosis",
+        "--label-section",
+        "boxed_warning",
+        "--source",
+        "drugsfda"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/first/submission": "SUPPL 1",
+        "/result/first/approved": "2022-07-18",
+        "/result/on_or_before": true,
+        "/result/read/0/submission": "ORIG 1",
+        "/result/read/0/state": "section-not-bounded",
+        "/result/read/0/label": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215309Orig1s000correctedlbl.pdf",
+        "/result/answer": "Text in boxed_warning on or before SUPPL 1, approved 2022-07-18; it may first appear earlier. BioMCP could not read the boxed_warning section of ORIG 1, approved 2021-09-21. Its text could be read, but not the box itself, as when the box is drawn as an image; BioMCP read the box's title and the highlights' summary where the label has them. The label PDF link is in read.",
+        "/next/1/kind": "section"
+      },
+      "max_bytes": 3000
+    }
+  ],
+  "verified": "2026-11-20 capture in pm job j43558 with --record, label PDFs replaced by synthetic PDFs of the reader's text (tests/replies/drug/label-history-README.md); the answer was checked against pdftotext on the original PDFs. The MACE step (1403) replays the same two labels; the original's highlights hold MACE in the boxed-warning summary (checked against the recorded reader text). SUPPL 1's label for the cryptococcosis step was recorded in pm job j54776 on 2026-12-04 with scripts/label_history_record.sh.",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  }
+}

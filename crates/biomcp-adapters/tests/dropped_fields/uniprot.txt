@@ -1,0 +1,145 @@
+# Paths whose removal leaves the adapter projection unchanged.
+/annotationScore
+/comments/*/events
+/comments/*/ftp
+/comments/*/interactions
+/comments/*/interactions/*/interactantOne
+/comments/*/interactions/*/interactantOne/intActId
+/comments/*/interactions/*/interactantOne/uniProtKBAccession
+/comments/*/interactions/*/interactantTwo
+/comments/*/interactions/*/interactantTwo/geneName
+/comments/*/interactions/*/interactantTwo/intActId
+/comments/*/interactions/*/interactantTwo/uniProtKBAccession
+/comments/*/interactions/*/numberOfExperiments
+/comments/*/interactions/*/organismDiffer
+/comments/*/note/texts/*/evidences
+/comments/*/note/texts/*/evidences/*/evidenceCode
+/comments/*/note/texts/*/evidences/*/id
+/comments/*/note/texts/*/evidences/*/source
+/comments/*/reaction
+/comments/*/reaction/ecNumber
+/comments/*/reaction/evidences
+/comments/*/reaction/evidences/*/evidenceCode
+/comments/*/reaction/evidences/*/id
+/comments/*/reaction/evidences/*/source
+/comments/*/reaction/name
+/comments/*/reaction/reactionCrossReferences
+/comments/*/reaction/reactionCrossReferences/*/database
+/comments/*/reaction/reactionCrossReferences/*/id
+/comments/*/resourceName
+/comments/*/resourceUrl
+/comments/*/subcellularLocations
+/comments/*/subcellularLocations/*/location
+/comments/*/subcellularLocations/*/location/evidences
+/comments/*/subcellularLocations/*/location/evidences/*/evidenceCode
+/comments/*/subcellularLocations/*/location/evidences/*/id
+/comments/*/subcellularLocations/*/location/evidences/*/source
+/comments/*/subcellularLocations/*/location/id
+/comments/*/subcellularLocations/*/location/value
+/comments/*/subcellularLocations/*/topology
+/comments/*/subcellularLocations/*/topology/evidences
+/comments/*/subcellularLocations/*/topology/evidences/*/evidenceCode
+/comments/*/subcellularLocations/*/topology/evidences/*/id
+/comments/*/subcellularLocations/*/topology/evidences/*/source
+/comments/*/subcellularLocations/*/topology/id
+/comments/*/subcellularLocations/*/topology/value
+/extraAttributes
+/extraAttributes/countByCommentType
+/extraAttributes/countByCommentType/ACTIVITY REGULATION
+/extraAttributes/countByCommentType/ALTERNATIVE PRODUCTS
+/extraAttributes/countByCommentType/CATALYTIC ACTIVITY
+/extraAttributes/countByCommentType/DISEASE
+/extraAttributes/countByCommentType/FUNCTION
+/extraAttributes/countByCommentType/INTERACTION
+/extraAttributes/countByCommentType/PTM
+/extraAttributes/countByCommentType/SIMILARITY
+/extraAttributes/countByCommentType/SUBCELLULAR LOCATION
+/extraAttributes/countByCommentType/SUBUNIT
+/extraAttributes/countByCommentType/TISSUE SPECIFICITY
+/extraAttributes/countByCommentType/WEB RESOURCE
+/extraAttributes/countByFeatureType
+/extraAttributes/countByFeatureType/Active site
+/extraAttributes/countByFeatureType/Alternative sequence
+/extraAttributes/countByFeatureType/Beta strand
+/extraAttributes/countByFeatureType/Binding site
+/extraAttributes/countByFeatureType/Chain
+/extraAttributes/countByFeatureType/Compositional bias
+/extraAttributes/countByFeatureType/Cross-link
+/extraAttributes/countByFeatureType/Disulfide bond
+/extraAttributes/countByFeatureType/Domain
+/extraAttributes/countByFeatureType/Glycosylation
+/extraAttributes/countByFeatureType/Helix
+/extraAttributes/countByFeatureType/Lipidation
+/extraAttributes/countByFeatureType/Modified residue
+/extraAttributes/countByFeatureType/Mutagenesis
+/extraAttributes/countByFeatureType/Natural variant
+/extraAttributes/countByFeatureType/Region
+/extraAttributes/countByFeatureType/Repeat
+/extraAttributes/countByFeatureType/Sequence conflict
+/extraAttributes/countByFeatureType/Signal
+/extraAttributes/countByFeatureType/Site
+/extraAttributes/countByFeatureType/Topological domain
+/extraAttributes/countByFeatureType/Transmembrane
+/extraAttributes/countByFeatureType/Turn
+/extraAttributes/uniParcId
+/features/*/featureCrossReferences
+/features/*/featureCrossReferences/*/database
+/features/*/featureCrossReferences/*/id
+/features/*/ligand
+/features/*/ligand/id
+/features/*/ligand/name
+/genes/*/geneName/evidences
+/genes/*/geneName/evidences/*/evidenceCode
+/genes/*/geneName/evidences/*/id
+/genes/*/geneName/evidences/*/source
+/keywords
+/keywords/*/category
+/keywords/*/id
+/keywords/*/name
+/organism/commonName
+/organism/lineage
+/organism/scientificName
+/proteinDescription/alternativeNames
+/proteinDescription/alternativeNames/*/fullName
+/proteinDescription/alternativeNames/*/fullName/value
+/proteinDescription/flag
+/proteinDescription/recommendedName/ecNumbers
+/proteinDescription/recommendedName/ecNumbers/*/evidences
+/proteinDescription/recommendedName/ecNumbers/*/evidences/*/evidenceCode
+/proteinDescription/recommendedName/ecNumbers/*/evidences/*/id
+/proteinDescription/recommendedName/ecNumbers/*/evidences/*/source
+/proteinDescription/recommendedName/ecNumbers/*/value
+/proteinDescription/recommendedName/fullName/evidences
+/proteinDescription/recommendedName/fullName/evidences/*/evidenceCode
+/proteinExistence
+/references
+/references/*/citation
+/references/*/citation/authoringGroup
+/references/*/citation/authors
+/references/*/citation/citationCrossReferences
+/references/*/citation/citationCrossReferences/*/database
+/references/*/citation/citationCrossReferences/*/id
+/references/*/citation/citationType
+/references/*/citation/firstPage
+/references/*/citation/id
+/references/*/citation/journal
+/references/*/citation/lastPage
+/references/*/citation/publicationDate
+/references/*/citation/submissionDatabase
+/references/*/citation/title
+/references/*/citation/volume
+/references/*/evidences
+/references/*/evidences/*/evidenceCode
+/references/*/evidences/*/id
+/references/*/evidences/*/source
+/references/*/referenceComments
+/references/*/referenceComments/*/type
+/references/*/referenceComments/*/value
+/references/*/referenceNumber
+/references/*/referencePositions
+/secondaryAccessions
+/sequence/molWeight
+/uniProtKBCrossReferences/*/evidences
+/uniProtKBCrossReferences/*/evidences/*/evidenceCode
+/uniProtKBCrossReferences/*/evidences/*/id
+/uniProtKBCrossReferences/*/evidences/*/source

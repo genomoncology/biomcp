@@ -1,0 +1,10 @@
+# Paths whose removal leaves the adapter projection unchanged.
+# company_address and company_rep are intentionally omitted (ticket 1604).
+/meta/disclaimer
+/meta/license
+/meta/terms
+/results/*/approver_center
+/results/*/approver_title
+/results/*/company_address
+/results/*/company_rep
+/results/*/letter_year

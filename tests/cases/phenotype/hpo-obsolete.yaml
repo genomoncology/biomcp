@@ -1,0 +1,33 @@
+feature: phenotype-identity
+live_check: public
+story: A retired HPO ID that HPO answers with another term is partial and offers only that term, never the same ID again or a fresh retry, on the command line and typed MCP.
+replay: phenotype/hpo-obsolete
+config:
+  mcp_tool_mode: typed
+  mcp_typed_output_schema: true
+steps:
+  - run: [get, phenotype, 'HP:0000057']
+    expect:
+      /status: partial
+      /query/id: 'HP:0000057'
+      /sources/0/notices/0/message: HPO returns HP:0008665 when asked for HP:0000057.
+      /next: {count: 1}
+      /next/0/kind: disambiguate
+      /next/0/args: [get, phenotype, 'HP:0008665']
+      /next/*/args:
+        excludes: [get, phenotype, 'HP:0000057']
+      /next/*/kind: {excludes: fresh}
+  - mcp_call:
+      name: phenotype
+      arguments:
+        action: get
+        get:
+          id: 'HP:0000057'
+    expect:
+      /status: partial
+      /sources/0/notices/0/message: HPO returns HP:0008665 when asked for HP:0000057.
+      /next: {count: 1}
+      /next/0/kind: disambiguate
+      /next/0/name: phenotype
+      /next/0/arguments/get/id: 'HP:0008665'
+      /next/*/kind: {excludes: fresh}

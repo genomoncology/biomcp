@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=%2A&drugname=imatch.%5Efluorouracil%24&order=pairid.asc&limit=5&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1796745061,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "0-4/5",
+      "delay_ms": 395,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"pairid":110099,"drugid":"RxNorm:4492","drugname":"fluorouracil","genesymbol":"DPYD","guidelinename":"DPYD and Fluoropyrimidines","guidelineurl":"https://www.clinpgx.org/guideline/PA166251462","cpiclevel":"A","clinpgxlevel":"1A","pgxtesting":"Testing Required","pmids":["23988873","29152729"],"usedforrecommendation":"Yes","provisional":false}, 
+ {"pairid":110478,"drugid":"RxNorm:4492","drugname":"fluorouracil","genesymbol":"GSTP1","guidelinename":null,"guidelineurl":null,"cpiclevel":"D","clinpgxlevel":"3","pgxtesting":null,"pmids":null,"usedforrecommendation":"n/a","provisional":true}, 
+ {"pairid":110479,"drugid":"RxNorm:4492","drugname":"fluorouracil","genesymbol":"NQO1","guidelinename":null,"guidelineurl":null,"cpiclevel":"D","clinpgxlevel":"3","pgxtesting":null,"pmids":null,"usedforrecommendation":"n/a","provisional":true}, 
+ {"pairid":110480,"drugid":"RxNorm:4492","drugname":"fluorouracil","genesymbol":"TYMS","guidelinename":null,"guidelineurl":null,"cpiclevel":"D","clinpgxlevel":"3","pgxtesting":null,"pmids":null,"usedforrecommendation":"n/a","provisional":true}, 
+ {"pairid":110481,"drugid":"RxNorm:4492","drugname":"fluorouracil","genesymbol":"UMPS","guidelinename":null,"guidelineurl":null,"cpiclevel":"D","clinpgxlevel":"3","pgxtesting":null,"pmids":null,"usedforrecommendation":"n/a","provisional":true}]
+      }
+    }
+  ]
+}

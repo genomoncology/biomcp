@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "cbe68180b84d7c6f4c41fb6eedea4e2d8a18b0262975b236b7c4adb4b399e284"
+  },
+  "exchanges": [
+    {
+      "fetched": 1795974742,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 263,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"molecularProfiles":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":4547,"name":"BCOR ITD "}]}}}
+      }
+    }
+  ]
+}

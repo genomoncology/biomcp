@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22copanlisib%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22copanlisib%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1796314448,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 68,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":2,"max_score":25.9632,"hits":[{"_id":"PZBCKZWLPGJMAO-UHFFFAOYSA-N","_score":25.9632,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL3218576","molecule_synonyms":[{"molecule_synonym":"BAY 80-6946","syn_type":"RESEARCH_CODE","synonyms":"BAY 80-6946"},{"molecule_synonym":"Bay-80-6946","syn_type":"OTHER","synonyms":"BAY-80-6946"},{"molecule_synonym":"BAY-80-6946","syn_type":"RESEARCH_CODE","synonyms":"BAY-80-6946"},{"molecule_synonym":"BAY80-6946","syn_type":"RESEARCH_CODE","synonyms":"BAY80-6946"},{"molecule_synonym":"Copanlisib","syn_type":"USAN","synonyms":"Copanlisib"},{"molecule_synonym":"Copanlisib","syn_type":"ATC","synonyms":"COPANLISIB"},{"molecule_synonym":"Copanlisib","syn_type":"INN","synonyms":"COPANLISIB"},{"molecule_synonym":"Copanlisib","syn_type":"MERCK_INDEX","synonyms":"COPANLISIB"},{"molecule_synonym":"Copanlisib","syn_type":"OTHER","synonyms":"COPANLISIB"}],"pref_name":"COPANLISIB"}},{"_id":"STGQPVQAAFJJFX-UHFFFAOYSA-N","_score":22.193745,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL3545068","molecule_synonyms":[{"molecule_synonym":"Aliqopa","syn_type":"TRADE_NAME","synonyms":"ALIQOPA"},{"molecule_synonym":"BAY 80-6946 DIHYDROCHLORIDE","syn_type":"RESEARCH_CODE","synonyms":"BAY 80-6946 DIHYDROCHLORIDE"},{"molecule_synonym":"BAY-80-6946 DIHYDROCHLORIDE","syn_type":"RESEARCH_CODE","synonyms":"BAY-80-6946 DIHYDROCHLORIDE"},{"molecule_synonym":"BAY 84-1236","syn_type":"RESEARCH_CODE","synonyms":"BAY 84-1236"},{"molecule_synonym":"BAY-84-1236","syn_type":"RESEARCH_CODE","synonyms":"BAY-84-1236"},{"molecule_synonym":"Copanlisib dihydrochloride","syn_type":"FDA","synonyms":"COPANLISIB DIHYDROCHLORIDE"},{"molecule_synonym":"Copanlisib hydrochloride","syn_type":"MERCK_INDEX","synonyms":"COPANLISIB HYDROCHLORIDE"},{"molecule_synonym":"Copanlisib hydrochloride","syn_type":"OTHER","synonyms":"COPANLISIB HYDROCHLORIDE"},{"molecule_synonym":"Copanlisib hydrochloride","syn_type":"USAN","synonyms":"COPANLISIB HYDROCHLORIDE"},{"molecule_synonym":"Copanlisib hydrochloride hydrate","syn_type":"JAN","synonyms":"COPANLISIB HYDROCHLORIDE HYDRATE"},{"molecule_synonym":"Copanlisib hydrochloride hydrate","syn_type":"OTHER","synonyms":"COPANLISIB HYDROCHLORIDE HYDRATE"}],"pref_name":"COPANLISIB HYDROCHLORIDE"}}]}
+      }
+    }
+  ]
+}

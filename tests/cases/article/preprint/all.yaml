@@ -1,0 +1,38 @@
+{
+  "feature": "article-preprints",
+  "live_check": "public",
+  "story": "Preprint all keeps annotation, citation and supplement sections inapplicable without PMID or PMCID. The requested sections that were skipped make the reply partial.",
+  "replay": "article/preprint/live",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "PPR1295425",
+        "all",
+        "--disable-sources",
+        "semantic-scholar"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/sections/annotations/state": "not-applicable",
+        "/result/items/0/sections/citations/state": "not-applicable",
+        "/result/items/0/sections/supplements/state": "not-applicable",
+        "/sources/*/source": [
+          "europepmc",
+          "semantic-scholar"
+        ],
+        "/sources/1/state": "skipped",
+        "/sources/1/reason": "disabled",
+        "/result/items/0/sections/tldr/reason": "disabled",
+        "/result/items/0/sections/fulltext/state": "data",
+        "/result/items/0/sections/indexing/state": "not-applicable",
+        "/result/items/0/sections/pdf/state": "skipped",
+        "/result/items/0/sections/pdf/reason": "disabled",
+        "/result/items/0/sections/tldr/state": "skipped"
+      },
+      "max_bytes": 5931
+    }
+  ],
+  "verified": "2026-10-24 actual core and JATS capture. Replay contains only Europe PMC requests and parity runs share those exact request identities. Combined-source integration disables Semantic Scholar explicitly; its skipped notice preserves DOI-based TLDR support without another public request."
+}

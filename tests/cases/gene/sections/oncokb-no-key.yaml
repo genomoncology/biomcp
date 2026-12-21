@@ -1,0 +1,48 @@
+{
+  "live_check": "synthetic response case",
+  "feature": "gene-oncokb",
+  "story": "An explicitly requested OncoKB section with no key makes the gene reply partial",
+  "replay": "gene/oncokb-synthetic/no-key",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "NOTCH1",
+        "oncokb"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/sections/oncokb/state": "skipped",
+        "/result/items/0/sections/oncokb/reason": "no-key",
+        "/sources": {
+          "includes": {
+            "source": "oncokb",
+            "state": "skipped",
+            "reason": "no-key",
+            "use": "licensed"
+          }
+        },
+        "/next/*/kind": {
+          "includes": "key"
+        }
+      },
+      "max_bytes": 3000,
+      "exit": 0
+    },
+    {
+      "run": [
+        "help",
+        "key",
+        "oncokb"
+      ],
+      "expect": {
+        "/result/config": "keys.oncokb_api_key",
+        "/result/environment": "ONCOKB_TOKEN",
+        "/result/docs_url": "key-set",
+        "/result/guidance": "biomcp key set oncokb"
+      },
+      "max_bytes": 209
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "feature": "id-spellings",
+  "story": "An article asked for as 21639808, PMID:21639808, pmid:21639808, pmc3549296 or doi:10.1056/NEJMoa1103782 is the same PubMed record.",
+  "live_check": "public",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j54967); HGNC rows trimmed to the genes the case names. Before the fix, the sweep in pm job j54943 got the card for 21639808 but refusals for the PMID: and doi: prefixes and the lowercase PMCID.",
+  "replay": "same-question/article-id-spelling",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "21639808"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/card/pmid": "21639808",
+        "/result/items/0/answer/card/pmcid": "PMC3549296"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "article",
+        "PMID:21639808"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/card/pmid": "21639808",
+        "/result/items/0/answer/card/pmcid": "PMC3549296"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "article",
+        "pmid:21639808"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/card/pmid": "21639808",
+        "/result/items/0/answer/card/pmcid": "PMC3549296"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "article",
+        "pmc3549296"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/card/pmid": "21639808",
+        "/result/items/0/answer/card/pmcid": "PMC3549296"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "article",
+        "doi:10.1056/NEJMoa1103782"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/card/pmid": "21639808",
+        "/result/items/0/answer/card/pmcid": "PMC3549296"
+      }
+    }
+  ]
+}

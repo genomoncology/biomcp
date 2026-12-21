@@ -1,0 +1,309 @@
+{
+  "$defs": {
+    "Reply_Capped_Text": {
+      "description": "A bounded list with the total before its cap was applied.",
+      "properties": {
+        "items": {
+          "description": "References in stable source order.",
+          "items": {
+            "$ref": "#/$defs/Reply_Text"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Distinct references before capping.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total"
+      ],
+      "type": "object"
+    },
+    "Reply_Markdown": {
+      "description": "Nonempty source Markdown retains LF, CR and tab formatting; unsafe controls use visible escapes. The parser additionally rejects whitespace-only values.",
+      "format": "markdown",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_NctId": {
+      "description": "Canonical ClinicalTrials.gov identifier.",
+      "pattern": "^NCT(?!00000000)[0-9]{8}$",
+      "type": "string"
+    },
+    "Reply_PartialDate": {
+      "description": "A Gregorian date preserving year, month or day precision. The parser additionally validates the calendar day, including leap years.",
+      "pattern": "^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "type": "string"
+    },
+    "Reply_PublisherDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PartialDate"
+        },
+        {
+          "description": "Unchanged text that does not read as a date, including a present empty value.",
+          "properties": {
+            "kind": {
+              "const": "source_text",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A publisher's date: a checked calendar date when its text reads as one, otherwise the publisher's text, kept unchanged and marked as not read."
+    },
+    "Reply_Text": {
+      "description": "Bounded nonempty text with surrounding Unicode whitespace removed.",
+      "maxLength": 1048576,
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\x00-\\x1f\\x7f-\\x9f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069])",
+      "type": "string"
+    },
+    "Reply_TrialArm": {
+      "description": "Registry arm with source intervention relationships.",
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Markdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original arm description."
+        },
+        "intervention_names": {
+          "description": "Intervention names assigned to this arm, with any published prefixes.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialArmKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registry category of the study arm, such as experimental or active comparator."
+        },
+        "label": {
+          "description": "Exact arm label.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unlisted_kind": {
+          "description": "Registry arm category outside the published list, kept as published while kind stays\nempty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Reply_TrialArmKind": {
+      "description": "Category assigned to a group of participants by the trial registry.",
+      "type": "string",
+      "x-extensible-enum": [
+        "EXPERIMENTAL",
+        "ACTIVE_COMPARATOR",
+        "PLACEBO_COMPARATOR",
+        "SHAM_COMPARATOR",
+        "NO_INTERVENTION",
+        "OTHER"
+      ]
+    },
+    "Reply_TrialDate": {
+      "description": "A registry date retains its actual or estimated qualifier.",
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/Reply_PublisherDate",
+          "description": "Checked source date at its original precision."
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_TrialDateKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source qualifier, absent if the registry omitted it or gave another one."
+        },
+        "unlisted_kind": {
+          "description": "Registry qualifier that is neither actual nor estimated, kept as published while kind\nstays empty.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    },
+    "Reply_TrialDateKind": {
+      "description": "Registry date qualifier, without local interpretation.",
+      "enum": [
+        "ACTUAL",
+        "ESTIMATED"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "biomcp.trial-header/8",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Small source-attributed trial discovery record.",
+  "properties": {
+    "acronym": {
+      "description": "Short name or acronym the registry lists for the study.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conditions": {
+      "$ref": "#/$defs/Reply_Capped_Text",
+      "description": "The first registered condition names, with the registry's total."
+    },
+    "has_results": {
+      "description": "Whether the registry says results have been posted, absent when the record carries\nno flag.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "interventions": {
+      "$ref": "#/$defs/Reply_Capped_Text",
+      "description": "The first registered intervention names, with the registry's total."
+    },
+    "matched_arms": {
+      "description": "Registry arms linked to the intervention selected with --arms-for.",
+      "items": {
+        "$ref": "#/$defs/Reply_TrialArm"
+      },
+      "type": "array"
+    },
+    "nct_id": {
+      "$ref": "#/$defs/Reply_NctId",
+      "description": "Exact registry identity."
+    },
+    "official_title": {
+      "description": "Official protocol title the registry lists.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phases": {
+      "description": "Exact phase spellings reported by the registry.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "primary_completion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_TrialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source primary completion date, when present."
+    },
+    "primary_purpose": {
+      "description": "Registry study purpose, when --arms-for is requested and the source provides it.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sponsor": {
+      "description": "Lead sponsor as registered.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_TrialDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source start date, when present."
+    },
+    "status": {
+      "description": "Exact overall status spelling reported by the registry.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "description": "Source brief title, absent when missing or rejected.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reply_PublisherDate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Last posted registry update, absent when missing or rejected."
+    },
+    "url": {
+      "description": "Canonical publisher record URL, when available.",
+      "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "why_stopped": {
+      "description": "The registry's own reason the study stopped early, absent when it gives none.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "nct_id"
+  ],
+  "title": "TrialHeader",
+  "type": "object"
+}

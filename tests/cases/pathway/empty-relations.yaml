@@ -1,0 +1,94 @@
+{
+  "feature": "pathway-wikipathways-genes",
+  "live_check": "public",
+  "story": "Pathway relations distinguish an empty relation, a missing ID and an out-of-scope pathway.",
+  "verified": "Captured live 2026-11-14 in pm jobs j40885 (WikiPathways catalogs) and j40896 (WP5034 GPML). WP5034, Mitochondrial complex inhibition leading to liver injury, is in the human catalog and its GPML has 25 DataNodes, all of type Event or Pathway, so no GeneProduct rows; WP9999999 is not in the catalog. Reactome's /data/query/R-HSA-9999999 answered 404 NOT_FOUND, captured live 2026-11-14 in pm job j41025, where pathway genes WP9999999, pathway genes R-HSA-9999999 and pathway events R-HSA-9999999 answered absent with the source ok.",
+  "replay": "pathway/empty-relations",
+  "steps": [
+    {
+      "run": ["sync", "wikipathways"],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": ["pathway", "genes", "WP5034"],
+      "expect": {
+        "/status": "complete",
+        "/result/total": 0,
+        "/result/page/total": 0,
+        "/result/page/returned": 0,
+        "/result/reference_occurrences": 0,
+        "/result/physical_entities": 25,
+        "/sources/0/source": "wikipathways",
+        "/sources/0/state": "ok"
+      }
+    },
+    {
+      "run": ["get", "pathway", "WP5034", "genes"],
+      "expect": {
+        "/status": "complete",
+        "/result/genes/state": "empty",
+        "/sources/0/state": "ok"
+      }
+    },
+    {
+      "run": ["get", "pathway", "WP9999999", "genes"],
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "wikipathways",
+        "/sources/0/state": "ok"
+      },
+      "exit": 1
+    },
+    {
+      "run": ["pathway", "genes", "WP9999999"],
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "wikipathways",
+        "/sources/0/state": "ok"
+      },
+      "exit": 1
+    },
+    {
+      "run": ["get", "pathway", "WP1"],
+      "expect": {
+        "/status": "absent",
+        "/sources/0/state": "skipped",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/*/message": {"includes": "BioMCP reads human WikiPathways pathways only."},
+        "": {"omits": ["next"]}
+      },
+      "exit": 1
+    },
+    {
+      "run": ["pathway", "genes", "WP1"],
+      "expect": {
+        "/status": "absent",
+        "/sources/0/state": "skipped",
+        "/sources/0/reason": "out-of-scope",
+        "/sources/0/notices/*/message": {"includes": "BioMCP reads human WikiPathways pathways only."},
+        "": {"omits": ["next"]}
+      },
+      "exit": 1
+    },
+    {
+      "run": ["pathway", "genes", "R-HSA-9999999"],
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "reactome",
+        "/sources/0/state": "ok"
+      },
+      "exit": 1
+    },
+    {
+      "run": ["pathway", "events", "R-HSA-9999999"],
+      "expect": {
+        "/status": "absent",
+        "/sources/0/source": "reactome",
+        "/sources/0/state": "ok"
+      },
+      "exit": 1
+    }
+  ]
+}

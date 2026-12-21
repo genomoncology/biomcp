@@ -1,0 +1,60 @@
+{
+  "verified": "tests/replies/drug/label-continues/provenance.json records the live openFDA reply of 2026-11-13 (job j39048) and its body hash.",
+  "live_check": "public",
+  "feature": "drug-label",
+  "story": "With a 6,144-byte label budget, Keytruda's Indications and Usage runs to 1.21 across four replies; the first says before its text that three fragments remain, and the last says nothing remains.",
+  "replay": "drug/label-continues",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "9333c79b-d487-4538-a9f0-71b91a02b287",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/heading": "indications_and_usage",
+        "/result/label/data/offset": 0,
+        "/result/label/data/total": 4,
+        "/result/label/data/remaining": 3,
+        "/next/*/kind": {
+          "includes": "page"
+        }
+      },
+      "max_bytes": 9014
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "9333c79b-d487-4538-a9f0-71b91a02b287",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "indications_and_usage",
+        "--section-offset",
+        "3"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/offset": 3,
+        "/result/label/data/total": 4,
+        "/result/label/data": {
+          "omits": [
+            "remaining"
+          ]
+        }
+      },
+      "max_bytes": 9014
+    }
+  ],
+  "config": {
+    "drug_label_bytes": 6144
+  }
+}

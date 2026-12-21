@@ -1,0 +1,29 @@
+{
+  "ids": [
+    "rs121913377"
+  ],
+  "genes": [
+    "BRAF"
+  ],
+  "hgvs": [
+    {
+      "build": null,
+      "hgvs": "chr7:g.140753335_140753336delinsTT"
+    }
+  ]
+}
+{
+  "ids": [
+    "rs113488022",
+    "clinvar:13961"
+  ],
+  "genes": [
+    "BRAF"
+  ],
+  "hgvs": [
+    {
+      "build": "GRCh38",
+      "hgvs": "chr7:g.140753336A>T"
+    }
+  ]
+}

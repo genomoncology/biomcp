@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "gwas",
+  "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/15710339",
+  "exchanges": [
+    {
+      "fetched": 1796092339,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 479,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"association_id":15710339,"risk_frequency":"NR","pvalue_description":"","pvalue_mantissa":2,"pvalue_exponent":-7,"multi_snp_haplotype":true,"snp_interaction":false,"range":"[NR]","or_per_copy_num":1.7,"or_value":"1.7","beta":"-","p_value":2.0E-7,"efo_traits":[{"efo_id":"MONDO_0004665","efo_trait":"nodular sclerosis classical Hodgkin lymphoma"}],"reported_trait":["Nodular sclerosis Hodgkin lymphoma"],"accession_id":"GCST001323","locations":["6:32142202","6:32415331","6:32416944","6:32460508","6:32604474"],"mapped_genes":["FKBPL","HLA-DQA1","HLA-DRA","HLA-DRA","HLA-DRB1","HLA-DRB9","PPT2","TSBP1-AS1","TSBP1-AS1"],"bg_efo_traits":[],"pubmed_id":"22086417","first_author":"Cozen W","snp_effect_allele":["rs204999-A","rs2858870-T","rs6903608-C","rs9268528-G","rs9268542-G"],"snp_allele":[{"rs_id":"rs204999","effect_allele":"A"},{"rs_id":"rs6903608","effect_allele":"C"},{"rs_id":"rs9268528","effect_allele":"G"},{"rs_id":"rs9268542","effect_allele":"G"},{"rs_id":"rs2858870","effect_allele":"T"}],"_links":{"self":{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/associations/15710339"},"loci":{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/associations/15710339/loci"},"snp":[{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs204999"},{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs2858870"},{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs6903608"},{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs9268528"},{"href":"https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs9268542"}]}}
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "feature": "article-get",
+  "story": "A PubMed card without correction links stays complete.",
+  "live_check": "Synthetic response-only replay.",
+  "replay": "article/pubmed-correction-optional",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "article",
+        "43035845"
+      ],
+      "expect": {
+        "/result/items/0/answer/card": {
+          "omits": [
+            "corrections"
+          ]
+        },
+        "/status": "complete"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "article",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "43035845"
+          }
+        }
+      },
+      "expect": {
+        "/result/items/0/answer/card": {
+          "omits": [
+            "corrections"
+          ]
+        },
+        "/status": "complete"
+      }
+    }
+  ]
+}

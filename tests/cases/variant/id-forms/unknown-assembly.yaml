@@ -1,0 +1,75 @@
+{
+  "feature": "variant-identity",
+  "live_check": "synthetic metadata omission over an existing public ID",
+  "replay": "variant/id-unknown",
+  "story": "A ClinVar fallback searches the index that returned the candidate while keeping its coordinate assembly unknown, and an unavailable CA join names its accepted form and converting command.",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "clinvar:13961"
+      ],
+      "expect": {
+        "/query/build": "GRCh37",
+        "/query/build_defaulted": true,
+        "/result/resolution": "resolved",
+        "/result/candidates/0/identity/representations/0": {
+          "omits": [
+            "build"
+          ]
+        },
+        "/next/0/kind": "disambiguate",
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "variant",
+            "--query",
+            "--source",
+            "myvariant",
+            "--build",
+            "GRCh37"
+          ]
+        },
+        "/problems/*/field": {
+          "includes_all_of": [
+            "assembly: no GRCh38 allele; retried GRCh37 source index; allele assembly unknown"
+          ]
+        }
+      }
+    },
+    {
+      "run": ["get", "variant", "clinvar:13961", "--build", "GRCh38"],
+      "expect": {
+        "/query/build": "GRCh38",
+        "/query/myvariant_index": "GRCh37",
+        "/query": {"omits": ["build_defaulted"]},
+        "/result/candidates/0/identity/representations/0": {"omits": ["build"]},
+        "/next/0/args": {"includes_all_of": ["--build", "GRCh37"]}
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "clinvar:13961",
+        "--source",
+        "erepo"
+      ],
+      "exit": 4,
+      "expect": {
+        "/next/0/args": [
+          "get",
+          "variant",
+          "clinvar:13961"
+        ],
+        "/problems/*/field": {
+          "includes_all_of": [
+            "assembly: no GRCh38 allele; retried GRCh37 source index; allele assembly unknown",
+            "input: requires one CAid; convert with get variant <ID> and select an exact candidate"
+          ]
+        }
+      }
+    }
+  ]
+}
