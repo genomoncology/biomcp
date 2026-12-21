@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search trial
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Search clinical trials. Sources: ctgov, nci.
@@ -92,8 +92,8 @@ biomcp search trial --condition melanoma --condition 'lung cancer' \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.nci-trial-page/17`](/reference/schemas/biomcp-nci-trial-page-17/), [`biomcp.trial-page/21`](/reference/schemas/biomcp-trial-page-21/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.nci-trial-page/17`](/schemas/nci-trial-page.json), [`biomcp.trial-page/21`](/schemas/trial-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [trial guide](/user-guide/trial/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Find clinical trials](/how-to/find-trials/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

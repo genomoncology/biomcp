@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search disease
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Search diseases and their identifiers. Sources: hpo, ols, seer.
@@ -49,8 +49,8 @@ biomcp search disease --source seer --limit 1 --offset 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.disease-hpo-page/1`](/reference/schemas/biomcp-disease-hpo-page-1/), [`biomcp.disease-page/7`](/reference/schemas/biomcp-disease-page-7/), [`biomcp.disease-sites/7`](/reference/schemas/biomcp-disease-sites-7/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.disease-hpo-page/1`](/schemas/disease-hpo-page.json), [`biomcp.disease-page/7`](/schemas/disease-page.json), [`biomcp.disease-sites/7`](/schemas/disease-sites.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [disease guide](/user-guide/disease/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Diseases and phenotypes](/diseases-and-phenotypes/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

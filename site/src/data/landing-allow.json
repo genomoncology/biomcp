@@ -14,11 +14,6 @@
       "reason": "\"the build\" here is the genome build (GRCh37) MyVariant.info reports, not the site build."
     },
     {
-      "rule": "L5",
-      "route": "/reference/schemas/types/",
-      "reason": "The one home of every type that more than one reply schema uses (over 300). Readers reach it by an anchor link from a schema page, not by reading it through; its opening says so. Splitting it would define the shared types on more than one page."
-    },
-    {
       "rule": "L1",
       "route": "/getting-started/first-query/",
       "match": "| BRAF",
@@ -31,24 +26,6 @@
       "reason": "Quoted help text from the program, where \"entity\" means a PubTator3 concept (gene, disease, chemical), not a BioMCP entity. Generated pages quote help verbatim; reported as a product fix to reword the help."
     },
     {
-      "rule": "L8",
-      "route": "/reference/schemas/biomcp-article-page-3/",
-      "match": "pubtator: entity",
-      "reason": "Quoted help text from the program, where \"entity\" means a PubTator3 concept (gene, disease, chemical), not a BioMCP entity. Generated pages quote help verbatim; reported as a product fix to reword the help."
-    },
-    {
-      "rule": "L8",
-      "route": "/reference/schemas/biomcp-drug-civic-4/",
-      "match": "owning-entity",
-      "reason": "Schema field description from the program (\"owning-entity request\"), quoted on the generated schema page. Reported as a product fix to reword the description."
-    },
-    {
-      "rule": "L8",
-      "route": "/reference/schemas/types/",
-      "match": "physical entities",
-      "reason": "Schema field description from the program (\"physical entities\", a Reactome term), quoted on the generated shared types page. Reported as a product fix."
-    },
-    {
       "rule": "L5",
       "route": "/reference/commands/",
       "reason": "The index of all 86 commands, one row each with its plain description. Readers search it or jump by entity; the length is the command list."
@@ -57,11 +34,6 @@
       "rule": "L5",
       "route": "/reference/data-sources/",
       "reason": "The table of all 57 sources with use group, key and terms. It is the one home of that table; /sources/ links here instead of repeating it."
-    },
-    {
-      "rule": "L5",
-      "route": "/reference/schemas/",
-      "reason": "The index of every reply schema with the commands that return it, one row per schema. The length is the schema list."
     },
     {
       "rule": "L5",
@@ -87,41 +59,6 @@
       "rule": "L5",
       "route": "/reference/commands/search-trial/",
       "reason": "Generated command reference: the arguments table lists its filters for ClinicalTrials.gov and NCI. Each row is a real option a reader looks up; nothing repeats."
-    },
-    {
-      "rule": "L5",
-      "route": "/reference/schemas/biomcp-adverse-event-faers-card-1/",
-      "reason": "Generated schema page: a real example reply and the result and query field tables stay open; every other type is already collapsed in <details>. The remaining length is the reply and its top-level fields."
-    },
-    {
-      "rule": "L5",
-      "route": "/reference/schemas/biomcp-adverse-event-maude-card-1/",
-      "reason": "Generated schema page: a real example reply and the result and query field tables stay open; every other type is already collapsed in <details>. The remaining length is the reply and its top-level fields."
-    },
-    {
-      "rule": "L5",
-      "route": "/reference/schemas/biomcp-article-page-3/",
-      "reason": "Generated schema page: a real example reply and the result and query field tables stay open; every other type is already collapsed in <details>. The remaining length is the reply and its top-level fields."
-    },
-    {
-      "rule": "L5",
-      "route": "/reference/schemas/biomcp-gwas-study-1/",
-      "reason": "Generated schema page: a real example reply and the result and query field tables stay open; every other type is already collapsed in <details>. The remaining length is the reply and its top-level fields."
-    },
-    {
-      "rule": "L5",
-      "route": "/reference/schemas/biomcp-pathway-card-5/",
-      "reason": "Generated schema page: a real example reply and the result and query field tables stay open; every other type is already collapsed in <details>. The remaining length is the reply and its top-level fields."
-    },
-    {
-      "rule": "L5",
-      "route": "/reference/schemas/biomcp-variant-page-6/",
-      "reason": "Generated schema page: a real example reply and the result and query field tables stay open; every other type is already collapsed in <details>. The remaining length is the reply and its top-level fields."
-    },
-    {
-      "rule": "L5",
-      "route": "/reference/schemas/biomcp-variant-recurrence-4/",
-      "reason": "Generated schema page: a real example reply and the result and query field tables stay open; every other type is already collapsed in <details>. The remaining length is the reply and its top-level fields."
     },
     {
       "rule": "L5",
@@ -225,11 +162,6 @@
     },
     {
       "rule": "L6",
-      "route": "/reference/commands/help-key-*",
-      "reason": "Each help key page has the same layout and its own key table (setting, source, config field, environment variable)."
-    },
-    {
-      "rule": "L6",
       "route": "/reference/commands/protein-*",
       "reason": "Sibling protein relation commands share their arguments and layout; each lists different records (features, isoforms, domains, complexes, structures)."
     },
@@ -257,11 +189,6 @@
       "rule": "L6",
       "route": "/reference/commands/pathway-*",
       "reason": "Sibling pathway relation commands share their arguments and layout; genes and events read different collections."
-    },
-    {
-      "rule": "L6",
-      "route": "/reference/schemas/biomcp-*",
-      "reason": "Sibling section schemas of one entity (for example a cell line's names, xrefs and variants) share the envelope, query type and layout; each page shows its own reply and the fields only it has. Shared types already live on /reference/schemas/types/."
     },
     {
       "rule": "L6",

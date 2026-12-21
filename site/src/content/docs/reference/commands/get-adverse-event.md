@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get adverse-event
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get a drug, device or vaccine adverse event report. Sources: faers, maude.
@@ -64,8 +64,8 @@ biomcp help get adverse-event
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.adverse-event-devices/8`](/reference/schemas/biomcp-adverse-event-devices-8/), [`biomcp.adverse-event-drugs/8`](/reference/schemas/biomcp-adverse-event-drugs-8/), [`biomcp.adverse-event-faers-card/9`](/reference/schemas/biomcp-adverse-event-faers-card-9/), [`biomcp.adverse-event-identifiers/6`](/reference/schemas/biomcp-adverse-event-identifiers-6/), [`biomcp.adverse-event-maude-card/8`](/reference/schemas/biomcp-adverse-event-maude-card-8/), [`biomcp.adverse-event-narrative/7`](/reference/schemas/biomcp-adverse-event-narrative-7/), [`biomcp.adverse-event-reactions/8`](/reference/schemas/biomcp-adverse-event-reactions-8/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.adverse-event-devices/8`](/schemas/adverse-event-devices.json), [`biomcp.adverse-event-drugs/8`](/schemas/adverse-event-drugs.json), [`biomcp.adverse-event-faers-card/9`](/schemas/adverse-event-faers-card.json), [`biomcp.adverse-event-identifiers/6`](/schemas/adverse-event-identifiers.json), [`biomcp.adverse-event-maude-card/8`](/schemas/adverse-event-maude-card.json), [`biomcp.adverse-event-narrative/7`](/schemas/adverse-event-narrative.json), [`biomcp.adverse-event-reactions/8`](/schemas/adverse-event-reactions.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [adverse-event guide](/user-guide/adverse-event/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Safety reports](/drugs-and-safety/adverse-events/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

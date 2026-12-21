@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: protein
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Read protein sequences, features and source relationships.
@@ -26,4 +26,4 @@ biomcp protein features P00533
 
 ## Next
 
-The [protein guide](/user-guide/protein/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get pathway
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get human pathway details. Sources: reactome, wikipathways.
@@ -56,8 +56,8 @@ biomcp get pathway R-HSA-177929
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.pathway-card/12`](/reference/schemas/biomcp-pathway-card-12/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.pathway-card/12`](/schemas/pathway-card.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [pathway guide](/user-guide/pathway/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

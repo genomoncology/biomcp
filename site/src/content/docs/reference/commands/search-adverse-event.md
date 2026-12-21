@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search adverse-event
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Search drug, device and vaccine adverse events. Sources: faers, maude, vaers.
@@ -73,8 +73,8 @@ biomcp search adverse-event pembrolizumab --received-from 2024-01-01 \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.adverse-event-page/9`](/reference/schemas/biomcp-adverse-event-page-9/), [`biomcp.vaers-summary/6`](/reference/schemas/biomcp-vaers-summary-6/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.adverse-event-page/9`](/schemas/adverse-event-page.json), [`biomcp.vaers-summary/6`](/schemas/vaers-summary.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [adverse-event guide](/user-guide/adverse-event/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Safety reports](/drugs-and-safety/adverse-events/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

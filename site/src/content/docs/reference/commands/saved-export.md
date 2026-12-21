@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: saved export
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-21
 ---
 
 Export every saved search, list, note and kept search snapshot as typed JSON.
@@ -26,7 +26,7 @@ biomcp saved export
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.saved/1`](/reference/schemas/biomcp-saved-1/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.saved/1`](/schemas/saved.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

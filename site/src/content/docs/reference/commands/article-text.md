@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: article text
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Read body text. A bare PMID starts at part 1. Sources: europepmc, pmc-oa, pubmed.
@@ -44,8 +44,8 @@ biomcp article text PMC5606870 --part 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.article-cards/12`](/reference/schemas/biomcp-article-cards-12/), [`biomcp.article-text/10`](/reference/schemas/biomcp-article-text-10/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.article-cards/12`](/schemas/article-cards.json), [`biomcp.article-text/10`](/schemas/article-text-result.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [article guide](/user-guide/article/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Search and read biomedical literature](/how-to/find-articles/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

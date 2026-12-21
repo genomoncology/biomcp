@@ -7,7 +7,6 @@
     "examples": "node scripts/run-examples.mjs",
     "reference": "node scripts/gen-reference.mjs",
     "answers": "node scripts/gen-answers.mjs",
-    "schema-calls": "node scripts/map-schemas.mjs",
     "dev": "astro dev",
     "build": "node scripts/check-example-paths.mjs && node scripts/run-examples.mjs --check --exact-only && node scripts/readme.mjs --check && node scripts/gen-reference.mjs --check && node scripts/gen-answers.mjs && node scripts/astro-build.mjs && node scripts/agent-files.mjs && node scripts/host-files.mjs && node scripts/check.mjs",
     "landing": "node scripts/check-landing.mjs",

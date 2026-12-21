@@ -146,3 +146,7 @@ header .social-icons a:hover { text-decoration: underline; }
 @media (width < 32rem) {
   :is(.bm-table, [data-has-hero] table, .bm-clients table) { font-size: 0.875rem; }
 }
+
+/* The list of format files: one column on a phone, more when they fit. */
+.bm-files ul { columns: 20rem; padding-inline-start: 1.25rem; }
+.bm-files li { break-inside: avoid; margin-top: 0; padding-block: 0.25rem; }

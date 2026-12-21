@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get gwas
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get GWAS Catalog associations or studies. Sources: gwas.
@@ -53,8 +53,8 @@ biomcp get gwas GCST000035
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.gwas-ancestries/7`](/reference/schemas/biomcp-gwas-ancestries-7/), [`biomcp.gwas-association/8`](/reference/schemas/biomcp-gwas-association-8/), [`biomcp.gwas-loci/5`](/reference/schemas/biomcp-gwas-loci-5/), [`biomcp.gwas-page/10`](/reference/schemas/biomcp-gwas-page-10/), [`biomcp.gwas-study/8`](/reference/schemas/biomcp-gwas-study-8/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.gwas-ancestries/7`](/schemas/gwas-ancestries.json), [`biomcp.gwas-association/8`](/schemas/gwas-association.json), [`biomcp.gwas-loci/5`](/schemas/gwas-loci.json), [`biomcp.gwas-page/10`](/schemas/gwas-page.json), [`biomcp.gwas-study/8`](/schemas/gwas-study.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [gwas guide](/user-guide/gwas/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Diseases and phenotypes](/diseases-and-phenotypes/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

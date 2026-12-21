@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get protein
 kind: reference
-verified: 2026-12-19
+verified: 2026-12-21
 ---
 
 Get protein details and source annotations. Sources: chembl, complex-portal, hgnc, interpro, string-db, uniprot.
@@ -60,8 +60,8 @@ biomcp get protein EGFR
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.protein-card/14`](/reference/schemas/biomcp-protein-card-14/), [`biomcp.protein-function/5`](/reference/schemas/biomcp-protein-function-5/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.protein-card/14`](/schemas/protein-card.json), [`biomcp.protein-function/5`](/schemas/protein-function.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [protein guide](/user-guide/protein/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

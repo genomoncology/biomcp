@@ -58,7 +58,7 @@ fn docs_contract_usage_lines_parse() -> Check {
         }
     }
     assert!(
-        checked > 100,
+        checked > 90,
         "only {checked} usage lines found under {pages:?}"
     );
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
@@ -175,7 +175,7 @@ fn drug_search_explains_label_limits() -> Check {
         .join(" ");
     for text in [
         arguments,
-        fs::read_to_string(root().join("site/src/content/docs/user-guide/drug.mdx"))?,
+        fs::read_to_string(root().join("site/src/content/docs/drugs-and-safety/labels.mdx"))?,
     ] {
         let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
         for phrase in [

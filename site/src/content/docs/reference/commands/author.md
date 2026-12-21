@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: author
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Read papers attributed to a source author record.
@@ -26,4 +26,4 @@ biomcp help author
 
 ## Next
 
-The [author guide](/user-guide/author/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Search and read biomedical literature](/how-to/find-articles/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

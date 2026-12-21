@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search biomarker
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Search NCI biomarker concepts by name or synonym. Sources: nci.
@@ -43,8 +43,8 @@ biomcp search biomarker --source nci --name PD-L1
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.biomarker-page/6`](/reference/schemas/biomcp-biomarker-page-6/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.biomarker-page/6`](/schemas/biomarker-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [biomarker guide](/user-guide/biomarker/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[NCI](/sources/nci/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

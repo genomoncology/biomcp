@@ -30,13 +30,13 @@ test('the server map requires plain local paths on both sides', () => {
   }
 });
 
-test('the built site reports lost addresses, chains and bad metadata together', (t) => {
+test('the built site reports lost addresses, chains, bad metadata, big pages and changed files together', (t) => {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'site checks '));
   t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
   for (const dir of ['src', 'questions', 'examples']) fs.symlinkSync(path.resolve(dir), path.join(cwd, dir), 'dir');
   const dist = path.join(cwd, 'dist');
   fs.cpSync('dist', dist, { recursive: true });
-  const [lost, a, b, c] = pages().filter((p) => p.route !== '/');
+  const [lost, a, b, c, many, heavy, linked, noted] = pages().filter((p) => p.route !== '/');
   fs.unlinkSync(path.join(dist, lost.route, 'index.html'));
   fs.unlinkSync(path.join(dist, lost.twin));
   const mapFile = path.join(dist, 'redirects.json');
@@ -54,6 +54,16 @@ test('the built site reports lost addresses, chains and bad metadata together', 
       .replace(/<meta name="description" content="[^"]*"/, page === c ? '<meta name="other"' : '<meta name="description" content="Test fixture"');
     fs.writeFileSync(file, html);
   }
+  const change = (file, edit) => fs.writeFileSync(path.join(dist, file), edit(fs.readFileSync(path.join(dist, file), 'utf8')));
+  const add = (text) => (html) => html.replace('</main>', `${text}</main>`);
+  change(`${many.route}index.html`, add('<b>x</b>'.repeat(8_000)));
+  change(`${heavy.route}index.html`, add('x'.repeat(400_000)));
+  change(`${linked.route}index.html`, add('<a href="/user-guide/gene/">x</a><a href="/results">x</a><a href="https://biomcp.org/chain/">x</a>'));
+  change(`${linked.route}index.html`, (html) => html.replace('</header>', '<a href="/how-to/guide-workflows/">x</a></header>'));
+  change(noted.twin, (md) => md.replace('---\n', '---\ngoal: x\n'));
+  change('schemas/gene-cards.json', () => '{}');
+  fs.unlinkSync(path.join(dist, 'schemas/error.json'));
+  change('llms.txt', (text) => text.replace('/results.md', '/reference/settings.md').replace('> BioMCP is', '> It is'));
   const result = spawnSync(process.execPath, [path.resolve('scripts/check.mjs')], { cwd, encoding: 'utf8' });
   assert.equal(result.status, 1);
   for (const message of [
@@ -61,6 +71,19 @@ test('the built site reports lost addresses, chains and bad metadata together', 
     'redirect /chain/ -> /step/: the target is itself a redirect',
     'redirect /chain-alias/ -> /step: the target is itself a redirect',
     'redirect /chain-file/ -> /step.md/: the target is itself a redirect',
+    `${linked.route}: link /user-guide/gene/ needs a redirect; link to /genes-and-proteins/`,
+    `${linked.route}: link /results needs a redirect; link to /results/`,
+    `${linked.route}: link https://biomcp.org/chain/ needs a redirect`,
+    `${linked.route}: link /how-to/guide-workflows/ needs a redirect; link to /reference/use-cases/`,
+    `${noted.twin}: shows goal, reader or verified`,
+    '/schemas/gene-cards.json: missing, or differs from the checked-in schema',
+    '/schemas/error.json: missing, or differs from the checked-in schema',
+    'llms.txt: does not open with product.llmsIntro',
+    'llms.txt: does not list /results.md', 'llms.txt: lists /reference/settings.md',
     'duplicate title', 'duplicate description', 'missing title', 'missing description',
   ]) assert.ok(result.stderr.includes(message), `missing diagnostic: ${message}`);
+  // Each limit on its own: one page has too many elements in few bytes, the other the reverse.
+  for (const { route } of [many, heavy]) {
+    assert.match(result.stderr, new RegExp(`^${route}: \\d+ KB, \\d+ elements; the limit is 400 KB and 8000 elements`, 'm'));
+  }
 });

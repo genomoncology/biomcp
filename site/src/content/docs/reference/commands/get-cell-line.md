@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get cell-line
 kind: reference
-verified: 2026-12-16
+verified: 2026-12-21
 ---
 
 Get cell line details and cross-references. Sources: cellosaurus.
@@ -55,8 +55,8 @@ biomcp get cell-line CVCL_0004
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.cell-line-card/11`](/reference/schemas/biomcp-cell-line-card-11/), [`biomcp.cell-line-chembl/9`](/reference/schemas/biomcp-cell-line-chembl-9/), [`biomcp.cell-line-identity/8`](/reference/schemas/biomcp-cell-line-identity-8/), [`biomcp.cell-line-names/7`](/reference/schemas/biomcp-cell-line-names-7/), [`biomcp.cell-line-variants/9`](/reference/schemas/biomcp-cell-line-variants-9/), [`biomcp.cell-line-xrefs/8`](/reference/schemas/biomcp-cell-line-xrefs-8/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.cell-line-card/11`](/schemas/cell-line-card.json), [`biomcp.cell-line-chembl/9`](/schemas/cell-line-chembl.json), [`biomcp.cell-line-identity/8`](/schemas/cell-line-identity.json), [`biomcp.cell-line-names/7`](/schemas/cell-line-names.json), [`biomcp.cell-line-variants/9`](/schemas/cell-line-variants.json), [`biomcp.cell-line-xrefs/8`](/schemas/cell-line-xrefs.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [cell-line guide](/user-guide/cell-line/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Studies and cell lines](/studies-and-cell-lines/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

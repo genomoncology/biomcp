@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: saved delete
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Delete a saved search or list and its notes, one note with --note, or everything with --all; reply with what was deleted.
@@ -39,7 +39,7 @@ biomcp saved delete braf-genes
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.saved/1`](/reference/schemas/biomcp-saved-1/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.saved/1`](/schemas/saved.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

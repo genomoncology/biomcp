@@ -2,10 +2,11 @@ import { checkInstaller } from '../src/lib/installer.mjs';
 import { markdownRoute } from '../src/lib/markdown-route.mjs';
 // The site checks that run on the built site:
 //   front matter is complete, no two files make one page, the word list holds, prose never
-//   types the version, the README's install lines match, no broken internal link or anchor,
-//   every page has an incoming link, the agent and host files exist (with no raw component
-//   tag in a Markdown twin or the llms files, and llms-full.txt within its size), every old address
-//   (and its Markdown twin) still resolves, and each redirect lands on a built page.
+//   types the version, the README's install lines match, no broken internal link or anchor, no
+//   internal link that needs a redirect, every page has an incoming link, no page is too big for a
+//   phone, the agent and host files exist (with no raw component tag in a Markdown twin or the llms
+//   files, and llms-full.txt within its size), each reply schema file equals the checked-in one,
+//   every old address (and its Markdown twin) still resolves, and each redirect lands on a built page.
 // The other checks run earlier in npm run build: examples, generated reference, astro warnings.
 //   node scripts/check.mjs             the build check
 //   node scripts/check.mjs --publish   also fail on addresses the publishing step must serve
@@ -20,11 +21,16 @@ import product from '../product.config.mjs';
 import site from '../src/data/site.json' with { type: 'json' };
 import words from '../src/data/words.json' with { type: 'json' };
 import redirects from '../src/data/redirects.json' with { type: 'json' };
-import { pages, splitCode } from './pages.mjs';
+import { inIndex, pages, splitCode } from './pages.mjs';
+import { SCHEMAS, schemaFiles } from '../src/lib/schemas.mjs';
 import { replyStatuses } from '../src/lib/json-values.mjs';
 import { EXAMPLES, inputFiles, readExample } from '../src/lib/examples.mjs';
 // About 250,000 tokens of English: the most an agent with a large context can load whole.
 const LLMS_FULL_MAX_BYTES = 1_000_000;
+// Safari on a phone kept crashing on a 1.5 MB page with 28,600 elements; size is the likely cause.
+// A page over either limit fails.
+const PAGE_MAX_BYTES = 400_000;
+const PAGE_MAX_ELEMENTS = 8_000;
 
 const publish = process.argv.includes('--publish');
 const dist = path.resolve('dist');
@@ -144,6 +150,15 @@ const fileFor = (target) => {
   return null;
 };
 const exists = (target) => fileFor(target) !== null;
+// The redirects the server answers, with every Markdown twin.
+const map = JSON.parse(fs.readFileSync(path.join(dist, 'redirects.json'), 'utf8'));
+// The address to link to instead, when a reader who follows a link to this path would be redirected.
+const directAddress = (target) => {
+  const other = target.endsWith('/') ? target.slice(0, -1) : `${target}/`;
+  const moved = map[target]?.target ?? map[other]?.target;
+  if (moved) return moved;
+  return !target.endsWith('/') && fs.existsSync(path.join(dist, target, 'index.html')) ? other : null;
+};
 const isRedirect = (file) => /<meta http-equiv="refresh"/i.test(fs.readFileSync(file, 'utf8').slice(0, 2000));
 const idCache = new Map();
 const ids = (file) => {
@@ -178,6 +193,13 @@ for (const p of all) {
   }
   if (!html.includes(`<link rel="alternate" type="text/markdown" href="${p.twin}"`)) errors.push(`${p.route}: Markdown alternate link missing`);
   if (!main.includes(`href="${p.twin}"`) || !main.includes('data-copy-markdown')) errors.push(`${p.route}: Markdown controls missing`);
+  // Every link on the page, with the menu, header and footer.
+  for (const href of new Set([...html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)].map((m) => m[1].replaceAll('&amp;', '&')))) {
+    const url = new URL(href, new URL(p.route, product.site));
+    if (url.origin !== new URL(product.site).origin) continue;
+    const direct = directAddress(url.pathname);
+    if (direct) errors.push(`${p.route}: link ${href} needs a redirect; link to ${direct}`);
+  }
   for (const [, raw] of main.matchAll(/href="([^"]+)"/g)) {
     const href = raw.replaceAll('&amp;', '&');
     if (/^(https?:|mailto:)/.test(href)) continue;
@@ -196,15 +218,30 @@ for (const p of all) {
 }
 for (const [route, n] of incoming) if (n === 0 && route !== '/') errors.push(`${route}: no page links here`);
 
+// Page size: the bytes and elements a browser loads for one page, over every HTML file in the build.
+const sizes = [];
+for (const name of fs.readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'))) {
+  const html = fs.readFileSync(path.join(dist, name), 'utf8');
+  const elements = (html.replace(/<!--[\s\S]*?-->|(?<=<(script|style)\b[^>]*>)[\s\S]*?(?=<\/\1>)/g, '').match(/<[a-z]/gi) ?? []).length;
+  sizes.push({ page: `/${name.replace(/(^|\/)index\.html$/, '$1')}`, bytes: Buffer.byteLength(html), elements });
+}
+const size = (s) => `${s.page}: ${Math.ceil(s.bytes / 1000)} KB, ${s.elements} elements`;
+sizes.sort((a, b) => b.bytes - a.bytes);
+console.log(`largest pages:\n${sizes.slice(0, 10).map(size).join('\n')}`);
+for (const s of sizes) if (s.bytes > PAGE_MAX_BYTES || s.elements > PAGE_MAX_ELEMENTS) errors.push(`${size(s)}; the limit is ${PAGE_MAX_BYTES / 1000} KB and ${PAGE_MAX_ELEMENTS} elements, so a phone can open it`);
+
 // Agent files.
 const llms = path.join(dist, 'llms.txt');
 if (!fs.existsSync(llms) || !['llms-full.txt', 'llms-reference.txt'].every((f) => fs.existsSync(path.join(dist, f)))) errors.push('dist: llms.txt, llms-full.txt or llms-reference.txt missing');
 else {
   const text = fs.readFileSync(llms, 'utf8');
   for (const p of all) {
-    if (!fs.existsSync(path.join(dist, p.twin))) errors.push(`${p.twin}: Markdown twin missing`);
-    if (!text.includes(p.twin)) errors.push(`llms.txt: does not list ${p.twin}`);
+    const twin = path.join(dist, p.twin);
+    if (!fs.existsSync(twin)) errors.push(`${p.twin}: Markdown twin missing`);
+    else if (/^---\n(?:(?!---\n).*\n)*?(goal|reader|verified):/.test(fs.readFileSync(twin, 'utf8'))) errors.push(`${p.twin}: shows goal, reader or verified, notes for whoever writes the page`);
+    if (inIndex(p) !== text.includes(`(${new URL(p.twin, product.site).href})`)) errors.push(`llms.txt: ${inIndex(p) ? 'does not list' : 'lists'} ${p.twin}`);
   }
+  if (!text.startsWith(`# ${product.name}\n\n> ${product.llmsIntro}\n`)) errors.push('llms.txt: does not open with product.llmsIntro');
   // The guides' full text must fit an agent's context; the generated reference has its own file.
   const fullBytes = fs.statSync(path.join(dist, 'llms-full.txt')).size;
   if (fullBytes > LLMS_FULL_MAX_BYTES) errors.push(`llms-full.txt: ${fullBytes} bytes, over ${LLMS_FULL_MAX_BYTES}; move generated pages to llms-reference.txt`);
@@ -220,7 +257,6 @@ else {
 }
 
 // Check the actual file consumed by the server, including every Markdown twin.
-const map = JSON.parse(fs.readFileSync(path.join(dist, 'redirects.json'), 'utf8'));
 if (!isDeepStrictEqual(map, serverRedirects())) errors.push('dist/redirects.json differs from the source redirects');
 
 // Redirects: each lands on a built page, not on another redirect or a missing address.
@@ -260,6 +296,14 @@ for (const a of old) {
 
 errors.push(...checkInstaller(dist));
 
+// Reply schemas: each file opens at /schemas/NAME.json and equals the checked-in one.
+const formats = schemaFiles();
+if (!formats.length) errors.push(`${SCHEMAS}: no schema files`);
+for (const f of formats) {
+  const built = path.join(dist, 'schemas', f);
+  if (!fs.existsSync(built) || !fs.readFileSync(built).equals(fs.readFileSync(path.join(SCHEMAS, f)))) errors.push(`/schemas/${f}: missing, or differs from the checked-in schema`);
+}
+
 // Host files: sitemaps, robots.txt, version.json and the social card.
 for (const f of ['sitemap-index.xml', 'sitemap.xml', 'robots.txt', 'version.json', 'social-card.png']) if (!fs.existsSync(path.join(dist, f))) errors.push(`dist: ${f} missing`);
 if (fs.existsSync(path.join(dist, 'robots.txt')) && !fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8').includes(`Sitemap: ${new URL('/sitemap.xml', product.site).href}`)) errors.push('dist/robots.txt: does not name the sitemap');
@@ -276,7 +320,7 @@ if (fs.existsSync(card)) {
 const metadata = [
   { name: 'title', limit: 60, pattern: /<title>([^<]*)<\/title>/i },
   { name: 'description', limit: 155, pattern: /<meta name="description" content="([^"]*)"/i },
-].map((field) => ({ ...field, seen: new Map(), long: 0, exempt: 0 }));
+].map((field) => ({ ...field, seen: new Map(), long: 0 }));
 for (const p of all) {
   const file = path.join(dist, p.route, 'index.html');
   if (!fs.existsSync(file)) continue;
@@ -292,16 +336,15 @@ for (const p of all) {
     const length = [...value].length;
     if (length <= field.limit) continue;
     field.long++;
-    if (p.route.startsWith('/reference/schemas/')) field.exempt++;
-    else console.warn(`${p.route}: long ${field.name} (${length}/${field.limit}): ${value}`);
+    console.warn(`${p.route}: long ${field.name} (${length}/${field.limit}): ${value}`);
   }
   if (!/property="og:image"/.test(head) || !/name="twitter:image"/.test(head)) errors.push(`${p.route}: lacks og:image or twitter:image`);
 }
 
-for (const field of metadata) console.log(`${field.long} long ${field.name}s (${field.exempt} exempt)`);
+for (const field of metadata) console.log(`${field.long} long ${field.name}s`);
 if (notices.length) console.log(`publishing must serve:\n${notices.join('\n')}`);
 if (errors.length) {
   console.error(`${errors.length} check failure(s):\n` + errors.join('\n'));
   process.exit(1);
 }
-console.log(`checks passed: ${all.length} pages, ${anchors} anchors, ${Object.keys(redirects).length} redirects, ${old.length} old addresses`);
+console.log(`checks passed: ${all.length} pages, ${anchors} anchors, ${Object.keys(redirects).length} redirects, ${old.length} old addresses, ${formats.length} schema files`);

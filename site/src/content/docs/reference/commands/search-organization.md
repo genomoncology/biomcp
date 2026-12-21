@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search organization
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Search clinical research organizations. Sources: nci.
@@ -55,8 +55,8 @@ biomcp search organization --source nci --city Boston --state MA --limit 5
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.organization-page/7`](/reference/schemas/biomcp-organization-page-7/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.organization-page/7`](/schemas/organization-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [organization guide](/user-guide/organization/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[NCI](/sources/nci/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

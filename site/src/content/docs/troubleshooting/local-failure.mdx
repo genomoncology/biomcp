@@ -23,7 +23,7 @@ import Example from '../../../components/Example.astro';
 
 ### A sync that fails on your machine
 
-When `biomcp sync` gets its download but a step on your machine then fails, it exits with code 5, and its reply keeps the source's `failed` state and names the kind of local failure in `local_error`, such as `filesystem`, `database` or `busy`, without file paths. The [shared types reference](/reference/schemas/types/#reply_cacheproblem) lists every value. Fix that cause, such as a full disk or a cache folder another program has locked, and run the sync again. A cache folder BioMCP cannot open at all stops the command earlier, with the `local.failure` error above.
+When `biomcp sync` gets its download but a step on your machine then fails, it exits with code 5, and its reply keeps the source's `failed` state and names the kind of local failure in `local_error`, such as `filesystem`, `database` or `busy`, without file paths. The [reply envelope](/reference/envelope/#local_error) lists every value. Fix that cause, such as a full disk or a cache folder another program has locked, and run the sync again. A cache folder BioMCP cannot open at all stops the command earlier, with the `local.failure` error above.
 
 <span id="no_proxy-holds-an-ipv6-address-or-a-cidr-range"></span>
 
@@ -33,7 +33,7 @@ BioMCP accepts IPv6 addresses such as `::1` and IP ranges such as `10.0.0.0/8` i
 
 <Example id="ts-no-proxy" />
 
-Use [help network proxy](/reference/commands/help-network-proxy/) for supported forms and [company networks](/getting-started/api-keys/config-file/#company-networks) to configure an explicit proxy.
+See [company networks](/getting-started/api-keys/config-file/#company-networks) for supported forms and to configure an explicit proxy.
 
 **Confirm.** `biomcp --offline health` returns status `complete`.
 

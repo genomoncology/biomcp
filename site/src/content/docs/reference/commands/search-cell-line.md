@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search cell-line
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Search cell lines by name or identifier. Sources: cellosaurus.
@@ -46,8 +46,8 @@ biomcp search cell-line 'MV4;11'
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.cell-line-filtered-page/4`](/reference/schemas/biomcp-cell-line-filtered-page-4/), [`biomcp.cell-line-page/10`](/reference/schemas/biomcp-cell-line-page-10/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.cell-line-filtered-page/4`](/schemas/cell-line-filtered-page.json), [`biomcp.cell-line-page/10`](/schemas/cell-line-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [cell-line guide](/user-guide/cell-line/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Studies and cell lines](/studies-and-cell-lines/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: variant normalize
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Normalize reference-qualified genetic variant HGVS. Sources: car, mutalyzer, variantvalidator.
@@ -49,8 +49,8 @@ biomcp variant normalize --source variantvalidator \
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-normalization/9`](/reference/schemas/biomcp-variant-normalization-9/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.variant-normalization/9`](/schemas/variant-normalization.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [variant guide](/user-guide/variant/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Look up a variant](/how-to/annotate-variants/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

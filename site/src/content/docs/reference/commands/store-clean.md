@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: store clean
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Remove expired replies, [pools](/concepts/glossary/#pool) and snapshots and older incompatible cache files. Return removal counts in one bounded reply. Fresh state and [bundles](/concepts/glossary/#bundle) remain.
@@ -26,7 +26,7 @@ biomcp store clean
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.store-clean/5`](/reference/schemas/biomcp-store-clean-5/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.store-clean/5`](/schemas/store-clean.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

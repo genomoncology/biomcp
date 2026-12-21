@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get drug
 kind: reference
-verified: 2026-12-20
+verified: 2026-12-21
 ---
 
 Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-crl, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
@@ -92,8 +92,8 @@ biomcp get drug NDA208065 label-history --source drugsfda \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.drug-approvals/10`](/reference/schemas/biomcp-drug-approvals-10/), [`biomcp.drug-batch/1`](/reference/schemas/biomcp-drug-batch-1/), [`biomcp.drug-card/9`](/reference/schemas/biomcp-drug-card-9/), [`biomcp.drug-civic/15`](/reference/schemas/biomcp-drug-civic-15/), [`biomcp.drug-crl-card/1`](/reference/schemas/biomcp-drug-crl-card-1/), [`biomcp.drug-essential-medicines/2`](/reference/schemas/biomcp-drug-essential-medicines-2/), [`biomcp.drug-indications/11`](/reference/schemas/biomcp-drug-indications-11/), [`biomcp.drug-interactions/10`](/reference/schemas/biomcp-drug-interactions-10/), [`biomcp.drug-label-history/2`](/reference/schemas/biomcp-drug-label-history-2/), [`biomcp.drug-label/9`](/reference/schemas/biomcp-drug-label-9/), [`biomcp.drug-markets/3`](/reference/schemas/biomcp-drug-markets-3/), [`biomcp.drug-recall-card/5`](/reference/schemas/biomcp-drug-recall-card-5/), [`biomcp.drug-regulatory/9`](/reference/schemas/biomcp-drug-regulatory-9/), [`biomcp.drug-safety-communication/2`](/reference/schemas/biomcp-drug-safety-communication-2/), [`biomcp.drug-sections/6`](/reference/schemas/biomcp-drug-sections-6/), [`biomcp.drug-targets/10`](/reference/schemas/biomcp-drug-targets-10/), [`biomcp.drug-who-card/5`](/reference/schemas/biomcp-drug-who-card-5/), [`biomcp.drug-xrefs/7`](/reference/schemas/biomcp-drug-xrefs-7/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.drug-approvals/10`](/schemas/drug-approvals.json), [`biomcp.drug-batch/1`](/schemas/drug-batch.json), [`biomcp.drug-card/9`](/schemas/drug-card.json), [`biomcp.drug-civic/15`](/schemas/drug-civic.json), [`biomcp.drug-crl-card/1`](/schemas/drug-crl-card.json), [`biomcp.drug-essential-medicines/2`](/schemas/drug-essential-medicines.json), [`biomcp.drug-indications/11`](/schemas/drug-indications.json), [`biomcp.drug-interactions/10`](/schemas/drug-interactions.json), [`biomcp.drug-label-history/2`](/schemas/drug-label-history.json), [`biomcp.drug-label/9`](/schemas/drug-label.json), [`biomcp.drug-markets/3`](/schemas/drug-markets.json), [`biomcp.drug-recall-card/5`](/schemas/drug-recall-card.json), [`biomcp.drug-regulatory/9`](/schemas/drug-regulatory.json), [`biomcp.drug-safety-communication/2`](/schemas/drug-safety-communication.json), [`biomcp.drug-sections/6`](/schemas/drug-sections.json), [`biomcp.drug-targets/10`](/schemas/drug-targets.json), [`biomcp.drug-who-card/5`](/schemas/drug-who-card.json), [`biomcp.drug-xrefs/7`](/schemas/drug-xrefs.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [drug guide](/user-guide/drug/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Drugs and safety](/drugs-and-safety/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

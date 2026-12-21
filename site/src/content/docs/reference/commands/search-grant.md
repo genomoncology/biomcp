@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search grant
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Search NIH RePORTER research grants by topic, investigator, organization and fiscal year. Sources: nih-reporter.
@@ -40,8 +40,8 @@ biomcp search grant 'KRAS G12C' --limit 3
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.grant-page/2`](/reference/schemas/biomcp-grant-page-2/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.grant-page/2`](/schemas/grant-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [grant guide](/user-guide/grant/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[NIH RePORTER](/sources/nih-reporter/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

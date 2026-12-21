@@ -1,0 +1,208 @@
+---
+title: Reply formats
+description: What a BioMCP reply looks like, how to read its status and
+  problems, and the JSON Schema file of every format.
+goal: Read a first BioMCP reply, and find the schema file of its format.
+reader: Someone reading a BioMCP reply for the first time
+kind: reference
+verified: 2026-12-21
+---
+
+import Example from '../../../../components/Example.astro';
+
+BioMCP answers a command with one JSON object, called a reply. This shortened reply says how often gnomAD saw the variant BRAF V600E:
+
+<Example id="reply-format" />
+
+| Field | What it tells you |
+| --- | --- |
+| `schema` | The name and version of this format. |
+| `status` | Whether you got a full answer. |
+| `result` | The answer. Here `ac` counts the copies of the variant gnomAD saw, among the `an` copies it read. |
+| `sources` | Which sources BioMCP asked, and whether each one answered. `car` is the ClinGen Allele Registry. |
+| `problems` | Values BioMCP could not read. Most replies have none. |
+
+Many replies also have `next`, a list of commands you can run next, such as one for the next page.
+
+## Read the status
+
+- `complete`: you have the full answer. A search that found nothing is also `complete`.
+- `partial`: there is an answer, but part of it is missing or may be out of date. The `incomplete` list says which part.
+- `absent`: the sources answered, and none has this record.
+- `failed`: no source gave an answer. Look at `sources` for the reason, then try again.
+
+If the command itself was wrong, the reply has an `error` that says how to fix it. [Reply envelope](/reference/envelope/) lists every value.
+
+## Read the problems
+
+Each entry names one value from a source that BioMCP could not read or had to leave out. The rest of the reply still stands. In the example, gnomAD sent a `joint.dataset_version` that BioMCP does not recognize, so check that one field with gnomAD if you need it. [Problem codes](/reference/envelope/#problemscode) explains each `code`.
+
+## Format files
+
+If you write a program that reads replies, find the name in `schema` below. Each link opens a JSON Schema file that defines every field. The number goes up when a format changes.
+
+<div class="bm-files">
+
+- [`biomcp.adverse-event-devices/8`](/schemas/adverse-event-devices.json)
+- [`biomcp.adverse-event-drugs/8`](/schemas/adverse-event-drugs.json)
+- [`biomcp.adverse-event-faers-card/9`](/schemas/adverse-event-faers-card.json)
+- [`biomcp.adverse-event-identifiers/6`](/schemas/adverse-event-identifiers.json)
+- [`biomcp.adverse-event-maude-card/8`](/schemas/adverse-event-maude-card.json)
+- [`biomcp.adverse-event-narrative/7`](/schemas/adverse-event-narrative.json)
+- [`biomcp.adverse-event-page/9`](/schemas/adverse-event-page.json)
+- [`biomcp.adverse-event-reactions/8`](/schemas/adverse-event-reactions.json)
+- [`biomcp.article-cards/12`](/schemas/article-cards.json)
+- [`biomcp.article-edges/15`](/schemas/article-edge-page.json)
+- [`biomcp.article-evidence/8`](/schemas/article-evidence-result.json)
+- [`biomcp.article-page/14`](/schemas/article-page.json)
+- [`biomcp.article-pdf/8`](/schemas/article-pdf-result.json)
+- [`biomcp.article-recommendations/14`](/schemas/article-recommendations.json)
+- [`biomcp.article-supplement/9`](/schemas/article-supplement-result.json)
+- [`biomcp.article-text/10`](/schemas/article-text-result.json)
+- [`biomcp.author-card/8`](/schemas/author-card.json)
+- [`biomcp.author-page/7`](/schemas/author-page.json)
+- [`biomcp.author-paper-details/8`](/schemas/author-paper-details.json)
+- [`biomcp.author-papers/7`](/schemas/author-papers.json)
+- [`biomcp.biomarker-page/6`](/schemas/biomarker-page.json)
+- [`biomcp.biomarker-result/6`](/schemas/biomarker-result.json)
+- [`biomcp.cell-line-assay-count/8`](/schemas/cell-line-assay-count.json)
+- [`biomcp.cell-line-card/11`](/schemas/cell-line-card.json)
+- [`biomcp.cell-line-chembl/9`](/schemas/cell-line-chembl.json)
+- [`biomcp.cell-line-filtered-page/4`](/schemas/cell-line-filtered-page.json)
+- [`biomcp.cell-line-identity/8`](/schemas/cell-line-identity.json)
+- [`biomcp.cell-line-names/7`](/schemas/cell-line-names.json)
+- [`biomcp.cell-line-page/10`](/schemas/cell-line-page.json)
+- [`biomcp.cell-line-variants/9`](/schemas/cell-line-variants.json)
+- [`biomcp.cell-line-xrefs/8`](/schemas/cell-line-xrefs.json)
+- [`biomcp.diagnostic-card/6`](/schemas/diagnostic-card.json)
+- [`biomcp.diagnostic-companion/7`](/schemas/diagnostic-companion.json)
+- [`biomcp.diagnostic-conditions/7`](/schemas/diagnostic-conditions.json)
+- [`biomcp.diagnostic-genes/7`](/schemas/diagnostic-genes.json)
+- [`biomcp.diagnostic-methods/5`](/schemas/diagnostic-methods.json)
+- [`biomcp.diagnostic-page/8`](/schemas/diagnostic-page.json)
+- [`biomcp.diagnostic-regulatory/4`](/schemas/diagnostic-regulatory.json)
+- [`biomcp.diagnostic-summary/2`](/schemas/diagnostic-summary.json)
+- [`biomcp.diagnostic-supplements/4`](/schemas/diagnostic-supplements.json)
+- [`biomcp.disease-card/8`](/schemas/disease-card.json)
+- [`biomcp.disease-genes/11`](/schemas/disease-genes.json)
+- [`biomcp.disease-hierarchy/7`](/schemas/disease-hierarchy.json)
+- [`biomcp.disease-hpo-page/1`](/schemas/disease-hpo-page.json)
+- [`biomcp.disease-incidence/9`](/schemas/disease-incidence.json)
+- [`biomcp.disease-page/7`](/schemas/disease-page.json)
+- [`biomcp.disease-phenotypes/11`](/schemas/disease-phenotypes.json)
+- [`biomcp.disease-prevalence/3`](/schemas/disease-prevalence.json)
+- [`biomcp.disease-sites/7`](/schemas/disease-sites.json)
+- [`biomcp.disease-survival/9`](/schemas/disease-survival.json)
+- [`biomcp.disease-synonyms/7`](/schemas/disease-synonyms.json)
+- [`biomcp.disease-validity/1`](/schemas/disease-validity.json)
+- [`biomcp.disease-xrefs/7`](/schemas/disease-xrefs.json)
+- [`biomcp.drug-approvals/10`](/schemas/drug-approvals.json)
+- [`biomcp.drug-batch/1`](/schemas/drug-batch.json)
+- [`biomcp.drug-card/9`](/schemas/drug-card.json)
+- [`biomcp.drug-civic/15`](/schemas/drug-civic.json)
+- [`biomcp.drug-crl-card/1`](/schemas/drug-crl-card.json)
+- [`biomcp.drug-crl-page/1`](/schemas/drug-crl-page.json)
+- [`biomcp.drug-essential-medicines/2`](/schemas/drug-essential-medicines.json)
+- [`biomcp.drug-fda-page/9`](/schemas/drug-fda-page.json)
+- [`biomcp.drug-indications/11`](/schemas/drug-indications.json)
+- [`biomcp.drug-interactions/10`](/schemas/drug-interactions.json)
+- [`biomcp.drug-label-history/2`](/schemas/drug-label-history.json)
+- [`biomcp.drug-label/9`](/schemas/drug-label.json)
+- [`biomcp.drug-markets/3`](/schemas/drug-markets.json)
+- [`biomcp.drug-page/9`](/schemas/drug-page.json)
+- [`biomcp.drug-purple-book-page/2`](/schemas/drug-purple-book-page.json)
+- [`biomcp.drug-purple-book-products/2`](/schemas/drug-purple-book-products.json)
+- [`biomcp.drug-recall-card/5`](/schemas/drug-recall-card.json)
+- [`biomcp.drug-recall-page/6`](/schemas/drug-recall-page.json)
+- [`biomcp.drug-regulatory/9`](/schemas/drug-regulatory.json)
+- [`biomcp.drug-safety-communication/2`](/schemas/drug-safety-communication.json)
+- [`biomcp.drug-safety-communications/2`](/schemas/drug-safety-communications.json)
+- [`biomcp.drug-safety-signal-page/1`](/schemas/drug-safety-signal-page.json)
+- [`biomcp.drug-sections/6`](/schemas/drug-sections.json)
+- [`biomcp.drug-targets/10`](/schemas/drug-targets.json)
+- [`biomcp.drug-who-card/5`](/schemas/drug-who-card.json)
+- [`biomcp.drug-who-page/7`](/schemas/drug-who-page.json)
+- [`biomcp.drug-withdrawal-page/1`](/schemas/drug-withdrawal-page.json)
+- [`biomcp.drug-xrefs/7`](/schemas/drug-xrefs.json)
+- [`biomcp.error/5`](/schemas/error.json)
+- [`biomcp.gene-cards/16`](/schemas/gene-cards.json)
+- [`biomcp.gene-page/10`](/schemas/gene-page.json)
+- [`biomcp.grant-page/2`](/schemas/grant-page.json)
+- [`biomcp.gwas-ancestries/7`](/schemas/gwas-ancestries.json)
+- [`biomcp.gwas-association/8`](/schemas/gwas-association.json)
+- [`biomcp.gwas-loci/5`](/schemas/gwas-loci.json)
+- [`biomcp.gwas-page/10`](/schemas/gwas-page.json)
+- [`biomcp.gwas-study-page/3`](/schemas/gwas-study-page.json)
+- [`biomcp.gwas-study/8`](/schemas/gwas-study.json)
+- [`biomcp.health/7`](/schemas/health.json)
+- [`biomcp.help/7`](/schemas/help.json)
+- [`biomcp.key-check/1`](/schemas/key-check.json)
+- [`biomcp.key/6`](/schemas/key.json)
+- [`biomcp.nci-trial-cards/15`](/schemas/nci-trial-cards.json)
+- [`biomcp.nci-trial-page/17`](/schemas/nci-trial-page.json)
+- [`biomcp.orcid-works/10`](/schemas/orcid-works.json)
+- [`biomcp.organization-page/7`](/schemas/organization-page.json)
+- [`biomcp.pathway-card/12`](/schemas/pathway-card.json)
+- [`biomcp.pathway-events/8`](/schemas/pathway-events.json)
+- [`biomcp.pathway-genes/11`](/schemas/pathway-genes.json)
+- [`biomcp.pathway-page/10`](/schemas/pathway-page.json)
+- [`biomcp.pgx-annotation/7`](/schemas/pgx-annotation.json)
+- [`biomcp.pgx-annotations/7`](/schemas/pgx-annotations.json)
+- [`biomcp.pgx-card/6`](/schemas/pgx-card.json)
+- [`biomcp.pgx-diplotype/5`](/schemas/pgx-diplotype.json)
+- [`biomcp.pgx-discovery/2`](/schemas/pgx-discovery.json)
+- [`biomcp.pgx-guidelines/5`](/schemas/pgx-guidelines.json)
+- [`biomcp.pgx-page/8`](/schemas/pgx-page.json)
+- [`biomcp.pgx-recommendations/7`](/schemas/pgx-recommendations.json)
+- [`biomcp.phenotype-ancestors/2`](/schemas/phenotype-ancestors.json)
+- [`biomcp.phenotype-card/7`](/schemas/phenotype-card.json)
+- [`biomcp.phenotype-diseases/9`](/schemas/phenotype-diseases.json)
+- [`biomcp.phenotype-genes/9`](/schemas/phenotype-genes.json)
+- [`biomcp.phenotype-hierarchy/7`](/schemas/phenotype-hierarchy.json)
+- [`biomcp.phenotype-matches/2`](/schemas/phenotype-matches.json)
+- [`biomcp.phenotype-search/7`](/schemas/phenotype-search.json)
+- [`biomcp.phenotype-synonyms/6`](/schemas/phenotype-synonyms.json)
+- [`biomcp.phenotype-xrefs/6`](/schemas/phenotype-xrefs.json)
+- [`biomcp.protein-card/14`](/schemas/protein-card.json)
+- [`biomcp.protein-complex-members/5`](/schemas/protein-complex-members.json)
+- [`biomcp.protein-complexes/7`](/schemas/protein-complexes.json)
+- [`biomcp.protein-domains/10`](/schemas/protein-domains.json)
+- [`biomcp.protein-features/8`](/schemas/protein-features.json)
+- [`biomcp.protein-function/5`](/schemas/protein-function.json)
+- [`biomcp.protein-isoforms/5`](/schemas/protein-isoforms.json)
+- [`biomcp.protein-page/6`](/schemas/protein-page.json)
+- [`biomcp.protein-sequence/6`](/schemas/protein-sequence.json)
+- [`biomcp.protein-structures/6`](/schemas/protein-structures.json)
+- [`biomcp.registered-keys/6`](/schemas/registered-keys.json)
+- [`biomcp.saved/1`](/schemas/saved.json)
+- [`biomcp.schema-catalog/5`](/schemas/schema-catalog.json)
+- [`biomcp.store-clean/5`](/schemas/store-clean.json)
+- [`biomcp.study-card/9`](/schemas/study-card.json)
+- [`biomcp.study-copy-number/1`](/schemas/study-copy-number.json)
+- [`biomcp.study-files/5`](/schemas/study-files.json)
+- [`biomcp.study-mutations/2`](/schemas/study-mutations.json)
+- [`biomcp.study-page/7`](/schemas/study-page.json)
+- [`biomcp.study-profiles/5`](/schemas/study-profiles.json)
+- [`biomcp.study-sample-lists/6`](/schemas/study-sample-lists.json)
+- [`biomcp.study-samples/2`](/schemas/study-samples.json)
+- [`biomcp.study-structural-variants/1`](/schemas/study-structural-variants.json)
+- [`biomcp.switchable-sources/2`](/schemas/switchable-sources.json)
+- [`biomcp.sync/8`](/schemas/sync.json)
+- [`biomcp.trial-cards/16`](/schemas/trial-cards.json)
+- [`biomcp.trial-document-text/2`](/schemas/trial-document-read-result.json)
+- [`biomcp.trial-document/9`](/schemas/trial-document-result.json)
+- [`biomcp.trial-page/21`](/schemas/trial-page.json)
+- [`biomcp.vaers-summary/6`](/schemas/vaers-summary.json)
+- [`biomcp.variant-assertions/12`](/schemas/variant-assertions-result.json)
+- [`biomcp.variant-card/19`](/schemas/variant-card.json)
+- [`biomcp.variant-normalization/9`](/schemas/variant-normalization.json)
+- [`biomcp.variant-page/20`](/schemas/variant-page.json)
+- [`biomcp.variant-population/17`](/schemas/variant-population-result.json)
+- [`biomcp.variant-recurrence/14`](/schemas/variant-recurrence.json)
+- [`biomcp.wikipathways-sync/5`](/schemas/wikipathways-sync.json)
+
+</div>
+
+## Next
+
+[Read BioMCP results](/results/) shows a partial, a failed and an empty reply.

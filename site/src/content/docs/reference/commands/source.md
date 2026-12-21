@@ -6,7 +6,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: source
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-21
 ---
 
 List source names as JSON. No source requests or key reads.
@@ -25,7 +25,7 @@ biomcp source list
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.switchable-sources/2`](/reference/schemas/biomcp-switchable-sources-2/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.switchable-sources/2`](/schemas/switchable-sources.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

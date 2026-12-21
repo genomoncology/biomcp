@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search article
 kind: reference
-verified: 2026-12-16
+verified: 2026-12-21
 ---
 
 Search research articles and biomedical papers. Sources: europepmc, litsense, litvar, pubmed, pubtator, semantic-scholar.
@@ -66,8 +66,8 @@ biomcp search article 'KRAS G12C sotorasib' --since 2024 --sort date --limit 5
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.article-page/14`](/reference/schemas/biomcp-article-page-14/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.article-page/14`](/schemas/article-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [article guide](/user-guide/article/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Search and read biomedical literature](/how-to/find-articles/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

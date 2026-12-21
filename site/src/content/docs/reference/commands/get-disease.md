@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get disease
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get disease details and source statistics. Sources: clingen, gencc, monarch, mydisease, ols, orphadata, seer.
@@ -74,8 +74,8 @@ biomcp get disease 55 survival --source seer --sex 3 --race 1 --age-range 1 \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.disease-card/8`](/reference/schemas/biomcp-disease-card-8/), [`biomcp.disease-genes/11`](/reference/schemas/biomcp-disease-genes-11/), [`biomcp.disease-hierarchy/7`](/reference/schemas/biomcp-disease-hierarchy-7/), [`biomcp.disease-hpo-page/1`](/reference/schemas/biomcp-disease-hpo-page-1/), [`biomcp.disease-incidence/9`](/reference/schemas/biomcp-disease-incidence-9/), [`biomcp.disease-page/7`](/reference/schemas/biomcp-disease-page-7/), [`biomcp.disease-phenotypes/11`](/reference/schemas/biomcp-disease-phenotypes-11/), [`biomcp.disease-prevalence/3`](/reference/schemas/biomcp-disease-prevalence-3/), [`biomcp.disease-sites/7`](/reference/schemas/biomcp-disease-sites-7/), [`biomcp.disease-survival/9`](/reference/schemas/biomcp-disease-survival-9/), [`biomcp.disease-synonyms/7`](/reference/schemas/biomcp-disease-synonyms-7/), [`biomcp.disease-validity/1`](/reference/schemas/biomcp-disease-validity-1/), [`biomcp.disease-xrefs/7`](/reference/schemas/biomcp-disease-xrefs-7/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.disease-card/8`](/schemas/disease-card.json), [`biomcp.disease-genes/11`](/schemas/disease-genes.json), [`biomcp.disease-hierarchy/7`](/schemas/disease-hierarchy.json), [`biomcp.disease-hpo-page/1`](/schemas/disease-hpo-page.json), [`biomcp.disease-incidence/9`](/schemas/disease-incidence.json), [`biomcp.disease-page/7`](/schemas/disease-page.json), [`biomcp.disease-phenotypes/11`](/schemas/disease-phenotypes.json), [`biomcp.disease-prevalence/3`](/schemas/disease-prevalence.json), [`biomcp.disease-sites/7`](/schemas/disease-sites.json), [`biomcp.disease-survival/9`](/schemas/disease-survival.json), [`biomcp.disease-synonyms/7`](/schemas/disease-synonyms.json), [`biomcp.disease-validity/1`](/schemas/disease-validity.json), [`biomcp.disease-xrefs/7`](/schemas/disease-xrefs.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [disease guide](/user-guide/disease/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Diseases and phenotypes](/diseases-and-phenotypes/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

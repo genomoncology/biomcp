@@ -5,7 +5,7 @@ description: The 19 BioMCP 1.0.0 entities, their search and get commands,
 goal: Find which commands and sections each BioMCP entity has.
 reader: A BioMCP user or agent choosing a command
 kind: reference
-verified: 2026-12-19
+verified: 2026-12-21
 ---
 
 BioMCP groups commands by [entity](/concepts/progressive-disclosure/#entities), the kind of record they read. Each row lists the entity's commands and the [section words](/concepts/progressive-disclosure/#sections-disclose-more) its `get` command accepts.
@@ -31,3 +31,24 @@ BioMCP groups commands by [entity](/concepts/progressive-disclosure/#entities), 
 | trial | [search trial](/reference/commands/search-trial/)<br/>[get trial](/reference/commands/get-trial/)<br/>[trial document](/reference/commands/trial-document/)<br/>[trial](/reference/commands/trial/) | `eligibility` `outcomes` `results` `flow` `baseline` `arms` `locations` `contacts` `references` `documents` `all` `diseases` `summary` |
 | variant | [variant assertions](/reference/commands/variant-assertions/)<br/>[get variant](/reference/commands/get-variant/)<br/>[variant population](/reference/commands/variant-population/)<br/>[search variant](/reference/commands/search-variant/)<br/>[variant recurrence](/reference/commands/variant-recurrence/)<br/>[variant normalize](/reference/commands/variant-normalize/)<br/>[variant](/reference/commands/variant/) | `clinvar` `erepo` `population` `gwas` `civic` `alphagenome` `oncokb` `hotspots` `predict` `conservation` `cosmic` `all` |
 | grant | [search grant](/reference/commands/search-grant/) |  |
+
+## Links between records
+
+To move from one kind of record to another, read a section with `get` or add an option to `search`. A link repeats what the source says; it does not decide what the link means clinically.
+
+| From | To |
+| --- | --- |
+| adverse-event | drug: `get adverse-event` section `drugs` |
+| author | article: `search article --author` |
+| biomarker | diagnostic: `search diagnostic --biomarker` |
+| cell-line | variant: `get cell-line` section `variants` |
+| diagnostic | gene: `get diagnostic` section `genes` |
+| disease | article: `search article --disease`<br/>cell-line: `search cell-line --disease`<br/>gene: `get disease` section `genes`<br/>phenotype: `get disease` section `phenotypes` |
+| drug | adverse-event: `search adverse-event --drug`<br/>article: `search article --drug`<br/>pgx: `search pgx --drug` |
+| gene | article: `search article --gene`<br/>cell-line: `search cell-line --gene`<br/>diagnostic: `search diagnostic --gene`<br/>diagnostic: `search diagnostic --gene-id`<br/>gwas: `search gwas --gene`<br/>pathway: `get gene` section `pathways`<br/>pathway: `search pathway --gene`<br/>pgx: `search pgx --gene`<br/>protein: `get gene` section `protein`<br/>protein: `search protein --gene`<br/>trial: `search trial --gene`<br/>variant: `search variant --gene` |
+| pathway | gene: `get pathway` section `genes` |
+| phenotype | disease: `get phenotype` section `diseases`<br/>disease: `search disease --phenotype`<br/>gene: `get phenotype` section `genes` |
+| protein | cell-line: `search cell-line --protein`<br/>disease: `get protein` section `diseases`<br/>variant: `search variant --protein` |
+| study | gwas: `search gwas --study` |
+| trial | disease: `get trial` section `diseases` |
+| variant | article: `search article --variant`<br/>gwas: `get variant` section `gwas`<br/>gwas: `search gwas --variant`<br/>pgx: `search pgx --variant`<br/>trial: `search trial --variant` |

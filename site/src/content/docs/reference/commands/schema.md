@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: schema
 kind: reference
-verified: 2026-12-08
+verified: 2026-12-21
 ---
 
 List every schema identity and description with biomcp schema, or print one schema artifact with biomcp schema ID.
@@ -36,8 +36,8 @@ biomcp schema biomcp.help/7
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.schema-catalog/5`](/reference/schemas/biomcp-schema-catalog-5/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.schema-catalog/5`](/schemas/schema-catalog.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-[Reply schemas](/reference/schemas/) lists every reply schema. The [commands index](/reference/commands/) lists every command.
+[Reply formats](/reference/schemas/) explains a reply and lists every format. The [commands index](/reference/commands/) lists every command.

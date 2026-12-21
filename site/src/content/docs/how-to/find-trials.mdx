@@ -32,7 +32,7 @@ Useful filters: `--condition`, `--gene`, `--variant`, `--intervention`, `--statu
 
 <Example id="trial-count" />
 
-`count` is ClinicalTrials.gov's own total for those filters. Pages hold up to 100 rows with `--limit 100`; the reply's `next` command carries the registry's page token.
+`count` is ClinicalTrials.gov's own total for those filters. Pages hold up to 100 rows with `--limit 100`; the reply's `next` command carries the registry's page token. Run it unchanged to keep the same filters. If the registry refuses the token, [start the search again](/troubleshooting/usage-errors/#usagearguments-expected-a-supported-command-with-checked-arguments).
 
 ## 3. Read one trial
 
@@ -64,7 +64,7 @@ To find serious events in the cardiac disorders table, run `biomcp get trial NCT
 
 <Example id="trial-nci-nokey" status="failed" />
 
-The only source was skipped, so the status is `failed` and BioMCP exits with code 4. This run had no NCI key. With your NCI key set, NCI disease filters take NCI Thesaurus (NCIt) codes such as `C3224`, and `--keyword` takes free text; [`help key nci`](/reference/commands/help-key-nci/) names the key's settings. NCI rows name each trial by its NCI ID (`id.namespace` is `nci`) and give its NCT ID, when NCI lists one, in `secondary_ids`; `get trial` takes the NCT ID. BioMCP never falls back from one registry to the other.
+The only source was skipped, so the status is `failed` and BioMCP exits with code 4. This run had no NCI key. With your NCI key set, NCI disease filters take NCI Thesaurus (NCIt) codes such as `C3224`, and `--keyword` takes free text; [`biomcp key set nci`](/reference/commands/key-set/) stores the key. NCI rows name each trial by its NCI ID (`id.namespace` is `nci`) and give its NCT ID, when NCI lists one, in `secondary_ids`; `get trial` takes the NCT ID. BioMCP never falls back from one registry to the other.
 
 ## Make a screen complete
 
@@ -87,7 +87,7 @@ Registry text is written by sponsors and can be out of date. A listing is not an
 
 ## Related
 
-- [Trial guide](/user-guide/trial/): every trial command at work
+- [Entities and sections](/reference/entities/): every trial command
 - Reference: [search trial](/reference/commands/search-trial/), [get trial](/reference/commands/get-trial/), [trial document](/reference/commands/trial-document/)
 - Sources: [ClinicalTrials.gov](/sources/clinicaltrials-gov/), [NCI](/sources/nci/)
 

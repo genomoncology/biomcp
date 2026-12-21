@@ -3,6 +3,8 @@ export default {
   name: 'BioMCP',
   site: 'https://biomcp.org',
   description: 'BioMCP is a command line tool and MCP server that searches and fetches biomedical data from public sources: genes, variants, trials, articles, drugs, diseases and more.',
+  // The paragraph that opens llms.txt.
+  llmsIntro: 'BioMCP is a free, open-source MCP server and command line tool for searching public biomedical sources: clinical trials, drugs, genes, variants, diseases and papers. To connect an AI app, add https://biomcp.org/mcp and sign in with Google. To run it locally, install `biomcp-cli`.',
   binary: 'biomcp',
   binDir: process.env.BIOMCP_SITE_BIN_DIR ?? '../target/debug',
   // The command that prints the version (and the build commit, when the program reports one).
@@ -48,40 +50,37 @@ export default {
     tagline: 'A command line tool and MCP server for biomedical data from public sources: genes, variants, trials, articles and drugs.',
     command: 'biomcp get gene BRAF',
   },
-  // A link to a heading inside a closed <details> block (the schema pages' other types) opens it.
-  head: [{ tag: 'script', content: "(()=>{const o=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);const d=el&&el.closest('details');if(d&&!d.open){d.open=true;el.scrollIntoView();}};addEventListener('hashchange',o);addEventListener('DOMContentLoaded',o);})();" }],
   social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/genomoncology/biomcp' }],
   // The landing checks (scripts/check-landing.mjs, npm run landing): which generator writes which pages.
   // pattern matches the path under src/content/docs.
   landing: {
     generators: [
       { pattern: '^answers/', generator: 'scripts/gen-answers.mjs', template: 'answers page', source: 'the question list entry in questions/' },
-      { pattern: '^reference/schemas/', generator: 'scripts/gen-reference.mjs', template: 'schema page', source: "the program's JSON schemas, written by the generator" },
       { pattern: '^reference/commands/', generator: 'scripts/gen-reference.mjs', template: 'command page', source: "the program's help text, written by the generator" },
       { pattern: '^reference/', generator: 'scripts/gen-reference.mjs', template: 'reference page', source: "the program's help text or registry, written by the generator" },
       { pattern: '^sources/(?!index\\.)', generator: 'scripts/gen-reference.mjs', template: 'source page', source: "the program's source registry and src/data/sources.yaml, written by the generator" },
     ],
   },
+  // Sections llms.txt leaves out: it lists guides, Answers and sources, and links the command list once.
+  notIndexed: ['reference', 'blog', 'articles'],
   // The spine in reading order, for llms.txt. Slugs.
   spine: [
     '', 'getting-started/use-the-mcp', 'getting-started/installation', 'getting-started/first-query', 'getting-started/mcp-clients', 'concepts/progressive-disclosure', 'results',
     'how-to/find-articles', 'how-to/find-trials', 'how-to/annotate-variants', 'genes-and-proteins', 'drugs-and-safety',
     'diseases-and-phenotypes', 'studies-and-cell-lines',
-    'sources', 'getting-started/api-keys', 'local-data', 'getting-started/remote-http', 'troubleshooting', 'upgrade-from-0-9', 'reference',
+    'sources', 'getting-started/api-keys', 'local-data', 'getting-started/remote-http', 'troubleshooting', 'upgrade-from-0-9', 'reference/commands',
   ],
-  sectionNames: { answers: 'Answers', reference: 'Reference', blog: 'Blog', articles: 'Articles', 'user-guide': 'Entities', sources: 'Sources', 'how-to': 'How-to', 'getting-started': 'Getting started', concepts: 'Concepts' },
+  sectionNames: { answers: 'Answers', reference: 'Reference', blog: 'Blog', articles: 'Articles', sources: 'Sources' },
   sidebar: [
     { label: 'Start', items: ['getting-started/use-the-mcp', 'getting-started/installation', 'getting-started/first-query',
-      { label: 'Connect an agent', collapsed: true, items: ['getting-started/mcp-clients', 'getting-started/mcp-clients/claude-desktop', 'getting-started/mcp-clients/claude-code', 'getting-started/mcp-clients/chatgpt', 'getting-started/mcp-clients/codex', 'getting-started/mcp-clients/cursor', 'getting-started/mcp-clients/vs-code', 'getting-started/mcp-clients/check-connection', 'getting-started/mcp-clients/agent-skill', 'getting-started/mcp-clients/what-the-tool-can-change'] }] },
+      'getting-started/mcp-clients', 'getting-started/mcp-clients/claude-desktop', 'getting-started/mcp-clients/agent-skill'] },
     { label: 'Understand', items: ['concepts/progressive-disclosure', 'results', 'concepts/glossary'] },
     { label: 'Capabilities', items: ['how-to/find-articles', 'how-to/find-trials', 'how-to/annotate-variants', 'genes-and-proteins', 'drugs-and-safety', 'diseases-and-phenotypes', 'studies-and-cell-lines'] },
-    { label: 'Set up and run', items: ['sources', 'getting-started/api-keys', 'local-data', 'getting-started/remote-http', 'troubleshooting', 'upgrade-from-0-9', 'changes', 'archive-0-9'] },
-    { label: 'Entities', collapsed: true, items: [{ autogenerate: { directory: 'user-guide' } }] },
-    { label: 'Sources', collapsed: true, items: [{ autogenerate: { directory: 'sources' } }] },
-    { label: 'Reference', collapsed: true, items: [{ autogenerate: { directory: 'reference' } }] },
-    { label: 'How-to', collapsed: true, items: ['how-to', 'how-to/clinvar-classification', 'how-to/gnomad-frequency', 'how-to/faers-reports', 'how-to/pgx-guidelines', 'how-to/companion-diagnostics', 'how-to/saved-work', 'how-to/guide-workflows'] },
+    { label: 'Set up and run', items: ['sources', 'getting-started/api-keys', 'local-data', 'getting-started/remote-http', 'troubleshooting', 'upgrade-from-0-9', 'changes'] },
+    // Pages that list others stand for them here: every source, command, answer and post is one tap further.
+    { label: 'Reference', collapsed: true, items: ['reference', 'reference/commands', 'reference/entities', 'reference/data-sources', 'reference/mcp-server', 'reference/settings', 'reference/global-options', 'reference/schemas', 'reference/envelope', 'reference/error-codes', 'reference/use-cases', 'reference/upgrade-map'] },
+    { label: 'How-to', collapsed: true, items: ['how-to', 'how-to/clinvar-classification', 'how-to/gnomad-frequency', 'how-to/faers-reports', 'how-to/pgx-guidelines', 'how-to/companion-diagnostics', 'how-to/saved-work'] },
     { label: 'Answers', link: '/answers/' },
-    { label: 'Blog', collapsed: true, items: [{ autogenerate: { directory: 'blog' } }] },
-    { label: 'Articles', collapsed: true, items: [{ autogenerate: { directory: 'articles' } }] },
+    { label: 'Blog', link: '/blog/' },
   ],
 };

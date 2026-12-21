@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: saved list add
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Add record IDs that get [ENTITY](/concepts/progressive-disclosure/) accepts to a list, making the list when it is new.
@@ -36,7 +36,7 @@ biomcp saved list add braf-genes --entity gene BRAF
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.saved/1`](/reference/schemas/biomcp-saved-1/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.saved/1`](/schemas/saved.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

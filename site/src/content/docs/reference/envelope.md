@@ -5,7 +5,7 @@ description: The values a BioMCP 1.0.0 reply uses for status, source state,
 goal: Look up the exact values of the fields every BioMCP reply carries.
 reader: A developer or agent parsing BioMCP JSON
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-21
 ---
 
 Every BioMCP 1.0.0 reply is one JSON object. Data replies carry `schema`, `status`, `query`, `result`, and `sources`. Pages can add `page`. Replies include `next` when a follow-up command is available. Errors carry `schema` `biomcp.error/5`, `status` and `error`. The values below come from the reply schemas; `biomcp schema ID` prints a full schema. [Results](/results/) explains how to read them.
@@ -78,7 +78,15 @@ Reviewed source-use category, without inferring rights in individual records. Va
 
 ## problems[].code
 
-A stable code for a rejected field value. Values: `value.unknown`, `collection.incomplete`, `identity.conflict`, `record.declined`, `filter.unsupported`. Each problem also names its `source`, `record` and `field`.
+A stable code for a rejected field value. Each problem also names its `source`, `record` and `field`.
+
+| Code | Meaning |
+| --- | --- |
+| `value.unknown` | BioMCP does not recognize the value the source sent. |
+| `collection.incomplete` | The source's list was longer than BioMCP accepts in one page. |
+| `identity.conflict` | The source sent two different records with the same identifier. |
+| `record.declined` | A record had no identifier BioMCP can use, so the page leaves it out. Each problem names one such record. |
+| `filter.unsupported` | The filter you asked for cannot read the records named in the field. They were not searched and may hold matches the page leaves out. |
 
 ## next[].kind
 
@@ -96,6 +104,10 @@ Purpose of an available next command. Values: `restart`, `section`, `sort`, `pag
 | `sync` | Downloads a missing or stale local copy of a source. |
 | `key` | Explains how to set a source key. |
 | `configure` | Points at a setting or help page to fix the request, such as the proxy setting or the help for a command whose arguments were wrong. |
+
+## local_error
+
+Names a failure on your own computer. The sources may still have answered. Values: `busy`, `database`, `encoding`, `filesystem`, `internal`, `limit`, `snapshot`, `version`, `recording-conflict`, `recording-io`, `recording-missing`, `recording-exhausted`, `recording-malformed`, `recording-limit`, `recording-non-utf8`.
 
 ## error.code
 

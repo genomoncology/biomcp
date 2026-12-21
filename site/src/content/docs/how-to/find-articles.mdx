@@ -71,6 +71,14 @@ In this run Semantic Scholar gave no summary, so the `tldr` section is `unavaila
 | <span id="7-follow-citations"></span>List the papers that cite an article, or that it cites | [Follow an article's citations](/how-to/find-articles/citations/) |
 | <span id="save-text-a-supplement-or-a-pdf"></span>Write the text, a supplement or the PDF to a file | [Save an article's text, supplement or PDF](/how-to/find-articles/save-files/) |
 
+## Find an author
+
+`search author` finds author records by name, and `author papers` lists the papers of one record:
+
+<Example id="author-search" />
+
+An author ID names a record at the source, not a confirmed person. The [search author](/reference/commands/search-author/) and [author papers](/reference/commands/author-papers/) references give the options.
+
 ## Verify
 
 You succeeded when the search returns PMIDs and `get article` returns a card with a PMID, a PMCID and a DOI.
@@ -81,7 +89,7 @@ A search returns what the source returned for those words. An empty search is no
 
 ## Related
 
-- [Article guide](/user-guide/article/) and [author guide](/user-guide/author/)
+- [Entities and sections](/reference/entities/): every article and author command
 - NIH-funded projects: `biomcp search grant 'KRAS G12C' --limit 3` searches NIH RePORTER; see the [search grant reference](/reference/commands/search-grant/).
 - Reference: [search article](/reference/commands/search-article/), [get article](/reference/commands/get-article/), [article text](/reference/commands/article-text/), [article supplement](/reference/commands/article-supplement/)
 - Sources: [PubMed](/sources/pubmed/), [Europe PMC](/sources/europepmc/), [PMC Open Access](/sources/pmc-oa/), [iCite](/sources/icite/)

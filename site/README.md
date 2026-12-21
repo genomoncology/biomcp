@@ -35,9 +35,9 @@ The documentation site, built with Astro and Starlight. It builds to `site/dist/
   - `exact` marks an example whose output reads no live source: help, keys, usage errors, offline health, skill and MCP configuration output. The build compares its output and exit byte for byte with the saved run, so a program change that alters it fails the build until the example is rerun and its page reviewed. Mark every such example.
 - `src/data/site.json` holds each fact that appears on more than one page, such as the version and the install lines. Pages read it with `<Fact k="..." />` and `<InstallLine />`. Prose never types the version.
 - `questions/` holds the question list. `npm run answers` writes one answers page per entry marked `answers_page: true`. An answers page is verified on the day its example last ran.
-- `scripts/gen-reference.mjs` writes the reference pages and the source pages from detailed command help, schemas and the registry. `src/data/command-notes.yaml` gives each command a plain one-sentence description, and `src/data/schema-notes.yaml` gives plain glosses for jargon in schema descriptions; the help text stays quoted on each command page, and the jargon is a product fix. Fix a wrong reference sentence in the help text, never in the page. A page's `verified` date changes when its text changes.
+- `scripts/gen-reference.mjs` writes the reference pages and the source pages from detailed command help, schemas and the registry. `src/data/command-notes.yaml` gives each command a plain one-sentence description; the help text stays quoted on each command page, and its jargon is a product fix. `biomcp help ...` has one page, since each command's own page shows the same help. Fix a wrong reference sentence in the help text, never in the page. A page's `verified` date changes when its text changes.
 - The existing `make docs-generate` command writes complete contracts to `src/data/help.json` alongside the Markdown reference. The site reads canonical reply schemas from those contracts; compact interactive help is not a complete catalog. It makes no biomedical source calls. Historical live schema captures are omitted from the release tree.
-- `scripts/pages.mjs` writes each page's Markdown twin and `llms-full.txt` text. It renders every component outside code; the shared ones are there, and this site's own (`InstallLine`, `EnvelopeTable`, `SourceTable`, `CommandTable`, `KeyTable`) are in `src/lib/markdown-components.mjs`. A component without a Markdown form fails the build, and the check fails on a raw component tag in a twin or `llms-full.txt`.
+- `scripts/pages.mjs` writes each page's Markdown twin and `llms-full.txt` text. It renders every component outside code; the shared ones are there, and this site's own (`InstallLine`, `EnvelopeTable`, `SourceTable`, `KeyTable`) are in `src/lib/markdown-components.mjs`. A component without a Markdown form fails the build, and the check fails on a raw component tag in a twin or `llms-full.txt`.
 - `WRITING.md` holds the word list's reasons and the rules a check can't see. `src/data/words.json` holds the words the build rejects.
 - `public/social-card.png` is the checked-in link-preview card of every page. Regenerate it only through an approved isolated browser runner after a brand change.
 
@@ -61,17 +61,19 @@ A scheduled job can run `make site-live-check` to check recorded live examples w
 - the README's facts or example output differ from `site.json` and the saved runs;
 - the reference no longer matches the build;
 - Astro warns;
-- a link or an anchor breaks, or a page has no incoming link;
+- a link or an anchor breaks, a link needs a redirect, or a page has no incoming link;
+- a page's HTML is over 400 KB or has more than 8,000 elements. Safari on a phone kept crashing on a 1.5 MB page with 28,600 elements, and its size is the likely cause. The check prints the ten largest pages;
+- a file at `/schemas/NAME.json` differs from `crates/biomcp-types/schemas`;
 - two source files make the same page;
 - front matter is incomplete, or a rendered title or description is blank, missing or repeated;
 - a rejected word appears in prose (quoted words and blockquotes are exempt), or prose, a title or a description types the version;
-- the agent files miss a page, a Markdown twin, `llms-full.txt` or `llms-reference.txt` holds a raw component tag, or `llms-full.txt`, the guides only, grows past 1,000,000 bytes;
+- a Markdown twin is missing or shows `goal`, `reader` or `verified`, `llms.txt` misses a guide, answer or source or lists another page, a Markdown twin, `llms-full.txt` or `llms-reference.txt` holds a raw component tag, or `llms-full.txt`, the guides only, grows past 1,000,000 bytes;
 - prose beside an example or its `<Example status="…">` attribute claims a reply status that the displayed output does not show;
 - a page runs an example that reads a file from its folder, and neither the page nor a page it links shows that file;
 - an old address in `src/data/old-addresses.txt`, or the `.md` twin of an old page address, no longer resolves, or a redirect in `src/data/redirects.json` leads to another redirect or a missing target;
 - `robots.txt`, `sitemap.xml`, `version.json`, the social card, or a page's `og:image` is missing.
 
-The check lists rendered titles over 60 characters and descriptions over 155. Length warnings do not fail the build yet. Reply formats under `/reference/schemas/` are exempt from length limits only.
+The check lists rendered titles over 60 characters and descriptions over 155. Length warnings do not fail the build yet.
 
 Keep every published page in `src/data/old-addresses.txt`. Append new addresses and leave removed pages on the list. When moving a page, point its old address and every earlier alias directly to the final target in `src/data/redirects.json`. The build writes `dist/redirects.json` with a 301 status and target per address, including each Markdown twin. Include the final slash on directory targets so the server reaches the page in one step. Use plain local paths without fragments, queries, percent escapes, backslashes or dot segments. Targets must exist in the build or be one of the server pages `/privacy`, `/terms` or `/support`. Both versions of an old address go to the same server page when it has no Markdown twin.
 
@@ -85,7 +87,7 @@ The normal build checks content, generated reference, links, examples and the ex
 
 Publish only after the release that `site.json` names has its artifacts, since every install line installs that release.
 
-`dist/` holds every page, its Markdown twin, `llms.txt`, `llms-full.txt` (the guides), `llms-reference.txt` (the generated reference and source pages), `robots.txt`, `sitemap-index.xml` and the same index at `sitemap.xml`, and `version.json` (the version, the source commit and branch, the program's build commit and the build time).
+`dist/` holds every page, its Markdown twin, the reply formats at `/schemas/NAME.json`, `llms.txt` (guides, Answers, sources and the command list), `llms-full.txt` (the guides), `llms-reference.txt` (the generated reference and source pages), `robots.txt`, `sitemap-index.xml` and the same index at `sitemap.xml`, and `version.json` (the version, the source commit and branch, the program's build commit and the build time).
 
 The shell installer lives at `https://biomcp.org/install.sh`. The build copies `release/install.sh` to `dist/install.sh` and refuses a missing or changed copy. Publishing preserves that file.
 

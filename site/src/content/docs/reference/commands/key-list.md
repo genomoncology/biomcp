@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: key list
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 List source credentials and their origins without showing values.
@@ -26,7 +26,7 @@ biomcp key list
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.registered-keys/6`](/reference/schemas/biomcp-registered-keys-6/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.registered-keys/6`](/schemas/registered-keys.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

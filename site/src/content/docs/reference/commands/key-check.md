@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: key check
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Check one configured key with its publisher. Show whether it works and why a check failed.
@@ -33,7 +33,7 @@ biomcp help key check
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.key-check/1`](/reference/schemas/biomcp-key-check-1/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.key-check/1`](/schemas/key-check.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

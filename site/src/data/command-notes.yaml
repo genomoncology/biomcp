@@ -1,7 +1,7 @@
 # Read by scripts/gen-reference.mjs. plain: one plain sentence per command, saying what it does,
-# for the command's reference page, the commands index and src/data/commands.json (the tables on
-# guide pages). Each restates the command's help text in plain words; the help text itself is
-# quoted below it on the command's page. A command missing here fails the generator.
+# for the command's reference page and the commands index. Each restates the command's help text in
+# plain words; the help text itself is quoted below it on the command's page. A command missing here
+# fails the generator.
 plain:
   author papers: "Lists the papers of one author record from Semantic Scholar or ORCID, a page at a time."
   search author: "Searches by author name and returns the selected source’s matches."
@@ -82,12 +82,3 @@ plain:
   sync gtr: "Downloads the Genetic Testing Registry bundle that diagnostic commands read."
   sync who-ivd: "Downloads the WHO prequalified diagnostics bundle."
   sync fda-cdx: "Downloads the FDA companion diagnostics bundle."
-  help key ncbi: "Shows how to set the NCBI key: the key name and its environment variable."
-  help key semantic-scholar: "Shows how to set the Semantic Scholar key: the key name and its environment variable."
-  help key orcid: "Shows how to set the ORCID key: the key name and its environment variable."
-  help key oncokb: "Shows how to set the OncoKB key: the key name and its environment variable."
-  help key alphagenome: "Shows how to set the AlphaGenome key: the key name and its environment variable."
-  help key nci: "Shows how to set the NCI key: the key name and its environment variable."
-  help key openfda: "Shows how to set the openFDA key: the key name and its environment variable."
-  help network proxy: "Shows how to make BioMCP reach the sources through a proxy."
-  help network ca_bundle: "Shows how to make BioMCP trust a private certificate authority."

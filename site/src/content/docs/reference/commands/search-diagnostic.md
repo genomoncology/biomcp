@@ -8,7 +8,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search diagnostic
 kind: reference
-verified: 2026-12-16
+verified: 2026-12-21
 ---
 
 Search diagnostic laboratory tests and devices. FDA CDx rows of both tables start with row_date, diagnostic, indication, device and drug; individual-table rows add biomarker and biomarker_details. Sources: fda-510k, fda-cdx, fda-device-recall, fda-pma, gtr, who-ivd.
@@ -82,8 +82,8 @@ biomcp search diagnostic --source gtr --condition-id MedGen:C2676676
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.diagnostic-companion/7`](/reference/schemas/biomcp-diagnostic-companion-7/), [`biomcp.diagnostic-page/8`](/reference/schemas/biomcp-diagnostic-page-8/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.diagnostic-companion/7`](/schemas/diagnostic-companion.json), [`biomcp.diagnostic-page/8`](/schemas/diagnostic-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [diagnostic guide](/user-guide/diagnostic/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Companion diagnostics](/how-to/companion-diagnostics/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

@@ -4,10 +4,10 @@ description: Every BioMCP worked example and its starting command.
 goal: Find an embedded example for a question.
 reader: An agent builder or researcher
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
-Run the command in the Read column to see each workflow and its interpretation. See [worked use cases](/how-to/guide-workflows/) for an example.
+Run the command in the Read column to see each workflow and how to read its reply. Each one is a starting point for a kind of question, not a complete answer. The [agent skill](/getting-started/mcp-clients/agent-skill/) carries the same examples.
 
 | Workflow | Read | First command |
 | --- | --- | --- |

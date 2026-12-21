@@ -7,7 +7,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: search protein
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-21
 ---
 
 Search reviewed human proteins in UniProt. Sources: uniprot.
@@ -43,8 +43,8 @@ biomcp search protein EGFR
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.protein-page/6`](/reference/schemas/biomcp-protein-page-6/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.protein-page/6`](/schemas/protein-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [protein guide](/user-guide/protein/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
