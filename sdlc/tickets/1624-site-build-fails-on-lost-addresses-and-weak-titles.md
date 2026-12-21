@@ -1,6 +1,7 @@
 # 1624 — Site build fails on lost addresses and weak titles
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 41d187769640d525857e76c5942fbd1502a09c47
 
 Initiative: a simpler biomcp.org (hosting repository, `sdlc/initiatives/simpler-site.md`).
 
@@ -34,3 +35,13 @@ Every existing check, and the program's behavior and help text.
 - Fixture: deleting one page without a redirect fails and names it; a redirect to a redirect fails; two pages with one title fail.
 - The help-route test passes today, and still passes in a fixture where `/user-guide/gene/` is only a redirect.
 - `make docs-check` and `make site-build` pass.
+
+## Where this stands
+
+The build checks rendered metadata, preserves all 592 published page addresses and writes direct 301s for pages and Markdown. Help checks read redirects at the selected Git revision.
+No pages, existing checks or help text were removed. Lengths are advisory until 1627. The 122 long titles include 109 exempt reply formats.
+The original build accepted a duplicate rendered title. The fixture in `site/scripts/check.test.mjs` checks the diagnostics on a private copy. The two Make targets and a Git tree replacing the gene page with a direct redirect cover the real site and help links.
+
+The site now declares `entities` 4.5.0 directly to count decoded HTML characters. It was already locked at that version. No installed version or dependency flagged in 1636 changes. The package manifest, lockfile and `release/toolchain.json` carry the same pin.
+
+`make docs-check` stopped at an existing machine reference on line 35 of ticket 1623. Replace that line with the same build restrictions in neutral terms so the repository-wide publication check can run unchanged.

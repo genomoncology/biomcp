@@ -10,6 +10,9 @@ import { markdownRoute } from '../src/lib/markdown-route.mjs';
 //   node scripts/check.mjs             the build check
 //   node scripts/check.mjs --publish   also fail on addresses the publishing step must serve
 //                                      (product.hostFiles), once they are placed in dist/
+import { isDeepStrictEqual } from 'node:util';
+import { decodeHTML } from 'entities';
+import { hosted, serverRedirects } from './redirects.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
@@ -210,9 +213,20 @@ else {
   }
 }
 
+// Check the actual file consumed by the server, including every Markdown twin.
+const map = JSON.parse(fs.readFileSync(path.join(dist, 'redirects.json'), 'utf8'));
+if (!isDeepStrictEqual(map, serverRedirects())) errors.push('dist/redirects.json differs from the source redirects');
+
 // Redirects: each lands on a built page, not on another redirect or a missing address.
-for (const [from, to] of Object.entries(redirects)) {
+for (const [from, { target: to }] of Object.entries(map)) {
+  if (byRoute.has(from)) errors.push(`${from}: both a page and a redirect`);
   const [toPath, hash] = to.split('#');
+  const alias = toPath.endsWith('/') ? toPath.slice(0, -1) : `${toPath}/`;
+  if (Object.hasOwn(map, toPath) || (alias !== from && Object.hasOwn(map, alias))) {
+    errors.push(`redirect ${from} -> ${to}: the target is itself a redirect; point at the page`);
+    continue;
+  }
+  if (hosted.has(to)) continue;
   const file = fileFor(toPath);
   if (!file) errors.push(`redirect ${from} -> ${to}: the target is not a built page`);
   else if (file.endsWith('.html') && isRedirect(file)) errors.push(`redirect ${from} -> ${to}: the target is itself a redirect; point at the page`);
@@ -224,13 +238,18 @@ for (const [from, to] of Object.entries(redirects)) {
 // Addresses in product.hostFiles are files the publishing step places; see site/README.md.
 const hostFiles = product.hostFiles ?? {};
 const old = fs.readFileSync(path.resolve('src/data/old-addresses.txt'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+const resolves = (address) => {
+  if (Object.hasOwn(map, address)) return true;
+  const file = fileFor(address);
+  return file && !(file.endsWith('.html') && isRedirect(file));
+};
 for (const a of old) {
   if (hostFiles[a] !== undefined) {
     if (!exists(a)) (publish ? errors : notices).push(`${a}: the build does not make this old address. ${hostFiles[a]}`);
     continue;
   }
-  if (!exists(a)) errors.push(`${a}: old address no longer resolves; add it to src/data/redirects.json`);
-  if (a.endsWith('/') && !exists(markdownRoute(a))) errors.push(`${markdownRoute(a)}: the Markdown twin of old address ${a} no longer resolves; scripts/agent-files.mjs writes one for each redirect`);
+  if (!resolves(a)) errors.push(`${a}: old address no longer resolves; add it to src/data/redirects.json`);
+  if (a.endsWith('/') && !resolves(markdownRoute(a))) errors.push(`${markdownRoute(a)}: the Markdown twin of old address ${a} no longer resolves`);
 }
 
 errors.push(...checkInstaller(dist));
@@ -247,13 +266,33 @@ if (fs.existsSync(card)) {
   const b = fs.readFileSync(card);
   if (b.readUInt32BE(16) !== 1200 || b.readUInt32BE(20) !== 630) errors.push(`public/social-card.png: ${b.readUInt32BE(16)}x${b.readUInt32BE(20)}, not 1200x630`);
 }
+// Measure the rendered text, including the site suffix and decoded HTML entities.
+const metadata = [
+  { name: 'title', limit: 60, pattern: /<title>([^<]*)<\/title>/i },
+  { name: 'description', limit: 155, pattern: /<meta name="description" content="([^"]*)"/i },
+].map((field) => ({ ...field, seen: new Map(), long: 0, exempt: 0 }));
 for (const p of all) {
   const file = path.join(dist, p.route, 'index.html');
   if (!fs.existsSync(file)) continue;
   const head = fs.readFileSync(file, 'utf8').split('</head>')[0];
+  for (const field of metadata) {
+    const value = decodeHTML(head.match(field.pattern)?.[1] ?? '').trim();
+    if (!value) {
+      errors.push(`${p.route}: missing ${field.name}`);
+      continue;
+    }
+    if (field.seen.has(value)) errors.push(`${p.route}: duplicate ${field.name} with ${field.seen.get(value)}: ${value}`);
+    else field.seen.set(value, p.route);
+    const length = [...value].length;
+    if (length <= field.limit) continue;
+    field.long++;
+    if (p.route.startsWith('/reference/schemas/')) field.exempt++;
+    else console.warn(`${p.route}: long ${field.name} (${length}/${field.limit}): ${value}`);
+  }
   if (!/property="og:image"/.test(head) || !/name="twitter:image"/.test(head)) errors.push(`${p.route}: lacks og:image or twitter:image`);
 }
 
+for (const field of metadata) console.log(`${field.long} long ${field.name}s (${field.exempt} exempt)`);
 if (notices.length) console.log(`publishing must serve:\n${notices.join('\n')}`);
 if (errors.length) {
   console.error(`${errors.length} check failure(s):\n` + errors.join('\n'));

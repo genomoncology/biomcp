@@ -63,13 +63,19 @@ A scheduled job can run `make site-live-check` to check recorded live examples w
 - Astro warns;
 - a link or an anchor breaks, or a page has no incoming link;
 - two source files make the same page;
-- front matter is incomplete;
+- front matter is incomplete, or a rendered title or description is blank, missing or repeated;
 - a rejected word appears in prose (quoted words and blockquotes are exempt), or prose, a title or a description types the version;
 - the agent files miss a page, a Markdown twin, `llms-full.txt` or `llms-reference.txt` holds a raw component tag, or `llms-full.txt`, the guides only, grows past 1,000,000 bytes;
 - prose beside an example or its `<Example status="…">` attribute claims a reply status that the displayed output does not show;
 - a page runs an example that reads a file from its folder, and neither the page nor a page it links shows that file;
-- an old address in `src/data/old-addresses.txt`, or the `.md` twin of an old page address, no longer resolves, or a redirect in `src/data/redirects.json` lands on anything but a built page;
+- an old address in `src/data/old-addresses.txt`, or the `.md` twin of an old page address, no longer resolves, or a redirect in `src/data/redirects.json` leads to another redirect or a missing target;
 - `robots.txt`, `sitemap.xml`, `version.json`, the social card, or a page's `og:image` is missing.
+
+The check lists rendered titles over 60 characters and descriptions over 155. Length warnings do not fail the build yet. Reply formats under `/reference/schemas/` are exempt from length limits only.
+
+Keep every published page in `src/data/old-addresses.txt`. Append new addresses and leave removed pages on the list. When moving a page, point its old address and every earlier alias directly to the final target in `src/data/redirects.json`. The build writes `dist/redirects.json` with a 301 status and target per address, including each Markdown twin. Include the final slash on directory targets so the server reaches the page in one step. Use plain local paths without fragments, queries, percent escapes, backslashes or dot segments. Targets must exist in the build or be one of the server pages `/privacy`, `/terms` or `/support`. Both versions of an old address go to the same server page when it has no Markdown twin.
+
+After a build, run `node --test scripts/check.test.mjs` to exercise the failure cases on a temporary copy.
 
 ## Visual checks
 
