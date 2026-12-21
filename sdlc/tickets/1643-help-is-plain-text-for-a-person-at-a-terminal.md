@@ -5,7 +5,7 @@ Kind: feature.
 Initiative: 1-0-1
 Milestone: 1.0.1.
 Files: crates/biomcp/src/help.rs, crates/biomcp/src/help/plain.rs, crates/biomcp/src/view/help.rs, crates/biomcp/src/command/help_response.rs, crates/biomcp/src/output.rs, crates/biomcp/tests/runner/help_contract.rs, release/notes.md
-After: biomcp-redux/1641
+After: 1641
 Depends on: 1641
 
 ## Outcome

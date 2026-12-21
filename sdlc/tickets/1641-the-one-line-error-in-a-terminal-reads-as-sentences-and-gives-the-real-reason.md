@@ -5,7 +5,7 @@ Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
 Files: crates/biomcp/src/output.rs, crates/biomcp-types/src/response/error/messages.rs, crates/biomcp-types/schemas/error.json, crates/biomcp/src/exit.rs, crates/biomcp/src/saved.rs, crates/biomcp/src/command/saved.rs, crates/biomcp/tests/runner/cli_errors.rs, crates/biomcp/tests/runner/cli_errors/polish.rs, docs/reference/commands.md, site/src/content/docs/reference/error-codes.md, site/src/content/docs/reference/commands/help-exit.md, site/src/data/help.json, release/notes.md
-After: biomcp-redux/1634
+After: 1634
 Depends on: 1634
 
 ## Outcome

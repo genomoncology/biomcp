@@ -5,7 +5,7 @@ Kind: bug.
 Milestone: 1.0.1.
 Found in: 1.0.0.
 Files: crates/biomcp/src/view/mod.rs, crates/biomcp/src/view/hints.rs, crates/biomcp/src/view/article.rs, crates/biomcp/src/key_order.rs, tests/cases/pathway/markdown.yaml, tests/cases/local/markdown-answer-first.yaml, release/notes.md
-After: biomcp-redux/1630
+After: 1630
 Depends on: 1630
 
 ## Outcome
