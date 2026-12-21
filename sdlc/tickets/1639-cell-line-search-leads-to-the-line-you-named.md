@@ -1,4 +1,4 @@
-# 1639 — Cell line search shows the line you named first
+# 1639 — Cell line search leads to the line you named
 
 Status: OPEN.
 
@@ -8,7 +8,7 @@ Found in: 1.0.0.
 
 ## Outcome
 
-Searching for a cell line by its own name shows that line first.
+Someone who searches for a cell line by name reaches that line in one more step, and is told that the first results are lines derived from it.
 
 ## Evidence
 
@@ -35,22 +35,19 @@ Released 1.0.0 (commit e543b6b78), 2026-12-21. The code is the same on main bc81
 - `id:"A549"` misses A-549, because A549 is only a synonym. `idsy:"A549" AND NOT hi:*` returns A-549 alone.
 - Joining the two into one query with OR doesn't work: the exact line is no longer reliably near the top.
 
-## Decisions (PM, 2026-12-21)
+## Decisions (2026-12-21)
 
-- On the first page of a name search, make at most two small extra requests, the two forms above. A returned line counts only if its own name or a listed synonym equals the typed text, ignoring case.
-- Such a line comes first, marked as an exact name match, on top of the page's usual rows and never twice on the page. Several matches are all shown.
-- Later pages, the total and the offsets stay the source's. The line may appear again at its place there.
-- If an extra request fails, the search still answers and says the exact name could not be checked.
-- This narrows the PM ruling in ticket 0726 that "the default order stays the source's". That ruling follows [no text heuristics](../decisions/2026-10-24-no-text-heuristics.md), which bars guessed ranking. An exact match on a name the source lists is not a guess, and drug search already puts exact names first (1108).
-- `get cell-line NAME` still refuses names.
+- Keep the source's order and send no extra requests. [No text heuristics](../decisions/2026-10-24-no-text-heuristics.md) bars query rewriting, altered retries and rerankers, and the ruling in ticket 0726 follows it. An earlier draft of this ticket added two searches and moved a line to the top; that is out.
+- A name search whose results include derived lines says so in one plain sentence: how many lines matched, that derived lines are included, and that `--exclude-derived` shows only original lines.
+- The first `next` step is the same search with `--exclude-derived`. The steps for the lines on the page follow it.
+- `get cell-line NAME` still refuses names, and its message points to the search with `--exclude-derived`.
 
 ## Keeps
 
-Searches by accession, and searches with only filters, send the same requests as today.
+Searches by accession, searches with only filters, searches already using `--exclude-derived`, and every row and total.
 
 ## Proof
 
-- Recorded cases for HeLa, MCF-7, A549, HEK293 and HeLa S3 (itself a derived line) show the named line first. The first four fail today.
-- A name that matches no line exactly gives today's rows.
-- A second page holds the same rows as today.
-- A failed extra request leaves the rows and says so.
+- Recorded cases for HeLa, MCF-7, A549 and HEK293: the first `next` step, run as printed, returns the line itself first. They fail today.
+- A search with no derived lines in its results, and one already using `--exclude-derived`, give today's reply.
+- The number of requests to the source doesn't change.
