@@ -12,6 +12,6 @@ These are allowed, because they are mechanical or come from a source:
 - A name search may also run the other names a source gives for that exact name: the drug sources' names for a drug; HGNC's approved and previous symbols and UniProt's synonyms for a gene.
 - A trial search may try other spellings of a protein change, unless `--exact-term`, and a broader sponsor or facility search when the first finds nothing.
 
-The reply names every such retry. The code also tries an unknown gene name once without its hyphens, spaces or leading "c", which no source states.
+The reply names every such retry. The code also tries an unknown gene name once without its hyphens, spaces or leading "c", which no source states. That stays for now, because the reply names it (Jarvis, December 21, 2026).
 
 **Why:** Ian, October 24, 2026, after an audit found about 45 text hacks in BioMCP 0.9. What 0.9 guessed, sources can state: LitVar2 and Europe PMC for variant spellings, MONDO and MeSH for diseases, and the drug sources for drug names. The drug name case is his too (November 6, 2026).

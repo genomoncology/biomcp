@@ -15,3 +15,4 @@ When: when someone needs it, or Ian asks
 - Should code mode see each tool by name? Agents there look for tools named `article` or `trial`, find only `search_tools` and `call_tool`, and go to the web.
 - Sixteen new questions nobody has run would show how 1.0 does on questions that didn't shape it.
 - A search for drugs by target gene.
+- Gene-set enrichment over a gene list, only if Ian asks: he dropped it on October 25, 2026. A finished build is on branch `ticket/1028-gene-set-enrichment` at `168d20e7d`.

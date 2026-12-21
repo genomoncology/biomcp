@@ -18,6 +18,6 @@ Status: an idea for after 1.0.1. Ian paused it on December 20, 2026: "I'm fine w
 - Product lists come before substance names. FDA's substance names give Ziac and Lotensin HCT one ingredient.
 - The useful data is about 9 MB compressed. openFDA's data is CC0 unless marked otherwise, and the prescribable RxNorm subset needs no licence. Full RxNorm does, and isn't used.
 
-The [earlier design](../designs/1608-drug-names.md) keeps the live reads and joins them into one decision. Its rules for ranking and for what an adapter must report hold either way.
+The [earlier design](../designs/1608-drug-names.md) keeps the live reads and joins them into one decision. Its rules for ranking and for what an adapter must report hold either way. [What a build must keep and prove](../ideas/1608-one-place-decides-which-drug-a-name-means.md) is written down for when this starts.
 
 Open: what counts as the same drug across brands, salts, combinations and countries, decided once for every source.

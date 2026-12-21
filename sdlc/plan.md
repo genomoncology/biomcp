@@ -28,7 +28,6 @@ Nothing here starts until 1.0.1 is out and Ian picks it.
 
 - [One answer to which drug a name means](initiatives/drug-names.md): try a local table of drug names before rewriting the live lookups.
 - [1.1](decisions/what-comes-in-1-1.md): datasets, documents and saved work that lasts. The [saved work design](planning/saved-work.md) is built and on main.
-- Gene-set enrichment (1028) waits for a ruling.
 - [Sources to add](planning/sources-to-add.md) and [ideas](ideas/) hold the rest.
 
 ## How work lands
@@ -43,7 +42,3 @@ Nothing here starts until 1.0.1 is out and Ian picks it.
 - The dearest ticket before 1.0 was the drug-name redesign, at 50 million tokens. Six landed tickets that day averaged 20 million.
 - Most waste was queued jobs that failed late on structure, lint or stale generated files. Run the quick checks in every fix loop, and `make handoff-check` once before handing over.
 - Not cut: a live read for a fix to a live source, a fresh review of risky code, and the full check before landing.
-
-## Waiting on Ian
-
-- Whether gene-set enrichment (1028) lands or is dropped.

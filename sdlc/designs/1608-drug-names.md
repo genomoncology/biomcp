@@ -1,6 +1,6 @@
 # Decide drug identity once
 
-> Paused until after 1.0. Compare it with a local drug-name table first; see ticket 1608.
+> Paused until after 1.0. Compare it with a local drug-name table first; see [the idea](../ideas/1608-one-place-decides-which-drug-a-name-means.md).
 
 Review against main 91d138054 and 1604 ec787ad5a (EMA, European documents and FDA letters). The requested log returned 60 landings including the three module roots. Starting at midnight November 19 also finds 1063, which protects application IDs on label reads. [The table](../../crates/biomcp/tests/runner/drug_names.jsonl) gives literal commands. Omitted source means the command default. The case selects the recording and settings. The same spelling can have different evidence, as with JNJ-54767414 before and after the synonym field was recorded.
 
