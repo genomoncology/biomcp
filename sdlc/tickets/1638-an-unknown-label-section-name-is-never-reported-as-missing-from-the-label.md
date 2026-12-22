@@ -3,6 +3,8 @@
 Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
+Worth: A, because the reply says a label has no indications when it has them.
+Reported by: The test runs Ian commissioned, sent on December 21, 2026, and checked again on the released 1.0.0.
 Found in: 1.0.0.
 Files: crates/biomcp-query/src/drug/openfda_label/section.rs, crates/biomcp-query/src/drug/ema_label/answers.rs, crates/biomcp-types/src/drug/mod.rs, crates/biomcp-types/src/drug/history.rs, crates/biomcp/src/grammar/sections.rs, crates/biomcp-types/src/response/error/messages.rs, crates/biomcp-types/schemas/error.json, tests/cases/drug/label-section-absent.yaml, tests/cases/drug/label-section-unknown.yaml, tests/cases/drug/several-sections-by-name.yaml, release/notes.md
 

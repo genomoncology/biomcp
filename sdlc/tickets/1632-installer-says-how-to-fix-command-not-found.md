@@ -3,6 +3,8 @@
 Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
+Worth: B, because a newcomer who followed the install page got "command not found" at the next step.
+Reported by: [the newcomer test of the released 1.0.0](../records/2026-12-21-newcomer-test-of-1-0-0.md), concern 1. A second newcomer, on December 22, 2026, was stopped by it (below).
 Found in: 1.0.0.
 Files: release/install.sh, release/test_installer.py, site/scripts/installer.test.mjs, release/notes.md
 
@@ -13,6 +15,8 @@ When the install folder isn't on the person's path, the installer ends by saying
 ## Evidence
 
 The released 1.0.0 `install.sh` ends with "Installed biomcp to FOLDER/biomcp" and the version. It never compares that folder with `PATH`, so the next command can fail with no explanation.
+
+On December 22, 2026, an agent that knew only the website installed 1.0.0 as the install page says and ran `biomcp version`, the page's next step. It got `biomcp: command not found`. The page's own fix, further down, solved it. The installer had not mentioned `PATH`.
 
 ## Decisions
 

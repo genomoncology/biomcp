@@ -3,6 +3,8 @@
 Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
+Worth: B, because a search for HeLa shows 25 other lines and never says how to reach HeLa.
+Reported by: The test runs Ian commissioned, sent on December 21, 2026, and checked again on the released 1.0.0.
 Found in: 1.0.0.
 Files: crates/biomcp-query/src/cell_line/mod.rs, crates/biomcp/src/grammar/recovery.rs, crates/biomcp-types/src/response/error/messages.rs, crates/biomcp-types/schemas/error.json, tests/cases/cell-line/name-recovery.yaml, tests/cases/cell-line/derived-lines.yaml, release/notes.md
 

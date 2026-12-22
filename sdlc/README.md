@@ -13,7 +13,7 @@ The plan, decisions and tickets for BioMCP. Relay holds each ticket's status.
 | [decisions/](decisions/) | One question per page, with its answer and why |
 | [tickets/](tickets/) | One file for each open ticket. A closed ticket's file is deleted, and Git keeps it |
 | [features.md](features.md) | One line for each behavior the outside-in cases check |
-| [ideas/](ideas/) | Things we may do, promised to no one |
+| [ideas.md](ideas.md) | Things that can wait, one line each, with what would bring them back. Longer, older ones are in [ideas/](ideas/) |
 | [records/](records/) | Dated evidence: reviews, audits and measurements |
 
 Each slice adds its own design file, `planning/slices/<entity>.md`, when its investigation lands.

@@ -4,7 +4,7 @@
 
 1.1 is also where breaking changes go. [A 1.0.x release makes none on purpose](does-biomcp-keep-old-names-and-formats-working.md), and 1.1's release notes list each one with what to use instead. Waiting so far:
 
-- Stop [finding a gene by dropping a leading "c"](does-biomcp-guess-meaning-from-text.md), as in cMYC, which no source states. Ticket 1651 counts how often it is wrong.
+- Stop [finding a gene by dropping a leading "c"](does-biomcp-guess-meaning-from-text.md), as in cMYC, which no source states. Count first [how often it is wrong](../ideas.md).
 
 The website isn't part of any version. It changes on its own.
 

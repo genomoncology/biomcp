@@ -5,36 +5,33 @@ Status: OPEN.
 Kind: feature.
 Initiative: 1-0-1
 Milestone: 1.0.1. Land it first, so every other 1.0.1 ticket runs against it.
-Files: tests/compatibility/1.0.0/, tests/compatibility/corrections.json, crates/biomcp/tests/runner/compatibility_1_0.rs, crates/biomcp/tests/runner/help_examples.rs, crates/biomcp/tests/runner/case_main.rs, scripts/check-paths.json, Makefile, release/qualification.md
+Worth: A, because Ian said a 1.0.x release breaks nothing.
+Files: tests/compatibility/1.0.0/, crates/biomcp-types/tests/schemas/release.rs, crates/biomcp-types/tests/schemas/compatibility.rs, crates/biomcp/tests/runner/compatibility_1_0.rs, crates/biomcp/tests/runner/case_main.rs, scripts/schema_release.py, scripts/check-paths.json, Makefile, release/qualification.md
 
 ## Outcome
 
-A 1.0.x build that loses a command, an option or a JSON field that 1.0.0 had fails the landing gate and the release checks.
+A 1.0.x build that loses a command, an option or a JSON field that 1.0.0 had fails the landing gate and the release checks. So does one that would stop a copy of 1.0.0 on the same computer from working.
 
 ## Why
 
-Ian, December 21, 2026: 1.1 is where breaking changes go. [A 1.0.x release makes none on purpose](../decisions/does-biomcp-keep-old-names-and-formats-working.md). Today only review would catch one:
+Ian, December 21, 2026: 1.1 is where breaking changes go. [A 1.0.x release makes none on purpose](../decisions/does-biomcp-keep-old-names-and-formats-working.md). Today only review would catch one. The schema comparison catches a removed field, but it passes any reply whose major number was raised, its baseline is cut again at each release, and it runs only for a release.
 
-- `schema-discovery/help-examples` runs the examples the new build publishes, so an example removed with its command is never missed.
-- The schema comparison catches a removed field, but passes any reply whose major number was raised. Its baseline is also cut again at each release.
+On the shared cache, seen on December 21, 2026: a build that knows query tables version 6 exits 5 after 1.0.0, which writes version 7, has used the same cache folder. 1.0.0 fails the same way when the file is marked version 8. Both versions use the same file, because the version went from 6 to 7 without a new file name. 1.0.0 is public and can't be changed.
 
 ## Decisions
 
-- Save 1.0.0's own record once, from its release commit 038d01be1, and never regenerate it: the 150 published examples (`site/src/data/help.json`), their saved source replies (`tests/replies/help-examples`), the command reference (`docs/reference/commands.md`) and the reply schemas.
-- **Commands and options:** every command, option, short form and accepted value in 1.0.0's reference still exists in the new build.
-- **Example calls:** run 1.0.0's examples against the new build with 1.0.0's saved source replies. Each exits as it did, and its JSON holds every field 1.0.0's reply held. Compare field names and value types, not values, order or wording. New fields pass.
-- **Schemas:** compare with 1.0.0's, and fail on a raised major number too.
-- **Correcting a wrong answer isn't a break.** `corrections.json` lists each one with the field or call, the ticket and the reason, and the release notes name it. An entry that no longer matches anything fails. It starts empty.
-- If a fix needs a source reply that 1.0.0 never asked for, add that reply beside the saved ones. Never edit a saved one.
-- Markdown isn't compared, because scripts rely on JSON.
+This is the smallest check that keeps the promise.
+
+- Save 1.0.0's reply schemas and its command reference (`docs/reference/commands.md`) once, from its release commit 038d01be1, and never regenerate them.
+- **Schemas:** the existing comparison (`BIOMCP_SCHEMA_BASELINE`) runs against them in the landing gate, and there it also fails on a raised major number.
+- **Commands and options:** every command, option, short form and listed value in 1.0.0's reference still exists in the new build's.
+- **Cache:** 1.0.0 has cache version 10, query version 7 and the file `cache-1-5.sqlite`. A test fails if either number changes while the file name doesn't. Raising one means a new file name, and the existing transfer between file names (`crates/biomcp/src/paths.rs`) carries the downloaded source files over.
+- **Correcting a wrong answer isn't a break.** None of today's 1.0.1 tickets removes a field, so there is no list of exceptions. The first ticket that needs one adds it, with Ian's yes.
+- No replay of example calls. Add one if a break gets past these checks.
 - The check stays until 1.1, which starts a new record.
-
-## Starts from
-
-`crates/biomcp/tests/runner/help_examples.rs` already runs published examples from saved replies. `crates/biomcp-types/tests/schemas/compatibility.rs` compares schemas.
 
 ## Proof
 
 - The check passes on 1.0.0's code and on main.
-- Each of these planted changes fails, naming what is missing: a removed command, a removed option, a removed accepted value, a renamed JSON field, a raised major number. An added field and an added option pass.
+- Each of these planted changes fails, naming what is missing: a removed command, a removed option, a removed listed value, a renamed JSON field, a raised major number, and a raised cache or query version with the old file name. An added field and an added option pass.
 - It runs without a network, in the landing gate for any change to the program and in `make full-suite`. `release/qualification.md` lists it.

@@ -4,9 +4,11 @@ Status: OPEN.
 Kind: feature.
 Initiative: 1-0-1
 Milestone: 1.0.1.
+Worth: A, because Ian asked for it.
+Reported by: Ian, December 21, 2026, and [the newcomer test of the released 1.0.0](../records/2026-12-21-newcomer-test-of-1-0-0.md), concern 2.
 Files: crates/biomcp/src/help.rs, crates/biomcp/src/help/plain.rs, crates/biomcp/src/view/help.rs, crates/biomcp/src/command/help_response.rs, crates/biomcp/src/output.rs, crates/biomcp/tests/runner/help_contract.rs, release/notes.md
-After: 1641
-Depends on: 1641
+After: 1634
+Depends on: 1634
 
 ## Outcome
 

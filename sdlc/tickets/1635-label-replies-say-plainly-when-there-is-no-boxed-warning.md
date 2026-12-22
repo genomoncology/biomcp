@@ -3,6 +3,8 @@
 Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
+Worth: B, because the newcomer had to work out from a missing entry that a label has no boxed warning.
+Reported by: [the newcomer test of the released 1.0.0](../records/2026-12-21-newcomer-test-of-1-0-0.md), task 4 and change 5.
 Found in: 1.0.0.
 Files: crates/biomcp-query/src/drug/openfda_label.rs, crates/biomcp-query/src/drug/openfda_label/section.rs, crates/biomcp-query/src/drug/openfda_label/read.rs, crates/biomcp-query/src/drug/openfda_label/untagged.rs, tests/cases/drug/label-no-boxed-warning.yaml, release/notes.md
 After: 1638

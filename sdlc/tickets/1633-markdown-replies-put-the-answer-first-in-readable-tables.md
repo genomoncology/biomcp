@@ -3,6 +3,8 @@
 Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
+Worth: B, because the newcomer met repeated column names and raw JSON in cells.
+Reported by: [the newcomer test of the released 1.0.0](../records/2026-12-21-newcomer-test-of-1-0-0.md), concern 4.
 Found in: 1.0.0.
 Files: crates/biomcp/src/view/mod.rs, crates/biomcp/src/view/hints.rs, crates/biomcp/src/view/article.rs, crates/biomcp/src/key_order.rs, tests/cases/pathway/markdown.yaml, tests/cases/local/markdown-answer-first.yaml, release/notes.md
 After: 1630

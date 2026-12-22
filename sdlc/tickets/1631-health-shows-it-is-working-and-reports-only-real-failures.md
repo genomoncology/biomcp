@@ -3,6 +3,8 @@
 Status: OPEN.
 Kind: bug.
 Milestone: 1.0.1.
+Worth: B, because the newcomer waited 16 seconds with no sign of progress, and sources that were never asked are reported as failed.
+Reported by: [the newcomer test of the released 1.0.0](../records/2026-12-21-newcomer-test-of-1-0-0.md), concern 7. The false failures were seen in three runs of 1.0.0 that checked it.
 Found in: 1.0.0.
 Files: crates/biomcp-query/src/health.rs, crates/biomcp-query/tests/health.rs, crates/biomcp/src/command/maintenance.rs, crates/biomcp/src/output.rs, crates/biomcp/tests/runner/configuration.rs, release/notes.md
 
