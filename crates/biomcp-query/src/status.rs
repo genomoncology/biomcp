@@ -427,6 +427,11 @@ pub(crate) fn source(
             _ => None,
         }),
     ));
+    outcome.notices.extend(
+        report
+            .rejected_key
+            .and_then(biomcp_adapters::guidance::rejected_key),
+    );
     if report.license_unchecked {
         outcome
             .notices

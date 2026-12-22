@@ -94,12 +94,17 @@ pub(super) fn read<'a>(
     let wanted = super::access::wanted(cx, query, &rows);
     let reads = super::access::read(cx, store.deadline(), &missing, &wanted);
     store.set_deadline(consume(store.deadline(), reads.elapsed, Duration::ZERO));
-    if let Some((result, report)) = reads.summaries {
+    if let Some((result, mut report)) = reads.summaries {
         match result {
             Ok(mapped) => {
                 out.include_refusals(mapped.refusals);
+                // Hosted callers share the stored page, so only this reply names this caller's key.
+                let rejected_key = report.rejected_key.take();
                 let source = status::source(Source::PubMed, report, None);
-                keep_source(out, &source);
+                let mut own = source.clone();
+                own.notices
+                    .extend(rejected_key.and_then(biomcp_adapters::guidance::rejected_key));
+                keep_source(out, &own);
                 // A refused summary belongs to this page's hydration, not the original pool.
                 let saved = crate::publish::keep(
                     store

@@ -438,6 +438,8 @@ The source credential names `ONCOKB_TOKEN`, `NCBI_API_KEY`, `S2_API_KEY`, `NCI_A
 - `mcp_reply_form` defaults to `both` in local and hosted servers, so older clients can read the JSON as text. Set it to `once` to send just the structured JSON.
 - Source pacing defaults: openFDA allows 4 requests in flight at its unchanged rate, and keyless NCBI E-utilities calls pace at 5 requests per 2 seconds.
 
+From 1.0.1, when NCBI, openFDA, NCI or Semantic Scholar rejects the API key you saved, the source's entry says so and says how to check or delete the key: `biomcp key check` and `biomcp key remove` on your machine, your account settings on a hosted server. For NCBI the entry's `reason` is now `rejected` in place of `bad-reply`.
+
 ## Output migration
 
 Every JSON reply advertises its schema identity. Read `result` for records, `sources` for each source's outcome and use (`help sources` lists each source's publisher terms and link), `problems` for typed failures, `status` for completeness, `page` for paging and `next` for argument arrays. A `next` step may also carry `options`, the flags its call also takes, each with a placeholder to fill in; a refusal's first step is the corrected call when one exists. Commands have their own typed result shapes; 0.9 fields are not a compatibility interface. Missing optional values stay absent. Source-native identifiers and assertions remain separate when sources disagree. Counts preserve their source scope and never establish clinical eligibility or an assayed denominator.

@@ -124,6 +124,11 @@ fn source_probe(
                 Some(reason),
                 retry,
             ));
+            notices.extend(
+                leg.take_report()
+                    .rejected_key
+                    .and_then(biomcp_adapters::guidance::rejected_key),
+            );
             let status = if reason == Reason::Disabled {
                 SourceStatus::Skipped(Some(reason))
             } else {

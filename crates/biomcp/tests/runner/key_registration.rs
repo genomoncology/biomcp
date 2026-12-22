@@ -2,6 +2,8 @@
 use super::launch::Environment;
 #[path = "key_check.rs"]
 mod key_check;
+#[path = "rejected_key.rs"]
+mod rejected_key;
 use crate::runner::transcript::trial as transcript_trial;
 use libtest_mimic::Trial;
 use serde_json::Value;
@@ -35,6 +37,7 @@ pub(super) fn trials() -> Vec<Trial> {
         }),
     ];
     trials.extend(key_check::trials());
+    trials.extend(rejected_key::trials());
     trials
 }
 pub(super) fn invoke(

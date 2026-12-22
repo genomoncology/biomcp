@@ -377,7 +377,7 @@ impl Leg<'_> {
             body,
             retry_after,
         };
-        if let Err(error) = self.contain_response(prepared, &wire, &wire.body, status) {
+        if let Err(error) = self.contain_reply(prepared, &wire, &wire.body, status) {
             // A 429 from any source may name the key it throttled, as NCBI's body does. A keyed
             // request reads the throttle body only to scan it for its key; the reply is retried
             // and its body is never parsed, so it keeps its status and loses its body. A key
@@ -500,7 +500,7 @@ impl Leg<'_> {
         // Sidecars become non-serializable Bytes on read. Scan their raw body
         // separately while deriving metadata from every remaining exchange field.
         let body = std::mem::replace(&mut exchange.body, Body::Text(String::new()));
-        self.contain_response(prepared, &exchange, body.bytes(), exchange.status)
+        self.contain_reply(prepared, &exchange, body.bytes(), exchange.status)
             .map_err(Failure::Local)?;
         Ok(Wire {
             fetched: exchange.fetched,

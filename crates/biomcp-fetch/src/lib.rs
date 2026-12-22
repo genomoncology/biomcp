@@ -503,7 +503,11 @@ pub struct LegReport {
     pub license_unchecked: bool,
     /// The source's own time limit, when it ended this leg's wait before the command's did (1516).
     pub source_limit: Option<Duration>,
+    /// The key a publisher refused during this leg.
+    pub rejected_key: Option<RejectedKey>,
 }
+mod rejected_key;
+pub use rejected_key::{KeyHolder, RejectedKey};
 mod data_age;
 pub use data_age::{
     BundleCopy, BundleNotice, BundleUpdate, CopyRowDate, ReplyMetadata, Unrefreshed, dataset_day,

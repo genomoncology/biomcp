@@ -32,59 +32,20 @@ pub fn run(fetch: &Fetch, name: SecretName, budget: Duration) -> KeyCheckStatus 
     let crate::decl::Probe::Get(path, args) = declaration.probe else {
         return unavailable(Reason::Unsupported);
     };
-    match leg.inspect_key(path, args, |status, bytes| http_reply(name, status, bytes)) {
-        Ok(result) => result,
-        Err(RequestError::Source(error)) if error.reason == Reason::BadReply => {
-            // A provider may echo a bad key. The transport quarantines that body.
-            match error.status.and_then(|status| {
-                if name == SecretName::NcbiApiKey && status == 400 {
-                    Some("API key invalid")
-                } else {
-                    auth_status(status)
-                }
-            }) {
-                Some(reason) => rejected(reason),
-                None => unavailable(error.reason),
-            }
-        }
-        Err(error) => failure(error),
+    let reply = leg.inspect_key(path, args, |status, bytes| http_reply(name, status, bytes));
+    if let Some(key) = leg.take_report().rejected_key {
+        return rejected(key.detail);
     }
+    reply.unwrap_or_else(failure)
 }
 
 fn http_reply(name: SecretName, status: u16, bytes: &[u8]) -> KeyCheckStatus {
     let body = serde_json::from_slice::<Value>(bytes).unwrap_or(Value::Null);
-    if status != 429 && status < 500 {
-        let detail = match name {
-            SecretName::NcbiApiKey
-                if body.get("error").and_then(Value::as_str) == Some("API key invalid") =>
-            {
-                Some("API key invalid")
-            }
-            SecretName::OpenfdaApiKey
-                if body.pointer("/error/code").and_then(Value::as_str)
-                    == Some("API_KEY_INVALID") =>
-            {
-                Some("API_KEY_INVALID")
-            }
-            _ => None,
-        };
-        if let Some(reason) = detail.or_else(|| auth_status(status)) {
-            return rejected(reason);
-        }
-    }
     match status {
         200..=299 if valid(name, &body) => KeyCheckStatus::Working,
         429 => unavailable(Reason::RateLimited),
         500..=599 => unavailable(Reason::Unavailable),
         _ => unavailable(Reason::BadReply),
-    }
-}
-
-fn auth_status(status: u16) -> Option<&'static str> {
-    match status {
-        401 => Some("Unauthorized"),
-        403 => Some("Forbidden"),
-        _ => None,
     }
 }
 
