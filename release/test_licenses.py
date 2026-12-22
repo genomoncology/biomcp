@@ -48,7 +48,7 @@ def wheel_fixture(directory, tag):
     suffix = '.exe' if tag.startswith('win_') else ''
     files = {prefix + name: value for name, value in payloads().items()}
     files.update({prefix + 'release.json': json.dumps(record).encode(),
-                  prefix + 'METADATA': b'Name: biomcp-cli\nVersion: 1.0.0\nLicense: MIT\nProject-URL: Homepage, https://biomcp.org\n\nmcp-name: io.github.genomoncology/biomcp\n',
+                  prefix + 'METADATA': b'Name: biomcp-cli\nVersion: 1.0.0\nLicense: MIT\nProject-URL: Homepage, https://biomcp.org\n\n<!-- mcp-name: io.github.genomoncology/biomcp -->\n',
                   prefix + 'WHEEL': ('Tag: py3-none-' + tag + '\n').encode(),
                   'biomcp_cli-1.0.0.data/scripts/biomcp' + suffix: binary,
                   'biomcp_cli-1.0.0.data/scripts/biomcp-cli' + suffix: binary})
@@ -105,7 +105,8 @@ class Licensing(unittest.TestCase):
             self.assertEqual((root / 'LICENSE').read_bytes(), LICENSE)
 
     def test_inspection_requires_license_notices_and_registry_metadata(self):
-        for defect in ('LICENSE', 'THIRD-PARTY-NOTICES.txt', 'protos', 'marker', 'License', 'Project-URL', None):
+        for defect in ('LICENSE', 'THIRD-PARTY-NOTICES.txt', 'protos', 'marker', 'visible marker',
+                       'License', 'Project-URL', None):
             with self.subTest(defect=defect), tempfile.TemporaryDirectory() as temp:
                 path, _ = wheel_fixture(Path(temp), 'linux_x86_64')
                 with zipfile.ZipFile(path) as source:
@@ -115,6 +116,9 @@ class Licensing(unittest.TestCase):
                 elif defect == 'protos':
                     name = 'biomcp_cli-1.0.0.dist-info/THIRD-PARTY-NOTICES.txt'
                     files[name] = files[name].replace(b'AlphaGenome protocol messages', b'Other messages')
+                elif defect == 'visible marker':
+                    name = 'biomcp_cli-1.0.0.dist-info/METADATA'
+                    files[name] = files[name].replace(b'<!-- ', b'').replace(b' -->', b'')
                 elif defect:
                     name = 'biomcp_cli-1.0.0.dist-info/METADATA'
                     token = {'marker': b'mcp-name: io.github.genomoncology/biomcp', 'License': b'License: MIT',

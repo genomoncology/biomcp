@@ -46,7 +46,7 @@ class Page(HTMLParser):
             self.block = None
 
 
-def check(staged, package, root):
+def rendered(staged, package):
     descriptions = set()
     for path in staged.glob(package.replace('-', '_') + '-*.whl'):
         with zipfile.ZipFile(path) as wheel:
@@ -59,6 +59,13 @@ def check(staged, package, root):
     html = render(markdown)
     if not html:
         raise ValueError('PyPI could not render ' + package)
+    if 'mcp-name' in html:
+        raise ValueError('the PyPI page shows the registry line')
+    return version, markdown, html
+
+
+def check(staged, package, root):
+    version, markdown, html = rendered(staged, package)
     page = Page()
     page.feed(html)
     if not page.links or not page.commands:

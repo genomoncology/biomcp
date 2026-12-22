@@ -21,14 +21,14 @@ if __package__:
     from .readme import description
     from .tools import candidate, check, skill_guide
     from .source_revision import revision as source_revision
-    from .notices import generate, payloads, metadata as check_metadata
+    from .notices import MARKER, generate, payloads, metadata as check_metadata
     from .license_check import zip_payload
 else:
     from vendor import environment as vendor_environment, stage as vendor_stage
     from readme import description
     from tools import candidate, check, skill_guide
     from source_revision import revision as source_revision
-    from notices import generate, payloads, metadata as check_metadata
+    from notices import MARKER, generate, payloads, metadata as check_metadata
     from license_check import zip_payload
 
 
@@ -102,7 +102,28 @@ def wheel(output, binary, provenance):
     files = {
         stem + ".data/scripts/biomcp" + suffix: binary.read_bytes(),
         stem + ".data/scripts/" + provenance["distribution"] + suffix: binary.read_bytes(),
-        metadata + "/METADATA": ("Metadata-Version: 2.1\nName: " + provenance["distribution"] + "\nVersion: " + version + "\nSummary: BioMCP CLI and MCP server\nRequires-Python: >=3.9\nLicense: MIT\nProject-URL: Homepage, https://biomcp.org\nProject-URL: Repository, https://github.com/genomoncology/biomcp\nProject-URL: Documentation, https://biomcp.org\nDescription-Content-Type: text/markdown\n\n" + description("biomcp-cli", version) + "\n\nmcp-name: io.github.genomoncology/biomcp\n").encode(),
+        metadata + "/METADATA": f"""Metadata-Version: 2.1
+Name: {provenance["distribution"]}
+Version: {version}
+Summary: Biomedical MCP server and command line tool: PubMed, ClinicalTrials.gov, ClinVar, openFDA and more
+Keywords: mcp,biomedical,bioinformatics,pubmed,clinical-trials,clinvar,openfda,genomics,ai-agents
+Classifier: Development Status :: 5 - Production/Stable
+Classifier: Environment :: Console
+Classifier: Intended Audience :: Science/Research
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Rust
+Classifier: Topic :: Scientific/Engineering :: Bio-Informatics
+Requires-Python: >=3.9
+License: MIT
+Project-URL: Homepage, https://biomcp.org
+Project-URL: Repository, https://github.com/genomoncology/biomcp
+Project-URL: Documentation, https://biomcp.org
+Description-Content-Type: text/markdown
+
+{description("biomcp-cli", version)}
+
+{MARKER}
+""".encode(),
         metadata + "/WHEEL": ("Wheel-Version: 1.0\nGenerator: biomcp-local-producer\nRoot-Is-Purelib: false\nTag: py3-none-" + tag + "\n").encode(),
         metadata + "/release.json": json.dumps(provenance, sort_keys=True).encode(),
     }
