@@ -1,6 +1,7 @@
 # 1642 — Site examples show the reply formats the documented program prints
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 8837a9e8d0f5e558a3de71b4ac0904688ecae1a2
 Kind: bug.
 Milestone: 1.0.1.
 Worth: B, because a reader of the reply page is shown a format the program no longer prints.
@@ -34,3 +35,12 @@ Examples with changing answers are still not compared word for word. The upgrade
 
 - The example shows `biomcp.trial-page/21`, and so does `llms-full.txt` in a fresh site build.
 - `make docs-check` and `make site-build` pass.
+
+## Report
+
+- Recorded `results-envelope` again with `node scripts/run-examples.mjs results-envelope`, using the released 1.0.0 (commit e543b6b7865b, Linux x86_64 archive checked against its published SHA-256). Only that example's `output.txt` and `ran` changed; no other example was touched.
+- Besides the schema ID, the live values moved: the trial count, the registry date, the trial named in a notice and the next-page token.
+- `/results/` is the only page that shows this example. Its text names fields, not values, and still matches, so no page changed.
+- Job 4234 on 18c4b4022: `make docs-check` and `make site-build` pass. In that fresh build the example, `llms-full.txt` and the reply envelope page show `biomcp.trial-page/21`, and none shows `/20`.
+- An earlier job, 4220 on 8b76a8c80, failed `make docs-check` on a line in ticket file 1655 that came from main. Main had since fixed it, so this branch merged main and ran again.
+- The only commit after job 4234 adds this report. No check was added, and nothing is deferred.
