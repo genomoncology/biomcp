@@ -24,6 +24,7 @@ This release fixes what new users ran into in 1.0.0. It removes no command, opti
 ### Packages
 
 - The PyPI page says what BioMCP does and how to install it.
+- The MCP registry entry also lists the hosted server, https://biomcp.org/mcp.
 
 See the [detailed release notes](release/notes.md).
 
