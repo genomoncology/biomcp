@@ -1,9 +1,14 @@
 //! Choose one reply representation for its consumer before serialization.
 use serde_json::Value;
-use std::{ffi::OsString, io};
+use std::{
+    ffi::OsString,
+    io::{self, IsTerminal},
+};
 
 #[derive(Clone, Copy)]
 pub(crate) enum Encoding {
+    /// Nobody chose a format: JSON, except that help in a terminal is plain text.
+    Unchosen,
     Json,
     Markdown,
     Mcp,
@@ -71,7 +76,22 @@ impl Encoding {
     pub(crate) fn from_format(format: Option<crate::grammar::Format>) -> Self {
         match format {
             Some(crate::grammar::Format::Md) => Self::Markdown,
-            Some(crate::grammar::Format::Json) | None => Self::Json,
+            Some(crate::grammar::Format::Json) => Self::Json,
+            None => Self::Unchosen,
+        }
+    }
+    /// The width of a plain help page, when a person at a terminal reads this reply.
+    pub(crate) fn help_width(self) -> Option<usize> {
+        matches!(self, Self::Unchosen)
+            .then(terminal_width)
+            .flatten()
+    }
+    pub(crate) fn text(self, text: String) -> Outcome {
+        Outcome {
+            payload: Payload::Bytes(text.into_bytes()),
+            status: crate::exit::Status::Success,
+            encoding: self,
+            diagnostic: None,
         }
     }
     pub(crate) fn usage(self, mut error: biomcp_types::UsageError) -> io::Result<Outcome> {
@@ -112,7 +132,7 @@ impl Encoding {
         help_url: Option<&str>,
     ) -> io::Result<Outcome> {
         let payload = match self {
-            Self::Json => {
+            Self::Unchosen | Self::Json => {
                 let mut bytes = if help_url.is_some() {
                     serde_json::to_vec_pretty(&reply)?
                 } else {
@@ -140,7 +160,9 @@ impl Encoding {
     pub(crate) fn schema(self, text: &str) -> io::Result<Outcome> {
         let payload = match self {
             Self::Mcp => Payload::Value(serde_json::from_str(text)?),
-            Self::Json | Self::Markdown => Payload::Bytes(text.as_bytes().to_vec()),
+            Self::Unchosen | Self::Json | Self::Markdown => {
+                Payload::Bytes(text.as_bytes().to_vec())
+            }
         };
         Ok(Outcome {
             payload,
@@ -149,4 +171,19 @@ impl Encoding {
             diagnostic: None,
         })
     }
+}
+
+/// Columns of the terminal on standard output, or None when it is a pipe or a file.
+fn terminal_width() -> Option<usize> {
+    let stdout = io::stdout();
+    stdout.is_terminal().then(|| {
+        #[cfg(unix)]
+        let columns = rustix::termios::tcgetwinsize(&stdout).map_or(0, |size| size.ws_col);
+        #[cfg(not(unix))]
+        let columns = 0;
+        match columns {
+            0 => 80,
+            columns => usize::from(columns).max(40),
+        }
+    })
 }

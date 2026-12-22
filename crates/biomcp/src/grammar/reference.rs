@@ -12,7 +12,7 @@ pub(super) fn documents() -> Result<Vec<(&'static str, String)>, Box<dyn std::er
         "# Command reference\n\nGenerated from the command grammar and schema help. \
         Run `make docs-generate` to update.\n\n\
         The blocks below show the command grammar in text form. The CLI's `--help` \
-        returns structured JSON by default.\n\n\
+        prints a short plain page in a terminal and structured JSON everywhere else.\n\n\
         Options shown on the root command apply to its subcommands. \
         Query sections and source rules follow each command.\n\n",
     );

@@ -126,6 +126,14 @@ fn prepare(action: Action) -> Result<Action, UsageError> {
     })
 }
 
+/// Whether the program takes `args`, as far as it can tell before any source is read.
+pub(crate) fn accepts(root: &crate::grammar::Root, args: &[OsString]) -> bool {
+    match parse_arguments(root, args, Encoding::Json) {
+        Ok(Ok(parsed)) => parsed.action.is_none_or(|action| prepare(action).is_ok()),
+        _ => false,
+    }
+}
+
 fn parse_arguments(
     root: &crate::grammar::Root,
     args: &[OsString],
@@ -512,6 +520,9 @@ fn key_help(name: biomcp_fetch::SecretName, encoding: Encoding) -> io::Result<Ou
         config: biodata::Text::new(&format!("keys.{}", name.config())).map_err(io::Error::other)?,
         environment: biodata::Text::new(name.environment()).map_err(io::Error::other)?,
     };
+    if let Some(width) = encoding.help_width() {
+        return Ok(encoding.text(crate::help::plain::key(&data, &docs_url, width)));
+    }
     encoding.encode_help(
         Envelope::new(Status::Complete, biomcp_types::EmptyQuery {}, Some(data)),
         &docs_url,

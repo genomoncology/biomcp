@@ -2,8 +2,14 @@
 use crate::runner::{launch::Environment, mcp, transcript, word_order};
 use serde_json::{Value, json};
 
-pub(in crate::runner) fn trials() -> [libtest_mimic::Trial; 3] {
-    [trial(), super::sources::trial(), word_order::trial()]
+pub(in crate::runner) fn trials() -> Vec<libtest_mimic::Trial> {
+    vec![
+        trial(),
+        super::sources::trial(),
+        word_order::trial(),
+        #[cfg(unix)]
+        super::terminal::trial(),
+    ]
 }
 
 fn trial() -> libtest_mimic::Trial {
