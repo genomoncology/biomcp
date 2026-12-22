@@ -1,6 +1,6 @@
 # 1633 — Markdown replies put the answer first in readable tables
 
-Status: OPEN.
+Status: COMPLETE.
 Kind: bug.
 Milestone: 1.0.1.
 Worth: B, because the newcomer met repeated column names and raw JSON in cells.

@@ -1,6 +1,6 @@
 # 1638 — An unknown label section name is never reported as missing from the label
 
-Status: OPEN.
+Status: COMPLETE.
 Kind: bug.
 Milestone: 1.0.1.
 Worth: A, because the reply says a label has no indications when it has them.

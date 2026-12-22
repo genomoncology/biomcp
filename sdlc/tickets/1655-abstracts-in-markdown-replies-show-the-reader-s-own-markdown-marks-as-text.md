@@ -1,4 +1,5 @@
 # 1655 Abstracts in Markdown replies show the reader's own Markdown marks as text
+Status: COMPLETE.
 Kind: bug
 Caused by: 0348
 Milestone: 1.0.1.

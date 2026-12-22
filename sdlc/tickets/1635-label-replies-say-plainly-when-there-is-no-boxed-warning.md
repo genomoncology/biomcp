@@ -1,6 +1,6 @@
 # 1635 — Label replies say plainly when there is no boxed warning
 
-Status: OPEN.
+Status: COMPLETE.
 Kind: bug.
 Milestone: 1.0.1.
 Worth: B, because the newcomer had to work out from a missing entry that a label has no boxed warning.

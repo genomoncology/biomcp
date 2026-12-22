@@ -1,6 +1,6 @@
 # 1658 — Health asks ClinGen for an address that still answers
 
-Status: OPEN.
+Status: COMPLETE.
 Kind: bug.
 Milestone: 1.0.1.
 Worth: C, because health calls a working source failed on every run.
