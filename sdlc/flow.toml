@@ -1,9 +1,0 @@
-[repo]
-check = "CHECK_PATHS_BASE=HEAD~1 PM_JOB_CORES=6 RUSTUP_TOOLCHAIN=1.95.0 make landing-gate"
-shape_check = "public-scan --diff origin/main"
-shared = ["release/notes.md"]
-owner = "m5"
-
-[settings]
-batch = 1
-job_wait_minutes = 45
