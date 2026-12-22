@@ -487,6 +487,8 @@ pub struct LegReport {
     pub data_notices: Vec<biomcp_types::SourceNotice>,
     /// Body bytes read from HTTP in this leg, excluding cache and replay.
     pub(crate) downloaded_bytes: u64,
+    /// Whether source pacing admitted any request; false means the source was never asked.
+    pub(crate) asked: bool,
     /// Successful replies with their canonical identity and original fetch time.
     pub replies: Vec<ReplyMetadata>,
     /// Acquisition receipts selected for the caller's source outcome.
@@ -526,6 +528,14 @@ impl Leg<'_> {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .license_unchecked
+    }
+    /// Whether this leg sent its source any request since its last report. A leg that ran out of
+    /// time in its publisher's queue never did.
+    pub fn asked(&self) -> bool {
+        self.report
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .asked
     }
     /// Run a metadata dependency within `cap` and its source's own limit (1038), from this leg's
     /// replay time, charged back here. Its `command_remaining` measures against this leg's capped end.

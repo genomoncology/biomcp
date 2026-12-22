@@ -382,6 +382,7 @@ Other commands:
 - `search cell-line` reports Cellosaurus's own match count as its total.
 - `search cell-line --disease` says that Cellosaurus matches a disease name as a phrase and adds no narrower NCIt diseases, so a subtype such as Pancreatic ductal adenocarcinoma is its own search.
 - `biomcp health` honours `command_timeout_seconds` and each source's deadline instead of a 3-second cap.
+- From 1.0.1, `biomcp health` on a terminal says at once that it is checking and how long that can take. A source it had no time to ask is `skipped`, not `failed`, and its notice names the settings that give it more time. Three FDA sources share the 30 seconds that FDA's robots.txt asks for between requests, so the default 20-second limit asks one of them.
 - `help questions` lists every command by the question it answers, and `help examples` gives one worked call per use case in CLI and typed form. The MCP `help` tool takes the same words.
 - From 1.0.1, help is a short page of plain text in a terminal: `biomcp --help`, `biomcp help`, `biomcp COMMAND --help` and `biomcp help COMMAND`. Pipes, files, `--format json` and MCP keep the JSON, `--format md` is unchanged, and a `format` in the configuration file counts as your choice. An agent that runs commands inside a terminal session adds `--format json`.
 

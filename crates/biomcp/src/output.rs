@@ -60,6 +60,14 @@ pub(crate) fn first_download(bundle: &str) {
         .call_once(|| diagnostic(format!("biomcp: First-time download of {bundle}.\n").as_bytes()));
 }
 
+pub(crate) fn checking_health(limit: std::time::Duration) {
+    let seconds = limit.as_secs();
+    diagnostic(
+        format!("biomcp: Checking every source. This can take up to {seconds} seconds.\n")
+            .as_bytes(),
+    );
+}
+
 fn summary(reply: &Value, status: Status) -> String {
     let field = |path| reply.pointer(path).and_then(Value::as_str);
     let (fallback, advice) = match status {

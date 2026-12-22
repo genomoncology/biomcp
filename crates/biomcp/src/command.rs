@@ -102,6 +102,9 @@ fn dispatch_using(
         Err(error) => return local::startup_for_action(&action, error, encoding),
     };
     let settings = transport.settings.as_deref().unwrap_or(settings);
+    if context.is_none() && matches!(action, Action::Health) {
+        maintenance::announce_health(&transport.fetch, crate::config::budget(settings));
+    }
     let outcome = execute(
         root,
         settings,

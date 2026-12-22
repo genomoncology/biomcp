@@ -22,13 +22,20 @@ impl Leg<'_> {
         } else {
             Caller::Process
         };
-        self.fetch.limiters.acquire(
+        let permit = self.fetch.limiters.acquire(
             self.fetch.config.source_pacing.resolve(self.spec.quota),
             self.keyed(),
             caller,
             self.fetch.config.rate_share,
             deadline,
-        )
+        )?;
+        if permit.is_some() {
+            self.report
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .asked = true;
+        }
+        Ok(permit)
     }
 }
 

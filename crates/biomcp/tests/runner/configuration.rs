@@ -1,4 +1,5 @@
 //! Process settings and persistent case-cache ownership through the shipped binary.
+mod health_waiting;
 use super::launch::Environment;
 use crate::runner::transcript::trial as transcript_trial;
 use libtest_mimic::Trial;
@@ -61,8 +62,9 @@ pub(super) fn cached(args: &[&str], case: &Path, recording: Option<&Path>) -> Ve
 }
 
 pub(super) fn trials() -> Vec<Trial> {
+    let mut trials = health_waiting::trials();
     // These inspect files and SQLite ownership before mutation; JSON replies cannot show those side effects.
-    vec![
+    trials.extend([
         transcript_trial("source-controls/health-honors-command-timeout", || {
             health_budget().map_err(Into::into)
         }),
@@ -77,7 +79,8 @@ pub(super) fn trials() -> Vec<Trial> {
             "article-search/owners-refused-before-journal-and-tables",
             || article_owners().map_err(Into::into),
         ),
-    ]
+    ]);
+    trials
 }
 
 fn health_budget() -> Result<(), String> {

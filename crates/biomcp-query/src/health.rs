@@ -5,6 +5,7 @@ use biomcp_adapters::registry;
 use biomcp_fetch::{Fetch, KeyUse, RequestError};
 use biomcp_types::{Health, Reason, SourceHealth, SourceStatus};
 use std::time::Duration;
+mod unasked;
 /// Probe every implemented source within the shared command and ordinary source deadlines.
 pub fn run(fetch: &Fetch, budget: Duration) -> Result<Health, RequestError> {
     let command = fetch.command_deadline(budget);
@@ -105,6 +106,7 @@ fn source_probe(
 ) -> Result<(SourceStatus, Option<u64>), RequestError> {
     let start = leg.remaining();
     let result = registry::probe(spec, leg);
+    let asked = leg.asked();
     let elapsed = start.saturating_sub(leg.remaining()).as_millis() as u64;
     match result {
         Ok(()) => Ok((SourceStatus::Ok, Some(elapsed))),
@@ -134,6 +136,9 @@ fn source_probe(
             } else {
                 SourceStatus::Failed(Some(reason))
             };
+            if !asked {
+                return Ok(unasked::skip(spec.source, reason, notices));
+            }
             Ok((status, Some(elapsed)))
         }
     }
