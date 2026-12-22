@@ -1,7 +1,7 @@
 {
   "live_check": "recorded only; synthetic label fixtures",
   "feature": "several-sections",
-  "story": "A drug read by name with three label headings states the drug and its name lookup once, keeps each part's own status, paging and next calls, and reads the name and the label record once; a name openFDA does not use inside the list is answered in its own part as absent from the label, listing the label's headings, beside the parts it does have.",
+  "story": "A drug read by name with three label headings states the drug and its name lookup once, keeps each part's own status, paging and next calls, and reads the name and the label record once; a name openFDA does not use inside the list keeps its place as a partial part that names it in problems and lists the label's headings, beside the text of the known sections.",
   "replay": "drug/several-sections-name",
   "config": {
     "disable_sources": [
@@ -96,14 +96,28 @@
         "boxed_warning,not_a_heading,adverse_reactions"
       ],
       "expect": {
-        "/status": "complete",
+        "/status": "partial",
+        "/incomplete": [
+          {
+            "at": "/result/parts/1/reply/result/label",
+            "source": "openfda-label"
+          }
+        ],
         "/result/parts/*/reply/status": [
           "complete",
-          "complete",
+          "partial",
           "complete"
         ],
+        "/result/parts/0/reply/result/label/data/text": "Synthetic boxed warning.",
+        "/result/parts/1/reply/problems": [
+          {
+            "source": "openfda-label",
+            "field": "label_section: not_a_heading",
+            "code": "value.unknown"
+          }
+        ],
         "/result/parts/1/reply/result/label/state": "empty",
-        "/result/parts/1/reply/result/hint": "Example label's label (set 11111111-1111-1111-1111-111111111111, version 1) has no not_a_heading section; sections lists the sections it has, and label_section (--label-section on the command line) reads one",
+        "/result/parts/1/reply/result/hint": "not_a_heading is not a section name BioMCP knows; sections lists the sections this label has, and label_section (--label-section on the command line) reads one",
         "/result/parts/1/reply/result/sections": {
           "includes_all_of": [
             "boxed_warning",

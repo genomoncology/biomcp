@@ -1,4 +1,5 @@
 //! Map full current-label section reads and phrase searches to the reply.
+use super::super::section_name;
 use crate::{Ctx, Outcome};
 use biomcp_adapters::{openfda_label as source, received_date};
 use biomcp_fetch::RequestError;
@@ -66,13 +67,20 @@ pub(super) fn select(
         .map_or((asked, None), |(field, subsection)| {
             (field.trim(), Some(subsection.trim()))
         });
-    // A name openFDA does not use is absent from this label like a field the label lacks.
-    let Some(heading) =
-        biomcp_types::openfda_label_field(field).filter(|heading| record.has_heading(heading))
-    else {
-        out.body = absent_heading(query, record, field, recent_major_changes)?;
+    let Some(heading) = biomcp_types::openfda_label_field(field) else {
+        section_name::report(out, record.source(), field);
+        out.body = no_section(
+            query,
+            record,
+            section_name::hint(record.source(), field),
+            recent_major_changes,
+        )?;
         return Ok(());
     };
+    if !record.has_heading(heading) {
+        out.body = absent_heading(query, record, field, heading, recent_major_changes)?;
+        return Ok(());
+    }
     let label_source = record.source();
     let offset = query.section_offset().unwrap_or(0);
     let limit = fragment_limit(query);
@@ -107,6 +115,7 @@ pub(super) fn select(
     };
     out.body = (DrugLabel {
         identity,
+        boxed_warning_notice: None,
         hint,
         outline: {
             let mut record = biodata::DrugLabelOutline::default();
@@ -258,10 +267,17 @@ fn find(
         out.body = find_all(record, query, fetched, cx.label_bytes, out)?.with_query(query.clone());
         return Ok(());
     };
-    let result = biomcp_types::openfda_label_field(asked).map_or(Ok(None), |heading| {
-        record.find_label(heading, query.label_find(), cx.label_bytes)
-    });
-    let (label, hint) = match result {
+    let Some(heading) = biomcp_types::openfda_label_field(asked) else {
+        section_name::report(out, label_source, asked);
+        out.body = no_section(
+            query,
+            record,
+            section_name::hint(label_source, asked),
+            Box::default(),
+        )?;
+        return Ok(());
+    };
+    let (label, hint) = match record.find_label(heading, query.label_find(), cx.label_bytes) {
         Ok(Some(mut data)) => {
             data.retrieved = received_date(fetched);
             let hint = printed_name(asked, data.heading.heading.as_str(), label_source)?;
@@ -274,7 +290,7 @@ fn find(
             )
         }
         Ok(None) => {
-            out.body = absent_heading(query, record, asked, Box::default())?;
+            out.body = absent_heading(query, record, asked, heading, Box::default())?;
             return Ok(());
         }
         Err(error) => {
@@ -288,6 +304,7 @@ fn find(
     };
     out.body = DrugLabel {
         identity,
+        boxed_warning_notice: None,
         hint,
         outline: biodata::DrugLabelOutline::default(),
         label,
@@ -357,6 +374,7 @@ fn find_all(
     };
     Ok(DrugLabel {
         identity: record.label_header()?,
+        boxed_warning_notice: None,
         hint: hint
             .map(str::parse)
             .transpose()
@@ -415,8 +433,8 @@ fn no_room(
     }
 }
 
-/// Name the openFDA field read when the caller asked by the printed label's name for it, so the
-/// reply says which field the text came from.
+/// Name the openFDA field read when the caller asked by the printed label's name for it, or by
+/// the words its name begins with, so the reply says which field the text came from.
 fn printed_name(
     asked: &str,
     heading: &str,
@@ -425,12 +443,15 @@ fn printed_name(
     if asked == heading {
         return Ok(None);
     }
-    let message = if source == biomcp_types::Source::Dailymed {
-        format!("{asked} is the printed label's name for this section; this reply reads {heading}")
+    let named = if heading.starts_with(asked) {
+        "begins one section name"
     } else {
-        format!(
-            "{asked} is the printed label's name for this section; this reply reads openFDA's {heading} field"
-        )
+        "is the printed label's name for this section"
+    };
+    let message = if source == biomcp_types::Source::Dailymed {
+        format!("{asked} {named}; this reply reads {heading}")
+    } else {
+        format!("{asked} {named}; this reply reads openFDA's {heading} field")
     };
     message
         .parse()
@@ -447,6 +468,7 @@ fn section_names(
     let label_source = record.source();
     Ok(DrugLabel {
         identity: record.label_header()?,
+        boxed_warning_notice: None,
         outline: {
             let mut converted = biodata::DrugLabelOutline::default();
             converted.recent_major_changes = recent_major_changes;
@@ -468,21 +490,38 @@ fn section_names(
 
 /// A heading this label does not carry: say so, naming the label, and list the headings it
 /// has, since an empty section alone reads as a heading with no text and an agent must be
-/// able to quote which label lacks it.
+/// able to quote which label lacks it. A word that only begins the heading names the heading it
+/// was read as: a label without `patient_medication_information` may still inform patients.
 fn absent_heading(
     query: &DrugGet,
     record: &source::Record,
+    asked: &str,
     heading: &str,
     recent_major_changes: Box<[biodata::Text]>,
 ) -> Result<biomcp_types::ReplyData, RequestError> {
-    let label_source = record.source();
-    let identity = record.label_header()?;
+    let absent = if asked != heading && heading.starts_with(asked) {
+        format!("{heading} section, the one section name {asked} begins")
+    } else {
+        format!("{asked} section")
+    };
     let hint = format!(
-        "{} has no {heading} section; sections lists the sections it has, and label_section (--label-section on the command line) reads one",
-        label_name(&identity)
+        "{} has no {absent}; sections lists the sections it has, and label_section (--label-section on the command line) reads one",
+        label_name(&record.label_header()?)
     );
+    no_section(query, record, hint, recent_major_changes)
+}
+
+/// A reply without section text: say why and list the headings the label has.
+fn no_section(
+    query: &DrugGet,
+    record: &source::Record,
+    hint: String,
+    recent_major_changes: Box<[biodata::Text]>,
+) -> Result<biomcp_types::ReplyData, RequestError> {
+    let label_source = record.source();
     Ok(DrugLabel {
-        identity,
+        identity: record.label_header()?,
+        boxed_warning_notice: None,
         outline: {
             let mut converted = biodata::DrugLabelOutline::default();
             converted.recent_major_changes = recent_major_changes;

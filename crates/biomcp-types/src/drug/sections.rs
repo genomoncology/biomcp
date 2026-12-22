@@ -113,6 +113,11 @@ pub struct DrugLabelPart {
     /// The requested label heading, as given.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label_section: Option<Text>,
+    /// Whether the label that was read has a boxed warning, in one plain sentence; says so when
+    /// the reply can't tell. It never speaks for the drug's other labels. Present when the reply
+    /// lists the label's sections, or was asked for the boxed warning and has no text for it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub boxed_warning_notice: Option<Text>,
     /// The label's own recent major changes, given once, in the first label part, and its section
     /// names; in an all-section phrase search, the names list other matching sections.
     #[serde(flatten)]
@@ -325,6 +330,7 @@ impl DrugSectionBody for DrugLabel {
     fn split(self, query: &DrugGet) -> (DrugHeader, Self::Part) {
         let Self {
             identity,
+            boxed_warning_notice,
             hint,
             outline,
             label,
@@ -333,6 +339,7 @@ impl DrugSectionBody for DrugLabel {
             identity,
             DrugLabelPart {
                 label_section: query.label_section().cloned(),
+                boxed_warning_notice,
                 outline,
                 label,
                 hint,

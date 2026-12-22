@@ -99,8 +99,9 @@ pub use label_headings::OPENFDA_LABEL_HEADINGS;
 const PRINTED_LABEL_HEADINGS: [(&str, &str); 1] =
     [("warnings_and_precautions", "warnings_and_cautions")];
 
-/// The openFDA label field a section name reads: the field of that name, or the field the
-/// printed label's name for the section is filed under.
+/// The openFDA label field a section name reads: the field of that name, the field the
+/// printed label's name for the section is filed under, or the one field whose name begins
+/// with these words, as `indications` begins `indications_and_usage`.
 pub fn openfda_label_field(name: &str) -> Option<&'static str> {
     numbered_label_field(name).or_else(|| {
         OPENFDA_LABEL_HEADINGS
@@ -113,7 +114,18 @@ pub fn openfda_label_field(name: &str) -> Option<&'static str> {
                     .map(|(_, field)| field)
             })
             .copied()
+            .or_else(|| field_beginning(name))
     })
+}
+
+/// The one field these whole words begin, leaving out the tables openFDA files beside a section.
+fn field_beginning(words: &str) -> Option<&'static str> {
+    let prefix = format!("{words}_");
+    let mut matches = OPENFDA_LABEL_HEADINGS
+        .iter()
+        .filter(|heading| heading.starts_with(&prefix) && !heading.ends_with("_table"));
+    let first = matches.next()?;
+    matches.next().is_none().then_some(*first)
 }
 
 /// Primary openFDA fields for the standard prescribing-information headings (21 CFR 201.56(d)(1)).

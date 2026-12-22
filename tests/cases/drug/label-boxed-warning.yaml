@@ -1,0 +1,134 @@
+{
+  "feature": "drug-label",
+  "live_check": "public, except the invented partly read label",
+  "story": "A clinician or agent who opens a drug's label is told in one plain sentence whether the label that was read has a boxed warning, and how to read it. The sentence speaks only of that label. It says it can't tell when the label's text has no named sections, or when part of the label could not be read.",
+  "verified": "tests/replies/drug/label-boxed-warning/provenance.json records the live openFDA replies of 2026-12-22 and declares the one invented label. Released 1.0.0 answered the first four commands that day with no word of a boxed warning.",
+  "replay": "drug/label-boxed-warning",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "vemurafenib",
+        "label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "ZELBORAF",
+        "/result/boxed_warning_notice": "This label (ZELBORAF, version 29) has no boxed warning section. A few labels put the warning under another heading.",
+        "/result/hint": "pass sections as label_section (--label-section on the command line), several separated by commas, to read their text",
+        "/result/sections": {
+          "excludes": "boxed_warning"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "warfarin",
+        "label"
+      ],
+      "expect": {
+        "/result/identity/id": "8ad881e0-ca41-42ad-9d7d-eb85b3a30af0",
+        "/result/boxed_warning_notice": "This label has a boxed warning section. Read it with: get drug 8ad881e0-ca41-42ad-9d7d-eb85b3a30af0 label --source openfda-label --label-section boxed_warning",
+        "/result/sections": {
+          "includes": "boxed_warning"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "metformin",
+        "label"
+      ],
+      "expect": {
+        "/result/identity/id": "fb832474-88d9-4e29-95cd-fbc446944cc4",
+        "/result/boxed_warning_notice": "This label has a boxed warning section. Read it with: get drug fb832474-88d9-4e29-95cd-fbc446944cc4 label --source openfda-label --label-section boxed_warning",
+        "/result/sections": {
+          "includes": "boxed_warning"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "8ad881e0-ca41-42ad-9d7d-eb85b3a30af0",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "boxed_warning"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "4c871c01-0564-411f-87e2-478aa42503cf",
+        "label",
+        "--source",
+        "openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/boxed_warning_notice": "This reply can't tell whether this label (sacubitril and valsartan, version 1) has a boxed warning: its text has no named sections."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "4c871c01-0564-411f-87e2-478aa42503cf",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "empty",
+        "/result/boxed_warning_notice": "This reply can't tell whether this label (sacubitril and valsartan, version 1) has a boxed warning: its text has no named sections."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "00000000-0000-4000-8000-000000001635",
+        "label",
+        "--source",
+        "openfda-label"
+      ],
+      "expect": {
+        "/result/boxed_warning_notice": "This reply can't tell whether this label (Synthetic label, version 2) has a boxed warning: part of the label could not be read.",
+        "/problems/0/field": "warnings_and_cautions"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "00000000-0000-4000-8000-000000001635",
+        "label",
+        "--source",
+        "openfda-label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/result/boxed_warning_notice": "This reply can't tell whether this label (Synthetic label, version 2) has a boxed warning: part of the label could not be read.",
+        "/problems/0/field": "warnings_and_cautions"
+      }
+    }
+  ]
+}

@@ -70,24 +70,43 @@ impl ParsedProductInfo {
 
     /// Look up one section by EMA number (such as `4.4`), full heading, or section name.
     pub fn get(&self, asked: &str) -> Option<&ParsedSection> {
-        let trimmed = asked.trim();
-        let num = trimmed.trim_end_matches('.');
-        if let Some(found) = self.sections.iter().find(|s| s.number == num) {
-            return Some(found);
-        }
-        let target = normalize_words(trimmed);
-        if target.is_empty() {
-            return None;
-        }
-        self.sections.iter().find(|s| {
-            let Some(qrd) = QRD_SECTIONS.iter().find(|q| q.number == s.number) else {
-                return false;
-            };
-            normalize_words(s.heading.heading.as_str()) == target
-                || normalize_words(qrd.title) == target
-                || qrd.aliases.iter().any(|a| normalize_words(a) == target)
-        })
+        let number = section_number(asked)?;
+        self.sections.iter().find(|s| s.number == number)
     }
+}
+
+/// Whether EMA labels use this section name or number, whichever sections one label has.
+pub fn known_section(asked: &str) -> bool {
+    match parse_selector(asked) {
+        Selector::Opinion | Selector::Refusal => true,
+        Selector::Smpc(name) => section_number(name).is_some(),
+    }
+}
+
+/// The standard section a number, full heading or name reads, or the one section whose
+/// heading or name begins with these words.
+fn section_number(asked: &str) -> Option<&'static str> {
+    let trimmed = asked.trim();
+    let number = trimmed.trim_end_matches('.');
+    if let Some(found) = QRD_SECTIONS.iter().find(|q| q.number == number) {
+        return Some(found.number);
+    }
+    let target = normalize_words(trimmed);
+    if target.is_empty() {
+        return None;
+    }
+    let named = |matches: &dyn Fn(&str) -> bool| {
+        let mut found = QRD_SECTIONS.iter().filter(|q| {
+            std::iter::once(q.heading().heading.as_str())
+                .chain([q.title])
+                .chain(q.aliases.iter().copied())
+                .any(|name| matches(&normalize_words(name)))
+        });
+        let first = found.next()?;
+        found.next().is_none().then_some(first.number)
+    };
+    let prefix = format!("{target} ");
+    named(&|name| name == target).or_else(|| named(&|name| name.starts_with(&prefix)))
 }
 
 fn normalize_words(input: &str) -> String {

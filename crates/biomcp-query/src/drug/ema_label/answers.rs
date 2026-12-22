@@ -1,4 +1,5 @@
 //! Route one EMA label query to product information, opinion/refusal summary, or honest absence.
+use super::super::section_name;
 use super::SOURCE;
 use super::hints::{bare_pi_hint, format_status, hint_text, medicine_name};
 use super::load::{LoadedDocs, empty};
@@ -64,7 +65,13 @@ pub(super) fn answer_one(
     {
         Some(Selector::Opinion) => answer_opinion(query, loaded, fresh, budget, false, &mut out),
         Some(Selector::Refusal) => answer_opinion(query, loaded, fresh, budget, true, &mut out),
-        Some(Selector::Smpc(asked)) => answer_smpc(query, loaded, asked, fresh, budget, &mut out),
+        Some(Selector::Smpc(asked)) => {
+            let answer = answer_smpc(query, loaded, asked, fresh, budget, &mut out);
+            if !smpc::known_section(asked) {
+                section_name::report(&mut out, SOURCE, asked);
+            }
+            answer
+        }
         None => answer_bare(query, loaded, fresh, budget, &mut out),
     };
     (out, err, refused_url)
@@ -197,10 +204,14 @@ fn answer_smpc(
     status::pdf_item(out, SOURCE, &pdf.status);
     let Some(section) = parsed.get(asked) else {
         let sections = all_headings(parsed, opinion.as_ref().map(|o| o.kind));
-        let hint = format!(
-            "{}'s European product information has no {asked} section; sections lists the sections it has, and label_section (--label-section on the command line) reads one.",
-            medicine_name(&record.header)
-        );
+        let hint = if smpc::known_section(asked) {
+            format!(
+                "{}'s European product information has no {asked} section; sections lists the sections it has, and label_section (--label-section on the command line) reads one.",
+                medicine_name(&record.header)
+            )
+        } else {
+            format!("{}.", section_name::hint(SOURCE, asked))
+        };
         let hint = hint_text(&hint, out);
         out.body = label_body(
             query,

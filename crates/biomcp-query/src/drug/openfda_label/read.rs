@@ -1,7 +1,7 @@
 //! Share one source read across requested headings for a label, reading DailyMed SPL XML
 //! when openFDA confirms it does not carry the set.
 use super::{
-    SOURCE, currency,
+    SOURCE, boxed_warning, currency,
     section::{fail_source, select},
 };
 use crate::status;
@@ -195,7 +195,8 @@ fn answer_queries(
                 *left
             };
             let cx = &sharing(cx, budget);
-            let selected = select(cx, query, record, fetched, &mut part);
+            let selected = select(cx, query, record, fetched, &mut part)
+                .and_then(|()| boxed_warning::state(query, record, &mut part));
             // Recent major changes describe the label, not a heading: once per reply.
             if at > 0
                 && let biomcp_types::ReplyData::DrugLabel {

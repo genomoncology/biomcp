@@ -1,7 +1,7 @@
 {
   "feature": "drug-ema",
   "live_check": "synthetic authored EMA medicine pages and PDFs; no live provider observation",
-  "story": "Read and search EMA European product information and opinion/refusal summaries on demand by section number, section name or --find, with document date/revision and link, distinguishing no document published yet, section not found, unreadable PDF and source failure across CLI, MCP and hosted mode without falling back to a US label.",
+  "story": "Read and search EMA European product information and opinion/refusal summaries on demand by section number, section name or --find, with document date/revision and link, distinguishing no document published yet, section not found, a section name EMA labels do not use, unreadable PDF and source failure across CLI, MCP and hosted mode without falling back to a US label.",
   "replay": "drug/ema-label",
   "steps": [
     {
@@ -239,7 +239,7 @@
         "--source",
         "ema",
         "--label-section",
-        "4.10"
+        "12"
       ],
       "expect": {
         "/status": "complete",
@@ -247,7 +247,74 @@
         "/result/sections": {
           "includes": "4.4 Special warnings and precautions for use"
         },
-        "/result/hint": "Darzalex (EMEA/H/C/004077)'s European product information has no 4.10 section; sections lists the sections it has, and label_section (--label-section on the command line) reads one."
+        "/result/hint": "Darzalex (EMEA/H/C/004077)'s European product information has no 12 section; sections lists the sections it has, and label_section (--label-section on the command line) reads one."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.10"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "offline": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/message": "Not a section name European labels use: 4.10. The call in next lists the sections this label has."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "pharmacodynamic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "5.1 Pharmacodynamic properties"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Darzalex",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "4.4,zzz"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/parts/*/reply/status": [
+          "complete",
+          "partial"
+        ],
+        "/result/parts/0/reply/result/label/data/heading": "4.4 Special warnings and precautions for use",
+        "/result/parts/1/reply/problems": [
+          {
+            "source": "ema",
+            "field": "label_section: zzz",
+            "code": "value.unknown"
+          }
+        ],
+        "/result/parts/1/reply/result/sections": {
+          "includes": "4.4 Special warnings and precautions for use"
+        },
+        "/result/parts/1/reply/result/hint": "zzz is not a section name European labels use; sections lists the sections this label has, and label_section (--label-section on the command line) reads one."
       }
     },
     {

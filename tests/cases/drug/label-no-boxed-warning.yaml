@@ -20,6 +20,7 @@
         "/result/identity/id": "9333c79b-d487-4538-a9f0-71b91a02b287",
         "/result/identity/version": "229",
         "/result/label/state": "empty",
+        "/result/boxed_warning_notice": "This label (KEYTRUDA, version 229) has no boxed warning section. A few labels put the warning under another heading.",
         "/result/hint": "KEYTRUDA's label (set 9333c79b-d487-4538-a9f0-71b91a02b287, version 229) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one",
         "/result/sections": {
           "includes_all_of": [
@@ -29,7 +30,7 @@
           "excludes": "boxed_warning"
         }
       },
-      "max_bytes": 2520
+      "max_bytes": 2600
     }
   ]
 }

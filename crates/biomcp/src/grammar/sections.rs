@@ -3,7 +3,7 @@
 //! The fix is derived from what the command already declares: a section another name stands
 //! for, the sections a named source publishes, the source selector, and the label headings.
 //! It is offered as the next call and never run in place of the one given.
-use biomcp_types::{ErrorMessage, Source, Step, UsageArguments, UsageError};
+use biomcp_types::{ErrorMessage, Source, Step, UsageArguments, UsageError, openfda_label_field};
 use clap::Command;
 use serde_json::{Map, Value, json};
 use std::ffi::OsString;
@@ -219,10 +219,10 @@ fn label_word(schema: &Value, value: &Value) -> Option<Value> {
     let items = fields.get_mut("section")?.as_array_mut()?;
     let index = items.iter().position(|item| {
         item.as_str()
-            .is_some_and(|word| word != "label" && heading(word).is_some())
+            .is_some_and(|word| word != "label" && openfda_label_field(word).is_some())
     })?;
     let word = items.remove(index);
-    let heading = heading(word.as_str()?)?;
+    let heading = openfda_label_field(word.as_str()?)?;
     fields.insert("label_section".into(), json!(heading));
     Some(candidate)
 }
@@ -285,7 +285,7 @@ fn replace(
     if let Ok(source) = lower.parse::<Source>() {
         return by_source(verb, entity, schema, fields, source);
     }
-    let heading = heading(&lower)?;
+    let heading = openfda_label_field(&lower)?;
     schema.pointer("/properties/label_section")?;
     add(fields, schema, "label")?;
     fields.insert("label_section".into(), json!(heading));
@@ -347,20 +347,6 @@ fn add(fields: &mut Map<String, Value>, schema: &Value, section: &str) -> Option
         fields.insert("section".into(), json!(section));
     }
     Some(())
-}
-
-/// The one label heading a word names exactly, by field or printed-label name, or begins.
-fn heading(word: &str) -> Option<&'static str> {
-    let headings = biomcp_types::OPENFDA_LABEL_HEADINGS;
-    if let Some(exact) = biomcp_types::openfda_label_field(word) {
-        return Some(exact);
-    }
-    let prefix = format!("{word}_");
-    let mut matches = headings
-        .iter()
-        .filter(|heading| heading.starts_with(&prefix) && !heading.ends_with("_table"));
-    let first = matches.next()?;
-    matches.next().is_none().then_some(*first)
 }
 
 /// A pathway accepts one section selector; the existing all section reads both relations.

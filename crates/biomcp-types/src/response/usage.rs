@@ -108,6 +108,15 @@ pub enum UsageError {
         /// The same call with each name it can place in its field, or help.
         next: Vec<crate::Step>,
     },
+    /// Label section names that no label of the selected source uses.
+    LabelSectionUnknown {
+        /// The selected source.
+        source: crate::Source,
+        /// The names as given, separated by commas.
+        names: String,
+        /// The plain label read, which lists the label's sections.
+        next: Vec<crate::Step>,
+    },
     /// Checked selectors differ from the retained pool.
     PoolMismatch {
         /// Checked restart command.

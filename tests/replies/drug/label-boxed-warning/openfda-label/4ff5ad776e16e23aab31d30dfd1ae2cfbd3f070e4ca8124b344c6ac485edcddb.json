@@ -1,0 +1,3142 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=300",
+  "exchanges": [
+    {
+      "fetched": 1797967731,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 391,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-21",
+            "results": {
+              "skip": 300,
+              "limit": 50,
+              "total": 410
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20250328",
+              "id": "0989899e-34d0-4cdd-b52b-07a96c8826f7",
+              "openfda": {
+                "application_number": [
+                  "ANDA090295"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE EXTENDED RELEASE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-0889"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860981"
+                ],
+                "spl_id": [
+                  "0989899e-34d0-4cdd-b52b-07a96c8826f7"
+                ],
+                "spl_set_id": [
+                  "d7c1ff9e-4faa-4f65-9c87-e8108499791f"
+                ],
+                "package_ndc": [
+                  "71335-0889-1",
+                  "71335-0889-2",
+                  "71335-0889-3",
+                  "71335-0889-4",
+                  "71335-0889-5"
+                ],
+                "original_packager_product_ndc": [
+                  "49483-624"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "d7c1ff9e-4faa-4f65-9c87-e8108499791f",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE EXTENDED RELEASE METFORMIN HYDROCHLORIDE HYPROMELLOSE 2208 (100 MPA.S) SILICON DIOXIDE MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN 102"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "Metformin Hydrochloride Extended-Release Tablets, USP is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20250310",
+              "id": "17b869c0-6c85-4436-a3f1-2b411c2f3367",
+              "openfda": {
+                "application_number": [
+                  "ANDA078321"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-0720",
+                  "71335-0776"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975",
+                  "860981"
+                ],
+                "spl_id": [
+                  "17b869c0-6c85-4436-a3f1-2b411c2f3367"
+                ],
+                "spl_set_id": [
+                  "de4a660b-172b-4c72-9e38-5634fd03cfa7"
+                ],
+                "package_ndc": [
+                  "71335-0720-5",
+                  "71335-0720-8",
+                  "71335-0720-3",
+                  "71335-0720-9",
+                  "71335-0720-6",
+                  "71335-0720-7",
+                  "71335-0720-1",
+                  "71335-0720-4",
+                  "71335-0720-2",
+                  "71335-0776-3",
+                  "71335-0776-5",
+                  "71335-0776-1",
+                  "71335-0776-4",
+                  "71335-0776-2"
+                ],
+                "original_packager_product_ndc": [
+                  "51224-007",
+                  "51224-107"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "de4a660b-172b-4c72-9e38-5634fd03cfa7",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride METFORMIN HYDROCHLORIDE METFORMIN Copovidone K25-31 carboxymethylcellulose sodium, unspecified form HYPROMELLOSE, UNSPECIFIED MICROCRYSTALLINE CELLULOSE magnesium stearate OE;584 Metformin Hydrochloride Metformin Hydrochloride METFORMIN HYDROCHLORIDE METFORMIN Copovidone K25-31 carboxymethylcellulose sodium, unspecified form HYPROMELLOSE, UNSPECIFIED MICROCRYSTALLINE CELLULOSE magnesium stearate OE;585"
+              ],
+              "version": "10",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride extended-release tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. Metformin hydrochloride extended-release tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250210",
+              "id": "2dc48b61-581f-fe5c-e063-6394a90aa557",
+              "openfda": {
+                "application_number": [
+                  "ANDA090888"
+                ],
+                "brand_name": [
+                  "Metformin HCl"
+                ],
+                "generic_name": [
+                  "METFORMIN HCL"
+                ],
+                "manufacturer_name": [
+                  "TIME CAP LABORATORIES, INC"
+                ],
+                "product_ndc": [
+                  "49483-620",
+                  "49483-622",
+                  "49483-621"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004",
+                  "861007",
+                  "861010"
+                ],
+                "spl_id": [
+                  "2dc48b61-581f-fe5c-e063-6394a90aa557"
+                ],
+                "spl_set_id": [
+                  "542cec22-eeae-4704-9bb6-4176640e5ea8"
+                ],
+                "package_ndc": [
+                  "49483-622-01",
+                  "49483-622-10",
+                  "49483-622-81",
+                  "49483-622-50",
+                  "49483-621-01",
+                  "49483-621-50",
+                  "49483-621-81",
+                  "49483-621-10",
+                  "49483-620-01",
+                  "49483-620-50",
+                  "49483-620-81",
+                  "49483-620-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0349483622102",
+                  "0349483621013",
+                  "0349483621105",
+                  "0349483621815",
+                  "0349483622812",
+                  "0349483620818",
+                  "0349483622010",
+                  "0349483620016"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "542cec22-eeae-4704-9bb6-4176640e5ea8",
+              "spl_product_data_elements": [
+                "Metformin HCl Metformin HCl POVIDONE, UNSPECIFIED MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE POLYVINYL ALCOHOL, UNSPECIFIED TALC TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED METFORMIN HYDROCHLORIDE METFORMIN White to off white 134 Metformin HCl Metformin HCl POVIDONE, UNSPECIFIED MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED TALC TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN white to off-white 131 Metformin HCl Metformin HCl POVIDONE, UNSPECIFIED MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED TALC TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN white to off-white 132"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin Hydrochloride Tablets, USP is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin Hydrochloride Tablet is a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. (1)"
+              ]
+            },
+            {
+              "effective_time": "20250206",
+              "id": "2d7d92eb-4d87-f72b-e063-6294a90ac932",
+              "openfda": {
+                "application_number": [
+                  "ANDA213320"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Coupler LLC"
+                ],
+                "product_ndc": [
+                  "67046-1516"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004"
+                ],
+                "spl_id": [
+                  "2d7d92eb-4d87-f72b-e063-6294a90ac932"
+                ],
+                "spl_set_id": [
+                  "2d7d9364-e71d-4ef6-e063-6394a90af841"
+                ],
+                "package_ndc": [
+                  "67046-1516-3"
+                ],
+                "original_packager_product_ndc": [
+                  "23155-843"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "2d7d9364-e71d-4ef6-e063-6394a90af841",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE metformin hydrochloride HYPROMELLOSE 2910 (5 MPA.S) MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN White to off white 003;1000"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250205",
+              "id": "b59e65e1-5676-4535-920b-88b8becefc10",
+              "openfda": {
+                "application_number": [
+                  "ANDA217631"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2568"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "b59e65e1-5676-4535-920b-88b8becefc10"
+                ],
+                "spl_set_id": [
+                  "4db5551b-04f6-4921-9dee-68acb41f7f71"
+                ],
+                "package_ndc": [
+                  "71335-2568-1",
+                  "71335-2568-2",
+                  "71335-2568-3",
+                  "71335-2568-4",
+                  "71335-2568-5",
+                  "71335-2568-6",
+                  "71335-2568-7",
+                  "71335-2568-8",
+                  "71335-2568-9"
+                ],
+                "original_packager_product_ndc": [
+                  "42385-977"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "4db5551b-04f6-4921-9dee-68acb41f7f71",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED HYPROMELLOSE 2208 (100000 MPA.S) MAGNESIUM STEARATE white to off-white color LA20 Structure"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride extended-release tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. Metformin hydrochloride extended-release tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. (1)"
+              ]
+            },
+            {
+              "effective_time": "20250203",
+              "id": "2d3f923b-0c50-0cec-e063-6294a90ae8fa",
+              "openfda": {
+                "application_number": [
+                  "ANDA213320"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals,Inc."
+                ],
+                "product_ndc": [
+                  "68071-3526"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004"
+                ],
+                "spl_id": [
+                  "2d3f923b-0c50-0cec-e063-6294a90ae8fa"
+                ],
+                "spl_set_id": [
+                  "0865f83f-0f34-0690-e063-6294a90abf04"
+                ],
+                "package_ndc": [
+                  "68071-3526-1"
+                ],
+                "original_packager_product_ndc": [
+                  "23155-843"
+                ],
+                "upc": [
+                  "0368071352610"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "0865f83f-0f34-0690-e063-6294a90abf04",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE metformin hydrochloride HYPROMELLOSE 2910 (5 MPA.S) MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN White to off white 003;1000"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250203",
+              "id": "2d3f9c43-31df-2883-e063-6294a90a7742",
+              "openfda": {
+                "application_number": [
+                  "ANDA213320"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals,Inc."
+                ],
+                "product_ndc": [
+                  "68071-3531"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861010"
+                ],
+                "spl_id": [
+                  "2d3f9c43-31df-2883-e063-6294a90a7742"
+                ],
+                "spl_set_id": [
+                  "0b3d5420-d60c-8385-e063-6394a90abb6c"
+                ],
+                "package_ndc": [
+                  "68071-3531-1"
+                ],
+                "original_packager_product_ndc": [
+                  "23155-842"
+                ],
+                "upc": [
+                  "0368071353112"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "0b3d5420-d60c-8385-e063-6394a90abb6c",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE metformin hydrochloride HYPROMELLOSE 2910 (5 MPA.S) MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN White to off white 002;850"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250203",
+              "id": "2d3fb2d4-6350-3f26-e063-6294a90a0163",
+              "openfda": {
+                "application_number": [
+                  "ANDA090564"
+                ],
+                "brand_name": [
+                  "Metformin HCl"
+                ],
+                "generic_name": [
+                  "METFORMIN HCL"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals,Inc."
+                ],
+                "product_ndc": [
+                  "68071-3541"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861007"
+                ],
+                "spl_id": [
+                  "2d3fb2d4-6350-3f26-e063-6294a90a0163"
+                ],
+                "spl_set_id": [
+                  "0b3d7c79-9a5a-a82e-e063-6394a90a3caa"
+                ],
+                "package_ndc": [
+                  "68071-3541-6",
+                  "68071-3541-8",
+                  "68071-3541-9"
+                ],
+                "original_packager_product_ndc": [
+                  "67877-561"
+                ],
+                "upc": [
+                  "0368071354164"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "0b3d7c79-9a5a-a82e-e063-6394a90a3caa",
+              "spl_product_data_elements": [
+                "Metformin HCl Metformin HCl POVIDONE K30 POVIDONE K90 STARCH, CORN MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL 400 MALTODEXTRIN TRIACETIN METFORMIN HYDROCHLORIDE METFORMIN G;10"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin Hydrochloride Tablets USP are indicated as an adjunct to diet and exercise to improve glycemic control in adults and children with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20250201",
+              "id": "7cb47c3e-6657-4c11-8aa2-ae172e5a8529",
+              "openfda": {
+                "application_number": [
+                  "ANDA078321"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Proficient Rx LP"
+                ],
+                "product_ndc": [
+                  "82804-195"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "7cb47c3e-6657-4c11-8aa2-ae172e5a8529"
+                ],
+                "spl_set_id": [
+                  "7cb47c3e-6657-4c11-8aa2-ae172e5a8529"
+                ],
+                "package_ndc": [
+                  "82804-195-60"
+                ],
+                "original_packager_product_ndc": [
+                  "68094-904"
+                ],
+                "upc": [
+                  "0382804195602"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "7cb47c3e-6657-4c11-8aa2-ae172e5a8529",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride Metformin Hydrochloride Metformin COPOVIDONE K25-31 CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE OE;584"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride extended-release tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. Metformin hydrochloride extended-release tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250201",
+              "id": "0e1e77e6-1d37-4d24-b70d-dc2bad97b46c",
+              "openfda": {
+                "application_number": [
+                  "ANDA090295"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE EXTENDED RELEASE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Proficient Rx LP"
+                ],
+                "product_ndc": [
+                  "82804-148"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860981"
+                ],
+                "spl_id": [
+                  "0e1e77e6-1d37-4d24-b70d-dc2bad97b46c"
+                ],
+                "spl_set_id": [
+                  "f1530d4f-21d9-4a4f-a814-07b180828ecd"
+                ],
+                "package_ndc": [
+                  "82804-148-30",
+                  "82804-148-00"
+                ],
+                "original_packager_product_ndc": [
+                  "49483-624"
+                ],
+                "upc": [
+                  "0382804148004"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "f1530d4f-21d9-4a4f-a814-07b180828ecd",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE EXTENDED RELEASE METFORMIN HYDROCHLORIDE HYPROMELLOSE 2208 (100 MPA.S) SILICON DIOXIDE MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN 102"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "Metformin Hydrochloride Extended-Release Tablets, USP is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20250129",
+              "id": "2cda4edb-3ee7-0035-e063-6294a90a7800",
+              "openfda": {
+                "application_number": [
+                  "ANDA075972"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Lifsa Drugs, LLC"
+                ],
+                "product_ndc": [
+                  "72336-064",
+                  "72336-095"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861021",
+                  "2703582"
+                ],
+                "spl_id": [
+                  "2cda4edb-3ee7-0035-e063-6294a90a7800"
+                ],
+                "spl_set_id": [
+                  "a2385bcd-0943-4411-8658-c22b50360385"
+                ],
+                "package_ndc": [
+                  "72336-064-30",
+                  "72336-095-30"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0372336064309",
+                  "0372336095303"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "a2385bcd-0943-4411-8658-c22b50360385",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride MICROCRYSTALLINE CELLULOSE COPOVIDONE K25-31 HYPROMELLOSE, UNSPECIFIED CROSPOVIDONE TALC MAGNESIUM STEARATE TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 METFORMIN HYDROCHLORIDE METFORMIN CE;64 Metformin Hydrochloride Metformin Hydrochloride MICROCRYSTALLINE CELLULOSE COPOVIDONE K25-31 HYPROMELLOSE, UNSPECIFIED CROSPOVIDONE TALC MAGNESIUM STEARATE TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 METFORMIN HYDROCHLORIDE METFORMIN CE;65"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250123",
+              "id": "2c62e72c-7dec-d183-e063-6394a90a9d2b",
+              "openfda": {
+                "application_number": [
+                  "ANDA078321"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "RedPharm Drug, Inc."
+                ],
+                "product_ndc": [
+                  "67296-1701"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "2c62e72c-7dec-d183-e063-6394a90a9d2b"
+                ],
+                "spl_set_id": [
+                  "fc61bafa-a506-14ae-e053-6394a90a9c7d"
+                ],
+                "package_ndc": [
+                  "67296-1701-6"
+                ],
+                "original_packager_product_ndc": [
+                  "51224-007"
+                ],
+                "upc": [
+                  "0367296170139"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "fc61bafa-a506-14ae-e053-6394a90a9c7d",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride COPOVIDONE K25-31 CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED FORM HYPROMELLOSE, UNSPECIFIED MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN OE;584"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride extended-release tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20250122",
+              "id": "2c4ea7fa-b789-8bdf-e063-6394a90a3e5a",
+              "openfda": {
+                "application_number": [
+                  "ANDA090295",
+                  "ANDA078321"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE EXTENDED RELEASE",
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "direct rx"
+                ],
+                "product_ndc": [
+                  "72189-064",
+                  "72189-150"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "2c4ea7fa-b789-8bdf-e063-6394a90a3e5a"
+                ],
+                "spl_set_id": [
+                  "a84cf1a3-3820-cd1b-e053-2995a90acf45"
+                ],
+                "package_ndc": [
+                  "72189-150-90",
+                  "72189-150-30",
+                  "72189-064-90",
+                  "72189-064-30"
+                ],
+                "original_packager_product_ndc": [
+                  "51224-007",
+                  "49483-623"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "a84cf1a3-3820-cd1b-e053-2995a90acf45",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE CELLULOSE, MICROCRYSTALLINE MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN HYPROMELLOSES COPOVIDONE K25-31 CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED FORM OE;584 METFORMIN HYDROCHLORIDE EXTENDED RELEASE metformin hydrochloride METFORMIN HYDROCHLORIDE METFORMIN MAGNESIUM STEARATE HYPROMELLOSE 2208 (100 MPA.S) SILICON DIOXIDE 101"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "Metformin Hydrochloride Extended-Release Tablets, USP is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20250121",
+              "id": "4adeddf2-f449-4a61-9658-dfbff7c50230",
+              "openfda": {
+                "application_number": [
+                  "ANDA201991"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Preferred Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "68788-8814"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "4adeddf2-f449-4a61-9658-dfbff7c50230"
+                ],
+                "spl_set_id": [
+                  "4adeddf2-f449-4a61-9658-dfbff7c50230"
+                ],
+                "package_ndc": [
+                  "68788-8814-3",
+                  "68788-8814-6",
+                  "68788-8814-9",
+                  "68788-8814-1",
+                  "68788-8814-8"
+                ],
+                "original_packager_product_ndc": [
+                  "67877-159"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "4adeddf2-f449-4a61-9658-dfbff7c50230",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE metformin hydrochloride CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN White to off-white Capsule shaped, biconvex, beveled edge 001"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride extended-release tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. Metformin hydrochloride extended-release tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250115",
+              "id": "bc2f564b-191f-4096-8513-40e22986899d",
+              "openfda": {
+                "application_number": [
+                  "ANDA209882"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Preferred Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "68788-8498"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861007"
+                ],
+                "spl_id": [
+                  "bc2f564b-191f-4096-8513-40e22986899d"
+                ],
+                "spl_set_id": [
+                  "0f251f2c-97f3-4048-84f2-81fea03685aa"
+                ],
+                "package_ndc": [
+                  "68788-8498-3",
+                  "68788-8498-6",
+                  "68788-8498-9",
+                  "68788-8498-1",
+                  "68788-8498-8",
+                  "68788-8498-7"
+                ],
+                "original_packager_product_ndc": [
+                  "42385-947"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "0f251f2c-97f3-4048-84f2-81fea03685aa",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride METFORMIN HYDROCHLORIDE METFORMIN MAGNESIUM STEARATE POVIDONE K30 HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL 3350 TITANIUM DIOXIDE CROSCARMELLOSE SODIUM SILICON DIOXIDE White to off white Round-Biconvex LL"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride tablets, USP are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets, USP are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250115",
+              "id": "2bc26279-774d-c799-e063-6394a90aae86",
+              "openfda": {
+                "application_number": [
+                  "ANDA207427"
+                ],
+                "brand_name": [
+                  "Metformin hydrochloride ER"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Aphena Pharma Solutions - Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "71610-867"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860981"
+                ],
+                "spl_id": [
+                  "2bc26279-774d-c799-e063-6394a90aae86"
+                ],
+                "spl_set_id": [
+                  "27d6fdbc-27a8-c599-e063-6394a90a2233"
+                ],
+                "package_ndc": [
+                  "71610-867-70",
+                  "71610-867-60",
+                  "71610-867-53",
+                  "71610-867-80"
+                ],
+                "original_packager_product_ndc": [
+                  "42291-824"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "27d6fdbc-27a8-c599-e063-6394a90a2233",
+              "spl_product_data_elements": [
+                "Metformin hydrochloride ER Metformin hydrochloride CELLULOSE, MICROCRYSTALLINE HYPROMELLOSES POVIDONE K30 CARBOXYMETHYLCELLULOSE SODIUM MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN white to off-white B116"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride extended-release tablets are indicated as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus. Metformin Hydrochloride Extended-release Tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. (1)"
+              ]
+            },
+            {
+              "effective_time": "20250109",
+              "id": "6f6a733e-a4a7-4578-bdea-cbf28f860765",
+              "openfda": {
+                "application_number": [
+                  "ANDA209313"
+                ],
+                "brand_name": [
+                  "Metformin"
+                ],
+                "generic_name": [
+                  "METFORMIN ER 500 MG"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-6516"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "6f6a733e-a4a7-4578-bdea-cbf28f860765"
+                ],
+                "spl_set_id": [
+                  "fdd3481c-aaec-47ac-9790-01de68b2e253"
+                ],
+                "package_ndc": [
+                  "50090-6516-0"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-491"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "fdd3481c-aaec-47ac-9790-01de68b2e253",
+              "spl_product_data_elements": [
+                "Metformin Metformin ER 500 mg HYPROMELLOSE 2208 (100 MPA.S) POVIDONE K30 HYPROMELLOSE 2910 (15 MPA.S) MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN white to off-white G7"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin hydrochloride extended-release tablets, USP are indicated as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20241227",
+              "id": "2a4320c6-8080-9ddc-e063-6294a90aa921",
+              "openfda": {
+                "application_number": [
+                  "ANDA211309"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride Oral Solution"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "TRUPHARMA, LLC"
+                ],
+                "product_ndc": [
+                  "52817-820",
+                  "52817-821"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861025"
+                ],
+                "spl_id": [
+                  "2a4320c6-8080-9ddc-e063-6294a90aa921"
+                ],
+                "spl_set_id": [
+                  "73691c6c-8841-4c5d-b4a5-c3ed3b5effa1"
+                ],
+                "package_ndc": [
+                  "52817-820-50",
+                  "52817-821-50"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "73691c6c-8841-4c5d-b4a5-c3ed3b5effa1",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Oral Solution Metformin Hydrochloride BENZOIC ACID HYDROCHLORIC ACID POTASSIUM BICARBONATE WATER SUCRALOSE XANTHAN GUM METFORMIN HYDROCHLORIDE METFORMIN Metformin Hydrochloride Oral Solution Metformin Hydrochloride BENZOIC ACID HYDROCHLORIC ACID POTASSIUM BICARBONATE WATER SUCRALOSE XANTHAN GUM METFORMIN HYDROCHLORIDE METFORMIN"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride oral solution is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride is a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241223",
+              "id": "29f72dd3-74fc-29f4-e063-6294a90a4755",
+              "openfda": {
+                "application_number": [
+                  "ANDA211309"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride Oral Solution"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Saptalis Pharmaceuticals, LLC."
+                ],
+                "product_ndc": [
+                  "71656-017"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861025"
+                ],
+                "spl_id": [
+                  "29f72dd3-74fc-29f4-e063-6294a90a4755"
+                ],
+                "spl_set_id": [
+                  "df61d56e-18ff-404c-b671-42b39aa23574"
+                ],
+                "package_ndc": [
+                  "71656-017-04"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0371656017040"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "df61d56e-18ff-404c-b671-42b39aa23574",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Oral Solution Metformin Hydrochloride BENZOIC ACID HYDROCHLORIC ACID POTASSIUM BICARBONATE WATER SUCRALOSE XANTHAN GUM METFORMIN HYDROCHLORIDE METFORMIN"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride oral solution is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride is a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241206",
+              "id": "289dca09-c957-304e-e063-6394a90a5ca7",
+              "openfda": {
+                "application_number": [
+                  "ANDA213320"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68071-3739"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861007"
+                ],
+                "spl_id": [
+                  "289dca09-c957-304e-e063-6394a90a5ca7"
+                ],
+                "spl_set_id": [
+                  "289dc8ec-42c8-1d09-e063-6394a90a97f0"
+                ],
+                "package_ndc": [
+                  "68071-3739-1"
+                ],
+                "original_packager_product_ndc": [
+                  "23155-841"
+                ],
+                "upc": [
+                  "0368071373912"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "289dc8ec-42c8-1d09-e063-6394a90a97f0",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE metformin hydrochloride HYPROMELLOSE 2910 (5 MPA.S) MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN White to off white 001;500"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241205",
+              "id": "f845896f-d006-4f67-9de6-a734ca665025",
+              "openfda": {
+                "application_number": [
+                  "ANDA203686"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Zydus Lifesciences Limited"
+                ],
+                "product_ndc": [
+                  "65841-809",
+                  "65841-810",
+                  "65841-811"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975",
+                  "861004",
+                  "861010"
+                ],
+                "spl_id": [
+                  "f845896f-d006-4f67-9de6-a734ca665025"
+                ],
+                "spl_set_id": [
+                  "5043d03e-3c9d-4c96-b48d-187f02a1d27c"
+                ],
+                "package_ndc": [
+                  "65841-809-16",
+                  "65841-809-01",
+                  "65841-809-05",
+                  "65841-809-10",
+                  "65841-809-30",
+                  "65841-809-77",
+                  "65841-810-16",
+                  "65841-810-01",
+                  "65841-810-05",
+                  "65841-810-10",
+                  "65841-810-30",
+                  "65841-810-77",
+                  "65841-811-16",
+                  "65841-811-01",
+                  "65841-811-05",
+                  "65841-811-10",
+                  "65841-811-30",
+                  "65841-811-77"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0368382760012"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "5043d03e-3c9d-4c96-b48d-187f02a1d27c",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN HYPROMELLOSES MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE CELLULOSE, MICROCRYSTALLINE SILICON DIOXIDE SODIUM STARCH GLYCOLATE TYPE A POTATO WHITE TO OFF-WHITE ROUND 70;Z METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN HYPROMELLOSES MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE CELLULOSE, MICROCRYSTALLINE SILICON DIOXIDE SODIUM STARCH GLYCOLATE TYPE A POTATO WHITE TO OFF-WHITE OVAL 69;Z METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN HYPROMELLOSES MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE CELLULOSE, MICROCRYSTALLINE SILICON DIOXIDE SODIUM STARCH GLYCOLATE TYPE A POTATO WHITE TO OFF-WHITE OVAL Z;71"
+              ],
+              "version": "14"
+            },
+            {
+              "effective_time": "20241130",
+              "id": "62c55ebc-1883-4bfb-a772-2614c99a2fec",
+              "openfda": {
+                "application_number": [
+                  "ANDA078905"
+                ],
+                "brand_name": [
+                  "Glipizide and Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "GLIPIZIDE AND METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Zydus Lifesciences Limited"
+                ],
+                "product_ndc": [
+                  "65841-659",
+                  "65841-660",
+                  "65841-661"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "GLIPIZIDE",
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861731",
+                  "861736",
+                  "861740"
+                ],
+                "spl_id": [
+                  "62c55ebc-1883-4bfb-a772-2614c99a2fec"
+                ],
+                "spl_set_id": [
+                  "bd2e1c06-424b-4222-b723-90ffdcc3983c"
+                ],
+                "package_ndc": [
+                  "65841-659-16",
+                  "65841-659-01",
+                  "65841-659-10",
+                  "65841-659-30",
+                  "65841-659-77",
+                  "65841-660-16",
+                  "65841-660-01",
+                  "65841-660-10",
+                  "65841-660-30",
+                  "65841-660-77",
+                  "65841-661-16",
+                  "65841-661-01",
+                  "65841-661-10",
+                  "65841-661-30",
+                  "65841-661-77"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175608",
+                  "M0020795"
+                ],
+                "pharm_class_epc": [
+                  "Sulfonylurea [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Sulfonylurea Compounds [CS]"
+                ],
+                "unii": [
+                  "X7WDT95N5C",
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "bd2e1c06-424b-4222-b723-90ffdcc3983c",
+              "spl_product_data_elements": [
+                "Glipizide and Metformin Hydrochloride Glipizide and Metformin Hydrochloride GLIPIZIDE GLIPIZIDE METFORMIN HYDROCHLORIDE METFORMIN CROSCARMELLOSE SODIUM HYPROMELLOSES MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE TITANIUM DIOXIDE FERRIC OXIDE RED PINK CAPSULE ZE68 Glipizide and Metformin Hydrochloride Glipizide and Metformin Hydrochloride GLIPIZIDE GLIPIZIDE METFORMIN HYDROCHLORIDE METFORMIN CROSCARMELLOSE SODIUM HYPROMELLOSES MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE TITANIUM DIOXIDE POLYSORBATE 80 WHITE CAPSULE ZE67 Glipizide and Metformin Hydrochloride Glipizide and Metformin Hydrochloride GLIPIZIDE GLIPIZIDE METFORMIN HYDROCHLORIDE METFORMIN CELLULOSE, MICROCRYSTALLINE CROSCARMELLOSE SODIUM FERRIC OXIDE RED HYPROMELLOSES MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE TITANIUM DIOXIDE PINK CAPSULE ZE66"
+              ],
+              "version": "7"
+            },
+            {
+              "effective_time": "20241127",
+              "id": "7f0064ad-c01b-44a7-8961-f6bb450a71bf",
+              "openfda": {
+                "application_number": [
+                  "ANDA090564"
+                ],
+                "brand_name": [
+                  "Metformin HCl"
+                ],
+                "generic_name": [
+                  "METFORMIN HCL"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7465"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861010"
+                ],
+                "spl_id": [
+                  "7f0064ad-c01b-44a7-8961-f6bb450a71bf"
+                ],
+                "spl_set_id": [
+                  "4ba2a76f-6665-4012-84e4-f2849a0246ac"
+                ],
+                "package_ndc": [
+                  "50090-7465-0"
+                ],
+                "original_packager_product_ndc": [
+                  "67877-562"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "4ba2a76f-6665-4012-84e4-f2849a0246ac",
+              "spl_product_data_elements": [
+                "Metformin HCl Metformin HCl METFORMIN HYDROCHLORIDE METFORMIN POVIDONE K30 POVIDONE K90 STARCH, CORN MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) PEG-8 MALTODEXTRIN TRIACETIN G;11"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin Hydrochloride Tablets USP are indicated as an adjunct to diet and exercise to improve glycemic control in adults and children with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20241125",
+              "id": "dcd92ded-5960-4c2c-bbf9-532f8ee3b38d",
+              "openfda": {
+                "application_number": [
+                  "ANDA209313"
+                ],
+                "brand_name": [
+                  "Metformin"
+                ],
+                "generic_name": [
+                  "METFORMIN ER 750 MG"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2524"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860981"
+                ],
+                "spl_id": [
+                  "dcd92ded-5960-4c2c-bbf9-532f8ee3b38d"
+                ],
+                "spl_set_id": [
+                  "f1058475-1318-49a0-89ce-da06692b0e5b"
+                ],
+                "package_ndc": [
+                  "71335-2524-1",
+                  "71335-2524-2",
+                  "71335-2524-3",
+                  "71335-2524-4",
+                  "71335-2524-5"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-492"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "f1058475-1318-49a0-89ce-da06692b0e5b",
+              "spl_product_data_elements": [
+                "Metformin Metformin ER 750 mg HYPROMELLOSE 2910 (15 MPA.S) MAGNESIUM STEARATE POVIDONE K30 METFORMIN HYDROCHLORIDE METFORMIN HYPROMELLOSE 2208 (100 MPA.S) white to off-white G8 metformin"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin hydrochloride extended-release tablets, USP are indicated as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20241115",
+              "id": "fa439403-22cd-445b-ac1d-8f628c957a21",
+              "openfda": {
+                "application_number": [
+                  "ANDA205096"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7454"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004"
+                ],
+                "spl_id": [
+                  "fa439403-22cd-445b-ac1d-8f628c957a21"
+                ],
+                "spl_set_id": [
+                  "2d2ebf52-3d5e-4fad-b7f7-c9280957574c"
+                ],
+                "package_ndc": [
+                  "50090-7454-0",
+                  "50090-7454-2",
+                  "50090-7454-3",
+                  "50090-7454-4",
+                  "50090-7454-5"
+                ],
+                "original_packager_product_ndc": [
+                  "69367-383"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "2d2ebf52-3d5e-4fad-b7f7-c9280957574c",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride METFORMIN HYDROCHLORIDE METFORMIN PVP MAGNESIUM STEARATE HYDROXYPROPYL METHYLCELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED 10;00"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241115",
+              "id": "e7d8936d-4541-4877-a056-4949aa04bf0b",
+              "openfda": {
+                "application_number": [
+                  "ANDA205096"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7455"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004"
+                ],
+                "spl_id": [
+                  "e7d8936d-4541-4877-a056-4949aa04bf0b"
+                ],
+                "spl_set_id": [
+                  "565610b8-a9a0-4e5e-866d-81d9501a817d"
+                ],
+                "package_ndc": [
+                  "50090-7455-0"
+                ],
+                "original_packager_product_ndc": [
+                  "69367-383"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "565610b8-a9a0-4e5e-866d-81d9501a817d",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride METFORMIN HYDROCHLORIDE METFORMIN PVP MAGNESIUM STEARATE HYDROXYPROPYL METHYLCELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED 10;00"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241114",
+              "id": "26e1cf7e-cc48-cc39-e063-6394a90a62cc",
+              "openfda": {
+                "application_number": [
+                  "NDA021748"
+                ],
+                "brand_name": [
+                  "Metformin hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Oceanside Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "68682-018",
+                  "68682-021",
+                  "68682-017"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1807888",
+                  "1807915"
+                ],
+                "spl_id": [
+                  "26e1cf7e-cc48-cc39-e063-6394a90a62cc"
+                ],
+                "spl_set_id": [
+                  "74d32a8a-c4c2-4dbb-b376-eea3f8fa64d7"
+                ],
+                "package_ndc": [
+                  "68682-021-50",
+                  "68682-017-10",
+                  "68682-018-90"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "74d32a8a-c4c2-4dbb-b376-eea3f8fa64d7",
+              "spl_product_data_elements": [
+                "Metformin hydrochloride metformin hydrochloride HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED METFORMIN HYDROCHLORIDE METFORMIN white oval M500 Metformin hydrochloride metformin hydrochloride HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED METFORMIN HYDROCHLORIDE METFORMIN blue oval GMZ;500 Metformin hydrochloride metformin hydrochloride SILICON DIOXIDE POLYVINYL ALCOHOL, UNSPECIFIED CROSPOVIDONE (15 MPA.S AT 5%) GLYCERYL DIBEHENATE HYPROMELLOSE, UNSPECIFIED TALC POLYETHYLENE GLYCOL, UNSPECIFIED TITANIUM DIOXIDE POLYSORBATE 80 METFORMIN HYDROCHLORIDE METFORMIN white oval M1000"
+              ],
+              "version": "10",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin Hydrochloride Extended-Release Tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. Metformin Hydrochloride Extended-Release Tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241101",
+              "id": "f71c1195-68bc-435d-abba-f28a10150004",
+              "openfda": {
+                "application_number": [
+                  "ANDA209313"
+                ],
+                "brand_name": [
+                  "Metformin"
+                ],
+                "generic_name": [
+                  "METFORMIN ER 500 MG"
+                ],
+                "manufacturer_name": [
+                  "Proficient Rx LP"
+                ],
+                "product_ndc": [
+                  "82804-147"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "f71c1195-68bc-435d-abba-f28a10150004"
+                ],
+                "spl_set_id": [
+                  "92855c8d-59be-458b-97f1-2ff11b9bf6b0"
+                ],
+                "package_ndc": [
+                  "82804-147-30",
+                  "82804-147-60",
+                  "82804-147-90",
+                  "82804-147-78"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-491"
+                ],
+                "upc": [
+                  "0382804147601"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "92855c8d-59be-458b-97f1-2ff11b9bf6b0",
+              "spl_product_data_elements": [
+                "Metformin Metformin ER 500 mg HYPROMELLOSE 2208 (100 MPA.S) POVIDONE K30 HYPROMELLOSE 2910 (15 MPA.S) MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN white to off-white G7"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin hydrochloride extended-release tablets, USP are indicated as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20241022",
+              "id": "dea33fd2-8193-4065-810a-48ec5f7a28be",
+              "openfda": {
+                "application_number": [
+                  "ANDA209313"
+                ],
+                "brand_name": [
+                  "Metformin"
+                ],
+                "generic_name": [
+                  "METFORMIN ER 750 MG"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7372"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860981"
+                ],
+                "spl_id": [
+                  "dea33fd2-8193-4065-810a-48ec5f7a28be"
+                ],
+                "spl_set_id": [
+                  "953404a4-0f03-42f1-8136-43238dad11f4"
+                ],
+                "package_ndc": [
+                  "50090-7372-0",
+                  "50090-7372-1",
+                  "50090-7372-2",
+                  "50090-7372-3"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-492"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "953404a4-0f03-42f1-8136-43238dad11f4",
+              "spl_product_data_elements": [
+                "Metformin Metformin ER 750 mg HYPROMELLOSE 2910 (15 MPA.S) MAGNESIUM STEARATE POVIDONE K30 METFORMIN HYDROCHLORIDE METFORMIN HYPROMELLOSE 2208 (100 MPA.S) white to off-white G8"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin hydrochloride extended-release tablets, USP are indicated as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20241022",
+              "id": "c15c8d87-d12e-4e61-b5b1-d8c764b5c48a",
+              "openfda": {
+                "application_number": [
+                  "ANDA209313"
+                ],
+                "brand_name": [
+                  "Metformin"
+                ],
+                "generic_name": [
+                  "METFORMIN ER 750 MG"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7373"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860981"
+                ],
+                "spl_id": [
+                  "c15c8d87-d12e-4e61-b5b1-d8c764b5c48a"
+                ],
+                "spl_set_id": [
+                  "9e3791fb-9a34-4982-8164-0502fa398b01"
+                ],
+                "package_ndc": [
+                  "50090-7373-0"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-492"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "9e3791fb-9a34-4982-8164-0502fa398b01",
+              "spl_product_data_elements": [
+                "Metformin Metformin ER 750 mg HYPROMELLOSE 2910 (15 MPA.S) MAGNESIUM STEARATE POVIDONE K30 METFORMIN HYDROCHLORIDE METFORMIN HYPROMELLOSE 2208 (100 MPA.S) white to off-white G8"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin hydrochloride extended-release tablets, USP are indicated as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20241014",
+              "id": "93150ddc-f497-4290-af58-6d1d9deafe4c",
+              "openfda": {
+                "application_number": [
+                  "ANDA205096"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7278"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861007"
+                ],
+                "spl_id": [
+                  "93150ddc-f497-4290-af58-6d1d9deafe4c"
+                ],
+                "spl_set_id": [
+                  "54ca16e6-1213-4877-8ace-477c764c8e76"
+                ],
+                "package_ndc": [
+                  "50090-7278-0",
+                  "50090-7278-3",
+                  "50090-7278-4",
+                  "50090-7278-5",
+                  "50090-7278-6"
+                ],
+                "original_packager_product_ndc": [
+                  "69367-381"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "54ca16e6-1213-4877-8ace-477c764c8e76",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride METFORMIN HYDROCHLORIDE METFORMIN POVIDONE, UNSPECIFIED MAGNESIUM STEARATE HYPROMELLOSE, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED 500"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241014",
+              "id": "5ded7839-7175-4552-b280-9d653ecbb7a6",
+              "openfda": {
+                "application_number": [
+                  "ANDA205096"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7280"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861007"
+                ],
+                "spl_id": [
+                  "5ded7839-7175-4552-b280-9d653ecbb7a6"
+                ],
+                "spl_set_id": [
+                  "c2bbaa0c-5b05-4335-882f-14f1b443edd7"
+                ],
+                "package_ndc": [
+                  "50090-7280-0"
+                ],
+                "original_packager_product_ndc": [
+                  "69367-381"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "c2bbaa0c-5b05-4335-882f-14f1b443edd7",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride METFORMIN HYDROCHLORIDE METFORMIN POVIDONE, UNSPECIFIED MAGNESIUM STEARATE HYPROMELLOSE, UNSPECIFIED POLYETHYLENE GLYCOL, UNSPECIFIED 500"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241010",
+              "id": "24223fbf-8ce7-ec5e-e063-6294a90a29da",
+              "openfda": {
+                "application_number": [
+                  "ANDA090564"
+                ],
+                "brand_name": [
+                  "Metformin HCl"
+                ],
+                "generic_name": [
+                  "METFORMIN HCL"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68071-3697"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004"
+                ],
+                "spl_id": [
+                  "24223fbf-8ce7-ec5e-e063-6294a90a29da"
+                ],
+                "spl_set_id": [
+                  "242256af-c587-060a-e063-6294a90a68cc"
+                ],
+                "package_ndc": [
+                  "68071-3697-1"
+                ],
+                "original_packager_product_ndc": [
+                  "67877-563"
+                ],
+                "upc": [
+                  "0368071369717"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "242256af-c587-060a-e063-6294a90a68cc",
+              "spl_product_data_elements": [
+                "Metformin HCl Metformin HCl POVIDONE K30 POVIDONE K90 STARCH, CORN MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL 400 MALTODEXTRIN TRIACETIN METFORMIN HYDROCHLORIDE METFORMIN G;12"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin Hydrochloride Tablets USP are indicated as an adjunct to diet and exercise to improve glycemic control in adults and children with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20241010",
+              "id": "24255d3b-67ec-67fa-e063-6394a90a151d",
+              "openfda": {
+                "application_number": [
+                  "ANDA207427"
+                ],
+                "brand_name": [
+                  "Metformin hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Aphena Pharma Solutions - Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "71610-858"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "24255d3b-67ec-67fa-e063-6394a90a151d"
+                ],
+                "spl_set_id": [
+                  "242538d7-fb79-4df6-e063-6394a90a5b96"
+                ],
+                "package_ndc": [
+                  "71610-858-30",
+                  "71610-858-53",
+                  "71610-858-60",
+                  "71610-858-70",
+                  "71610-858-80",
+                  "71610-858-94"
+                ],
+                "original_packager_product_ndc": [
+                  "42291-825"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "242538d7-fb79-4df6-e063-6394a90a5b96",
+              "spl_product_data_elements": [
+                "Metformin hydrochloride Metformin hydrochloride CELLULOSE, MICROCRYSTALLINE HYPROMELLOSES POVIDONE K30 CARBOXYMETHYLCELLULOSE SODIUM MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN white to off-white B115"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride extended-release tablets are indicated as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus. Metformin Hydrochloride Extended-release Tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. (1)"
+              ]
+            },
+            {
+              "effective_time": "20241004",
+              "id": "23a82431-7877-94b5-e063-6394a90af9db",
+              "openfda": {
+                "application_number": [
+                  "ANDA203686"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "American Health Packaging"
+                ],
+                "product_ndc": [
+                  "60687-143",
+                  "60687-155",
+                  "60687-162"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004",
+                  "861007",
+                  "861010"
+                ],
+                "spl_id": [
+                  "23a82431-7877-94b5-e063-6394a90af9db"
+                ],
+                "spl_set_id": [
+                  "dd54d30b-9390-4e5a-bf62-fbf18b91e4cd"
+                ],
+                "package_ndc": [
+                  "60687-155-11",
+                  "60687-155-01",
+                  "60687-143-11",
+                  "60687-143-01",
+                  "60687-162-11",
+                  "60687-162-01"
+                ],
+                "original_packager_product_ndc": [
+                  "68382-758",
+                  "68382-759",
+                  "68382-760"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "dd54d30b-9390-4e5a-bf62-fbf18b91e4cd",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride SILICON DIOXIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE, UNSPECIFIED SODIUM STARCH GLYCOLATE TYPE A POTATO METFORMIN HYDROCHLORIDE METFORMIN white to off-white round 70;Z Metformin Hydrochloride Metformin Hydrochloride SILICON DIOXIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE, UNSPECIFIED SODIUM STARCH GLYCOLATE TYPE A POTATO METFORMIN HYDROCHLORIDE METFORMIN white to off-white oval 69;Z Metformin Hydrochloride Metformin Hydrochloride SILICON DIOXIDE HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE, UNSPECIFIED SODIUM STARCH GLYCOLATE TYPE A POTATO METFORMIN HYDROCHLORIDE METFORMIN white to off-white oval Z;71"
+              ],
+              "version": "9",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20240926",
+              "id": "230dcecd-8f28-d624-e063-6394a90ae9cf",
+              "openfda": {
+                "application_number": [
+                  "ANDA213320"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals,Inc."
+                ],
+                "product_ndc": [
+                  "68071-3518"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861007"
+                ],
+                "spl_id": [
+                  "230dcecd-8f28-d624-e063-6394a90ae9cf"
+                ],
+                "spl_set_id": [
+                  "0710e208-5b2c-3c72-e063-6394a90a4dac"
+                ],
+                "package_ndc": [
+                  "68071-3518-9",
+                  "68071-3518-8",
+                  "68071-3518-6",
+                  "68071-3518-3"
+                ],
+                "original_packager_product_ndc": [
+                  "23155-841"
+                ],
+                "upc": [
+                  "0368071351897"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "0710e208-5b2c-3c72-e063-6394a90a4dac",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE metformin hydrochloride HYPROMELLOSE 2910 (5 MPA.S) MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN White to off white 001;500"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20240923",
+              "id": "22cef642-e37b-a74f-e063-6394a90aef9d",
+              "openfda": {
+                "application_number": [
+                  "ANDA090564"
+                ],
+                "brand_name": [
+                  "Metformin HCl"
+                ],
+                "generic_name": [
+                  "METFORMIN HCL"
+                ],
+                "manufacturer_name": [
+                  "Advanced Rx of Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "80425-0435"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004"
+                ],
+                "spl_id": [
+                  "22cef642-e37b-a74f-e063-6394a90aef9d"
+                ],
+                "spl_set_id": [
+                  "21b76183-af30-e06f-e063-6394a90a9653"
+                ],
+                "package_ndc": [
+                  "80425-0435-4",
+                  "80425-0435-3",
+                  "80425-0435-2",
+                  "80425-0435-1"
+                ],
+                "original_packager_product_ndc": [
+                  "67877-563"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "21b76183-af30-e06f-e063-6394a90a9653",
+              "spl_product_data_elements": [
+                "Metformin HCl Metformin HCl POVIDONE K30 POVIDONE K90 STARCH, CORN MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL 400 MALTODEXTRIN TRIACETIN METFORMIN HYDROCHLORIDE METFORMIN G;12"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin Hydrochloride Tablets USP are indicated as an adjunct to diet and exercise to improve glycemic control in adults and children with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20240918",
+              "id": "18821d8d-d7d6-4697-8b14-030a1c69cb73",
+              "openfda": {
+                "application_number": [
+                  "ANDA077095"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NCS HealthCare of KY, LLC dba Vangard Labs"
+                ],
+                "product_ndc": [
+                  "0615-8015",
+                  "0615-7982",
+                  "0615-8105"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004",
+                  "861007",
+                  "861010"
+                ],
+                "spl_id": [
+                  "18821d8d-d7d6-4697-8b14-030a1c69cb73"
+                ],
+                "spl_set_id": [
+                  "23aa0072-365c-4d13-9aa7-ae23f7e00ee4"
+                ],
+                "package_ndc": [
+                  "0615-8015-39",
+                  "0615-8015-05",
+                  "0615-8015-30",
+                  "0615-8015-28",
+                  "0615-7982-39",
+                  "0615-7982-30",
+                  "0615-7982-05",
+                  "0615-8105-39"
+                ],
+                "original_packager_product_ndc": [
+                  "65862-008",
+                  "65862-010",
+                  "65862-009"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "23aa0072-365c-4d13-9aa7-ae23f7e00ee4",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride METFORMIN HYDROCHLORIDE METFORMIN POVIDONE K90 MAGNESIUM STEARATE HYPROMELLOSE 2910 (5 MPA.S) POLYETHYLENE GLYCOL 400 POLYETHYLENE GLYCOL 6000 A;12 Biconvex Metformin Hydrochloride Metformin Hydrochloride METFORMIN HYDROCHLORIDE METFORMIN POVIDONE K90 MAGNESIUM STEARATE HYPROMELLOSE 2910 (5 MPA.S) POLYETHYLENE GLYCOL 400 POLYETHYLENE GLYCOL 6000 1;4;A Biconvex Metformin Hydrochoride Metformin METFORMIN HYDROCHLORIDE METFORMIN POVIDONE K90 MAGNESIUM STEARATE HYPROMELLOSE 2910 (5 MPA.S) POLYETHYLENE GLYCOL 400 POLYETHYLENE GLYCOL 6000 A;13 (Biconvex)"
+              ],
+              "version": "15",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and children with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20240831",
+              "id": "8898638c-e4b3-4fdf-91e6-d39156e5ace9",
+              "openfda": {
+                "application_number": [
+                  "NDA216778"
+                ],
+                "brand_name": [
+                  "Sitagliptin and Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "SITAGLIPTIN AND METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Zydus Pharmaceuticals USA Inc."
+                ],
+                "product_ndc": [
+                  "70710-2036",
+                  "70710-2037",
+                  "70710-2038"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "SITAGLIPTIN",
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1243827",
+                  "1243842",
+                  "1243846"
+                ],
+                "spl_id": [
+                  "8898638c-e4b3-4fdf-91e6-d39156e5ace9"
+                ],
+                "spl_set_id": [
+                  "d3a728a0-decb-4340-8ee4-c5e27c13eb19"
+                ],
+                "package_ndc": [
+                  "70710-2037-6",
+                  "70710-2036-6",
+                  "70710-2038-3"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175913",
+                  "N0000175912"
+                ],
+                "pharm_class_epc": [
+                  "Dipeptidyl Peptidase 4 Inhibitor [EPC]"
+                ],
+                "pharm_class_moa": [
+                  "Dipeptidyl Peptidase 4 Inhibitors [MoA]"
+                ],
+                "unii": [
+                  "786Z46389E",
+                  "QFP0P1DV7Z"
+                ]
+              },
+              "set_id": "d3a728a0-decb-4340-8ee4-c5e27c13eb19",
+              "spl_product_data_elements": [
+                "Sitagliptin and Metformin Hydrochloride sitagliptin and metformin hydrochloride SITAGLIPTIN SITAGLIPTIN METFORMIN HYDROCHLORIDE METFORMIN ANHYDROUS DIBASIC CALCIUM PHOSPHATE CROSCARMELLOSE SODIUM FD&C YELLOW NO. 6 FERRIC OXIDE YELLOW HYPROMELLOSE 2208 (100000 MPA.S) HYPROMELLOSE 2208 (200000 MPA.S) MAGNESIUM STEARATE MALIC ACID MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE SILICON DIOXIDE SODIUM STEARYL FUMARATE STARCH, CORN TALC TITANIUM DIOXIDE Beige Colored 1805 Sitagliptin and Metformin Hydrochloride sitagliptin and metformin hydrochloride SITAGLIPTIN SITAGLIPTIN METFORMIN HYDROCHLORIDE METFORMIN ANHYDROUS DIBASIC CALCIUM PHOSPHATE CROSCARMELLOSE SODIUM FERRIC OXIDE RED FERRIC OXIDE YELLOW HYPROMELLOSE 2208 (100000 MPA.S) HYPROMELLOSE 2208 (200000 MPA.S) MAGNESIUM STEARATE MALIC ACID MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE SILICON DIOXIDE SODIUM STEARYL FUMARATE STARCH, CORN TALC TITANIUM DIOXIDE Light Orange to Beige Colored 1804 Sitagliptin and Metformin Hydrochloride sitagliptin and metformin hydrochloride SITAGLIPTIN SITAGLIPTIN METFORMIN HYDROCHLORIDE METFORMIN ANHYDROUS DIBASIC CALCIUM PHOSPHATE CROSCARMELLOSE SODIUM FD&C YELLOW NO. 6 FERRIC OXIDE RED FERRIC OXIDE YELLOW HYPROMELLOSE 2208 (100000 MPA.S) HYPROMELLOSE 2208 (200000 MPA.S) MAGNESIUM STEARATE MALIC ACID MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE SILICON DIOXIDE SODIUM STEARYL FUMARATE STARCH, CORN TALC TITANIUM DIOXIDE Reddish brown to brown colored 1806"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Sitagliptin and metformin hydrochloride extended-release tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. Limitations of Use Sitagliptin and metformin hydrochloride extended-release tablets are not recommended in patients with type 1 diabetes mellitus. Sitagliptin and metformin hydrochloride extended-release tablets have not been studied in patients with a history of pancreatitis. It is unknown whether patients with a history of pancreatitis are at increased risk for the development of pancreatitis while using sitagliptin and metformin hydrochloride extended-release tablets [see Warnings and Precautions ( 5.2 )]. Sitagliptin and metformin hydrochloride extended-release tablets are combination of sitagliptin, a dipeptidyl peptidase-4 (DPP-4) inhibitor, and metformin hydrochloride (HCl), a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 ) Limitations of Use: Not for the treatment of type 1 diabetes mellitus. ( 1 ) Has not been studied in patients with a history of pancreatitis. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20240826",
+              "id": "79d66c47-1f73-460c-b21a-752d2a8155da",
+              "openfda": {
+                "application_number": [
+                  "ANDA209313"
+                ],
+                "brand_name": [
+                  "Metformin"
+                ],
+                "generic_name": [
+                  "METFORMIN ER 500 MG"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2354"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "79d66c47-1f73-460c-b21a-752d2a8155da"
+                ],
+                "spl_set_id": [
+                  "1f823d36-c7a6-4cf8-b6f1-52b7a51c8fc4"
+                ],
+                "package_ndc": [
+                  "71335-2354-1",
+                  "71335-2354-2",
+                  "71335-2354-3",
+                  "71335-2354-4",
+                  "71335-2354-5",
+                  "71335-2354-6",
+                  "71335-2354-7",
+                  "71335-2354-8",
+                  "71335-2354-9"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-491"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "1f823d36-c7a6-4cf8-b6f1-52b7a51c8fc4",
+              "spl_product_data_elements": [
+                "Metformin Metformin ER 500 mg HYPROMELLOSE 2208 (100 MPA.S) POVIDONE K30 HYPROMELLOSE 2910 (15 MPA.S) MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN white to off-white G7 metformin"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin hydrochloride extended-release tablets, USP are indicated as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20240824",
+              "id": "586136d7-1c08-4507-a8fc-946d5cbefebb",
+              "openfda": {
+                "application_number": [
+                  "NDA216778"
+                ],
+                "brand_name": [
+                  "Sitagliptin and Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "SITAGLIPTIN AND METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Zydus Lifesciences Limited"
+                ],
+                "product_ndc": [
+                  "70771-1886",
+                  "70771-1887",
+                  "70771-1888"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "SITAGLIPTIN",
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "1243827",
+                  "1243842",
+                  "1243846"
+                ],
+                "spl_id": [
+                  "586136d7-1c08-4507-a8fc-946d5cbefebb"
+                ],
+                "spl_set_id": [
+                  "a07fa1d9-7171-4f2a-ab34-f8fa410364a6"
+                ],
+                "package_ndc": [
+                  "70771-1886-6",
+                  "70771-1887-6",
+                  "70771-1888-3"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175913",
+                  "N0000175912"
+                ],
+                "pharm_class_epc": [
+                  "Dipeptidyl Peptidase 4 Inhibitor [EPC]"
+                ],
+                "pharm_class_moa": [
+                  "Dipeptidyl Peptidase 4 Inhibitors [MoA]"
+                ],
+                "unii": [
+                  "786Z46389E",
+                  "QFP0P1DV7Z"
+                ]
+              },
+              "set_id": "a07fa1d9-7171-4f2a-ab34-f8fa410364a6",
+              "spl_product_data_elements": [
+                "Sitagliptin and Metformin Hydrochloride sitagliptin and metformin hydrochloride SITAGLIPTIN SITAGLIPTIN METFORMIN HYDROCHLORIDE METFORMIN ANHYDROUS DIBASIC CALCIUM PHOSPHATE CROSCARMELLOSE SODIUM FD&C YELLOW NO. 6 FERRIC OXIDE YELLOW HYPROMELLOSE 2208 (100000 MPA.S) HYPROMELLOSE 2208 (200000 MPA.S) MAGNESIUM STEARATE MALIC ACID MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE SILICON DIOXIDE SODIUM STEARYL FUMARATE STARCH, CORN TALC TITANIUM DIOXIDE Beige Colored 1805 Sitagliptin and Metformin Hydrochloride sitagliptin and metformin hydrochloride SITAGLIPTIN SITAGLIPTIN METFORMIN HYDROCHLORIDE METFORMIN ANHYDROUS DIBASIC CALCIUM PHOSPHATE CROSCARMELLOSE SODIUM FERRIC OXIDE RED FERRIC OXIDE YELLOW HYPROMELLOSE 2208 (100000 MPA.S) HYPROMELLOSE 2208 (200000 MPA.S) MAGNESIUM STEARATE MALIC ACID MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE SILICON DIOXIDE SODIUM STEARYL FUMARATE STARCH, CORN TALC TITANIUM DIOXIDE Light Orange to Beige Colored 1804 Sitagliptin and Metformin Hydrochloride sitagliptin and metformin hydrochloride SITAGLIPTIN SITAGLIPTIN METFORMIN HYDROCHLORIDE METFORMIN ANHYDROUS DIBASIC CALCIUM PHOSPHATE CROSCARMELLOSE SODIUM FD&C YELLOW NO. 6 FERRIC OXIDE RED FERRIC OXIDE YELLOW HYPROMELLOSE 2208 (100000 MPA.S) HYPROMELLOSE 2208 (200000 MPA.S) MAGNESIUM STEARATE MALIC ACID MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL, UNSPECIFIED POLYVINYL ALCOHOL, UNSPECIFIED POVIDONE SILICON DIOXIDE SODIUM STEARYL FUMARATE STARCH, CORN TALC TITANIUM DIOXIDE Reddish brown to brown colored 1806"
+              ],
+              "version": "1"
+            },
+            {
+              "effective_time": "20240823",
+              "id": "e3d84126-2927-4507-aaef-6fc37fc5b105",
+              "openfda": {
+                "application_number": [
+                  "ANDA201991"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NCS HealthCare of KY, LLC dba Vangard Labs"
+                ],
+                "product_ndc": [
+                  "0615-8289"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "e3d84126-2927-4507-aaef-6fc37fc5b105"
+                ],
+                "spl_set_id": [
+                  "5bb945c1-954a-4d43-aa24-33767d19c57c"
+                ],
+                "package_ndc": [
+                  "0615-8289-39",
+                  "0615-8289-28"
+                ],
+                "original_packager_product_ndc": [
+                  "67877-159"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "5bb945c1-954a-4d43-aa24-33767d19c57c",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE metformin hydrochloride METFORMIN HYDROCHLORIDE METFORMIN CARBOXYMETHYLCELLULOSE SODIUM HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE White to off-white 001 Capsule shaped, biconvex, beveled edge"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin hydrochloride extended-release tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. Metformin hydrochloride extended-release tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20240821",
+              "id": "19e4bfb8-2ed1-4a6b-adf5-853ad2953362",
+              "openfda": {
+                "application_number": [
+                  "ANDA090564"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7011"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861007"
+                ],
+                "spl_id": [
+                  "19e4bfb8-2ed1-4a6b-adf5-853ad2953362"
+                ],
+                "spl_set_id": [
+                  "011de1a5-1ac0-4831-9e8d-26ec79ba2205"
+                ],
+                "package_ndc": [
+                  "50090-7011-0"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-063"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride POLYETHYLENE GLYCOL 400 MAGNESIUM STEARATE POVIDONE K30 POVIDONE K90 STARCH, CORN TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN BLACKBERRY HYPROMELLOSE 2910 (6 MPA.S) White to off-white BICONVEX G;10"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20240816",
+              "id": "acb90d85-23a7-47cb-b3fb-583c4aee1ccd",
+              "openfda": {
+                "application_number": [
+                  "ANDA213320"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2466"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861007"
+                ],
+                "spl_id": [
+                  "acb90d85-23a7-47cb-b3fb-583c4aee1ccd"
+                ],
+                "spl_set_id": [
+                  "6a9ab61a-a5d0-41ef-b528-59eac6b4cfe6"
+                ],
+                "package_ndc": [
+                  "71335-2466-1",
+                  "71335-2466-2",
+                  "71335-2466-3",
+                  "71335-2466-4",
+                  "71335-2466-5",
+                  "71335-2466-6",
+                  "71335-2466-7",
+                  "71335-2466-8",
+                  "71335-2466-9",
+                  "71335-2466-0"
+                ],
+                "original_packager_product_ndc": [
+                  "23155-841"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "6a9ab61a-a5d0-41ef-b528-59eac6b4cfe6",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE metformin hydrochloride HYPROMELLOSE 2910 (5 MPA.S) MAGNESIUM STEARATE POLYETHYLENE GLYCOL, UNSPECIFIED POVIDONE, UNSPECIFIED TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN White to off white 001;500 Metformin Structure Avet Logo Avet Logo 2"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20240816",
+              "id": "d6499cd6-fa2b-4c97-8f96-37ac878f0bac",
+              "openfda": {
+                "application_number": [
+                  "ANDA077060",
+                  "ANDA077078"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Zydus Lifesciences Limited"
+                ],
+                "product_ndc": [
+                  "65841-027",
+                  "65841-039"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975",
+                  "860981"
+                ],
+                "spl_id": [
+                  "d6499cd6-fa2b-4c97-8f96-37ac878f0bac"
+                ],
+                "spl_set_id": [
+                  "a8a10ea0-7aa6-48ab-aad4-af8895636672"
+                ],
+                "package_ndc": [
+                  "65841-027-01",
+                  "65841-027-05",
+                  "65841-039-01",
+                  "65841-039-05"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "a8a10ea0-7aa6-48ab-aad4-af8895636672",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN GLYCERYL BEHENATE/EICOSADIOATE HYPROMELLOSES POVIDONE CELLULOSE, MICROCRYSTALLINE WHITE TO OFF-WHITE CAPSULE 63;Z METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE METFORMIN GLYCERYL DIBEHENATE HYPROMELLOSES POVIDONE CELLULOSE, MICROCRYSTALLINE WHITE TO OFF-WHITE CAPSULE Z;C;20"
+              ],
+              "version": "3"
+            },
+            {
+              "effective_time": "20240805",
+              "id": "1ef48a70-a4ad-28bf-e063-6394a90a9795",
+              "openfda": {
+                "application_number": [
+                  "ANDA090564"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals,Inc."
+                ],
+                "product_ndc": [
+                  "68071-3495"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861010"
+                ],
+                "spl_id": [
+                  "1ef48a70-a4ad-28bf-e063-6394a90a9795"
+                ],
+                "spl_set_id": [
+                  "041632fa-9bf4-8d7c-e063-6294a90adefb"
+                ],
+                "package_ndc": [
+                  "68071-3495-8"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-064"
+                ],
+                "upc": [
+                  "0368071349580"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "041632fa-9bf4-8d7c-e063-6294a90adefb",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride BLACKBERRY HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL 400 MAGNESIUM STEARATE POVIDONE K30 POVIDONE K90 STARCH, CORN TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN White to off-white BICONVEX G;11"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20240719",
+              "id": "1d9eaa76-848f-a471-e063-6394a90aef30",
+              "openfda": {
+                "application_number": [
+                  "ANDA090295"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE EXTENDED RELEASE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68071-3111"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "1d9eaa76-848f-a471-e063-6394a90aef30"
+                ],
+                "spl_set_id": [
+                  "4a53ea53-3052-614b-e054-00144ff8d46c"
+                ],
+                "package_ndc": [
+                  "68071-3111-3",
+                  "68071-3111-6",
+                  "68071-3111-9",
+                  "68071-3111-2",
+                  "68071-3111-8"
+                ],
+                "original_packager_product_ndc": [
+                  "49483-623"
+                ],
+                "upc": [
+                  "0368071311198"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "4a53ea53-3052-614b-e054-00144ff8d46c",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE EXTENDED RELEASE METFORMIN HYDROCHLORIDE SILICON DIOXIDE MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN HYPROMELLOSE 2208 (100 MPA.S) 101"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "Metformin Hydrochloride Extended-Release Tablets, USP is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+              ]
+            },
+            {
+              "effective_time": "20240625",
+              "id": "924ca9cd-87e3-49c8-a3cf-b0275ac909d9",
+              "openfda": {
+                "application_number": [
+                  "ANDA090564"
+                ],
+                "brand_name": [
+                  "Metformin Hydrochloride"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-6507"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "861004"
+                ],
+                "spl_id": [
+                  "924ca9cd-87e3-49c8-a3cf-b0275ac909d9"
+                ],
+                "spl_set_id": [
+                  "1ef6c527-89f5-4830-8900-7532b0a7ef26"
+                ],
+                "package_ndc": [
+                  "50090-6507-0",
+                  "50090-6507-2",
+                  "50090-6507-3",
+                  "50090-6507-4",
+                  "50090-6507-5"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-065"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "1ef6c527-89f5-4830-8900-7532b0a7ef26",
+              "spl_product_data_elements": [
+                "Metformin Hydrochloride Metformin Hydrochloride POVIDONE K30 POVIDONE K90 STARCH, CORN TITANIUM DIOXIDE METFORMIN HYDROCHLORIDE METFORMIN BLACKBERRY HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL 400 MAGNESIUM STEARATE White to off-white BICONVEX G;12"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "1 INDICATIONS & USAGE Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. Metformin hydrochloride tablets are biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20240620",
+              "id": "1b4daf1d-a7a9-8fd1-e063-6294a90a817e",
+              "openfda": {
+                "application_number": [
+                  "ANDA211052"
+                ],
+                "brand_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Epic Pharma, LLC"
+                ],
+                "product_ndc": [
+                  "42806-632",
+                  "42806-633"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975",
+                  "860981"
+                ],
+                "spl_id": [
+                  "1b4daf1d-a7a9-8fd1-e063-6294a90a817e"
+                ],
+                "spl_set_id": [
+                  "a9e7608f-540c-d90c-e053-2a95a90a4f98"
+                ],
+                "package_ndc": [
+                  "42806-632-01",
+                  "42806-632-05",
+                  "42806-632-10",
+                  "42806-633-01",
+                  "42806-633-05",
+                  "42806-633-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0342806632017",
+                  "0342806633106",
+                  "0342806633014",
+                  "0342806632109",
+                  "0342806633052",
+                  "0342806632055"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "a9e7608f-540c-d90c-e053-2a95a90a4f98",
+              "spl_product_data_elements": [
+                "METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE CARBOXYMETHYLCELLULOSE SODIUM HYPROMELLOSE 2208 (100000 MPA.S) MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE HYPROMELLOSE 2910 (5 MPA.S) METFORMIN HYDROCHLORIDE METFORMIN white to off-white capsule shaped YH;160 METFORMIN HYDROCHLORIDE METFORMIN HYDROCHLORIDE CARBOXYMETHYLCELLULOSE SODIUM FD&C YELLOW NO. 6 HYPROMELLOSE 2910 (5 MPA.S) HYPROMELLOSE 2208 (100000 MPA.S) MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN capsule shaped YH;159"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Metformin Hydrochloride Extended-Release Tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. Metformin Hydrochloride Extended-Release Tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. (1)"
+              ]
+            },
+            {
+              "effective_time": "20240614",
+              "id": "27c05b80-8918-4e69-860e-be2c9d922c20",
+              "openfda": {
+                "application_number": [
+                  "ANDA209313"
+                ],
+                "brand_name": [
+                  "Metformin"
+                ],
+                "generic_name": [
+                  "METFORMIN ER 500 MG"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-6515"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "METFORMIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "860975"
+                ],
+                "spl_id": [
+                  "27c05b80-8918-4e69-860e-be2c9d922c20"
+                ],
+                "spl_set_id": [
+                  "c6fddb05-6b9b-4088-8ce7-17fb94c13cc2"
+                ],
+                "package_ndc": [
+                  "50090-6515-0",
+                  "50090-6515-1",
+                  "50090-6515-2",
+                  "50090-6515-3",
+                  "50090-6515-4"
+                ],
+                "original_packager_product_ndc": [
+                  "70010-491"
+                ],
+                "unii": [
+                  "786Z46389E"
+                ]
+              },
+              "set_id": "c6fddb05-6b9b-4088-8ce7-17fb94c13cc2",
+              "spl_product_data_elements": [
+                "Metformin Metformin ER 500 mg POVIDONE, UNSPECIFIED HYPROMELLOSE, UNSPECIFIED MAGNESIUM STEARATE METFORMIN HYDROCHLORIDE METFORMIN white to off-white G7"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Metformin hydrochloride extended-release tablets, USP are indicated as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

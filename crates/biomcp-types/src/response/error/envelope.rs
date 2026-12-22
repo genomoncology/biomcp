@@ -124,6 +124,7 @@ impl From<crate::UsageError> for ErrorEnvelope {
             }
             selector @ UsageError::SourceSelector { .. } => out.source_selector(selector),
             fields @ UsageError::FieldsUnknown { .. } => out.fields_unknown(fields),
+            section @ UsageError::LabelSectionUnknown { .. } => out.label_section(section),
             UsageError::PoolMismatch { restart } => {
                 out.error.code = ErrorCode::PoolMismatch;
                 out.error.message = ErrorMessage::PoolMismatch.into();
@@ -149,6 +150,19 @@ impl ErrorEnvelope {
                 .source_selector(source, "--fields".into(), valid_values);
             self.error.message = message.into();
             self.error.unplaced = (!unplaced.is_empty()).then_some(unplaced);
+            self.next = next;
+        }
+    }
+
+    fn label_section(&mut self, usage: UsageError) {
+        if let UsageError::LabelSectionUnknown {
+            source,
+            names,
+            next,
+        } = usage
+        {
+            self.error.option = Some("--label-section".into());
+            self.error.message = WireMessage::label_section(source, &names);
             self.next = next;
         }
     }

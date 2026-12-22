@@ -2726,6 +2726,17 @@
     "Reply_DrugLabelPart": {
       "description": "One label heading without the identity.",
       "properties": {
+        "boxed_warning_notice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reply_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whether the label that was read has a boxed warning, in one plain sentence; says so when\nthe reply can't tell. It never speaks for the drug's other labels. Present when the reply\nlists the label's sections, or was asked for the boxed warning and has no text for it."
+        },
         "hint": {
           "anyOf": [
             {

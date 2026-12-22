@@ -1,4 +1,5 @@
 //! Native SPL identities and unchanged explicit label headings.
+mod boxed_warning;
 mod currency;
 mod names;
 mod read;

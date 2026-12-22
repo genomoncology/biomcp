@@ -10,4 +10,4 @@ mod smpc_tests;
 
 pub use paging::{find_in_parts, page_section};
 pub use parse::parse_smpc;
-pub use sections::{ParsedProductInfo, ParsedSection, Selector, parse_selector};
+pub use sections::{ParsedProductInfo, ParsedSection, Selector, known_section, parse_selector};

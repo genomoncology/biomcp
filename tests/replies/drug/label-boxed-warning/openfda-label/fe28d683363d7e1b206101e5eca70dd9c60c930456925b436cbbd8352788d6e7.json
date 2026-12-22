@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=4c871c01-0564-411f-87e2-478aa42503cf",
+  "exchanges": [
+    {
+      "fetched": 1797967733,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 108,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 1,
+              "published_date": "Jul 09, 2025",
+              "title": "SACUBITRIL AND VALSARTAN TABLET [ZYDUS LIFESCIENCES LIMITED]",
+              "setid": "4c871c01-0564-411f-87e2-478aa42503cf"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 21, 2026 11:25:23PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=4c871c01-0564-411f-87e2-478aa42503cf",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}
