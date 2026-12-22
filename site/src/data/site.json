@@ -1,6 +1,6 @@
 {
   "product": "BioMCP",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "platforms": "Linux, macOS, Windows",
   "platforms_detail": "Linux and macOS on x86_64 and arm64, and Windows on x86_64",
   "repo": "https://github.com/genomoncology/biomcp",
@@ -19,7 +19,7 @@
   "mcp_tools": "`search_tools`, which finds the tool for a task, and `call_tool`, which runs it",
   "install": {
     "script": "curl -fsSL https://biomcp.org/install.sh | bash",
-    "script_version": "curl -fsSL https://biomcp.org/install.sh | bash -s -- --version 1.0.0",
+    "script_version": "curl -fsSL https://biomcp.org/install.sh | bash -s -- --version 1.0.1",
     "uv": "uv tool install biomcp-cli",
     "uv_upgrade": "uv tool upgrade biomcp-cli",
     "pip": "pip install biomcp-cli",

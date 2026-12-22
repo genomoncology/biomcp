@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 (DATE)
+## 1.0.1 (2026-12-23)
 
 This release fixes what new users ran into in 1.0.0. It removes no command, option or JSON field.
 
