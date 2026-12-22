@@ -1,9 +1,9 @@
 # 1655 Abstracts in Markdown replies show the reader's own Markdown marks as text
 Kind: bug
-Caused by: biomcp-redux/0348
+Caused by: 0348
 Milestone: 1.0.1.
 Worth: B, because abstracts are hard to read in the Markdown view.
-Reported by: the builder of 1630, reading the code on 2026-12-22. Not checked on a live reply.
+Reported by: the builder of 1630, reading the code on 2026-12-22. Confirmed on released 1.0.0, live: `get article 32955177 --format md` prints `\*EGFR\*` and `\\[CI\\]` in the abstract.
 Found in: 1.0.0.
 Files: crates/biomcp/src/view/escape.rs, crates/biomcp/src/view/mod.rs, crates/biomcp/src/view/tests.rs, tests/cases/article/get/card.yaml, release/notes.md
 
