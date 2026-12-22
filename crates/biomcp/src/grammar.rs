@@ -38,6 +38,8 @@ mod words;
 pub(crate) use arguments::boolean_argument;
 use arguments::command_for;
 use checked_request::request;
+#[cfg(test)]
+mod compatibility;
 mod local;
 mod queries;
 mod query_aliases;

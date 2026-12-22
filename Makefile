@@ -336,6 +336,13 @@ reference-check:
 schema-check:
 	$(PYTHON) scripts/schema_release.py --check-generation
 
+# A 1.0.x build keeps every command, option and JSON field 1.0.0 had, and leaves 1.0.0's cache file
+# readable (1654). tests/compatibility/1.0.0/ comes from its release commit; never regenerate it.
+.PHONY: compatibility-check
+compatibility-check:
+	$(PYTHON) scripts/schema_release.py --same-major --baseline tests/compatibility/1.0.0/schema-baseline.json
+	cargo test --locked -p biomcp --bin biomcp grammar::compatibility:: $(TEST_THREADS)
+
 .PHONY: docs-generate
 docs-generate: plain-cli-build
 	cargo test --locked -p biomcp --bin biomcp grammar::reference::write_reference $(if $(strip $(RUST_TEST_THREADS)),-- --test-threads $(RUST_TEST_THREADS) --ignored,-- --ignored)

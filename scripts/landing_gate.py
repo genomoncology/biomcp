@@ -31,10 +31,10 @@ LANDING = (
 )
 HYGIENE = frozenset(('docs-text-check', 'rights', 'audit', 'secrets', 'workflow-lint', 'shell-check', 'fmt'))
 PRECHECKS = ('fmt', 'ratchets', 'lint-workspace')
-QUICK = (*PRECHECKS, 'reference-check', 'schema-check', 'first-read-check')
+QUICK = (*PRECHECKS, 'reference-check', 'schema-check', 'compatibility-check', 'first-read-check')
 FULL = ('audit', 'secrets-full', 'pre-job', 'mcp-interop', 'workflow-lint', 'docs-check',
-        'tensor-proto-check', 'library-tests', 'schema-release-check', 'tool-proofs', 'reach-check',
-        'site-build', 'cases')
+        'tensor-proto-check', 'library-tests', 'schema-release-check', 'compatibility-check', 'tool-proofs',
+        'reach-check', 'site-build', 'cases')
 # Every change runs these, whatever its paths (1453). At landing docs-text-check runs once in the
 # hygiene wave so pre-job and first-read-check do not repeat static docs checks (1542).
 ALWAYS = ('docs-text-check', 'rights', 'audit', 'secrets')

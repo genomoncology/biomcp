@@ -5,6 +5,8 @@ use std::{collections::BTreeMap, fs, path::Path};
 
 type Check<T> = Result<T, Box<dyn std::error::Error>>;
 
+const ERROR_SENTENCES: &str = "/$defs/Reply_ErrorMessage/pattern";
+
 #[expect(
     clippy::disallowed_methods,
     reason = "The release contract test owns baseline file and environment I/O"
@@ -14,6 +16,8 @@ pub(super) fn generated_schemas_preserve_release_contracts() -> Check<()> {
         return Ok(());
     };
     let reviews = read_reviews()?;
+    // 1.0.0's own schemas allow no raised major number either (1654).
+    let same_major = std::env::var_os("BIOMCP_SCHEMA_SAME_MAJOR").is_some();
     let mut old = read_baseline(Path::new(&baseline))?;
     for contract in registry() {
         let mut new = (contract.generate)();
@@ -21,7 +25,18 @@ pub(super) fn generated_schemas_preserve_release_contracts() -> Check<()> {
             .ok_or("generated schema is not an object")?
             .insert("$id".into(), contract.id.into());
         compatibility::check_reviewed(&new, &new, contract.kind, &reviews)?;
-        if let Some(previous) = old.remove(contract.name) {
+        if let Some(mut previous) = old.remove(contract.name) {
+            let id = previous.get("$id").and_then(Value::as_str);
+            if same_major && id != Some(contract.id) {
+                return Err(format!("{} became {}", id.unwrap_or("no ID"), contract.id).into());
+            }
+            // The pattern lists every fixed error sentence, and a 1.0.x build may add or reword one.
+            if same_major
+                && let Some(sentences) = new.pointer(ERROR_SENTENCES)
+                && let Some(saved) = previous.pointer_mut(ERROR_SENTENCES)
+            {
+                saved.clone_from(sentences);
+            }
             compatibility::check_reviewed(&previous, &new, contract.kind, &reviews)
                 .map_err(|error| format!("{}: {error}", contract.name))?;
         }

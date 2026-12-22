@@ -5,7 +5,7 @@ use std::{collections::BTreeSet, fmt::Write, fs, path::PathBuf};
 
 type Check = Result<(), Box<dyn std::error::Error>>;
 
-fn documents() -> Result<Vec<(&'static str, String)>, Box<dyn std::error::Error>> {
+pub(super) fn documents() -> Result<Vec<(&'static str, String)>, Box<dyn std::error::Error>> {
     let parser = super::root().map_err(|_| "command grammar unavailable")?;
     let help = crate::help::reference(&parser)?;
     let mut reference = String::from(

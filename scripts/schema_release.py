@@ -17,6 +17,9 @@ so a major bump still needs its review. The new baseline names the branch's merg
 as its source commit, which stays an ancestor once the branch is squashed onto main, and records
 the source commit it replaced; the reviews are emptied.
 
+With --same-major, as make compatibility-check runs it against 1.0.0's own schemas (1654), only
+compare, and refuse a raised major number too.
+
 With --changed, as the landing gate runs it (0997), compare only when the branch changed
 the comparison's inputs since it left main: the reply types and their checked-in schemas
 (crates/biomcp-types/), the baseline and reviews (release/schema-*), this script, or the
@@ -143,7 +146,7 @@ def extract_baseline(metadata, data, destination):
             (destination / member.name).write_bytes(schema)
 
 
-def check(path, skip_generation=False):
+def check(path, skip_generation=False, same_major=False):
     metadata, data = load_baseline(path)
     with tempfile.TemporaryDirectory(prefix="biomcp-schema-baseline-") as folder:
         extract_baseline(metadata, data, Path(folder))
@@ -154,6 +157,9 @@ def check(path, skip_generation=False):
         environment.pop("BIOMCP_SCHEMA_REVIEWS", None)
         if reviews.exists():
             environment["BIOMCP_SCHEMA_REVIEWS"] = str(reviews.resolve())
+        environment.pop("BIOMCP_SCHEMA_SAME_MAJOR", None)
+        if same_major:
+            environment["BIOMCP_SCHEMA_SAME_MAJOR"] = "1"
         # Run the release comparison, and the default generation/drift check unless an earlier gate stage ran it.
         environment.pop("UPDATE_SCHEMAS", None)
         run_schema_test("schemas::generated_schemas_preserve_release_contracts", environment, nocapture=True)
@@ -304,6 +310,8 @@ def main():
                         help="cut this version's baseline again from a branch whose schemas changed")
     parser.add_argument("--exact", action="store_true",
                         help="also require the generated schemas to equal the baseline")
+    parser.add_argument("--same-major", action="store_true",
+                        help="compare only, and also refuse a raised major number")
     args = parser.parse_args()
     try:
         if args.generate:
@@ -312,6 +320,8 @@ def main():
             environment = os.environ.copy()
             environment.pop("UPDATE_SCHEMAS", None)
             run_schema_test(GENERATION_TEST, environment)
+        elif args.same_major:
+            check(args.baseline, skip_generation=True, same_major=True)
         elif args.cut is not None:
             cut(args.baseline, args.cut)
         elif args.recut:

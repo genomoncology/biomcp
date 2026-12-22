@@ -33,6 +33,10 @@ pub(super) const ALLOWED: &[(&str, &str)] = &[
         "Check idle bucket expiry after scaled refill without sleeping or exposing transport state.",
     ),
     (
+        "crates/biomcp/src/grammar/compatibility.rs",
+        "Compare this build's command reference and cache file with 1.0.0's at the private parser and path boundaries.",
+    ),
+    (
         "crates/biomcp/src/grammar/reference.rs",
         "Generate and compare documentation at the private parser boundary without adding a public command.",
     ),
