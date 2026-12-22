@@ -44,3 +44,7 @@ Source text can never form a heading, list, table, link or HTML. JSON replies do
 - Hostile text with lines starting `# `, `- `, `1. `, `> `, `|`, `---`, four spaces, `<b>`, `&lt;b&gt;` and a code fence renders as plain words through a real Markdown parser, in a paragraph, a list item and a table cell.
 - No saved site example should change: on 2026-12-22, none of the five that use `--format md` held a code this ticket removes (`key-list`, `qs-search-gene`, `skill-list`, `src-alphagenome`, `store-clean`). Their escaped underscores stay as they are. If your change would alter one, say which and why.
 - Run the tests that cover the files you change. The landing gate runs the wide checks.
+
+## Rulings
+
+- Release note: add a line for 1.0.1 and leave the 1.0.0 lines word for word. December 22, 2026: the first version rewrote a 1.0.0 line, which cost one more build and one more review.
