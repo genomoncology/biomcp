@@ -1,7 +1,8 @@
-# 1630 — Markdown replies show plain characters and line breaks
+# 1630 Markdown replies show plain characters and line breaks
 
 Status: OPEN.
-Kind: bug.
+Kind: bug
+Caused by: unknown
 Milestone: 1.0.1.
 Worth: B, because the newcomer could not read variants and abstracts in the Markdown view.
 Reported by: [the newcomer test of the released 1.0.0](../records/2026-12-21-newcomer-test-of-1-0-0.md), concern 4.
@@ -41,4 +42,5 @@ Source text can never form a heading, list, table, link or HTML. JSON replies do
 
 - Cases for the four examples above expect the plain text. They fail today.
 - Hostile text with lines starting `# `, `- `, `1. `, `> `, `|`, `---`, four spaces, `<b>`, `&lt;b&gt;` and a code fence renders as plain words through a real Markdown parser, in a paragraph, a list item and a table cell.
-- Re-record the site examples this changes, and list them.
+- No saved site example should change: on 2026-12-22, none of the five that use `--format md` held a code this ticket removes (`key-list`, `qs-search-gene`, `skill-list`, `src-alphagenome`, `store-clean`). Their escaped underscores stay as they are. If your change would alter one, say which and why.
+- Run the tests that cover the files you change. The landing gate runs the wide checks.
