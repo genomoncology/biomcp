@@ -27,7 +27,7 @@ import product from '../product.config.mjs';
 import site from '../src/data/site.json' with { type: 'json' };
 import words from '../src/data/words.json' with { type: 'json' };
 import redirects from '../src/data/redirects.json' with { type: 'json' };
-import { bodyMarkdown, inIndex, pages, splitCode } from './pages.mjs';
+import { bodyMarkdown, inIndex, pages, splitCode, withoutOutput } from './pages.mjs';
 import { DESCRIPTION_MAX, TITLE_MAX, browserTitleOf } from '../src/lib/browser-title.mjs';
 import { namedVersionIn, versionIn } from '../src/lib/version-text.mjs';
 import { SCHEMAS, schemaFiles } from '../src/lib/schemas.mjs';
@@ -89,7 +89,7 @@ for (const p of all) {
 const versionPage = (p) => product.versionPages.includes(p.route);
 for (const p of all) {
   const find = generated(p) ? namedVersionIn : versionIn;
-  const text = versionPage(p) ? '' : bodyMarkdown(p.body);
+  const text = versionPage(p) ? '' : bodyMarkdown(withoutOutput(p.body));
   for (const [where, found] of [
     ['title', versionPage(p) ? undefined : find(p.data.title)],
     ['browser title', find(browserTitleOf(p.data))],

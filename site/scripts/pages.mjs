@@ -83,6 +83,9 @@ export function splitCode(text) {
   return text.split(/(^[ \t]*(?:```|~~~)[^\n]*\n[\s\S]*?^[ \t]*(?:```|~~~)[ \t]*$|`[^`\n]+`)/m);
 }
 
+// The body without its recorded examples: what the program printed is its own text, not the site's.
+export const withoutOutput = (body) => body.replace(/<Example\s[^>]*\/>/g, '');
+
 export function bodyMarkdown(body) {
   const parts = splitCode(body.replace(/^import .*$\n?/gm, ''));
   return parts

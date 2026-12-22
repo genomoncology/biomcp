@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { pages } from './pages.mjs';
+import { bodyMarkdown, pages, withoutOutput } from './pages.mjs';
 import { serverRedirects } from './redirects.mjs';
 import { readTheme } from '../src/lib/theme.mjs';
 import { namedVersionIn, versionIn } from '../src/lib/version-text.mjs';
@@ -39,6 +39,12 @@ test('the server map requires plain local paths on both sides', () => {
     assert.throws(() => serverRedirects({ [path]: '/' }), /invalid redirect path/);
     assert.throws(() => serverRedirects({ '/old/': path }), /invalid redirect path/);
   }
+});
+
+test('recorded output may name a version, and the text around it may not', () => {
+  const find = (body) => namedVersionIn(bodyMarkdown(withoutOutput(body)));
+  assert.equal(find('Before.\n\n<Example id="ts-retired" />\n\nAfter.'), undefined);
+  assert.equal(find('<Example id="ts-retired" />\n\nBioMCP 1.0 removed it.'), 'BioMCP 1.0');
 });
 
 test('a version is found in any text, and a note about a newer version passes', () => {
