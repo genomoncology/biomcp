@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "release-candidate",
-  "source_commit": "fa72be5b09046e01e7e0de4c75d4d96bf420fac9",
+  "source_commit": "2bfcd6de13751fe96f7c42f9d4fc92c5e1224a75",
   "archive": "schema-baseline.tar.gz",
   "sha256": "9ad64530d25accaa3573ba90dca542245a23f1ea60b73209f3c9f99a1a9c9754",
   "schemas": [
@@ -336,6 +336,5 @@
     "vcv-id.json",
     "vrs-id.json",
     "wikipathways-sync.json"
-  ],
-  "recut_from": "9028572562f689f484b7b6157cbe33e529dd6213"
+  ]
 }
