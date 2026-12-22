@@ -17,7 +17,7 @@
       "is_error": true,
       "expect": {
         "/error/code": "usage.retired",
-        "/error/message": "deferred; Open Targets disease genes have no proved current section"
+        "/error/message": "BioMCP 1.0 removed --source opentargets. Use get disease <CURIE> genes --source monarch"
       },
       "max_bytes": 182
     }

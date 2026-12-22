@@ -1,6 +1,7 @@
 # 1634 — Error messages say what to type
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: b3234f1519ba9991f7b5891b63d44c12c0f83a81
 Kind: bug.
 Milestone: 1.0.1.
 Worth: B, because the newcomer could not tell what to type from the error.
@@ -45,3 +46,46 @@ Exit codes, error codes, one line on standard error ([decision](../decisions/whe
 - Cases for the four commands expect the new wording and fail today.
 - A test over every message fails if a terminal line contains `error.option` or `valid_values`, or if a `usage.retired` message says "not yet supported".
 - Every command an error suggests parses.
+
+## Report
+
+**The four commands**, as printed on standard error. Exit codes, error codes and the full JSON reply on standard output stay as they were.
+
+| Command | 1.0.0 | Now |
+| --- | --- | --- |
+| `biomcp get gene` | `biomcp: usage.arguments: required option missing: add error.option with a value valid_values accepts Try biomcp help get gene.` | `biomcp: usage.arguments: get gene needs a gene symbol or ID, for example: biomcp get gene BRAF. Try biomcp help get gene.` |
+| `biomcp search drug --target BRAF` | `biomcp: usage.retired: drug search filter --target is not yet supported; use get protein <ID> chembl to list ChEMBL mechanisms acting on a protein or set of proteins. Run biomcp help for accepted commands and options.` | `biomcp: usage.retired: BioMCP 1.0 removed --target. Use get protein BRAF chembl to list drugs that act on a protein. Try biomcp get protein BRAF chembl.` |
+| `biomcp saved list` | `biomcp: usage.arguments: expected a supported command with checked arguments Try biomcp help saved.` | `biomcp: usage.arguments: biomcp saved list is not a command. The saved commands are show, changed, export, note, delete, list add, list remove. Try biomcp saved show.` |
+| `biomcp get gene BRAF --disable-sources open` | `biomcp: disabled: Inspect the source outcomes before retrying.` | `biomcp: disabled: Every source this command needs is turned off: hgnc. Leave out --disable-sources, or change disable_sources in the config file.` |
+
+**What changed**
+
+- `crates/biomcp/src/plain.rs` holds the wording for the terminal line and the Markdown view. `summary` in `output.rs` calls it, and `view/mod.rs` calls it once.
+- `crates/biomcp/src/saved_words.rs` names the wrong saved word and the commands. In JSON the reply keeps its code and message, and now also fills the existing `option` and `valid_values`. A word not shaped like a command is not repeated.
+- `retired/next.rs` offers `get protein ID chembl` for `--target ID` and `gene drugs ID`.
+- Eighteen messages sent with `usage.retired` said "not yet supported", "deferred" or "unproven", or named the wrong thing. New messages say what 1.0 removed and what to use. The old ones stay in the schema, so it only grew. The schema baseline was cut again for the added messages, as the schema script asks.
+
+**Judgment calls for review**
+
+- Other retired messages, such as `use: --since`, are not wrong, so JSON keeps them. The terminal line and Markdown view turn them into sentences: "BioMCP 1.0 removed this. Use --since."
+- JSON messages are fixed text that never repeats input, so the `--target` message in JSON says `get protein <ID> chembl`. `next` holds the exact command, and the terminal line fills it in.
+- A long list of values shows the first 20 and how many more. JSON has them all.
+- The site's three examples of these errors, and the save-rules example, show the new lines, because the site build compares them with this build. They differ from what the published 1.0.0 prints until 1.0.1 is out.
+
+**Proof**
+
+- On main's code (902857256), the new checks failed: 12 of 12 `cli-errors/plain-*` checks, for example `printed: biomcp: disabled: Inspect the source outcomes before retrying.`
+- `cli-errors/plain-*` compares whole lines. `cli-errors/wording-*` goes over every message. `cli-errors/suggests-*` runs every command a message gives, offline, and fails if it is refused.
+
+**Checks on 36e917e3e**, through the quick fix loop. Only this section came after it.
+
+- Passed: `cli-errors` (73), `retired` (13), `refusals` (65), `saved` (19), `guidance` (13), the structure ratchets (7), lint, format, and the check that saved schemas match the types.
+- An earlier run of every case, before the last fixes, passed 2,092 of 2,094. One failure was a reply 2 bytes over its limit, fixed by a shorter message. The other, `drug/get-refusals`, ran out of network ports on the build machine and passes in the `refusals` run above.
+- Not run: the handoff check. The PM cancelled it (m5:4323) because full checks now run once on several merged tickets. The compatibility check from 1654 has not run on this branch either, and the site build has not run as a whole.
+- Ticket 1630 had not landed at handoff, so main needed no merge. Tickets 1638 and 1639 also change the schema baseline, so whoever lands second cuts it again.
+
+**Changed in review**
+
+- `biomcp saved` now names words only up to the first wrong one, and only words of letters and hyphens, at most 20 characters. Before, `saved KEY` and `saved set-key KEY` printed the key.
+- `biomcp saved note`, and any other incomplete command with the same general message, now reads "the command is incomplete, or part of it is not accepted" instead of "expected a supported command with checked arguments". JSON is unchanged.
+- Passed after the change: `cli-errors`, `saved` (20), `refusals` (65), `retired` (13), the structure ratchets (7), lint for the `biomcp` crate, and format.

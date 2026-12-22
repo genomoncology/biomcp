@@ -65,7 +65,7 @@ pub(super) fn message(root: &clap::Command, args: &[OsString]) -> Option<ErrorMe
             return Some(found);
         }
         if adverse && flag == "--version" && positional.first() == Some(&"get") {
-            return Some(ErrorMessage::AdverseVersion);
+            return Some(ErrorMessage::AdverseVersionRemoved);
         }
         if adverse && flag == "--type" {
             return match inline.or_else(|| args.next().and_then(|v| v.to_str())) {

@@ -331,6 +331,33 @@ singleton! {
         DrugArticles => "use: search article --drug <drug>", Pathway => "moved to the pathway entity",
         Band => "use: --band", Dropped => "dropped in 1.0", Expression => "use: expression", Drug => "moved to the drug entity",
  Diagnostic => "moved to the diagnostic entity", PoolExpired => "pool expired; restart the search",
- PoolMismatch => "pool selectors do not match this search"
+ PoolMismatch => "pool selectors do not match this search",
+ // Published in biomcp.error/5 with "not yet supported", "deferred" or "unproven" wording that
+ // contradicted usage.retired; each message below replaced the one its name starts with (1634).
+ DrugTargetRemoved => "BioMCP 1.0 removed --target. Use get protein <ID> chembl to list drugs that act on a protein",
+ DrugsRemoved => "BioMCP 1.0 removed gene drugs. Use get protein <ID> chembl to list drugs that act on a protein",
+ DrugFiltersRemoved => "BioMCP 1.0 removed --type, --atc and --pharm-class. Use search drug <NAME> --source <SOURCE> \
+ to find a drug by name",
+ DrugShortageRemoved => "BioMCP 1.0 removed the shortage section. Run biomcp help get drug for the sections it has now",
+ PgxSelectorRemoved => "BioMCP 1.0 removed --pgx-testing, --population and --lookup-key. Use --gene, and add --drug-id \
+ on recommendations to pick one drug",
+ PgxFrequenciesRemoved => "BioMCP 1.0 removed the frequencies section. Use get pgx --gene <SYMBOL> --source cpic for the \
+ gene's CPIC record",
+ ProteinSelectorRemoved => "BioMCP 1.0 removed --disease and --existence. Use search protein <TEXT>, or --gene <SYMBOL>",
+ ProteinUnreviewedRemoved => "BioMCP 1.0 removed --include-unreviewed. Leave it out to search reviewed human proteins",
+ AdverseVersionRemoved => "BioMCP 1.0 removed --version here. Leave it out to read the report",
+ DiagnosticManufacturerRemoved => "BioMCP 1.0 removed --laboratory, and takes --manufacturer only in search diagnostic \
+ with --source who-ivd, fda-pma, fda-510k or fda-device-recall",
+ DiagnosticWhoTypeRemoved => "BioMCP 1.0 removed --type for WHO tests. Use search diagnostic --source who-ivd --marker TEXT",
+ DiseaseOpenTargetsRemoved => "BioMCP 1.0 removed --source opentargets. Use get disease <CURIE> genes --source monarch",
+ DiseasePhenotypeFilterRemoved => "BioMCP 1.0 removed --phenotype beside a disease name or ID. Use search disease \
+ --phenotype <HP:ID> with no other search text",
+ CellLineDrugResponseRemoved => "BioMCP 1.0 removed cell-line drug response. Use get cell-line <ID> chembl for the ChEMBL \
+ record of a cell line",
+ CellLineExpressionRemoved => "BioMCP 1.0 removed gene cell-lines. Use get gene <SYMBOL> expression for Human Protein Atlas \
+ expression",
+ VariantCgiRemoved => "BioMCP 1.0 removed the cgi section. Use get variant <ID> civic for cancer evidence",
+ VariantCspecRemoved => "BioMCP 1.0 removed variant cspec. Use get variant <ID> erepo for ClinGen expert panel assertions",
+ VariantStructureRemoved => "BioMCP 1.0 removed variant structure. Use get gene <SYMBOL> protein"
     }; as_str
 }

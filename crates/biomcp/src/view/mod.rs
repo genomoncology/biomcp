@@ -34,6 +34,8 @@ fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
         .unwrap_or(Value::Null);
     let hint = hints::find(identity);
     let mut out = String::new();
+    let filled = crate::plain::view(value, &mut out);
+    let value = filled.as_ref().unwrap_or(value);
     if let Some(note) = protein::note(value) {
         out.push_str(note);
         out.push_str("\n\n");

@@ -23,6 +23,12 @@ pub(crate) fn steps(root: &clap::Command, args: &[OsString], message: ErrorMessa
     if message == ErrorMessage::DiseaseName {
         return disease_search(root, args).into_iter().collect();
     }
+    if matches!(
+        message,
+        ErrorMessage::DrugTargetRemoved | ErrorMessage::DrugsRemoved
+    ) {
+        return protein_drugs(root, args).into_iter().collect();
+    }
     let replacement: &[&str] = match message {
         ErrorMessage::Dropped => super::words(root, args)
             .and_then(|words| super::python_replacement(&words.positional))
@@ -62,6 +68,28 @@ fn disease_search(root: &clap::Command, args: &[OsString]) -> Option<Step> {
             "--".into(),
             (*name).into(),
         ],
+    )
+}
+
+/// The drugs acting on the protein that `search drug --target ID` or `gene drugs ID` named.
+fn protein_drugs(root: &clap::Command, args: &[OsString]) -> Option<Step> {
+    let mut words = args.iter().map(|word| word.to_str());
+    let id = loop {
+        match words.next()?? {
+            "--target" | "drugs" => break words.next()??,
+            word => {
+                if let Some(id) = word.strip_prefix("--target=") {
+                    break id;
+                }
+            }
+        }
+    };
+    if id.starts_with('-') {
+        return None;
+    }
+    checked(
+        root,
+        &["get".into(), "protein".into(), id.into(), "chembl".into()],
     )
 }
 

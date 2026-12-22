@@ -67,7 +67,7 @@ fn flag_message(flag: &str) -> Option<ErrorMessage> {
         "-g" => ErrorMessage::GeneOption,
         "-t" => ErrorMessage::DiagnosticType,
         "-l" => ErrorMessage::DiseaseLimit,
-        "--laboratory" => ErrorMessage::DiagnosticManufacturer,
+        "--laboratory" => ErrorMessage::DiagnosticManufacturerRemoved,
         "--no-cache" => ErrorMessage::DiseaseFresh,
         "--full" => ErrorMessage::DiagnosticSection,
         "-j" | "--json" => ErrorMessage::DiseaseJson,
@@ -112,10 +112,12 @@ fn guidance(words: Words<'_>) -> Option<ErrorMessage> {
                 Some("who-ivd" | "fda-device-recall" | "fda-pma" | "fda-510k")
             ))
     {
-        return Some(ErrorMessage::DiagnosticManufacturer);
+        return Some(ErrorMessage::DiagnosticManufacturerRemoved);
     }
     match (verb, words.source) {
-        ("search", Some("who-ivd")) if words.test_type => Some(ErrorMessage::DiagnosticWhoType),
+        ("search", Some("who-ivd")) if words.test_type => {
+            Some(ErrorMessage::DiagnosticWhoTypeRemoved)
+        }
         _ => None,
     }
 }
