@@ -4,13 +4,17 @@ mod cell_line;
 mod escape;
 mod help;
 mod hints;
+mod marks;
 pub(crate) mod protein;
+mod search;
+mod table;
 #[cfg(test)]
 mod tests;
 use biomcp_types::{Help, ResponseBody};
 use escape::{Form, source_link};
 use serde_json::Value;
-use std::{collections::BTreeSet, io};
+use std::io;
+use table::table;
 
 /// The Markdown page a person reads.
 pub(crate) fn markdown(value: &Value) -> io::Result<Vec<u8>> {
@@ -21,13 +25,8 @@ pub(crate) fn coded(value: &Value) -> io::Result<Vec<u8>> {
     write(value, Form::Coded)
 }
 fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
-    let value = &crate::key_order::sorted(value);
-    let identity = value
-        .get("schema")
-        .and_then(Value::as_str)
-        .unwrap_or_default();
-    let capped = cell_line::capped(identity, value);
-    let value = capped.as_ref().unwrap_or(value);
+    let value = &arranged(value, form);
+    let identity = schema_id(value);
     let schema: Value = crate::schema::find(identity)
         .map(serde_json::from_str)
         .transpose()?
@@ -93,6 +92,8 @@ fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
         root: &schema,
         hint,
         source_links: false,
+        search: search::columns(identity).filter(|_| matches!(form, Form::Page)),
+        reader_marks: matches!(form, Form::Page) && marks::written_by_reader(identity),
         form,
     };
     if identity == Help::SCHEMA {
@@ -102,10 +103,28 @@ fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
     }
     Ok(out.into_bytes())
 }
+fn schema_id(value: &Value) -> &str {
+    value
+        .get("schema")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+}
+// The reply in reading order. The `fetch` tool's text and help keep their own.
+fn arranged(value: &Value, form: Form) -> Value {
+    let mut value = crate::key_order::sorted(value);
+    if matches!(form, Form::Page) && schema_id(&value) != Help::SCHEMA {
+        crate::key_order::answer_first(&mut value);
+    }
+    cell_line::capped(schema_id(&value), &value).unwrap_or(value)
+}
 struct View<'a> {
     root: &'a Value,
     hint: Option<&'a hints::Hint>,
     source_links: bool,
+    /// The leading columns of the search rows this part of the reply holds.
+    search: Option<&'static [search::Column]>,
+    /// Markdown fields hold the article reader's marks, which a page leaves out.
+    reader_marks: bool,
     form: Form,
 }
 impl View<'_> {
@@ -148,6 +167,9 @@ impl View<'_> {
                 {
                     View {
                         source_links: depth == 2 && name == "sources",
+                        search: self.search.filter(|_| {
+                            matches!((depth, name.as_str()), (2, "result") | (3, "items"))
+                        }),
                         ..*self
                     }
                     .render(value, node, depth + 1, out);
@@ -155,6 +177,8 @@ impl View<'_> {
             } else {
                 let text = if self.source_links && name == "terms_url" {
                     source_link(value.as_str().unwrap_or_default())
+                } else if self.reader_marks && contains_markdown(node, self.root) {
+                    form.labelled(&marks::words(&plain(value)))
                 } else {
                     form.labelled(&plain(value))
                 };
@@ -214,7 +238,12 @@ impl View<'_> {
             out.push_str("None\n\n");
             return;
         }
-        if let Some(hint) = self.hint.filter(|h| !h.title.is_empty())
+        if let Some(columns) = self.search.filter(|_| items.iter().all(Value::is_object)) {
+            for item in items {
+                table_notes(item, self.form, out);
+            }
+            table::search(items, columns, self.form, out);
+        } else if let Some(hint) = self.hint.filter(|h| !h.title.is_empty())
             && items.iter().any(|item| item.pointer(hint.title).is_some())
         {
             for item in items {
@@ -359,25 +388,6 @@ fn nonfinite(value: &Value) -> Option<&'static str> {
         _ => None,
     }
 }
-fn leaf_paths(value: &Value, prefix: &str, fields: &mut BTreeSet<String>) {
-    if nonfinite(value).is_some() {
-        fields.insert(prefix.to_owned());
-        return;
-    }
-    if let Some(object) = value.as_object().filter(|o| !o.is_empty()) {
-        for (key, value) in object {
-            let key = key.replace('~', "~0").replace('/', "~1");
-            let path = if prefix.is_empty() {
-                key
-            } else {
-                format!("{prefix}/{key}")
-            };
-            leaf_paths(value, &path, fields);
-        }
-    } else {
-        fields.insert(prefix.to_owned());
-    }
-}
 // Nested record collections need their own headings and tables, rather than
 // escaped JSON inside one cell of their parent's table.
 fn nested_records(value: &Value) -> bool {
@@ -386,55 +396,6 @@ fn nested_records(value: &Value) -> bool {
         Value::Array(items) => items.iter().any(|item| item.is_object() || item.is_array()),
         _ => false,
     }
-}
-fn table(items: &[Value], preferred: &[&str], source_links: bool, form: Form, out: &mut String) {
-    let mut fields = BTreeSet::new();
-    for item in items {
-        leaf_paths(item, "", &mut fields);
-    }
-    let mut columns: Vec<_> = preferred
-        .iter()
-        .copied()
-        .filter(|k| fields.contains(*k))
-        .collect();
-    columns.extend(
-        fields
-            .iter()
-            .map(String::as_str)
-            .filter(|k| !preferred.contains(k)),
-    );
-    out.push_str("| ");
-    out.push_str(
-        &columns
-            .iter()
-            .map(|name| form.line(&label(name)))
-            .collect::<Vec<_>>()
-            .join(" | "),
-    );
-    out.push_str(" |\n| ");
-    out.push_str(&vec!["---"; columns.len()].join(" | "));
-    out.push_str(" |\n");
-    for item in items {
-        out.push_str("| ");
-        out.push_str(
-            &columns
-                .iter()
-                .map(|name| {
-                    item.pointer(&format!("/{name}"))
-                        .map_or_else(String::new, |value| {
-                            if source_links && *name == "terms_url" {
-                                source_link(value.as_str().unwrap_or_default())
-                            } else {
-                                scalar(value, form)
-                            }
-                        })
-                })
-                .collect::<Vec<_>>()
-                .join(" | "),
-        );
-        out.push_str(" |\n");
-    }
-    out.push('\n');
 }
 // Fenced command text retains shell syntax while making terminal controls visible.
 fn controls(text: &str) -> String {

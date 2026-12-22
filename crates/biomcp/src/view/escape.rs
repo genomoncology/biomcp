@@ -91,6 +91,7 @@ fn source(text: &str, place: Place) -> String {
 fn write(text: &str, start: usize, place: Place, out: &mut String) {
     let source = place != Place::Help;
     let coded = place == Place::Coded;
+    let page = source && !coded;
     for (at, ch) in text.char_indices().skip_while(|(at, _)| *at < start) {
         let after = || text.get(at + ch.len_utf8()..).unwrap_or_default();
         match ch {
@@ -117,6 +118,12 @@ fn write(text: &str, start: usize, place: Place, out: &mut String) {
             {
                 out.push_str("`@`");
             }
+            '[' if page && !opens_bracket(text.get(..at).unwrap_or_default(), after()) => {
+                out.push('[');
+            }
+            // A link, an image, a link definition and a footnote definition all need one of
+            // these right after the bracket. Without a definition, `[words]` stays text.
+            ']' if page && !after().starts_with(['(', '[', ':']) => out.push(']'),
             ch if control(ch) => out.push_str(&visible(ch)),
             '\\' | '*' | '_' | '`' | '|' | '[' | ']' | '#' | '!' | '~' => {
                 out.push('\\');
@@ -125,6 +132,14 @@ fn write(text: &str, start: usize, place: Place, out: &mut String) {
             _ => out.push(ch),
         }
     }
+}
+// A task box, a footnote or a double bracket, which some renderers link.
+fn opens_bracket(before: &str, after: &str) -> bool {
+    let mut next = after.chars();
+    let (first, second) = (next.next(), next.next());
+    before.ends_with(['^', '['])
+        || first.is_some_and(|ch| "^[".contains(ch))
+        || (second == Some(']') && first.is_some_and(|ch| ch.is_whitespace() || "xX".contains(ch)))
 }
 // `&name;` would read as another character. The `#` of a numeric code is escaped anyway.
 fn names_entity(after: &str) -> bool {
@@ -191,12 +206,8 @@ fn drop_tags(text: &str) -> String {
     while let Some(at) = rest.find('<') {
         let (before, tail) = rest.split_at(at);
         pieces.push(before);
-        // Spaces and the article reader's `*` marks do not part a raised number from its base.
-        last = before
-            .trim_end_matches(|ch: char| ch.is_whitespace() || ch == '*')
-            .chars()
-            .next_back()
-            .or(last);
+        // Spaces do not part a raised number from its base.
+        last = before.trim_end().chars().next_back().or(last);
         let Some((slot, closes, len)) = simple_tag(tail) else {
             pieces.push("<");
             last = Some('<');

@@ -34,8 +34,8 @@ Set `full_output_bytes: true` to count the complete emitted CLI stdout, includin
 its newline, or the actual MCP content text. Its token estimate uses those same
 bytes divided by four, rounded up. RPC framing remains separate. CLI JSON help keeps its original byte ceilings on the complete compact reply plus newline. Only the exact indentation and line breaks added by the standard pretty printer are excluded from `max_bytes`.
 An explicit CLI `--format md` or `--format=md` before a literal `--` accepts
-root `expect` assertions with `includes` for one substring or `includes_all_of`
-for an array of required substrings. Markdown `max_bytes` preserves the comparable text metric by validating and
+root `expect` assertions with `starts_with` for the exact opening of the reply,
+`includes` for one substring or `includes_all_of` for an array of required substrings. Markdown `max_bytes` preserves the comparable text metric by validating and
 subtracting publisher policy columns with the existing source terms checker.
 It requires an immediately preceding actual JSON CLI step with matching arguments
 apart from explicit format options. A missing or different pair fails. With

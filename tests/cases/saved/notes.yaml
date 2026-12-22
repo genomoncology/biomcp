@@ -162,7 +162,7 @@ steps:
   - run: [saved, show, --format, md]
     expect:
       "":
-        includes_all_of: ["User notes", "\\*\\*Bold\\*\\* x \\| \\[link\\](https\\://example.org)"]
+        includes_all_of: ["User notes", "\\*\\*Bold\\*\\* x \\| [link\\](https\\://example.org)"]
   - mcp: [saved, note, braf-genes, "x"]
     is_error: true
     expect:

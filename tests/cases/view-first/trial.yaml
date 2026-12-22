@@ -1,0 +1,27 @@
+feature: markdown-view
+story: A trial search opens with its trials, and names the columns, dates and lists in plain words.
+live_check: local presentation over existing retained replies
+replay: trial/intervention
+steps:
+  - run: [search, trial, --condition, melanoma, --intervention, pembrolizumab, --format, md]
+    expect:
+      '':
+        starts_with: |
+          ## Result
+
+          ### Items
+
+          | NCT ID | Title | Status | Phases | Conditions | Interventions |
+          | --- | --- | --- | --- | --- | --- |
+          | NCT04631731 | Risk Factors of Immune-ChEckpoint Inhibitors MEdiated Liver, Gastrointestinal, Endocrine and Skin Toxicity | UNKNOWN | PHASE1, PHASE2 | Lung Cancer, Nonsmall Cell, Renal Cell Carcinoma, Melanoma (7 in all) | Blood screening, Tissue screening |
+          | NCT03006887 | Phase 1b Trial of Lenvatinib Plus Pembrolizumab in Participants With Selected Solid Tumors | COMPLETED | PHASE1 | Solid Tumors | lenvatinib, pembrolizumab |
+          | NCT05061017 | Pixatimod (PG545) Plus Nivolumab in PD-1 Relapsed/Refractory Metastatic Melanoma and NSCLC and With Nivolumab and Low-dose Cyclophosphamide in MSS Metastatic Colorectal Carcinoma (mCRC) | COMPLETED | PHASE2 | NSCLC, Metastatic Colorectal Carcinoma, Refractory Melanoma | Pixatimod, Nivolumab, Cyclophosphamide (low dose) |
+          | NCT05338580 | Clinical Trial of TJ271 Injection Combined With Pembrolizumab in the Treatment of Advanced Solid Tumors | WITHDRAWN | PHASE2 | First-line Non-small-cell Lung Cancer, First-line Urothelial Carcinoma, Second-line Urothelial Carcinoma (4 in all) | TJ271 Injection in Combination with Pembrolizumab |
+          | NCT04860076 | Open-label, Uncontrolled, Non-Interventional, Retrospective Study to Evaluate Molecular Determinants of Outcome to the Immune Checkpoint Inhibitors (Anti-PD-1/Anti-PD-L1 Monoclonal Antibodies) Treatment for Solid Tumors | UNKNOWN |  | Melanoma, Lung Cancer | Pembrolizumab |
+          | NCT04955743 | Pembrolizumab and Lenvatinib in Patients With Brain Metastases From Melanoma or Renal Cell Carcinoma | TERMINATED | PHASE2 | Melanoma, Renal Cell Carcinoma, Brain Metastases (7 in all) | Pembrolizumab, Lenvatinib |
+          | NCT02896335 | Palbociclib and Pembrolizumab In Central Nervous System Metastases | RECRUITING | PHASE2 | Metastatic Malignant Neoplasm to Brain, Recurrent Brain Metastases, Progressive Brain Metastases | Palbociclib, Pembrolizumab |
+          | NCT03228667 | QUILT-3.055: A Study of Combination Immunotherapies in Patients Who Have Previously Received Treatment With Immune Checkpoint Inhibitors | ACTIVE\_NOT\_RECRUITING | PHASE2 | Non-Small Cell Lung Cancer, Small Cell Lung Cancer, Urothelial Carcinoma (13 in all) | N-803 + Pembrolizumab, N-803 + Nivolumab, N-803 + Atezolizumab (12 in all) |
+          | NCT04146064 | Breathomics as Predictive Biomarker for Checkpoint Inhibitor Response | COMPLETED |  | NSCLC, Melanoma, Kidney Cancer (5 in all) | Breathprint analysis and patient-reported outcomes |
+          | NCT05180799 | A Phase 1/2 Study of BA3071 in Patients With Solid Tumors | ACTIVE\_NOT\_RECRUITING | PHASE1, PHASE2 | NSCLC, Melanoma | BA3071, Nivolumab, Pembrolizumab (4 in all) |
+
+          Fields left out: Has results, Updated, URL. `--format json` shows them.

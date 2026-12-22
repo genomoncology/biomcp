@@ -1,0 +1,13 @@
+feature: article-get
+story: An abstract reads as plain words in Markdown, without the marks and backslashes the article reader adds, and keeps the stars and brackets the source wrote.
+live_check: synthetic abstract
+replay: article/get/synthetic-reader-marks
+steps:
+  - run: [get, article, '39214094']
+    expect:
+      /status: complete
+      /result/items/0/answer/card/abstract_parts/0/text: '**Results** Median survival was 9.1 months \[95% CI 7.2-11.0\] in *TP53*-mutated tumors at 10<sup>6</sup> copies. The star allele CYP2D6\*4 and the plain\_name stay. A pasted \*\*bold\*\* word, \[link\](https://example.invalid/) and &lt;b&gt;tag&lt;/b&gt; stay as written.'
+  - run: [get, article, '39214094', --format, md]
+    expect:
+      '':
+        includes: '**text:** Results Median survival was 9.1 months [95% CI 7.2-11.0] in TP53-mutated tumors at 10^6 copies. The star allele CYP2D6\*4 and the plain\_name stay. A pasted \*\*bold\*\* word, [link\](https\://example.invalid/) and \<b>tag\</b> stay as written.'

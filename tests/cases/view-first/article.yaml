@@ -1,0 +1,20 @@
+feature: markdown-view
+story: An article search opens with its articles.
+live_check: local presentation over existing retained replies
+replay: article/search/access-rights
+steps:
+  - run: [search, article, tebentafusp, --source, europepmc, --exact-term, --limit, '3', --format, md]
+    expect:
+      '':
+        starts_with: |
+          ## Result
+
+          ### Items
+
+          | PMID | Title | Journal | Date | First author | DOI | Europe PMC ID |
+          | --- | --- | --- | --- | --- | --- | --- |
+          |  | Transforming Outcomes in Metastatic Uveal Melanoma: First Real‑World Experience with Tebentafusp in Slovenia |  | 2026-10-09 | Reberšek M | 10.20944/preprints202610.0762.v1 | PPR1339986 |
+          | 42852808 | Tebentafusp desensitization in an adult with metastatic uveal melanoma. | Journal of oncology pharmacy practice : official publication of the International Society of Oncology Pharmacy Practitioners | 2026-10-09 | Herrera E | 10.1177/10781552261495131 |  |
+          | 42640561 | Real-world efficacy and toxicity of tebentafusp in metastatic uveal melanoma patients treated on the United Kingdom expanded access programme. | The oncologist | 2026-09-09 | Joseph M | 10.1093/oncolo/oyag341 |  |
+
+          Fields left out: Author count, Electronic date, PMCID, Types unknown, License not checked, Open access, Open access source. `--format json` shows them.

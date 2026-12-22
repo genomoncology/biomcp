@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "6c19f605ece377a638258b2dd09133b5ba12b403883fae2e34defd2cf854f8d4"
+  },
+  "exchanges": [
+    {
+      "fetched": 1792839535,
+      "status": 200,
+      "content_type": "text/xml; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>39214094</PMID><Article><Journal><Title>Synthetic Journal</Title><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue></Journal><ArticleTitle>Synthetic record with marked words.</ArticleTitle><Abstract><AbstractText><b>Results</b> Median survival was 9.1 months [95% CI 7.2-11.0] in <i>TP53</i>-mutated tumors at 10<sup>6</sup> copies. The star allele CYP2D6*4 and the plain_name stay. A pasted **bold** word, [link](https://example.invalid/) and &lt;b&gt;tag&lt;/b&gt; stay as written.</AbstractText></Abstract></Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"
+      }
+    }
+  ]
+}

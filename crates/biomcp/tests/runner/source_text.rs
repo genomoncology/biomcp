@@ -11,9 +11,9 @@ const SOURCE: &str = concat!(
 );
 // Ordinary punctuation reads plainly; only the autolink starts are escaped.
 const LITERAL: &[&str] = &[
-    "\\<script>alert(1)\\</script> \\<img src=x> \\[link\\](https\\://example.org)",
+    "\\<script>alert(1)\\</script> \\<img src=x> [link\\](https\\://example.org)",
     "Cancer & chemotherapy",
-    "\\!\\[image\\](https\\://example.org/x) www\\.example.org name`@`example.org",
+    "\\![image\\](https\\://example.org/x) www\\.example.org name`@`example.org",
     "mailto:name`@`example.org \u{e9}`@`example.org Phase 3 Study of MK-3475 vs. Chemotherapy: KEYNOTE-061 at 10:30 @ 5 mg.",
 ];
 // Values that open a list item stay text: no nested list, rule or code block (0938).

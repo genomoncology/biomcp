@@ -1,0 +1,17 @@
+feature: markdown-view
+story: A gene search opens with its genes.
+live_check: local presentation over existing retained replies
+replay: gene/main
+steps:
+  - run: [search, gene, p16, --format, md]
+    expect:
+      '':
+        starts_with: |
+          ## Result
+
+          ### Items
+
+          | HGNC ID | Symbol | Name | Location | Locus group | Status | Matched field | Matched text |
+          | --- | --- | --- | --- | --- | --- | --- | --- |
+          | HGNC:1787 | CDKN2A | cyclin dependent kinase inhibitor 2A | 9p21.3 | protein\_coding | approved | alias | p16 |
+          | HGNC:43802 | H3P10 | H3 histone pseudogene 10 | 3p24.2 | pseudogene | approved | alias | p16 |
