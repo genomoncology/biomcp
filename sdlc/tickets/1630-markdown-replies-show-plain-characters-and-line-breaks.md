@@ -7,7 +7,7 @@ Milestone: 1.0.1.
 Worth: B, because the newcomer could not read variants and abstracts in the Markdown view.
 Reported by: [the newcomer test of the released 1.0.0](../records/2026-12-21-newcomer-test-of-1-0-0.md), concern 4.
 Found in: 1.0.0.
-Files: crates/biomcp/src/view/escape.rs, crates/biomcp/src/view/mod.rs, crates/biomcp/tests/runner/source_text.rs, crates/biomcp/tests/runner/source_terms.rs, tests/cases/trial/markdown-punctuation.yaml, tests/cases/drug/ema-text.yaml, tests/cases/saved/notes.yaml, release/notes.md
+Files: crates/biomcp/src/view/escape.rs, crates/biomcp/src/view/mod.rs, crates/biomcp/tests/runner/source_text.rs, crates/biomcp/tests/runner/source_terms.rs, tests/cases/trial/markdown-punctuation.yaml, tests/cases/drug/ema-text.yaml, tests/cases/saved/notes.yaml, release/notes.md, crates/biomcp/src/mcp/research/text.rs, crates/biomcp/src/view/article.rs, crates/biomcp/src/view/tests.rs, crates/biomcp/tests/ratchets/placement_allowlist.rs, sdlc/planning/architecture.md, tests/cases/article/get/card.yaml, tests/cases/trial/unknown-heading-eligibility.yaml, tests/cases/variant/get-shorthand.yaml
 
 ## Outcome
 
