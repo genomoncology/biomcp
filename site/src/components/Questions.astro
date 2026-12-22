@@ -1,0 +1,20 @@
+---
+// The homepage questions. Opening one closes the last. src/lib/markdown-components.mjs writes their Markdown form.
+import questions from '../data/homepage-questions.json';
+// A command wraps only before an option.
+const parts = (command: string) => command.split(/ (?=--)/);
+---
+<div class="bm-questions not-content">
+  {questions.map(({ work, question, steps, commands }, i) => (
+    <details class="bm-question" name="question" open={i === 0}>
+      <summary><span>{work}</span> <strong>{question}</strong></summary>
+      <div class="bm-steps">
+        <ol>{steps.map((step) => <li>{step}</li>)}</ol>
+        <details>
+          <summary>See the {commands.length > 1 ? 'commands' : 'command'} behind this</summary>
+          <pre>{commands.map((command) => <code>{parts(command).map((part) => <><span>{part}</span> </>)}</code>)}</pre>
+        </details>
+      </div>
+    </details>
+  ))}
+</div>

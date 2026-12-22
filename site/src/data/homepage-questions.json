@@ -1,0 +1,77 @@
+[
+  {
+    "work": "Clinical research",
+    "question": "Find recruiting melanoma trials for BRAF V600E in the United States.",
+    "steps": [
+      "Search ClinicalTrials.gov for melanoma trials that mention BRAF V600E, are recruiting and have a site in the United States.",
+      "Open each match and read who can join. Some trials name BRAF V600E only to set a rule, such as which drugs a person must have tried first.",
+      "List the trials that fit, each with its ClinicalTrials.gov link."
+    ],
+    "commands": [
+      "biomcp search trial --condition melanoma --variant \"BRAF V600E\" --status recruiting --country \"United States\"",
+      "biomcp get trial NCT06194929 eligibility"
+    ]
+  },
+  {
+    "work": "Variant interpretation",
+    "question": "What does ClinVar say about BRAF V600E?",
+    "steps": [
+      "Find the exact DNA change. More than one change can be written as BRAF V600E.",
+      "Read its ClinVar record: how it is classified, for which condition, and how well reviewed that is.",
+      "Report the classifications with links, and point out where they disagree."
+    ],
+    "commands": [
+      "biomcp search variant --gene BRAF --protein V600E",
+      "biomcp get variant rs113488022 clinvar"
+    ]
+  },
+  {
+    "work": "Rare disease",
+    "question": "How strong is the evidence linking SCN1A to Dravet syndrome?",
+    "steps": [
+      "Look up SCN1A in ClinGen, where expert panels grade how strongly a gene is linked to a disease.",
+      "Find the Dravet syndrome entry. The epilepsy panel graded it \"Definitive\", the highest grade.",
+      "Give the grade, its date and the link to the panel's report."
+    ],
+    "commands": [
+      "biomcp get gene SCN1A clingen"
+    ]
+  },
+  {
+    "work": "Drug safety",
+    "question": "What is the boxed warning on the warfarin label?",
+    "steps": [
+      "Find the current warfarin label in the FDA's label data.",
+      "Read only its boxed warning, which starts \"WARNING: BLEEDING RISK\".",
+      "Quote the warning and name the label it came from."
+    ],
+    "commands": [
+      "biomcp get drug warfarin label --label-section boxed_warning"
+    ]
+  },
+  {
+    "work": "Biopharma",
+    "question": "Which companies are running phase 3 trials for KRAS G12C?",
+    "steps": [
+      "Search ClinicalTrials.gov for phase 3 trials that mention KRAS G12C.",
+      "Read every page of results, not just the first.",
+      "Group the trials by sponsor, and leave out any that only mention KRAS G12C in passing."
+    ],
+    "commands": [
+      "biomcp search trial --keyword \"KRAS G12C\" --phase phase3"
+    ]
+  },
+  {
+    "work": "Literature review",
+    "question": "Find recent reviews on KRAS G12C inhibitor resistance.",
+    "steps": [
+      "Search PubMed for review articles on the topic since the start of last year.",
+      "Read the abstracts and keep the ones about resistance.",
+      "Summarize what they agree on, with a PubMed link for each."
+    ],
+    "commands": [
+      "biomcp search article --query \"KRAS G12C inhibitor resistance\" --type review --since 2025-01-01",
+      "biomcp get article 39732595"
+    ]
+  }
+]

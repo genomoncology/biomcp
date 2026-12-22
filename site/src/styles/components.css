@@ -109,20 +109,82 @@ header .social-icons a:hover { text-decoration: underline; }
   padding-inline-start: 1rem;
   color: var(--ink);
 }
-:is(.bm-table, [data-has-hero] table, .bm-clients table) {
+:is(.bm-table, .bm-clients table) {
   display: table;
   width: 100%;
   border-collapse: collapse;
 }
-:is(.bm-table, [data-has-hero] table, .bm-clients table) :is(th, td) {
+:is(.bm-table, .bm-clients table) :is(th, td) {
   text-align: start;
   vertical-align: top;
   padding: 0.625rem 0;
   border-bottom: 1px solid var(--line);
 }
-:is(.bm-table, [data-has-hero] table, .bm-clients table) :is(th, td):first-child { padding-inline-end: 0.75rem; }
+:is(.bm-table, .bm-clients table) :is(th, td):first-child { padding-inline-end: 0.75rem; }
 @media (width < 32rem) {
-  :is(.bm-table, [data-has-hero] table, .bm-clients table) { font-size: 0.875rem; }
+  :is(.bm-table, .bm-clients table) { font-size: 0.875rem; }
+}
+
+/* The homepage questions: each opens to its steps, and the steps open to their commands. */
+.bm-questions {
+  --work: 12.3rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.75;
+}
+.bm-questions summary { cursor: pointer; list-style: none; }
+.bm-questions summary::-webkit-details-marker { display: none; }
+.bm-questions summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bm-question { border-bottom: 1px solid var(--line); }
+.bm-question > summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--work) 1fr;
+  min-height: 3rem;
+  padding: 0.6rem 2.25rem 0.6rem 0;
+  color: var(--ink);
+}
+.bm-question > summary::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 1.15rem;
+  inset-inline-end: 0.6rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.bm-question[open] > summary::after { inset-block-start: 1.45rem; transform: rotate(225deg); }
+.bm-question:is([open], :hover) > summary strong { color: var(--accent); }
+.bm-steps { padding: 0 0 0.75rem var(--work); }
+.bm-steps ol { margin: 0; padding-inline-start: 1.3rem; }
+.bm-steps li { margin-bottom: 0.4rem; }
+.bm-steps summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  text-decoration: underline;
+}
+.bm-steps pre {
+  margin: 0 0 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-code);
+  background: var(--bg);
+  color: var(--ink);
+  font: 0.875rem/1.75 var(--mono);
+  white-space: normal;
+}
+/* A command wraps between its options, and the lines after its first are indented. */
+.bm-steps code { display: block; padding-inline-start: 1.5rem; font: inherit; text-indent: -1.5rem; }
+.bm-steps code span { display: inline-block; text-indent: 0; }
+@media (width < 50rem) {
+  .bm-question > summary { display: block; }
+  .bm-question > summary span { display: block; font-size: 0.875rem; }
+  .bm-question:not([open]) > summary::after { inset-block-start: 50%; }
+  .bm-steps { padding-inline-start: 0; }
 }
 
 /* The list of format files: one column on a phone, more when they fit. */

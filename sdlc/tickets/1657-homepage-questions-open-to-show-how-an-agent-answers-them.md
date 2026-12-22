@@ -1,6 +1,7 @@
 # 1657 — Homepage questions open to show how an agent answers them
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: df2cb3bcbf942ea5ccfff34e6c8dab01f4115b5b
 Kind: feature.
 Milestone: 1.0.1.
 Worth: B, because the maintainer found the homepage's list of questions told readers nothing, and the account link named the wrong thing.
@@ -90,3 +91,24 @@ biomcp get article 39732595
 - On a phone, tablet and computer, light and dark: no sideways scrolling, no accessibility failures, and every question opens by touch and by keyboard.
 - Every command runs on the documented program and exits 0.
 - `make docs-check` and `make site-build` pass.
+
+## Report
+
+The homepage questions open to their steps, and each question's commands sit one click further in. The words and commands are in `site/src/data/homepage-questions.json`. The page (`Questions.astro`) and its Markdown copy both read that file, so they can't drift apart. The bottom link says "Your account".
+
+Changed beyond the ticket's file list:
+
+- `site/src/lib/markdown-components.mjs` writes the steps and commands into the Markdown copy.
+- `site/scripts/check.mjs` counted the old table's rows. It now counts six questions in their new form.
+- `site/scripts/questions.test.mjs` is a new browser test. It shares `site/scripts/browser.mjs` with the address test, which held that code before.
+- The homepage's table styles are gone from `components.css`, since no page with a hero has a table now.
+
+Checked:
+
+- Pictures at 390 light and dark, 820 light, and 1440 light and dark match the approved ones pixel for pixel with the commands shut. With the commands open, text after the first option sits about 2 px to the right, because the options have real spaces between them. In the sketch a copied command lost those spaces.
+- The browser test opens every question and its commands at 320, 390, 820 and 1440 px, light and dark, by touch or mouse, and by keyboard at 1440. It found no sideways scrolling and no accessibility failures. All 10 tests pass. On the old homepage the eight touch and mouse tests fail; that run hit its time limit before the keyboard and Markdown tests finished. The 26 address tests still pass.
+- At 820 × 1180 the page is 1.44 screens tall with the first question open.
+- All nine commands exit 0 on the released 1.0.0, started together with an empty cache.
+- The same nine also ran on this branch's debug build, on a small machine that was still compiling. Seven exited 0. `search variant --gene BRAF --protein V600E` and `get gene SCN1A clingen` ran out of time while the gene list downloaded. This ticket changes no program code, and I did not rerun them on that build.
+- `make docs-check` passes. It ran one commit before the change to `site/scripts/check.mjs`, which it doesn't read.
+- `make site-build` passes with every change in place.

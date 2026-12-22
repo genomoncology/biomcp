@@ -198,7 +198,7 @@ for (const p of all) {
     if ((head.match(/<title\b/g) ?? []).length !== 1) errors.push('/: expected one title');
     const actions = p.data.hero?.actions ?? [];
     if (actions.length !== 2 || actions[0].text !== 'Connect your AI app' || actions[1].text !== 'Use the command line') errors.push('/: expected two homepage actions');
-    if ((main.match(/<tr\b/g) ?? []).length !== 7 || !main.includes('Never include patient names')) errors.push('/: expected six questions and patient warning');
+    if ((main.match(/<details class="bm-question"/g) ?? []).length !== 6 || !main.includes('Never include patient names')) errors.push('/: expected six questions and patient warning');
   }
   if (!html.includes(`<link rel="alternate" type="text/markdown" href="${p.twin}"`)) errors.push(`${p.route}: Markdown alternate link missing`);
   if (!main.includes(`href="${p.twin}"`) || !main.includes('data-copy-markdown')) errors.push(`${p.route}: Markdown controls missing`);

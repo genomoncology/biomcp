@@ -7,7 +7,7 @@ description: "Free, open-source MCP server and command line tool that lets AI ag
 goal: The reader understands what BioMCP does and connects it to an AI app.
 reader: Anyone using an AI agent for biomedical research
 kind: index
-verified: 2026-12-21
+verified: 2026-12-22
 template: splash
 hero:
   title: BioMCP
@@ -22,21 +22,17 @@ hero:
 ---
 import PatientNotice from '../../components/PatientNotice.astro';
 import Address from '../../components/Address.astro';
+import Questions from '../../components/Questions.astro';
 
 BioMCP lets Claude, ChatGPT and other AI apps look up trials, drugs, genes, variants and papers. It's free. Add this address to your app and sign in with Google:
 
 <Address url="https://biomcp.org/mcp" />
 
-## What will you ask?
+## See how it works
 
-| Your work | Try asking |
-| --- | --- |
-| Clinical research | "Find recruiting melanoma trials for BRAF V600E in the United States." |
-| Variant interpretation | "What does ClinVar say about BRAF V600E?" |
-| Rare disease | "How strong is the evidence linking SCN1A to Dravet syndrome?" |
-| Drug safety | "What is the boxed warning on the warfarin label?" |
-| Biopharma | "Which companies are running phase 3 trials for KRAS G12C?" |
-| Literature review | "Find recent reviews on KRAS G12C inhibitor resistance." |
+Open a question to see how an agent answers it, step by step.
+
+<Questions />
 
 ## Check the answer
 
@@ -44,4 +40,4 @@ BioMCP names its sources. Ask your app for the record links and read them before
 
 <PatientNotice />
 
-[Guides](/how-to/) · [Sources](/sources/) · [Your API keys](https://biomcp.org/account) · [Help](https://biomcp.org/support)
+[Guides](/how-to/) · [Sources](/sources/) · [Your account](https://biomcp.org/account) · [Help](https://biomcp.org/support)
