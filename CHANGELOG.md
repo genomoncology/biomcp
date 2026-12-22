@@ -7,13 +7,13 @@ This release fixes what new users ran into in 1.0.0. It removes no command, opti
 ### Drug labels
 
 - **A label section name BioMCP doesn't know is no longer reported as missing from the label.** In 1.0.0, `--label-section indications` answered that a label has no indications section. It now reads `indications_and_usage` and says so. A name BioMCP can't place is refused with exit code 2, and `next` lists the label's sections. In a comma-separated list, the known sections still return their text.
-- A label reply says in one sentence whether the label it read has a boxed warning section, in the new field `boxed_warning_notice`.
+- `get drug NAME label` says in one sentence whether the label it read has a boxed warning section, in the new field `boxed_warning_notice`.
 
 ### For people at a terminal
 
 - `biomcp --help` is a short page of plain text. Pipes, files, `--format json` and MCP keep the JSON. An agent that runs commands inside a terminal session adds `--format json`.
 - Error lines say what to type, with a real example, and name what 1.0 removed.
-- With `--format md`, the answer comes first. Search tables have at most eight named columns and list the fields they leave out. Abstracts and source text read as plain words, without stray backslashes or codes.
+- With `--format md`, the answer comes first. Search tables have at most eight named columns and list the fields they leave out. Abstracts and article text read as plain words, without the backslashes and formatting marks 1.0.0 showed.
 - The installer says when its folder isn't on your `PATH` and prints the line that fixes it for bash, zsh or fish.
 
 ### Keys and health

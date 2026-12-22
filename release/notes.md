@@ -4,6 +4,8 @@ BioMCP 1.0 retrieves source records for cancer care and human health research th
 
 From 1.0.1, when the install folder is not on your `PATH`, the Mac and Linux installer ends by saying so and prints the one line that fixes it for bash, zsh or fish. It also says when a different `biomcp` on your `PATH` will run instead. It never edits your shell's settings.
 
+From 1.0.1, the PyPI page for `biomcp-cli` says what BioMCP does and how to install it, and the MCP registry entry also lists the hosted server, https://biomcp.org/mcp.
+
 ## Moving from biomcp-python 0.7.3
 
 `biomcp-python` now installs `biomcp-cli` at the same version. Upgrade with `pip install --upgrade biomcp-python`. Stdio clients can keep `biomcp run` and refresh their tools. HTTP clients need Streamable HTTP at `/mcp`. Pin `biomcp-python==0.7.3` if you still import `biomcp`. See the [migration steps](../docs/upgrade.md#move-from-biomcp-python-073).

@@ -7,7 +7,7 @@
       "run": [
         "--version"
       ],
-      "stdout": "biomcp 1.0.0\n"
+      "stdout": "biomcp 1.0.1\n"
     },
     {
       "run": [
