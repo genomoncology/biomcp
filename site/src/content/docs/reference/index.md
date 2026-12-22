@@ -1,7 +1,10 @@
 ---
 title: Reference
-description: "The BioMCP 1.0.0 reference: commands, entities and sections,
-  sources, global options, exit codes, reply formats and MCP tools."
+head:
+  - tag: title
+    content: "BioMCP reference: commands, sources and MCP tools"
+description: Look up every BioMCP command, option, source, setting, MCP tool,
+  error code and reply format.
 goal: Find the reference page for a command, entity, source, option, exit code
   or MCP tool.
 reader: A BioMCP user or agent looking up an exact fact

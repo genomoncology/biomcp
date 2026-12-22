@@ -1,7 +1,11 @@
 ---
 title: Is there an MCP server for ClinicalTrials.gov?
-description: Connect BioMCP to an MCP client and search ClinicalTrials.gov
-  trials, eligibility criteria and site locations from that client.
+head:
+  - tag: title
+    content: ClinicalTrials.gov MCP server | BioMCP
+description: Yes. BioMCP is a free MCP server that searches ClinicalTrials.gov
+  by condition, gene, drug or status, and reads eligibility criteria and
+  locations.
 goal: "Answer: Is there an MCP server for ClinicalTrials.gov?"
 reader: Someone who searched for this question
 kind: answer
@@ -14,7 +18,11 @@ pagefind: true
 import Example from '../../../components/Example.astro';
 import ExampleFile from '../../../components/ExampleFile.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Yes, BioMCP 1.0 runs as an MCP server whose `trial` tool searches ClinicalTrials.gov by default. Connect a local client using the entry from `biomcp mcp-config`, then let your client call `trial` through `call_tool`. This stdio session asks ClinicalTrials.gov for three recruiting melanoma trials that mention BRAF V600E.
+Yes. BioMCP is a free MCP server that searches ClinicalTrials.gov by condition, gene, variant, drug, place or status, and reads each trial's eligibility criteria and locations.
+
+In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and uses its `trial` tool, as a client would, to find three recruiting melanoma trials that mention BRAF V600E.
 
 ## Command
 
@@ -44,8 +52,8 @@ A trial listing shows what a sponsor registered; it is not eligibility advice or
 
 - [Find clinical trials by condition, gene or variant](/how-to/find-trials/)
 - [MCP server tools](/reference/mcp-server/)
-- [How to use the MCP](/getting-started/use-the-mcp/)
+- [Connect your AI app](/getting-started/use-the-mcp/)
 - [Connect an agent](/getting-started/mcp-clients/)
 - [ClinicalTrials.gov (ctgov)](/sources/clinicaltrials-gov/)
 
-Verified on 2026-12-18 with BioMCP 1.0.0.
+Verified on 2026-12-18.

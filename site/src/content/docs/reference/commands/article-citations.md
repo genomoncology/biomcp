@@ -1,7 +1,10 @@
 ---
 title: biomcp article citations
-description: "The BioMCP 1.0.0 command biomcp article citations: Lists papers
-  that cite an article, a page at a time."
+head:
+  - tag: title
+    content: biomcp article citations command reference
+description: "biomcp article citations: Lists papers that cite an article, a
+  page at a time. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp article citations.
 reader: A BioMCP user or agent checking one command
 sidebar:

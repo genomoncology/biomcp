@@ -1,6 +1,9 @@
 ---
 title: Look up diseases, phenotypes and GWAS associations
-description: Use BioMCP 1.0 to search MONDO, DOID and NCIt disease terms, read a disease and its gene associations, search HPO phenotypes, read SEER cancer sites and search the GWAS Catalog.
+head:
+  - tag: title
+    content: "Search diseases, HPO phenotypes and GWAS results | BioMCP"
+description: "Find disease terms in MONDO, a disease's gene links, HPO phenotypes, SEER cancer statistics and GWAS Catalog associations from one tool."
 goal: The reader resolves a disease name to an ontology identifier, reads its sections and associated genes, finds a phenotype term and its genes, and searches GWAS associations for a variant.
 reader: A researcher or agent builder starting from a disease name, a symptom or an rsID
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-12-08
 import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> searches disease terms through the EMBL-EBI Ontology Lookup Service, reads disease records from MyDisease.info and the Monarch Initiative, reads SEER cancer statistics, searches Human Phenotype Ontology terms and reads GWAS Catalog associations. This page resolves melanoma to a MONDO identifier and reads what each source holds about it.
+Start with a disease name, find its MONDO identifier, then read what each source holds about it. BioMCP finds disease terms through the EMBL-EBI Ontology Lookup Service and reads records from MyDisease.info and the Monarch Initiative, SEER cancer statistics, Human Phenotype Ontology terms and GWAS Catalog associations. The example is melanoma.
 
 ## Requirements
 

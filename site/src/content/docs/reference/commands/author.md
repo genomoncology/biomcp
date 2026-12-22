@@ -1,7 +1,10 @@
 ---
 title: biomcp author
-description: "The BioMCP 1.0.0 command biomcp author: Read papers attributed to
-  a source author record."
+head:
+  - tag: title
+    content: biomcp author command reference
+description: "biomcp author: Read papers attributed to a source author record.
+  See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp author.
 reader: A BioMCP user or agent checking one command
 sidebar:

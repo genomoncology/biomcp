@@ -1,8 +1,10 @@
 ---
 title: biomcp article supplement
-description: "The BioMCP 1.0.0 command biomcp article supplement: Reads one
-  supplementary file of an article, or the rows of it that match a search, or
-  saves the file."
+head:
+  - tag: title
+    content: biomcp article supplement command reference
+description: "biomcp article supplement: Reads one supplementary file of an
+  article, or the rows of it that match a search, or saves the file."
 goal: Look up the arguments, sections and examples of biomcp article supplement.
 reader: A BioMCP user or agent checking one command
 sidebar:

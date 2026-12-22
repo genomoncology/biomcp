@@ -1,7 +1,10 @@
 ---
 title: biomcp search organization
-description: "The BioMCP 1.0.0 command biomcp search organization: Search
-  clinical research organizations."
+head:
+  - tag: title
+    content: biomcp search organization command reference
+description: "biomcp search organization: Search clinical research
+  organizations. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search organization.
 reader: A BioMCP user or agent checking one command
 sidebar:

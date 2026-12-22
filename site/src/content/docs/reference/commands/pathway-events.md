@@ -1,7 +1,10 @@
 ---
 title: biomcp pathway events
-description: "The BioMCP 1.0.0 command biomcp pathway events: Lists the events,
-  such as reactions, of one Reactome pathway."
+head:
+  - tag: title
+    content: biomcp pathway events command reference
+description: "biomcp pathway events: Lists the events, such as reactions, of one
+  Reactome pathway. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp pathway events.
 reader: A BioMCP user or agent checking one command
 sidebar:

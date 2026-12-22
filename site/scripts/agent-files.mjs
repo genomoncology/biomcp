@@ -5,7 +5,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import product from '../product.config.mjs';
-import site from '../src/data/site.json' with { type: 'json' };
 import redirects from '../src/data/redirects.json' with { type: 'json' };
 import YAML from 'yaml';
 import { inIndex, pages, bodyMarkdown } from './pages.mjs';
@@ -16,8 +15,8 @@ const all = pages();
 const abs = (p) => new URL(p, product.site).href;
 
 for (const p of all) {
-  // goal, reader and verified are notes for whoever writes the page.
-  const { goal, reader, verified, ...shown } = YAML.parse(p.frontmatter);
+  // goal, reader and verified are notes for whoever writes the page; head holds the browser title.
+  const { goal, reader, verified, head, ...shown } = YAML.parse(p.frontmatter);
   const md = `---\n${YAML.stringify(shown).trim()}\n---\n\n# ${p.data.title}\n\n${bodyMarkdown(p.body)}\n`;
   const out = path.join(dist, p.twin);
   fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -51,7 +50,7 @@ for (const p of all) {
   if (!sections.has(name)) sections.set(name, []);
   sections.get(name).push(p);
 }
-let llms = `# ${product.name}\n\n> ${product.llmsIntro}\n\nVersion ${site.version}. Every page below is Markdown. The full text of the guides is in ${abs('/llms-full.txt')}, and of the command and source reference in ${abs('/llms-reference.txt')}.\n\n## Start here, in order\n\n${spine.map(line).join('\n')}\n`;
+let llms = `# ${product.name}\n\n> ${product.llmsIntro}\n\nEvery page below is Markdown. The full text of the guides is in ${abs('/llms-full.txt')}, and of the command and source reference in ${abs('/llms-reference.txt')}.\n\n## Start here, in order\n\n${spine.map(line).join('\n')}\n`;
 for (const [name, all] of sections) {
   const ps = all.filter(inIndex);
   if (ps.length) llms += `\n## ${name}\n\n${ps.map(line).join('\n')}\n`;
@@ -61,7 +60,7 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
 const ordered = [...spine, ...[...sections.values()].flat()];
 // Generated pages: the command and setting reference, and the source pages.
 const isReference = (p) => ['reference', 'sources'].includes(p.slug.split('/')[0]);
-const full = (title, ps) => `# ${product.name} ${site.version}: ${title}\n\n` +
+const full = (title, ps) => `# ${product.name}: ${title}\n\n` +
   ps.map((p) => `<page url="${abs(p.route)}">\n\n# ${p.data.title}\n\n${bodyMarkdown(p.body)}\n\n</page>`).join('\n\n') + '\n';
 fs.writeFileSync(path.join(dist, 'llms-full.txt'), full(`full guides; the reference is in ${abs('/llms-reference.txt')}`, ordered.filter((p) => !isReference(p))));
 fs.writeFileSync(path.join(dist, 'llms-reference.txt'), full('command and source reference', ordered.filter(isReference)));

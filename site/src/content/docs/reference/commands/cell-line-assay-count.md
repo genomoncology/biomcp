@@ -1,7 +1,10 @@
 ---
 title: biomcp cell-line assay-count
-description: "The BioMCP 1.0.0 command biomcp cell-line assay-count: Counts the
-  ChEMBL assays recorded for one cell line."
+head:
+  - tag: title
+    content: biomcp cell-line assay-count command reference
+description: "biomcp cell-line assay-count: Counts the ChEMBL assays recorded
+  for one cell line. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp cell-line assay-count.
 reader: A BioMCP user or agent checking one command
 sidebar:

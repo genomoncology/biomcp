@@ -1,7 +1,10 @@
 ---
 title: Entities and sections
-description: The 19 BioMCP 1.0.0 entities, their search and get commands,
-  relation commands and section words.
+head:
+  - tag: title
+    content: BioMCP record types and their sections
+description: Every kind of record BioMCP can search or read, such as gene,
+  variant, drug and trial, with the sections you can ask for.
 goal: Find which commands and sections each BioMCP entity has.
 reader: A BioMCP user or agent choosing a command
 kind: reference

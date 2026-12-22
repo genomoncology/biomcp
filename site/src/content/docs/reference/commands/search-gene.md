@@ -1,7 +1,10 @@
 ---
 title: biomcp search gene
-description: "The BioMCP 1.0.0 command biomcp search gene: Finds human genes by
-  text, by cytoband, or both."
+head:
+  - tag: title
+    content: biomcp search gene command reference
+description: "biomcp search gene: Finds human genes by text, by cytoband, or
+  both. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search gene.
 reader: A BioMCP user or agent checking one command
 sidebar:

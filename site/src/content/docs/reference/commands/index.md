@@ -1,6 +1,10 @@
 ---
 title: Commands
-description: Every BioMCP 1.0.0 command, grouped by entity, with what it does.
+head:
+  - tag: title
+    content: "BioMCP command list: every command by topic"
+description: Every BioMCP command grouped by topic, from searching genes,
+  variants, trials and papers to managing keys and local data.
 goal: Find the reference page for one BioMCP command.
 reader: A BioMCP user or agent looking up a command
 kind: reference

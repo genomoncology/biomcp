@@ -1,7 +1,10 @@
 ---
 title: biomcp search trial
-description: "The BioMCP 1.0.0 command biomcp search trial: Finds clinical
-  trials with the filters the selected registry supports."
+head:
+  - tag: title
+    content: biomcp search trial command reference
+description: "biomcp search trial: Finds clinical trials with the filters the
+  selected registry supports. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search trial.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -1,7 +1,10 @@
 ---
 title: biomcp get study
-description: "The BioMCP 1.0.0 command biomcp get study: Reads one cBioPortal
-  study, and optionally its profiles, sample lists or files."
+head:
+  - tag: title
+    content: biomcp get study command reference
+description: "biomcp get study: Reads one cBioPortal study, and optionally its
+  profiles, sample lists or files. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get study.
 reader: A BioMCP user or agent checking one command
 sidebar:

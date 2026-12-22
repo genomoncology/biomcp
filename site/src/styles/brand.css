@@ -1,8 +1,8 @@
 @import "./components.css";
 
 :root {
-  --sl-font: 'BMCP Noto', ui-sans-serif, system-ui, sans-serif;
-  --sl-font-mono: 'BMCP Mono', ui-monospace, monospace;
+  --sl-font: 'BMCP Noto', 'BMCP Noto as Arial', 'BMCP Noto as Roboto', ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: 'BMCP Mono', 'BMCP Mono as Menlo', 'BMCP Mono as Consolas', ui-monospace, monospace;
 
   /* Dark lab. Contrast of text on the darkest surface: ink 13.6:1, body 9.2:1, captions 5.8:1, lens 8.3:1. */
   --sl-color-accent-low: #3A006A;

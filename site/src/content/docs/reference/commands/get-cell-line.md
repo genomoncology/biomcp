@@ -1,7 +1,11 @@
 ---
 title: biomcp get cell-line
-description: "The BioMCP 1.0.0 command biomcp get cell-line: Reads one cell line
-  by its ID, and optionally one named section such as its variants."
+head:
+  - tag: title
+    content: biomcp get cell-line command reference
+description: "biomcp get cell-line: Reads one cell line by its ID, and
+  optionally one named section such as its variants. See its options, limits and
+  reply."
 goal: Look up the arguments, sections and examples of biomcp get cell-line.
 reader: A BioMCP user or agent checking one command
 sidebar:

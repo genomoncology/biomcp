@@ -1,7 +1,10 @@
 ---
 title: biomcp search article
-description: "The BioMCP 1.0.0 command biomcp search article: Finds articles by
-  text, gene, disease, drug, variant, author, journal or date."
+head:
+  - tag: title
+    content: biomcp search article command reference
+description: "biomcp search article: Finds articles by text, gene, disease,
+  drug, variant, author, journal or date. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search article.
 reader: A BioMCP user or agent checking one command
 sidebar:

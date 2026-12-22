@@ -1,6 +1,9 @@
 ---
 title: biomcp key remove
-description: "The BioMCP 1.0.0 command biomcp key remove: Removes a stored key."
+head:
+  - tag: title
+    content: biomcp key remove command reference
+description: "biomcp key remove: Removes a stored key. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp key remove.
 reader: A BioMCP user or agent checking one command
 sidebar:

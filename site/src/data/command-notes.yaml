@@ -2,6 +2,7 @@
 # for the command's reference page and the commands index. Each restates the command's help text in
 # plain words; the help text itself is quoted below it on the command's page. A command missing here
 # fails the generator.
+# short: the same sentence for a command's search description, where plain or the help text does not fit one.
 plain:
   author papers: "Lists the papers of one author record from Semantic Scholar or ORCID, a page at a time."
   search author: "Searches by author name and returns the selected source’s matches."
@@ -82,3 +83,12 @@ plain:
   sync gtr: "Downloads the Genetic Testing Registry bundle that diagnostic commands read."
   sync who-ivd: "Downloads the WHO prequalified diagnostics bundle."
   sync fda-cdx: "Downloads the FDA companion diagnostics bundle."
+short:
+  get adverse-event: "Read one adverse event report by its ID, or a section such as its drugs."
+  get variant: "Read a variant by rsID, ClinVar ID, CAid or HGVS name, with sections such as ClinVar."
+  search gwas: "Find GWAS Catalog associations by trait, gene, variant, study or PubMed ID."
+  variant normalize: "Check and normalize an HGVS name with ClinGen, Mutalyzer or VariantValidator."
+  saved: "Keep named searches and lists of record IDs, and add notes to them."
+  saved changed: "Re-read saved searches and report the record IDs each one gained or lost."
+  saved delete: "Delete a saved search, a list, a note or everything you saved."
+  saved note: "Attach a note to a saved search, a list, a list item or the project."

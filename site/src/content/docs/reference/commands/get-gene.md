@@ -1,8 +1,10 @@
 ---
 title: biomcp get gene
-description: "The BioMCP 1.0.0 command biomcp get gene: Reads one to twenty
-  human genes, in the order you give, and optionally sections such as constraint
-  or expression."
+head:
+  - tag: title
+    content: biomcp get gene command reference
+description: "biomcp get gene: Reads one to twenty human genes, in the order you
+  give, and optionally sections such as constraint or expression."
 goal: Look up the arguments, sections and examples of biomcp get gene.
 reader: A BioMCP user or agent checking one command
 sidebar:

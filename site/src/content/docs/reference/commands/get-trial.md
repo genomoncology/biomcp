@@ -1,8 +1,11 @@
 ---
 title: biomcp get trial
-description: "The BioMCP 1.0.0 command biomcp get trial: Reads clinical trials
-  by registry ID and optionally returns sections such as eligibility or
-  locations."
+head:
+  - tag: title
+    content: biomcp get trial command reference
+description: "biomcp get trial: Reads clinical trials by registry ID and
+  optionally returns sections such as eligibility or locations. See its options,
+  limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get trial.
 reader: A BioMCP user or agent checking one command
 sidebar:

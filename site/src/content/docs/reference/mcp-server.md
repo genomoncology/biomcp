@@ -1,8 +1,10 @@
 ---
 title: MCP server tools
-description: "The MCP tools that BioMCP 1.0.0 serves: the default search_tools
-  and call_tool, the full list of typed tools, and the single biomcp tool with
-  search and fetch."
+head:
+  - tag: title
+    content: "BioMCP MCP tools: names, inputs and safety"
+description: Every tool the BioMCP MCP server offers, with inputs, search and
+  fetch support for ChatGPT, and what a tool can change on your computer.
 goal: Look up the MCP tools, their arguments and descriptions.
 reader: A developer connecting an MCP client to BioMCP
 kind: reference

@@ -1,7 +1,10 @@
 ---
 title: biomcp trial
-description: "The BioMCP 1.0.0 command biomcp trial: Read trial groups and
-  public documents."
+head:
+  - tag: title
+    content: biomcp trial command reference
+description: "biomcp trial: Read trial groups and public documents. See its
+  options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp trial.
 reader: A BioMCP user or agent checking one command
 sidebar:

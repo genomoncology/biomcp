@@ -1,7 +1,10 @@
 ---
 title: biomcp saved list remove
-description: "The BioMCP 1.0.0 command biomcp saved list remove: Remove items
-  with these IDs from a list."
+head:
+  - tag: title
+    content: biomcp saved list remove command reference
+description: "biomcp saved list remove: Remove items with these IDs from a list.
+  See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp saved list remove.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -1,13 +1,16 @@
 ---
 title: biomcp search
-description: "The BioMCP 1.0.0 command biomcp search: Search source records by
-  entity and checked filters."
+head:
+  - tag: title
+    content: biomcp search command reference
+description: "biomcp search: Search source records by entity and checked
+  filters. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: search
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Search source records by [entity](/concepts/progressive-disclosure/) and checked filters.

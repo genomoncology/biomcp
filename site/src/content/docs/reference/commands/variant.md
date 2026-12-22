@@ -1,7 +1,10 @@
 ---
 title: biomcp variant
-description: "The BioMCP 1.0.0 command biomcp variant: Read source variant
-  assertions, populations and recurrence."
+head:
+  - tag: title
+    content: biomcp variant command reference
+description: "biomcp variant: Read source variant assertions, populations and
+  recurrence. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp variant.
 reader: A BioMCP user or agent checking one command
 sidebar:

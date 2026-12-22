@@ -1,14 +1,17 @@
 ---
 title: Reply envelope
-description: The values a BioMCP 1.0.0 reply uses for status, source state,
-  failure reason, use group, next-command kind and error code.
+head:
+  - tag: title
+    content: "BioMCP reply fields: status, sources and errors"
+description: The exact values a BioMCP reply can use for its status, source
+  state, failure reason, reuse terms and error code.
 goal: Look up the exact values of the fields every BioMCP reply carries.
 reader: A developer or agent parsing BioMCP JSON
 kind: reference
 verified: 2026-12-21
 ---
 
-Every BioMCP 1.0.0 reply is one JSON object. Data replies carry `schema`, `status`, `query`, `result`, and `sources`. Pages can add `page`. Replies include `next` when a follow-up command is available. Errors carry `schema` `biomcp.error/5`, `status` and `error`. The values below come from the reply schemas; `biomcp schema ID` prints a full schema. [Results](/results/) explains how to read them.
+Every BioMCP reply is one JSON object. Data replies carry `schema`, `status`, `query`, `result`, and `sources`. Pages can add `page`. Replies include `next` when a follow-up command is available. Errors carry `schema` `biomcp.error/5`, `status` and `error`. The values below come from the reply schemas; `biomcp schema ID` prints a full schema. [Results](/results/) explains how to read them.
 
 ## status
 

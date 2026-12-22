@@ -1,7 +1,10 @@
 ---
 title: How do I find recruiting trials for KRAS G12C non-small cell lung cancer?
-description: Find recruiting KRAS G12C lung cancer trials and open their
-  registry records with BioMCP.
+head:
+  - tag: title
+    content: "KRAS G12C lung cancer trials: find recruiting ones | BioMCP"
+description: Search ClinicalTrials.gov for recruiting KRAS G12C non-small cell
+  lung cancer trials, open each record, and see which trials a search can miss.
 goal: "Answer: How do I find recruiting trials for KRAS G12C non-small cell lung
   cancer?"
 reader: Someone who searched for this question
@@ -14,7 +17,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Search ClinicalTrials.gov with the condition, the variant text and the status: `biomcp search trial --condition "non-small cell lung cancer" --variant "KRAS G12C" --status RECRUITING`. This BioMCP 1.0 run returns the first three recruiting trials that mention KRAS G12C in their registry text for that condition.
+Search ClinicalTrials.gov through BioMCP for the condition, the variant and the status: `biomcp search trial --condition "non-small cell lung cancer" --variant "KRAS G12C" --status RECRUITING`. The example lists the first three recruiting trials whose registry text mentions KRAS G12C for that condition.
 
 ## Command
 
@@ -40,4 +43,4 @@ Registry text decides the match, so trials that name only the drug or use wordin
 - [Find clinical trials by condition, gene or variant](/how-to/find-trials/)
 - [biomcp search trial](/reference/commands/search-trial/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

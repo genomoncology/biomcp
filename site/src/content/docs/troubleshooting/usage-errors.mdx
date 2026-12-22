@@ -1,6 +1,9 @@
 ---
 title: Fix BioMCP usage errors
-description: "Causes and fixes for BioMCP 1.0 usage errors: usage.arguments, usage.unknown_command and usage.retired, with exit code 2."
+head:
+  - tag: title
+    content: "Fix BioMCP usage and unknown command errors"
+description: "Why BioMCP rejects a command or option, how to read the error, and how to find the command that does what you want."
 goal: The reader matches a usage error to its cause, fixes the command and confirms the fix.
 reader: A BioMCP user or agent whose command stopped with an error reply
 kind: how-to
@@ -30,7 +33,7 @@ If the error identifies `--next-page` and says BioMCP could not verify the conti
 
 <Example id="ts-unknown-command" />
 
-**Cause.** A word does not identify a supported command, such as a misspelling or a command dropped since 0.9. This can happen at the root or under an existing command. Exit code 2. The reply's `next` suggests help for the closest command name, such as `help search` for `serach`, or plain `help` when no command name is close.
+**Cause.** A word does not identify a supported command, such as a misspelling or a command that an older version had. This can happen at the root or under an existing command. Exit code 2. The reply's `next` suggests help for the closest command name, such as `help search` for `serach`, or plain `help` when no command name is close.
 
 **Fix.** Run `biomcp help` for the command list. [Upgrading from 0.9](/upgrade-from-0-9/) maps old commands to new ones.
 
@@ -50,7 +53,7 @@ If the error identifies `--next-page` and says BioMCP could not verify the conti
 
 <Example id="ts-retired" />
 
-**Cause.** An option or section from 0.9 that 1.0 retired or renamed.
+**Cause.** An option or section that an older version had and BioMCP has since retired or renamed.
 
 **Fix.** The message names the replacement. Here `--variant` replaces `--mutation`.
 

@@ -1,7 +1,10 @@
 ---
 title: biomcp protein sequence
-description: "The BioMCP 1.0.0 command biomcp protein sequence: Prints the whole
-  amino-acid sequence of one UniProt protein or isoform."
+head:
+  - tag: title
+    content: biomcp protein sequence command reference
+description: "biomcp protein sequence: Prints the whole amino-acid sequence of
+  one UniProt protein or isoform. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp protein sequence.
 reader: A BioMCP user or agent checking one command
 sidebar:

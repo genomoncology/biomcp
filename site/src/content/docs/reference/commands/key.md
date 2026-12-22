@@ -1,13 +1,16 @@
 ---
 title: biomcp key
-description: "The BioMCP 1.0.0 command biomcp key: Register and manage source
-  credentials without showing values."
+head:
+  - tag: title
+    content: biomcp key command reference
+description: "biomcp key: Register and manage source credentials without showing
+  values. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp key.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: key
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Register and manage source credentials without showing values.

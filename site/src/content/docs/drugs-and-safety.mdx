@@ -1,6 +1,9 @@
 ---
 title: Look up drugs, labels, safety reports and pharmacogenomics
-description: Use BioMCP 1.0 to find a drug in MyChem.info, ChEMBL, Drugs@FDA, EMA and other sources, read its targets and FDA approval record, and reach its label, interactions, safety reports, CPIC guidelines and companion diagnostics.
+head:
+  - tag: title
+    content: "Look up a drug: targets, approvals and safety | BioMCP"
+description: "Find a drug in ChEMBL, Drugs@FDA, EMA and other public sources, then read its targets, approvals, label, interactions and safety reports."
 goal: The reader finds a drug's identity in a chosen source, reads its targets and approval record, and picks the page for its label, interactions, adverse event reports, pharmacogenomic guidelines or companion diagnostics.
 reader: A researcher, pharmacist or agent builder looking up a drug's source records
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-12-18
 import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> has four [entities](/reference/entities/) for drugs and their safety: `drug`, `adverse-event`, `pgx` and `diagnostic`. Each source has its own identifiers, so you search one source, take its identifier, and read that source's record. This page follows vemurafenib, a BRAF inhibitor, through its identity, targets and FDA approval record, and links a page for each further task.
+To look up a drug with BioMCP, search one source, take the identifier it gives, and read that source's record. Each source has its own identifiers. Four [entities](/reference/entities/) cover drugs and their safety: `drug`, `adverse-event`, `pgx` and `diagnostic`. This page follows vemurafenib, a BRAF inhibitor, through its identity, targets and FDA approval record, and links a page for each further task.
 
 ## Requirements
 

@@ -1,6 +1,9 @@
 ---
 title: Find clinical trials by condition, gene or variant
-description: Use BioMCP 1.0 to search ClinicalTrials.gov by condition, gene, variant, status and phase, count matches, read one trial and its eligibility text and locations.
+head:
+  - tag: title
+    content: "Search ClinicalTrials.gov by condition, gene or variant"
+description: "Find clinical trials by condition, gene, variant, status and phase, count the matches, and read one trial's eligibility criteria and locations."
 goal: The reader finds recruiting trials that mention a variant in a condition, reads one trial's record, eligibility text and sites, and knows what the search does not decide.
 reader: A researcher, trial coordinator or agent builder looking up registered trials
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-12-08
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> searches ClinicalTrials.gov by default and the NCI Clinical Trials Search API with your NCI key. This page finds recruiting trials that mention BRAF V600E in melanoma, then reads one of them. BioMCP searches registry text. It does not decide whether anyone is eligible for a trial.
+Search ClinicalTrials.gov with BioMCP, or the NCI Clinical Trials Search API if you have an NCI key. This page finds recruiting trials that mention BRAF V600E in melanoma, then reads one of them. BioMCP searches registry text. It does not decide whether anyone is eligible for a trial.
 
 ## Requirements
 

@@ -1,7 +1,10 @@
 ---
 title: biomcp protein complexes
-description: "The BioMCP 1.0.0 command biomcp protein complexes: Lists the
-  Complex Portal complexes that hold one protein, five at a time."
+head:
+  - tag: title
+    content: biomcp protein complexes command reference
+description: "biomcp protein complexes: Lists the Complex Portal complexes that
+  hold one protein, five at a time. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp protein complexes.
 reader: A BioMCP user or agent checking one command
 sidebar:

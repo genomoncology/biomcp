@@ -1,8 +1,11 @@
 ---
 title: biomcp get diagnostic
-description: "The BioMCP 1.0.0 command biomcp get diagnostic: Reads one
-  diagnostic test record, and optionally one section such as its genes or
-  conditions."
+head:
+  - tag: title
+    content: biomcp get diagnostic command reference
+description: "biomcp get diagnostic: Reads one diagnostic test record, and
+  optionally one section such as its genes or conditions. See its options,
+  limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get diagnostic.
 reader: A BioMCP user or agent checking one command
 sidebar:

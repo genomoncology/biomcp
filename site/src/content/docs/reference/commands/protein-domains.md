@@ -1,7 +1,10 @@
 ---
 title: biomcp protein domains
-description: "The BioMCP 1.0.0 command biomcp protein domains: Lists the
-  InterPro domains of one protein, five at a time."
+head:
+  - tag: title
+    content: biomcp protein domains command reference
+description: "biomcp protein domains: Lists the InterPro domains of one protein,
+  five at a time. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp protein domains.
 reader: A BioMCP user or agent checking one command
 sidebar:

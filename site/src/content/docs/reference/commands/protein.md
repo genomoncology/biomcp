@@ -1,7 +1,10 @@
 ---
 title: biomcp protein
-description: "The BioMCP 1.0.0 command biomcp protein: Read protein sequences,
-  features and source relationships."
+head:
+  - tag: title
+    content: biomcp protein command reference
+description: "biomcp protein: Read protein sequences, features and source
+  relationships. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp protein.
 reader: A BioMCP user or agent checking one command
 sidebar:

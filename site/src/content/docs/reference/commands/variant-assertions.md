@@ -1,7 +1,10 @@
 ---
 title: biomcp variant assertions
-description: "The BioMCP 1.0.0 command biomcp variant assertions: Lists the
-  assertions one source makes about a variant, a page at a time."
+head:
+  - tag: title
+    content: biomcp variant assertions command reference
+description: "biomcp variant assertions: Lists the assertions one source makes
+  about a variant, a page at a time. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp variant assertions.
 reader: A BioMCP user or agent checking one command
 sidebar:

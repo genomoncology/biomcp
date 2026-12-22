@@ -1,7 +1,11 @@
 ---
 title: biomcp get pathway
-description: "The BioMCP 1.0.0 command biomcp get pathway: Reads one Reactome or
-  WikiPathways pathway, and optionally its summary, genes or events."
+head:
+  - tag: title
+    content: biomcp get pathway command reference
+description: "biomcp get pathway: Reads one Reactome or WikiPathways pathway,
+  and optionally its summary, genes or events. See its options, limits and
+  reply."
 goal: Look up the arguments, sections and examples of biomcp get pathway.
 reader: A BioMCP user or agent checking one command
 sidebar:

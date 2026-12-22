@@ -1,7 +1,10 @@
 ---
 title: biomcp sync
-description: "The BioMCP 1.0.0 command biomcp sync: Refreshes a local source
-  bundle or imports a supported file."
+head:
+  - tag: title
+    content: biomcp sync command reference
+description: "biomcp sync: Refreshes a local source bundle or imports a
+  supported file. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp sync.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -1,7 +1,11 @@
 ---
 title: biomcp article text
-description: "The BioMCP 1.0.0 command biomcp article text: Reads one part of an
-  article's full text, finds matching passages, or saves the text as Markdown."
+head:
+  - tag: title
+    content: biomcp article text command reference
+description: "biomcp article text: Reads one part of an article's full text,
+  finds matching passages, or saves the text as Markdown. See its options,
+  limits and reply."
 goal: Look up the arguments, sections and examples of biomcp article text.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -1,7 +1,10 @@
 ---
 title: OncoKB (oncokb)
-description: "How BioMCP 1.0.0 uses OncoKB: what it reads, an example, the key,
-  the use group, terms and limits."
+head:
+  - tag: title
+    content: "OncoKB: MCP server and command line access | BioMCP"
+description: "Read OncoKB from an AI app or terminal: cancer gene and variant
+  annotations, using your own key. Only in your own copy of BioMCP."
 goal: Find what BioMCP reads from OncoKB, which commands reach it, its key, its
   terms and its limits.
 reader: A BioMCP user checking one data source
@@ -14,6 +17,8 @@ verified: 2026-12-21
 import Example from '../../../components/Example.astro';
 
 BioMCP reads OncoKB gene and variant annotations with your OncoKB key. Replies and `--disable-sources` use the name `oncokb`.
+
+The hosted service at biomcp.org [leaves this source out](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out), so [install BioMCP](/getting-started/installation/) to use it from your own copy.
 
 | Field | Value |
 | --- | --- |

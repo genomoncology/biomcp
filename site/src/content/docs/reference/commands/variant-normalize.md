@@ -1,8 +1,10 @@
 ---
 title: biomcp variant normalize
-description: "The BioMCP 1.0.0 command biomcp variant normalize: Sends an HGVS
-  variant name to the ClinGen Allele Registry, Mutalyzer or VariantValidator to
-  check and normalize it."
+head:
+  - tag: title
+    content: biomcp variant normalize command reference
+description: "biomcp variant normalize: Check and normalize an HGVS name with
+  ClinGen, Mutalyzer or VariantValidator. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp variant normalize.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -1,9 +1,10 @@
 ---
 title: How do I get the abstract of a PubMed article by PMID?
-description: Run `biomcp get article PMID`. The article card holds the title,
-  authors, journal, dates, publication types and the abstract as PubMed
-  publishes it, in `abstract_parts`. This BioMCP 1.0 run prints the title and
-  the start of the abstract for PMID 33123537.
+head:
+  - tag: title
+    content: Get a PubMed abstract by PMID | BioMCP
+description: Fetch the title, authors, journal, dates and abstract of a PubMed
+  article from its PMID with one command. See a real example and its limits.
 goal: "Answer: How do I get the abstract of a PubMed article by PMID?"
 reader: Someone who searched for this question
 kind: answer
@@ -15,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Run `biomcp get article PMID`. The article card holds the title, authors, journal, dates, publication types and the abstract as PubMed publishes it, in `abstract_parts`. This BioMCP 1.0 run prints the title and the start of the abstract for PMID 33123537.
+Run `biomcp get article PMID`. BioMCP fetches the abstract as PubMed publishes it, in `abstract_parts`, with the title, authors, journal, dates and publication types. The example prints the title and the start of the abstract for PMID 33123537.
 
 ## Command
 
@@ -41,4 +42,4 @@ The abstract is the publisher's text with its rights. Some PubMed records have n
 - [Search and read biomedical literature](/how-to/find-articles/)
 - [biomcp get article](/reference/commands/get-article/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

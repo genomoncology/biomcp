@@ -1,8 +1,10 @@
 ---
 title: How do I find the UniProt accession for a gene?
-description: "Request the gene's `protein` section: `biomcp get gene SYMBOL
-  protein`. It returns the reviewed human UniProt entries for the gene. This
-  BioMCP 1.0 run finds P15056 for BRAF, with its name and length."
+head:
+  - tag: title
+    content: Find the UniProt accession for a gene symbol | BioMCP
+description: Turn a human gene symbol into its reviewed UniProt accession with
+  one command. The example finds P15056 for BRAF, with its name and length.
 goal: "Answer: How do I find the UniProt accession for a gene?"
 reader: Someone who searched for this question
 kind: answer
@@ -14,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Request the gene's `protein` section: `biomcp get gene SYMBOL protein`. It returns the reviewed human UniProt entries for the gene. This BioMCP 1.0 run finds P15056 for BRAF, with its name and length.
+Run `biomcp get gene SYMBOL protein`. BioMCP returns the accession, name and length of each reviewed human UniProt entry for the gene. For BRAF, the accession is P15056.
 
 ## Command
 
@@ -42,4 +44,4 @@ Only reviewed (Swiss-Prot) human entries are returned. A gene with several revie
 - [Look up genes, proteins and pathways](/genes-and-proteins/)
 - [biomcp get gene](/reference/commands/get-gene/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

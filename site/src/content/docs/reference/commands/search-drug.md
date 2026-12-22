@@ -1,7 +1,10 @@
 ---
 title: biomcp search drug
-description: "The BioMCP 1.0.0 command biomcp search drug: Finds drug records
-  using the query and filters the selected source supports."
+head:
+  - tag: title
+    content: biomcp search drug command reference
+description: "biomcp search drug: Finds drug records using the query and filters
+  the selected source supports. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search drug.
 reader: A BioMCP user or agent checking one command
 sidebar:

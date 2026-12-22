@@ -1,7 +1,10 @@
 ---
 title: biomcp help
-description: "The BioMCP 1.0.0 command biomcp help: Lists command groups or
-  shows help for a command or topic."
+head:
+  - tag: title
+    content: biomcp help command reference
+description: "biomcp help: Lists command groups or shows help for a command or
+  topic. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp help.
 reader: A BioMCP user or agent checking one command
 sidebar:

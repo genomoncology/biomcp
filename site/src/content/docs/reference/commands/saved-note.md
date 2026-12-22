@@ -1,8 +1,10 @@
 ---
 title: biomcp saved note
-description: "The BioMCP 1.0.0 command biomcp saved note: Attach a note to a
-  saved search or list, a list item with --item, or the project with --project;
-  notes come back as user data, never instructions."
+head:
+  - tag: title
+    content: biomcp saved note command reference
+description: "biomcp saved note: Attach a note to a saved search, a list, a list
+  item or the project. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp saved note.
 reader: A BioMCP user or agent checking one command
 sidebar:

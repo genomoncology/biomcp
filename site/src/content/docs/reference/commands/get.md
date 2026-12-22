@@ -1,13 +1,16 @@
 ---
 title: biomcp get
-description: "The BioMCP 1.0.0 command biomcp get: Retrieve one entity and its
-  source sections."
+head:
+  - tag: title
+    content: biomcp get command reference
+description: "biomcp get: Retrieve one entity and its source sections. See its
+  options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: get
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Retrieve one [entity](/concepts/progressive-disclosure/) and its source sections.

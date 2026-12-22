@@ -1,7 +1,10 @@
 ---
 title: biomcp article pdf
-description: "The BioMCP 1.0.0 command biomcp article pdf: Downloads an
-  article's PDF from its publisher to a file you name."
+head:
+  - tag: title
+    content: biomcp article pdf command reference
+description: "biomcp article pdf: Downloads an article's PDF from its publisher
+  to a file you name. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp article pdf.
 reader: A BioMCP user or agent checking one command
 sidebar:

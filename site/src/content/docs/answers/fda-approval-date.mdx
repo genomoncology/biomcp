@@ -1,9 +1,11 @@
 ---
 title: When did FDA first approve a drug?
-description: "Find the drug's FDA application in Drugs@FDA, then read its
-  `approvals` section. The `ORIG` submission is the original application. This
-  BioMCP 1.0 run sorts the history of NDA202429, the Zelboraf (vemurafenib)
-  application, by date: its original approval is dated 2011-08-17."
+head:
+  - tag: title
+    content: Find a drug's original FDA approval date | BioMCP
+description: Read a drug's approval history from Drugs@FDA and pick out the
+  first approval. The example finds the original date for Zelboraf
+  (vemurafenib).
 goal: "Answer: When did FDA first approve a drug?"
 reader: Someone who searched for this question
 kind: answer
@@ -15,7 +17,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Find the drug's FDA application in Drugs@FDA, then read its `approvals` section. The `ORIG` submission is the original application. This BioMCP 1.0 run sorts the history of NDA202429, the Zelboraf (vemurafenib) application, by date: its original approval is dated 2011-08-17.
+Find the drug's application in Drugs@FDA with BioMCP, then read its `approvals` section: the earliest `ORIG` row marked `AP` gives the original approval date. For Zelboraf (vemurafenib), application NDA202429, that date is 2011-08-17.
 
 ## Command
 
@@ -44,4 +46,4 @@ Drugs@FDA covers FDA applications only. A drug with several applications, such a
 - [Look up drugs, labels, safety reports and pharmacogenomics](/drugs-and-safety/)
 - [biomcp get drug](/reference/commands/get-drug/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

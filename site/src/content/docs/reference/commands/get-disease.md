@@ -1,7 +1,10 @@
 ---
 title: biomcp get disease
-description: "The BioMCP 1.0.0 command biomcp get disease: Reads a disease
-  concept or cancer site, with optional sections supported by the source."
+head:
+  - tag: title
+    content: biomcp get disease command reference
+description: "biomcp get disease: Reads a disease concept or cancer site, with
+  optional sections supported by the source. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get disease.
 reader: A BioMCP user or agent checking one command
 sidebar:

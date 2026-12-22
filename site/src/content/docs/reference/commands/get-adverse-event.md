@@ -1,8 +1,10 @@
 ---
 title: biomcp get adverse-event
-description: "The BioMCP 1.0.0 command biomcp get adverse-event: Reads one
-  adverse event report by its ID, and optionally one section such as its drugs
-  or reactions."
+head:
+  - tag: title
+    content: biomcp get adverse-event command reference
+description: "biomcp get adverse-event: Read one adverse event report by its ID,
+  or a section such as its drugs. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get adverse-event.
 reader: A BioMCP user or agent checking one command
 sidebar:

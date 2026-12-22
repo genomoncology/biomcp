@@ -1,7 +1,11 @@
 ---
 title: biomcp get protein
-description: "The BioMCP 1.0.0 command biomcp get protein: Reads UniProt protein
-  records by accession, and optionally sections such as domains or sequence."
+head:
+  - tag: title
+    content: biomcp get protein command reference
+description: "biomcp get protein: Reads UniProt protein records by accession,
+  and optionally sections such as domains or sequence. See its options, limits
+  and reply."
 goal: Look up the arguments, sections and examples of biomcp get protein.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -1,8 +1,11 @@
 ---
 title: biomcp get pgx
-description: "The BioMCP 1.0.0 command biomcp get pgx: Reads pharmacogenomic
-  records from CPIC or ClinPGx, such as guidelines, recommendations or
-  annotations."
+head:
+  - tag: title
+    content: biomcp get pgx command reference
+description: "biomcp get pgx: Reads pharmacogenomic records from CPIC or
+  ClinPGx, such as guidelines, recommendations or annotations. See its options,
+  limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get pgx.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -1,8 +1,11 @@
 ---
 title: biomcp get article
-description: "The BioMCP 1.0.0 command biomcp get article: Reads one to twenty
-  articles by PMID, PMCID or DOI, and optionally sections such as the full
-  text."
+head:
+  - tag: title
+    content: biomcp get article command reference
+description: "biomcp get article: Reads one to twenty articles by PMID, PMCID or
+  DOI, and optionally sections such as the full text. See its options, limits
+  and reply."
 goal: Look up the arguments, sections and examples of biomcp get article.
 reader: A BioMCP user or agent checking one command
 sidebar:

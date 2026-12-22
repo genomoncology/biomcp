@@ -1,6 +1,9 @@
 ---
 title: biomcp source
-description: "The BioMCP 1.0.0 command biomcp source: List source names as JSON."
+head:
+  - tag: title
+    content: biomcp source command reference
+description: "biomcp source: List source names as JSON. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp source.
 reader: A BioMCP user or agent checking one command
 sidebar:

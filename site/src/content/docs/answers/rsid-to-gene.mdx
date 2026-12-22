@@ -1,9 +1,10 @@
 ---
 title: Which gene and alleles does an rsID belong to?
-description: Run `biomcp get variant RSID`. An rsID can name several alternate
-  alleles, so BioMCP returns one candidate per allele, each with its gene, its
-  other identifiers and its genomic HGVS. This BioMCP 1.0 run shows the three
-  alleles MyVariant.info records for rs113488022 in BRAF.
+head:
+  - tag: title
+    content: Look up the gene and alleles for an rsID | BioMCP
+description: Enter an rsID to get its gene, each alternate allele, genomic HGVS
+  names and other identifiers. See why one rsID can name several alleles.
 goal: "Answer: Which gene and alleles does an rsID belong to?"
 reader: Someone who searched for this question
 kind: answer
@@ -15,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Run `biomcp get variant RSID`. An rsID can name several alternate alleles, so BioMCP returns one candidate per allele, each with its gene, its other identifiers and its genomic HGVS. This BioMCP 1.0 run shows the three alleles MyVariant.info records for rs113488022 in BRAF.
+Run `biomcp get variant RSID`. BioMCP lists the gene and every alternate allele recorded for the rsID, each with its other identifiers and its genomic HGVS name. The example, rs113488022, is in BRAF and has three alleles in MyVariant.info.
 
 ## Command
 
@@ -42,4 +43,4 @@ This reply reports genomic HGVS on GRCh38. Check each representation’s build b
 - [Look up a variant](/how-to/annotate-variants/)
 - [biomcp get variant](/reference/commands/get-variant/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

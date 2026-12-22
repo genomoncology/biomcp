@@ -1,8 +1,10 @@
 ---
 title: How do I count trials that have posted results?
-description: Combine `--has-results` with `--count-only`. BioMCP returns
-  ClinicalTrials.gov's own total without rows. This BioMCP 1.0 run counts
-  melanoma trials with posted results.
+head:
+  - tag: title
+    content: Count clinical trials with posted results | BioMCP
+description: Count the trials for a condition that have results posted on
+  ClinicalTrials.gov, using one command. The example counts melanoma trials.
 goal: "Answer: How do I count trials that have posted results?"
 reader: Someone who searched for this question
 kind: answer
@@ -14,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Combine `--has-results` with `--count-only`. BioMCP returns ClinicalTrials.gov's own total without rows. This BioMCP 1.0 run counts melanoma trials with posted results.
+Add `--has-results` and `--count-only` to `biomcp search trial`. BioMCP returns ClinicalTrials.gov's own total without listing the trials. The example counts the melanoma trials with posted results.
 
 ## Command
 
@@ -41,4 +43,4 @@ Posted results are those on ClinicalTrials.gov. Results published only in journa
 - [Find clinical trials by condition, gene or variant](/how-to/find-trials/)
 - [biomcp search trial](/reference/commands/search-trial/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

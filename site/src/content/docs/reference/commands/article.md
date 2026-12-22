@@ -1,7 +1,10 @@
 ---
 title: biomcp article
-description: "The BioMCP 1.0.0 command biomcp article: Read article text,
-  references, citations and files."
+head:
+  - tag: title
+    content: biomcp article command reference
+description: "biomcp article: Read article text, references, citations and
+  files. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp article.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -1,8 +1,11 @@
 ---
 title: Is there an MCP server for rare disease data?
-description: Connect BioMCP to an MCP client and look up HPO phenotypes,
-  Orphanet disorders, Monarch associations and ClinGen gene validity from that
-  client.
+head:
+  - tag: title
+    content: "Rare disease MCP server: HPO, Orphanet, ClinGen | BioMCP"
+description: Yes. BioMCP is a free MCP server that finds diseases by HPO
+  phenotype and reads Orphanet, Monarch, ClinGen and GenCC records. See a real
+  query.
 goal: "Answer: Is there an MCP server for rare disease data?"
 reader: Someone who searched for this question
 kind: answer
@@ -15,7 +18,11 @@ pagefind: true
 import Example from '../../../components/Example.astro';
 import ExampleFile from '../../../components/ExampleFile.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Yes, BioMCP 1.0 acts as an MCP server across Human Phenotype Ontology (HPO), Orphadata, Monarch Initiative, ClinGen and GenCC rare disease records. Connect your MCP client using the entry from `biomcp mcp-config`, then call the `disease`, `phenotype` and `gene` tools through `call_tool`. This stdio session queries HPO for rare diseases annotated with ectopia lentis (`HP:0001083`).
+Yes. BioMCP is a free MCP server that finds rare diseases by Human Phenotype Ontology (HPO) phenotype and reads Orphadata, Monarch Initiative, ClinGen and GenCC records.
+
+In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and asks HPO, as a client would, which diseases are annotated with ectopia lentis (`HP:0001083`), a displaced lens of the eye.
 
 ## Command
 
@@ -45,11 +52,11 @@ Phenotype annotations, similarity rankings and gene-disease associations are sou
 
 - [Look up diseases, phenotypes and GWAS associations](/diseases-and-phenotypes/)
 - [MCP server tools](/reference/mcp-server/)
-- [How to use the MCP](/getting-started/use-the-mcp/)
+- [Connect your AI app](/getting-started/use-the-mcp/)
 - [Connect an agent](/getting-started/mcp-clients/)
 - [Human Phenotype Ontology (hpo)](/sources/hpo/)
 - [Orphadata (orphadata)](/sources/orphadata/)
 - [Monarch Initiative (monarch)](/sources/monarch-initiative/)
 - [ClinGen gene validity and dosage (clingen)](/sources/clingen/)
 
-Verified on 2026-12-18 with BioMCP 1.0.0.
+Verified on 2026-12-18.

@@ -1,7 +1,10 @@
 ---
 title: biomcp search disease
-description: "The BioMCP 1.0.0 command biomcp search disease: Finds disease
-  concepts by text or lists cancer sites."
+head:
+  - tag: title
+    content: biomcp search disease command reference
+description: "biomcp search disease: Finds disease concepts by text or lists
+  cancer sites. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search disease.
 reader: A BioMCP user or agent checking one command
 sidebar:

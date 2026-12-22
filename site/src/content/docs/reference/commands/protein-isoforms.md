@@ -1,7 +1,10 @@
 ---
 title: biomcp protein isoforms
-description: "The BioMCP 1.0.0 command biomcp protein isoforms: Lists the
-  isoforms of one protein, five at a time."
+head:
+  - tag: title
+    content: biomcp protein isoforms command reference
+description: "biomcp protein isoforms: Lists the isoforms of one protein, five
+  at a time. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp protein isoforms.
 reader: A BioMCP user or agent checking one command
 sidebar:

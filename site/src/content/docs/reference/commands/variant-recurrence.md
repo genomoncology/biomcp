@@ -1,7 +1,10 @@
 ---
 title: biomcp variant recurrence
-description: "The BioMCP 1.0.0 command biomcp variant recurrence: Counts the
-  samples that carry one variant in one cBioPortal study."
+head:
+  - tag: title
+    content: biomcp variant recurrence command reference
+description: "biomcp variant recurrence: Counts the samples that carry one
+  variant in one cBioPortal study. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp variant recurrence.
 reader: A BioMCP user or agent checking one command
 sidebar:

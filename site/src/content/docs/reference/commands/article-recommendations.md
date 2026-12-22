@@ -1,7 +1,10 @@
 ---
 title: biomcp article recommendations
-description: "The BioMCP 1.0.0 command biomcp article recommendations: Lists
-  papers that Semantic Scholar recommends from one or more seed papers."
+head:
+  - tag: title
+    content: biomcp article recommendations command reference
+description: "biomcp article recommendations: Lists papers that Semantic Scholar
+  recommends from one or more seed papers. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp article recommendations.
 reader: A BioMCP user or agent checking one command
 sidebar:

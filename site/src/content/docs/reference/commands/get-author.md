@@ -1,7 +1,10 @@
 ---
 title: biomcp get author
-description: "The BioMCP 1.0.0 command biomcp get author: Reads author records
-  by their Semantic Scholar or ORCID ID, in the order you give."
+head:
+  - tag: title
+    content: biomcp get author command reference
+description: "biomcp get author: Reads author records by their Semantic Scholar
+  or ORCID ID, in the order you give. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get author.
 reader: A BioMCP user or agent checking one command
 sidebar:

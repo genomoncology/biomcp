@@ -1,7 +1,11 @@
 ---
 title: biomcp search grant
-description: "The BioMCP 1.0.0 command biomcp search grant: Search NIH RePORTER
-  research grants by topic, investigator, organization and fiscal year."
+head:
+  - tag: title
+    content: biomcp search grant command reference
+description: "biomcp search grant: Search NIH RePORTER research grants by topic,
+  investigator, organization and fiscal year. See its options, limits and
+  reply."
 goal: Look up the arguments, sections and examples of biomcp search grant.
 reader: A BioMCP user or agent checking one command
 sidebar:

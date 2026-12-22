@@ -1,7 +1,11 @@
 ---
 title: biomcp protein complex-members
-description: "The BioMCP 1.0.0 command biomcp protein complex-members: Lists the
-  members of one Complex Portal complex that holds the protein, five at a time."
+head:
+  - tag: title
+    content: biomcp protein complex-members command reference
+description: "biomcp protein complex-members: Lists the members of one Complex
+  Portal complex that holds the protein, five at a time. See its options, limits
+  and reply."
 goal: Look up the arguments, sections and examples of biomcp protein complex-members.
 reader: A BioMCP user or agent checking one command
 sidebar:

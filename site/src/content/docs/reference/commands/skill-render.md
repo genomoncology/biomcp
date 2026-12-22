@@ -1,12 +1,16 @@
 ---
 title: biomcp skill render
-description: "The BioMCP 1.0.0 command biomcp skill render: Prints the whole agent guide."
+head:
+  - tag: title
+    content: biomcp skill render command reference
+description: "biomcp skill render: Prints the whole agent guide. See its
+  options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp skill render.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: skill render
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Print the canonical agent guide.

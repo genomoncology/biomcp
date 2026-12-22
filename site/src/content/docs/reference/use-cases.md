@@ -1,6 +1,10 @@
 ---
 title: Embedded worked examples
-description: Every BioMCP worked example and its starting command.
+head:
+  - tag: title
+    content: Biomedical research workflows for AI agents | BioMCP
+description: Worked examples for treatment evidence, trial recruitment, variant
+  pathogenicity, pharmacogenomics and more, each with its first command.
 goal: Find an embedded example for a question.
 reader: An agent builder or researcher
 kind: reference

@@ -1,6 +1,7 @@
 # 1627 — Titles and descriptions follow real searches
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 0807a9787cc836391d86e9609da1efe736c8484e
 
 Depends on: 1626
 

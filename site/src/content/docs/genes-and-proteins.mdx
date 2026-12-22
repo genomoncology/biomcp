@@ -1,6 +1,9 @@
 ---
 title: Look up genes, proteins and pathways
-description: Use BioMCP 1.0 to read a gene from HGNC with ClinGen, gnomAD, Human Protein Atlas and Reactome sections, a protein from UniProt with its InterPro domains, and a pathway's members.
+head:
+  - tag: title
+    content: "Look up genes, proteins and pathways | BioMCP"
+description: "Read a human gene from HGNC with ClinGen and gnomAD data, its UniProt protein and domains, protein structures, and the members of a Reactome pathway."
 goal: The reader reads a gene card and its sections, moves to its protein and domains, and lists the members of a pathway.
 reader: A researcher or agent builder who starts from a gene symbol
 kind: how-to
@@ -10,7 +13,7 @@ import PatientNotice from '../../components/PatientNotice.astro';
 import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> resolves genes against HGNC. This page follows BRAF from gene to protein to pathway.
+Give BioMCP a gene symbol and it finds the gene in HGNC, then its protein and its pathways. This page follows BRAF through all three.
 
 <PatientNotice />
 

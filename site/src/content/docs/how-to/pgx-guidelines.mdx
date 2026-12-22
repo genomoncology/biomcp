@@ -1,6 +1,9 @@
 ---
 title: Find CPIC guidelines and gene-drug pairs for a gene
-description: List CPIC's gene-drug pairs and guidelines for a pharmacogene with BioMCP 1.0, filter them by CPIC level, and look up the function CPIC assigns to a declared diplotype.
+head:
+  - tag: title
+    content: "Find CPIC guidelines and gene-drug pairs by gene | BioMCP"
+description: "List the CPIC gene-drug pairs and guidelines for a gene, filter them by CPIC level, and look up the function assigned to a diplotype."
 goal: The reader lists a gene's CPIC gene-drug pairs with their levels, lists the CPIC guidelines that cover the gene, and reads CPIC's lookup for one diplotype.
 reader: A researcher, pharmacist-informaticist or agent builder who needs CPIC's published pharmacogenomic data for a gene
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-10-27
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> reads the Clinical Pharmacogenetics Implementation Consortium (CPIC) database with `search pgx` and `get pgx`. Use this page to see which drugs CPIC pairs with a gene, which guidelines cover them, and what CPIC's tables say about one diplotype. The example gene is CYP2C19.
+Use this page to see which drugs the Clinical Pharmacogenetics Implementation Consortium (CPIC) pairs with a gene, which guidelines cover them, and what its tables say about one diplotype. BioMCP reads the CPIC database with `search pgx` and `get pgx`. The example gene is CYP2C19.
 
 Every row on this page is CPIC's published statement. BioMCP calculates no phenotype, dose or drug choice, and this page reads no one's genotype.
 

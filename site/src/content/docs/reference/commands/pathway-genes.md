@@ -1,7 +1,10 @@
 ---
 title: biomcp pathway genes
-description: "The BioMCP 1.0.0 command biomcp pathway genes: Lists the genes and
-  gene products of one pathway."
+head:
+  - tag: title
+    content: biomcp pathway genes command reference
+description: "biomcp pathway genes: Lists the genes and gene products of one
+  pathway. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp pathway genes.
 reader: A BioMCP user or agent checking one command
 sidebar:

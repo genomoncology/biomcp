@@ -1,7 +1,10 @@
 ---
 title: biomcp saved export
-description: "The BioMCP 1.0.0 command biomcp saved export: Export every saved
-  search, list, note and kept search snapshot as typed JSON."
+head:
+  - tag: title
+    content: biomcp saved export command reference
+description: "biomcp saved export: Export every saved search, list, note and
+  kept search snapshot as typed JSON. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp saved export.
 reader: A BioMCP user or agent checking one command
 sidebar:

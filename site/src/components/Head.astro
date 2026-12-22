@@ -1,6 +1,7 @@
 ---
 // Adds the social card and structured data for search engines to Starlight's own head.
 import Default from '@astrojs/starlight/components/Head.astro';
+import fonts from '../data/fonts.json';
 import site from '../data/site.json';
 import product from '../../product.config.mjs';
 import { markdownRoute } from '../lib/markdown-route.mjs';
@@ -14,17 +15,6 @@ const cardAlt = `${product.name}: ${product.socialCard.tagline}`;
 let ld;
 if (!d.kind) {
   ld = undefined;
-} else if (d.kind === 'answer') {
-  ld = {
-    '@context': 'https://schema.org',
-    '@type': 'QAPage',
-    mainEntity: {
-      '@type': 'Question',
-      name: d.title,
-      answerCount: 1,
-      acceptedAnswer: { '@type': 'Answer', text: d.description, url },
-    },
-  };
 } else if (d.kind === 'blog' || d.kind === 'article') {
   ld = {
     '@context': 'https://schema.org',
@@ -36,16 +26,24 @@ if (!d.kind) {
     author: d.author ? { '@type': 'Person', name: d.author } : undefined,
   };
 } else if (entry.id === '' || entry.id === 'index') {
-  ld = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: site.product,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: site.platforms,
-    url,
-    description: d.description,
-  };
+  ld = [
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: site.product, url },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: site.product,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: site.platforms,
+      url,
+      description: d.description,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      license: `${site.repo}/blob/main/LICENSE`,
+      sameAs: site.repo,
+    },
+  ];
 } else {
+  // Answers pages too: Google keeps question markup for pages where users can submit answers.
+  // https://developers.google.com/search/docs/appearance/structured-data/qapage
   ld = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
@@ -54,11 +52,13 @@ if (!d.kind) {
     url,
     dateModified: d.verified.toISOString().slice(0, 10),
     proficiencyLevel: d.kind === 'tutorial' ? 'Beginner' : 'Expert',
-    about: { '@type': 'SoftwareApplication', name: site.product, softwareVersion: site.version },
+    about: { '@type': 'SoftwareApplication', name: site.product },
   };
 }
 ---
 <Default />
+{/* The logo font is under 2 KB, so the name appears in it from the first paint. Loading the larger fonts early would delay the text. */}
+<link rel="preload" href={`/fonts/${fonts['Fraunces-Bold'].file}`} as="font" type="font/woff2" crossorigin />
 {/* Starlight links favicon.svg itself. scripts/icons.mjs makes all three. */}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -1,19 +1,24 @@
 ---
 title: DDInter (ddinter)
-description: "How BioMCP 1.0.0 uses DDInter: what it reads, an example, the key,
-  the use group, terms and limits."
+head:
+  - tag: title
+    content: "DDInter: MCP server and command line access | BioMCP"
+description: "Read DDInter from an AI app or terminal: drug-drug interaction
+  partners and levels. Only in your own copy of BioMCP."
 goal: Find what BioMCP reads from DDInter, which commands reach it, its key, its
   terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: ddinter
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
 
 BioMCP reads drug-drug interaction partners and levels from a local [bundle](/concepts/glossary/#bundle). A [bundle](/local-data/) is a local copy of the source that `biomcp sync ddinter` downloads. Replies and `--disable-sources` use the name `ddinter`.
+
+The hosted service at biomcp.org [leaves this source out](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out), so [install BioMCP](/getting-started/installation/) to use it from your own copy.
 
 | Field | Value |
 | --- | --- |

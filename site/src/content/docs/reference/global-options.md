@@ -1,11 +1,14 @@
 ---
 title: Global options
-description: "Options that every BioMCP 1.0.0 command accepts: output format,
-  disabled sources, source pacing, configuration file, offline and fresh."
+head:
+  - tag: title
+    content: BioMCP options that work with every command
+description: Set the output format, work offline, skip saved replies, turn off
+  sources or choose a configuration file with any BioMCP command.
 goal: Look up the options shared by every BioMCP command.
 reader: A BioMCP user or agent
 kind: reference
-verified: 2026-12-08
+verified: 2026-12-21
 ---
 
 Put global options before or after the command.

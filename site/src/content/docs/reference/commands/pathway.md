@@ -1,7 +1,10 @@
 ---
 title: biomcp pathway
-description: "The BioMCP 1.0.0 command biomcp pathway: Read pathway genes and
-  source events."
+head:
+  - tag: title
+    content: biomcp pathway command reference
+description: "biomcp pathway: Read pathway genes and source events. See its
+  options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp pathway.
 reader: A BioMCP user or agent checking one command
 sidebar:

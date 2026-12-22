@@ -1,7 +1,10 @@
 ---
 title: biomcp search biomarker
-description: "The BioMCP 1.0.0 command biomcp search biomarker: Search NCI
-  biomarker concepts by name or synonym."
+head:
+  - tag: title
+    content: biomcp search biomarker command reference
+description: "biomcp search biomarker: Search NCI biomarker concepts by name or
+  synonym. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search biomarker.
 reader: A BioMCP user or agent checking one command
 sidebar:

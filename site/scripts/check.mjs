@@ -1,12 +1,15 @@
+import { checkFonts } from '../src/lib/fonts.mjs';
 import { checkInstaller } from '../src/lib/installer.mjs';
 import { markdownRoute } from '../src/lib/markdown-route.mjs';
 // The site checks that run on the built site:
-//   front matter is complete, no two files make one page, the word list holds, prose never
-//   types the version, the README's install lines match, no broken internal link or anchor, no
+//   front matter is complete, no two files make one page, the word list holds, no page names the
+//   version unless a reader needs it, each page has its own browser title and description within
+//   the length search results show, the README's install lines match, no broken internal link or anchor, no
 //   internal link that needs a redirect, every page has an incoming link, no page is too big for a
 //   phone, the agent and host files exist (with no raw component tag in a Markdown twin or the llms
 //   files, and llms-full.txt within its size), each reply schema file equals the checked-in one,
-//   every old address (and its Markdown twin) still resolves, and each redirect lands on a built page.
+//   every old address (and its Markdown twin) still resolves, each redirect lands on a built page,
+//   and the cut fonts hold every character the pages use that the full fonts have.
 // The other checks run earlier in npm run build: examples, generated reference, astro warnings.
 //   node scripts/check.mjs             the build check
 //   node scripts/check.mjs --publish   also fail on addresses the publishing step must serve
@@ -16,12 +19,13 @@ import { decodeHTML } from 'entities';
 import { hosted, serverRedirects } from './redirects.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import YAML from 'yaml';
 import product from '../product.config.mjs';
 import site from '../src/data/site.json' with { type: 'json' };
 import words from '../src/data/words.json' with { type: 'json' };
 import redirects from '../src/data/redirects.json' with { type: 'json' };
-import { inIndex, pages, splitCode } from './pages.mjs';
+import { bodyMarkdown, inIndex, pages, splitCode } from './pages.mjs';
+import { DESCRIPTION_MAX, TITLE_MAX, browserTitleOf } from '../src/lib/browser-title.mjs';
+import { namedVersionIn, versionIn } from '../src/lib/version-text.mjs';
 import { SCHEMAS, schemaFiles } from '../src/lib/schemas.mjs';
 import { replyStatuses } from '../src/lib/json-values.mjs';
 import { EXAMPLES, inputFiles, readExample } from '../src/lib/examples.mjs';
@@ -74,19 +78,20 @@ for (const p of all) {
   }
 }
 
-// The version lives in src/data/site.json. Hand-written prose and the question list name it
-// through <Fact k="version" /> or {version}; code, output and link targets may hold it.
-// "1.0.0." at the end of a sentence is prose; "1.0.0.1" is another version.
-const versionRe = new RegExp(`(?<![\\w.])${site.version.replaceAll('.', '\\.')}(?!\\w|\\.\\d)`);
+// Text calls the product by its name alone, in code samples too. A version stays only on the pages about
+// upgrading and changes (product.versionPages), in recorded output, and in a note such as "needs BioMCP
+// 1.2 or later". Those pages' search titles and descriptions name none either. The bare number counts only
+// on hand-written pages, outside recorded output: a generated page may show a source's own 1.0.0.
+const versionPage = (p) => product.versionPages.includes(p.route);
 for (const p of all) {
-  if (generated(p)) continue;
-  if (versionRe.test(prose(p.body))) errors.push(`${p.file}: prose names version ${site.version}; use <Fact k="version" />`);
-  for (const f of ['title', 'description']) if (versionRe.test(String(p.data[f] ?? ''))) errors.push(`${p.file}: front matter ${f} names version ${site.version}; leave the version to the page body's <Fact k="version" />`);
-}
-const strings = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
-for (const f of fs.readdirSync(path.resolve('questions')).filter((f) => f.endsWith('.yaml'))) {
-  const entries = YAML.parse(fs.readFileSync(path.resolve('questions', f), 'utf8')) ?? [];
-  if (strings(entries).some((t) => versionRe.test(prose(t)))) errors.push(`questions/${f}: prose names version ${site.version}; write {version}`);
+  const find = generated(p) ? namedVersionIn : versionIn;
+  const text = versionPage(p) ? '' : bodyMarkdown(p.body);
+  for (const [where, found] of [
+    ['title', versionPage(p) ? undefined : find(p.data.title)],
+    ['browser title', find(browserTitleOf(p.data))],
+    ['description', find(p.data.description)],
+    ['text', namedVersionIn(text) ?? find(prose(text)) ?? (versionPage(p) ? undefined : find(p.body))],
+  ]) if (found) errors.push(`${p.file}: ${where} says "${found}"; call the product ${product.name}, with no version`);
 }
 
 // With product.readmeInstallLines, the repository README repeats every install line of site.json
@@ -183,10 +188,10 @@ for (const p of all) {
       !main.includes('Never include patient names')) errors.push(`${p.route}: missing patient warning`);
   if (p.route === '/') {
     if (/\.tar\.gz|\.zip|\.whl|\.mcpb|darwin|x86_64|aarch64/i.test(html)) errors.push('/: release file on homepage');
-    if (versionRe.test(html) || /BioMCP v?\d+\.\d+/.test(html)) errors.push('/: version on homepage');
+    if (versionIn(html)) errors.push('/: version on homepage');
     if (!header.includes('id="starlight__sidebar"') || !header.includes('>Docs</a>')) errors.push('/: missing docs navigation');
     const head = html.slice(0, html.indexOf('</head>'));
-    if ((head.match(/<title\b/g) ?? []).length !== 1 || !head.includes('<title>BioMCP: biomedical MCP server for Claude, ChatGPT and agents</title>')) errors.push('/: unexpected homepage title');
+    if ((head.match(/<title\b/g) ?? []).length !== 1) errors.push('/: expected one title');
     const actions = p.data.hero?.actions ?? [];
     if (actions.length !== 2 || actions[0].text !== 'Connect your AI app' || actions[1].text !== 'Use the command line') errors.push('/: expected two homepage actions');
     if ((main.match(/<tr\b/g) ?? []).length !== 7 || !main.includes('Never include patient names')) errors.push('/: expected six questions and patient warning');
@@ -240,6 +245,14 @@ else {
     if (!fs.existsSync(twin)) errors.push(`${p.twin}: Markdown twin missing`);
     else if (/^---\n(?:(?!---\n).*\n)*?(goal|reader|verified):/.test(fs.readFileSync(twin, 'utf8'))) errors.push(`${p.twin}: shows goal, reader or verified, notes for whoever writes the page`);
     if (inIndex(p) !== text.includes(`(${new URL(p.twin, product.site).href})`)) errors.push(`llms.txt: ${inIndex(p) ? 'does not list' : 'lists'} ${p.twin}`);
+  }
+  // The page text inside <page> blocks is checked above; this is what the llms files add around it.
+  const versionTwins = all.filter(versionPage).map((p) => new URL(p.twin, product.site).href);
+  for (const f of ['llms.txt', 'llms-full.txt', 'llms-reference.txt']) {
+    const added = fs.readFileSync(path.join(dist, f), 'utf8').replace(/<page url=[\s\S]*?\n<\/page>/g, '')
+      .split('\n').filter((line) => !versionTwins.some((href) => line.includes(`(${href})`))).join('\n');
+    const found = versionIn(added);
+    if (found) errors.push(`${f}: says "${found}"; call the product ${product.name}, with no version`);
   }
   if (!text.startsWith(`# ${product.name}\n\n> ${product.llmsIntro}\n`)) errors.push('llms.txt: does not open with product.llmsIntro');
   // The guides' full text must fit an agent's context; the generated reference has its own file.
@@ -295,6 +308,7 @@ for (const a of old) {
 }
 
 errors.push(...checkInstaller(dist));
+errors.push(...checkFonts(dist));
 
 // Reply schemas: each file opens at /schemas/NAME.json and equals the checked-in one.
 const formats = schemaFiles();
@@ -325,11 +339,11 @@ for (const f of [...all.map((p) => `${p.route}index.html`), '/404.html']) {
   const linked = [...fs.readFileSync(file, 'utf8').split('</head>')[0].matchAll(/<link\b[^>]*\brel="[^"]*icon"[^>]*>/g)].map(([tag]) => attr(tag, 'href'));
   for (const icon of icons) if (!linked.includes(icon)) errors.push(`${f}: no icon link to ${icon}`);
 }
-// Measure the rendered text, including the site suffix and decoded HTML entities.
+// Measure the rendered text, with HTML entities decoded. Longer text is cut in search results.
 const metadata = [
-  { name: 'title', limit: 60, pattern: /<title>([^<]*)<\/title>/i },
-  { name: 'description', limit: 155, pattern: /<meta name="description" content="([^"]*)"/i },
-].map((field) => ({ ...field, seen: new Map(), long: 0 }));
+  { name: 'title', limit: TITLE_MAX, own: browserTitleOf, pattern: /<title>([^<]*)<\/title>/i },
+  { name: 'description', limit: DESCRIPTION_MAX, own: (data) => data.description, pattern: /<meta name="description" content="([^"]*)"/i },
+].map((field) => ({ ...field, seen: new Map() }));
 for (const p of all) {
   const file = path.join(dist, p.route, 'index.html');
   if (!fs.existsSync(file)) continue;
@@ -342,15 +356,19 @@ for (const p of all) {
     }
     if (field.seen.has(value)) errors.push(`${p.route}: duplicate ${field.name} with ${field.seen.get(value)}: ${value}`);
     else field.seen.set(value, p.route);
+    if (value !== field.own(p.data)) errors.push(`${p.route}: the page shows the ${field.name} "${value}", not its own; set ${field.name === 'title' ? 'head, tag title,' : field.name} in its front matter or its generator's data`);
     const length = [...value].length;
-    if (length <= field.limit) continue;
-    field.long++;
-    console.warn(`${p.route}: long ${field.name} (${length}/${field.limit}): ${value}`);
+    if (length > field.limit) errors.push(`${p.route}: long ${field.name} (${length}/${field.limit}): ${value}`);
   }
+  try {
+    const data = JSON.parse(head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    if ([data].flat().some((x) => ['QAPage', 'FAQPage'].includes(x['@type']))) errors.push(`${p.route}: question markup is for pages where users can submit answers`);
+    const stated = JSON.stringify(data);
+    if (stated.includes('"softwareVersion"') || (!versionPage(p) && namedVersionIn(stated))) errors.push(`${p.route}: structured data names a version`);
+  } catch (e) { errors.push(`${p.route}: structured data missing or unreadable: ${e.message}`); }
   if (!/property="og:image"/.test(head) || !/name="twitter:image"/.test(head)) errors.push(`${p.route}: lacks og:image or twitter:image`);
 }
 
-for (const field of metadata) console.log(`${field.long} long ${field.name}s`);
 if (notices.length) console.log(`publishing must serve:\n${notices.join('\n')}`);
 if (errors.length) {
   console.error(`${errors.length} check failure(s):\n` + errors.join('\n'));

@@ -1,7 +1,10 @@
 ---
 title: biomcp get biomarker
-description: "The BioMCP 1.0.0 command biomcp get biomarker: Get NCI biomarker
-  concepts by code."
+head:
+  - tag: title
+    content: biomcp get biomarker command reference
+description: "biomcp get biomarker: Get NCI biomarker concepts by code. See its
+  options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get biomarker.
 reader: A BioMCP user or agent checking one command
 sidebar:

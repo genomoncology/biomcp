@@ -1,7 +1,10 @@
 ---
 title: biomcp search cell-line
-description: "The BioMCP 1.0.0 command biomcp search cell-line: Finds cell lines
-  by name in Cellosaurus."
+head:
+  - tag: title
+    content: biomcp search cell-line command reference
+description: "biomcp search cell-line: Finds cell lines by name in Cellosaurus.
+  See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search cell-line.
 reader: A BioMCP user or agent checking one command
 sidebar:

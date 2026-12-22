@@ -25,7 +25,7 @@ The documentation site, built with Astro and Starlight. It builds to `site/dist/
 
 ## How the site is made
 
-- `src/content/docs/` holds every page. Each page's front matter carries its brief: `title`, `description`, `goal`, `reader`, `kind` and `verified`.
+- `src/content/docs/` holds every page. Each page's front matter carries its brief: `title`, `description`, `goal`, `reader`, `kind` and `verified`. `title` is the visible heading; `head` holds the browser title that search results show, which is complete and may differ.
 - `examples/<id>/run.sh` is an example the build runs against `../target/debug/biomcp` (or `BIOMCP_SITE_BIN_DIR`). Pages include an example with `<Example id="..." />`. The files in an example's folder:
   - `show.<ext>`, when present, is what the page shows; `run.sh` runs it.
   - `output.txt`, `exit` and `ran` (the day of the run) hold the last saved run. `npm run examples` writes them; never edit them by hand. A run that fails a rule below is not saved.
@@ -33,11 +33,12 @@ The documentation site, built with Astro and Starlight. It builds to `site/dist/
   - `unverified` holds the reason, for readers, that the build does not run this example. The page shows the command and the reason. `npm run examples -- ID` still runs it when named.
   - `needs` lists example ids that must run before this one, one per line.
   - `exact` marks an example whose output reads no live source: help, keys, usage errors, offline health, skill and MCP configuration output. The build compares its output and exit byte for byte with the saved run, so a program change that alters it fails the build until the example is rerun and its page reviewed. Mark every such example.
-- `src/data/site.json` holds each fact that appears on more than one page, such as the version and the install lines. Pages read it with `<Fact k="..." />` and `<InstallLine />`. Prose never types the version.
-- `questions/` holds the question list. `npm run answers` writes one answers page per entry marked `answers_page: true`. An answers page is verified on the day its example last ran.
-- `scripts/gen-reference.mjs` writes the reference pages and the source pages from detailed command help, schemas and the registry. `src/data/command-notes.yaml` gives each command a plain one-sentence description; the help text stays quoted on each command page, and its jargon is a product fix. `biomcp help ...` has one page, since each command's own page shows the same help. Fix a wrong reference sentence in the help text, never in the page. A page's `verified` date changes when its text changes.
+- `src/data/site.json` holds each fact that appears on more than one page, such as the source count and the install lines. Pages read it with `<Fact k="..." />` and `<InstallLine />`. Text calls the product BioMCP, with no version.
+- `questions/` holds the question list. `npm run answers` writes one answers page per entry marked `answers_page: true`, with the entry's `title` and `description` for search results. Each `answer` opens with the answer to its own question. An answers page is verified on the day its example last ran.
+- `scripts/gen-reference.mjs` writes the reference pages and the source pages from detailed command help, schemas and the registry. `src/data/command-notes.yaml` gives each command a plain one-sentence description, and a shorter one for search results where needed; `src/data/sources.yaml` holds each source page's search title and description; the help text stays quoted on each command page, and its jargon is a product fix. `biomcp help ...` has one page, since each command's own page shows the same help. Fix a wrong reference sentence in the help text, never in the page. A page's `verified` date changes when its text changes.
 - The existing `make docs-generate` command writes complete contracts to `src/data/help.json` alongside the Markdown reference. The site reads canonical reply schemas from those contracts; compact interactive help is not a complete catalog. It makes no biomedical source calls. Historical live schema captures are omitted from the release tree.
 - `scripts/pages.mjs` writes each page's Markdown twin and `llms-full.txt` text. It renders every component outside code; the shared ones are there, and this site's own (`InstallLine`, `EnvelopeTable`, `SourceTable`, `KeyTable`) are in `src/lib/markdown-components.mjs`. A component without a Markdown form fails the build, and the check fails on a raw component tag in a twin or `llms-full.txt`.
+- `fonts/` holds the full fonts, which are not served. After changing one, or to add a character, run `uv run scripts/cut_fonts.py` in `site/` (it needs [uv](https://docs.astral.sh/uv/)). It writes the smaller WOFF2 files in `public/fonts/`, whose names change with their contents, updates their addresses in `src/styles/components.css`, and lists the characters each cut left out in `src/data/fonts.json`. Every font is under the SIL Open Font License 1.1 and reserves no font name, so the cut files keep their names; the license files are in `public/fonts/`.
 - `WRITING.md` holds the word list's reasons and the rules a check can't see. `src/data/words.json` holds the words the build rejects.
 - `public/social-card.png` is the checked-in link-preview card of every page. Regenerate it only through an approved isolated browser runner after a brand change.
 - `public/favicon.svg`, `public/favicon.ico` and `public/apple-touch-icon.png` are the checked-in icons, the dark-theme mark on a purple tile. `npm run icons` makes them from `src/assets/biomcp-mark-dark.svg`; run it after a brand change.
@@ -66,19 +67,18 @@ A scheduled job can run `make site-live-check` to check recorded live examples w
 - a page's HTML is over 400 KB or has more than 8,000 elements. Safari on a phone kept crashing on a 1.5 MB page with 28,600 elements, and its size is the likely cause. The check prints the ten largest pages;
 - a file at `/schemas/NAME.json` differs from `crates/biomcp-types/schemas`;
 - two source files make the same page;
-- front matter is incomplete, or a rendered title or description is blank, missing or repeated;
-- a rejected word appears in prose (quoted words and blockquotes are exempt), or prose, a title or a description types the version;
+- front matter is incomplete, or a rendered browser title or description is missing, repeated, not the page's own, or too long (60 characters for a title, 155 for a description);
+- a rejected word appears in prose (quoted words and blockquotes are exempt), or a title, a description, prose, a code sample, an llms file or structured data names a BioMCP version. Only the upgrade and changes pages may, and a note such as "needs BioMCP 1.2 or later";
 - a Markdown twin is missing or shows `goal`, `reader` or `verified`, `llms.txt` misses a guide, answer or source or lists another page, a Markdown twin, `llms-full.txt` or `llms-reference.txt` holds a raw component tag, or `llms-full.txt`, the guides only, grows past 1,000,000 bytes;
 - prose beside an example or its `<Example status="…">` attribute claims a reply status that the displayed output does not show;
 - a page runs an example that reads a file from its folder, and neither the page nor a page it links shows that file;
 - an old address in `src/data/old-addresses.txt`, or the `.md` twin of an old page address, no longer resolves, or a redirect in `src/data/redirects.json` leads to another redirect or a missing target;
+- a page uses a character that a full font has and its served cut lacks, or the served fonts, their addresses and `fonts/` do not match;
 - `robots.txt`, `sitemap.xml`, `version.json`, the social card, or a page's `og:image` is missing.
-
-The check lists rendered titles over 60 characters and descriptions over 155. Length warnings do not fail the build yet.
 
 Keep every published page in `src/data/old-addresses.txt`. Append new addresses and leave removed pages on the list. When moving a page, point its old address and every earlier alias directly to the final target in `src/data/redirects.json`. The build writes `dist/redirects.json` with a 301 status and target per address, including each Markdown twin. Include the final slash on directory targets so the server reaches the page in one step. Use plain local paths without fragments, queries, percent escapes, backslashes or dot segments. Targets must exist in the build or be one of the server pages `/privacy`, `/terms` or `/support`. Both versions of an old address go to the same server page when it has no Markdown twin.
 
-After a build, run `node --test scripts/check.test.mjs` to exercise the failure cases on a temporary copy.
+`make site-build` then runs `scripts/check.test.mjs`, which exercises the failure cases on a temporary copy of the built site.
 
 ## Visual checks
 

@@ -1,7 +1,10 @@
 ---
 title: biomcp cell-line
-description: "The BioMCP 1.0.0 command biomcp cell-line: Read source cell line
-  assay counts."
+head:
+  - tag: title
+    content: biomcp cell-line command reference
+description: "biomcp cell-line: Read source cell line assay counts. See its
+  options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp cell-line.
 reader: A BioMCP user or agent checking one command
 sidebar:

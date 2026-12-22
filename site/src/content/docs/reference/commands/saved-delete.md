@@ -1,8 +1,10 @@
 ---
 title: biomcp saved delete
-description: "The BioMCP 1.0.0 command biomcp saved delete: Delete a saved
-  search or list and its notes, one note with --note, or everything with --all;
-  reply with what was deleted."
+head:
+  - tag: title
+    content: biomcp saved delete command reference
+description: "biomcp saved delete: Delete a saved search, a list, a note or
+  everything you saved. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp saved delete.
 reader: A BioMCP user or agent checking one command
 sidebar:

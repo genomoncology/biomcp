@@ -30,27 +30,37 @@
   page: /
   reference: /reference/entities/
 - id: mcp-server-for-pubmed
-  description: Connect BioMCP to an MCP client and search PubMed from that client.
   question: Is there an MCP server for PubMed?
+  title: "PubMed MCP server for Claude, ChatGPT and agents | BioMCP"
+  description: "Yes. BioMCP is a free MCP server that searches PubMed and reads abstracts, citations and open full text. Connect it and see a real search."
   source: public
   frequency: common agent search phrase; BioMCP's PubMed source
   rank: 9
   page: /getting-started/mcp-clients/
   reference: /reference/mcp-server/
+  more:
+    - /getting-started/use-the-mcp/
+    - /how-to/find-articles/
+    - /sources/pubmed/
   answers_page: true
   example: a-pubmed-mcp
   answer: |
-    Yes. BioMCP 1.0 is an MCP server whose `article` tool searches PubMed by default. Add it to your client with the output of `biomcp mcp-config`; your client then runs the tool through `call_tool`. This exchange starts the server over stdio and searches PubMed for KRAS G12C, as a client would.
+    Yes. BioMCP is a free MCP server that searches PubMed and reads abstracts, citations and open full text.
+
+    In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+    To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and uses its `article` tool, as a client would, to search PubMed for KRAS G12C.
   why: |
-    `biomcp serve` speaks MCP over stdio. A plain server lists two tools: `search_tools` finds a tool and loads its inputs, and `call_tool` runs it. Here it runs `article` with the action `search`, and returns the same JSON reply as `biomcp search article`. PubMed is the default source, so the call names none. The same tool also reaches Europe PMC, PMC full text, iCite citations and Semantic Scholar.
+    `biomcp serve` speaks MCP over stdio. A plain server lists two tools: `search_tools` finds a tool and loads its inputs, and `call_tool` runs it. Here it runs `article` with the action `search`, and returns the same JSON reply as `biomcp search article`. PubMed is the default source, so the call names none. The same tool also reaches Europe PMC, PMC full text and iCite citations, and Semantic Scholar in your own copy.
   limits: |
     BioMCP sends your words to PubMed as written and returns PubMed's order. It does not summarize papers. Without an NCBI key PubMed applies its public rate limit; `biomcp key set ncbi` raises it.
   explain:
     pmid: "The PubMed ID of each article the `article` tool returned."
     title: "The title, cut to 56 characters by the `cut` filter."
 - id: mcp-server-for-clinicaltrials-gov
-  description: Connect BioMCP to an MCP client and search ClinicalTrials.gov trials, eligibility criteria and site locations from that client.
   question: Is there an MCP server for ClinicalTrials.gov?
+  title: "ClinicalTrials.gov MCP server | BioMCP"
+  description: "Yes. BioMCP is a free MCP server that searches ClinicalTrials.gov by condition, gene, drug or status, and reads eligibility criteria and locations."
   source: public
   frequency: common agent search phrase; BioMCP's ClinicalTrials.gov source
   rank: 56
@@ -63,7 +73,11 @@
   answers_page: true
   example: a-clinicaltrials-mcp
   answer: |
-    Yes, BioMCP 1.0 runs as an MCP server whose `trial` tool searches ClinicalTrials.gov by default. Connect a local client using the entry from `biomcp mcp-config`, then let your client call `trial` through `call_tool`. This stdio session asks ClinicalTrials.gov for three recruiting melanoma trials that mention BRAF V600E.
+    Yes. BioMCP is a free MCP server that searches ClinicalTrials.gov by condition, gene, variant, drug, place or status, and reads each trial's eligibility criteria and locations.
+
+    In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+    To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and uses its `trial` tool, as a client would, to find three recruiting melanoma trials that mention BRAF V600E.
   why: |
     Starting `biomcp serve` exposes `search_tools` to inspect tool schemas and `call_tool` to execute them. Passing `trial` with `action: "search"` sends your condition, variant and status filters to ClinicalTrials.gov and returns the same JSON reply as `biomcp search trial`. Follow any returned NCT ID with `action: "get"` and a section such as `eligibility`, `locations` or `results`. With an NCI key, setting `source: "nci"` queries the NCI Clinical Trials Search API instead.
   limits: |
@@ -73,8 +87,9 @@
     status: "The study's overall recruitment status as ClinicalTrials.gov reports it."
     title: "The registered study title, shortened to 52 characters by `cut`."
 - id: mcp-server-for-openfda-faers
-  description: Connect BioMCP to an MCP client and search openFDA drug labels, approvals and FAERS adverse event reports from that client.
   question: Is there an MCP server for openFDA and FAERS?
+  title: "openFDA and FAERS MCP server for drug safety | BioMCP"
+  description: "Yes. BioMCP is a free MCP server for FDA drug labels, approvals, recalls and FAERS adverse event reports. See a real query and what it can't show."
   source: public
   frequency: common agent search phrase; BioMCP's openFDA and FAERS sources
   rank: 57
@@ -89,7 +104,11 @@
   answers_page: true
   example: a-openfda-faers-mcp
   answer: |
-    Yes, BioMCP 1.0 serves openFDA data over MCP: `adverse_event` searches FAERS drug safety reports by default, and `drug` reads FDA labels, Drugs@FDA approvals and recalls. Add the configuration from `biomcp mcp-config` to your MCP client so it can run those tools via `call_tool`. This stdio exchange asks openFDA FAERS for the total report count and two recent report headers for vemurafenib.
+    Yes. BioMCP is a free MCP server for openFDA data: its `adverse_event` tool searches FAERS drug safety reports, and its `drug` tool reads FDA labels, Drugs@FDA approvals and recalls.
+
+    In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+    To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and asks FAERS, as a client would, for the number of vemurafenib reports and two recent ones.
   why: |
     The `adverse_event` tool defaults to FAERS through openFDA and widens a drug name with its other names unless you set `exact_term: true`. You can filter by `serious`, MedDRA `reaction`, FDA receipt dates or `drug_role: "suspect"`, or aggregate top reaction terms and yearly counts. The same tool reads FDA MAUDE device reports with `source: "maude"`. Use the `drug` tool with `source: "openfda-label"` or `source: "drugsfda"` to read FDA label headings and approval histories from openFDA.
   limits: |
@@ -100,8 +119,9 @@
     serious: "The report-level seriousness meaning from openFDA (`serious` or `not_serious`)."
     first_received: "The date the FDA first received the report, in openFDA's `YYYYMMDD` format."
 - id: mcp-server-for-clinvar-gnomad
-  description: Connect BioMCP to an MCP client and look up ClinVar classifications and gnomAD population counts from that client.
   question: Is there an MCP server for ClinVar and gnomAD?
+  title: "ClinVar and gnomAD MCP server for variant lookup | BioMCP"
+  description: "Yes. BioMCP is a free MCP server that reads a variant's ClinVar classifications and gnomAD population counts in one request. See a real reply."
   source: public
   frequency: common agent search phrase; BioMCP's ClinVar and gnomAD sources
   rank: 58
@@ -117,7 +137,11 @@
   answers_page: true
   example: a-clinvar-gnomad-mcp
   answer: |
-    Yes, BioMCP 1.0 provides an MCP server whose `variant` tool reads both ClinVar classifications and gnomAD population counts in one request. Register the server in your client using `biomcp mcp-config`, then invoke `variant` through `call_tool`. This stdio exchange asks for ClinVar variation-level classifications and gnomAD v4 exome counts for BRAF V600E (`clinvar:13961`).
+    Yes. BioMCP is a free MCP server whose `variant` tool reads a variant's ClinVar classifications and gnomAD population counts in one request.
+
+    In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+    To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and asks, as a client would, for the ClinVar classifications and gnomAD v4 exome counts of BRAF V600E (`clinvar:13961`).
   why: |
     Requesting the `clinvar` and `population` sections on `variant` with `action: "get"` queries ClinVar and gnomAD together for one unambiguous allele. ClinVar keeps germline pathogenicity, somatic clinical impact and oncogenicity separate, while gnomAD returns raw exome and genome allele counts for GRCh38 short variants. For submitted ClinVar records, call `variant` with `action: "assertions"`; for gnomAD ancestry groups, call `action: "population"` with `detail: true`; for gene-level pLI and LOEUF scores, request the `constraint` section on `gene`.
   limits: |
@@ -129,8 +153,9 @@
     ac: "Number of times gnomAD observed the allele in exomes."
     an: "Total number of allele copies gnomAD examined at that site in exomes."
 - id: mcp-server-for-rare-disease
-  description: Connect BioMCP to an MCP client and look up HPO phenotypes, Orphanet disorders, Monarch associations and ClinGen gene validity from that client.
   question: Is there an MCP server for rare disease data?
+  title: "Rare disease MCP server: HPO, Orphanet, ClinGen | BioMCP"
+  description: "Yes. BioMCP is a free MCP server that finds diseases by HPO phenotype and reads Orphanet, Monarch, ClinGen and GenCC records. See a real query."
   source: public
   frequency: common agent search phrase; BioMCP's HPO, Orphadata, Monarch and ClinGen sources
   rank: 59
@@ -146,7 +171,11 @@
   answers_page: true
   example: a-rare-disease-mcp
   answer: |
-    Yes, BioMCP 1.0 acts as an MCP server across Human Phenotype Ontology (HPO), Orphadata, Monarch Initiative, ClinGen and GenCC rare disease records. Connect your MCP client using the entry from `biomcp mcp-config`, then call the `disease`, `phenotype` and `gene` tools through `call_tool`. This stdio session queries HPO for rare diseases annotated with ectopia lentis (`HP:0001083`).
+    Yes. BioMCP is a free MCP server that finds rare diseases by Human Phenotype Ontology (HPO) phenotype and reads Orphadata, Monarch Initiative, ClinGen and GenCC records.
+
+    In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+    To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and asks HPO, as a client would, which diseases are annotated with ectopia lentis (`HP:0001083`), a displaced lens of the eye.
   why: |
     Passing `source: "hpo"` and one or more `phenotype` IDs to `disease` with `action: "search"` returns diseases whose HPO annotations include each finding or a more specific term under it. From there, `phenotype` with `action: "search"` ranks genes or diseases in Monarch for a comma-separated set of HP IDs, `disease` with `action: "get"` reads Orphanet prevalence from a local Orphadata [bundle](/local-data/), and `gene` with section `clingen` or `gencc` reads curated gene-disease validity.
   limits: |

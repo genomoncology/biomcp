@@ -1,6 +1,7 @@
 # 1645 — The site sends only the font characters it uses
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: ee54662f474e54912e1596a54d98f211c739608c
 
 ## Outcome
 
@@ -27,3 +28,11 @@ Full file to cut WOFF2, in bytes: logo 36,108 to 1,588; headings regular 32,820 
 - Bytes for a first homepage visit, before and after, on the same simulated phone connection.
 - Pictures of the homepage, a guide, a command page and a page with Greek letters, at 390 and 1440 px, light and dark, before and after: no visible change.
 - `make docs-check` and `make site-build` pass.
+
+## Report
+
+- **Characters.** The 592 built pages use 21 characters outside plain ASCII, and no page has a Greek letter yet. The served fonts keep Latin, Greek, dashes and quotes, superscripts and subscripts, arrows and common mathematical signs. Only the code font has Greek, before and after; the text and heading fonts never did. Box-drawing signs are left out, and the build names the page and the character if one is used.
+- **Licenses.** All four families are under the SIL Open Font License 1.1, and none reserves a font name, so the cut files keep their names. The repository had no license files for them; they are now in `site/public/fonts/`, and each cut file keeps its copyright and license records.
+- **Late main text.** On a connection that is really slowed, the homepage's main paragraph shows about 1.7 s in, before any text font arrives, both before and after this change. So a late font swap does not delay it. Lighthouse's estimate differs because its fast test server delivers the fonts before the browser's second paint, where the paragraph often lands, and the estimate then charges the paragraph for them. With no web fonts at all the estimate was 0.8 to 1.1 s. Loading every font early made the first paint about 0.3 s later on the slowed connection, so only the logo font (under 2 KB) loads early.
+- **Movement when fonts arrive.** The reader's own Arial, Roboto, Menlo or Consolas now stands in, scaled to the site font. With Roboto the homepage keeps every line. With Arial one table row on a phone still gains a line, and some long headings still wrap differently.
+- **Review.** The build check listed pages from their source files and so skipped the 404 page. It now reads every built page.

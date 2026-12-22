@@ -1,7 +1,10 @@
 ---
 title: The 2025 KIDS BioHackathon talk
-description: A project using BioMCP won St. Jude's 2025 KIDS BioHackathon, and the talk that followed is on YouTube. One prediction in it describes BioMCP 1.0.
-goal: Point readers to the St. Jude talk, its chapters, and what in it still holds for BioMCP 1.0.
+head:
+  - tag: title
+    content: "BioMCP at the St. Jude KIDS BioHackathon"
+description: "A project using BioMCP won the St. Jude KIDS BioHackathon. Read about the project and watch the talk that followed."
+goal: Point readers to the St. Jude talk, its chapters, and what in it still holds for BioMCP.
 reader: A researcher curious about biomedical agents and where BioMCP came from
 kind: blog
 verified: 2026-10-27
@@ -32,11 +35,11 @@ At [54:46](https://www.youtube.com/watch?v=lXoe-4TENDE&t=3286s) I said:
 
 > That CLI might actually be the new MCP.
 
-I had built the command line mostly to test the server without driving MCP tools, then noticed agents used it more comfortably than the protocol. BioMCP 1.0 is built on that idea. The MCP server can offer a single `biomcp` tool that takes the same commands as the shell, with `biomcp serve --tool-mode single`. An agent learns one grammar. [How BioMCP works](/concepts/progressive-disclosure/) explains it.
+I had built the command line mostly to test the server without driving MCP tools, then noticed agents used it more comfortably than the protocol. BioMCP is now built on that idea. The MCP server can offer a single `biomcp` tool that takes the same commands as the shell, with `biomcp serve --tool-mode single`. An agent learns one grammar. [How BioMCP works](/concepts/progressive-disclosure/) explains it.
 
 ## What is dated
 
-The model names, prices and benchmark charts in the talk are a time capsule. The talk describes a Python library with many tools; BioMCP 1.0 is one executable with one grammar. Skills had shipped eight days before the talk, and BioMCP now embeds one. The parts about interfaces, evidence boundaries and validation still hold.
+The model names, prices and benchmark charts in the talk are a time capsule. The talk describes a Python library with many tools; BioMCP is now one executable with one grammar. Skills had shipped eight days before the talk, and BioMCP now embeds one. The parts about interfaces, evidence boundaries and validation still hold.
 
 ## Chapters
 

@@ -1,9 +1,10 @@
 ---
 title: Is a drug authorised by the European Medicines Agency?
-description: Download EMA's medicines list once with `biomcp sync ema`, search
-  the medicine with `--source ema`, then read its `regulatory` section. This
-  BioMCP 1.0 run finds Zelboraf as EMEA/H/C/002409 and reports EMA's status and
-  marketing authorisation date.
+head:
+  - tag: title
+    content: Check if a drug is authorised by the EMA | BioMCP
+description: Look up a medicine's European authorisation status and date from
+  the EMA medicines list. The example checks Zelboraf (vemurafenib).
 goal: "Answer: Is a drug authorised by the European Medicines Agency?"
 reader: Someone who searched for this question
 kind: answer
@@ -15,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Download EMA's medicines list once with `biomcp sync ema`, search the medicine with `--source ema`, then read its `regulatory` section. This BioMCP 1.0 run finds Zelboraf as EMEA/H/C/002409 and reports EMA's status and marketing authorisation date.
+Check the medicines list that the European Medicines Agency (EMA) publishes. With BioMCP, download the list once with `biomcp sync ema`, find the medicine, then read its `regulatory` section. Zelboraf (vemurafenib), for example, is listed as authorised since 2012-02-17.
 
 ## Commands
 
@@ -52,4 +53,4 @@ The answer is as fresh as your last sync. Run `biomcp sync ema` again for curren
 - [Look up drugs, labels, safety reports and pharmacogenomics](/drugs-and-safety/)
 - [European Medicines Agency (ema)](/sources/ema/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

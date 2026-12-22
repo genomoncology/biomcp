@@ -1,7 +1,11 @@
 ---
 title: biomcp protein features
-description: "The BioMCP 1.0.0 command biomcp protein features: Lists UniProt
-  features of one protein, five at a time, filtered by type or residue."
+head:
+  - tag: title
+    content: biomcp protein features command reference
+description: "biomcp protein features: Lists UniProt features of one protein,
+  five at a time, filtered by type or residue. See its options, limits and
+  reply."
 goal: Look up the arguments, sections and examples of biomcp protein features.
 reader: A BioMCP user or agent checking one command
 sidebar:

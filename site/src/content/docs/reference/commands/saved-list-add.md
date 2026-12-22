@@ -1,7 +1,10 @@
 ---
 title: biomcp saved list add
-description: "The BioMCP 1.0.0 command biomcp saved list add: Add record IDs
-  that get ENTITY accepts to a list, making the list when it is new."
+head:
+  - tag: title
+    content: biomcp saved list add command reference
+description: "biomcp saved list add: Add record IDs that get ENTITY accepts to a
+  list, making the list when it is new. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp saved list add.
 reader: A BioMCP user or agent checking one command
 sidebar:

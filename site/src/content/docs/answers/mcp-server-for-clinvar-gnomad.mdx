@@ -1,7 +1,10 @@
 ---
 title: Is there an MCP server for ClinVar and gnomAD?
-description: Connect BioMCP to an MCP client and look up ClinVar classifications
-  and gnomAD population counts from that client.
+head:
+  - tag: title
+    content: ClinVar and gnomAD MCP server for variant lookup | BioMCP
+description: Yes. BioMCP is a free MCP server that reads a variant's ClinVar
+  classifications and gnomAD population counts in one request. See a real reply.
 goal: "Answer: Is there an MCP server for ClinVar and gnomAD?"
 reader: Someone who searched for this question
 kind: answer
@@ -14,7 +17,11 @@ pagefind: true
 import Example from '../../../components/Example.astro';
 import ExampleFile from '../../../components/ExampleFile.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Yes, BioMCP 1.0 provides an MCP server whose `variant` tool reads both ClinVar classifications and gnomAD population counts in one request. Register the server in your client using `biomcp mcp-config`, then invoke `variant` through `call_tool`. This stdio exchange asks for ClinVar variation-level classifications and gnomAD v4 exome counts for BRAF V600E (`clinvar:13961`).
+Yes. BioMCP is a free MCP server whose `variant` tool reads a variant's ClinVar classifications and gnomAD population counts in one request.
+
+In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and asks, as a client would, for the ClinVar classifications and gnomAD v4 exome counts of BRAF V600E (`clinvar:13961`).
 
 ## Command
 
@@ -46,11 +53,11 @@ ClinVar classifications belong to ClinVar and its submitters on the date evaluat
 
 - [Look up a variant](/how-to/annotate-variants/)
 - [MCP server tools](/reference/mcp-server/)
-- [How to use the MCP](/getting-started/use-the-mcp/)
+- [Connect your AI app](/getting-started/use-the-mcp/)
 - [Connect an agent](/getting-started/mcp-clients/)
 - [Get the ClinVar classification of a variant](/how-to/clinvar-classification/)
 - [Get gnomAD allele counts for a variant](/how-to/gnomad-frequency/)
 - [ClinVar (clinvar)](/sources/clinvar/)
 - [gnomAD (gnomad)](/sources/gnomad/)
 
-Verified on 2026-12-18 with BioMCP 1.0.0.
+Verified on 2026-12-18.

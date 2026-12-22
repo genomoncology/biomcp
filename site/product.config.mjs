@@ -25,6 +25,8 @@ export default {
   exampleRetryDelayMs: 20000,
   // Pages written by the reference and answer generators, under src/content/docs.
   generatedPages: '^(reference|answers)(/|$)|^sources/(?!index\\.)',
+  // The only pages whose text may name a BioMCP version: how to upgrade, and what changed.
+  versionPages: ['/upgrade-from-0-9/', '/reference/upgrade-map/', '/changes/'],
   // Old addresses the build does not make; the publishing step must serve each. npm run check:publish fails while one is missing from dist/.
   hostFiles: {
     '/install.sh': "The site build copies release/install.sh to the site root.",
@@ -40,9 +42,9 @@ export default {
     muted: '#A89BBE',
     accent: '#CDB4FF',
     fonts: [
-      { family: 'BMCP Fraunces', file: 'public/fonts/Fraunces-Bold.ttf', weight: 700 },
-      { family: 'BMCP Noto', file: 'public/fonts/NotoSans-Regular.ttf', weight: 400 },
-      { family: 'BMCP Mono', file: 'public/fonts/IoskeleyMono-Regular.woff2', weight: 400 },
+      { family: 'BMCP Fraunces', file: 'fonts/Fraunces-Bold.ttf', weight: 700 },
+      { family: 'BMCP Noto', file: 'fonts/NotoSans-Regular.ttf', weight: 400 },
+      { family: 'BMCP Mono', file: 'fonts/IoskeleyMono-Regular.woff2', weight: 400 },
     ],
     nameFont: "'BMCP Fraunces'",
     bodyFont: "'BMCP Noto'",

@@ -1,7 +1,10 @@
 ---
 title: biomcp search phenotype
-description: "The BioMCP 1.0.0 command biomcp search phenotype: Searches Monarch
-  for Human Phenotype Ontology (HP) terms by text."
+head:
+  - tag: title
+    content: biomcp search phenotype command reference
+description: "biomcp search phenotype: Searches Monarch for Human Phenotype
+  Ontology (HP) terms by text. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search phenotype.
 reader: A BioMCP user or agent checking one command
 sidebar:

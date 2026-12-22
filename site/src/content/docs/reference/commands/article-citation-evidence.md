@@ -1,8 +1,10 @@
 ---
 title: biomcp article citation-evidence
-description: "The BioMCP 1.0.0 command biomcp article citation-evidence: Shows
-  where and how one article cites another, with the citing passage when the full
-  text is open."
+head:
+  - tag: title
+    content: biomcp article citation-evidence command reference
+description: "biomcp article citation-evidence: Shows where and how one article
+  cites another, with the citing passage when the full text is open."
 goal: Look up the arguments, sections and examples of biomcp article
   citation-evidence.
 reader: A BioMCP user or agent checking one command

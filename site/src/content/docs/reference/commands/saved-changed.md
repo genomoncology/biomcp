@@ -1,8 +1,10 @@
 ---
 title: biomcp saved changed
-description: "The BioMCP 1.0.0 command biomcp saved changed: Re-read each saved
-  search from its source, at most once an hour, and report the IDs it gained,
-  lost or changed since its last check."
+head:
+  - tag: title
+    content: biomcp saved changed command reference
+description: "biomcp saved changed: Re-read saved searches and report the record
+  IDs each one gained or lost. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp saved changed.
 reader: A BioMCP user or agent checking one command
 sidebar:

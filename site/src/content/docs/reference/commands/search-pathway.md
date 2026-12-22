@@ -1,7 +1,10 @@
 ---
 title: biomcp search pathway
-description: "The BioMCP 1.0.0 command biomcp search pathway: Finds human
-  pathways in Reactome, the default, or WikiPathways."
+head:
+  - tag: title
+    content: biomcp search pathway command reference
+description: "biomcp search pathway: Finds human pathways in Reactome, the
+  default, or WikiPathways. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search pathway.
 reader: A BioMCP user or agent checking one command
 sidebar:

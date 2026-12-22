@@ -1,7 +1,10 @@
 ---
 title: biomcp key set
-description: "The BioMCP 1.0.0 command biomcp key set: Stores a key for one
-  source, read from a hidden prompt or standard input."
+head:
+  - tag: title
+    content: biomcp key set command reference
+description: "biomcp key set: Stores a key for one source, read from a hidden
+  prompt or standard input. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp key set.
 reader: A BioMCP user or agent checking one command
 sidebar:

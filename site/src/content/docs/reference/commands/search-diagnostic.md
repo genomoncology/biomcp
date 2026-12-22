@@ -1,8 +1,10 @@
 ---
 title: biomcp search diagnostic
-description: "The BioMCP 1.0.0 command biomcp search diagnostic: Finds records
-  in one source, such as tests, device decisions, recalls or companion
-  diagnostics."
+head:
+  - tag: title
+    content: biomcp search diagnostic command reference
+description: "biomcp search diagnostic: Finds records in one source, such as
+  tests, device decisions, recalls or companion diagnostics."
 goal: Look up the arguments, sections and examples of biomcp search diagnostic.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -20,6 +20,7 @@ import site from '../src/data/site.json' with { type: 'json' };
 import { configRows } from './config-reference.mjs';
 import { replySchemas as readReplySchemas, schemaFiles } from '../src/lib/schemas.mjs';
 import { VERIFIED, same, stamp } from '../src/lib/verified.mjs';
+import { DESCRIPTION_MAX, browserTitle } from '../src/lib/browser-title.mjs';
 
 const check = process.argv.includes('--check');
 const OUT = path.resolve('src/content/docs/reference');
@@ -115,7 +116,6 @@ const discoverTools = (args = []) => {
 const tools = discoverTools();
 const singleTools = discoverTools(['--tool-mode', 'single']);
 const typedTools = discoverTools(['--catalog', 'full']);
-const services = new Map(json(['source', 'list']).result.entries.map((entry) => [entry.source, entry.name]));
 const notes = YAML.parse(fs.readFileSync(path.resolve('src/data/sources.yaml'), 'utf8')) ?? {};
 // Cautions that belong to one source, moved off the old catch-all cautions page: "# source" blocks
 // whose "## " headings become subsections of that source page's Cautions section.
@@ -156,7 +156,8 @@ const name = (c) => words(c).join(' ');
 const slug = (c) => words(c).join('-').replaceAll('.', '');
 const route = (c) => `/reference/commands/${slug(c)}/`;
 const quote = (a) => (/^[A-Za-z0-9_.:\/@=,+-]+$/.test(a) ? a : `'${a.replace(/'/g, "'\\''")}'`);
-const fm = (o) => `---\n${YAML.stringify({ ...o, kind: 'reference', verified: VERIFIED }).trim()}\n---\n\n`;
+// tab is the browser and search title, which may differ from the visible heading, title.
+const fm = ({ title, tab, ...o }) => `---\n${YAML.stringify({ title, head: browserTitle(tab), ...o, kind: 'reference', verified: VERIFIED }).trim()}\n---\n\n`;
 // Glossary terms (src/data/glossary.json) a newcomer would not know: on each page, the first use
 // in prose links to the page that defines the term, unless a link to that page comes first.
 const glossary = JSON.parse(fs.readFileSync(path.resolve('src/data/glossary.json'), 'utf8')).terms;
@@ -197,10 +198,17 @@ const firstSentence = (s) => (s.split(/(?<=\.)\s/)[0] ?? s).trim();
 const ENTITY_OF = (c) => (['search', 'get'].includes(c.command[0]) ? c.command[1] ?? 'housekeeping' : c.command[0]);
 const entities = [...new Set(help.filter((c) => c.command.length > 1 && ['search', 'get'].includes(c.command[0])).map((c) => c.command[1]))];
 // Plain one-sentence descriptions of each command, in src/data/command-notes.yaml.
-const commandNotes = YAML.parse(fs.readFileSync(path.resolve('src/data/command-notes.yaml'), 'utf8'))?.plain ?? {};
+const { plain: commandNotes = {}, short: shortNotes = {} } = YAML.parse(fs.readFileSync(path.resolve('src/data/command-notes.yaml'), 'utf8')) ?? {};
+for (const n of Object.keys(shortNotes)) if (!help.some((c) => name(c) === n)) throw new Error(`reference: command-notes.yaml short names unknown command ${n}`);
 const plainOf = (c) => {
   const t = commandNotes[name(c)];
   return t ?? firstSentence(c.description?.trim() || c.summary?.trim() || '');
+};
+// A command page's search description: what the command does, and what else the page holds when that fits.
+const searchDescription = (n, plain) => {
+  const does = `biomcp ${n}: ${shortNotes[n] ?? plain}`;
+  const all = `${does} See its options, limits and reply.`;
+  return all.length > DESCRIPTION_MAX ? does : all;
 };
 const sourcesFor = (c) => c.arguments.find((a) => a.name === '--source')?.choices ?? [];
 const canonical = new Set(registry.map((r) => r.source));
@@ -299,7 +307,7 @@ for (const c of help) {
   const plain = plainOf(c);
   const replies = schemaOf.get(n) ?? [];
   const lines = [
-    fm({ title: `biomcp ${n}`, description: `The ${site.product} ${site.version} command biomcp ${n}${plain ? `: ${plain}` : ''}`.slice(0, 300), goal: `Look up the arguments, sections and examples of biomcp ${n}.`, reader: 'A BioMCP user or agent checking one command', sidebar: { label: n } }),
+    fm({ title: `biomcp ${n}`, tab: `biomcp ${n} command reference`, description: searchDescription(n, plain), goal: `Look up the arguments, sections and examples of biomcp ${n}.`, reader: 'A BioMCP user or agent checking one command', sidebar: { label: n } }),
     ...esc(c.description || plain).split('\n'),
     '',
     '## Usage',
@@ -360,7 +368,7 @@ for (const c of help) {
     groups.get(g).push(c);
   }
   const lines = [
-    fm({ title: 'Commands', description: `Every ${site.product} ${site.version} command, grouped by entity, with what it does.`, goal: 'Find the reference page for one BioMCP command.', reader: 'A BioMCP user or agent looking up a command' }),
+    fm({ title: 'Commands', tab: 'BioMCP command list: every command by topic', description: 'Every BioMCP command grouped by topic, from searching genes, variants, trials and papers to managing keys and local data.', goal: 'Find the reference page for one BioMCP command.', reader: 'A BioMCP user or agent looking up a command' }),
     `BioMCP has ${help.length} commands. They are grouped below by [entity](/reference/entities/), the kind of record they read, such as gene or trial. Each links to its page with arguments, sections and examples.`,
     '',
   ];
@@ -375,7 +383,7 @@ for (const c of help) {
 
 // ---------- reply formats: one short page, and the schema files it links ----------
 write('schemas/index.mdx', [
-  fm({ title: 'Reply formats', description: `What a ${site.product} reply looks like, how to read its status and problems, and the JSON Schema file of every format.`, goal: 'Read a first BioMCP reply, and find the schema file of its format.', reader: 'Someone reading a BioMCP reply for the first time' }),
+  fm({ title: 'Reply formats', tab: 'BioMCP reply formats: an example and JSON Schema files', description: 'See a BioMCP reply field by field, learn what its status and problems tell you, and open the JSON Schema file for each reply format.', goal: 'Read a first BioMCP reply, and find the schema file of its format.', reader: 'Someone reading a BioMCP reply for the first time' }),
   "import Example from '../../../../components/Example.astro';",
   '',
   `${site.product} answers a command with one JSON object, called a reply. This shortened reply says how often gnomAD saw the variant BRAF V600E:`,
@@ -423,7 +431,7 @@ write('schemas/index.mdx', [
 // ---------- entities ----------
 {
   const lines = [
-    fm({ title: 'Entities and sections', description: `The ${entities.length} ${site.product} ${site.version} entities, their search and get commands, relation commands and section words.`, goal: 'Find which commands and sections each BioMCP entity has.', reader: 'A BioMCP user or agent choosing a command' }),
+    fm({ title: 'Entities and sections', tab: 'BioMCP record types and their sections', description: 'Every kind of record BioMCP can search or read, such as gene, variant, drug and trial, with the sections you can ask for.', goal: 'Find which commands and sections each BioMCP entity has.', reader: 'A BioMCP user or agent choosing a command' }),
     `BioMCP groups commands by [entity](/concepts/progressive-disclosure/#entities), the kind of record they read. Each row lists the entity's commands and the [section words](/concepts/progressive-disclosure/#sections-disclose-more) its ${code('get')} command accepts.`,
     '',
     '| Entity | Commands | Sections of get |',
@@ -510,8 +518,12 @@ function checkSourceChoice(command, source) {
     throw new Error(`reference: biomcp ${label} does not accept --source ${source} in its live help`);
   }
 }
+// The hosted service uses only sources whose terms allow commercial use (/sources/).
+const HOSTED_LEAVES_OUT = new Set(['noncommercial', 'licensed']);
+const OWN_COPY = 'The hosted service at biomcp.org [leaves this source out](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out), so [install BioMCP](/getting-started/installation/) to use it from your own copy.';
 for (const r of registry) {
-  const n = notes[r.source] ?? { name: services.get(r.source) ?? r.source, guide: '/sources/', limits: 'Check the publisher terms above and the source notices in each reply. Availability and returned content can change.' };
+  const n = notes[r.source] ?? {};
+  const ownCopyOnly = HOSTED_LEAVES_OUT.has(r.usage);
   const label = n.name ?? r.source;
   const available = commandsFor(r.source);
   const selectable = available.filter((command) => sourcesFor(command).includes(r.source));
@@ -523,14 +535,16 @@ for (const r of registry) {
   const hasExample = fs.existsSync(path.resolve('examples', exampleId, 'run.sh'));
   const entry = health.sources.find((source) => source.source === r.source);
   const metadata = Object.fromEntries(['source', 'use', 'state', 'reason'].map((key) => [key, entry[key] ?? null]));
-  if (!n.limits || !n.guide) { console.error(`reference: src/data/sources.yaml ${r.source} needs limits and guide`); process.exit(1); }
+  for (const field of ['title', 'description', 'limits', 'guide']) if (!n[field]) { console.error(`reference: src/data/sources.yaml ${r.source} needs ${field}`); process.exit(1); }
+  if (ownCopyOnly !== n.description.includes('Only in your own copy of BioMCP.')) { console.error(`reference: src/data/sources.yaml ${r.source} is ${r.usage}, so its description must ${ownCopyOnly ? '' : 'not '}say "Only in your own copy of BioMCP."`); process.exit(1); }
   sourceRows.push({ source: r.source, name: label, use: r.usage, key: key ? `${use}: ${key.name}` : '', keyUse: use, keyName: key?.name ?? null, terms: r.terms, terms_url: r.terms_url, route: srcRoute(r.source) });
   const lines = [
-    fm({ title: n.name ? `${n.name} (${r.source})` : r.source, description: `How ${site.product} ${site.version} uses ${label}: what it reads, an example, the key, the use group, terms and limits.`, goal: `Find what BioMCP reads from ${label}, which commands reach it, its key, its terms and its limits.`, reader: 'A BioMCP user checking one data source', sidebar: { label: r.source } }),
+    fm({ title: n.name ? `${n.name} (${r.source})` : r.source, tab: n.title, description: n.description, goal: `Find what BioMCP reads from ${label}, which commands reach it, its key, its terms and its limits.`, reader: 'A BioMCP user checking one data source', sidebar: { label: r.source } }),
     "import Example from '../../../components/Example.astro';",
     '',
     `${n.what ? mdx(n.what) : mdx(label) + ' is a BioMCP source.'}${r.source !== 'purple-book' && (n.bundle || /bundle/i.test(n.what ?? '')) ? ` A [bundle](/local-data/) is a local copy of the source that ${code('biomcp sync' + (n.bundle ? ' ' + n.bundle : ''))} downloads.` : ''} Replies and ${code('--disable-sources')} use the name ${code(r.source)}.`,
     '',
+    ...(ownCopyOnly ? [OWN_COPY, ''] : []),
     '| Field | Value |',
     '| --- | --- |',
     `| Source name | ${code(r.source)} |`,
@@ -590,7 +604,7 @@ files.set(path.resolve('src/data/sources.json'), JSON.stringify(sourceRows, null
 {
   const groups = [...new Set(registry.map((r) => r.usage))];
   const lines = [
-    fm({ title: 'Data sources', description: `Every data source in ${site.product} ${site.version}, with its use group, publisher terms and key.`, goal: 'Find a BioMCP source, its terms, its key and the commands that read it.', reader: 'A BioMCP user choosing or checking sources' }),
+    fm({ title: 'Data sources', tab: 'Biomedical source licenses, terms and keys | BioMCP', description: 'Compare the reuse terms, publisher and key for each public source BioMCP reads, and see which ones limit commercial use.', goal: 'Find a BioMCP source, its terms, its key and the commands that read it.', reader: 'A BioMCP user choosing or checking sources' }),
     `BioMCP reads ${registry.length} sources. Each belongs to one use group, a label for its terms: ${groups.map((g) => `${registry.filter((r) => r.usage === g).length} ${code(g)}`).join(', ')}. The table lists every source with its use group, key and publisher terms, as ${code('biomcp --offline health')} reports them without sending a request. The [data sources guide](/sources/) explains use groups and how to turn sources off, and each source links to its own page.`,
     '',
     '| Source | Use group | Key | Terms |',
@@ -614,7 +628,7 @@ files.set(path.resolve('src/data/sources.json'), JSON.stringify(sourceRows, null
     return `| ${cell(title)} | ${code('biomcp skill ' + id)} | ${code(command.replace(/\\?\n\s*/g, ' ')).replaceAll('|', '\\|')} |`;
   });
   write('use-cases.md', [
-    fm({ title: 'Embedded worked examples', description: 'Every BioMCP worked example and its starting command.', goal: 'Find an embedded example for a question.', reader: 'An agent builder or researcher' }),
+    fm({ title: 'Embedded worked examples', tab: 'Biomedical research workflows for AI agents | BioMCP', description: 'Worked examples for treatment evidence, trial recruitment, variant pathogenicity, pharmacogenomics and more, each with its first command.', goal: 'Find an embedded example for a question.', reader: 'An agent builder or researcher' }),
     'Run the command in the Read column to see each workflow and how to read its reply. Each one is a starting point for a kind of question, not a complete answer. The [agent skill](/getting-started/mcp-clients/agent-skill/) carries the same examples.',
     '',
     '| Workflow | Read | First command |', '| --- | --- | --- |',
@@ -632,7 +646,7 @@ const settingExample = (key, value) => {
 };
 const settingShape = (key) => JSON.stringify({ [key]: settingDefaults[key].example }, null, 2);
 write('settings.md', [
-  fm({ title: 'Configuration settings', description: 'Every setting accepted in BioMCP config.json, with its default and an example.', goal: 'Look up a configuration setting.', reader: 'A BioMCP operator or user' }),
+  fm({ title: 'Configuration settings', tab: 'BioMCP settings and default values', description: 'Every setting BioMCP accepts in its configuration file, with the default value and an example.', goal: 'Look up a configuration setting.', reader: 'A BioMCP operator or user' }),
   'All top-level settings are optional. [Write config.json](/getting-started/api-keys/config-file/) shows how to select and check a file.',
   '',
   '| Setting | Value type | Default | Example JSON | Purpose |',
@@ -656,7 +670,7 @@ write('settings.md', [
 const FIELDS_NOTE = `${code('--fields NAMES')} keeps only the named row fields, or dotted paths inside them, of a search or of a named section. Each such command's help lists the field names it accepts; other commands refuse it. [Ask for less](/concepts/progressive-disclosure/#ask-for-less-or-for-several-sections) shows it.`;
 // ---------- global options ----------
 write('global-options.md', [
-  fm({ title: 'Global options', description: `Options that every ${site.product} ${site.version} command accepts: output format, disabled sources, source pacing, configuration file, offline and fresh.`, goal: 'Look up the options shared by every BioMCP command.', reader: 'A BioMCP user or agent' }),
+  fm({ title: 'Global options', tab: 'BioMCP options that work with every command', description: 'Set the output format, work offline, skip saved replies, turn off sources or choose a configuration file with any BioMCP command.', goal: 'Look up the options shared by every BioMCP command.', reader: 'A BioMCP user or agent' }),
   `Put global options before or after the command.`,
   '',
   '| Option | Value | Choices | Default | Description | Guide |',
@@ -677,7 +691,7 @@ const MEANING = {
   Local: 'A local step failed: the configuration file, the cache, a saved file or writing the output. The error code is `local.failure`.',
 };
 write('error-codes.md', [
-  fm({ title: 'Error and exit codes', description: `What each ${site.product} ${site.version} process exit code means, from 0 for a result to 5 for a local failure.`, goal: 'Find what a BioMCP exit code means and what to do next.', reader: 'A developer or agent scripting BioMCP' }),
+  fm({ title: 'Error and exit codes', tab: 'BioMCP exit codes and error codes', description: 'What each BioMCP exit code means and what a script or agent should do next.', goal: 'Find what a BioMCP exit code means and what to do next.', reader: 'A developer or agent scripting BioMCP' }),
   `BioMCP sets each command's exit code from the reply's ${code('status')}. A script can branch on the exit code without reading the output.`,
   '',
   '| Exit code | Status | Meaning |',
@@ -691,7 +705,7 @@ write('error-codes.md', [
 // ---------- MCP tools ----------
 {
   const lines = [
-    fm({ title: 'MCP server tools', description: `The MCP tools that ${site.product} ${site.version} serves: the default search_tools and call_tool, the full list of typed tools, and the single biomcp tool with search and fetch.`, goal: 'Look up the MCP tools, their arguments and descriptions.', reader: 'A developer connecting an MCP client to BioMCP' }),
+    fm({ title: 'MCP server tools', tab: 'BioMCP MCP tools: names, inputs and safety', description: 'Every tool the BioMCP MCP server offers, with inputs, search and fetch support for ChatGPT, and what a tool can change on your computer.', goal: 'Look up the MCP tools, their arguments and descriptions.', reader: 'A developer connecting an MCP client to BioMCP' }),
     '[Connect an agent](/getting-started/mcp-clients/) to set up a client, or [run an HTTP server](/getting-started/remote-http/) to configure a network listener.',
     '',
     '## Default tools',
@@ -783,8 +797,8 @@ const envelopeFacts = {};
   const meaningTable = (field) => [field === 'status' ? '| Status | Meaning | Exit code |' : `| ${field === 'kind' ? 'Kind' : 'State'} | Meaning |`, field === 'status' ? '| --- | --- | --- |' : '| --- | --- |',
     ...envelopeFacts[field].map((r) => `| ${code(r.value)} | ${cell(r.meaning)} |${field === 'status' ? ` ${r.exit} |` : ''}`)].join('\n');
   write('envelope.md', [
-    fm({ title: 'Reply envelope', description: `The values a ${site.product} ${site.version} reply uses for status, source state, failure reason, use group, next-command kind and error code.`, goal: 'Look up the exact values of the fields every BioMCP reply carries.', reader: 'A developer or agent parsing BioMCP JSON' }),
-    `Every ${site.product} ${site.version} reply is one JSON object. Data replies carry ${code('schema')}, ${code('status')}, ${code('query')}, ${code('result')}, and ${code('sources')}. Pages can add ${code('page')}. Replies include ${code('next')} when a follow-up command is available. Errors carry ${code('schema')} ${code(replySchemas.find(({ id }) => id.startsWith('biomcp.error/')).id)}, ${code('status')} and ${code('error')}. The values below come from the reply schemas; ${code('biomcp schema ID')} prints a full schema. [Results](/results/) explains how to read them.`,
+    fm({ title: 'Reply envelope', tab: 'BioMCP reply fields: status, sources and errors', description: 'The exact values a BioMCP reply can use for its status, source state, failure reason, reuse terms and error code.', goal: 'Look up the exact values of the fields every BioMCP reply carries.', reader: 'A developer or agent parsing BioMCP JSON' }),
+    `Every ${site.product} reply is one JSON object. Data replies carry ${code('schema')}, ${code('status')}, ${code('query')}, ${code('result')}, and ${code('sources')}. Pages can add ${code('page')}. Replies include ${code('next')} when a follow-up command is available. Errors carry ${code('schema')} ${code(replySchemas.find(({ id }) => id.startsWith('biomcp.error/')).id)}, ${code('status')} and ${code('error')}. The values below come from the reply schemas; ${code('biomcp schema ID')} prints a full schema. [Results](/results/) explains how to read them.`,
     '',
     '## status',
     '',
@@ -851,7 +865,7 @@ const envelopeFacts = {};
   const counts = {};
   for (const r of rows) counts[r[1]] = (counts[r[1]] ?? 0) + 1;
   write('upgrade-map.md', [
-    fm({ title: 'Command map from 0.9 to 1.0', description: `Every BioMCP 0.9 command and what ${site.product} ${site.version} does with it: ported or renamed, dropped, or deferred, with the options it drops.`, goal: 'Find what happened to one 0.9 command or option in BioMCP 1.0.', reader: 'A BioMCP 0.9 user moving scripts or agents to 1.0' }),
+    fm({ title: 'Command map from 0.9 to 1.0', tab: 'Map old BioMCP commands to current ones', description: 'Find an old BioMCP command and see whether it was kept, renamed or dropped, and what to run instead.', goal: 'Find what happened to one 0.9 command or option in BioMCP 1.0.', reader: 'A BioMCP 0.9 user moving scripts or agents to 1.0' }),
     `This map lists ${rows.length} ${site.product} 0.9 commands and their outcome in ${site.version}: ${Object.entries(counts).map(([k, v]) => `${v} ${k.toLowerCase().replace(' by ruling', '')}`).join(', ')}. [Upgrading from 0.9](/upgrade-from-0-9/) explains the main changes.`,
     '',
     'Add `biomcp` before the commands in the table. Dropped commands have no equivalent. Deferred commands and options are unavailable in 1.0.',
@@ -872,7 +886,7 @@ const envelopeFacts = {};
 
 // ---------- reference index ----------
 write('index.md', [
-  fm({ title: 'Reference', description: `The ${site.product} ${site.version} reference: commands, entities and sections, sources, global options, exit codes, reply formats and MCP tools.`, goal: 'Find the reference page for a command, entity, source, option, exit code or MCP tool.', reader: 'A BioMCP user or agent looking up an exact fact' }),
+  fm({ title: 'Reference', tab: 'BioMCP reference: commands, sources and MCP tools', description: 'Look up every BioMCP command, option, source, setting, MCP tool, error code and reply format.', goal: 'Find the reference page for a command, entity, source, option, exit code or MCP tool.', reader: 'A BioMCP user or agent looking up an exact fact' }),
   `Look up a command, a source or a reply field.`,
   '',
   `- [Commands](/reference/commands/): all ${help.length} commands, one page each.`,

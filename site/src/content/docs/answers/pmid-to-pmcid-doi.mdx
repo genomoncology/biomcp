@@ -1,9 +1,10 @@
 ---
 title: How do I convert a PMID to a PMCID or DOI?
-description: Pass the PMID, PMCID or DOI to `biomcp get article`; the card
-  returns all three identifiers. `get article` takes up to 20 inputs at once, so
-  one call converts a list. This BioMCP 1.0 run resolves a PMID and a DOI to the
-  same paper.
+head:
+  - tag: title
+    content: Convert a PMID to a PMCID or DOI | BioMCP
+description: Enter a PMID, PMCID or DOI and get the matching identifiers for the
+  paper. One command also converts a list. See a real example.
 goal: "Answer: How do I convert a PMID to a PMCID or DOI?"
 reader: Someone who searched for this question
 kind: answer
@@ -15,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Pass the PMID, PMCID or DOI to `biomcp get article`; the card returns all three identifiers. `get article` takes up to 20 inputs at once, so one call converts a list. This BioMCP 1.0 run resolves a PMID and a DOI to the same paper.
+Run `biomcp get article` with the PMID, and BioMCP returns the PMID, PMCID and DOI together. A PMCID or DOI works as the input too, and one call converts up to 20. In the example, a PMID and a DOI lead to the same paper.
 
 ## Command
 
@@ -43,4 +44,4 @@ BioMCP resolves each input through PubMed and Europe PMC and returns `pmid`, `pm
 - [Search and read biomedical literature](/how-to/find-articles/)
 - [biomcp get article](/reference/commands/get-article/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

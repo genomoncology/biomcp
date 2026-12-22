@@ -14,6 +14,8 @@
   reference: /reference/commands/variant-population/
 - id: hgvs-to-grch38
   question: How do I convert HGVS c. notation to GRCh38 genomic coordinates?
+  title: "Convert HGVS c. notation to GRCh38 coordinates | BioMCP"
+  description: "Turn a transcript change such as NM_004985.5:c.35G>A into its GRCh38 genomic HGVS name with one command, using the ClinGen Allele Registry."
   source: cases
   frequency: "use case 16 normalize to codes"
   rank: 30
@@ -22,7 +24,7 @@
   answers_page: true
   example: a-hgvs-grch38
   answer: |
-    Resolve the description with the ClinGen Allele Registry: `biomcp variant normalize --source car --hgvs 'NM_004985.5:c.35G>A'`. The reply maps the transcript change to its ClinGen allele ID and its GRCh38 genomic descriptions. KRAS c.35G>A, the change behind G12D, resolves to CA122538 and NC_000012.12:g.25245350C>T.
+    Run `biomcp variant normalize --source car --hgvs 'NM_004985.5:c.35G>A'` with your own variant. BioMCP asks the ClinGen Allele Registry, which returns the GRCh38 genomic description and a ClinGen allele ID. In the example, KRAS c.35G>A, the change behind G12D, is NC_000012.12:g.25245350C>T on GRCh38, with the ID CA122538.
   why: |
     The registry stores each allele once and lists every description of it: transcripts, GRCh37 and GRCh38. BioMCP sends your text unchanged and returns the registry's mappings; it never edits the description to make it match.
   limits: |
@@ -33,6 +35,8 @@
     value: "The value of that field."
 - id: rsid-to-gene
   question: Which gene and alleles does an rsID belong to?
+  title: "Look up the gene and alleles for an rsID | BioMCP"
+  description: "Enter an rsID to get its gene, each alternate allele, genomic HGVS names and other identifiers. See why one rsID can name several alleles."
   source: product
   frequency: listed from get variant inputs
   rank: 32
@@ -41,7 +45,7 @@
   answers_page: true
   example: a-rsid-gene
   answer: |
-    Run `biomcp get variant RSID`. An rsID can name several alternate alleles, so BioMCP returns one candidate per allele, each with its gene, its other identifiers and its genomic HGVS. This BioMCP 1.0 run shows the three alleles MyVariant.info records for rs113488022 in BRAF.
+    Run `biomcp get variant RSID`. BioMCP lists the gene and every alternate allele recorded for the rsID, each with its other identifiers and its genomic HGVS name. The example, rs113488022, is in BRAF and has three alleles in MyVariant.info.
   why: |
     dbSNP rsIDs name a position and can cover more than one change. BioMCP keeps every source candidate and does not pick one. The candidate whose ClinVar ID is `clinvar:13961` is the A>T change that encodes BRAF V600E; Its chromosome position in the reply is on GRCh38.
   limits: |

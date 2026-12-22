@@ -1,7 +1,10 @@
 ---
 title: biomcp store clean
-description: "The BioMCP 1.0.0 command biomcp store clean: Removes expired
-  replies and stored searches from the local cache."
+head:
+  - tag: title
+    content: biomcp store clean command reference
+description: "biomcp store clean: Removes expired replies and stored searches
+  from the local cache. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp store clean.
 reader: A BioMCP user or agent checking one command
 sidebar:

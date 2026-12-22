@@ -1,7 +1,10 @@
 ---
 title: biomcp search variant
-description: "The BioMCP 1.0.0 command biomcp search variant: Finds variants by
-  gene, protein change, region or another single selector."
+head:
+  - tag: title
+    content: biomcp search variant command reference
+description: "biomcp search variant: Finds variants by gene, protein change,
+  region or another single selector. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search variant.
 reader: A BioMCP user or agent checking one command
 sidebar:

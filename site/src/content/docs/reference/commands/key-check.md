@@ -1,7 +1,10 @@
 ---
 title: biomcp key check
-description: "The BioMCP 1.0.0 command biomcp key check: Check one configured
-  key with its publisher."
+head:
+  - tag: title
+    content: biomcp key check command reference
+description: "biomcp key check: Check one configured key with its publisher. See
+  its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp key check.
 reader: A BioMCP user or agent checking one command
 sidebar:

@@ -1,7 +1,10 @@
 ---
 title: biomcp variant population
-description: "The BioMCP 1.0.0 command biomcp variant population: Lists gnomAD
-  population frequency details for one variant."
+head:
+  - tag: title
+    content: biomcp variant population command reference
+description: "biomcp variant population: Lists gnomAD population frequency
+  details for one variant. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp variant population.
 reader: A BioMCP user or agent checking one command
 sidebar:

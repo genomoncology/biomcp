@@ -1,6 +1,9 @@
 ---
 title: How BioMCP works
-description: The BioMCP 1.0 command grammar explained, with search, get, sections, relation commands, typed next commands, pages and explicit sources.
+head:
+  - tag: title
+    content: "How BioMCP works: search, get and next commands"
+description: "Learn the one pattern behind every BioMCP command: search for records, get one, then ask for the section you need. Each reply suggests what to run next."
 goal: The reader can predict the command for a new question from the grammar, and knows how BioMCP picks a source.
 reader: A BioMCP user or agent builder who finished the quickstart
 kind: explanation
@@ -11,7 +14,7 @@ import Example from '../../../components/Example.astro';
 import EnvelopeTable from '../../../components/EnvelopeTable.astro';
 import Fact from '../../../components/Fact.astro';
 
-How do you ask BioMCP <Fact k="version" /> for something new without reading every reference page? You use one grammar. Every data command has the same shape, every reply says what to run next, and every reply names the sources that answered it. A source you name with `--source` answers for itself; when BioMCP falls back to another source on its own, the reply says so.
+You can ask BioMCP for something new without reading every reference page, because every data command follows one grammar. The commands have the same shape, and every reply says what to run next and names the sources that answered it. A source you name with `--source` answers for itself; when BioMCP falls back to another source on its own, the reply says so.
 
 <PatientNotice />
 
@@ -27,7 +30,7 @@ Read the reply's `next` list and run what it offers. That is the whole loop.
 
 ## Entities
 
-An entity is a kind of record. BioMCP <Fact k="version" /> has <Fact k="counts.entities" />: <Fact k="entity_names" />. The [entities reference](/reference/entities/) lists each one's commands and sections.
+An entity is a kind of record. BioMCP has <Fact k="counts.entities" />: <Fact k="entity_names" />. The [entities reference](/reference/entities/) lists each one's commands and sections.
 
 ## Search finds, get reads
 

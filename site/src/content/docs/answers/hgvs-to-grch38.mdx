@@ -1,10 +1,10 @@
 ---
 title: How do I convert HGVS c. notation to GRCh38 genomic coordinates?
-description: "Resolve the description with the ClinGen Allele Registry: `biomcp
-  variant normalize --source car --hgvs 'NM_004985.5:c.35G>A'`. The reply maps
-  the transcript change to its ClinGen allele ID and its GRCh38 genomic
-  descriptions. KRAS c.35G>A, the change behind G12D, resolves to CA122538 and
-  NC_000012."
+head:
+  - tag: title
+    content: Convert HGVS c. notation to GRCh38 coordinates | BioMCP
+description: Turn a transcript change such as NM_004985.5:c.35G>A into its
+  GRCh38 genomic HGVS name with one command, using the ClinGen Allele Registry.
 goal: "Answer: How do I convert HGVS c. notation to GRCh38 genomic coordinates?"
 reader: Someone who searched for this question
 kind: answer
@@ -16,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Resolve the description with the ClinGen Allele Registry: `biomcp variant normalize --source car --hgvs 'NM_004985.5:c.35G>A'`. The reply maps the transcript change to its ClinGen allele ID and its GRCh38 genomic descriptions. KRAS c.35G>A, the change behind G12D, resolves to CA122538 and NC_000012.12:g.25245350C>T.
+Run `biomcp variant normalize --source car --hgvs 'NM_004985.5:c.35G>A'` with your own variant. BioMCP asks the ClinGen Allele Registry, which returns the GRCh38 genomic description and a ClinGen allele ID. In the example, KRAS c.35G>A, the change behind G12D, is NC_000012.12:g.25245350C>T on GRCh38, with the ID CA122538.
 
 ## Command
 
@@ -43,4 +43,4 @@ The description needs a versioned reference sequence, such as `NM_004985.5`. A r
 - [Look up a variant](/how-to/annotate-variants/)
 - [biomcp variant normalize](/reference/commands/variant-normalize/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

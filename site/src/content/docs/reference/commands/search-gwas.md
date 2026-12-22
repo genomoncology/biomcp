@@ -1,8 +1,10 @@
 ---
 title: biomcp search gwas
-description: "The BioMCP 1.0.0 command biomcp search gwas: Finds GWAS Catalog
-  associations by trait, gene, variant, study or PubMed ID, smallest p-value
-  first."
+head:
+  - tag: title
+    content: biomcp search gwas command reference
+description: "biomcp search gwas: Find GWAS Catalog associations by trait, gene,
+  variant, study or PubMed ID. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search gwas.
 reader: A BioMCP user or agent checking one command
 sidebar:

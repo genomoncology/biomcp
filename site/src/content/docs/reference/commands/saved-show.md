@@ -1,7 +1,11 @@
 ---
 title: biomcp saved show
-description: "The BioMCP 1.0.0 command biomcp saved show: Show every saved
-  search, list and note, or the search or list with this name and its notes."
+head:
+  - tag: title
+    content: biomcp saved show command reference
+description: "biomcp saved show: Show every saved search, list and note, or the
+  search or list with this name and its notes. See its options, limits and
+  reply."
 goal: Look up the arguments, sections and examples of biomcp saved show.
 reader: A BioMCP user or agent checking one command
 sidebar:

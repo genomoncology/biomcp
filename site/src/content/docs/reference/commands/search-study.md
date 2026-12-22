@@ -1,7 +1,10 @@
 ---
 title: biomcp search study
-description: "The BioMCP 1.0.0 command biomcp search study: Finds cBioPortal
-  studies by text in a downloaded copy of the study list."
+head:
+  - tag: title
+    content: biomcp search study command reference
+description: "biomcp search study: Finds cBioPortal studies by text in a
+  downloaded copy of the study list. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search study.
 reader: A BioMCP user or agent checking one command
 sidebar:

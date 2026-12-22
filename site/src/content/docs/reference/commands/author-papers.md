@@ -1,7 +1,11 @@
 ---
 title: biomcp author papers
-description: "The BioMCP 1.0.0 command biomcp author papers: Lists the papers of
-  one author record from Semantic Scholar or ORCID, a page at a time."
+head:
+  - tag: title
+    content: biomcp author papers command reference
+description: "biomcp author papers: Lists the papers of one author record from
+  Semantic Scholar or ORCID, a page at a time. See its options, limits and
+  reply."
 goal: Look up the arguments, sections and examples of biomcp author papers.
 reader: A BioMCP user or agent checking one command
 sidebar:

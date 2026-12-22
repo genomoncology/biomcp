@@ -1,7 +1,11 @@
 ---
 title: biomcp get gwas
-description: "The BioMCP 1.0.0 command biomcp get gwas: Reads one GWAS Catalog
-  association or study, and optionally its loci, associations or ancestries."
+head:
+  - tag: title
+    content: biomcp get gwas command reference
+description: "biomcp get gwas: Reads one GWAS Catalog association or study, and
+  optionally its loci, associations or ancestries. See its options, limits and
+  reply."
 goal: Look up the arguments, sections and examples of biomcp get gwas.
 reader: A BioMCP user or agent checking one command
 sidebar:

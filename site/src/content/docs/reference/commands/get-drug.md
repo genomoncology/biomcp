@@ -1,7 +1,11 @@
 ---
 title: biomcp get drug
-description: "The BioMCP 1.0.0 command biomcp get drug: Reads a drug from the
-  selected source and can include sections such as its label or approvals."
+head:
+  - tag: title
+    content: biomcp get drug command reference
+description: "biomcp get drug: Reads a drug from the selected source and can
+  include sections such as its label or approvals. See its options, limits and
+  reply."
 goal: Look up the arguments, sections and examples of biomcp get drug.
 reader: A BioMCP user or agent checking one command
 sidebar:
