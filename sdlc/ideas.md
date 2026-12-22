@@ -4,7 +4,7 @@ One line for each thing that is real but can wait, with what would bring it back
 
 | Idea | Why it waits | Back when |
 | --- | --- | --- |
-| Test servers retry interrupted reads (1623; the work is on its branch) | Nine checks fail only when the Linux amd64 build runs under emulation. The release also runs them on a real amd64 machine, where they pass | One of them fails on a real machine |
+| Test servers retry interrupted reads (1623; the work, not yet reviewed, is on the branch `ticket/1623-retry-interrupted-reads-in-test-servers-so-emulated-amd64-runs-pass`) | Nine checks fail only when the Linux amd64 build runs under emulation. The release also runs them on a real amd64 machine, where they pass | One of them fails on a real machine |
 | A first gene lookup gets more time to download the gene list (1628) | One of four lookups timed out in a local build. Fourteen fresh lookups on the released 1.0.0 all worked | Anyone reports a first lookup timing out |
 | A plain message, and a working `store clean`, when a newer BioMCP wrote the cache (1640) | No released version can cause it yet. 1654 keeps 1.0.x from causing it | A release needs a new cache or query version |
 | A long-running server's memory levels off (1648) | On the hosted service it rose to 16% with use, then stayed between 14.6% and 14.8% overnight, with little traffic. An alarm watches memory and fires at 80% | Memory passes 50%, or keeps rising for a day |

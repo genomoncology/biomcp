@@ -2,3 +2,6 @@
 
 *.bin -text
 *.pdf -text
+
+# Tickets land side by side and each adds a line here, so a merge keeps both lines.
+release/notes.md merge=union
