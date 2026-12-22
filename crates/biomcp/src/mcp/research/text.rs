@@ -9,7 +9,7 @@ use std::io;
 pub(super) fn render(value: &Value) -> io::Result<String> {
     let mut value = value.clone();
     clean(&mut value);
-    let markdown = String::from_utf8(crate::view::markdown(&value)?).map_err(io::Error::other)?;
+    let markdown = String::from_utf8(crate::view::coded(&value)?).map_err(io::Error::other)?;
     // Undo the view's escapes, including its autolink and line-start breaks
     // (`\:`, `\.`, `\-`, `\+`, `\)` and a code-span `@`), outside the view's own
     // fenced next steps, which are copied as they are. Source text cannot open a

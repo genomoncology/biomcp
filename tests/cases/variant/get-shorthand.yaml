@@ -25,6 +25,12 @@
       }
     },
     {
+      "run": ["get", "variant", "BRAF V600E", "--format", "md"],
+      "expect": {
+        "": {"includes": "**id:** chr7:g.140753336A>T"}
+      }
+    },
+    {
       "run": [
         "get",
         "variant",

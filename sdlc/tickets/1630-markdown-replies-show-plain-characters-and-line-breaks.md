@@ -1,6 +1,7 @@
 # 1630 Markdown replies show plain characters and line breaks
 
-Status: OPEN.
+Status: COMPLETE.
+Landed: 069f0c1dc14a520a7a030960e4b3592c55e38790
 Kind: bug
 Caused by: unknown
 Milestone: 1.0.1.

@@ -9,11 +9,14 @@ pub(super) mod text {
             let local = before.is_some_and(|c: char| c.is_alphanumeric() || ".+-_:".contains(c));
             before = Some(ch);
             match ch {
-            '&' => "&amp;".into(), '<' => "&lt;".into(), '>' => "&gt;".into(),
+            '&' if rest.split_once(';').is_some_and(|(name, _)| {
+                name.len() > 1 && name.chars().skip(1).all(|c| c.is_ascii_alphanumeric())
+            }) => "\\&".into(),
+            '<' if rest.chars().nth(1).is_some_and(|c| c.is_ascii_alphabetic() || "/!?".contains(c)) => "\\<".into(),
+            '\n' => "\n".into(), '\r' => String::new(),
             ':' if rest.starts_with("://") => "\\:".into(),
             '.' if www => "\\.".into(),
             '@' if local => "`@`".into(),
-            '\n' => "&#10;".into(), '\r' => "&#13;".into(),
             ch if ch.is_control()
                 || matches!(ch, '\u{061c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}') => {
                 format!("\\u{{{:04x}}}", u32::from(ch))

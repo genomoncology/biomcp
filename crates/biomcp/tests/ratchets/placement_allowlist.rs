@@ -57,6 +57,10 @@ pub(super) const ALLOWED: &[(&str, &str)] = &[
         "Count excluded-source computations per hosted help page at the private projection boundary without exporting a hook.",
     ),
     (
+        "crates/biomcp/src/view/tests.rs",
+        "Put one hostile text in a paragraph, a list item and a table cell at the private Markdown view, which no recorded reply does.",
+    ),
+    (
         "crates/biomcp-adapters/tests/deferred_keys_tests.rs",
         "Exercise deferred credential admission through the public AlphaGenome adapter without reading binary settings.",
     ),

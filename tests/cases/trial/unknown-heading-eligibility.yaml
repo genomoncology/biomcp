@@ -22,6 +22,14 @@
           ]
         }
       }
+    },
+    {
+      "run": ["get", "trial", "NCT04937062", "eligibility", "--format", "md"],
+      "expect": {
+        "": {
+          "includes": "**criteria:** \\# Alpha Arm\nInclusion Criteria:\n\\* Alpha include\nExclusion Criteria:\n\\* Alpha exclude\n\\# Cohort B\nInclusion Criteria:\n\\* B include\nExclusion Criteria:\n\\* B exclude\n\n"
+        }
+      }
     }
   ]
 }
