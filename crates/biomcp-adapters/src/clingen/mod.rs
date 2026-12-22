@@ -175,8 +175,8 @@ pub fn dosage(
         problems: problems.list,
     })
 }
-/// Small publisher landing page, never a validity or dosage export.
-pub(crate) const HEALTH_PATH: &str = "/kb";
+/// The dosage file gene reads use: the smaller of the two on this host, and never a redirect.
+pub(crate) const HEALTH_PATH: &str = DOSAGE.path;
 /// Every source-owned stored file is required for complete local readiness.
 pub(crate) fn bundle_state(leg: &Leg<'_>) -> Result<biomcp_types::LocalBundleState, RequestError> {
     let files = leg.sibling(&REGION_SPEC);
