@@ -69,7 +69,7 @@ Purple Book keeps its publisher date cells in the existing text fields. FDA with
 
 CLI and MCP error replies use `biomcp.error/5`. Update validators that pin the earlier schema ID. The schema lists the error messages that BioMCP can emit.
 
-From 1.0.1, the error line on a terminal and the `--format md` error view say what to type: they fill in the option and its accepted values instead of naming the reply's fields. Messages for options and commands that 1.0 removed say so, and `search drug --target` and `gene drugs` offer the `get protein ID chembl` call in `next`. When every source a command needs is turned off, the line names them and how to turn them back on. `biomcp saved` lists its commands. The new wording changes no error code, exit code or JSON field, and the schema still accepts every earlier message.
+From 1.0.1, the error line on a terminal and the `--format md` error view say what to type: they fill in the option and its accepted values instead of naming the reply's fields. Messages for most options and commands that 1.0 removed say so, and `search drug --target` and `gene drugs` offer the `get protein ID chembl` call in `next`. When every source a command needs is turned off, the line names them and how to turn them back on. `biomcp saved` lists its commands. The new wording changes no error code, exit code or JSON field, and the schema still accepts every earlier message.
 
 ## Drug indications, UniProt features and GTR relations
 
