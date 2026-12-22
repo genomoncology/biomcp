@@ -1,7 +1,8 @@
-# 1629 — PyPI page describes BioMCP and hides the registry line
+# 1629 PyPI page describes BioMCP and hides the registry line
 
 Status: OPEN.
-Kind: bug.
+Kind: bug
+Caused by: unknown
 Milestone: 1.0.1.
 Found in: 1.0.0.
 Files: release/artifacts.py, release/notices.py, release/check_pypi.py, release/biomcp-cli.md, release/pypi.md, release/test_licenses.py, release/test_docs.py, release/test_artifacts.py
@@ -38,5 +39,5 @@ The exact `mcp-name` text the registry matches, license files, page text and `bi
 
 - `release/test_docs.py` reads the built wheel's metadata and expects the exact summary, nine keywords, six categories and the hidden line. It fails today.
 - Rendering the page as PyPI does (`readme_renderer`) shows no `mcp-name` text, and the raw description still holds it.
-- After 1.0.1 is published, the registry accepts the new version. If it refuses, republish needs a new version number, so run the registry's own check against the built description first.
+- **Left open when this lands:** after 1.0.1 is published, the registry accepts the new version. Nobody can prove that before the release, so don't claim it. Write the step in `release/pypi.md`, where whoever publishes will see it, because this page is deleted at landing. If it refuses, republish needs a new version number, so run the registry's own check against the built description first.
 - `python -m twine check` accepts the wheel.
