@@ -1,38 +1,5 @@
+@import "./starlight.css";
 @import "./components.css";
-
-:root {
-  --sl-font: 'BMCP Noto', 'BMCP Noto as Arial', 'BMCP Noto as Roboto', ui-sans-serif, system-ui, sans-serif;
-  --sl-font-mono: 'BMCP Mono', 'BMCP Mono as Menlo', 'BMCP Mono as Consolas', ui-monospace, monospace;
-
-  /* Dark lab. Contrast of text on the darkest surface: ink 13.6:1, body 9.2:1, captions 5.8:1, lens 8.3:1. */
-  --sl-color-accent-low: #3A006A;
-  --sl-color-accent: #CDB4FF;
-  --sl-color-accent-high: #EADFFF;
-  --sl-color-white: #F5F1FA;
-  --sl-color-gray-1: #E4DDEE;
-  --sl-color-gray-2: #CFC6DD;
-  --sl-color-gray-3: #A89BBE;
-  --sl-color-gray-4: #6E6188;
-  --sl-color-gray-5: #3B2D57;
-  --sl-color-gray-6: #1B1230;
-  --sl-color-black: #110A1D;
-}
-
-:root[data-theme='light'] {
-  /* Light lab: the same purples on a pale lavender ground. */
-  --sl-color-accent-low: #EADFFF;
-  --sl-color-accent: #5B21B6;
-  --sl-color-accent-high: #2A0050;
-  --sl-color-white: #110A1D;
-  --sl-color-gray-1: #1B1230;
-  --sl-color-gray-2: #3B2D57;
-  --sl-color-gray-3: #5A4A75;
-  --sl-color-gray-4: #8E80A6;
-  --sl-color-gray-5: #DDD3EC;
-  --sl-color-gray-6: #F1ECF8;
-  --sl-color-gray-7: #F8F5FC;
-  --sl-color-black: #FCFAFF;
-}
 
 /* The documentation menu and theme controls move into the sidebar on small screens. */
 .mobile-preferences .social-icons { display: none; }
@@ -43,7 +10,7 @@
   header .right-group > :not(.social-icons), header .social-icons::after { display: none; }
 }
 [data-has-hero] .hero { grid-template-columns: 100%; padding-block: 1.5rem 1rem; }
-[data-has-hero] .hero h1 { font-family: var(--bm-logo); }
+[data-has-hero] .hero h1 { font-family: var(--font-brand); }
 
 /* Wrap long commands and replies at spaces instead of making the reader pan through each line. */
 .expressive-code pre > code { min-width: 0; }

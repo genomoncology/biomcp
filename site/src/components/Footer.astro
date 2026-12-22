@@ -55,7 +55,6 @@ const markdown = markdownRoute(Astro.url.pathname);
   }
   .maker img { width: 1.5rem; height: 1.5rem; }
   .maker span { color: var(--sl-color-white); }
-  :global([data-theme='light']) .maker span { color: #3A006A; }
   .maker:hover span { text-decoration: underline; }
   .markdown-actions {
     display: flex;
@@ -70,7 +69,7 @@ const markdown = markdownRoute(Astro.url.pathname);
     color: var(--sl-color-text);
     background: var(--sl-color-bg);
     border: 1px solid var(--sl-color-gray-4);
-    border-radius: 0.25rem;
+    border-radius: var(--radius);
     padding: 0.25rem 0.5rem;
   }
 </style>

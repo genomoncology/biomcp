@@ -13,9 +13,9 @@
     "preview": "astro preview",
     "readme": "node scripts/readme.mjs",
     "check:publish": "node scripts/check.mjs --publish",
+    "look": "node scripts/check-look.mjs",
     "social-card": "node scripts/social-card.mjs",
-    "icons": "node scripts/icons.mjs",
-    "test:installer": "node --test scripts/installer.test.mjs scripts/fonts.test.mjs scripts/whole-words.test.mjs scripts/check.test.mjs"
+    "test:installer": "node --test scripts/installer.test.mjs scripts/fonts.test.mjs scripts/look.test.mjs scripts/whole-words.test.mjs scripts/check.test.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.6",

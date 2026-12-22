@@ -7,7 +7,17 @@ import path from 'node:path';
 import test from 'node:test';
 import { pages } from './pages.mjs';
 import { serverRedirects } from './redirects.mjs';
+import { readTheme } from '../src/lib/theme.mjs';
 import { namedVersionIn, versionIn } from '../src/lib/version-text.mjs';
+
+test('code prints in its day colors: each piece carries the night color first and the day color second', () => {
+  const html = fs.readFileSync('dist/how-to/find-articles/index.html', 'utf8');
+  const pieces = new Set([...html.matchAll(/<span style="--0:(#\w+);--1:(#\w+)/g)].map((m) => `${m[1]} ${m[2]}`.toUpperCase()));
+  const theme = readTheme();
+  assert.ok(pieces.has(['dark', 'light'].map((scheme) => theme.value('--code-name', scheme)).join(' ').toUpperCase()), [...pieces].join(', '));
+  const css = fs.readdirSync('dist/_astro').filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join('dist/_astro', f), 'utf8')).join('');
+  assert.match(css, /@media print\s*\{[^@]*\.ec-line[^{]*\{\s*color:\s*var\(--1/);
+});
 
 test('Markdown redirects go to the new twin or the hosted page', () => {
   const map = serverRedirects({ '/old/': '/', '/policy/': '/privacy' });
@@ -40,7 +50,7 @@ test('a version is found in any text, and a note about a newer version passes', 
 test('the built site reports lost addresses, chains, bad metadata, big pages and changed files together', (t) => {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'site checks '));
   t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
-  for (const dir of ['src', 'questions', 'examples']) fs.symlinkSync(path.resolve(dir), path.join(cwd, dir), 'dir');
+  for (const dir of ['src', 'questions', 'examples', 'public', 'scripts', 'themes']) fs.symlinkSync(path.resolve(dir), path.join(cwd, dir), 'dir');
   const dist = path.join(cwd, 'dist');
   fs.cpSync('dist', dist, { recursive: true });
   const [lost, a, b, c, many, heavy, linked, noted, long] = pages().filter((p) => p.route !== '/');
@@ -81,6 +91,7 @@ test('the built site reports lost addresses, chains, bad metadata, big pages and
   fs.unlinkSync(path.join(dist, 'schemas/error.json'));
   change('llms.txt', (text) => text.replace('/results.md', '/reference/settings.md').replace('> BioMCP is', '> It is'));
   fs.unlinkSync(path.join(dist, 'install.sh'));
+  change('theme/theme.css', (css) => css.replace('--bg:', '--was-bg:'));
   change('llms-full.txt', (text) => text.replace('# BioMCP:', '# BioMCP 1.0:'));
   change(`${linked.route}index.html`, (html) => html.replace('"@type":"SoftwareApplication",', '"@type":"SoftwareApplication","softwareVersion":"1.0",'));
   const result = spawnSync(process.execPath, [path.resolve('scripts/check.mjs')], { cwd, encoding: 'utf8' });
@@ -99,7 +110,7 @@ test('the built site reports lost addresses, chains, bad metadata, big pages and
     '/schemas/error.json: missing, or differs from the checked-in schema',
     'llms.txt: does not open with product.llmsIntro',
     'llms.txt: does not list /results.md', 'llms.txt: lists /reference/settings.md',
-    'dist: install.sh missing', 'llms-full.txt: says "BioMCP 1.0"', `${linked.route}: structured data names a version`,
+    'dist: install.sh missing', '/theme/theme.css: missing, or not the theme in use', 'llms-full.txt: says "BioMCP 1.0"', `${linked.route}: structured data names a version`,
     'duplicate title', 'duplicate description', 'missing title', 'missing description',
   ]) assert.ok(result.stderr.includes(message), `missing diagnostic: ${message}`);
   // Listed among the failures: a warning printed before them would not stop the build.

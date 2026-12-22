@@ -35,6 +35,13 @@ if (home) {
   const search = document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
   if (search) search.setAttribute('aria-label', search.innerText.replace(/\s+/g, ' ').trim() || search.ariaLabel || 'Search');
 
+  // Two theme-color tags, light then dark, follow the system until the reader chooses.
+  const root = document.documentElement;
+  const bars = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
+  const paintBars = () => bars.forEach((bar, i) => { bar.media = (i === 0) === (root.dataset.theme === 'light') ? 'all' : 'not all'; });
+  new MutationObserver(paintBars).observe(root, { attributeFilter: ['data-theme'] });
+  paintBars();
+
   const menu = document.querySelector<HTMLElement>('.home-menu [popover]');
   if (menu) {
     menu.addEventListener('toggle', () => {

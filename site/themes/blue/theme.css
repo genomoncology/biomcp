@@ -1,0 +1,43 @@
+/* blue: a cool page and the reader's own system fonts. It proves that a theme can be switched, and is not
+   published. src/lib/theme.mjs says what each token paints. */
+
+:root {
+  --font: ui-sans-serif, system-ui, sans-serif;
+  --font-head: var(--font);
+  --font-brand: var(--font);
+  --mono: ui-monospace, monospace;
+
+  --radius: 0.375rem;
+  --radius-l: 0.875rem;
+  --radius-button: 0.5rem;
+  --radius-code: 0.5rem;
+  --shadow: 0 2px 8px light-dark(rgb(20 22 30 / 0.1), rgb(0 0 0 / 0.35));
+  --shadow-pop: 0 8px 28px light-dark(rgb(20 22 30 / 0.18), rgb(0 0 0 / 0.55));
+
+  --scrim:       light-dark(#4A5670A8, #0C1220A8);
+
+  --bg:          light-dark(#F7F9FD, #0C1220);
+  --card:        light-dark(#FFFFFF, #131B2E);
+  --surface:     light-dark(#EEF2F9, #182238);
+  --line:        light-dark(#D8E0EE, #2B3650);
+  --line-strong: light-dark(#7F8BA3, #677796);
+
+  --ink:         light-dark(#1C263D, #C9D2E3);
+  --ink-strong:  light-dark(#0C1220, #F1F4FA);
+  --muted:       light-dark(#4A5670, #9DA9C0);
+
+  --accent:      light-dark(#1F4FC9, #8DB8FF);
+  --accent-ink:  light-dark(#FFFFFF, #0C1220);
+  --accent-soft: light-dark(#E3ECFD, #172648);
+  --link:        light-dark(#1F4FC9, #8DB8FF);
+
+  --ok-ink:      light-dark(#1D6B38, #8FD6A4);
+  --bad-ink:     light-dark(#B42318, #FFB4AB);
+
+  --code-ink:    light-dark(#1C263D, #D5DDEC);
+  --code-string: light-dark(#7A4800, #F5C86B);
+  --code-word:   light-dark(#0B5C99, #A9D4FF);
+  --code-name:   light-dark(#1F4FC9, #8DB8FF);
+  --code-number: light-dark(#A3203A, #FFA3B3);
+  --code-key:    light-dark(#00626F, #9DE9F5);
+}

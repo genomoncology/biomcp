@@ -15,10 +15,10 @@ export default defineConfig({
     starlight({
       title: product.name,
       description: product.description,
-      logo: product.logo,
+      logo: { light: `./themes/${product.theme}/mark-light.svg`, dark: `./themes/${product.theme}/mark-dark.svg`, alt: product.logoAlt },
       favicon: product.favicon,
       social: product.social,
-      customCss: ['./src/styles/brand.css'],
+      customCss: ['./src/styles/scheme.css', `./themes/${product.theme}/theme.css`, './src/styles/brand.css'],
       pagination: false,
       disable404Route: true,
       lastUpdated: false,

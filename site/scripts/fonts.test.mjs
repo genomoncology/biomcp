@@ -12,7 +12,7 @@ function built(body) {
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'biomcp-site-fonts-'));
   fs.cpSync(path.join(site, 'public/fonts'), path.join(dist, 'fonts'), { recursive: true });
   fs.mkdirSync(path.join(dist, '_astro'));
-  fs.copyFileSync(path.join(site, 'src/styles/components.css'), path.join(dist, '_astro/site.css'));
+  fs.copyFileSync(path.join(site, 'themes/purple/theme.css'), path.join(dist, '_astro/site.css'));
   fs.writeFileSync(path.join(dist, 'index.html'), page(body));
   return dist;
 }

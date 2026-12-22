@@ -1,14 +1,16 @@
 ---
 // Adds the social card and structured data for search engines to Starlight's own head.
 import Default from '@astrojs/starlight/components/Head.astro';
-import fonts from '../data/fonts.json';
 import site from '../data/site.json';
 import product from '../../product.config.mjs';
 import { markdownRoute } from '../lib/markdown-route.mjs';
+import { SCHEMES, brandFont, readTheme } from '../lib/theme.mjs';
+const theme = readTheme();
+const font = brandFont(theme);
 const { entry } = Astro.locals.starlightRoute;
 const d = entry.data;
 const url = new URL(Astro.url.pathname, Astro.site).href;
-// public/social-card.png, made by scripts/social-card.mjs from the brand marks.
+// public/social-card.png, drawn by scripts/social-card.mjs in the theme's colors.
 const card = new URL('/social-card.png', Astro.site).href;
 // The card shows the mark and the tagline, the same on every page.
 const cardAlt = `${product.name}: ${product.socialCard.tagline}`;
@@ -58,8 +60,10 @@ if (!d.kind) {
 ---
 <Default />
 {/* The logo font is under 2 KB, so the name appears in it from the first paint. Loading the larger fonts early would delay the text. */}
-<link rel="preload" href={`/fonts/${fonts['Fraunces-Bold'].file}`} as="font" type="font/woff2" crossorigin />
-{/* Starlight links favicon.svg itself. scripts/icons.mjs makes all three. */}
+{font && <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />}
+{/* The browser's own bar takes the top bar's color. Header.astro follows the reader's light or dark choice. */}
+{SCHEMES.map((scheme) => <meta name="theme-color" content={theme.value('--card', scheme)} media={`(prefers-color-scheme: ${scheme})`} />)}
+{/* Starlight links favicon.svg itself. src/lib/icons.mjs makes all three. */}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 {d.kind && entry.id !== '404' && <link rel="alternate" type="text/markdown" href={markdownRoute(Astro.url.pathname)} />}

@@ -1,4 +1,7 @@
 import { checkFonts } from '../src/lib/fonts.mjs';
+import { checkLook } from '../src/lib/look.mjs';
+import { checkCards } from '../src/lib/social-card.mjs';
+import { checkTheme, servedTheme, themeNames } from '../src/lib/theme.mjs';
 import { checkInstaller } from '../src/lib/installer.mjs';
 import { markdownRoute } from '../src/lib/markdown-route.mjs';
 // The site checks that run on the built site:
@@ -9,7 +12,8 @@ import { markdownRoute } from '../src/lib/markdown-route.mjs';
 //   phone, the agent and host files exist (with no raw component tag in a Markdown twin or the llms
 //   files, and llms-full.txt within its size), each reply schema file equals the checked-in one,
 //   every old address (and its Markdown twin) still resolves, each redirect lands on a built page,
-//   and the cut fonts hold every character the pages use that the full fonts have.
+//   the cut fonts hold every character the pages use that the full fonts have, no file outside themes/
+//   writes a color, font, corner size or shadow, and every theme is complete and easy to read.
 // The other checks run earlier in npm run build: examples, generated reference, astro warnings.
 //   node scripts/check.mjs             the build check
 //   node scripts/check.mjs --publish   also fail on addresses the publishing step must serve
@@ -309,6 +313,10 @@ for (const a of old) {
 
 errors.push(...checkInstaller(dist));
 errors.push(...checkFonts(dist));
+errors.push(...checkLook('.'), ...themeNames().flatMap(checkTheme), ...(await checkCards()));
+// Pages served beside the documentation load the theme from this address.
+const theme = path.join(dist, 'theme/theme.css');
+if (!fs.existsSync(theme) || fs.readFileSync(theme, 'utf8') !== servedTheme()) errors.push('/theme/theme.css: missing, or not the theme in use');
 
 // Reply schemas: each file opens at /schemas/NAME.json and equals the checked-in one.
 const formats = schemaFiles();
@@ -328,7 +336,7 @@ if (fs.existsSync(path.join(dist, 'version.json'))) {
 const card = path.join(dist, 'social-card.png');
 if (fs.existsSync(card)) {
   const b = fs.readFileSync(card);
-  if (b.readUInt32BE(16) !== 1200 || b.readUInt32BE(20) !== 630) errors.push(`public/social-card.png: ${b.readUInt32BE(16)}x${b.readUInt32BE(20)}, not 1200x630`);
+  if (b.readUInt32BE(16) !== 1200 || b.readUInt32BE(20) !== 630) errors.push(`social-card.png: ${b.readUInt32BE(16)}x${b.readUInt32BE(20)}, not 1200x630`);
 }
 // Icons: every page, the 404 page too, links all three, and the build holds each.
 const icons = ['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png'];

@@ -5,7 +5,7 @@
 """Cut the full fonts in fonts/ down to the WOFF2 files the site serves.
 
 Run `uv run scripts/cut_fonts.py` in site/ after changing a font or a character list below. It writes
-public/fonts/NAME.HASH.woff2, points src/styles/components.css at the new addresses, and records in
+public/fonts/NAME.HASH.woff2, points each theme that uses them at the new addresses, and records in
 src/data/fonts.json which characters each cut left out. The site build checks all three.
 """
 
@@ -20,7 +20,7 @@ from fontTools.ttLib import TTFont
 
 SITE = Path(__file__).resolve().parent.parent
 SERVED = SITE / "public/fonts"
-CSS = SITE / "src/styles/components.css"
+THEMES = sorted((SITE / "themes").glob("*/theme.css"))
 
 # The logo font draws only the name, in the header and as the homepage's heading.
 LOGO = "BioMCP"
@@ -67,7 +67,7 @@ def cut(source: Path) -> tuple[bytes, set[int]]:
 
 
 def main() -> None:
-    css = CSS.read_text(encoding="utf-8")
+    css = {theme: theme.read_text(encoding="utf-8") for theme in THEMES}
     record = {}
     for old in SERVED.glob("*.woff2"):
         old.unlink()
@@ -75,13 +75,12 @@ def main() -> None:
         data, left_out = cut(source)
         name = f"{source.stem}.{hashlib.sha256(data).hexdigest()[:10]}.woff2"
         (SERVED / name).write_bytes(data)
-        css, count = re.subn(
-            rf"url\('/fonts/{re.escape(source.stem)}\.[^']+'\) format\('[^']+'\)",
-            f"url('/fonts/{name}') format('woff2')",
-            css,
-        )
-        if count != 1:
-            raise SystemExit(f"{CSS.name}: expected one @font-face for {source.stem}, found {count}")
+        for theme, text in css.items():
+            css[theme] = re.sub(
+                rf"url\('/fonts/{re.escape(source.stem)}\.[^']+'\) format\('[^']+'\)",
+                f"url('/fonts/{name}') format('woff2')",
+                text,
+            )
         record[source.stem] = {
             "source": source.name,
             "sourceSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
@@ -89,7 +88,8 @@ def main() -> None:
             "leftOut": ranges(left_out),
         }
         print(f"{source.name}: {source.stat().st_size:,} bytes, served as {name}: {len(data):,}")
-    CSS.write_text(css, encoding="utf-8")
+    for theme, text in css.items():
+        theme.write_text(text, encoding="utf-8")
     text = json.dumps(record, indent=2)
     text = re.sub(r"\[\s+(\d+),\s+(\d+)\s+\]", r"[\1, \2]", text)
     (SITE / "src/data/fonts.json").write_text(text + "\n", encoding="utf-8")

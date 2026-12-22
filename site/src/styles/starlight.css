@@ -1,0 +1,59 @@
+/* The one place that sets Starlight's look from the theme's tokens. ec.config.mjs does it for code blocks. */
+:root, ::backdrop {
+  --sl-font: var(--font);
+  --sl-font-mono: var(--mono);
+
+  /* Starlight's gray scale, from the strongest text (white) to the page (black), in both schemes. */
+  --sl-color-white: var(--ink-strong);
+  --sl-color-gray-1: var(--ink-strong);
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: var(--line-strong);
+  --sl-color-gray-5: var(--line);
+  --sl-color-gray-6: var(--surface);
+  --sl-color-gray-7: var(--card);
+  --sl-color-black: var(--bg);
+  --sl-color-bg-nav: var(--card);
+
+  --sl-color-accent-low: var(--accent-soft);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: var(--link);
+  /* No page has a callout or a badge yet. Starlight's own colors for them would stay the same in every theme. */
+  --sl-color-blue-low: var(--accent-soft);
+  --sl-color-blue: var(--accent);
+  --sl-color-blue-high: var(--link);
+  --sl-color-purple-low: var(--accent-soft);
+  --sl-color-purple: var(--accent);
+  --sl-color-purple-high: var(--link);
+  --sl-color-orange-low: var(--surface);
+  --sl-color-orange: var(--accent);
+  --sl-color-orange-high: var(--ink-strong);
+  --sl-color-green-low: var(--surface);
+  --sl-color-green: var(--ok-ink);
+  --sl-color-green-high: var(--ok-ink);
+  --sl-color-red-low: var(--surface);
+  --sl-color-red: var(--bad-ink);
+  --sl-color-red-high: var(--bad-ink);
+
+  --sl-color-backdrop-overlay: var(--scrim);
+  --sl-shadow-sm: var(--shadow);
+  --sl-shadow-md: var(--shadow);
+  --sl-shadow-lg: var(--shadow-pop);
+  --pagefind-ui-border-radius: var(--radius-l);
+}
+:focus-visible { outline-color: var(--accent); }
+
+/* Starlight writes these corners and borders into its components, with no variable to set. */
+mobile-starlight-toc .toggle { border-radius: var(--radius-l); }
+mobile-starlight-toc details:not([open]) .toggle { border-color: var(--line-strong); }
+:is(.sidebar-content, starlight-toc) a, site-search kbd, .expressive-code .copy :is(button, .feedback) { border-radius: var(--radius); }
+#starlight__search { --sl-search-corners: var(--radius); --pagefind-ui-border: var(--line-strong); }
+@media (width >= 50rem) {
+  site-search :is(dialog, button[data-open-modal]) { border-radius: var(--radius-l); }
+  site-search button[data-open-modal]:not(:hover) { border-color: var(--line-strong); }
+}
+/* Each piece of code carries its night color as --0 and its day color as --1. Print the day colors, as scheme.css does. */
+@media print {
+  :root[data-theme='dark'] .expressive-code { --ec-codeFg: var(--code-ink); }
+  :root[data-theme='dark'] .expressive-code .ec-line :where(span[style^='--']:not([class])) { color: var(--1, inherit); }
+}

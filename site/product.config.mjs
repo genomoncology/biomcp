@@ -31,24 +31,12 @@ export default {
   hostFiles: {
     '/install.sh': "The site build copies release/install.sh to the site root.",
   },
-  logo: { light: './src/assets/biomcp-mark-light.svg', dark: './src/assets/biomcp-mark-dark.svg', alt: 'BioMCP microscope mark' },
+  // The folder in themes/ that sets every color, font, corner and shadow, the mark, the icons and the social card.
+  theme: 'purple',
+  logoAlt: 'BioMCP microscope mark',
   favicon: '/favicon.svg',
-  // The link-preview card; scripts/social-card.mjs renders it to public/social-card.png.
+  // The words on the link-preview card, which scripts/social-card.mjs draws in each theme.
   socialCard: {
-    mark: 'src/assets/biomcp-mark-dark.svg',
-    markHeight: 150,
-    background: '#110A1D',
-    text: '#F5F1FA',
-    muted: '#A89BBE',
-    accent: '#CDB4FF',
-    fonts: [
-      { family: 'BMCP Fraunces', file: 'fonts/Fraunces-Bold.ttf', weight: 700 },
-      { family: 'BMCP Noto', file: 'fonts/NotoSans-Regular.ttf', weight: 400 },
-      { family: 'BMCP Mono', file: 'fonts/IoskeleyMono-Regular.woff2', weight: 400 },
-    ],
-    nameFont: "'BMCP Fraunces'",
-    bodyFont: "'BMCP Noto'",
-    monoFont: "'BMCP Mono'",
     tagline: 'A command line tool and MCP server for biomedical data from public sources: genes, variants, trials, articles and drugs.',
     command: 'biomcp get gene BRAF',
   },

@@ -1,41 +1,7 @@
-@font-face { font-family: 'BMCP Outfit'; src: url('/fonts/Outfit-Bold.48f16f639d.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'BMCP Outfit'; src: url('/fonts/Outfit-Regular.088d9222e0.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'BMCP Noto'; src: url('/fonts/NotoSans-Regular.c1bbac2425.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'BMCP Noto'; src: url('/fonts/NotoSans-Bold.cf0cc34d57.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'BMCP Mono'; src: url('/fonts/IoskeleyMono-Regular.da1434c8a1.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'BMCP Mono'; src: url('/fonts/IoskeleyMono-SemiBold.10716d3b5e.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'BMCP Fraunces'; src: url('/fonts/Fraunces-Bold.75d89f1fb3.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-
-/* A font the reader already has stands in while a site font downloads. Its letters are scaled to the
-   site font's width, measured over the text of every page, and its line height is matched, so the
-   text barely moves when the font arrives. Other characters keep their usual fallback. */
-@font-face { font-family: 'BMCP Noto as Arial'; src: local('Arial'), local('Liberation Sans'); font-weight: 400; size-adjust: 105.24%; ascent-override: 101.58%; descent-override: 27.84%; line-gap-override: 0%; unicode-range: U+20-FF; }
-@font-face { font-family: 'BMCP Noto as Arial'; src: local('Arial Bold'), local('Liberation Sans Bold'); font-weight: 700; size-adjust: 104.49%; ascent-override: 102.31%; descent-override: 28.04%; line-gap-override: 0%; unicode-range: U+20-FF; }
-@font-face { font-family: 'BMCP Noto as Roboto'; src: local('Roboto'), local('Roboto Regular'); font-weight: 400; size-adjust: 105.93%; ascent-override: 100.91%; descent-override: 27.66%; line-gap-override: 0%; unicode-range: U+20-FF; }
-@font-face { font-family: 'BMCP Noto as Roboto'; src: local('Roboto Bold'); font-weight: 700; size-adjust: 110.91%; ascent-override: 96.38%; descent-override: 26.42%; line-gap-override: 0%; unicode-range: U+20-FF; }
-@font-face { font-family: 'BMCP Outfit as Arial'; src: local('Arial Bold'), local('Liberation Sans Bold'); font-weight: 700; size-adjust: 95.98%; ascent-override: 104.18%; descent-override: 27.09%; line-gap-override: 0%; unicode-range: U+20-FF; }
-@font-face { font-family: 'BMCP Outfit as Roboto'; src: local('Roboto Bold'); font-weight: 700; size-adjust: 102.44%; ascent-override: 97.62%; descent-override: 25.38%; line-gap-override: 0%; unicode-range: U+20-FF; }
-@font-face { font-family: 'BMCP Mono as Menlo'; src: local('Menlo'), local('Menlo-Regular'), local('DejaVu Sans Mono'); font-weight: 400; size-adjust: 99.66%; ascent-override: 96.83%; descent-override: 28.6%; line-gap-override: 0%; unicode-range: U+20-7E; }
-@font-face { font-family: 'BMCP Mono as Consolas'; src: local('Consolas'); font-weight: 400; size-adjust: 109.13%; ascent-override: 88.43%; descent-override: 26.12%; line-gap-override: 0%; unicode-range: U+20-7E; }
-
-:root {
-  --bm-head: 'BMCP Outfit', 'BMCP Outfit as Arial', 'BMCP Outfit as Roboto', 'BMCP Noto', sans-serif;
-  --bm-logo: 'BMCP Fraunces', Georgia, serif;
-  --bm-accent: #CDB4FF;
-  --bm-bg: #110A1D;
-  --bm-ink: #CFC6DD;
-  --bm-border: #3B2D57;
-}
-:root[data-theme='light'] {
-  --bm-accent: #5B21B6;
-  --bm-bg: #FCFAFF;
-  --bm-ink: #3B2D57;
-  --bm-border: #DDD3EC;
-}
-h1, h2, h3, h4, .hero h1 { font-family: var(--bm-head); }
-.site-title { font-family: var(--bm-logo); font-weight: 700; }
+h1, h2, h3, h4, .hero h1 { font-family: var(--font-head); }
+.site-title { font-family: var(--font-brand); font-weight: 700; }
 header .right-group { display: flex; }
-header .social-icons a { color: var(--bm-accent); white-space: nowrap; text-decoration: none; }
+header .social-icons a { color: var(--accent); white-space: nowrap; text-decoration: none; }
 header .social-icons a:hover { text-decoration: underline; }
 @media (width < 50rem) {
   header .repository { font-size: 0.875rem; }
@@ -54,10 +20,10 @@ header .social-icons a:hover { text-decoration: underline; }
   width: min(100%, 14rem);
   min-height: 3.5rem;
   padding: 0.75rem 1rem;
-  border-radius: 2rem;
-  border: 1px solid var(--bm-accent);
-  background: var(--bm-accent);
-  color: var(--bm-bg);
+  border-radius: var(--radius-button);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
   text-decoration: none;
 }
 .hero .actions a:hover, .bm-button:hover { text-decoration: underline; }
@@ -69,9 +35,10 @@ header .social-icons a:hover { text-decoration: underline; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  border: 1px solid var(--bm-border);
-  background: var(--bm-bg);
-  color: var(--bm-ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-code);
+  background: var(--bg);
+  color: var(--ink);
 }
 .bm-address code {
   flex: 1 1 0;
@@ -79,7 +46,7 @@ header .social-icons a:hover { text-decoration: underline; }
   padding: 0.75rem 0 0.75rem 1rem;
   background: transparent;
   color: inherit;
-  font: 0.875rem/1.75 'BMCP Mono', 'BMCP Mono as Menlo', 'BMCP Mono as Consolas', monospace;
+  font: 0.875rem/1.75 var(--mono);
   overflow-wrap: anywhere;
 }
 /* The touch area is 2.75rem. The square drawn inside it is 2.5rem, or 2rem with a mouse, as in code blocks. */
@@ -98,27 +65,26 @@ header .social-icons a:hover { text-decoration: underline; }
 .bm-address button::before, .bm-address button::after { content: ''; position: absolute; }
 .bm-address button::before {
   inset: var(--edge);
-  border: 1px solid;
-  border-radius: 0.2rem;
-  opacity: 0.3;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
 }
 .bm-address button::after {
   inset: calc(var(--edge) + 0.475rem);
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Cpath d='M3 19a2 2 0 0 1-1-2V2a2 2 0 0 1 1-1h13a2 2 0 0 1 2 1'/%3E%3Crect x='6' y='5' width='16' height='18' rx='1.5' ry='1.5'/%3E%3C/svg%3E") no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75'%3E%3Cpath d='M3 19a2 2 0 0 1-1-2V2a2 2 0 0 1 1-1h13a2 2 0 0 1 2 1'/%3E%3Crect x='6' y='5' width='16' height='18' rx='1.5' ry='1.5'/%3E%3C/svg%3E") no-repeat;
   opacity: 0.75;
 }
-.bm-address button:is(:hover, :focus-visible)::before { background: color-mix(in srgb, currentColor 40%, transparent); }
+.bm-address button:is(:hover, :focus-visible)::before { background: color-mix(in srgb, currentColor 12%, transparent); }
 .bm-address button:is(:hover, :focus-visible)::after { opacity: 1; }
-.bm-address button:focus-visible { outline: 2px solid var(--bm-accent); }
+.bm-address button:focus-visible { outline: 2px solid var(--accent); }
 /* "Copied!" covers the end of the address for two seconds. A blocked copy is explained below it. */
 .bm-address [role=status]:not(:empty) {
   position: absolute;
   inset-inline-end: 3.125rem;
   padding: 0.125rem 0.75rem;
-  border-radius: 0.2rem;
-  background: #078662;
-  color: white;
+  border-radius: var(--radius);
+  background: var(--ok-ink);
+  color: var(--bg);
   font-size: 0.9rem;
 }
 .bm-address.blocked [role=status] {
@@ -139,9 +105,9 @@ header .social-icons a:hover { text-decoration: underline; }
   .bm-address button { display: none; }
 }
 .bm-notice {
-  border-inline-start: 0.25rem solid var(--bm-accent);
+  border-inline-start: 0.25rem solid var(--accent);
   padding-inline-start: 1rem;
-  color: var(--bm-ink);
+  color: var(--ink);
 }
 :is(.bm-table, [data-has-hero] table, .bm-clients table) {
   display: table;
@@ -152,7 +118,7 @@ header .social-icons a:hover { text-decoration: underline; }
   text-align: start;
   vertical-align: top;
   padding: 0.625rem 0;
-  border-bottom: 1px solid var(--bm-border);
+  border-bottom: 1px solid var(--line);
 }
 :is(.bm-table, [data-has-hero] table, .bm-clients table) :is(th, td):first-child { padding-inline-end: 0.75rem; }
 @media (width < 32rem) {
