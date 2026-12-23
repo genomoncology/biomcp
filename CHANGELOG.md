@@ -7,7 +7,7 @@ This release fixes what new users ran into in 1.0.0. It removes no command, opti
 ### Drug labels
 
 - **A label section name BioMCP doesn't know is no longer reported as missing from the label.** In 1.0.0, `--label-section indications` answered that a label has no indications section. It now reads `indications_and_usage` and says so. A name BioMCP can't place is refused with exit code 2, and `next` lists the label's sections. In a comma-separated list, the known sections still return their text.
-- `get drug NAME label` says in one sentence whether the label it read has a boxed warning section, in the new field `boxed_warning_notice`.
+- `get drug NAME label` says whether the label it read has a boxed warning section, in the new field `boxed_warning_notice`. If that label has none, or BioMCP can't tell, and the drug has other labels, it also says that BioMCP did not check them and gives the command that does.
 
 ### For people at a terminal
 

@@ -1,0 +1,2167 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22flecainide%20acetate%22%20OR%20openfda.generic_name%3A%22flecainide%20acetate%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797989944,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 747,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-21",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 35
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260611",
+              "id": "e9e0eab5-efc5-4bac-8d46-0bce60b2fcc5",
+              "openfda": {
+                "application_number": [
+                  "ANDA075442"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Amneal Pharmaceuticals of New York LLC"
+                ],
+                "product_ndc": [
+                  "53746-641",
+                  "53746-642",
+                  "53746-643"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "e9e0eab5-efc5-4bac-8d46-0bce60b2fcc5"
+                ],
+                "spl_set_id": [
+                  "ee9595d5-08a1-4529-9215-ddc3c7f929c4"
+                ],
+                "package_ndc": [
+                  "53746-641-01",
+                  "53746-641-10",
+                  "53746-642-01",
+                  "53746-642-10",
+                  "53746-643-01",
+                  "53746-643-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0353746643018"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "ee9595d5-08a1-4529-9215-ddc3c7f929c4",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;641 Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;642 Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;643"
+              ],
+              "version": "11",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide is indicated for the prevention of - paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms - paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms. Flecainide is also indicated for the prevention of - documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician, are life-threatening. Use of flecainide for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide should not be used in patients with recent myocardial infarction (see Boxed WARNINGS ). Use of flecainide in chronic atrial fibrillation has not been adequately studied and is not recommended (see Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260529",
+              "id": "52eef22b-3545-b398-e063-6394a90aec29",
+              "openfda": {
+                "application_number": [
+                  "ANDA215599"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Epic Pharma, LLC"
+                ],
+                "product_ndc": [
+                  "42806-817",
+                  "42806-818",
+                  "42806-819"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "52eef22b-3545-b398-e063-6394a90aec29"
+                ],
+                "spl_set_id": [
+                  "74c1eb2a-a37f-4f33-86bf-51e0d1d0c2bc"
+                ],
+                "package_ndc": [
+                  "42806-817-01",
+                  "42806-818-01",
+                  "42806-819-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0342806818015",
+                  "0342806817018",
+                  "0342806819012"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "74c1eb2a-a37f-4f33-86bf-51e0d1d0c2bc",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN FLECAINIDE ACETATE FLECAINIDE YH;777 Flecainide Acetate flecainide acetate MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN FLECAINIDE ACETATE FLECAINIDE YH;717 Flecainide Acetate flecainide acetate MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN FLECAINIDE ACETATE FLECAINIDE YH;711"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets, USP are indicated for the prevention of: paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets, USP are also indicated for the prevention of: documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets, USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets, USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS .) Use of Flecainide Acetate Tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260508",
+              "id": "d1f9c698-47c7-46f7-9e8a-f31610f0e6cf",
+              "openfda": {
+                "application_number": [
+                  "ANDA210683"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2577"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886666"
+                ],
+                "spl_id": [
+                  "d1f9c698-47c7-46f7-9e8a-f31610f0e6cf"
+                ],
+                "spl_set_id": [
+                  "a30103c5-a261-49a5-a7b3-f43eb77e87b7"
+                ],
+                "package_ndc": [
+                  "71335-2577-4",
+                  "71335-2577-5",
+                  "71335-2577-1",
+                  "71335-2577-2",
+                  "71335-2577-3"
+                ],
+                "original_packager_product_ndc": [
+                  "76385-146"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "a30103c5-a261-49a5-a7b3-f43eb77e87b7",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate FLECAINIDE ACETATE FLECAINIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN BPL026 flecainide structural formula"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of: \u2022paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of: \u2022Documented ventricular arrhythmias, such as sustained ventricular tachycardia (sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, their use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. ( See BOXED WARNINGS . ) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. ( See BOXED WARNINGS . ) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affect survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260226",
+              "id": "4bc04d15-e3ce-d29c-e063-6294a90a0103",
+              "openfda": {
+                "application_number": [
+                  "ANDA210683"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "PD-Rx Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "72789-385"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "4bc04d15-e3ce-d29c-e063-6294a90a0103"
+                ],
+                "spl_set_id": [
+                  "2b336028-1e13-4ef7-b75e-345bc9c06f9a"
+                ],
+                "package_ndc": [
+                  "72789-385-60",
+                  "72789-385-01",
+                  "72789-385-93"
+                ],
+                "original_packager_product_ndc": [
+                  "76385-145"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "2b336028-1e13-4ef7-b75e-345bc9c06f9a",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, PREGELATINIZED CORN HYDROGENATED OLIVE OIL FLECAINIDE ACETATE FLECAINIDE BPL025"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of: \u2022paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of: \u2022Documented ventricular arrhythmias, such as sustained ventricular tachycardia (sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, their use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. ( See BOXED WARNINGS . ) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. ( See BOXED WARNINGS . ) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affect survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260226",
+              "id": "4bc0523c-158e-9ad2-e063-6294a90a5b87",
+              "openfda": {
+                "application_number": [
+                  "ANDA210683"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "PD-Rx Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "72789-384"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886671"
+                ],
+                "spl_id": [
+                  "4bc0523c-158e-9ad2-e063-6294a90a5b87"
+                ],
+                "spl_set_id": [
+                  "45d39dff-22d9-4c04-af26-0cffd41abaa8"
+                ],
+                "package_ndc": [
+                  "72789-384-60",
+                  "72789-384-01",
+                  "72789-384-93"
+                ],
+                "original_packager_product_ndc": [
+                  "76385-147"
+                ],
+                "upc": [
+                  "0372789384016"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "45d39dff-22d9-4c04-af26-0cffd41abaa8",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE CROSCARMELLOSE SODIUM STARCH, PREGELATINIZED CORN FLECAINIDE ACETATE FLECAINIDE BPL027"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of: \u2022paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of: \u2022Documented ventricular arrhythmias, such as sustained ventricular tachycardia (sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, their use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. ( See BOXED WARNINGS . ) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. ( See BOXED WARNINGS . ) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affect survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260226",
+              "id": "4bc0370f-21ea-1acb-e063-6394a90ad768",
+              "openfda": {
+                "application_number": [
+                  "ANDA210683"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "PD-Rx Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "72789-383"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886666"
+                ],
+                "spl_id": [
+                  "4bc0370f-21ea-1acb-e063-6394a90ad768"
+                ],
+                "spl_set_id": [
+                  "abcb261b-30ae-4eb1-baf0-e9667a2bd8cf"
+                ],
+                "package_ndc": [
+                  "72789-383-60",
+                  "72789-383-01",
+                  "72789-383-93"
+                ],
+                "original_packager_product_ndc": [
+                  "76385-146"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "abcb261b-30ae-4eb1-baf0-e9667a2bd8cf",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE CROSCARMELLOSE SODIUM STARCH, PREGELATINIZED CORN FLECAINIDE ACETATE FLECAINIDE BPL026"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of: \u2022paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of: \u2022Documented ventricular arrhythmias, such as sustained ventricular tachycardia (sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, their use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. ( See BOXED WARNINGS . ) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. ( See BOXED WARNINGS . ) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affect survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260206",
+              "id": "89eba7bc-b9e6-4132-901c-7c95963039e0",
+              "openfda": {
+                "application_number": [
+                  "ANDA215599"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-3063"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886666"
+                ],
+                "spl_id": [
+                  "89eba7bc-b9e6-4132-901c-7c95963039e0"
+                ],
+                "spl_set_id": [
+                  "8a900f29-85e1-464c-ae9e-44dc7cf11f46"
+                ],
+                "package_ndc": [
+                  "71335-3063-1",
+                  "71335-3063-2",
+                  "71335-3063-3",
+                  "71335-3063-4",
+                  "71335-3063-5"
+                ],
+                "original_packager_product_ndc": [
+                  "42806-818"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "8a900f29-85e1-464c-ae9e-44dc7cf11f46",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN FLECAINIDE ACETATE FLECAINIDE YH;717 Structural formula for Flecainide Acetate"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets, USP are indicated for the prevention of: paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets, USP are also indicated for the prevention of: documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets, USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets, USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS .) Use of Flecainide Acetate Tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260204",
+              "id": "7f3745b5-2c12-438a-bbdb-32e1803b73f3",
+              "openfda": {
+                "application_number": [
+                  "ANDA215599"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2995"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "7f3745b5-2c12-438a-bbdb-32e1803b73f3"
+                ],
+                "spl_set_id": [
+                  "5cfa10ba-dfe8-42ab-81b3-8cca657aba07"
+                ],
+                "package_ndc": [
+                  "71335-2995-1",
+                  "71335-2995-2",
+                  "71335-2995-3",
+                  "71335-2995-4",
+                  "71335-2995-5"
+                ],
+                "original_packager_product_ndc": [
+                  "42806-817"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "5cfa10ba-dfe8-42ab-81b3-8cca657aba07",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN FLECAINIDE ACETATE FLECAINIDE YH;777 Structural formula for Flecainide Acetate"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets, USP are indicated for the prevention of: paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets, USP are also indicated for the prevention of: documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets, USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets, USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS .) Use of Flecainide Acetate Tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260204",
+              "id": "b840330d-c2a7-4b52-83f2-d935e0f3f00e",
+              "openfda": {
+                "application_number": [
+                  "ANDA215599"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2523"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886671"
+                ],
+                "spl_id": [
+                  "b840330d-c2a7-4b52-83f2-d935e0f3f00e"
+                ],
+                "spl_set_id": [
+                  "b821ec16-93ff-4569-9fbb-4f3842c58bec"
+                ],
+                "package_ndc": [
+                  "71335-2523-1",
+                  "71335-2523-2",
+                  "71335-2523-3",
+                  "71335-2523-4"
+                ],
+                "original_packager_product_ndc": [
+                  "42806-819"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "b821ec16-93ff-4569-9fbb-4f3842c58bec",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN FLECAINIDE ACETATE FLECAINIDE YH;711 Structural formula for Flecainide Acetate"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets, USP are indicated for the prevention of: paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets, USP are also indicated for the prevention of: documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets, USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets, USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS .) Use of Flecainide Acetate Tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260127",
+              "id": "6e5f6cbe-c7eb-4168-b02b-119798e895d6",
+              "openfda": {
+                "application_number": [
+                  "ANDA210683"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "UNICHEM PHARMACEUTICALS (USA), INC."
+                ],
+                "product_ndc": [
+                  "76385-145",
+                  "76385-146",
+                  "76385-147"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "6e5f6cbe-c7eb-4168-b02b-119798e895d6"
+                ],
+                "spl_set_id": [
+                  "5b33e96a-8336-46c4-aac7-4a6c0039cc80"
+                ],
+                "package_ndc": [
+                  "76385-145-01",
+                  "76385-145-60",
+                  "76385-146-01",
+                  "76385-146-60",
+                  "76385-147-60",
+                  "76385-147-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "5b33e96a-8336-46c4-aac7-4a6c0039cc80",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate FLECAINIDE ACETATE FLECAINIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, PREGELATINIZED CORN HYDROGENATED OLIVE OIL BPL025 Flecainide Acetate flecainide acetate FLECAINIDE ACETATE FLECAINIDE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE CROSCARMELLOSE SODIUM STARCH, PREGELATINIZED CORN BPL026 Flecainide Acetate flecainide acetate FLECAINIDE ACETATE FLECAINIDE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE CROSCARMELLOSE SODIUM STARCH, PREGELATINIZED CORN BPL027"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of: \u2022paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of: \u2022Documented ventricular arrhythmias, such as sustained ventricular tachycardia (sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, their use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. ( See BOXED WARNINGS . ) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. ( See BOXED WARNINGS . ) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affect survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260111",
+              "id": "48253893-9512-565b-e063-6294a90a8ad8",
+              "openfda": {
+                "application_number": [
+                  "ANDA075442"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "AvPAK"
+                ],
+                "product_ndc": [
+                  "50268-320",
+                  "50268-321",
+                  "50268-322"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "48253893-9512-565b-e063-6294a90a8ad8"
+                ],
+                "spl_set_id": [
+                  "f53e1a49-6185-6db4-c867-ffd1241a8cb7"
+                ],
+                "package_ndc": [
+                  "50268-320-11",
+                  "50268-320-15",
+                  "50268-321-11",
+                  "50268-321-15",
+                  "50268-322-11",
+                  "50268-322-15"
+                ],
+                "original_packager_product_ndc": [
+                  "53746-641",
+                  "53746-642",
+                  "53746-643"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "f53e1a49-6185-6db4-c867-ffd1241a8cb7",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;641 Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;642 Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;643"
+              ],
+              "version": "9",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide is indicated for the prevention of - paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms - paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms. Flecainide is also indicated for the prevention of - documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician, are life-threatening. Use of flecainide for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide should not be used in patients with recent myocardial infarction (see Boxed WARNINGS ). Use of flecainide in chronic atrial fibrillation has not been adequately studied and is not recommended (see Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20260106",
+              "id": "f01dc898-446e-4f1c-ad65-f91b98169516",
+              "openfda": {
+                "application_number": [
+                  "ANDA075442"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-6810"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "f01dc898-446e-4f1c-ad65-f91b98169516"
+                ],
+                "spl_set_id": [
+                  "166aa9e4-3402-4ebd-baa5-07a8da8aae56"
+                ],
+                "package_ndc": [
+                  "50090-6810-0"
+                ],
+                "original_packager_product_ndc": [
+                  "53746-641"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "166aa9e4-3402-4ebd-baa5-07a8da8aae56",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;641"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide is indicated for the prevention of - paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms - paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms. Flecainide is also indicated for the prevention of - documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician, are life-threatening. Use of flecainide for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide should not be used in patients with recent myocardial infarction (see Boxed WARNINGS ). Use of flecainide in chronic atrial fibrillation has not been adequately studied and is not recommended (see Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20251126",
+              "id": "77dd2073-3743-4fbc-9f9b-217d1d788b63",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-2968"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886666"
+                ],
+                "spl_id": [
+                  "77dd2073-3743-4fbc-9f9b-217d1d788b63"
+                ],
+                "spl_set_id": [
+                  "1a2a5e08-2697-4a00-94fe-de07148acbd9"
+                ],
+                "package_ndc": [
+                  "50090-2968-0"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-381"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "1a2a5e08-2697-4a00-94fe-de07148acbd9",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE SILICA MICROCRYSTALLINE CELLULOSE ZEA MAYS (CORN) STARCH CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;381;100"
+              ],
+              "version": "11",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20251103",
+              "id": "b5726fa0-1d91-4235-9a77-b06e5b54cbf9",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-1762"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886671"
+                ],
+                "spl_id": [
+                  "b5726fa0-1d91-4235-9a77-b06e5b54cbf9"
+                ],
+                "spl_set_id": [
+                  "bc304b04-9373-4e47-905d-6b3367ad3be7"
+                ],
+                "package_ndc": [
+                  "72162-1762-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-382"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "bc304b04-9373-4e47-905d-6b3367ad3be7",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;382;150 flecainide"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20251103",
+              "id": "d7ef3cfb-c310-4d8b-b8a6-bdf4dedfd642",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-1761"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886666"
+                ],
+                "spl_id": [
+                  "d7ef3cfb-c310-4d8b-b8a6-bdf4dedfd642"
+                ],
+                "spl_set_id": [
+                  "cf143926-439b-4005-be0e-1e049b44c044"
+                ],
+                "package_ndc": [
+                  "72162-1761-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-381"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "cf143926-439b-4005-be0e-1e049b44c044",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;381;100 flecainide"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20251103",
+              "id": "d3d69961-0cb7-4439-acdf-99bec2148aac",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "72162-1760"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "d3d69961-0cb7-4439-acdf-99bec2148aac"
+                ],
+                "spl_set_id": [
+                  "d34fae51-3658-4456-b3ea-1217f0f52260"
+                ],
+                "package_ndc": [
+                  "72162-1760-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-380"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "d34fae51-3658-4456-b3ea-1217f0f52260",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;380 flecainide"
+              ],
+              "version": "101",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20250923",
+              "id": "f0ea084d-e915-46dd-a726-56dbce934a27",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-1487"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "f0ea084d-e915-46dd-a726-56dbce934a27"
+                ],
+                "spl_set_id": [
+                  "f0416c8c-faae-4e31-aa50-1fb7df10abf0"
+                ],
+                "package_ndc": [
+                  "71335-1487-1",
+                  "71335-1487-2",
+                  "71335-1487-3",
+                  "71335-1487-4",
+                  "71335-1487-5"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-380"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "f0416c8c-faae-4e31-aa50-1fb7df10abf0",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;380 flecainide"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20250910",
+              "id": "90b6ca54-dac4-43e7-b75e-dbee6370c2f8",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-9184"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "90b6ca54-dac4-43e7-b75e-dbee6370c2f8"
+                ],
+                "spl_set_id": [
+                  "9929c166-8ba3-4159-a5f9-4618d5d227b0"
+                ],
+                "package_ndc": [
+                  "63629-9184-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-380"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "9929c166-8ba3-4159-a5f9-4618d5d227b0",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;380 flecainide"
+              ],
+              "version": "103",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20250909",
+              "id": "3e665020-7874-2ae3-e063-6394a90ac9c7",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "Golden State Medical Supply, Inc."
+                ],
+                "product_ndc": [
+                  "51407-018",
+                  "51407-019",
+                  "51407-020"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "3e665020-7874-2ae3-e063-6394a90ac9c7"
+                ],
+                "spl_set_id": [
+                  "74355cd2-b50e-0dc2-e053-2a91aa0aa164"
+                ],
+                "package_ndc": [
+                  "51407-019-01",
+                  "51407-019-60",
+                  "51407-018-01",
+                  "51407-020-01"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-381",
+                  "62559-380",
+                  "62559-382"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "74355cd2-b50e-0dc2-e053-2a91aa0aa164",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE FLECAINIDE ACETATE FLECAINIDE off-white ANI;381;100 Flecainide Acetate Flecainide Acetate Tablet SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE FLECAINIDE ACETATE FLECAINIDE off-white ANI;380 Flecainide Acetate Flecainide Acetate Tablet SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE FLECAINIDE ACETATE FLECAINIDE off-white ANI;382;150"
+              ],
+              "version": "10",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20250829",
+              "id": "f2b5a016-df67-45ce-933e-b1f39c8aa6d0",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-1981"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886671"
+                ],
+                "spl_id": [
+                  "f2b5a016-df67-45ce-933e-b1f39c8aa6d0"
+                ],
+                "spl_set_id": [
+                  "2028149f-6fc0-455c-bac5-729eeaa4aee5"
+                ],
+                "package_ndc": [
+                  "63629-1981-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-382"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "2028149f-6fc0-455c-bac5-729eeaa4aee5",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;382;150 flecainide"
+              ],
+              "version": "103",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20250829",
+              "id": "53e01a4a-d6ee-4f76-94ce-40fbede5eeae",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-1945"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886666"
+                ],
+                "spl_id": [
+                  "53e01a4a-d6ee-4f76-94ce-40fbede5eeae"
+                ],
+                "spl_set_id": [
+                  "8dc86db1-2a09-4625-80eb-ff6ce9de2d7a"
+                ],
+                "package_ndc": [
+                  "63629-1945-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-381"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "8dc86db1-2a09-4625-80eb-ff6ce9de2d7a",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;381;100 flecainide"
+              ],
+              "version": "104",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20250728",
+              "id": "74b708a0-2859-4efd-98a6-0c2f04d20114",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "ANI Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "62559-380",
+                  "62559-381",
+                  "62559-382"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "74b708a0-2859-4efd-98a6-0c2f04d20114"
+                ],
+                "spl_set_id": [
+                  "5a12889a-52ce-4dc4-9240-22d126f071ac"
+                ],
+                "package_ndc": [
+                  "62559-380-01",
+                  "62559-381-01",
+                  "62559-382-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0362559380010",
+                  "0362559382014",
+                  "0362559381017"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "5a12889a-52ce-4dc4-9240-22d126f071ac",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;380 Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;381;100 Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;382;150"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20250623",
+              "id": "142e3bd5-63ba-4882-86c5-94649daa52f2",
+              "openfda": {
+                "application_number": [
+                  "ANDA210683"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2655"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886671"
+                ],
+                "spl_id": [
+                  "142e3bd5-63ba-4882-86c5-94649daa52f2"
+                ],
+                "spl_set_id": [
+                  "bf810a3b-1a71-4a05-bf54-d5a6caba444b"
+                ],
+                "package_ndc": [
+                  "71335-2655-1",
+                  "71335-2655-2",
+                  "71335-2655-3",
+                  "71335-2655-4"
+                ],
+                "original_packager_product_ndc": [
+                  "76385-147"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "bf810a3b-1a71-4a05-bf54-d5a6caba444b",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate FLECAINIDE ACETATE FLECAINIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN BPL027 flecainide structural formula"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of: \u2022paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of: \u2022Documented ventricular arrhythmias, such as sustained ventricular tachycardia (sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, their use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. ( See BOXED WARNINGS . ) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. ( See BOXED WARNINGS . ) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affect survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20241204",
+              "id": "e34a6adf-8794-426e-9e43-11060803a90d",
+              "openfda": {
+                "application_number": [
+                  "ANDA076278"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Hikma Pharmaceuticals USA Inc."
+                ],
+                "product_ndc": [
+                  "0054-0010",
+                  "0054-0011",
+                  "0054-0012"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "e34a6adf-8794-426e-9e43-11060803a90d"
+                ],
+                "spl_set_id": [
+                  "4f6b78d4-8ac8-464b-bb78-ee70cbc97898"
+                ],
+                "package_ndc": [
+                  "0054-0010-25",
+                  "0054-0010-21",
+                  "0054-0010-20",
+                  "0054-0011-25",
+                  "0054-0011-21",
+                  "0054-0011-20",
+                  "0054-0012-21",
+                  "0054-0012-25",
+                  "0054-0012-20"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0300540011215"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "4f6b78d4-8ac8-464b-bb78-ee70cbc97898",
+              "spl_product_data_elements": [
+                "Flecainide Acetate flecainide acetate FLECAINIDE ACETATE FLECAINIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN HYDROGENATED COTTONSEED OIL 54024 Flecainide Acetate flecainide acetate FLECAINIDE ACETATE FLECAINIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN HYDROGENATED COTTONSEED OIL 54070 Flecainide Acetate flecainide acetate FLECAINIDE ACETATE FLECAINIDE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM STARCH, CORN HYDROGENATED COTTONSEED OIL 54150"
+              ],
+              "version": "11",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate is indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate is also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS .) Use of flecainide acetate in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20241113",
+              "id": "c97a62d4-b357-486d-a0be-6a87af13f749",
+              "openfda": {
+                "application_number": [
+                  "ANDA202821"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-5306"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "c97a62d4-b357-486d-a0be-6a87af13f749"
+                ],
+                "spl_set_id": [
+                  "475a52a9-f18c-4a69-91f0-8f5e601f4336"
+                ],
+                "package_ndc": [
+                  "50090-5306-0"
+                ],
+                "original_packager_product_ndc": [
+                  "57237-063"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "475a52a9-f18c-4a69-91f0-8f5e601f4336",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE ZEA MAYS (CORN) STARCH White to Off-white Biconvex CC;11"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of \u2014 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2014 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of \u2014 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate tablets, USP are not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. (See BOXED WARNINGS .) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See BOXED WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20241028",
+              "id": "25893d71-9846-59aa-e063-6294a90a3f48",
+              "openfda": {
+                "application_number": [
+                  "ANDA079164"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Chartwell RX, LLC"
+                ],
+                "product_ndc": [
+                  "62135-660",
+                  "62135-661",
+                  "62135-662"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "25893d71-9846-59aa-e063-6294a90a3f48"
+                ],
+                "spl_set_id": [
+                  "a604aee4-30d5-4007-9882-98137d0d867f"
+                ],
+                "package_ndc": [
+                  "62135-660-60",
+                  "62135-661-60",
+                  "62135-662-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0362135661601",
+                  "0362135662608",
+                  "0362135660604"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "a604aee4-30d5-4007-9882-98137d0d867f",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate SILICON DIOXIDE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE METHYLCELLULOSE, UNSPECIFIED STEARIC ACID FLECAINIDE ACETATE FLECAINIDE white to off white CE;100 Flecainide Acetate Flecainide Acetate SILICON DIOXIDE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE METHYLCELLULOSE, UNSPECIFIED STEARIC ACID FLECAINIDE ACETATE FLECAINIDE white to off white C;E;101 Flecainide Acetate Flecainide Acetate SILICON DIOXIDE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE METHYLCELLULOSE, UNSPECIFIED STEARIC ACID FLECAINIDE ACETATE FLECAINIDE white to off white C;E;102"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate is indicated for the prevention of \u2014 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2014 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate is also indicated for the prevention of \u2014 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS .) Use of flecainide acetate in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20241025",
+              "id": "2d832566-4d97-4605-a207-04c4a0214213",
+              "openfda": {
+                "application_number": [
+                  "ANDA075442"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Amneal Pharmaceuticals LLC"
+                ],
+                "product_ndc": [
+                  "65162-641",
+                  "65162-642",
+                  "65162-643"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "2d832566-4d97-4605-a207-04c4a0214213"
+                ],
+                "spl_set_id": [
+                  "d462d58e-fc3c-4c92-a210-e135eb1f4b77"
+                ],
+                "package_ndc": [
+                  "65162-641-10",
+                  "65162-641-11",
+                  "65162-642-10",
+                  "65162-642-11",
+                  "65162-643-10",
+                  "65162-643-11"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0365162641103",
+                  "0365162643107",
+                  "0365162642100"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "d462d58e-fc3c-4c92-a210-e135eb1f4b77",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;641 Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;642 Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE AN;643"
+              ],
+              "version": "16",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide is indicated for the prevention of - paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms - paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms. Flecainide is also indicated for the prevention of - documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician, are life-threatening. Use of flecainide for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide should not be used in patients with recent myocardial infarction (see Boxed WARNINGS ). Use of flecainide in chronic atrial fibrillation has not been adequately studied and is not recommended (see Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20241001",
+              "id": "ee590951-cce8-4a1e-b3bd-ae0b610ebda9",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "Proficient Rx LP"
+                ],
+                "product_ndc": [
+                  "82804-155"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "ee590951-cce8-4a1e-b3bd-ae0b610ebda9"
+                ],
+                "spl_set_id": [
+                  "ee590951-cce8-4a1e-b3bd-ae0b610ebda9"
+                ],
+                "package_ndc": [
+                  "82804-155-30"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-380"
+                ],
+                "upc": [
+                  "0382804155309"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "ee590951-cce8-4a1e-b3bd-ae0b610ebda9",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;380"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20240524",
+              "id": "d2b04520-2e5c-4986-949a-7ec3919022d2",
+              "openfda": {
+                "application_number": [
+                  "ANDA202821"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2172"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886671"
+                ],
+                "spl_id": [
+                  "d2b04520-2e5c-4986-949a-7ec3919022d2"
+                ],
+                "spl_set_id": [
+                  "6b73e32f-851b-4503-8296-e5db3a584b75"
+                ],
+                "package_ndc": [
+                  "71335-2172-1",
+                  "71335-2172-2",
+                  "71335-2172-3",
+                  "71335-2172-4"
+                ],
+                "original_packager_product_ndc": [
+                  "57237-065"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "6b73e32f-851b-4503-8296-e5db3a584b75",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE STARCH, CORN White to Off-white Biconvex 1;3;CC Chemical Structure"
+              ],
+              "version": "102",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of \u2014 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2014 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of \u2014 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate tablets, USP are not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. (See BOXED WARNINGS .) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See BOXED WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20240403",
+              "id": "1a02594a-dc61-44e8-939f-41786366f079",
+              "openfda": {
+                "application_number": [
+                  "ANDA202821"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-7982"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886666"
+                ],
+                "spl_id": [
+                  "1a02594a-dc61-44e8-939f-41786366f079"
+                ],
+                "spl_set_id": [
+                  "2013e6ef-9141-42c3-8ea8-285840ecdd15"
+                ],
+                "package_ndc": [
+                  "63629-7982-4",
+                  "63629-7982-1",
+                  "63629-7982-2",
+                  "63629-7982-3"
+                ],
+                "original_packager_product_ndc": [
+                  "57237-064"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "2013e6ef-9141-42c3-8ea8-285840ecdd15",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE STARCH, CORN White to Off-white Biconvex 1;2;CC Chemical Structure"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of \u2014 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2014 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of \u2014 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate tablets, USP are not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. (See BOXED WARNINGS .) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See BOXED WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20240403",
+              "id": "3d65643b-e585-4e81-8792-9089e0fbabd6",
+              "openfda": {
+                "application_number": [
+                  "ANDA202821"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-7979"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "3d65643b-e585-4e81-8792-9089e0fbabd6"
+                ],
+                "spl_set_id": [
+                  "5d6a4772-663e-468d-a8e1-4085e1b32bf7"
+                ],
+                "package_ndc": [
+                  "63629-7979-5",
+                  "63629-7979-3",
+                  "63629-7979-1",
+                  "63629-7979-2",
+                  "63629-7979-4"
+                ],
+                "original_packager_product_ndc": [
+                  "57237-063"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "5d6a4772-663e-468d-a8e1-4085e1b32bf7",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE STARCH, CORN White to Off-white Biconvex CC;11 Chemical Structure"
+              ],
+              "version": "104",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of \u2014 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2014 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of \u2014 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate tablets, USP are not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. (See BOXED WARNINGS .) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See BOXED WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20240109",
+              "id": "c100187f-d40e-4ffe-aab7-068a9f3bd7b9",
+              "openfda": {
+                "application_number": [
+                  "ANDA202821"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Aurobindo Pharma Limited"
+                ],
+                "product_ndc": [
+                  "65862-621",
+                  "65862-622",
+                  "65862-623"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "c100187f-d40e-4ffe-aab7-068a9f3bd7b9"
+                ],
+                "spl_set_id": [
+                  "14e89448-3a18-42e3-8537-2589be1ef94e"
+                ],
+                "package_ndc": [
+                  "65862-621-30",
+                  "65862-621-01",
+                  "65862-621-99",
+                  "65862-622-30",
+                  "65862-622-01",
+                  "65862-622-99",
+                  "65862-623-30",
+                  "65862-623-01",
+                  "65862-623-99"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0365862622303",
+                  "0365862621306",
+                  "0365862623300"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "14e89448-3a18-42e3-8537-2589be1ef94e",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE STARCH, CORN White to Off-white Biconvex CC;11 Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE STARCH, CORN White to Off-white Biconvex 1;2;CC Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE STARCH, CORN White to Off-white Biconvex 1;3;CC"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of \u2014 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2014 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of \u2014 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate tablets, USP are not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. (See BOXED WARNINGS .) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See BOXED WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20240109",
+              "id": "c6b596c3-30c8-4bf6-89f6-03026358a3c6",
+              "openfda": {
+                "application_number": [
+                  "ANDA202821"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "Rising Pharma Holdings, Inc."
+                ],
+                "product_ndc": [
+                  "57237-063",
+                  "57237-064",
+                  "57237-065"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662",
+                  "886666",
+                  "886671"
+                ],
+                "spl_id": [
+                  "c6b596c3-30c8-4bf6-89f6-03026358a3c6"
+                ],
+                "spl_set_id": [
+                  "e56335c1-5508-4136-bd2e-18385623e497"
+                ],
+                "package_ndc": [
+                  "57237-063-01",
+                  "57237-064-01",
+                  "57237-065-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0357237064016",
+                  "0357237063019",
+                  "0357237065013"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "e56335c1-5508-4136-bd2e-18385623e497",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE STARCH, CORN White to Off-white Biconvex CC;11 Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE STARCH, CORN White to Off-white Biconvex 1;2;CC Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE CROSCARMELLOSE SODIUM HYDROGENATED COTTONSEED OIL MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE STARCH, CORN White to Off-white Biconvex 1;3;CC"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, flecainide acetate tablets, USP are indicated for the prevention of \u2014 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2014 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide acetate tablets, USP are also indicated for the prevention of \u2014 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of flecainide acetate tablets, USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of flecainide acetate tablets, USP are not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of flecainide acetate tablets, USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide acetate tablets, USP should not be used in patients with recent myocardial infarction. (See BOXED WARNINGS .) Use of flecainide acetate tablets, USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See BOXED WARNINGS .) As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of flecainide acetate tablets, USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20231130",
+              "id": "78ac1148-3977-4e81-a57f-d09c59a41267",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-6035"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "78ac1148-3977-4e81-a57f-d09c59a41267"
+                ],
+                "spl_set_id": [
+                  "179e3821-0342-4b84-96bb-3fcab213d74f"
+                ],
+                "package_ndc": [
+                  "50090-6035-0"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-380"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "179e3821-0342-4b84-96bb-3fcab213d74f",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;380"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            },
+            {
+              "effective_time": "20231106",
+              "id": "9e105555-1a8f-4303-b12e-a7811b586a47",
+              "openfda": {
+                "application_number": [
+                  "ANDA075882"
+                ],
+                "brand_name": [
+                  "Flecainide Acetate"
+                ],
+                "generic_name": [
+                  "FLECAINIDE ACETATE TABLET"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-1946"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "FLECAINIDE ACETATE"
+                ],
+                "rxcui": [
+                  "886662"
+                ],
+                "spl_id": [
+                  "9e105555-1a8f-4303-b12e-a7811b586a47"
+                ],
+                "spl_set_id": [
+                  "5dc5b522-f16f-4b3b-b325-f4ace495f966"
+                ],
+                "package_ndc": [
+                  "63629-1946-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62559-380"
+                ],
+                "unii": [
+                  "M8U465Q1WQ"
+                ]
+              },
+              "set_id": "5dc5b522-f16f-4b3b-b325-f4ace495f966",
+              "spl_product_data_elements": [
+                "Flecainide Acetate Flecainide Acetate Tablet FLECAINIDE ACETATE FLECAINIDE SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE STARCH, CORN CROSCARMELLOSE SODIUM SODIUM STEARYL FUMARATE MAGNESIUM STEARATE off-white ANI;380 flecainide"
+              ],
+              "version": "103",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE In patients without structural heart disease, Flecainide Acetate Tablets USP are indicated for the prevention of: \u2022 paroxysmal supraventricular tachycardias (PSVT), including atrioventricular nodal reentrant tachycardia, atrioventricular reentrant tachycardia and other supraventricular tachycardias of unspecified mechanism associated with disabling symptoms \u2022 paroxysmal atrial fibrillation/flutter (PAF) associated with disabling symptoms Flecainide Acetate Tablets USP are also indicated for the prevention of: \u2022 documented ventricular arrhythmias, such as sustained ventricular tachycardia ( sustained VT), that in the judgment of the physician are life-threatening. Use of Flecainide Acetate Tablets USP for the treatment of sustained VT, like other antiarrhythmics, should be initiated in the hospital. The use of Flecainide Acetate Tablets USP is not recommended in patients with less severe ventricular arrhythmias even if the patients are symptomatic. Because of the proarrhythmic effects of Flecainide Acetate Tablets USP, its use should be reserved for patients in whom, in the opinion of the physician, the benefits of treatment outweigh the risks. Flecainide Acetate Tablets USP should not be used in patients with recent myocardial infarction. (See Boxed WARNINGS ). Use of Flecainide Acetate Tablets USP in chronic atrial fibrillation has not been adequately studied and is not recommended. (See Boxed WARNINGS ). As is the case for other antiarrhythmic agents, there is no evidence from controlled trials that the use of Flecainide Acetate Tablets USP favorably affects survival or the incidence of sudden death."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

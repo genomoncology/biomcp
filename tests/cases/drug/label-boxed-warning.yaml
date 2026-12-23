@@ -15,7 +15,7 @@
       "expect": {
         "/status": "complete",
         "/result/identity/name": "ZELBORAF",
-        "/result/boxed_warning_notice": "This label (ZELBORAF, version 29) has no boxed warning section. A few labels put the warning under another heading.",
+        "/result/boxed_warning_notice": "This label (ZELBORAF, version 29) has no boxed warning section, but it may print the warning under another heading, such as Warnings.",
         "/result/hint": "pass sections as label_section (--label-section on the command line), several separated by commas, to read their text",
         "/result/sections": {
           "excludes": "boxed_warning"

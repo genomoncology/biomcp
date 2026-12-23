@@ -98,7 +98,7 @@ pub fn run_with_arm_projection(
         Request::SearchDisease(query) => crate::disease::search(cx, query),
         Request::GetDisease(query) => crate::disease::get(cx, query),
         Request::SearchDrug(query) => drug_search(cx, query),
-        Request::GetDrug(query) => crate::drug::get(cx, query),
+        Request::GetDrug(query) => drug_get(cx, query),
         Request::GetDrugBatch(query) => crate::status::empty(
             (biomcp_types::DrugBatch {
                 items: Box::default(),
@@ -137,12 +137,19 @@ pub fn run_with_arm_projection(
 pub fn run_drug_parts(cx: &Ctx<'_>, parts: &[biomcp_types::DrugGet]) -> Vec<Outcome> {
     let mut outcomes = crate::drug::get_parts(cx, parts);
     for (part, out) in parts.iter().zip(&mut outcomes) {
+        crate::drug::others_unchecked(part, out);
         let request = Request::GetDrug(part.clone());
         crate::publish::finish(out, &request);
         crate::status::settle_get(out, &request);
         crate::route_scope::explain(&request, out);
     }
     outcomes
+}
+
+fn drug_get(cx: &Ctx<'_>, query: &biomcp_types::DrugGet) -> Outcome {
+    let mut out = crate::drug::get(cx, query);
+    crate::drug::others_unchecked(query, &mut out);
+    out
 }
 
 fn drug_search(cx: &Ctx<'_>, query: &biomcp_types::DrugSearch) -> Outcome {

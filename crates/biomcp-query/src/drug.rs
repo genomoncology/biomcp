@@ -41,6 +41,7 @@ mod who_eml;
 mod widen;
 pub(crate) mod withdrawals;
 use crate::{Ctx, Outcome, status};
+pub(crate) use openfda_label::others_unchecked;
 /// Search selected-source records, consulting source-stated names only after an empty lookup.
 pub(crate) use aliases::search as search_with_aliases;
 use biomcp_adapters::mychem;

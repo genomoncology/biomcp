@@ -1,0 +1,141 @@
+{
+  "feature": "drug-label",
+  "live_check": "public, except the invented Syntheticol labels",
+  "story": "A clinician who opens a drug's label by name is never left to think the drug has no boxed warning. When the label that opened has no such section, or BioMCP can't tell, the sentence says how many other labels under the name were not checked and gives the command that checks them. The command holds the name typed, in quotes when it has more than one word, and also when a brand no label carries, Tambocor, opened the label of its ingredient. A label opened by set ID, or asked for its boxed warning, gets no such command; the second already says in hint and next what the other labels carry.",
+  "verified": "tests/replies/drug/label-others-unchecked/provenance.json lists the live openFDA, Drugs@FDA and DailyMed replies of 2026-12-22 and declares the two invented ones. That day openFDA itself counted 35 labels whose brand or generic name holds the word flecainide, 30 with a boxed_warning section; 25 of them, 20 with the section, match the name flecainide by BioMCP's own rule and all 35 match flecainide acetate; set ee9595d5-08a1-4529-9215-ddc3c7f929c4 prints its mortality warning under WARNINGS.",
+  "replay": "drug/label-others-unchecked",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "flecainide",
+        "label"
+      ],
+      "expect": {
+        "/result/identity/id": "ee9595d5-08a1-4529-9215-ddc3c7f929c4",
+        "/result/identity/name_resolution/total": 25,
+        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings. BioMCP did not check the 24 other labels under this name. Check them with: get drug flecainide label --label-section boxed_warning"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "flecainide",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/label/state": "empty",
+        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings.",
+        "/result/hint": "Flecainide Acetate's label (set ee9595d5-08a1-4529-9215-ddc3c7f929c4, version 11) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; 20 of the 25 labels under this name carry a boxed_warning section; next reads the first 5 of them",
+        "/next": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "flecainide acetate",
+        "label"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "flecainide acetate",
+        "label"
+      ],
+      "expect": {
+        "/result/identity/id": "ee9595d5-08a1-4529-9215-ddc3c7f929c4",
+        "/result/identity/name_resolution/total": 35,
+        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings. BioMCP did not check the 34 other labels under this name. Check them with: get drug \"flecainide acetate\" label --label-section boxed_warning"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "flecainide acetate",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "mcp": [
+        "get",
+        "drug",
+        "flecainide acetate",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/label/state": "empty",
+        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings.",
+        "/result/hint": "Flecainide Acetate's label (set ee9595d5-08a1-4529-9215-ddc3c7f929c4, version 11) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; 30 of the 35 labels under this name carry a boxed_warning section; next reads the first 5 of them",
+        "/next": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Tambocor",
+        "label"
+      ],
+      "expect": {
+        "/result/identity/id": "ee9595d5-08a1-4529-9215-ddc3c7f929c4",
+        "/result/identity/name_resolution/total": 35,
+        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings. BioMCP did not check the 34 other labels under this name. Check them with: get drug Tambocor label --label-section boxed_warning"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Tambocor",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/label/state": "empty",
+        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings.",
+        "/result/hint": "Flecainide Acetate's label (set ee9595d5-08a1-4529-9215-ddc3c7f929c4, version 11) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; 30 of the 35 labels under this name carry a boxed_warning section; next reads the first 5 of them",
+        "/next": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "ee9595d5-08a1-4529-9215-ddc3c7f929c4",
+        "label"
+      ],
+      "expect": {
+        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Syntheticol",
+        "label"
+      ],
+      "expect": {
+        "/result/boxed_warning_notice": "This reply can't tell whether this label (Syntheticol, version 1) has a boxed warning: its text has no named sections. BioMCP did not check the 1 other label under this name. Check it with: get drug Syntheticol label --label-section boxed_warning"
+      }
+    }
+  ]
+}

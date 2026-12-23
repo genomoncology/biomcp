@@ -1,8 +1,9 @@
 //! Say in one plain sentence whether the label that was read has a boxed warning (1635).
 //!
 //! A clinician may read this sentence, so it speaks only about that label, never about the drug,
-//! whose other labels may differ. It says it can't tell when the label was not read in full or
-//! its text has no named sections.
+//! whose other labels may differ; when a name opened the label, it says they were not checked
+//! (1660). It says it can't tell when the label was not read in full or its text has no named
+//! sections.
 use crate::Outcome;
 use biomcp_adapters::openfda_label as source;
 use biomcp_fetch::RequestError;
@@ -42,6 +43,64 @@ pub(super) fn state(
     Ok(())
 }
 
+/// When a name opened a label that shows no boxed warning section and no section was asked, add
+/// how many other labels under the name were not checked and the command that checks them. It
+/// runs on the finished reply, so the command holds the name typed even when that name opened
+/// another's label, as Glucophage opens metformin's. A read of the section itself says in `hint`
+/// what the other labels carry. The count is whole: a name lookup reads every page or fails.
+pub(crate) fn others_unchecked(query: &DrugGet, out: &mut Outcome) {
+    let ReplyData::DrugLabel {
+        body: Some(body), ..
+    } = &mut out.body
+    else {
+        return;
+    };
+    let (Some(notice), Some(resolution)) =
+        (&body.boxed_warning_notice, &body.identity.name_resolution)
+    else {
+        return;
+    };
+    let others = resolution.total.saturating_sub(1);
+    let carries = body.outline.sections.iter().any(|s| s.as_str() == HEADING);
+    if others == 0 || carries || query.label_section().is_some() {
+        return;
+    }
+    let (s, them) = if others == 1 {
+        ("", "it")
+    } else {
+        ("s", "them")
+    };
+    let added = format!(
+        "{notice} BioMCP did not check the {others} other label{s} under this name. Check {them} with: get drug {} label --label-section {HEADING}",
+        command_word(query.input().as_str())
+    );
+    // A sentence that cannot form reply text leaves the notice about the label read.
+    body.boxed_warning_notice = match added.parse() {
+        Ok(added) => Some(added),
+        Err(_) => body.boxed_warning_notice.take(),
+    };
+}
+
+/// A typed name as one word of a printed command, in double quotes when a shell would split or
+/// expand it.
+fn command_word(name: &str) -> String {
+    if name
+        .chars()
+        .all(|c| c.is_alphanumeric() || "-_./:+@%".contains(c))
+    {
+        return name.to_owned();
+    }
+    let mut quoted = String::from("\"");
+    for c in name.chars() {
+        if matches!(c, '"' | '\\' | '$' | '`') {
+            quoted.push('\\');
+        }
+        quoted.push(c);
+    }
+    quoted.push('"');
+    quoted
+}
+
 /// Whether the query lists the label's sections or names the boxed warning.
 fn asked(query: &DrugGet) -> bool {
     match query.label_section() {
@@ -66,10 +125,10 @@ fn sentence(record: &source::Record, identity: &DrugHeader) -> String {
     } else if !has_named_sections(record) {
         "its text has no named sections"
     } else {
-        // Some labels file the warning under another heading. BioMCP doesn't search for it there,
+        // Some labels print the warning under another heading. BioMCP doesn't search for it there,
         // because it doesn't guess meaning from text.
         return format!(
-            "{label} has no boxed warning section. A few labels put the warning under another heading."
+            "{label} has no boxed warning section, but it may print the warning under another heading, such as Warnings."
         )
         .replacen("this", "This", 1);
     };

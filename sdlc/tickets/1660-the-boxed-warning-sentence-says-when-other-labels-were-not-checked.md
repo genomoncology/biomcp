@@ -38,3 +38,39 @@ No new request to any source, no new or renamed JSON field, no schema change, an
 ## Defers
 
 Which label a generic name opens, and finding a warning printed under another heading, stay as they are.
+
+## Where this stands
+
+- **What changes:** the sentence in `boxed_warning_notice` has the new texts, and a label opened by name says how many other labels were not checked and how to check them.
+- **What gets deleted:** the old closing sentence, "A few labels put the warning under another heading."
+- **What proves it:** the new case `drug/label-others-unchecked`, which replays live flecainide replies, and live runs of the built program.
+
+Done. The report has the details and what was not run.
+
+## Report
+
+**Where the sentence is written.** `boxed_warning::others_unchecked` adds the closing sentences after the whole read has finished, not in `label_elsewhere::settle`. Settle can hold a name other than the one typed: Tambocor has no label of its own and opens flecainide acetate's, and there the command would have named flecainide acetate. The finished reply holds the name typed and the same total. This needed three files the ticket doesn't list: one line each in `drug.rs` and `openfda_label.rs`, and `run.rs`, which calls it for one section and for several.
+
+**The two replies agree.** Live on December 22, 2026:
+
+| Name | Other labels not checked, in the sentence | Labels under the name, in the section read's `hint` |
+| --- | --- | --- |
+| flecainide | 24 | 20 of the 25 carry the section |
+| ketorolac | 144 | 116 of the 145 |
+| amiodarone | 48 | 28 of the 49 |
+
+Vemurafenib has one label and gets no closing sentences. Warfarin's label has the section, and its sentence is unchanged.
+
+**No sentence without a number.** A label name lookup reads every page or fails, and a failed one opens no label, so a cut-short count can't reach the sentence. No text was added for it.
+
+**Every place that held or tested the old sentence:** `boxed_warning.rs`, the cases `label-boxed-warning` and `label-no-boxed-warning`, `release/notes.md`, and `CHANGELOG.md`, which described it. No recorded help example, site example or docs page quotes it.
+
+**Forms tested in the cases:** a generic name; a name of two words, on the command line and through MCP; a brand that opened another name's label (Tambocor); a brand prefix (Sudafed, 16 others); a set ID; a read of the section itself; and an invented label BioMCP can't tell about, with one other label.
+
+**Three size limits raised.** The new text is longer than the old one, and took three replies over their limits. Each limit went to the measured size rounded up to the next 40 bytes, the rule settled in ticket 1635. The reviewer should confirm this.
+
+| Case | Old limit | Measured | New limit |
+| --- | --- | --- | --- |
+| `drug/label-no-boxed-warning` | 2600 | 2609 | 2640 |
+| `drug/label-brand-prefix-many` | 4520 | 4522 | 4560 |
+| `drug/label-section-elsewhere` | 4440 | 4444 | 4480 |

@@ -1,0 +1,158 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA018830%22&limit=1",
+  "exchanges": [
+    {
+      "fetched": 1797989947,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 142,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-21",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "20",
+                  "submission_status": "AP",
+                  "submission_status_date": "20000428",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "19",
+                  "submission_status": "AP",
+                  "submission_status_date": "19990903",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19851031",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 1",
+                  "submission_class_code_description": "Type 1 - New Molecular Entity",
+                  "application_docs": [
+                    {
+                      "id": "57417",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/018830Orig1s000rev.pdf",
+                      "date": "19851031",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "24",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160922",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "50349",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/018830Orig1s024ltr.pdf",
+                      "date": "20171109",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "69875",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/018830Orig1s024lbl.pdf",
+                      "date": "20220113",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA018830",
+              "sponsor_name": "ALVOGEN",
+              "products": [
+                {
+                  "product_number": "003",
+                  "reference_drug": "Yes",
+                  "brand_name": "TAMBOCOR",
+                  "active_ingredients": [
+                    {
+                      "name": "FLECAINIDE ACETATE",
+                      "strength": "150MG **Federal Register determination that product was not discontinued or withdrawn for safety or effectiveness reasons**"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "TABLET",
+                  "route": "ORAL",
+                  "marketing_status": "Discontinued"
+                },
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "TAMBOCOR",
+                  "active_ingredients": [
+                    {
+                      "name": "FLECAINIDE ACETATE",
+                      "strength": "100MG **Federal Register determination that product was not discontinued or withdrawn for safety or effectiveness reasons**"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "TABLET",
+                  "route": "ORAL",
+                  "marketing_status": "Discontinued"
+                },
+                {
+                  "product_number": "004",
+                  "reference_drug": "Yes",
+                  "brand_name": "TAMBOCOR",
+                  "active_ingredients": [
+                    {
+                      "name": "FLECAINIDE ACETATE",
+                      "strength": "50MG **Federal Register determination that product was not discontinued or withdrawn for safety or effectiveness reasons**"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "TABLET",
+                  "route": "ORAL",
+                  "marketing_status": "Discontinued"
+                },
+                {
+                  "product_number": "002",
+                  "reference_drug": "No",
+                  "brand_name": "TAMBOCOR",
+                  "active_ingredients": [
+                    {
+                      "name": "FLECAINIDE ACETATE",
+                      "strength": "200MG **Federal Register determination that product was not discontinued or withdrawn for safety or effectiveness reasons**"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "TABLET",
+                  "route": "ORAL",
+                  "marketing_status": "Discontinued"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
