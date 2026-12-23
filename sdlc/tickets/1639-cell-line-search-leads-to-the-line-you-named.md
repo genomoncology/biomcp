@@ -1,6 +1,8 @@
 # 1639 — Cell line search leads to the line you named
 
-Status: OPEN.
+Status: WITHDRAWN.
+
+Reason: Moved to sdlc/ideas.md. Ian paused it on December 23, 2026; no outside report. The work stays on its branch.
 Kind: bug.
 Milestone: 1.0.1.
 Worth: B, because a search for HeLa shows 25 other lines and never says how to reach HeLa.
