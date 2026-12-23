@@ -12,4 +12,5 @@ One line for each thing that is real but can wait, with what would bring it back
 | Name decisions by their question and stop citing closed tickets (1650) | Housekeeping | Someone is sent to a page that is gone |
 | UniProt's synonyms answer before a gene name's leading "c" is dropped (1651) | No wrong answer has been seen | A name gives the wrong gene, or 1.1 removes the rule |
 | The landing gate refuses a source file over 600 lines again (1652) | A check on our own code | 1.1 starts. Ian wants no giant files, so it comes first there |
+| A cell line search leads to the line you named: HeLa itself is 198th of 2,355 matches (1639; built, not reviewed, on the branch `ticket/1639-cell-line-search-leads-to-the-line-you-named`) | No one outside the team has reported it, and `--exclude-derived` already finds the line. Ian paused it on December 23, 2026 | Someone outside reports it |
 | The install page leads on to "Connect an agent" | One newcomer, on December 22, 2026, was sent to a first search or Claude Desktop and found the page in the side menu | A second person misses it, or the install page changes for 1632 |

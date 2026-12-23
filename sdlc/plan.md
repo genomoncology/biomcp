@@ -1,6 +1,6 @@
 # Plan: BioMCP after 1.0
 
-BioMCP 1.0.0 was published on December 21, 2026, and the hosted service and website at [biomcp.org](https://biomcp.org) run it. Relay holds each ticket's status.
+BioMCP 1.0.1 was published on December 23, 2026, two days after 1.0.0, and the hosted service and website at [biomcp.org](https://biomcp.org) run it. Relay holds each ticket's status.
 
 ## Promises
 
@@ -10,21 +10,20 @@ BioMCP 1.0.0 was published on December 21, 2026, and the hosted service and webs
 - [Ian approves](decisions/who-approves-a-release.md) every tag, publication and deploy, and no package version is used twice.
 - No check, limit or allow list is loosened to pass.
 
-## Milestone 1.0.1: fix what the first day found
+## Done
 
-[BioMCP 1.0.1](initiatives/1-0-1.md) fixes replies that mislead, output that is hard to read in a terminal, and trouble on a first install or a shared computer. Its page has the order. Every bug marked `Milestone: 1.0.1` belongs to it.
+- [BioMCP 1.0.1](initiatives/1-0-1.md), December 23, 2026: it fixed what the first day of 1.0 found.
+- The simpler website, with one page for connecting an app, went live with it. The hosting repository deploys the site; this one owns its pages, titles, redirects and checks.
 
-**Done when:** its page's list is true, the [release checks](decisions/what-does-the-release-run-check.md) pass, and Ian says it ships.
+## Milestone 1.0.2: small fixes to misleading replies
 
-## Milestone: a simpler website
+Landed: search tables show what the search matched (1661), and a rejected key from the environment names its variable (1662). Next: a trait search for a common word lists every matching trait (1663). A bug joins only if someone would be misled or stopped by it, and the ticket says who reported it.
 
-A smaller site with one page for connecting an app, titles that follow real searches, and a hosted account page people can finish by themselves. The initiative and its order live in the hosting repository, which deploys it. This repository owns the pages, titles, redirect data and site checks: tickets 1626, 1627 and 1644 to 1646 are left. No BioMCP release is needed.
-
-**Done when:** about 248 pages remain, every old address still leads somewhere, and the new site is live.
+**Done when:** 1663 has landed, the [release checks](decisions/what-does-the-release-run-check.md) pass, and Ian says it ships.
 
 ## Milestone: later
 
-Nothing here starts until 1.0.1 is out and Ian picks it.
+Nothing here starts until Ian picks it.
 
 - [One answer to which drug a name means](initiatives/drug-names.md): try a local table of drug names before rewriting the live lookups.
 - [1.1](decisions/what-comes-in-1-1.md): datasets, documents, and saved work for hosted accounts. The [saved work design](planning/saved-work.md) covers both that and the part that shipped in 1.0.
