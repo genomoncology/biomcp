@@ -7,7 +7,7 @@ Written by the outgoing PM for BioMCP core, hosting, the persona bench (biomed-a
 - "Do whatever you got to do to get things done." Drive queues unasked, in parallel, with developer agents, independent reviewers and landers.
 - 1.0 baseline budget: $130 approved. Then on 2026-11-17: "I'm not worried about the GLM costs" and "You have my permission to do parallel."
 - Anthropic API is out of credit: leave the Anthropic key alone and don't top it up (Jarvis, m37923). Agents in the bench run GLM 5.3; graders run gpt-6.1-terra. GLM never grades (GLM graders matched hand grades on 23 of 33 facts, 2026-11-16).
-- Release bar: `sdlc/decisions/2026-11-12-1-0-is-done-when-tools-are-efficient-and-personas-reach-a-minus.md` stands. Every known fix ships (`2026-10-27-1-0-ships-every-known-fix.md`). Don't defer a finding without asking Ian.
+- Release bar: `sdlc/decisions/2026-12-20-ian-starts-the-last-persona-run.md` stands. Every known fix ships (the 2026-10-27 ruling (in Git history)). Don't defer a finding without asking Ian.
 
 ## BioMCP tickets in flight
 

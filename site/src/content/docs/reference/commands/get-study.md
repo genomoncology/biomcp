@@ -1,13 +1,16 @@
 ---
 title: biomcp get study
-description: "The BioMCP 1.0.0 command biomcp get study: Reads one cBioPortal
-  study, and optionally its profiles, sample lists or files."
+head:
+  - tag: title
+    content: biomcp get study command reference
+description: "biomcp get study: Reads one cBioPortal study, and optionally its
+  profiles, sample lists or files. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get study.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: get study
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get cancer genomics study details. Sources: cbioportal.
@@ -60,8 +63,8 @@ biomcp get study skcm_tcga_pan_can_atlas_2018 all --gene BRAF \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.study-card/9`](/reference/schemas/biomcp-study-card-9/), [`biomcp.study-copy-number/1`](/reference/schemas/biomcp-study-copy-number-1/), [`biomcp.study-files/5`](/reference/schemas/biomcp-study-files-5/), [`biomcp.study-mutations/2`](/reference/schemas/biomcp-study-mutations-2/), [`biomcp.study-profiles/5`](/reference/schemas/biomcp-study-profiles-5/), [`biomcp.study-sample-lists/6`](/reference/schemas/biomcp-study-sample-lists-6/), [`biomcp.study-samples/2`](/reference/schemas/biomcp-study-samples-2/), [`biomcp.study-structural-variants/1`](/reference/schemas/biomcp-study-structural-variants-1/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.study-card/9`](/schemas/study-card.json), [`biomcp.study-copy-number/1`](/schemas/study-copy-number.json), [`biomcp.study-files/5`](/schemas/study-files.json), [`biomcp.study-mutations/2`](/schemas/study-mutations.json), [`biomcp.study-profiles/5`](/schemas/study-profiles.json), [`biomcp.study-sample-lists/6`](/schemas/study-sample-lists.json), [`biomcp.study-samples/2`](/schemas/study-samples.json), [`biomcp.study-structural-variants/1`](/schemas/study-structural-variants.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [study guide](/user-guide/study/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Studies and cell lines](/studies-and-cell-lines/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

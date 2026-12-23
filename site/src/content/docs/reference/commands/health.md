@@ -1,13 +1,17 @@
 ---
 title: biomcp health
-description: "The BioMCP 1.0.0 command biomcp health: Reports source terms and
-  availability. Use --offline to check policy without contacting sources."
+head:
+  - tag: title
+    content: biomcp health command reference
+description: "biomcp health: Reports source terms and availability. Use
+  --offline to check policy without contacting sources. See its options, limits
+  and reply."
 goal: Look up the arguments, sections and examples of biomcp health.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: health
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Report publisher terms and bounded source reachability; at most one page for each implemented source.
@@ -26,7 +30,7 @@ biomcp health --offline
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.health/7`](/reference/schemas/biomcp-health-7/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.health/7`](/schemas/health.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

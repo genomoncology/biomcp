@@ -1,54 +1,41 @@
-/* BioMCP lab brand, from the marketing repo's brand/biomcp/tokens.css, mapped onto Starlight.
-   Dark lab purple by default. The light theme uses the same hues at the same contrast. */
-@font-face { font-family: 'BMCP Outfit'; src: url('/fonts/Outfit-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'BMCP Outfit'; src: url('/fonts/Outfit-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'BMCP Noto'; src: url('/fonts/NotoSans-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'BMCP Noto'; src: url('/fonts/NotoSans-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'BMCP Mono'; src: url('/fonts/IoskeleyMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'BMCP Mono'; src: url('/fonts/IoskeleyMono-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'BMCP Fraunces'; src: url('/fonts/Fraunces-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@import "./starlight.css";
+@import "./components.css";
 
-:root {
-  --sl-font: 'BMCP Noto', ui-sans-serif, system-ui, sans-serif;
-  --sl-font-mono: 'BMCP Mono', ui-monospace, monospace;
-  --bm-head: 'BMCP Outfit', var(--sl-font);
-  --bm-logo: 'BMCP Fraunces', Georgia, serif;
+/* The documentation menu and theme controls move into the sidebar on small screens. */
+.mobile-preferences .social-icons { display: none; }
+@media (width < 64rem) {
+  .docs-link { display: none; }
+}
+@media (width < 50rem) {
+  header .right-group > :not(.social-icons), header .social-icons::after { display: none; }
+}
+[data-has-hero] .hero { grid-template-columns: 100%; padding-block: 1.5rem 1rem; }
+[data-has-hero] .hero h1 { font-family: var(--font-brand); }
 
-  /* Dark lab. Contrast of text on the darkest surface: ink 13.6:1, body 9.2:1, captions 5.8:1, lens 8.3:1. */
-  --sl-color-accent-low: #3A006A;
-  --sl-color-accent: #CDB4FF;
-  --sl-color-accent-high: #EADFFF;
-  --sl-color-white: #F5F1FA;
-  --sl-color-gray-1: #E4DDEE;
-  --sl-color-gray-2: #CFC6DD;
-  --sl-color-gray-3: #A89BBE;
-  --sl-color-gray-4: #6E6188;
-  --sl-color-gray-5: #3B2D57;
-  --sl-color-gray-6: #1B1230;
-  --sl-color-black: #110A1D;
+/* Wrap long commands and replies at spaces instead of making the reader pan through each line. */
+.expressive-code pre > code { min-width: 0; }
+.expressive-code pre .ec-line .code {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* src/lib/whole-words.mjs marks these words and places each <wbr>. */
+.sl-markdown-content :is(.option, .whole) { white-space: nowrap; }
+.sl-markdown-content .long { overflow-wrap: anywhere; }
+.sl-markdown-content pre .long { display: inline-block; max-width: 100%; }
+.sl-markdown-content :is(code, .whole) > wbr { display: none; }
+@media (width < 72rem) {
+  .sl-markdown-content :is(th, td) .whole { white-space: normal; }
+  .sl-markdown-content :is(th, td) :is(code, .whole) > wbr { display: inline; }
 }
 
-:root[data-theme='light'] {
-  /* Light lab: the same purples on a pale lavender ground. */
-  --sl-color-accent-low: #EADFFF;
-  --sl-color-accent: #5B21B6;
-  --sl-color-accent-high: #2A0050;
-  --sl-color-white: #110A1D;
-  --sl-color-gray-1: #1B1230;
-  --sl-color-gray-2: #3B2D57;
-  --sl-color-gray-3: #5A4A75;
-  --sl-color-gray-4: #8E80A6;
-  --sl-color-gray-5: #DDD3EC;
-  --sl-color-gray-6: #F1ECF8;
-  --sl-color-gray-7: #F8F5FC;
-  --sl-color-black: #FCFAFF;
+/* The theme extends a heading link's click area past the edge of the column. */
+.sl-markdown-content .sl-anchor-link::after { inset-inline-end: 0; }
+@media (width < 32rem) {
+  .sl-markdown-content table:not(:has(th:nth-child(5))) :is(th, td) { padding-inline: 0 0.75rem; font-size: var(--sl-text-sm); }
+  .sl-markdown-content table:not(:has(th:nth-child(5))) :is(th, td):last-child { padding-inline-end: 0; }
+  .sl-markdown-content :is(th, td) code { padding-inline: 0.125rem; font-size: 0.75rem; }
 }
-
-h1, h2, h3, h4, .hero h1 { font-family: var(--bm-head); }
-.site-title { font-family: var(--bm-logo); font-weight: 700; }
-
-/* Home page: the hero terminal and the capability table. */
-.bm-terminal { margin: 1.5rem 0; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; padding: 0.75rem; background: var(--sl-color-gray-6); }
-.bm-terminal figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); margin-top: 0.5rem; }
-[data-has-hero] .hero h1 { font-family: var(--bm-logo); }
-[data-has-hero] .sl-markdown-content table { width: 100%; }
+@media (width < 22rem) {
+  .sl-markdown-content table:not(:has(th:nth-child(5))) :is(th, td) { padding-inline-end: 0.5rem; }
+}

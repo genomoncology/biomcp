@@ -1,13 +1,16 @@
 ---
 title: biomcp search variant
-description: "The BioMCP 1.0.0 command biomcp search variant: Finds variants by
-  gene, protein change, region or another single selector."
+head:
+  - tag: title
+    content: biomcp search variant command reference
+description: "biomcp search variant: Finds variants by gene, protein change,
+  region or another single selector. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search variant.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: search variant
 kind: reference
-verified: 2026-12-19
+verified: 2026-12-21
 ---
 
 Search genetic variants by gene, change or region. Sources: clinvar, myvariant.
@@ -56,8 +59,8 @@ biomcp search variant --gene CHEK2 --protein Arg117Gly --build GRCh37
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-page/20`](/reference/schemas/biomcp-variant-page-20/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.variant-page/20`](/schemas/variant-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [variant guide](/user-guide/variant/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Look up a variant](/how-to/annotate-variants/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

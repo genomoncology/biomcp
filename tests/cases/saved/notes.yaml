@@ -152,7 +152,7 @@ steps:
   - run: [saved, delete, --all]
     expect:
       /result/lists/0/name: recalls
-  # Markdown shows notes under their user-data label, with Markdown and HTML kept literal.
+  # Markdown shows notes under their user-data label, with Markdown kept literal and simple tags dropped.
   - run: [saved, note, --project, default, "**Bold** <b>x</b> | [link](https://example.org)"]
     expect:
       /result/user_notes/0/text: "**Bold** <b>x</b> | [link](https://example.org)"
@@ -162,7 +162,7 @@ steps:
   - run: [saved, show, --format, md]
     expect:
       "":
-        includes_all_of: ["User notes", "\\*\\*Bold\\*\\* &lt;b&gt;x&lt;/b&gt; \\| \\[link\\](https\\://example.org)"]
+        includes_all_of: ["User notes", "\\*\\*Bold\\*\\* x \\| [link\\](https\\://example.org)"]
   - mcp: [saved, note, braf-genes, "x"]
     is_error: true
     expect:

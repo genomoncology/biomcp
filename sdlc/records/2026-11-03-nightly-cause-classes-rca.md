@@ -1,6 +1,6 @@
 # Nightly failure causes
 
-Ticket: [Nightly cause classes](../tickets/0583-nightly-cause-classes.md). Evidence: every stored report dated 2026-10-27 through 2026-11-03 under the scheduled evidence store on Yellow. Seven reports exist, dated October 28 through November 3; October 27 is missing. No live requests were made for this analysis.
+Ticket: Nightly cause classes (ticket 0583). Evidence: every stored report dated 2026-10-27 through 2026-11-03 under the scheduled evidence store on Yellow. Seven reports exist, dated October 28 through November 3; October 27 is missing. No live requests were made for this analysis.
 
 The recurring cause is classification at the drift-string level before command-level transport evidence is considered. A provider's 429 removes downstream requests and continuation, so recognizing only its HTTP change still fails the command. No-response and 5xx transitions from baseline 200, and failed/partial baseline recovery to complete, also lacked general classes. Prior narrow changes in tickets 0389, 0497, 0515 and 0577 therefore left the same class behind. The small fix classifies the whole command by transport cause, keeps source/case lists, and checks the preceding two calendar nights for persistent source outages. Schema, invariant, unexplained plan and missing evidence failures remain failures.
 

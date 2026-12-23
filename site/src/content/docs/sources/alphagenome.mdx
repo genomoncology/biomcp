@@ -1,19 +1,24 @@
 ---
 title: AlphaGenome (alphagenome)
-description: "How BioMCP 1.0.0 uses AlphaGenome: what it reads, an example, the
-  key, the use group, terms and limits."
+head:
+  - tag: title
+    content: "AlphaGenome: MCP server and command line access | BioMCP"
+description: "Read AlphaGenome from an AI app or terminal: variant effect
+  scores, using your own key. Only in your own copy of BioMCP."
 goal: Find what BioMCP reads from AlphaGenome, which commands reach it, its key,
   its terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: alphagenome
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
 
 BioMCP stores an AlphaGenome key with `biomcp key set alphagenome` or reads `ALPHAGENOME_API_KEY`. The variant `alphagenome` section requests scores with the caller's key. Replies and `--disable-sources` use the name `alphagenome`.
+
+The hosted service at biomcp.org [leaves this source out](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out), so [install BioMCP](/getting-started/installation/) to use it from your own copy.
 
 | Field | Value |
 | --- | --- |
@@ -21,7 +26,7 @@ BioMCP stores an AlphaGenome key with `biomcp key set alphagenome` or reads `ALP
 | Use group | `licensed` |
 | Terms | AlphaGenome API terms |
 | Terms page | [https://alphagenome.google/terms](https://alphagenome.google/terms) |
-| Key | Required. Set it with `biomcp key set alphagenome` or the environment variable `ALPHAGENOME_API_KEY`. See [`help key alphagenome`](/reference/commands/help-key-alphagenome/). |
+| Key | Required. Set it with [`biomcp key set alphagenome`](/reference/commands/key-set/) or the environment variable `ALPHAGENOME_API_KEY`. |
 
 ## Example
 

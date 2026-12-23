@@ -1,65 +1,43 @@
 ---
 title: BioMCP
-description: BioMCP is a command line tool and MCP server that searches and fetches biomedical records from public sources, for people and their agents.
-goal: Let a reader connect BioMCP to Claude or ChatGPT without a terminal, show one real command, list its capabilities, and send terminal users to install and the quickstart.
-reader: A clinician, researcher, developer or agent builder who heard of BioMCP and wants to know if it fits their work
+head:
+  - tag: title
+    content: "BioMCP: biomedical MCP server for Claude, ChatGPT and agents"
+description: "Free, open-source MCP server and command line tool that lets AI agents search PubMed, ClinicalTrials.gov, ClinVar, openFDA and other public sources."
+goal: The reader understands what BioMCP does and connects it to an AI app.
+reader: Anyone using an AI agent for biomedical research
 kind: index
-verified: 2026-12-18
+verified: 2026-12-22
 template: splash
 hero:
   title: BioMCP
-  tagline: Search and fetch biomedical records from public sources, through your AI app or in the shell.
+  tagline: Biomedical research for your AI agent, from public sources you can check.
   actions:
-    - text: Use with Claude or ChatGPT
+    - text: Connect your AI app
       link: /getting-started/use-the-mcp/
-      icon: right-arrow
-    - text: Quickstart
+      variant: primary
+    - text: Use the command line
       link: /getting-started/first-query/
       variant: secondary
-    - text: Install
-      link: /getting-started/installation/
-      variant: minimal
 ---
-import TerminalHero from '../../components/TerminalHero.astro';
-import InstallLine from '../../components/InstallLine.astro';
-import Fact from '../../components/Fact.astro';
+import PatientNotice from '../../components/PatientNotice.astro';
+import Address from '../../components/Address.astro';
+import Questions from '../../components/Questions.astro';
 
-BioMCP <Fact k="version" /> is one program with two faces. In an AI app it is an MCP server. In the shell it is the `biomcp` command. It reaches genes, variants, trials, articles, drugs, diseases and <Fact k="counts.entities" /> [entities](/reference/entities/) in all, across <Fact k="counts.sources" /> public sources, and it says which source answered.
+BioMCP lets Claude, ChatGPT and other AI apps look up trials, drugs, genes, variants and papers. It's free. Add this address to your app and sign in with Google:
 
-Each command sends its words and identifiers over the network to the public sources it names. Do not put names, record numbers or other identifying patient data in a query.
+<Address url="https://biomcp.org/mcp" />
 
-## Connect without a terminal
+## See how it works
 
-Add `https://biomcp.org/mcp` as a custom connector in Claude, ChatGPT or another AI app to use the hosted service with nothing to install; [how to use the MCP](/getting-started/use-the-mcp/) walks through connecting and asking your first questions.
+Open a question to see how an agent answers it, step by step.
 
-To run BioMCP locally in Claude Desktop on macOS or Windows without a terminal, download the desktop extension from the [latest release](https://github.com/genomoncology/biomcp/releases/latest) (`biomcp-macosx_11_0_arm64.mcpb` for Apple silicon, `biomcp-macosx_11_0_x86_64.mcpb` for Intel, or `biomcp-win_amd64.mcpb` for Windows) and open it with Claude Desktop; see [Add BioMCP to Claude Desktop](/getting-started/mcp-clients/claude-desktop/).
+<Questions />
 
-Once connected, BioMCP lists <Fact k="counts.mcp_tools" /> tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront; `--catalog full` lists all <Fact k="counts.typed_mcp_tools" /> typed tools instead (see [connect an agent](/getting-started/mcp-clients/#entity-tools)).
+## Check the answer
 
-<TerminalHero id="home-trials" caption="Recorded output from ClinicalTrials.gov." />
+BioMCP names its sources. Ask your app for the record links and read them before you rely on an answer. BioMCP doesn't recommend treatments or decide who is eligible for a trial.
 
-## What it reaches
+<PatientNotice />
 
-Each row is one capability guide. The entities are the nouns of the command line.
-
-| Capability | Entities | First command |
-| --- | --- | --- |
-| [Search and read biomedical literature](/how-to/find-articles/) | article, author | `biomcp search article --gene BRAF --variant V600E` |
-| [Find clinical trials by condition, gene or variant](/how-to/find-trials/) | trial | `biomcp search trial --condition melanoma` |
-| [Look up a variant](/how-to/annotate-variants/) | variant | `biomcp search variant --gene BRAF --protein V600E` |
-| [Genes and proteins](/genes-and-proteins/) | gene, protein, pathway | `biomcp get gene BRAF` |
-| [Drugs and safety](/drugs-and-safety/) | drug, adverse-event, pgx, diagnostic | `biomcp search drug vemurafenib` |
-| [Diseases and phenotypes](/diseases-and-phenotypes/) | disease, phenotype, gwas | `biomcp search disease melanoma` |
-| [Studies and cell lines](/studies-and-cell-lines/) | study, cell-line | `biomcp get cell-line CVCL_0132` |
-
-Data replies name the sources they consulted and report their outcomes. Follow the [source reference](/reference/data-sources/) for publisher terms. BioMCP retrieves records. It does not rank treatments, judge eligibility or make clinical decisions.
-
-## Install
-
-<InstallLine />
-
-Other channels, including PyPI, Homebrew, a container and a desktop extension, are on the [install page](/getting-started/installation/).
-
-## Read next
-
-New to MCP? [How to use the MCP](/getting-started/use-the-mcp/) connects BioMCP to Claude, ChatGPT or another AI app and asks a first question. To work in a shell, start with the [quickstart](/getting-started/first-query/). It takes a few minutes and ends with a search, a record and one section. Agents and their builders can go to [connect an agent](/getting-started/mcp-clients/). Short answers to single questions are in [answers](/answers/), worked examples are in [use cases](/how-to/guide-workflows/), and the generated [reference](/reference/) lists every command. Ian Maurer writes the [blog](/blog/) and longer [articles](/articles/); [changes](/changes/) has the release notes.
+[Guides](/how-to/) · [Sources](/sources/) · [Your account](https://biomcp.org/account) · [Help](https://biomcp.org/support)

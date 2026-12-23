@@ -1,59 +1,55 @@
 ---
 title: Connect an agent
-description: Choose how to add BioMCP 1.0 to an AI client or agent, with one page each for Claude Desktop, Claude Code, Cursor, VS Code, Codex, ChatGPT-style clients and shell agents.
-goal: The reader picks the page for their client or agent, and knows the steps every client shares.
-reader: A developer or researcher who uses an AI agent or desktop assistant and has BioMCP installed
+head:
+  - tag: title
+    content: "Add BioMCP to Claude Code, Codex, Cursor or VS Code"
+description: "Run BioMCP on your own computer as an MCP server for Claude Code, Codex, Cursor, VS Code or another client, then check that the connection works."
+goal: The reader adds a local server to an agent and checks a record.
+reader: Someone with an agent that can start a local MCP server
 kind: how-to
-verified: 2026-12-18
+verified: 2026-12-21
 ---
-import Example from '../../../components/Example.astro';
-import Fact from '../../../components/Fact.astro';
+import PatientNotice from '../../../components/PatientNotice.astro';
+import InstallLine from '../../../components/InstallLine.astro';
 
-BioMCP <Fact k="version" /> runs as an MCP server, so an AI client can call BioMCP as tools. Without a terminal, connect Claude or ChatGPT to the hosted service at `https://biomcp.org/mcp` in [how to use the MCP](/getting-started/use-the-mcp/), or install the Claude Desktop `.mcpb` extension on [Claude Desktop](/getting-started/mcp-clients/claude-desktop/). For a local client, point it to the installed `biomcp` executable and pass `serve` as an argument, then pick your client below and check it with one tool call.
+Run BioMCP on your computer if your agent can start a local MCP server over stdio. If your app asks for a web address, [connect your AI app](/getting-started/use-the-mcp/) instead. For [Claude Desktop](/getting-started/mcp-clients/claude-desktop/), you can also use the desktop extension.
 
-## Requirements
+## Add the server
 
-- BioMCP installed. See [install](/getting-started/installation/).
-- An MCP client that starts stdio servers, or an agent that runs shell commands.
+[Install BioMCP](/getting-started/installation/). In a terminal on the same computer as your agent, run the command for your client. Follow the maker's instructions to add the server.
 
-## Print the client configuration
+<div class="bm-clients">
 
-`biomcp mcp-config` prints the configuration with the absolute path of the installed executable. Your output names your own path:
+| Client instructions | Command |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/mcp) | `biomcp mcp-config --client claude-code` |
+| [Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) | `biomcp mcp-config --client codex` |
+| [Cursor](https://cursor.com/docs/context/mcp) | `biomcp mcp-config --client cursor` |
+| [VS Code](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) | `biomcp mcp-config --client vscode` |
 
-<Example id="mcp-config" />
+</div>
 
-## Choose your client
+For Codex, run the command BioMCP prints. For JSON, add the BioMCP entry alongside your existing servers. For another client, run `biomcp mcp-config`. Use the full path it prints as the command and pass `serve` as the argument. Your agent starts the server for you.
 
-| Client | Page | What you add |
-| --- | --- | --- |
-| Claude Desktop | <span id="install-the-desktop-extension"></span>[Claude Desktop](/getting-started/mcp-clients/claude-desktop/) | the `mcpServers` entry, or the desktop extension |
-| Claude Code | <span id="install-the-claude-code-plugin"></span>[Claude Code](/getting-started/mcp-clients/claude-code/) | the BioMCP plugin, or `claude mcp add` |
-| Cursor, Cline and other `mcpServers` clients | [Cursor](/getting-started/mcp-clients/cursor/) | the `mcpServers` entry |
-| VS Code | [VS Code](/getting-started/mcp-clients/vs-code/) | the `servers` entry |
-| Codex | [Codex](/getting-started/mcp-clients/codex/) | one `codex mcp add` command |
-| ChatGPT and other research clients | <span id="use-search-and-fetch-from-chatgpt-style-clients"></span>[search and fetch tools](/getting-started/mcp-clients/chatgpt/) | a remote URL to the HTTP server |
-| An agent that runs shell commands | <span id="give-a-shell-agent-the-skill"></span>[the BioMCP skill](/getting-started/mcp-clients/agent-skill/) | the skill files, no server |
+Claude Code can use the BioMCP plugin instead. It starts the BioMCP you installed and adds the [BioMCP skill](/getting-started/mcp-clients/agent-skill/). Type these two lines in Claude Code:
 
-<span id="check-the-server-answers"></span><span id="if-the-client-shows-no-tools"></span>After you add the server, [check that the server answers](/getting-started/mcp-clients/check-connection/). That page also covers a client that shows no tools.
+<InstallLine k="install.plugin" />
+<InstallLine k="install.plugin_install" />
 
-## Entity tools
+<span id="entity-tools"></span>
 
-A client that starts plain `biomcp serve` lists <Fact k="counts.mcp_tools" /> tools: `search_tools` finds BioMCP tools by task and loads their input schemas, and `call_tool` runs the selected tool. Together they reach every BioMCP data tool without loading every schema upfront; for example, to look up BRAF the client calls `call_tool` with `{"name":"gene","arguments":{"action":"get","get":{"id":"BRAF"}}}`.
+## Check that it works
 
-Change the arguments after the `biomcp` command, or a setting in `config.json`, to list other tools:
+Restart your agent. Look for `search_tools`, which finds tools by task, and `call_tool`, which runs one. Two tools are enough to reach every BioMCP data tool.
 
-| To list | Arguments | Setting |
-| --- | --- | --- |
-| The compact tools plus `search` and `fetch` (4 tools) | `serve` | `"mcp_compact_research_tools": true` |
-| All <Fact k="counts.typed_mcp_tools" /> typed tools: one per entity, with `biomcp`, `help`, `search`, `fetch` and `saved` | `serve --catalog full` | `"mcp_catalog": "full"` |
-| The `biomcp` tool, which takes the same words as the command line, with `search` and `fetch` | `serve --tool-mode single` | `"mcp_tool_mode": "single"` |
+Ask “Use BioMCP to get the BRAF gene and give me its HGNC identifier.” Check the tool result for HGNC:1097.
 
-A server you run with `--hosted` offers `saved` only when started with `--saved-folder`. The [tool reference](/reference/mcp-server/) lists every tool.
+<PatientNotice />
 
-<span id="what-the-tool-can-change"></span>BioMCP is not read-only over stdio: through `call_tool`, or the `biomcp` tool itself, an agent can download [bundles](/local-data/), local copies of sources, and clean the store. [What the MCP tool can change](/getting-started/mcp-clients/what-the-tool-can-change/) lists each command and what HTTP refuses.
+Local tools can download data, save files and clean your store. Read [what the tools can change](/reference/mcp-server/#what-the-tools-can-change) before granting access.
 
-<span id="run-the-server-over-http"></span>Clients that connect over HTTP use `biomcp serve --http`; [run as a server](/getting-started/remote-http/) covers addresses, allowed hosts and the health check.
+## If no tools appear
 
-## Next
+Run the full path followed by `version` in your terminal. If you moved BioMCP, print the configuration again. Your agent may also need your [company network settings](/getting-started/api-keys/config-file/#company-networks).
 
-Pick your client from the table above. Then learn the entities and actions the tools share in [how BioMCP works](/concepts/progressive-disclosure/).
+For research clients that expect tools named `search` and `fetch`, see [search and fetch](/reference/mcp-server/#search-and-fetch). Agents with shell access can use the [BioMCP skill](/getting-started/mcp-clients/agent-skill/).

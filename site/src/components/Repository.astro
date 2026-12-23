@@ -1,0 +1,6 @@
+---
+import site from '../data/site.json';
+const stars = site.githubStars;
+---
+<a class="docs-link" href="/how-to/">Docs</a>
+<a class="repository" href={site.repo}>GitHub{Number.isSafeInteger(stars) && stars >= 0 && ` ★ ${stars}`}</a>

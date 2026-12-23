@@ -1,13 +1,17 @@
 ---
 title: biomcp skill status
-description: "The BioMCP 1.0.0 command biomcp skill status: Reports whether the
-  guide installed in a folder is missing, changed, out of date or current."
+head:
+  - tag: title
+    content: biomcp skill status command reference
+description: "biomcp skill status: Reports whether the guide installed in a
+  folder is missing, changed, out of date or current. See its options, limits
+  and reply."
 goal: Look up the arguments, sections and examples of biomcp skill status.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: skill status
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Report missing, unmanaged, locally_modified, stale or current guidance.

@@ -361,7 +361,7 @@ def check_skill_examples(root, skill):
 REGISTRY_LENGTHS = {"name": (3, 200, True), "title": (1, 100, False), "description": (1, 100, True)}
 
 
-def registry_lengths(root):
+def registry_entry(root):
     manifest = json.loads((root / "server.json").read_text(encoding="utf-8"))
     for field, (low, high, required) in REGISTRY_LENGTHS.items():
         if field not in manifest and not required:
@@ -371,6 +371,14 @@ def registry_lengths(root):
             raise ValueError(f"server.json: {field} must be a string")
         if not low <= len(value) <= high:
             raise ValueError(f"server.json: {field} is {len(value)} characters; the MCP Registry allows {low} to {high}")
+    # The entry offers the hosted service at the connection address the site gives readers.
+    pages = sorted((root / "site/src/content/docs").rglob("*.mdx"))
+    addresses = {url for page in pages for url in re.findall(r'<Address url="([^"]+)"', page.read_text(encoding="utf-8"))}
+    if len(addresses) != 1:
+        raise ValueError(f"site pages must give one connection address, not {sorted(addresses)}")
+    expected = [{"type": "streamable-http", "url": addresses.pop()}]
+    if manifest.get("remotes") != expected:
+        raise ValueError(f"server.json: remotes must be {json.dumps(expected)}")
 
 
 def drug_help_ceilings(root):
@@ -409,7 +417,7 @@ def check(root, executable=None, examples_only=False):
         return
     reader_upgrade_links(root)
     drug_help_ceilings(root)
-    registry_lengths(root)
+    registry_entry(root)
     architecture(root)
     internal_names(root)
     ncit_examples(root)

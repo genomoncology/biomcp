@@ -1,13 +1,16 @@
 ---
 title: biomcp skill install
-description: "The BioMCP 1.0.0 command biomcp skill install: Installs the agent
-  guide into a folder."
+head:
+  - tag: title
+    content: biomcp skill install command reference
+description: "biomcp skill install: Installs the agent guide into a folder. See
+  its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp skill install.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: skill install
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-21
 ---
 
 Install into DIR/skills/biomcp; a skills or biomcp directory is accepted directly. Existing files remain unchanged without --force.

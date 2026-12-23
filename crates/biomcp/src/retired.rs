@@ -22,7 +22,7 @@ const GENE: &[(&str, ErrorMessage)] = &[
     ("pathways", ErrorMessage::Pathways),
     ("trials", ErrorMessage::Trials),
     ("articles", ErrorMessage::Articles),
-    ("drugs", ErrorMessage::Drugs),
+    ("drugs", ErrorMessage::DrugsRemoved),
     ("cspec", ErrorMessage::Variant),
 ];
 const SEARCH: &[(&str, ErrorMessage)] = &[
@@ -91,7 +91,7 @@ const VARIANT_SECTIONS: &[(&str, ErrorMessage)] = &[
     ("predictions", ErrorMessage::VariantPredict),
     ("population-details", ErrorMessage::VariantPopulation),
     ("cbioportal", ErrorMessage::VariantRecurrence),
-    ("cgi", ErrorMessage::VariantCgi),
+    ("cgi", ErrorMessage::VariantCgiRemoved),
 ];
 const VARIANT_SEARCH: &[(&str, ErrorMessage)] = &[("--hgvsp", ErrorMessage::VariantProtein)];
 const VARIANT_GET: &[(&str, ErrorMessage)] = &[("--assembly", ErrorMessage::VariantBuild)];
@@ -198,10 +198,10 @@ fn command(positional: &[&str]) -> Option<ErrorMessage> {
         ["cache", "clean" | "clear", ..] => Some(ErrorMessage::CacheMaintenance),
         ["cache", "path" | "stats", ..] => Some(ErrorMessage::CacheReport),
         ["search", "all", ..] => Some(ErrorMessage::SearchAll),
-        ["variant", "structure", ..] => Some(ErrorMessage::VariantStructure),
+        ["variant", "structure", ..] => Some(ErrorMessage::VariantStructureRemoved),
         ["variant", "oncokb", ..] => Some(ErrorMessage::VariantOncokb),
         ["variant", "erepo", ..] => Some(ErrorMessage::VariantErepo),
-        ["variant", "cspec", ..] => Some(ErrorMessage::VariantCspec),
+        ["variant", "cspec", ..] => Some(ErrorMessage::VariantCspecRemoved),
         [
             "variant",
             "normalize",

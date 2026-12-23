@@ -1,13 +1,16 @@
 ---
 title: biomcp pathway genes
-description: "The BioMCP 1.0.0 command biomcp pathway genes: Lists the genes and
-  gene products of one pathway."
+head:
+  - tag: title
+    content: biomcp pathway genes command reference
+description: "biomcp pathway genes: Lists the genes and gene products of one
+  pathway. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp pathway genes.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: pathway genes
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 List genes in a biological pathway. Sources: reactome, wikipathways.
@@ -44,8 +47,8 @@ biomcp pathway genes R-HSA-5673001 details
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.pathway-genes/11`](/reference/schemas/biomcp-pathway-genes-11/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.pathway-genes/11`](/schemas/pathway-genes.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [pathway guide](/user-guide/pathway/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

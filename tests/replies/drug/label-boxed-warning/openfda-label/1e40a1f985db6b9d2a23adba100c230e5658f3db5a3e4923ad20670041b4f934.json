@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=8ad881e0-ca41-42ad-9d7d-eb85b3a30af0",
+  "exchanges": [
+    {
+      "fetched": 1797967728,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 129,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 15,
+              "published_date": "Oct 26, 2026",
+              "title": "WARFARIN SODIUM TABLET [SUN PHARMACEUTICAL INDUSTRIES, INC.]",
+              "setid": "8ad881e0-ca41-42ad-9d7d-eb85b3a30af0"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 21, 2026 11:25:23PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=8ad881e0-ca41-42ad-9d7d-eb85b3a30af0",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "feature": "drug-label",
+  "live_check": "public",
+  "story": "A label section name BioMCP does not know is refused by name before any source is read, and the next call lists the label's sections; a word that begins exactly one section name reads that section and says which. Neither is reported as a section the label lacks.",
+  "verified": "openFDA label reply for Aimovig (SPL set b998ed05-94b0-47fd-b28f-cddd1e128fd8, version 25) recorded whole by biomcp --record on 2026-11-19; it carries indications_and_usage. Released 1.0.0 answered indications and zzz with status complete and a hint saying the label has no such section.",
+  "replay": "drug/label-printed-names",
+  "config": {
+    "mcp_tool_mode": "typed"
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Aimovig",
+        "label",
+        "--label-section",
+        "indications"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "indications_and_usage",
+        "/result/label/data/text": "1 INDICATIONS AND USAGE AIMOVIG is indicated for the preventive treatment of migraine in adults. AIMOVIG is a calcitonin gene-related peptide receptor antagonist indicated for the preventive treatment of migraine in adults. ( 1 )",
+        "/result/hint": "indications begins one section name; this reply reads openFDA's indications_and_usage field"
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "Aimovig",
+            "section": "label",
+            "label_section": "indications"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "indications_and_usage",
+        "/result/label/data/text": "1 INDICATIONS AND USAGE AIMOVIG is indicated for the preventive treatment of migraine in adults. AIMOVIG is a calcitonin gene-related peptide receptor antagonist indicated for the preventive treatment of migraine in adults. ( 1 )",
+        "/result/hint": "indications begins one section name; this reply reads openFDA's indications_and_usage field"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Aimovig",
+        "label",
+        "--label-section",
+        "indications",
+        "--find",
+        "migraine"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/data/heading": "indications_and_usage",
+        "/result/label/data/search/matched": true,
+        "/result/hint": "indications begins one section name; this reply reads openFDA's indications_and_usage field"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Aimovig",
+        "label",
+        "--label-section",
+        "patient"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/label/state": "empty",
+        "/result/sections": {
+          "includes": "information_for_patients"
+        },
+        "/result/hint": "AIMOVIG's label (set b998ed05-94b0-47fd-b28f-cddd1e128fd8, version 25) has no patient_medication_information section, the one section name patient begins; sections lists the sections it has, and label_section (--label-section on the command line) reads one"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Aimovig",
+        "label",
+        "--label-section",
+        "zzz"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "offline": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "Unknown label section: zzz. The call in next lists the sections this label has.",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Aimovig",
+          "label",
+          "--source",
+          "openfda-label"
+        ]
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "drug",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "Aimovig",
+            "section": "label",
+            "label_section": "zzz"
+          }
+        }
+      },
+      "is_error": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/message": "Unknown label section: zzz. The call in next lists the sections this label has.",
+        "/next/0/arguments/get/section": [
+          "label"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Aimovig",
+        "label",
+        "--label-section",
+        "zzz",
+        "--find",
+        "migraine"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "offline": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "Unknown label section: zzz. The call in next lists the sections this label has.",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Aimovig",
+          "label",
+          "--source",
+          "openfda-label"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Aimovig",
+        "label",
+        "--label-section",
+        "zzz,not_a_heading"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "offline": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "Unknown label section: zzz, not_a_heading. The call in next lists the sections this label has.",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Aimovig",
+          "label",
+          "--source",
+          "openfda-label"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Keytruda",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "zzz"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "offline": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "Not a section name European labels use: zzz. The call in next lists the sections this label has.",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Keytruda",
+          "label",
+          "--source",
+          "ema"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Keytruda",
+        "label",
+        "--source",
+        "ema",
+        "--label-section",
+        "indications_and_usage"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "offline": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "Not a section name European labels use: indications_and_usage. The call in next lists the sections this label has.",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Keytruda",
+          "label",
+          "--source",
+          "ema"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Aimovig",
+        "label",
+        "--label-section",
+        "adverse_reactions:Postmarketing Experience",
+        "--find",
+        "rash"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "offline": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "Unknown label section: adverse_reactions:Postmarketing Experience. The call in next lists the sections this label has.",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Aimovig",
+          "label",
+          "--source",
+          "openfda-label"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Aimovig",
+        "Keytruda",
+        "label",
+        "--label-section",
+        "zzz"
+      ],
+      "exit": 2,
+      "is_error": true,
+      "offline": true,
+      "expect": {
+        "/error/code": "usage.arguments",
+        "/error/option": "--label-section",
+        "/error/message": "Unknown label section: zzz. The call in next lists the sections this label has.",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "Aimovig",
+          "Keytruda",
+          "label",
+          "--source",
+          "openfda-label"
+        ]
+      }
+    }
+  ]
+}

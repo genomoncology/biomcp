@@ -22,7 +22,20 @@
         "/result/identity/name_resolution/total": 17,
         "/result/identity/name_resolution/reason": "no label carries this name as a whole brand or generic name; 17 labels carry a brand name that begins with it: SUDAFED OM SINUS SEVERE ORIGINAL, SUDAFED PE HEAD CONGESTION PLUS FLU SEVERE, SUDAFED PE SINUS CONGESTION, SUDAFED OM SINUS SEVERE NO DRIP NASAL MIST, SUDAFED OM SINUS SEVERE NO DRIP NASAL MIST WITH COOLING MENTHOL, SUDAFED SINUS CONGESTION PLUS COLD SEVERE DAY, SUDAFED SINUS CONGESTION PLUS COLD SEVERE DAY AND NIGHT, SUDAFED PE SINUS PRESSURE PLUS PAIN, SUDAFED PE PRESSURE PLUS PAIN, SUDAFED SINUS CONGESTION, and 4 more; chose SUDAFED OM Sinus Severe Original (1d089074-3969-ce6e-e063-6294a90aa70c) of 17 labels: 17 carry a brand name that begins with the asked name; none of those is marked a Reference Listed Drug in Drugs@FDA or a reference product in the Purple Book; the name matches 16 FDA products: SUDAFED OM Sinus Severe Original (M012, NASAL, set 1d089074-3969-ce6e-e063-6294a90aa70c); SUDAFED PE Head Congestion Plus Flu Severe (M012, ORAL, set 1e528f78-0ced-4a06-935a-84056c921727); Sudafed PE Sinus Congestion (M012, ORAL, set 2ca08917-1a75-4365-8520-c083e6a4225a); SUDAFED OM Sinus Severe No Drip Nasal Mist (M012, NASAL, set 33e6239b-364a-0e62-e063-6294a90a5047); SUDAFED OM Sinus Severe No Drip Nasal Mist with Cooling Menthol (M012, NASAL, set 33fe0e49-3de5-8afd-e063-6294a90a0ad5), and 11 more; the first by application number is shown, as one of several"
       },
-      "max_bytes": 4400
+      "max_bytes": 4560
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Sudafed",
+        "label"
+      ],
+      "expect": {
+        "/result/identity/id": "1d089074-3969-ce6e-e063-6294a90aa70c",
+        "/result/identity/name_resolution/total": 17,
+        "/result/boxed_warning_notice": "This label (SUDAFED OM Sinus Severe Original, version 2) has no boxed warning section, but it may print the warning under another heading, such as Warnings. BioMCP did not check the 16 other labels under this name. Check them with: get drug Sudafed label --label-section boxed_warning"
+      }
     }
   ]
 }

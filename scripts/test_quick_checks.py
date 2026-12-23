@@ -96,7 +96,7 @@ class QuickChecks(unittest.TestCase):
                 stages = re.findall(r'gate stage=(\S+)', result.stdout)
                 self.assertEqual(stages, ['schema-generate', 'docs-generate', 'docs-text-check', 'fmt',
                                           'ratchets', 'lint-workspace', 'reference-check', 'schema-check',
-                                          'first-read-check'])
+                                          'compatibility-check', 'first-read-check'])
                 if empty_commit:
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertNotIn('Generated files changed', result.stdout)

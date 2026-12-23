@@ -605,6 +605,7 @@ crates/biomcp-types/src/drug/response.rs::DrugCivic | section-holder | seeded: r
 crates/biomcp-types/src/drug/response.rs::DrugInteractions | section-holder | seeded: reply card, page, section or computed aggregate
 crates/biomcp-types/src/drug/response.rs::DrugInteractions.hint | BioMCP's sentence on what DDInter's files hold and whether they name the caller's partner drug
 crates/biomcp-types/src/drug/response.rs::DrugLabel | section-holder | seeded: reply card, page, section or computed aggregate
+crates/biomcp-types/src/drug/response.rs::DrugLabel.boxed_warning_notice | BioMCP's own sentence saying whether the label it read has a boxed warning
 crates/biomcp-types/src/drug/response.rs::DrugLabel.hint | BioMCP's sentence on how to read a section, which requested section the label lacks, or why none returned text; it may name the label; for an ambiguous subsection it is one fixed sentence pointing to the matching headings listed in sections, and quotes none of them
 crates/biomcp-types/src/drug/response.rs::DrugLabelFragment | text-window | a window over text BioMCP read, with offsets
 crates/biomcp-types/src/drug/response.rs::DrugLabelFragment.characters | a position in the text BioMCP pages
@@ -654,6 +655,7 @@ crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart.on_or_before | wh
 crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart.stopped | whether BioMCP stopped at its read bound or time limit
 crates/biomcp-types/src/drug/sections.rs::DrugLabelHistoryPart.versions | a count of the label versions BioMCP found listed for the application
 crates/biomcp-types/src/drug/sections.rs::DrugLabelPart | section-holder | seeded: reply card, page, section or computed aggregate
+crates/biomcp-types/src/drug/sections.rs::DrugLabelPart.boxed_warning_notice | BioMCP's own sentence saying whether the label it read has a boxed warning
 crates/biomcp-types/src/drug/sections.rs::DrugLabelPart.hint | BioMCP's sentence on how to read a section, which requested section the label lacks, or why none returned text; it may name the label; for an ambiguous subsection it is one fixed sentence pointing to the matching headings listed in sections, and quotes none of them
 crates/biomcp-types/src/drug/sections.rs::DrugLabelPart.label_section | the label heading the caller asked for, as given: the request
 crates/biomcp-types/src/drug/sections.rs::DrugRegulatoryPart | section-holder | seeded: reply card, page, section or computed aggregate
@@ -1134,6 +1136,8 @@ crates/biomcp-types/src/response/error/literals.rs::ErrorSchema | envelope | dec
 crates/biomcp-types/src/response/error/literals.rs::ErrorStatus | envelope | declared by a local macro: fixed words of the error reply
 crates/biomcp-types/src/response/error/literals.rs::singleton! | envelope | the fields a local macro gives each type it declares
 crates/biomcp-types/src/response/error/messages.rs::ErrorMessage | envelope | declared by a local macro: fixed words of the error reply
+crates/biomcp-types/src/response/error/wire_message.rs::LabelSection | envelope | the refusal naming unknown label sections, beside NamedOption
+crates/biomcp-types/src/response/error/wire_message.rs::LabelSection.0 | rejected section names inside BioMCP's own error text: the error envelope
 crates/biomcp-types/src/response/error/wire_message.rs::NamedOption | envelope | seeded: envelope, status, problem, next step, source identity, timestamps, paging
 crates/biomcp-types/src/response/error/wire_message.rs::NamedOption.0 | an option name inside BioMCP's own error text: the error envelope
 crates/biomcp-types/src/response/error/wire_message.rs::WireMessage | envelope | seeded: envelope, status, problem, next step, source identity, timestamps, paging

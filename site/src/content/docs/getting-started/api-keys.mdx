@@ -1,6 +1,9 @@
 ---
 title: Keys and configuration
-description: Set, list and remove BioMCP 1.0 source keys with biomcp key set, see where config.json lives, and find each key's environment variable.
+head:
+  - tag: title
+    content: "Set up API keys for NCBI, NCI, OncoKB and others"
+description: "Most sources need no key. See which ones do, how to save a key without pasting it into a chat, and how to check or remove it."
 goal: The reader finds the configuration file, sets or removes a source key, and knows which sources need a key.
 reader: A BioMCP user with a key for a source, a commercial user, or anyone on a company network
 kind: how-to
@@ -10,7 +13,7 @@ import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 import KeyTable from '../../../components/KeyTable.astro';
 
-BioMCP <Fact k="version" /> reads one JSON configuration file and the environment. This page sets a source key; [write config.json](/getting-started/api-keys/config-file/) covers the other settings. None of it is needed for a first run.
+You need no key for a first run of BioMCP. When you want one, BioMCP reads it from its JSON configuration file or from the environment. This page sets a source key; [write config.json](/getting-started/api-keys/config-file/) covers the other settings.
 
 ## Where the configuration lives
 

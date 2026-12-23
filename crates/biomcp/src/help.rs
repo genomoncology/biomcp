@@ -15,6 +15,7 @@ pub(crate) const FRONT_MAP: &str = include_str!(concat!(env!("OUT_DIR"), "/front
 mod schema_fields;
 pub(crate) mod source_routes;
 use schema_fields::{resolve, value_type};
+pub(crate) mod plain;
 mod public_grammar;
 mod source_settings;
 
@@ -293,9 +294,15 @@ pub(crate) fn reference(root: &crate::grammar::Root) -> io::Result<Help> {
     public_grammar::canonical(root, &mut commands)?;
     Ok(Help::new(commands))
 }
+/// Every example command the cases record, by command words.
+fn recorded_examples() -> io::Result<BTreeMap<String, Vec<Vec<String>>>> {
+    Ok(serde_json::from_str(include_str!(concat!(
+        env!("OUT_DIR"),
+        "/examples.json"
+    )))?)
+}
 pub(crate) fn commands(root: &crate::grammar::Root) -> io::Result<Vec<HelpCommand>> {
-    let examples: BTreeMap<String, Vec<Vec<String>>> =
-        serde_json::from_str(include_str!(concat!(env!("OUT_DIR"), "/examples.json")))?;
+    let examples = recorded_examples()?;
     let mut commands = Vec::new();
     for &(verb, entity, id) in crate::grammar::command_paths().iter() {
         let schema: Value = serde_json::from_str(

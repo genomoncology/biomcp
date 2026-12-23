@@ -148,6 +148,7 @@ test:
 
 audit:
 	cargo deny --locked check licenses advisories bans sources
+	$(PYTHON) scripts/npm_audit.py
 
 .PHONY: cases reach-check
 # CASE_FILTERS holds the case runner selectors scripts/check_paths.py chooses: one per case folder
@@ -263,6 +264,7 @@ script-tests:
 		scripts/test_installed_smoke_section.py \
 		scripts/test_reply_diff.py \
 		scripts/test_mcp_interop.py \
+		scripts.test_npm_audit \
 		scripts/test_docs.py \
 		scripts/test_same_question_sweep.py \
 		scripts/test_cache_process_load.py \
@@ -333,6 +335,13 @@ reference-check:
 
 schema-check:
 	$(PYTHON) scripts/schema_release.py --check-generation
+
+# A 1.0.x build keeps every command, option and JSON field 1.0.0 had, and leaves 1.0.0's cache file
+# readable (1654). tests/compatibility/1.0.0/ comes from its release commit; never regenerate it.
+.PHONY: compatibility-check
+compatibility-check:
+	$(PYTHON) scripts/schema_release.py --same-major --baseline tests/compatibility/1.0.0/schema-baseline.json
+	cargo test --locked -p biomcp --bin biomcp grammar::compatibility:: $(TEST_THREADS)
 
 .PHONY: docs-generate
 docs-generate: plain-cli-build

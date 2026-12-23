@@ -1,14 +1,17 @@
 ---
 title: NIH RePORTER (nih-reporter)
-description: "How BioMCP 1.0.0 uses NIH RePORTER: what it reads, an example, the
-  key, the use group, terms and limits."
+head:
+  - tag: title
+    content: "NIH RePORTER: MCP server and command line access | BioMCP"
+description: "Read NIH RePORTER from an AI app or terminal: research grants by
+  topic, investigator or organization. Example, limits and terms included."
 goal: Find what BioMCP reads from NIH RePORTER, which commands reach it, its
   key, its terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: nih-reporter
 kind: reference
-verified: 2026-12-08
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
@@ -37,7 +40,7 @@ These commands can read NIH RePORTER through their own options or sections. They
 
 ## Limits
 
-A row represents one fiscal-year award or a subproject. A parent award amount can already include its subprojects.
+A row represents one fiscal-year award or a subproject, so a project funded for five years gives five rows, and `page.total` counts rows, not projects. A parent award amount can already include its subprojects.
 
 ## Turn it off
 

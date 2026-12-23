@@ -1,14 +1,17 @@
 ---
 title: openFDA drug labels (openfda-label)
-description: "How BioMCP 1.0.0 uses openFDA drug labels: what it reads, an
-  example, the key, the use group, terms and limits."
+head:
+  - tag: title
+    content: "openFDA drug labels: limits, API key and terms | BioMCP"
+description: "What BioMCP reads from openFDA drug labels: sections of FDA drug
+  labels, word for word. See its limits, terms and whether you need a key."
 goal: Find what BioMCP reads from openFDA drug labels, which commands reach it,
   its key, its terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: openfda-label
 kind: reference
-verified: 2026-12-20
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,7 +24,7 @@ BioMCP reads one exact heading of an FDA drug label. Replies and `--disable-sour
 | Use group | `open` |
 | Terms | openFDA terms; original label rights retained |
 | Terms page | [https://open.fda.gov/terms/](https://open.fda.gov/terms/) |
-| Key | Optional; raises the rate limit. Set it with `biomcp key set openfda` or the environment variable `OPENFDA_API_KEY`. See [`help key openfda`](/reference/commands/help-key-openfda/). |
+| Key | Optional; raises the rate limit. Set it with [`biomcp key set openfda`](/reference/commands/key-set/) or the environment variable `OPENFDA_API_KEY`. |
 
 ## Example
 

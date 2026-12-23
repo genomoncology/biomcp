@@ -1,14 +1,17 @@
 ---
 title: FDA drug recalls (fda-drug-recall)
-description: "How BioMCP 1.0.0 uses FDA drug recalls: what it reads, an example,
-  the key, the use group, terms and limits."
+head:
+  - tag: title
+    content: "FDA drug recalls: MCP and command line access | BioMCP"
+description: "Read FDA drug recalls from an AI app or terminal: drug recall
+  records. Example, limits and terms included."
 goal: Find what BioMCP reads from FDA drug recalls, which commands reach it, its
   key, its terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: fda-drug-recall
 kind: reference
-verified: 2026-12-08
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,7 +24,7 @@ BioMCP reads FDA drug recall records through openFDA. Replies and `--disable-sou
 | Use group | `open` |
 | Terms | openFDA terms and license; third-party exceptions |
 | Terms page | [https://open.fda.gov/terms/](https://open.fda.gov/terms/) |
-| Key | Optional; raises the rate limit. Set it with `biomcp key set openfda` or the environment variable `OPENFDA_API_KEY`. See [`help key openfda`](/reference/commands/help-key-openfda/). |
+| Key | Optional; raises the rate limit. Set it with [`biomcp key set openfda`](/reference/commands/key-set/) or the environment variable `OPENFDA_API_KEY`. |
 
 ## Example
 

@@ -5,14 +5,14 @@ use std::{collections::BTreeSet, fmt::Write, fs, path::PathBuf};
 
 type Check = Result<(), Box<dyn std::error::Error>>;
 
-fn documents() -> Result<Vec<(&'static str, String)>, Box<dyn std::error::Error>> {
+pub(super) fn documents() -> Result<Vec<(&'static str, String)>, Box<dyn std::error::Error>> {
     let parser = super::root().map_err(|_| "command grammar unavailable")?;
     let help = crate::help::reference(&parser)?;
     let mut reference = String::from(
         "# Command reference\n\nGenerated from the command grammar and schema help. \
         Run `make docs-generate` to update.\n\n\
         The blocks below show the command grammar in text form. The CLI's `--help` \
-        returns structured JSON by default.\n\n\
+        prints a short plain page in a terminal and structured JSON everywhere else.\n\n\
         Options shown on the root command apply to its subcommands. \
         Query sections and source rules follow each command.\n\n",
     );
@@ -557,7 +557,47 @@ fn site_routes(revision: &str) -> Result<BTreeSet<String>, Box<dyn std::error::E
     if !routes.contains("/reference/commands") {
         return Err(format!("generated command index missing at {revision}").into());
     }
-    Ok(routes)
+    let redirects = std::process::Command::new("git")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .args(["show", &format!("{revision}:site/src/data/redirects.json")])
+        .output()?;
+    if !redirects.status.success() {
+        return Err(format!("cannot read site redirects at {revision}").into());
+    }
+    let map = serde_json::from_slice(&redirects.stdout)?;
+    Ok(with_direct_redirects(routes, &map))
+}
+
+fn with_direct_redirects(
+    pages: BTreeSet<String>,
+    redirects: &std::collections::BTreeMap<String, String>,
+) -> BTreeSet<String> {
+    let mut routes = pages.clone();
+    for (from, target) in redirects {
+        let page = target
+            .split('#')
+            .next()
+            .unwrap_or_default()
+            .trim_end_matches('/');
+        if pages.contains(page) || matches!(page, "/privacy" | "/terms" | "/support") {
+            routes.insert(from.trim_end_matches('/').to_owned());
+        }
+    }
+    routes
+}
+
+#[test]
+fn help_routes_allow_one_redirect() {
+    let pages = BTreeSet::from(["/reference".into()]);
+    let redirects = std::collections::BTreeMap::from([
+        ("/user-guide/gene/".into(), "/reference/".into()),
+        ("/chain/".into(), "/user-guide/gene/".into()),
+        ("/broken/".into(), "/missing/".into()),
+    ]);
+    let routes = with_direct_redirects(pages, &redirects);
+    assert!(routes.contains("/user-guide/gene"));
+    assert!(!routes.contains("/chain"));
+    assert!(!routes.contains("/broken"));
 }
 
 fn help_paths(root: &crate::grammar::Root) -> std::io::Result<BTreeSet<Vec<String>>> {

@@ -1,2 +1,2 @@
-biomcp: usage.arguments: required option missing: add error.option with a value valid_values accepts Try biomcp help get gene.
+biomcp: usage.arguments: get gene needs a gene symbol or ID, for example: biomcp get gene BRAF. Try biomcp help get gene.
 {"schema":"biomcp.error/5","status":"usage","error":{"option":"input","valid_values":["Gene symbols or checked identifiers, in input order."],"code":"usage.arguments","message":"required option missing: add error.option with a value valid_values accepts"},"next":[{"kind":"configure","args":["help","get","gene"]}]}

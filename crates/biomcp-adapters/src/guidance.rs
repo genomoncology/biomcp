@@ -1,10 +1,38 @@
 //! Reviewed guidance for source outcomes and command help.
+use biomcp_fetch::{KeyHolder, RejectedKey, SecretName};
 use biomcp_types::{Reason, Source, SourceNotice};
 /// Explain a source deadline without inferring an outage or a provider completion guarantee.
 pub fn deadline(source: Source) -> Option<&'static str> {
     crate::decl::decl(source).guidance.deadline
 }
 pub use crate::vaers::decl::WONDER_QUOTA;
+/// Tell the key's owner that its publisher refused it. A hosted server's own key has no owner to tell.
+pub fn rejected_key(key: RejectedKey) -> Option<SourceNotice> {
+    let publisher = match key.name {
+        SecretName::NcbiApiKey => "NCBI",
+        SecretName::OpenfdaApiKey => "openFDA",
+        SecretName::NciApiKey => "NCI",
+        SecretName::SemanticScholarApiKey => "Semantic Scholar",
+        SecretName::AlphaGenomeApiKey | SecretName::OncokbApiKey | SecretName::OrcidAccessToken => {
+            return None;
+        }
+    };
+    let remedy = match key.holder {
+        KeyHolder::Local => {
+            let word = crate::decl::key_name(key.name);
+            format!(
+                "Check it with `biomcp key check {word}`, or delete it with `biomcp key remove {word}`."
+            )
+        }
+        KeyHolder::Caller => "Check or delete it in your account settings.".to_owned(),
+        KeyHolder::Server => return None,
+    };
+    Some(SourceNotice::RequestGuidance {
+        data_date: None,
+        message: format!("{publisher} rejected your saved API key. {remedy}").into(),
+        retry_after_seconds: None,
+    })
+}
 /// Explain a reported source reason when it has reviewed guidance.
 pub fn notices(
     source: Source,

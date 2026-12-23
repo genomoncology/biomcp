@@ -1,0 +1,118 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%224c871c01-0564-411f-87e2-478aa42503cf%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797967733,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 365,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-21",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "spl_product_data_elements": [
+                "sacubitril and valsartan sacubitril and valsartan SACUBITRIL SACUBITRILAT VALSARTAN VALSARTAN CROSPOVIDONE (15 MPA.S AT 5%) HYDROXYPROPYL CELLULOSE, LOW SUBSTITUTED HYPROMELLOSE 2910 (6 MPA.S) MICROCRYSTALLINE CELLULOSE 101 MICROCRYSTALLINE CELLULOSE 102 POLYETHYLENE GLYCOL 8000 SILICON DIOXIDE SODIUM STEARYL FUMARATE TITANIUM DIOXIDE off-white 71 sacubitril and valsartan sacubitril and valsartan SACUBITRIL SACUBITRILAT VALSARTAN VALSARTAN CROSPOVIDONE (15 MPA.S AT 5%) FERRIC OXIDE RED FERRIC OXIDE YELLOW FERROSOFERRIC OXIDE HYDROXYPROPYL CELLULOSE, LOW SUBSTITUTED HYPROMELLOSE 2910 (6 MPA.S) MICROCRYSTALLINE CELLULOSE 101 MICROCRYSTALLINE CELLULOSE 102 POLYETHYLENE GLYCOL 8000 SILICON DIOXIDE SODIUM STEARYL FUMARATE TITANIUM DIOXIDE dark-brown 72 sacubitril and valsartan sacubitril and valsartan SACUBITRIL SACUBITRILAT VALSARTAN VALSARTAN ALUMINUM OXIDE CROSPOVIDONE (15 MPA.S AT 5%) FD&C BLUE NO. 2--ALUMINUM LAKE FD&C RED NO. 40 FD&C YELLOW NO. 5 HYDROXYPROPYL CELLULOSE, LOW SUBSTITUTED HYPROMELLOSE 2910 (6 MPA.S) MICROCRYSTALLINE CELLULOSE 101 MICROCRYSTALLINE CELLULOSE 102 POLYETHYLENE GLYCOL 8000 SILICON DIOXIDE SODIUM STEARYL FUMARATE TITANIUM DIOXIDE light orange to orange 73"
+              ],
+              "spl_unclassified_section": [
+                ""
+              ],
+              "package_label_principal_display_panel": [
+                "PACKAGE LABEL.PRINCIPAL DISPLAY PANEL NDC 70771-1921-6 Sacubitril and valsartan tablets, 24 mg/26 mg 60 Tablets Rx only NDC 70771-1922-6 Sacubitril and valsartan tablets, 49 mg/51 mg 60 Tablets Rx only NDC 70771-1923-6 Sacubitril and valsartan tablets, 97 mg/103 mg 60 Tablets Rx only 24 mg / 26 mg 49 mg/51 mg 97 mg/103 mg"
+              ],
+              "set_id": "4c871c01-0564-411f-87e2-478aa42503cf",
+              "id": "f0d8c298-2823-4537-ae02-c43da2c66e67",
+              "effective_time": "20250708",
+              "version": "1",
+              "openfda": {
+                "application_number": [
+                  "ANDA213719"
+                ],
+                "brand_name": [
+                  "sacubitril and valsartan"
+                ],
+                "generic_name": [
+                  "SACUBITRIL AND VALSARTAN"
+                ],
+                "manufacturer_name": [
+                  "Zydus Lifesciences Limited"
+                ],
+                "product_ndc": [
+                  "70771-1921",
+                  "70771-1922",
+                  "70771-1923"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "SACUBITRIL",
+                  "VALSARTAN"
+                ],
+                "rxcui": [
+                  "1656340",
+                  "1656349",
+                  "1656354"
+                ],
+                "spl_id": [
+                  "f0d8c298-2823-4537-ae02-c43da2c66e67"
+                ],
+                "spl_set_id": [
+                  "4c871c01-0564-411f-87e2-478aa42503cf"
+                ],
+                "package_ndc": [
+                  "70771-1921-6",
+                  "70771-1921-8",
+                  "70771-1921-2",
+                  "70771-1921-4",
+                  "70771-1922-6",
+                  "70771-1922-8",
+                  "70771-1922-2",
+                  "70771-1922-4",
+                  "70771-1923-6",
+                  "70771-1923-8",
+                  "70771-1923-2",
+                  "70771-1923-4"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000070",
+                  "N0000175561"
+                ],
+                "pharm_class_moa": [
+                  "Angiotensin 2 Receptor Antagonists [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Angiotensin 2 Receptor Blocker [EPC]"
+                ],
+                "unii": [
+                  "80M03YXJ7I",
+                  "17ERJ0MKGI"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

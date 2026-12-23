@@ -1,14 +1,17 @@
 ---
 title: PubMed (pubmed)
-description: "How BioMCP 1.0.0 uses PubMed: what it reads, an example, the key,
-  the use group, terms and limits."
+head:
+  - tag: title
+    content: "PubMed: limits, API key and terms | BioMCP"
+description: "What BioMCP reads from PubMed: citations, abstracts and MeSH
+  indexing. See its limits, terms and whether you need a key."
 goal: Find what BioMCP reads from PubMed, which commands reach it, its key, its
   terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: pubmed
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,7 +24,7 @@ BioMCP searches PubMed and reads article citations, abstracts and MeSH indexing.
 | Use group | `open` |
 | Terms | NCBI policies; publisher rights in abstracts |
 | Terms page | [https://www.ncbi.nlm.nih.gov/home/about/policies/](https://www.ncbi.nlm.nih.gov/home/about/policies/) |
-| Key | Optional; raises the rate limit. Set it with `biomcp key set ncbi` or the environment variable `NCBI_API_KEY`. See [`help key ncbi`](/reference/commands/help-key-ncbi/). |
+| Key | Optional; raises the rate limit. Set it with [`biomcp key set ncbi`](/reference/commands/key-set/) or the environment variable `NCBI_API_KEY`. |
 
 ## Example
 

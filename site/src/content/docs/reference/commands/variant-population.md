@@ -1,13 +1,16 @@
 ---
 title: biomcp variant population
-description: "The BioMCP 1.0.0 command biomcp variant population: Lists gnomAD
-  population frequency details for one variant."
+head:
+  - tag: title
+    content: biomcp variant population command reference
+description: "biomcp variant population: Lists gnomAD population frequency
+  details for one variant. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp variant population.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: variant population
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 gnomad_r4 release 4.1.0 (GRCh38). Sources: car, gnomad, mutalyzer, myvariant, variantvalidator.
@@ -44,8 +47,8 @@ biomcp variant population CA123643 --detail --offset 10
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-population/17`](/reference/schemas/biomcp-variant-population-17/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.variant-population/17`](/schemas/variant-population-result.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [variant guide](/user-guide/variant/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Look up a variant](/how-to/annotate-variants/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

@@ -13,6 +13,8 @@ pub(super) enum Assertion<'a> {
     Nonincreasing,
     IncludesAllOf(&'a Value),
     Includes(&'a Value),
+    /// The opening of a Markdown reply.
+    StartsWith(&'a str),
     Excludes(&'a Value),
     Count(u64),
     RankOf(&'a str, u64),
@@ -64,6 +66,9 @@ pub(super) fn prepare(step: &Step) -> Result<Expectations<'_>, String> {
                         assertions.push(Assertion::Omits(expected));
                     }
                     "includes" => assertions.push(Assertion::Includes(expected)),
+                    "starts_with" if markdown(step) => assertions.push(Assertion::StartsWith(
+                        expected.as_str().ok_or("starts_with requires text")?,
+                    )),
                     "excludes" => assertions.push(Assertion::Excludes(expected)),
                     "count" => {
                         assertions.push(Assertion::Count(integer(pointer, operator, expected)?))
@@ -206,20 +211,20 @@ fn markdown_forms(step: &Step) -> Result<(), String> {
     for (pointer, options) in &step.expect {
         let options = options
             .as_object()
-            .ok_or("Markdown assertions require includes or includes_all_of")?;
+            .ok_or("Markdown assertions require starts_with, includes or includes_all_of")?;
         if !pointer.is_empty()
             || options.is_empty()
             || options
                 .iter()
                 .any(|(operator, expected)| match operator.as_str() {
-                    "includes" => expected.as_str().is_none(),
+                    "includes" | "starts_with" => expected.as_str().is_none(),
                     "includes_all_of" => !expected
                         .as_array()
                         .is_some_and(|items| items.iter().all(Value::is_string)),
                     _ => true,
                 })
         {
-            return Err("Markdown assertions require root includes strings or includes_all_of string arrays".into());
+            return Err("Markdown assertions require root starts_with or includes strings or includes_all_of string arrays".into());
         }
     }
     Ok(())
@@ -245,6 +250,12 @@ pub(super) fn check_markdown(
     for (_, _, assertions) in expectations {
         for assertion in assertions {
             let expected = match assertion {
+                Assertion::StartsWith(start) if text.starts_with(*start) => continue,
+                Assertion::StartsWith(start) => {
+                    return Err(format!(
+                        "stdout starts_with: expected {start:?}, actual {text:?}"
+                    ));
+                }
                 Assertion::Includes(value) => std::slice::from_ref(*value),
                 Assertion::IncludesAllOf(value) => value
                     .as_array()
@@ -476,6 +487,7 @@ impl Assertion<'_> {
                     ))
                 }
             }
+            Self::StartsWith(_) => Err(format!("{pointer} starts_with reads Markdown only")),
             Self::Includes(expected) => {
                 if array(pointer, "includes", actual)?.contains(expected) {
                     Ok(())

@@ -1,14 +1,16 @@
 ---
 title: biomcp get variant
-description: "The BioMCP 1.0.0 command biomcp get variant: Reads a variant by
-  rsID, ClinVar ID, CAid or HGVS, and optionally sections such as ClinVar or
-  population."
+head:
+  - tag: title
+    content: biomcp get variant command reference
+description: "biomcp get variant: Read a variant by rsID, ClinVar ID, CAid or
+  HGVS name, with sections such as ClinVar. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get variant.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: get variant
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get genetic variants. Sources: alphagenome, car, civic, clinvar, dbsnp, erepo, gnomad, gwas, hotspots, mutalyzer, myvariant, oncokb, variantvalidator.
@@ -78,8 +80,8 @@ biomcp get variant CA000434 erepo
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.variant-card/19`](/reference/schemas/biomcp-variant-card-19/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.variant-card/19`](/schemas/variant-card.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [variant guide](/user-guide/variant/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Look up a variant](/how-to/annotate-variants/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

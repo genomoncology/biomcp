@@ -232,8 +232,10 @@ def build_fixture(root):
             "name": "io.github.genomoncology/biomcp",
             "title": "BioMCP",
             "description": "Biomedical evidence retrieval and local sync.",
+            "remotes": [{"type": "streamable-http", "url": "https://example.org/mcp"}],
         }),
     )
+    write_file(root, "site/src/content/docs/index.mdx", '<Address url="https://example.org/mcp" />\n')
     write_file(
         root,
         ".claude-plugin/marketplace.json",
@@ -276,7 +278,7 @@ class DocsContracts(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
-    def test_registry_lengths(self):
+    def test_registry_entry(self):
         root = self.make_root()
         path = root / "server.json"
         original = path.read_text()
@@ -290,6 +292,10 @@ class DocsContracts(unittest.TestCase):
             ("name", "io.github.x/" + "a" * 189, "server.json: name is 201 characters"),
             ("description", "", "server.json: description is 0 characters"),
             ("description", None, "server.json: description must be a string"),
+            ("remotes", None, "server.json: remotes must be"),
+            ("remotes", [], "server.json: remotes must be"),
+            ("remotes", [{"type": "sse", "url": "https://example.org/mcp"}], "server.json: remotes must be"),
+            ("remotes", [{"type": "streamable-http", "url": "https://example.org/x"}], "server.json: remotes must be"),
         )
         for field, value, error in cases:
             manifest = json.loads(original)
@@ -299,9 +305,9 @@ class DocsContracts(unittest.TestCase):
                 manifest[field] = value
             path.write_text(json.dumps(manifest))
             if error is None:
-                check_docs.registry_lengths(root)
+                check_docs.check(root)
             else:
-                self.assert_fails(check_docs.registry_lengths, error, root)
+                self.assert_fails(check_docs.check, error, root)
 
     def test_drug_help_ceilings(self):
         root = self.make_root()

@@ -1,13 +1,16 @@
 ---
 title: biomcp help
-description: "The BioMCP 1.0.0 command biomcp help: Lists command groups or
-  shows help for a command or topic."
+head:
+  - tag: title
+    content: biomcp help command reference
+description: "biomcp help: Lists command groups or shows help for a command or
+  topic. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp help.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: help
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-21
 ---
 
 Print generated command help.
@@ -18,72 +21,21 @@ Print generated command help.
 biomcp help [OPTIONS] [COMMAND]
 ```
 
+Name a command to see its arguments, sections and examples, such as `biomcp help get gene`. Its page in the [commands index](/reference/commands/) shows the same help. `biomcp help key SOURCE` names the settings of one key, listed under [set a key](/reference/commands/key-set/#keys).
+
 ## Topics
 
-- [`help exit`](/reference/commands/help-exit/)
-- [`help search`](/reference/commands/help-search/)
-- [`help get`](/reference/commands/help-get/)
-- [`help author`](/reference/commands/help-author/)
-- [`help cell-line`](/reference/commands/help-cell-line/)
-- [`help protein`](/reference/commands/help-protein/)
-- [`help pathway`](/reference/commands/help-pathway/)
-- [`help article`](/reference/commands/help-article/)
-- [`help trial`](/reference/commands/help-trial/)
-- [`help variant`](/reference/commands/help-variant/)
-- [`help sync`](/reference/commands/help-sync/)
-- [`help skill`](/reference/commands/help-skill/)
-- [`help source`](/reference/commands/help-source/)
-- [`help version`](/reference/commands/help-version/)
-- [`help mcp-config`](/reference/commands/help-mcp-config/)
-- [`help health`](/reference/commands/help-health/)
-- [`help store`](/reference/commands/help-store/)
-- [`help key`](/reference/commands/help-key/)
-- [`help serve`](/reference/commands/help-serve/)
-- [`help schema`](/reference/commands/help-schema/)
-- [`help biomarker`](/reference/commands/help-biomarker/)
-- [`help papers`](/reference/commands/help-papers/)
-- [`help organization`](/reference/commands/help-organization/)
-- [`help assay-count`](/reference/commands/help-assay-count/)
-- [`help gwas`](/reference/commands/help-gwas/)
-- [`help features`](/reference/commands/help-features/)
-- [`help isoforms`](/reference/commands/help-isoforms/)
-- [`help domains`](/reference/commands/help-domains/)
-- [`help complexes`](/reference/commands/help-complexes/)
-- [`help complex-members`](/reference/commands/help-complex-members/)
-- [`help structures`](/reference/commands/help-structures/)
-- [`help sequence`](/reference/commands/help-sequence/)
-- [`help phenotype`](/reference/commands/help-phenotype/)
-- [`help genes`](/reference/commands/help-genes/)
-- [`help events`](/reference/commands/help-events/)
-- [`help study`](/reference/commands/help-study/)
-- [`help pgx`](/reference/commands/help-pgx/)
-- [`help diagnostic`](/reference/commands/help-diagnostic/)
-- [`help adverse-event`](/reference/commands/help-adverse-event/)
-- [`help disease`](/reference/commands/help-disease/)
-- [`help drug`](/reference/commands/help-drug/)
-- [`help gene`](/reference/commands/help-gene/)
-- [`help supplement`](/reference/commands/help-supplement/)
-- [`help pdf`](/reference/commands/help-pdf/)
-- [`help text`](/reference/commands/help-text/)
-- [`help citations`](/reference/commands/help-citations/)
-- [`help references`](/reference/commands/help-references/)
-- [`help citation-evidence`](/reference/commands/help-citation-evidence/)
-- [`help recommendations`](/reference/commands/help-recommendations/)
-- [`help document`](/reference/commands/help-document/)
-- [`help assertions`](/reference/commands/help-assertions/)
-- [`help population`](/reference/commands/help-population/)
-- [`help recurrence`](/reference/commands/help-recurrence/)
-- [`help normalize`](/reference/commands/help-normalize/)
-- [`help grant`](/reference/commands/help-grant/)
-- [`help help`](/reference/commands/help-help/)
-- [`help network`](/reference/commands/help-network/)
-- [`help sources`](/reference/commands/help-sources/)
-- [`help config`](/reference/commands/help-config/)
-- [`help questions`](/reference/commands/help-questions/)
-- [`help examples`](/reference/commands/help-examples/)
-- [`help relations`](/reference/commands/help-relations/)
-- [`help network proxy`](/reference/commands/help-network-proxy/)
-- [`help network ca_bundle`](/reference/commands/help-network-ca_bundle/)
+These topics are not commands. Each links to the page here that covers it:
+
+| Topic | What it prints | Page |
+| --- | --- | --- |
+| `biomcp help config` | Show how to turn sources and source groups off in config.json or with --disable-sources. | [Configuration settings](/reference/settings/) |
+| `biomcp help network` | Show the network settings proxy and ca_bundle. | [Company networks](/getting-started/api-keys/config-file/#company-networks) |
+| `biomcp help sources` | Show every source and carried field, the groups that turn sources off, and each publisher's terms. | [Data sources](/reference/data-sources/) |
+| `biomcp help questions` | List every command by the question it answers. | [Commands](/reference/commands/) |
+| `biomcp help relations` | Follow source relationships through a named get section or a search filter. | [Links between records](/reference/entities/#links-between-records) |
+| `biomcp help examples` | Show each use case's first call in CLI and typed form. | [Worked examples](/reference/use-cases/) |
+| `biomcp help exit` | Show what each exit code means. | [Exit codes](/reference/error-codes/) |
 
 ## Examples
 
@@ -101,7 +53,7 @@ biomcp help get gene --format md
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.help/7`](/reference/schemas/biomcp-help-7/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.help/7`](/schemas/help.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

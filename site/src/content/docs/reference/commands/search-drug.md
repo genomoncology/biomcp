@@ -1,13 +1,16 @@
 ---
 title: biomcp search drug
-description: "The BioMCP 1.0.0 command biomcp search drug: Finds drug records
-  using the query and filters the selected source supports."
+head:
+  - tag: title
+    content: biomcp search drug command reference
+description: "biomcp search drug: Finds drug records using the query and filters
+  the selected source supports. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search drug.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: search drug
 kind: reference
-verified: 2026-12-20
+verified: 2026-12-21
 ---
 
 Search drugs and medicines by name, source label indication or mechanism of action. Sources: chembl, civic, ddinter, drugsfda, ema, fda-crl, fda-drug-recall, fda-dsc, fda-safety-signals, fda-withdrawn-approvals, mychem, openfda-label, opentargets, purple-book, who-eml, who-pq.
@@ -69,8 +72,8 @@ biomcp search drug Tibsovo --source ema --limit 1 --offset 1 --fresh
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.drug-crl-page/1`](/reference/schemas/biomcp-drug-crl-page-1/), [`biomcp.drug-fda-page/9`](/reference/schemas/biomcp-drug-fda-page-9/), [`biomcp.drug-page/9`](/reference/schemas/biomcp-drug-page-9/), [`biomcp.drug-purple-book-page/2`](/reference/schemas/biomcp-drug-purple-book-page-2/), [`biomcp.drug-purple-book-products/2`](/reference/schemas/biomcp-drug-purple-book-products-2/), [`biomcp.drug-recall-page/6`](/reference/schemas/biomcp-drug-recall-page-6/), [`biomcp.drug-safety-communications/2`](/reference/schemas/biomcp-drug-safety-communications-2/), [`biomcp.drug-safety-signal-page/1`](/reference/schemas/biomcp-drug-safety-signal-page-1/), [`biomcp.drug-who-page/7`](/reference/schemas/biomcp-drug-who-page-7/), [`biomcp.drug-withdrawal-page/1`](/reference/schemas/biomcp-drug-withdrawal-page-1/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.drug-crl-page/1`](/schemas/drug-crl-page.json), [`biomcp.drug-fda-page/9`](/schemas/drug-fda-page.json), [`biomcp.drug-page/9`](/schemas/drug-page.json), [`biomcp.drug-purple-book-page/2`](/schemas/drug-purple-book-page.json), [`biomcp.drug-purple-book-products/2`](/schemas/drug-purple-book-products.json), [`biomcp.drug-recall-page/6`](/schemas/drug-recall-page.json), [`biomcp.drug-safety-communications/2`](/schemas/drug-safety-communications.json), [`biomcp.drug-safety-signal-page/1`](/schemas/drug-safety-signal-page.json), [`biomcp.drug-who-page/7`](/schemas/drug-who-page.json), [`biomcp.drug-withdrawal-page/1`](/schemas/drug-withdrawal-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [drug guide](/user-guide/drug/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Drugs and safety](/drugs-and-safety/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

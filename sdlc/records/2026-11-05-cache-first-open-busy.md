@@ -1,6 +1,6 @@
 # Concurrent first-open cache Busy
 
-Ticket: `0639-cache-concurrent-first-open-busy.md`.
+Ticket: ticket 0639.
 
 ## Cause and fix
 

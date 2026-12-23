@@ -1,13 +1,16 @@
 ---
 title: biomcp trial document
-description: "The BioMCP 1.0.0 command biomcp trial document: Reads, searches or
-  saves one document posted with a ClinicalTrials.gov trial."
+head:
+  - tag: title
+    content: biomcp trial document command reference
+description: "biomcp trial document: Reads, searches or saves one document
+  posted with a ClinicalTrials.gov trial. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp trial document.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: trial document
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Read a trial PDF. Sources: ctgov.
@@ -43,8 +46,8 @@ biomcp trial document NCT04303780 SAP_001.pdf --save analysis.pdf --replace
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.trial-document-text/2`](/reference/schemas/biomcp-trial-document-text-2/), [`biomcp.trial-document/9`](/reference/schemas/biomcp-trial-document-9/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.trial-document-text/2`](/schemas/trial-document-read-result.json), [`biomcp.trial-document/9`](/schemas/trial-document-result.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [trial guide](/user-guide/trial/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Find clinical trials](/how-to/find-trials/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

@@ -1,6 +1,9 @@
 ---
 title: Save searches and lists
-description: Save a BioMCP 1.0 search under a name, keep lists of record IDs with notes, and check a saved search for new or changed records, from the command line or the typed MCP saved tool.
+head:
+  - tag: title
+    content: "Save a search and see what changed | BioMCP"
+description: "Save a trial, paper or other search under a name, check later for new or changed records, and keep lists of record IDs with notes."
 goal: The reader saves a search, keeps a list with a note, shows them, and checks the saved search for changes.
 reader: A researcher or agent builder who repeats the same searches and wants to track what changed
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-12-08
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> can keep your work between sessions on this machine: a search saved under a name, lists of record IDs, and notes on any of them. A saved search can be checked again later to see which records it gained, lost or changed.
+Save a search under a name, keep lists of record IDs, and add notes to any of them. BioMCP keeps this work between sessions on this machine. Check a saved search again later to see which records it gained, lost or changed.
 
 ## Requirements
 
@@ -39,7 +42,7 @@ The saved search keeps its words and filters, not options such as `--format` or 
 
 ## From an agent
 
-The `biomcp` MCP tool does not run `saved`. A server started with `biomcp serve` has a typed `saved` tool, which the agent runs through `call_tool`, with the same actions: `show`, `save_search`, `changed`, `list_add`, `list_remove`, `note`, `export` and `delete`. To save a search, give `save_search` a name and the original first-page tool call in `call`. Over HTTP the server offers the `saved` tool only when started with `--saved-folder`, which keeps each account's saved work apart. [What the tool can change](/getting-started/mcp-clients/what-the-tool-can-change/) lists every local write.
+The `biomcp` MCP tool does not run `saved`. A server started with `biomcp serve` has a typed `saved` tool, which the agent runs through `call_tool`, with the same actions: `show`, `save_search`, `changed`, `list_add`, `list_remove`, `note`, `export` and `delete`. To save a search, give `save_search` a name and the original first-page tool call in `call`. Over HTTP the server offers the `saved` tool only when started with `--saved-folder`, which keeps each account's saved work apart. [What the tools can change](/reference/mcp-server/#what-the-tools-can-change) lists every local write.
 
 ## Verify
 

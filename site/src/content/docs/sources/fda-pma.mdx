@@ -1,14 +1,17 @@
 ---
 title: openFDA premarket approval (fda-pma)
-description: "How BioMCP 1.0.0 uses openFDA premarket approval: what it reads,
-  an example, the key, the use group, terms and limits."
+head:
+  - tag: title
+    content: "FDA premarket approval: MCP and command line access | BioMCP"
+description: "Read FDA premarket approval from an AI app or terminal: device PMA
+  submissions, statements and supplements. Example, limits and terms included."
 goal: Find what BioMCP reads from openFDA premarket approval, which commands
   reach it, its key, its terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: fda-pma
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,7 +24,7 @@ BioMCP reads one PMA submission, its regulatory statement and its supplements. R
 | Use group | `open` |
 | Terms | openFDA terms and license; third-party exceptions |
 | Terms page | [https://open.fda.gov/terms/](https://open.fda.gov/terms/) |
-| Key | Optional; raises the rate limit. Set it with `biomcp key set openfda` or the environment variable `OPENFDA_API_KEY`. See [`help key openfda`](/reference/commands/help-key-openfda/). |
+| Key | Optional; raises the rate limit. Set it with [`biomcp key set openfda`](/reference/commands/key-set/) or the environment variable `OPENFDA_API_KEY`. |
 
 ## Example
 

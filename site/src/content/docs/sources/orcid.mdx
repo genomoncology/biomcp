@@ -1,19 +1,24 @@
 ---
 title: ORCID (orcid)
-description: "How BioMCP 1.0.0 uses ORCID: what it reads, an example, the key,
-  the use group, terms and limits."
+head:
+  - tag: title
+    content: "ORCID: MCP server and command line access | BioMCP"
+description: "Read ORCID from an AI app or terminal: a researcher's public
+  record and works. Only in your own copy of BioMCP."
 goal: Find what BioMCP reads from ORCID, which commands reach it, its key, its
   terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: orcid
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
 
 BioMCP reads one ORCID record and its public works. Replies and `--disable-sources` use the name `orcid`.
+
+The hosted service at biomcp.org [leaves this source out](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out), so [install BioMCP](/getting-started/installation/) to use it from your own copy.
 
 | Field | Value |
 | --- | --- |
@@ -21,7 +26,7 @@ BioMCP reads one ORCID record and its public works. Replies and `--disable-sourc
 | Use group | `noncommercial` |
 | Terms | ORCID Public API Terms of Service |
 | Terms page | [https://info.orcid.org/public-client-terms-of-service/](https://info.orcid.org/public-client-terms-of-service/) |
-| Key | Optional. Set it with `biomcp key set orcid` or the environment variable `ORCID_ACCESS_TOKEN`. See [`help key orcid`](/reference/commands/help-key-orcid/). |
+| Key | Optional. Set it with [`biomcp key set orcid`](/reference/commands/key-set/) or the environment variable `ORCID_ACCESS_TOKEN`. |
 
 ## Example
 

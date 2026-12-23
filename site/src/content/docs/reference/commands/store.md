@@ -1,13 +1,16 @@
 ---
 title: biomcp store
-description: "The BioMCP 1.0.0 command biomcp store: Manage local cached replies
-  and snapshots."
+head:
+  - tag: title
+    content: biomcp store command reference
+description: "biomcp store: Manage local cached replies and snapshots. See its
+  options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp store.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: store
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Manage local cached replies and snapshots.

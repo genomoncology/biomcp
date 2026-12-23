@@ -329,12 +329,12 @@ fn run(
         Ok(parsed) => parsed,
         Err(invalid) => {
             let error = invalid.usage.unwrap_or_else(|| {
-                let error = invalid
-                    .argument
-                    .map_or_else(UsageError::arguments, |argument| {
-                        UsageError::argument(argument.into())
-                    });
-                help_usage(error)
+                let Some(argument) = invalid.argument else {
+                    let words: Vec<_> = crate::grammar::command_words(root, args).skip(1).collect();
+                    return crate::saved_words::refusal(&words)
+                        .unwrap_or_else(|| help_usage(UsageError::arguments()));
+                };
+                help_usage(UsageError::argument(argument.into()))
             });
             return usage(Encoding::cli(root, settings, args), error);
         }

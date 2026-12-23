@@ -259,3 +259,35 @@ echo "Installed biomcp to $install_dir/$binary"
 if [ -n "$version" ]; then
   printf '%s\n' "$banner"
 fi
+
+# Say when typing biomcp would not run this copy. Never edit the person's files.
+explain_path() {
+  local found first='' on_path='' folder quoted settings line quote="'\\''"
+  while IFS= read -r found; do
+    first=${first:-$found}
+    if [ "$found" -ef "$install_dir/$binary" ]; then on_path=yes; fi
+  done <<< "$(type -aP "$binary")"
+  if [ -n "$first" ] && ! [ "$first" -ef "$install_dir/$binary" ]; then
+    echo "A different biomcp on your PATH will run instead: $first"
+  fi
+  [ -z "$on_path" ] || return 0
+  folder=$(CDPATH='' cd -- "$install_dir" && pwd) || folder=$install_dir
+  # Single quotes, and this escape for one inside them, read the same in bash, zsh and fish.
+  quoted="'${folder//\'/$quote}'"
+  line="export PATH=$quoted:\"\$PATH\""
+  case "${SHELL:-}" in
+    */zsh) settings='~/.zshrc' ;;
+    */fish)
+      settings='~/.config/fish/config.fish'
+      line="set -gx PATH $quoted \$PATH" ;;
+    */bash)
+      settings='~/.bashrc'
+      # Terminal on a Mac starts bash as a login shell, which skips .bashrc.
+      [ "$(uname -s)" != Darwin ] || settings='~/.bash_profile' ;;
+    *) settings="your shell's settings file" ;;
+  esac
+  printf '\n%s\n\n  %s\n\n%s\n' \
+    "$folder is not on your PATH, so your shell can't find this biomcp yet. Run this line:" \
+    "$line" "To keep it, add the line to $settings and open a new terminal."
+}
+explain_path

@@ -1,7 +1,10 @@
 ---
 title: KRAS G12C source records in six BioMCP commands
-description: Six BioMCP 1.0 commands gather the identifiers, ClinVar record, FDA applications, trial counts and review articles for KRAS G12C, each from its own source.
-goal: Show a researcher how BioMCP 1.0 assembles source records for one variant across registries, and where each answer stops.
+head:
+  - tag: title
+    content: "KRAS G12C: drugs, trials and evidence | BioMCP"
+description: "Gather the identifiers, ClinVar record, FDA applications, trial counts and review articles for KRAS G12C, each from its public source."
+goal: Show a researcher how BioMCP assembles source records for one variant across registries, and where each answer stops.
 reader: A cancer researcher or agent builder who tracks a variant across databases
 kind: blog
 verified: 2026-10-27
@@ -11,7 +14,7 @@ author: Ian Maurer
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-KRAS G12C sits in at least five databases that matter: ClinVar, Drugs@FDA, ClinicalTrials.gov, PubMed and the variant aggregators. Each has its own identifiers and its own idea of a query. This walk-through follows it with BioMCP <Fact k="version" />, and every command ran when this page was built.
+KRAS G12C sits in at least five databases that matter: ClinVar, Drugs@FDA, ClinicalTrials.gov, PubMed and the variant aggregators. Each has its own identifiers and its own idea of a query. This walk-through uses BioMCP to follow the variant through them, and every command ran when this page was built.
 
 The goal is a researcher's map of the records, not advice about anyone's care. Every step says which source answered.
 

@@ -1,6 +1,9 @@
 ---
 title: Read a drug's FDA label
-description: Use BioMCP 1.0 to find a drug's openFDA label by brand name, list the label's headings, read one heading's text as the label prints it, and see how a label is chosen by name.
+head:
+  - tag: title
+    content: "Read an FDA drug label or boxed warning | BioMCP"
+description: "Find an FDA drug label by brand name, list its headings, and read one section, such as the boxed warning, exactly as the label prints it."
 goal: The reader finds a drug's openFDA label, lists its headings, reads the text of one heading, and knows how BioMCP chooses a label for a name.
 reader: A researcher, pharmacist or agent builder who needs the text of an FDA drug label
 kind: how-to
@@ -21,6 +24,8 @@ Search openFDA labels by brand name, then read the label card. Its `next` list o
 <Example id="drug-label" />
 
 The first line gives the label set ID, its name and the identity level `spl_set`. The name search tries the supplied name and can use other source-listed names automatically. `--exact-term` keeps the search to the typed name. The source notice explains what was searched. An `--indication` phrase is matched as written.
+
+Label text search covers the whole label and cannot be limited to the boxed warning. The `--mechanism-of-action` filter matches exact wording in the Mechanism of Action section. For example, "Janus kinase" misses Jakafi because its label says "Janus Associated Kinases".
 
 ## 2. Read one heading
 

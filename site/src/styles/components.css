@@ -1,0 +1,192 @@
+h1, h2, h3, h4, .hero h1 { font-family: var(--font-head); }
+.site-title { font-family: var(--font-brand); font-weight: 700; }
+header .right-group { display: flex; }
+header .social-icons a { color: var(--accent); white-space: nowrap; text-decoration: none; }
+header .social-icons a:hover { text-decoration: underline; }
+@media (width < 50rem) {
+  header .repository { font-size: 0.875rem; }
+  header .site-title { gap: 0.375rem; }
+}
+@media (width < 24rem) {
+  header .site-title span { display: none; }
+}
+
+/* Equal actions share a row when space permits and stack on phones. */
+.hero .actions { gap: 1rem; }
+.hero .actions a, .bm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 14rem);
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.hero .actions a:hover, .bm-button:hover { text-decoration: underline; }
+
+/* The address looks like a one-line code block, with the same copy icon at its end. */
+.bm-address {
+  --edge: 0.125rem;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-code);
+  background: var(--bg);
+  color: var(--ink);
+}
+.bm-address code {
+  flex: 1 1 0;
+  margin: 0;
+  padding: 0.75rem 0 0.75rem 1rem;
+  background: transparent;
+  color: inherit;
+  font: 0.875rem/1.75 var(--mono);
+  overflow-wrap: anywhere;
+}
+/* The touch area is 2.75rem. The square drawn inside it is 2.5rem, or 2rem with a mouse, as in code blocks. */
+.bm-address button {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 calc(0.5rem - var(--edge)) 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.bm-address button::before, .bm-address button::after { content: ''; position: absolute; }
+.bm-address button::before {
+  inset: var(--edge);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.bm-address button::after {
+  inset: calc(var(--edge) + 0.475rem);
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75'%3E%3Cpath d='M3 19a2 2 0 0 1-1-2V2a2 2 0 0 1 1-1h13a2 2 0 0 1 2 1'/%3E%3Crect x='6' y='5' width='16' height='18' rx='1.5' ry='1.5'/%3E%3C/svg%3E") no-repeat;
+  opacity: 0.75;
+}
+.bm-address button:is(:hover, :focus-visible)::before { background: color-mix(in srgb, currentColor 12%, transparent); }
+.bm-address button:is(:hover, :focus-visible)::after { opacity: 1; }
+.bm-address button:focus-visible { outline: 2px solid var(--accent); }
+/* "Copied!" covers the end of the address for two seconds. A blocked copy is explained below it. */
+.bm-address [role=status]:not(:empty) {
+  position: absolute;
+  inset-inline-end: 3.125rem;
+  padding: 0.125rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--ok-ink);
+  color: var(--bg);
+  font-size: 0.9rem;
+}
+.bm-address.blocked [role=status] {
+  position: static;
+  flex-basis: 100%;
+  padding: 0 1rem 0.75rem;
+  background: transparent;
+  color: inherit;
+}
+@media (hover: hover) {
+  .bm-address { --edge: 0.375rem; }
+}
+/* Keeps the address on one line inside a numbered step at 320 px. */
+@media (width < 24rem) {
+  .bm-address code, .bm-address.blocked [role=status] { padding-inline-start: 0.5rem; }
+}
+@media (scripting: none) {
+  .bm-address button { display: none; }
+}
+.bm-notice {
+  border-inline-start: 0.25rem solid var(--accent);
+  padding-inline-start: 1rem;
+  color: var(--ink);
+}
+:is(.bm-table, .bm-clients table) {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+:is(.bm-table, .bm-clients table) :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--line);
+}
+:is(.bm-table, .bm-clients table) :is(th, td):first-child { padding-inline-end: 0.75rem; }
+@media (width < 32rem) {
+  :is(.bm-table, .bm-clients table) { font-size: 0.875rem; }
+}
+
+/* The homepage questions: each opens to its steps, and the steps open to their commands. */
+.bm-questions {
+  --work: 12.3rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.75;
+}
+.bm-questions summary { cursor: pointer; list-style: none; }
+.bm-questions summary::-webkit-details-marker { display: none; }
+.bm-questions summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bm-question { border-bottom: 1px solid var(--line); }
+.bm-question > summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--work) 1fr;
+  min-height: 3rem;
+  padding: 0.6rem 2.25rem 0.6rem 0;
+  color: var(--ink);
+}
+.bm-question > summary::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 1.15rem;
+  inset-inline-end: 0.6rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.bm-question[open] > summary::after { inset-block-start: 1.45rem; transform: rotate(225deg); }
+.bm-question:is([open], :hover) > summary strong { color: var(--accent); }
+.bm-steps { padding: 0 0 0.75rem var(--work); }
+.bm-steps ol { margin: 0; padding-inline-start: 1.3rem; }
+.bm-steps li { margin-bottom: 0.4rem; }
+.bm-steps summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  text-decoration: underline;
+}
+.bm-steps pre {
+  margin: 0 0 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-code);
+  background: var(--bg);
+  color: var(--ink);
+  font: 0.875rem/1.75 var(--mono);
+  white-space: normal;
+}
+/* A command wraps between its options, and the lines after its first are indented. */
+.bm-steps code { display: block; padding-inline-start: 1.5rem; font: inherit; text-indent: -1.5rem; }
+.bm-steps code span { display: inline-block; text-indent: 0; }
+@media (width < 50rem) {
+  .bm-question > summary { display: block; }
+  .bm-question > summary span { display: block; font-size: 0.875rem; }
+  .bm-question:not([open]) > summary::after { inset-block-start: 50%; }
+  .bm-steps { padding-inline-start: 0; }
+}
+
+/* The list of format files: one column on a phone, more when they fit. */
+.bm-files ul { columns: 20rem; padding-inline-start: 1.25rem; }
+.bm-files li { break-inside: avoid; margin-top: 0; padding-block: 0.25rem; }

@@ -6,7 +6,7 @@
 
 The cap: every error goes to standard output and nothing ever goes to standard error. Usage errors, unknown commands, bad config and failed sources all print a `biomcp.error/5` or `status:"failed"` JSON envelope on stdout, so `x=$(biomcp ...)` always captures the error. Criterion 2 at 0 also caps the grade at D, and three criteria at 0 cap it at B. No failure exits 0.
 
-This is a deliberate agent-first design (`sdlc/decisions/2026-10-23-json-is-the-default-output.md`, `2026-10-23-the-user-is-an-agent.md`). Those decisions set JSON as the default but never say which stream errors use. Whether to move errors to stderr is a product decision for Ian, and it's cheapest to make before 1.0.
+This is a deliberate agent-first design (`sdlc/decisions/what-does-a-command-print.md`, `who-is-biomcp-for-and-what-does-it-do.md`). Those decisions set JSON as the default but never say which stream errors use. Whether to move errors to stderr is a product decision for Ian, and it's cheapest to make before 1.0.
 
 ## Snapshot
 
@@ -47,7 +47,7 @@ This is a deliberate agent-first design (`sdlc/decisions/2026-10-23-json-is-the-
 
 ## Top fixes, ranked by harm
 
-1. **Errors on stdout (criterion 2).** A script or agent that runs `x=$(biomcp …)` and checks only for output treats an error envelope as an answer. Option A: write usage and local `biomcp.error` envelopes to stderr and leave stdout empty. Keep source-failed replies (exit 4) on stdout, since they carry a structured partial result. Option B: keep the current behavior and write it down as the contract. A is breaking for MCP-less agents that parse stdout, but Ian has ruled no compatibility promises (`2026-11-01-no-backwards-compatibility.md`), so 1.0 is the cheap moment. Recommend A. **Blocking 1.0, pending Ian's decision.**
+1. **Errors on stdout (criterion 2).** A script or agent that runs `x=$(biomcp …)` and checks only for output treats an error envelope as an answer. Option A: write usage and local `biomcp.error` envelopes to stderr and leave stdout empty. Keep source-failed replies (exit 4) on stdout, since they carry a structured partial result. Option B: keep the current behavior and write it down as the contract. A is breaking for MCP-less agents that parse stdout, but Ian has ruled no compatibility promises (`does-biomcp-keep-old-names-and-formats-working.md`), so 1.0 is the cheap moment. Recommend A. **Blocking 1.0, pending Ian's decision.**
 2. **Inputs that should be refused reach the network (criterion 17).** `get gene BRAF bogussection` exits 0 `partial`, so a script that checks `$?` treats a typo as success. **Polish** (the partial status is documented).
 3. **Flag naming (criterion 12).** `--source_pacing` and `--http_max_*` use underscores, and `-q` means query. Renaming after 1.0 breaks scripts. **Blocking 1.0** (cheap now, breaking later).
 4. **Error messages hide the cause (criterion 11).** Config, `key set` and `skill install` messages leave users stuck. **Polish.**

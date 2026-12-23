@@ -1,6 +1,6 @@
 # WAL retry removed during first-open serialization
 
-Ticket: `0777-retry-owned-cache-wal-transition-within-budget.md`.
+Ticket: ticket 0777.
 
 ## Failed belief and evidence
 
@@ -30,7 +30,7 @@ The installed binary SHA-256 is `d528c334a4104b4f252607dd840f9859143df907f29e19b
 
 ## Changed by 1503: a spent open wait still tries once
 
-Ticket: `1503-cases-on-a-slower-host-never-fail-with-a-cache-busy-error-a-short-wait-would-avo.md`.
+Ticket: ticket 1503.
 
 This record's correction kept one shared five-second deadline for the whole open and tested that an expired budget must not begin a journal-mode update. On a slow disk that deadline is spent by the open's own setup writes with no other holder. Job 567 on the overflow host recorded 17 `{"operation":"open.wal","retries":0,"elapsed_ms":0}` failures and no SQLite busy code: the WAL step refused before trying, so `busy` was reported with no lock held.
 

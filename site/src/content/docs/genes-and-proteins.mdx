@@ -1,15 +1,21 @@
 ---
 title: Look up genes, proteins and pathways
-description: Use BioMCP 1.0 to read a gene from HGNC with ClinGen, gnomAD, Human Protein Atlas and Reactome sections, a protein from UniProt with its InterPro domains, and a pathway's members.
+head:
+  - tag: title
+    content: "Look up genes, proteins and pathways | BioMCP"
+description: "Read a human gene from HGNC with ClinGen and gnomAD data, its UniProt protein and domains, protein structures, and the members of a Reactome pathway."
 goal: The reader reads a gene card and its sections, moves to its protein and domains, and lists the members of a pathway.
 reader: A researcher or agent builder who starts from a gene symbol
 kind: how-to
 verified: 2026-12-08
 ---
+import PatientNotice from '../../components/PatientNotice.astro';
 import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> resolves genes against HGNC. This page follows BRAF from gene to protein to pathway.
+Give BioMCP a gene symbol and it finds the gene in HGNC, then its protein and its pathways. This page follows BRAF through all three.
+
+<PatientNotice />
 
 ## Requirements
 
@@ -18,7 +24,7 @@ BioMCP <Fact k="version" /> resolves genes against HGNC. This page follows BRAF 
 
 ## 1. Read the gene card
 
-The [quickstart](/getting-started/first-query/#3-get-one-record) reads the BRAF card. `get gene` takes a symbol, an alias, a previous symbol, an HGNC, NCBI Gene or Ensembl identifier, and up to 20 inputs at once. An alias, a previous symbol or a symbol in another letter case reads the same record and proteins, and the reply names the approved symbol. Every other command that takes a gene, such as a variant, article, trial, study, protein, pathway, diagnostic, cell-line or pharmacogenomics search, follows the same rule: it looks the typed gene up in HGNC first and searches under the approved symbol, so HER2 searches ERBB2, and the reply says so. An alias or previous symbol that several genes share is not guessed: the reply is `partial` and names the candidate genes. When the HGNC lookup itself fails, the reply is `partial` with the reason. When a symbol you typed is one gene's approved symbol and also another gene's alias or previous symbol, as TTF1 is, the reply stays on the approved symbol's gene and a notice names the other gene and the command that opens it. To find genes in a cytogenetic band, use `biomcp search gene --band 7q34`. `get gene 7q34` answers `absent`, says the input is a band and offers that search as `next`.
+Open the BRAF gene record the same way the [quickstart](/getting-started/first-query/#3-open-one) opens a trial. `get gene` takes a symbol, an alias, a previous symbol, an HGNC, NCBI Gene or Ensembl identifier, and up to 20 inputs at once. An alias, a previous symbol or a symbol in another letter case reads the same record and proteins, and the reply names the approved symbol. Every other command that takes a gene, such as a variant, article, trial, study, protein, pathway, diagnostic, cell-line or pharmacogenomics search, follows the same rule: it looks the typed gene up in HGNC first and searches under the approved symbol, so HER2 searches ERBB2, and the reply says so. An alias or previous symbol that several genes share is not guessed: the reply is `partial` and names the candidate genes. When the HGNC lookup itself fails, the reply is `partial` with the reason. When a symbol you typed is one gene's approved symbol and also another gene's alias or previous symbol, as TTF1 is, the reply stays on the approved symbol's gene and a notice names the other gene and the command that opens it. To find genes in a cytogenetic band, use `biomcp search gene --band 7q34`. `get gene 7q34` answers `absent`, says the input is a band and offers that search as `next`.
 
 ## 2. Add sections
 
@@ -44,6 +50,8 @@ The [get gene reference](/reference/commands/get-gene/#sections) describes every
 
 The [get protein reference](/reference/commands/get-protein/#sections) lists available sections. Use a [relation command](/concepts/progressive-disclosure/#relation-commands-read-collections) such as `biomcp protein domains P15056` to page through domains. [How BioMCP works](/concepts/progressive-disclosure/#relation-commands-read-collections) shows its output.
 
+Feature and domain spans count from zero and leave out the end, so residues 10 through 20 appear as `[9, 20)`. The `--position` option takes the usual residue number, counted from one.
+
 ## 4. Find a pathway and its members
 
 <Example id="pathway-search" />
@@ -68,7 +76,7 @@ Sections report each source's curation as published. A ClinGen classification na
 
 ## Related
 
-- Entities: [gene](/user-guide/gene/), [protein](/user-guide/protein/), [pathway](/user-guide/pathway/)
+- [Entities and sections](/reference/entities/): every kind of record and its commands
 - Reference: [get gene](/reference/commands/get-gene/), [get protein](/reference/commands/get-protein/), [search pathway](/reference/commands/search-pathway/), [pathway genes](/reference/commands/pathway-genes/)
 - Sources: [HGNC](/sources/hgnc/), [UniProt](/sources/uniprot/), [ClinGen](/sources/clingen/), [Reactome](/sources/reactome/)
 

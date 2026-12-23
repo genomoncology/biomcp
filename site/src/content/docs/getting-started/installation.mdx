@@ -1,87 +1,62 @@
 ---
 title: Install BioMCP
-description: Install BioMCP 1.0 with the installer script, PyPI, Homebrew, the container image or the desktop extension, then check it with biomcp version.
-goal: The reader installs BioMCP through one channel and confirms the version.
-reader: Someone on Linux, macOS or Windows who wants the biomcp command or MCP server
+head:
+  - tag: title
+    content: "Install BioMCP on Mac, Linux or Windows"
+description: "Install the biomcp command with one line on Mac or Linux, or with uv on Windows. Homebrew and Docker also work. The PyPI package is biomcp-cli."
+goal: The reader installs BioMCP and confirms that it runs.
+reader: Someone who wants to use BioMCP in a terminal or run their own copy
 kind: how-to
-verified: 2026-12-18
+verified: 2026-12-21
 ---
-import Example from '../../../components/Example.astro';
 import InstallLine from '../../../components/InstallLine.astro';
-import Fact from '../../../components/Fact.astro';
 
-This page installs BioMCP <Fact k="version" />. Every channel installs the same `biomcp` executable. Pick one channel, install, then check the version. Platforms: <Fact k="platforms" />. To connect Claude or ChatGPT without installing anything, use the hosted service in [how to use the MCP](/getting-started/use-the-mcp/).
+Install BioMCP to use it in a terminal or run your own copy. To use it in Claude or ChatGPT, [connect your AI app](/getting-started/use-the-mcp/) instead. That needs no install.
 
-## Requirements
-
-- Bash, `curl` and a SHA-256 tool (`sha256sum`, `shasum` or `openssl`) for the installer script.
-- Python <Fact k="python" /> or later for the PyPI package.
-- No account and no key. Some sources take an optional key later; see [keys and configuration](/getting-started/api-keys/).
-
-## Install with the script
+## Mac or Linux
 
 <InstallLine />
 
-The script downloads the release archive for your platform, downloads its checksum, verifies it, and installs `biomcp` into `~/.local/bin`. It refuses to install when the checksum does not match. Set `BIOMCP_INSTALL_DIR` to install somewhere else. Pin a release with `--version`:
+The installer verifies the download before it installs anything.
 
-<InstallLine k="install.script_version" />
+## Windows
 
-On Windows, run the script from an MSYS, MINGW or Cygwin shell. It installs `biomcp.exe` from the ZIP archive.
-
-## Install from PyPI
-
-The package is `biomcp-cli`. The command it installs is `biomcp`.
+Install [uv](https://docs.astral.sh/uv/), then run:
 
 <InstallLine k="install.uv" />
 
-Inside an active Python environment, `pip` works too:
+This also works on Mac and Linux.
 
-<InstallLine k="install.pip" />
+## Check it
 
-Upgrade with `uv tool upgrade biomcp-cli`. To run the MCP server without installing, `uvx` needs `--from` because the package and the command have different names:
+```sh
+biomcp version
+```
 
-<InstallLine k="install.uvx" />
-
-### If you used biomcp-python
-
-`pip install --upgrade biomcp-python` installs the matching `biomcp-cli` and a launcher that forwards `biomcp` commands to it. To uninstall, remove both packages.
-
-Stdio clients can keep `biomcp run` and refresh their tool list. For HTTP, use `biomcp serve --http 127.0.0.1:8000` and connect to `/mcp` with Streamable HTTP. The Python library ended with 0.7.3 and receives no further updates. Pin `biomcp-python==0.7.3` for scripts that import `biomcp`, or switch to the CLI or MCP.
-
-## Install with Homebrew
-
-The formula covers macOS on Apple silicon and Intel.
-
-<InstallLine k="install.brew" />
-
-Upgrade with `brew upgrade biomcp`.
-
-## Run the container
-
-The image `ghcr.io/genomoncology/biomcp` runs on Linux amd64 and arm64. Its entry point is `biomcp`. Run the MCP server over stdio with stdin kept open:
-
-<InstallLine k="install.docker" />
-
-Pass a source key from your shell with `-e`, for example `-e NCBI_API_KEY`. Pin a version tag instead of `latest` when you need a fixed release.
-
-## Install the desktop extension or the Claude Code plugin
-
-The `.mcpb` desktop extension packs the executable and starts it with `serve`, with no terminal needed. Each release includes three `.mcpb` files: `biomcp-macosx_11_0_arm64.mcpb` for macOS on Apple silicon (`arm64`), `biomcp-macosx_11_0_x86_64.mcpb` for macOS on Intel (`x86_64`), and `biomcp-win_amd64.mcpb` for Windows (`x86_64`). There is no Linux `.mcpb`: on Linux, install with a line above and add `biomcp serve` to your client with `biomcp mcp-config`. The Claude Code plugin starts an installed `biomcp serve` and adds the BioMCP skill. Both are covered on [connect an agent](/getting-started/mcp-clients/).
-
-## Check the install
-
-<Example id="version" />
-
-The version line is the success check. `biomcp version --verbose` adds the commit, the target platform, and the paths of the configuration file and the cache. Run `biomcp schema` to list the schema versions.
+You should see `biomcp` and a version number. Now [run your first search](/getting-started/first-query/).
 
 ## If the command is not found
 
-The installer script puts `biomcp` in `~/.local/bin`. When your shell says `command not found`, that folder is not on your `PATH`. Add it in your shell profile, for example `export PATH="$HOME/.local/bin:$PATH"`, and open a new shell. For other failures, see [troubleshooting](/troubleshooting/).
+Your terminal doesn't know where BioMCP is. After the Mac or Linux installer, run this, and add it to your shell profile to keep it:
 
-## Upgrade and remove
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+```
 
-BioMCP has no self-update command. Upgrade and remove it with the channel that installed it: rerun the installer script, `uv tool upgrade biomcp-cli`, `brew upgrade biomcp`, or pull a newer image. Coming from 0.9? Read [upgrading from 0.9](/upgrade-from-0-9/).
+After uv, run `uv tool update-shell`. Then open a new terminal.
 
-## Next
+## Other ways to install
 
-Run your first search in the [quickstart](/getting-started/first-query/).
+Homebrew on a Mac:
+
+<InstallLine k="install.brew" />
+
+A container, for running the server:
+
+<InstallLine k="install.docker" />
+
+For Claude Desktop, use the [desktop extension](/getting-started/mcp-clients/claude-desktop/#run-it-on-your-own-computer).
+
+## Update
+
+Run the Mac or Linux installer again, or use `uv tool upgrade biomcp-cli` or `brew upgrade biomcp`. Coming from an older version? Read the [upgrade guide](/upgrade-from-0-9/).

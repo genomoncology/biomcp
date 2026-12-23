@@ -161,3 +161,39 @@ fn mychem_conversion_reads_the_declared_components() {
         "the conversion's component list is the declaration's"
     );
 }
+
+/// Health asks ClinGen for a file that gene reads use. ClinGen redirects its landing page `/kb`
+/// (302, checked 2026-12-22), and BioMCP follows no redirects.
+#[test]
+fn clingen_health_asks_for_a_file_gene_reads_use() -> Result<(), Box<dyn std::error::Error>> {
+    use biomcp_adapters::{clingen::SPEC, registry};
+    use biomcp_fetch::{Certificates, Fetch, FetchConfig, Network, Secret};
+    use biomcp_test_support::{network_stub::Stub, wait::machine_wait};
+
+    let stub = Stub::for_source_status(
+        "search.clinicalgenome.org",
+        "text/plain",
+        |_| Ok("synthetic".into()),
+        |request| {
+            let read = ["/kb/gene-validity/download", "/kb/gene-dosage/download"]
+                .iter()
+                .any(|path| request.starts_with(&format!("GET {path} ")));
+            if read { 200 } else { 302 }
+        },
+    )?;
+    let fetch = Fetch::open(FetchConfig {
+        proxy: Some(Secret::new(format!("http://{}", stub.address))),
+        network: Network::new(
+            None,
+            None,
+            "",
+            Certificates::from_pem(stub.certificate.as_bytes())?,
+        )?,
+        ..Default::default()
+    })?;
+    let deadline = fetch.deadline(machine_wait(std::time::Duration::from_secs(20)));
+    let probed = registry::probe(&SPEC, &fetch.leg(&SPEC, deadline));
+    let requests = stub.finish()?;
+    assert!(probed.is_ok(), "{probed:?} after {requests:?}");
+    Ok(())
+}

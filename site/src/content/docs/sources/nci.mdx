@@ -1,14 +1,17 @@
 ---
 title: NCI Clinical Trials Search (nci)
-description: "How BioMCP 1.0.0 uses NCI Clinical Trials Search: what it reads,
-  an example, the key, the use group, terms and limits."
+head:
+  - tag: title
+    content: "NCI clinical trials: MCP and command line access | BioMCP"
+description: "Read NCI clinical trials from an AI app or terminal: cancer trial
+  records, using your own NCI key. Example, limits and terms included."
 goal: Find what BioMCP reads from NCI Clinical Trials Search, which commands
   reach it, its key, its terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: nci
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,7 +24,7 @@ BioMCP searches the NCI Clinical Trials Search API and reads NCI trial records w
 | Use group | `open` |
 | Terms | NCI Clinical Trials Search publisher terms; user's API key required |
 | Terms page | [https://www.cancer.gov/syndication/api](https://www.cancer.gov/syndication/api) |
-| Key | Required. Set it with `biomcp key set nci` or the environment variable `NCI_API_KEY`. See [`help key nci`](/reference/commands/help-key-nci/). |
+| Key | Required. Set it with [`biomcp key set nci`](/reference/commands/key-set/) or the environment variable `NCI_API_KEY`. |
 
 ## Example
 

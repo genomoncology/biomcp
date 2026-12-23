@@ -1,14 +1,17 @@
 ---
 title: NCBI dbSNP (dbsnp)
-description: "How BioMCP 1.0.0 uses NCBI dbSNP: what it reads, an example, the
-  key, the use group, terms and limits."
+head:
+  - tag: title
+    content: "dbSNP: MCP server and command line access | BioMCP"
+description: "Read dbSNP from an AI app or terminal: the current rsID for an
+  rsID that was merged. Example, limits and terms included."
 goal: Find what BioMCP reads from NCBI dbSNP, which commands reach it, its key,
   its terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: dbsnp
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,7 +24,7 @@ BioMCP asks dbSNP's merge history which rsID an older rsID was merged into, when
 | Use group | `open` |
 | Terms | NCBI website and data usage policies |
 | Terms page | [https://www.ncbi.nlm.nih.gov/home/about/policies/](https://www.ncbi.nlm.nih.gov/home/about/policies/) |
-| Key | Optional; raises the rate limit. Set it with `biomcp key set ncbi` or the environment variable `NCBI_API_KEY`. See [`help key ncbi`](/reference/commands/help-key-ncbi/). |
+| Key | Optional; raises the rate limit. Set it with [`biomcp key set ncbi`](/reference/commands/key-set/) or the environment variable `NCBI_API_KEY`. |
 
 ## Example
 

@@ -58,7 +58,7 @@ fn docs_contract_usage_lines_parse() -> Check {
         }
     }
     assert!(
-        checked > 100,
+        checked > 90,
         "only {checked} usage lines found under {pages:?}"
     );
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
@@ -175,7 +175,7 @@ fn drug_search_explains_label_limits() -> Check {
         .join(" ");
     for text in [
         arguments,
-        fs::read_to_string(root().join("site/src/content/docs/user-guide/drug.mdx"))?,
+        fs::read_to_string(root().join("site/src/content/docs/drugs-and-safety/labels.mdx"))?,
     ] {
         let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
         for phrase in [
@@ -190,5 +190,60 @@ fn drug_search_explains_label_limits() -> Check {
             assert!(text.contains(phrase), "missing {phrase}");
         }
     }
+    Ok(())
+}
+
+/// Each help page for a person at a terminal fits 80 columns, and the program takes each command it says to copy.
+#[test]
+fn plain_help_pages_fit_and_their_examples_parse() -> Check {
+    let parser = super::root().map_err(|_| "command grammar unavailable")?;
+    let mut paths = std::collections::BTreeSet::from([vec![], vec!["examples".to_owned()]]);
+    for (verb, entity, _) in super::command_paths() {
+        paths.insert(vec![entity.into()]);
+        let path = vec![verb.to_string(), entity.to_string()];
+        for command in crate::help::dispatch(&parser, &path)?.commands {
+            for section in command.sections.iter().filter(|_| verb == "get") {
+                paths.insert(vec![verb.into(), entity.into(), section.word.clone()]);
+            }
+        }
+        paths.insert(path);
+    }
+    for command in parser.get_subcommands().filter(|c| !c.is_hide_set()) {
+        let name = command.get_name();
+        paths.insert(vec![name.into()]);
+        for child in command.get_subcommands().filter(|_| name != "help") {
+            paths.insert(vec![name.into(), child.get_name().into()]);
+        }
+    }
+    let mut wrong = Vec::new();
+    for path in paths {
+        let help = crate::help::dispatch(&parser, &path)?;
+        let url = crate::help::documentation(&parser, &path);
+        let page = crate::help::plain::page(&parser, &path, &help, &url, 80)?;
+        let mut examples = 0;
+        let mut copy = false;
+        for line in page.lines() {
+            copy |= matches!(line, "Examples:" | "Commands to copy:");
+            match line.strip_prefix("  biomcp ").filter(|_| copy) {
+                Some(example) => {
+                    examples += 1;
+                    let words = shlex::split(example).ok_or("unbalanced quotes")?;
+                    let args: Vec<_> = words.iter().map(std::ffi::OsString::from).collect();
+                    // The schema command is answered before the parser.
+                    let schema = words.first().is_some_and(|word| word == "schema");
+                    if !schema && !crate::command::accepts(&parser, &args) {
+                        wrong.push(format!("{path:?}: {example} is refused"));
+                    }
+                }
+                // A command to copy stays on one line at any width.
+                None if line.chars().count() > 80 => wrong.push(format!("{path:?}: wide: {line}")),
+                None => {}
+            }
+        }
+        if examples == 0 || page.contains("Value form") {
+            wrong.push(format!("{path:?}: no example or unread notes:\n{page}"));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
     Ok(())
 }

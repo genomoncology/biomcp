@@ -1,14 +1,16 @@
 ---
 title: biomcp get gene
-description: "The BioMCP 1.0.0 command biomcp get gene: Reads one to twenty
-  human genes, in the order you give, and optionally sections such as constraint
-  or expression."
+head:
+  - tag: title
+    content: biomcp get gene command reference
+description: "biomcp get gene: Reads one to twenty human genes, in the order you
+  give, and optionally sections such as constraint or expression."
 goal: Look up the arguments, sections and examples of biomcp get gene.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: get gene
 kind: reference
-verified: 2026-12-19
+verified: 2026-12-21
 ---
 
 Get gene identities and source annotations. Sources: civic, clingen, clinvar, gencc, gnomad, hgnc, hpa, mygene, oncokb, reactome, uniprot.
@@ -61,8 +63,8 @@ biomcp get gene BRAF
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.gene-cards/16`](/reference/schemas/biomcp-gene-cards-16/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.gene-cards/16`](/schemas/gene-cards.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [gene guide](/user-guide/gene/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

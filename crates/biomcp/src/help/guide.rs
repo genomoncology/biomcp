@@ -54,6 +54,16 @@ pub(super) fn tool_page(
     Ok(Some(super::topic(entity, text)))
 }
 
+/// Each use case's title and first command, for a reader who types commands.
+pub(super) fn worked(root: &crate::grammar::Root) -> io::Result<Vec<(String, String)>> {
+    let mut rows = Vec::new();
+    for (example, _) in crate::mcp::example_calls(root)? {
+        let field = |key: &str| example.get(key).and_then(Value::as_str).unwrap_or_default();
+        rows.push((field("title").to_owned(), field("command").to_owned()));
+    }
+    Ok(rows)
+}
+
 fn lines(root: &crate::grammar::Root, tool: Option<&str>) -> io::Result<String> {
     let mut lines = Vec::new();
     for (example, call) in crate::mcp::example_calls(root)? {

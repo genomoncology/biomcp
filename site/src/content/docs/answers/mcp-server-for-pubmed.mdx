@@ -1,6 +1,10 @@
 ---
 title: Is there an MCP server for PubMed?
-description: Connect BioMCP to an MCP client and search PubMed from that client.
+head:
+  - tag: title
+    content: PubMed MCP server for Claude, ChatGPT and agents | BioMCP
+description: Yes. BioMCP is a free MCP server that searches PubMed and reads
+  abstracts, citations and open full text. Connect it and see a real search.
 goal: "Answer: Is there an MCP server for PubMed?"
 reader: Someone who searched for this question
 kind: answer
@@ -13,7 +17,11 @@ pagefind: true
 import Example from '../../../components/Example.astro';
 import ExampleFile from '../../../components/ExampleFile.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Yes. BioMCP 1.0 is an MCP server whose `article` tool searches PubMed by default. Add it to your client with the output of `biomcp mcp-config`; your client then runs the tool through `call_tool`. This exchange starts the server over stdio and searches PubMed for KRAS G12C, as a client would.
+Yes. BioMCP is a free MCP server that searches PubMed and reads abstracts, citations and open full text.
+
+In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and uses its `article` tool, as a client would, to search PubMed for KRAS G12C.
 
 ## Command
 
@@ -32,7 +40,7 @@ The example reads `messages.json`:
 
 ## Why it works
 
-`biomcp serve` speaks MCP over stdio. A plain server lists two tools: `search_tools` finds a tool and loads its inputs, and `call_tool` runs it. Here it runs `article` with the action `search`, and returns the same JSON reply as `biomcp search article`. PubMed is the default source, so the call names none. The same tool also reaches Europe PMC, PMC full text, iCite citations and Semantic Scholar.
+`biomcp serve` speaks MCP over stdio. A plain server lists two tools: `search_tools` finds a tool and loads its inputs, and `call_tool` runs it. Here it runs `article` with the action `search`, and returns the same JSON reply as `biomcp search article`. PubMed is the default source, so the call names none. The same tool also reaches Europe PMC, PMC full text and iCite citations, and Semantic Scholar in your own copy.
 
 ## Limits
 
@@ -42,5 +50,8 @@ BioMCP sends your words to PubMed as written and returns PubMed's order. It does
 
 - [Connect an agent](/getting-started/mcp-clients/)
 - [MCP server tools](/reference/mcp-server/)
+- [Connect your AI app](/getting-started/use-the-mcp/)
+- [Search and read biomedical literature](/how-to/find-articles/)
+- [PubMed (pubmed)](/sources/pubmed/)
 
-Verified on 2026-12-18 with BioMCP 1.0.0.
+Verified on 2026-12-18.

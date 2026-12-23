@@ -1,13 +1,16 @@
 ---
 title: biomcp search gene
-description: "The BioMCP 1.0.0 command biomcp search gene: Finds human genes by
-  text, by cytoband, or both."
+head:
+  - tag: title
+    content: biomcp search gene command reference
+description: "biomcp search gene: Finds human genes by text, by cytoband, or
+  both. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search gene.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: search gene
 kind: reference
-verified: 2026-12-12
+verified: 2026-12-21
 ---
 
 Search human genes by name, identifier or cytoband, and ClinGen dosage regions by cytoband or GRCh38 interval. Sources: clingen, hgnc.
@@ -45,8 +48,8 @@ biomcp search gene p16
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.gene-page/10`](/reference/schemas/biomcp-gene-page-10/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.gene-page/10`](/schemas/gene-page.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [gene guide](/user-guide/gene/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

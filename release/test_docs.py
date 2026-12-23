@@ -1,10 +1,12 @@
 """Public package descriptions and staged release notes preserve migration guidance."""
 from email.parser import Parser
+from importlib.util import find_spec
 from pathlib import Path
 import json
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -47,12 +49,7 @@ class PublicDocs(unittest.TestCase):
     def test_both_pypi_pages_lead_with_installation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            write_payloads(root)
-            binary = root / 'biomcp'
-            binary.write_bytes(b'candidate')
-            artifact = wheel(root, binary, {'version': '1.0.0', 'platform': 'linux_x86_64',
-                                            'distribution': 'biomcp-cli'})
-            with zipfile.ZipFile(artifact) as archive:
+            with zipfile.ZipFile(self.cli_wheel(root)) as archive:
                 metadata = Parser().parsestr(archive.read('biomcp_cli-1.0.0.dist-info/METADATA').decode())
             self.assertEqual(metadata['Description-Content-Type'], 'text/markdown')
             self.assertIn('# BioMCP\n', metadata.get_payload())
@@ -69,6 +66,56 @@ class PublicDocs(unittest.TestCase):
             self.assertIn('/blob/v1.0.0/docs/upgrade.md', page)
             for text in (cli, page):
                 self.assertTrue(all(link.startswith('https://') for link in re.findall(r'\]\(([^)]+)\)', text)))
+
+    def cli_wheel(self, root):
+        write_payloads(root)
+        binary = root / 'biomcp'
+        binary.write_bytes(b'candidate')
+        return wheel(root, binary, {'version': '1.0.0', 'platform': 'linux_x86_64',
+                                    'distribution': 'biomcp-cli'})
+
+    def test_cli_wheel_describes_biomcp_and_hides_the_registry_line(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with zipfile.ZipFile(self.cli_wheel(Path(directory))) as archive:
+                metadata = Parser().parsestr(archive.read('biomcp_cli-1.0.0.dist-info/METADATA').decode())
+        with self.subTest('summary'):
+            self.assertEqual(metadata.get_all('Summary'), [
+                'Biomedical MCP server and command line tool: PubMed, ClinicalTrials.gov, ClinVar, openFDA and more'])
+        with self.subTest('keywords'):
+            self.assertEqual(metadata.get_all('Keywords'), [
+                'mcp,biomedical,bioinformatics,pubmed,clinical-trials,clinvar,openfda,genomics,ai-agents'])
+        with self.subTest('categories'):
+            self.assertEqual(metadata.get_all('Classifier'), [
+                'Development Status :: 5 - Production/Stable',
+                'Environment :: Console',
+                'Intended Audience :: Science/Research',
+                'License :: OSI Approved :: MIT License',
+                'Programming Language :: Rust',
+                'Topic :: Scientific/Engineering :: Bio-Informatics'])
+        with self.subTest('registry line'):
+            self.assertEqual(metadata.get_payload().splitlines()[-2:],
+                             ['', '<!-- mcp-name: io.github.genomoncology/biomcp -->'])
+            self.assertEqual(metadata.get_payload().count('mcp-name'), 1)
+
+    @unittest.skipUnless(find_spec('readme_renderer') and find_spec('twine'),
+                         'requires the readme-renderer[md] and twine pinned in release/toolchain.json')
+    def test_pypi_accepts_the_wheel_and_shows_no_registry_line(self):
+        from release.check_pypi import rendered
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            artifact = self.cli_wheel(root)
+            result = subprocess.run([sys.executable, '-m', 'twine', 'check', '--strict', str(artifact)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            version, markdown, html = rendered(root, 'biomcp-cli')
+            self.assertEqual(version, '1.0.0')
+            self.assertIn('mcp-name: io.github.genomoncology/biomcp -->', markdown)
+            self.assertIn('BioMCP documentation', html)
+            self.assertNotIn('mcp-name', html)
+            with patch('release.artifacts.MARKER', 'mcp-name: io.github.genomoncology/biomcp'):
+                self.cli_wheel(root)
+            with self.assertRaisesRegex(ValueError, 'shows the registry line'):
+                rendered(root, 'biomcp-cli')
 
     def test_staged_notes_include_migration_and_candidate_schema_ids(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -7,10 +7,10 @@ pub(super) const SEARCH: &[(&str, ErrorMessage)] = &[
     ("--interactions", ErrorMessage::DrugPartnerSearch),
     ("--region", ErrorMessage::DrugRegion),
     ("--product-type", ErrorMessage::DrugProductType),
-    ("--target", ErrorMessage::DrugTargetSearch),
-    ("--type", ErrorMessage::DrugUnsupportedFilters),
-    ("--atc", ErrorMessage::DrugUnsupportedFilters),
-    ("--pharm-class", ErrorMessage::DrugUnsupportedFilters),
+    ("--target", ErrorMessage::DrugTargetRemoved),
+    ("--type", ErrorMessage::DrugFiltersRemoved),
+    ("--atc", ErrorMessage::DrugFiltersRemoved),
+    ("--pharm-class", ErrorMessage::DrugFiltersRemoved),
 ];
 pub(super) const GET: &[(&str, ErrorMessage)] = &[
     ("--name", ErrorMessage::DrugName),
@@ -19,7 +19,7 @@ pub(super) const GET: &[(&str, ErrorMessage)] = &[
 ];
 const SECTIONS: &[(&str, ErrorMessage)] = &[
     ("safety", ErrorMessage::DrugSafety),
-    ("shortage", ErrorMessage::DrugShortage),
+    ("shortage", ErrorMessage::DrugShortageRemoved),
     ("all", ErrorMessage::DrugAll),
     ("cell_lines", ErrorMessage::DrugCellLines),
     ("cell-lines", ErrorMessage::DrugCellLines),
@@ -32,7 +32,7 @@ pub(super) fn command(words: &[&str]) -> Option<ErrorMessage> {
         ["ema", "sync", ..] => Some(ErrorMessage::EmaSync),
         ["ddinter", "sync", ..] => Some(ErrorMessage::DdinterSync),
         ["who", "sync", ..] => Some(ErrorMessage::WhoPqSync),
-        ["gene", "drugs", ..] => Some(ErrorMessage::DrugUnsupportedFilters),
+        ["gene", "drugs", ..] => Some(ErrorMessage::DrugsRemoved),
         _ => None,
     }
 }

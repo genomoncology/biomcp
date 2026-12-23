@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
+import product from '../product.config.mjs';
 import { exampleMarkdown, fileMarkdown } from '../src/lib/examples.mjs';
 import productComponents from '../src/lib/markdown-components.mjs';
 import { fact } from '../src/lib/facts.mjs';
@@ -21,6 +22,9 @@ export function pages() {
   walk(DOCS);
   return out.sort((a, b) => a.route.localeCompare(b.route));
 }
+
+// The pages llms.txt lists: guides, Answers and sources, and the spine, whose last entry is the command list.
+export const inIndex = (p) => product.spine.includes(p.slug) || !product.notIndexed.includes(p.slug.split('/')[0]);
 
 function page(file) {
   const raw = fs.readFileSync(file, 'utf8');
@@ -78,6 +82,9 @@ function renderComponents(text) {
 export function splitCode(text) {
   return text.split(/(^[ \t]*(?:```|~~~)[^\n]*\n[\s\S]*?^[ \t]*(?:```|~~~)[ \t]*$|`[^`\n]+`)/m);
 }
+
+// The body without its recorded examples: what the program printed is its own text, not the site's.
+export const withoutOutput = (body) => body.replace(/<Example\s[^>]*\/>/g, '');
 
 export function bodyMarkdown(body) {
   const parts = splitCode(body.replace(/^import .*$\n?/gm, ''));

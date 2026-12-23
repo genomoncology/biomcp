@@ -1,6 +1,9 @@
 ---
 title: Data sources and their terms
-description: The public sources BioMCP 1.0 reads, how it groups them by reuse terms (open, attribution, noncommercial, licensed, per-record), how to check them with biomcp health, and how to turn sources off.
+head:
+  - tag: title
+    content: "Biomedical data sources for AI agents | BioMCP"
+description: "The public biomedical sources BioMCP reads, from PubMed to ClinVar, with each one's reuse terms, key and limits, and how to turn a source off."
 goal: The reader knows where BioMCP's data comes from, what each use group means, how to check source reachability, and how to turn off noncommercial and licensed sources.
 reader: A researcher, developer or compliance reviewer deciding which BioMCP sources to use
 kind: explanation
@@ -10,7 +13,7 @@ import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 import SourceTable from '../../../components/SourceTable.astro';
 
-Where does BioMCP <Fact k="version" /> get its data, and may you reuse it? BioMCP reads <Fact k="counts.sources" /> public sources. Local and hosted caches retain permitted source replies. A data reply identifies its sources. A **use group** is BioMCP’s reviewed [category](/concepts/glossary/#category) for source terms. Use the [registry](/concepts/glossary/#registry) to look up the publisher’s terms. The [table below](#every-source) lists every source with its use group, key and terms, and links to its page.
+BioMCP gets its data from <Fact k="counts.sources" /> public sources, and each one sets its own terms for reuse. Local and hosted caches retain permitted source replies. A data reply identifies its sources. A **use group** is BioMCP’s reviewed [category](/concepts/glossary/#category) for source terms. Use the [registry](/concepts/glossary/#registry) to look up the publisher’s terms. The [table below](#every-source) lists every source with its use group, key and terms, and links to its page.
 
 ## The short answer
 

@@ -1,6 +1,6 @@
 # BioMCP findings from the 1.0 persona review
 
-November 12, 2026. Bench ticket 0039 reviewed the eleven blind-graded persona runs of bench 0037 (BioMCP 58d83b6da) for Ian's 1.0 bar (`decisions/2026-11-12-1-0-is-done-when-tools-are-efficient-and-personas-reach-a-minus.md`). Each finding cites the run log in biomed-agent-bench `personas/<slug>/runs/2026-11-12/`. The PM filed the wrong-or-misleading-answer findings as tickets; the rest wait here, ranked by how many calls they cost, for scheduling against the A- bar after the next persona rerun.
+November 12, 2026. Bench ticket 0039 reviewed the eleven blind-graded persona runs of bench 0037 (BioMCP 58d83b6da) for Ian's 1.0 bar (`decisions/2026-12-20-ian-starts-the-last-persona-run.md`). Each finding cites the run log in biomed-agent-bench `personas/<slug>/runs/2026-11-12/`. The PM filed the wrong-or-misleading-answer findings as tickets; the rest wait here, ranked by how many calls they cost, for scheduling against the A- bar after the next persona rerun.
 
 ## Ticketed
 
@@ -51,7 +51,7 @@ Added to `planning/sources-to-add.md`.
 
 ## Disposition, 2026-11-17
 
-Status: accepted. Checked against origin/main 1fea41534 and the persona rounds since (biomed-agent-bench `personas/PLAYBOOK.md`, rounds table, and each persona's 2026-11-16 `analysis.md`). Of 36 findings, 28 are fixed, 1 is obsolete, 1 was checked and is fine, and 6 are still open. All six have tickets, because `decisions/2026-10-27-1-0-ships-every-known-fix.md` puts every known gap in 1.0.
+Status: accepted. Checked against origin/main 1fea41534 and the persona rounds since (biomed-agent-bench `personas/PLAYBOOK.md`, rounds table, and each persona's 2026-11-16 `analysis.md`). Of 36 findings, 28 are fixed, 1 is obsolete, 1 was checked and is fine, and 6 are still open. All six have tickets, because the 2026-10-27 ruling (in Git history) puts every known gap in 1.0.
 
 Fixed (28).
 
@@ -74,12 +74,12 @@ Checked and fine (1).
 Still open and ticketed (6).
 
 - Trial site distance, nearest first: seen in three patient-navigator runs, the last on 2026-11-16.
-  - [1042 Trial sites give distance, nearest first](../tickets/1042-trial-sites-give-distance-nearest-first.md)
+  - 1042 Trial sites give distance, nearest first
 - Site counts across trials and `why_stopped` on search rows (it is on the trial card since 0823). Both change the trial search, so they share a ticket.
-  - [1043 Trial search rows say why stopped and count sites](../tickets/1043-trial-search-rows-say-why-stopped-and-count-sites.md)
+  - 1043 Trial search rows say why stopped and count sites
 - Parsed eligibility: the card still gives the criteria as one text.
-  - [1044 Trial eligibility splits inclusion and exclusion](../tickets/1044-trial-eligibility-splits-inclusion-and-exclusion.md)
+  - 1044 Trial eligibility splits inclusion and exclusion
 - Pathway gene lists include non-gene members: the Reactome genes relation still returns every exact reference, ChEBI compounds included.
-  - [1045 Pathway gene lists can leave out non-gene members](../tickets/1045-pathway-gene-lists-can-leave-out-non-gene-members.md)
+  - 1045 Pathway gene lists can leave out non-gene members
 - Open-access status on PubMed search rows: still filled only on Europe PMC rows; 1016 explained licence codes but did not fill PubMed rows.
-  - [1046 PubMed search rows say open access](../tickets/1046-pubmed-search-rows-say-open-access.md)
+  - 1046 PubMed search rows say open access

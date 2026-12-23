@@ -1,6 +1,9 @@
 ---
 title: Find clinical trials by condition, gene or variant
-description: Use BioMCP 1.0 to search ClinicalTrials.gov by condition, gene, variant, status and phase, count matches, read one trial and its eligibility text and locations.
+head:
+  - tag: title
+    content: "Search ClinicalTrials.gov by condition, gene or variant"
+description: "Find clinical trials by condition, gene, variant, status and phase, count the matches, and read one trial's eligibility criteria and locations."
 goal: The reader finds recruiting trials that mention a variant in a condition, reads one trial's record, eligibility text and sites, and knows what the search does not decide.
 reader: A researcher, trial coordinator or agent builder looking up registered trials
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-12-08
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> searches ClinicalTrials.gov by default and the NCI Clinical Trials Search API with your NCI key. This page finds recruiting trials that mention BRAF V600E in melanoma, then reads one of them. BioMCP searches registry text. It does not decide whether anyone is eligible for a trial.
+Search ClinicalTrials.gov with BioMCP, or the NCI Clinical Trials Search API if you have an NCI key. This page finds recruiting trials that mention BRAF V600E in melanoma, then reads one of them. BioMCP searches registry text. It does not decide whether anyone is eligible for a trial.
 
 ## Requirements
 
@@ -32,13 +35,13 @@ Useful filters: `--condition`, `--gene`, `--variant`, `--intervention`, `--statu
 
 <Example id="trial-count" />
 
-`count` is ClinicalTrials.gov's own total for those filters. Pages hold up to 100 rows with `--limit 100`; the reply's `next` command carries the registry's page token.
+`count` is ClinicalTrials.gov's own total for those filters. Pages hold up to 100 rows with `--limit 100`; the reply's `next` command carries the registry's page token. Run it unchanged to keep the same filters. If the registry refuses the token, [start the search again](/troubleshooting/usage-errors/#usagearguments-expected-a-supported-command-with-checked-arguments).
 
 ## 3. Read one trial
 
 <Example id="trial-get" />
 
-The card names the trial in `id`, a registry `namespace` and its `id`, so the NCT ID is at `.id.id`. The full card also lists the registry's other identifiers in `secondary_ids`. See [trial identifiers](/user-guide/trial/#trial-identifiers).
+The card names the trial in `id`, a registry `namespace` and its `id`, so the NCT ID is at `.id.id`. The full card also lists the registry's other identifiers in `secondary_ids`, such as the sponsor's study ID or a EudraCT number. A card read with section words leaves them out and sets `more_ids: true`; run `get trial` with the ID alone to read them. `get trial` takes only NCT IDs.
 
 ## 4. Read the eligibility text
 
@@ -64,7 +67,7 @@ To find serious events in the cardiac disorders table, run `biomcp get trial NCT
 
 <Example id="trial-nci-nokey" status="failed" />
 
-The only source was skipped, so the status is `failed` and BioMCP exits with code 4. This run had no NCI key. With your NCI key set, NCI disease filters take NCI Thesaurus (NCIt) codes such as `C3224`, and `--keyword` takes free text; [`help key nci`](/reference/commands/help-key-nci/) names the key's settings. NCI rows name each trial by its NCI ID (`id.namespace` is `nci`) and give its NCT ID, when NCI lists one, in `secondary_ids`; `get trial` takes the NCT ID. BioMCP never falls back from one registry to the other.
+The only source was skipped, so the status is `failed` and BioMCP exits with code 4. This run had no NCI key. With your NCI key set, NCI disease filters take NCI Thesaurus (NCIt) codes such as `C3224`, and `--keyword` takes free text; [`biomcp key set nci`](/reference/commands/key-set/) stores the key. NCI rows name each trial by its NCI ID (`id.namespace` is `nci`) and give its NCT ID, when NCI lists one, in `secondary_ids`; `get trial` takes the NCT ID. BioMCP never falls back from one registry to the other.
 
 ## Make a screen complete
 
@@ -87,7 +90,7 @@ Registry text is written by sponsors and can be out of date. A listing is not an
 
 ## Related
 
-- [Trial guide](/user-guide/trial/): every trial command at work
+- [Entities and sections](/reference/entities/): every trial command
 - Reference: [search trial](/reference/commands/search-trial/), [get trial](/reference/commands/get-trial/), [trial document](/reference/commands/trial-document/)
 - Sources: [ClinicalTrials.gov](/sources/clinicaltrials-gov/), [NCI](/sources/nci/)
 

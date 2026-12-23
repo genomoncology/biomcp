@@ -1,8 +1,10 @@
 ---
 title: How do I find clinical trials that test a specific drug?
-description: "Use `--intervention` with the drug name: `biomcp search trial
-  --intervention sotorasib --status RECRUITING`. This BioMCP 1.0 run returns
-  recruiting trials whose registered interventions or text match sotorasib."
+head:
+  - tag: title
+    content: Find clinical trials that test a specific drug | BioMCP
+description: Search ClinicalTrials.gov by drug name and recruitment status with
+  one command. The example lists recruiting trials that match sotorasib.
 goal: "Answer: How do I find clinical trials that test a specific drug?"
 reader: Someone who searched for this question
 kind: answer
@@ -14,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Use `--intervention` with the drug name: `biomcp search trial --intervention sotorasib --status RECRUITING`. This BioMCP 1.0 run returns recruiting trials whose registered interventions or text match sotorasib.
+Search by drug name with `--intervention`: `biomcp search trial --intervention sotorasib --status RECRUITING`. BioMCP returns the recruiting ClinicalTrials.gov trials whose registered interventions or text match the drug. The example lists three for sotorasib.
 
 ## Command
 
@@ -40,4 +42,4 @@ The registry decides what matches. A trial can mention the drug in another role,
 - [Find clinical trials by condition, gene or variant](/how-to/find-trials/)
 - [biomcp search trial](/reference/commands/search-trial/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

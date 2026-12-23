@@ -1,13 +1,16 @@
 ---
 title: biomcp skill list
-description: "The BioMCP 1.0.0 command biomcp skill list: Lists the worked
-  examples built into BioMCP."
+head:
+  - tag: title
+    content: biomcp skill list command reference
+description: "biomcp skill list: Lists the worked examples built into BioMCP.
+  See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp skill list.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: skill list
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 List embedded worked examples.

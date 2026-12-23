@@ -1,0 +1,1 @@
+Synthetic PMID 39214094 response with an invented abstract: bold and italic words, a bracketed interval, a raised number, and stars, underscores, a link and coded tags that belong to the text. This is not the PubMed article.

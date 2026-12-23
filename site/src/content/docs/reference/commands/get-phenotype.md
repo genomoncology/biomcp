@@ -1,14 +1,16 @@
 ---
 title: biomcp get phenotype
-description: "The BioMCP 1.0.0 command biomcp get phenotype: Reads one phenotype
-  term by identifier, and optionally its synonyms, links, related diseases or
-  genes."
+head:
+  - tag: title
+    content: biomcp get phenotype command reference
+description: "biomcp get phenotype: Reads one phenotype term by identifier, and
+  optionally its synonyms, links, related diseases or genes."
 goal: Look up the arguments, sections and examples of biomcp get phenotype.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: get phenotype
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get human phenotype details and relationships. Sources: hpo, monarch, ols.
@@ -62,8 +64,8 @@ biomcp get phenotype HP:0000001 --source monarch
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.phenotype-ancestors/2`](/reference/schemas/biomcp-phenotype-ancestors-2/), [`biomcp.phenotype-card/7`](/reference/schemas/biomcp-phenotype-card-7/), [`biomcp.phenotype-diseases/9`](/reference/schemas/biomcp-phenotype-diseases-9/), [`biomcp.phenotype-genes/9`](/reference/schemas/biomcp-phenotype-genes-9/), [`biomcp.phenotype-hierarchy/7`](/reference/schemas/biomcp-phenotype-hierarchy-7/), [`biomcp.phenotype-synonyms/6`](/reference/schemas/biomcp-phenotype-synonyms-6/), [`biomcp.phenotype-xrefs/6`](/reference/schemas/biomcp-phenotype-xrefs-6/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.phenotype-ancestors/2`](/schemas/phenotype-ancestors.json), [`biomcp.phenotype-card/7`](/schemas/phenotype-card.json), [`biomcp.phenotype-diseases/9`](/schemas/phenotype-diseases.json), [`biomcp.phenotype-genes/9`](/schemas/phenotype-genes.json), [`biomcp.phenotype-hierarchy/7`](/schemas/phenotype-hierarchy.json), [`biomcp.phenotype-synonyms/6`](/schemas/phenotype-synonyms.json), [`biomcp.phenotype-xrefs/6`](/schemas/phenotype-xrefs.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [phenotype guide](/user-guide/phenotype/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Diseases and phenotypes](/diseases-and-phenotypes/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

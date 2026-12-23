@@ -1,13 +1,16 @@
 ---
 title: biomcp sync
-description: "The BioMCP 1.0.0 command biomcp sync: Refreshes a local source
-  bundle or imports a supported file."
+head:
+  - tag: title
+    content: biomcp sync command reference
+description: "biomcp sync: Refreshes a local source bundle or imports a
+  supported file. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp sync.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: sync
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-21
 ---
 
 Synchronize a local source [bundle](/concepts/glossary/#bundle). Most finish in seconds; ddinter takes about a minute and gtr (252 MB) one to five minutes, depending on the connection. Set sync_timeout_seconds in config.json to change the time limit (default 600).
@@ -36,7 +39,7 @@ biomcp sync hgnc
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.sync/8`](/reference/schemas/biomcp-sync-8/), [`biomcp.wikipathways-sync/5`](/reference/schemas/biomcp-wikipathways-sync-5/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.sync/8`](/schemas/sync.json), [`biomcp.wikipathways-sync/5`](/schemas/wikipathways-sync.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

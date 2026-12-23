@@ -55,6 +55,8 @@ pub struct Secrets(BTreeMap<SecretName, SecretValue>);
 #[derive(Debug)]
 enum SecretValue {
     Ready(Secret),
+    /// Supplied with one hosted request rather than by the server.
+    Caller(Secret),
     Deferred(DeferredSecret),
 }
 #[expect(
@@ -74,7 +76,7 @@ impl fmt::Debug for DeferredSecret {
 impl SecretValue {
     fn get(&self) -> Option<&str> {
         match self {
-            Self::Ready(secret) => Some(secret.value()),
+            Self::Ready(secret) | Self::Caller(secret) => Some(secret.value()),
             Self::Deferred(secret) => secret
                 .resolved
                 .get_or_init(|| (secret.load)())
@@ -134,7 +136,7 @@ impl Secrets {
         if let Some(request) = request {
             for (&name, value) in &request.0 {
                 if let Some(value) = value.get() {
-                    self.insert(name, Secret::new(value));
+                    self.0.insert(name, SecretValue::Caller(Secret::new(value)));
                 }
             }
         }
@@ -142,11 +144,15 @@ impl Secrets {
     }
     pub(crate) fn invalid(&self, name: SecretName) -> bool {
         self.0.get(&name).is_some_and(|value| match value {
-            SecretValue::Ready(_) => false,
+            SecretValue::Ready(_) | SecretValue::Caller(_) => false,
             SecretValue::Deferred(secret) => {
                 secret.resolved.get_or_init(|| (secret.load)()).is_err()
             }
         })
+    }
+    /// Whether the hosted caller supplied this credential.
+    pub(crate) fn caller_supplied(&self, name: SecretName) -> bool {
+        matches!(self.0.get(&name), Some(SecretValue::Caller(_)))
     }
     pub(crate) fn get(&self, name: SecretName) -> Option<&str> {
         self.0.get(&name).and_then(SecretValue::get)

@@ -1,14 +1,17 @@
 ---
 title: FDA Adverse Event Reporting System (faers)
-description: "How BioMCP 1.0.0 uses FDA Adverse Event Reporting System: what it
-  reads, an example, the key, the use group, terms and limits."
+head:
+  - tag: title
+    content: "FAERS: limits, API key and terms | BioMCP"
+description: "What BioMCP reads from FAERS: FDA adverse event reports for drugs.
+  See its limits, terms and whether you need a key."
 goal: Find what BioMCP reads from FDA Adverse Event Reporting System, which
   commands reach it, its key, its terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: faers
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
@@ -21,7 +24,7 @@ BioMCP searches and reads FAERS drug adverse event reports through openFDA. It i
 | Use group | `attribution` |
 | Terms | openFDA terms and license; third-party exceptions |
 | Terms page | [https://open.fda.gov/terms/](https://open.fda.gov/terms/) |
-| Key | Optional; raises the rate limit. Set it with `biomcp key set openfda` or the environment variable `OPENFDA_API_KEY`. See [`help key openfda`](/reference/commands/help-key-openfda/). |
+| Key | Optional; raises the rate limit. Set it with [`biomcp key set openfda`](/reference/commands/key-set/) or the environment variable `OPENFDA_API_KEY`. |
 
 ## Example
 

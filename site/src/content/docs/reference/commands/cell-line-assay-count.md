@@ -1,13 +1,16 @@
 ---
 title: biomcp cell-line assay-count
-description: "The BioMCP 1.0.0 command biomcp cell-line assay-count: Counts the
-  ChEMBL assays recorded for one cell line."
+head:
+  - tag: title
+    content: biomcp cell-line assay-count command reference
+description: "biomcp cell-line assay-count: Counts the ChEMBL assays recorded
+  for one cell line. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp cell-line assay-count.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: cell-line assay-count
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get a cell line's ChEMBL assay count. Sources: chembl.
@@ -36,8 +39,8 @@ biomcp cell-line assay-count CHEMBL3706573 --fresh
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.cell-line-assay-count/8`](/reference/schemas/biomcp-cell-line-assay-count-8/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.cell-line-assay-count/8`](/schemas/cell-line-assay-count.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [cell-line guide](/user-guide/cell-line/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Studies and cell lines](/studies-and-cell-lines/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

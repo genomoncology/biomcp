@@ -1,0 +1,18 @@
+feature: markdown-view
+story: A variant search opens with one row for each variant, its nested records read into plain cells.
+live_check: local presentation over existing retained replies
+replay: variant/clinvar-search-and-section
+steps:
+  - run: [search, variant, --gene, MET, --coding, "c.3028G>A", --format, md]
+    expect:
+      '':
+        starts_with: |
+          ## Result
+
+          ### Items
+
+          | ID | Name | Classification | Review status | Identifiers | Source |
+          | --- | --- | --- | --- | --- | --- |
+          | clinvar:983225 | NM\_000245.4(MET):c.3028G>A (p.Asp1010Asn) | Uncertain significance, Tier II - Potential | criteria provided, single submitter | clinvar:983225, VCV000983225 | clinvar |
+
+          Fields left out: Domain, Evaluated, Namespace. `--format json` shows them.

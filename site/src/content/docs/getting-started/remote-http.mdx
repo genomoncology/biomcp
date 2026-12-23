@@ -1,6 +1,9 @@
 ---
 title: Run BioMCP as an HTTP server
-description: Serve BioMCP 1.0 over streamable HTTP with biomcp serve --http, choose the address, allow host names, check /health, and put it behind a reverse proxy.
+head:
+  - tag: title
+    content: "Self-host a biomedical MCP server over HTTP | BioMCP"
+description: "Run BioMCP as a shared MCP server over streamable HTTP: choose the address, allow host names, check its health and put it behind a proxy."
 goal: The reader starts the HTTP MCP server on the right address, checks it, and knows what HTTP clients can and cannot do.
 reader: A developer or administrator serving BioMCP to MCP clients over a network
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-12-08
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> serves MCP over stdio with `biomcp serve` and over HTTP with `biomcp serve --http`. Desktop clients start the stdio server themselves; see [connect an agent](/getting-started/mcp-clients/). This page covers HTTP.
+Run BioMCP as an HTTP server when your AI app connects to an address instead of starting the program itself. `biomcp serve --http` starts it. Desktop clients start their own server over stdio with `biomcp serve` and don't need this page; see [connect an agent](/getting-started/mcp-clients/).
 
 ## Requirements
 

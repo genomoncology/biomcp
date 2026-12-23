@@ -1,14 +1,17 @@
 ---
 title: biomcp get trial
-description: "The BioMCP 1.0.0 command biomcp get trial: Reads clinical trials
-  by registry ID and optionally returns sections such as eligibility or
-  locations."
+head:
+  - tag: title
+    content: biomcp get trial command reference
+description: "biomcp get trial: Reads clinical trials by registry ID and
+  optionally returns sections such as eligibility or locations. See its options,
+  limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get trial.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: get trial
 kind: reference
-verified: 2026-12-17
+verified: 2026-12-21
 ---
 
 Get clinical trial details. Sources: ctgov, nci.
@@ -76,8 +79,8 @@ biomcp get trial NCT04303780 documents
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.nci-trial-cards/15`](/reference/schemas/biomcp-nci-trial-cards-15/), [`biomcp.trial-cards/16`](/reference/schemas/biomcp-trial-cards-16/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.nci-trial-cards/15`](/schemas/nci-trial-cards.json), [`biomcp.trial-cards/16`](/schemas/trial-cards.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [trial guide](/user-guide/trial/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Find clinical trials](/how-to/find-trials/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

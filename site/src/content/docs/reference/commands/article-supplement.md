@@ -1,14 +1,16 @@
 ---
 title: biomcp article supplement
-description: "The BioMCP 1.0.0 command biomcp article supplement: Reads one
-  supplementary file of an article, or the rows of it that match a search, or
-  saves the file."
+head:
+  - tag: title
+    content: biomcp article supplement command reference
+description: "biomcp article supplement: Reads one supplementary file of an
+  article, or the rows of it that match a search, or saves the file."
 goal: Look up the arguments, sections and examples of biomcp article supplement.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: article supplement
 kind: reference
-verified: 2026-12-11
+verified: 2026-12-21
 ---
 
 Read a research article supplementary file. Sources: pmc-oa, pubmed.
@@ -47,8 +49,8 @@ biomcp article supplement 28944238 MGG3-5-553-s002.xlsx --variant P245S
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.article-supplement/9`](/reference/schemas/biomcp-article-supplement-9/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.article-supplement/9`](/schemas/article-supplement-result.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [article guide](/user-guide/article/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Search and read biomedical literature](/how-to/find-articles/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

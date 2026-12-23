@@ -1,14 +1,16 @@
 ---
 title: biomcp saved delete
-description: "The BioMCP 1.0.0 command biomcp saved delete: Delete a saved
-  search or list and its notes, one note with --note, or everything with --all;
-  reply with what was deleted."
+head:
+  - tag: title
+    content: biomcp saved delete command reference
+description: "biomcp saved delete: Delete a saved search, a list, a note or
+  everything you saved. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp saved delete.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: saved delete
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Delete a saved search or list and its notes, one note with --note, or everything with --all; reply with what was deleted.
@@ -39,7 +41,7 @@ biomcp saved delete braf-genes
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.saved/1`](/reference/schemas/biomcp-saved-1/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.saved/1`](/schemas/saved.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

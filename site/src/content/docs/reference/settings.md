@@ -1,10 +1,14 @@
 ---
 title: Configuration settings
-description: Every setting accepted in BioMCP config.json, with its default and an example.
+head:
+  - tag: title
+    content: BioMCP settings and default values
+description: Every setting BioMCP accepts in its configuration file, with the
+  default value and an example.
 goal: Look up a configuration setting.
 reader: A BioMCP operator or user
 kind: reference
-verified: 2026-12-18
+verified: 2026-12-21
 ---
 
 All top-level settings are optional. [Write config.json](/getting-started/api-keys/config-file/) shows how to select and check a file.

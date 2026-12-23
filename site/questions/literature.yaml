@@ -28,6 +28,8 @@
   reference: /reference/commands/article-citations/
 - id: abstract-of-pmid
   question: How do I get the abstract of a PubMed article by PMID?
+  title: "Get a PubMed abstract by PMID | BioMCP"
+  description: "Fetch the title, authors, journal, dates and abstract of a PubMed article from its PMID with one command. See a real example and its limits."
   source: cases
   frequency: "use case 04 reads an article card"
   rank: 21
@@ -36,7 +38,7 @@
   answers_page: true
   example: a-abstract
   answer: |
-    Run `biomcp get article PMID`. The article card holds the title, authors, journal, dates, publication types and the abstract as PubMed publishes it, in `abstract_parts`. This BioMCP 1.0 run prints the title and the start of the abstract for PMID 33123537.
+    Run `biomcp get article PMID`. BioMCP fetches the abstract as PubMed publishes it, in `abstract_parts`, with the title, authors, journal, dates and publication types. The example prints the title and the start of the abstract for PMID 33123537.
   why: |
     `get article` resolves the identifier through PubMed and returns one card per input, in input order. The abstract stays in its source parts, so a structured abstract keeps its labels.
   limits: |
@@ -46,6 +48,8 @@
     abstract: "The first part of the abstract, as PubMed stores it. `head -8` keeps the first lines."
 - id: pmid-to-pmcid-doi
   question: How do I convert a PMID to a PMCID or DOI?
+  title: "Convert a PMID to a PMCID or DOI | BioMCP"
+  description: "Enter a PMID, PMCID or DOI and get the matching identifiers for the paper. One command also converts a list. See a real example."
   source: product
   frequency: listed from get article inputs (PMID, PMCID, DOI)
   rank: 26
@@ -54,7 +58,7 @@
   answers_page: true
   example: a-pmid-convert
   answer: |
-    Pass the PMID, PMCID or DOI to `biomcp get article`; the card returns all three identifiers. `get article` takes up to 20 inputs at once, so one call converts a list. This BioMCP 1.0 run resolves a PMID and a DOI to the same paper.
+    Run `biomcp get article` with the PMID, and BioMCP returns the PMID, PMCID and DOI together. A PMCID or DOI works as the input too, and one call converts up to 20. In the example, a PMID and a DOI lead to the same paper.
   why: |
     BioMCP resolves each input through PubMed and Europe PMC and returns `pmid`, `pmcid` and `doi` on the card when the sources record them. Each input keeps its own entry, in order.
   limits: |
@@ -66,6 +70,8 @@
     doi: "The article's DOI."
 - id: article-keywords
   question: How do I get the keywords and MeSH terms of an article?
+  title: "Get MeSH terms and keywords for a PMID | BioMCP"
+  description: "Read the MeSH headings, author keywords and affiliations PubMed holds for an article, and learn why a new paper may have no MeSH terms yet."
   source: product
   frequency: listed from the indexing section
   rank: 46
@@ -74,7 +80,7 @@
   answers_page: true
   example: a-keywords
   answer: |
-    Request the `indexing` section: `biomcp get article PMID indexing`. It returns PubMed's MeSH headings, the author keywords and the author affiliations. This BioMCP 1.0 run shows the keywords of PMID 33123537; its MeSH list is empty in PubMed.
+    Run `biomcp get article PMID indexing`. BioMCP returns the MeSH headings, author keywords and author affiliations that PubMed holds for the article. The example shows the keywords of PMID 33123537, whose MeSH list is empty in PubMed.
   why: |
     The indexing section reads the PubMed citation record. Keywords come from the authors, and MeSH headings come from NLM indexers, so each list is reported separately.
   limits: |
@@ -85,6 +91,8 @@
     mesh: "The MeSH headings PubMed indexed. Empty means PubMed has not indexed this article with MeSH yet."
 - id: recent-articles
   question: How do I find the newest articles on a topic since a given year?
+  title: "Find the newest PubMed articles on a topic | BioMCP"
+  description: "Search PubMed for articles published since a given year, newest first, with one command. The example finds recent papers on KRAS G12C and sotorasib."
   source: product
   frequency: help example for search article with --since and --sort date
   rank: 28
@@ -93,7 +101,7 @@
   answers_page: true
   example: a-recent-articles
   answer: |
-    Add `--since YEAR` and `--sort date` to `biomcp search article`. PubMed then returns matches published in or after that year, with the most recently added first. This BioMCP 1.0 run finds the three newest PubMed articles that match "KRAS G12C sotorasib" since 2024.
+    Add `--since YEAR` and `--sort date` to `biomcp search article`. BioMCP returns the PubMed articles published in or after that year, with the most recently added first. The example finds the three newest articles that match "KRAS G12C sotorasib" since 2024.
   why: |
     `--since` and `--until` set inclusive publication-date bounds; PubMed matches either the electronic or the print date. `--sort date` uses PubMed's date-added order, and Europe PMC's newest-first order.
   limits: |

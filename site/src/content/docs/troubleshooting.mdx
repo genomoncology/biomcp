@@ -1,6 +1,9 @@
 ---
 title: Troubleshooting
-description: Fixes for BioMCP 1.0 errors and failed sources, including usage.arguments, usage.unknown_command, usage.retired, local.failure, no-key, deadline-exceeded, offline and syncing.
+head:
+  - tag: title
+    content: "Fix BioMCP errors and connection problems"
+description: "What to do when BioMCP reports an error, a source fails or times out, a key is missing, or your AI app does not show its tools."
 goal: The reader matches the error or source reason they see to its cause and fix, and confirms the fix.
 reader: A BioMCP user or agent whose command failed or returned less than expected
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-10-27
 import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
 
-This page covers BioMCP <Fact k="version" />. Find the text you see in a heading below. Each entry gives the cause, the fix and how to confirm it; error replies have their own pages. An error reply identifies its [error schema](/reference/schemas/) in `schema` and its cause in `error.code`; a source problem shows in `sources[].state` and `sources[].reason`. [Exit codes](/reference/error-codes/) and the [reply envelope](/reference/envelope/) list every value.
+When BioMCP reports an error or a source does not answer, find the text you see in a heading below. Each entry gives the cause, the fix and how to confirm it; error replies have their own pages. An error reply identifies its [error schema](/reference/schemas/) in `schema` and its cause in `error.code`; a source problem shows in `sources[].state` and `sources[].reason`. [Exit codes](/reference/error-codes/) and the [reply envelope](/reference/envelope/) list every value.
 
 ## command not found: biomcp
 

@@ -1,0 +1,75 @@
+---
+import Header from '@astrojs/starlight/components/Header.astro';
+import MobileMenuToggle from '@astrojs/starlight/components/MobileMenuToggle.astro';
+import Sidebar from '@astrojs/starlight/components/Sidebar.astro';
+
+const route = Astro.locals.starlightRoute;
+const home = Astro.url.pathname === '/';
+// The splash template has sidebar data but doesn't render the navigation.
+// Keep all its destinations while omitting release numbers from their labels.
+if (home) {
+  const labels = new Map([
+    ['/changes/', 'Changes'],
+    ['/upgrade-from-0-9/', 'Upgrade BioMCP'],
+    ['/reference/upgrade-map/', 'Command upgrade map'],
+  ]);
+  const relabel = (entries: typeof route.sidebar): typeof route.sidebar =>
+    entries.map((entry) => entry.type === 'group'
+      ? { ...entry, entries: relabel(entry.entries) }
+      : { ...entry, label: labels.get(entry.href) ?? entry.label });
+  route.sidebar = relabel(route.sidebar);
+}
+---
+<Header />
+{home && (
+  <nav class="home-menu" aria-label={Astro.locals.t('sidebarNav.accessibleLabel')}>
+    <MobileMenuToggle />
+    <div popover="auto" id="starlight__sidebar" class="sidebar-pane">
+      <Sidebar />
+    </div>
+  </nav>
+)}
+
+<script>
+  // Starlight adds a platform-specific shortcut to the visible Search label.
+  const search = document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+  if (search) search.setAttribute('aria-label', search.innerText.replace(/\s+/g, ' ').trim() || search.ariaLabel || 'Search');
+
+  // Two theme-color tags, light then dark, follow the system until the reader chooses.
+  const root = document.documentElement;
+  const bars = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
+  const paintBars = () => bars.forEach((bar, i) => { bar.media = (i === 0) === (root.dataset.theme === 'light') ? 'all' : 'not all'; });
+  new MutationObserver(paintBars).observe(root, { attributeFilter: ['data-theme'] });
+  paintBars();
+
+  const menu = document.querySelector<HTMLElement>('.home-menu [popover]');
+  if (menu) {
+    menu.addEventListener('toggle', () => {
+      document.querySelector('.main-frame')?.toggleAttribute('inert', menu.matches(':popover-open'));
+    });
+    matchMedia('(min-width: 64rem)').addEventListener('change', () => menu.hidePopover());
+  }
+</script>
+
+<style>
+  .sidebar-pane {
+    inset: var(--sl-nav-height) 0 0;
+    margin: 0;
+    width: 100%;
+    height: auto;
+    overflow-y: auto;
+    padding: 1rem var(--sl-sidebar-pad-x);
+    border: 0;
+    color: inherit;
+    background: var(--sl-color-black);
+  }
+  @media (width < 64rem) {
+    :global(header:has(.home-menu)) {
+      padding-inline-end: calc(var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size));
+    }
+    .home-menu :global(.sl-menu-button) { display: flex; }
+  }
+  @media (width >= 64rem) {
+    .home-menu, .sidebar-pane { display: none; }
+  }
+</style>

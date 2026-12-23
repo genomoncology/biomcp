@@ -1,8 +1,11 @@
 ---
 title: How do I find clinical trials near a location?
-description: Add `--lat`, `--lon` and `--distance` with units to `biomcp search
-  trial`. This example finds recruiting melanoma trials with a site within 50
-  miles of New York City.
+head:
+  - tag: title
+    content: Find clinical trials near a location | BioMCP
+description: Search ClinicalTrials.gov by distance from a latitude and longitude
+  with one command. The example finds recruiting melanoma trials near New York
+  City.
 goal: "Answer: How do I find clinical trials near a location?"
 reader: Someone who searched for this question
 kind: answer
@@ -14,7 +17,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Add `--lat`, `--lon` and `--distance` with units to `biomcp search trial`. This example finds recruiting melanoma trials with a site within 50 miles of New York City.
+Add a latitude, a longitude and a distance to `biomcp search trial`: `--lat`, `--lon` and `--distance`, with `mi` or `km`. BioMCP returns the ClinicalTrials.gov trials with a site in that range. The example finds recruiting melanoma trials with a site within 50 miles of New York City.
 
 ## Command
 
@@ -42,4 +45,4 @@ A trial matches when any of its sites is in range; that site may not be recruiti
 - [Find clinical trials by condition, gene or variant](/how-to/find-trials/)
 - [biomcp search trial](/reference/commands/search-trial/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

@@ -4,7 +4,7 @@ Use this with the [November 10 findings register](../records/2026-11-10-product-
 
 ## Handoff to a testing agent
 
-Read workspace/repo instructions, the owning ticket and its source paths. Use a clean worktree or pinned export. Do builds and tests through `relay-job` (one combined job per question; `repos/agents/skills/throughput.md`). Preserve that infrastructure failure rather than calling it a negative product test. Reuse a verified matching artifact where possible. The reviewed native macOS artifact and exact successful probe are in the findings register.
+Read workspace/repo instructions, the owning ticket and its source paths. Use a clean worktree or pinned export. Do builds and tests through `relay-job` (one combined job per question; `repos/agents/skills/build-efficiency.md`). Preserve that infrastructure failure rather than calling it a negative product test. Reuse a verified matching artifact where possible. The reviewed native macOS artifact and exact successful probe are in the findings register.
 
 Give each run a ticket, hypothesis and stop condition. Pin Rust 1.95.0 and Python 3.13 where those tools are used. Isolate HOME, configuration and cache using the existing test helpers. Pass no ambient source keys or user state. Use synthetic recordings for malformed data, refusal, concurrency and authentication; live checks use only the existing public keyless source scope. Do not call KEGG or the licensed LitSense subset, spend on model calls, change real accounts, deploy or publish for these checks.
 

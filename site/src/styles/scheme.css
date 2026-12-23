@@ -1,0 +1,7 @@
+/* Which side of each light-dark() token shows. The documentation's script turns the reader's choice of
+   light, dark or auto into data-theme. A page without that attribute follows the reader's system. */
+:root { color-scheme: light dark; }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+/* Paper is white, so every page prints its light side. */
+@media print { :root, :root[data-theme] { color-scheme: light; } }

@@ -1,13 +1,17 @@
 ---
 title: biomcp protein features
-description: "The BioMCP 1.0.0 command biomcp protein features: Lists UniProt
-  features of one protein, five at a time, filtered by type or residue."
+head:
+  - tag: title
+    content: biomcp protein features command reference
+description: "biomcp protein features: Lists UniProt features of one protein,
+  five at a time, filtered by type or residue. See its options, limits and
+  reply."
 goal: Look up the arguments, sections and examples of biomcp protein features.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: protein features
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get protein features by residue or region. Sources: hgnc, uniprot.
@@ -43,8 +47,8 @@ biomcp protein features P00533 --limit 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.protein-features/8`](/reference/schemas/biomcp-protein-features-8/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.protein-features/8`](/schemas/protein-features.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [protein guide](/user-guide/protein/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

@@ -57,7 +57,7 @@ pub(super) fn message(root: &clap::Command, args: &[OsString]) -> Option<ErrorMe
 fn flag_message(flag: &str, verb: Option<&str>) -> Option<ErrorMessage> {
     Some(match flag {
         "-d" | "--evidence" => ErrorMessage::PgxText,
-        "--pgx-testing" | "--population" | "--lookup-key" => ErrorMessage::PgxSelector,
+        "--pgx-testing" | "--population" | "--lookup-key" => ErrorMessage::PgxSelectorRemoved,
         "--full" => ErrorMessage::PgxSection,
         "-l" | "--limit" if verb == Some("get") => ErrorMessage::PgxSectionLimit,
         "-l" => ErrorMessage::DiseaseLimit,
@@ -95,7 +95,7 @@ fn guidance(words: Words<'_>) -> Option<ErrorMessage> {
     }
     match section {
         Some("interactions") => return Some(ErrorMessage::PgxInteractions),
-        Some("frequencies") => return Some(ErrorMessage::PgxFrequencies),
+        Some("frequencies") => return Some(ErrorMessage::PgxFrequenciesRemoved),
         Some("all") => return Some(ErrorMessage::PgxSection),
         Some(s)
             if serde_json::from_value::<biomcp_types::PgxSection>(serde_json::json!(s))

@@ -493,6 +493,71 @@ class Installer(unittest.TestCase):
             self.environment["BIOMCP_VERSION"] = "v1.0.0"
             self._assert_zip_bsdtar_rejections(release, installed)
 
+    def test_folder_off_the_path_ends_with_the_line_that_fixes_it(self):
+        archive, checksum = candidate(self.root, "local.tar.gz")
+        folder = self.destination
+        export = f"export PATH='{folder}':\"$PATH\""
+        older = self.bin / "biomcp"
+        warning = f"A different biomcp on your PATH will run instead: {older}\n"
+        for system, shell, line, settings, first in [
+            ("Linux", "/bin/bash", export, "~/.bashrc", ""),
+            ("Darwin", "/bin/bash", export, "~/.bash_profile", ""),
+            ("Darwin", "/bin/zsh", export, "~/.zshrc", ""),
+            ("Linux", "/usr/bin/fish", f"set -gx PATH '{folder}' $PATH", "~/.config/fish/config.fish", ""),
+            ("Linux", "/bin/sh", export, "your shell's settings file", ""),
+            ("Linux", "/bin/bash", export, "~/.bashrc", warning),
+        ]:
+            with self.subTest(system=system, shell=shell, older=bool(first)):
+                self.platform(system)
+                self.environment["SHELL"] = shell
+                if first:
+                    older.write_bytes(VERSION_STUB)
+                    older.chmod(0o755)
+                result = self.install(str(archive), checksum, str(self.destination))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, f"Installed biomcp to {self.destination}/biomcp\n{first}" f"""
+{folder} is not on your PATH, so your shell can't find this biomcp yet. Run this line:
+
+  {line}
+
+To keep it, add the line to {settings} and open a new terminal.
+""")
+                self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_folder_on_the_path_adds_only_a_warning_about_an_older_copy(self):
+        archive, checksum = candidate(self.root, "local.tar.gz")
+        installed = f"Installed biomcp to {self.destination}/biomcp\n"
+        older = self.bin / "biomcp"
+        older.write_bytes(b"#!/bin/sh\necho biomcp 0.9.3\n")
+        older.chmod(0o755)
+        for path, expected in [
+            ([self.destination, self.bin], installed),
+            ([str(self.destination) + "/", self.bin], installed),
+            ([self.bin, self.destination], installed + f"A different biomcp on your PATH will run instead: {older}\n"),
+        ]:
+            with self.subTest(path=path):
+                self.environment["PATH"] = os.pathsep.join([*map(str, path), os.defpath])
+                result = self.install(str(archive), checksum, str(self.destination))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, expected)
+
+    def test_printed_line_makes_biomcp_run_in_each_shell(self):
+        archive, checksum = candidate(self.root, "local.tar.gz")
+        for shell in ["bash", "zsh", "fish"]:
+            program = shutil.which(shell)
+            if not program:
+                print("Installer PATH line proof unavailable: " + shell)
+                continue
+            print("Installer PATH line proof uses real " + program)
+            for name in ["plain", "it's a $HOME café"]:
+                with self.subTest(shell=shell, folder=name):
+                    self.environment["SHELL"] = program
+                    result = self.install(str(archive), checksum, str(self.root / name))
+                    line = next((line for line in result.stdout.splitlines() if line.startswith("  ")), ":")
+                    ran = subprocess.run([program, "-c", line + "\nbiomcp version"], env=self.environment, cwd=self.home,
+                                         capture_output=True, text=True, timeout=machine_wait(20))
+                    self.assertEqual((ran.returncode, ran.stdout), (0, "biomcp 1.0.0\n"), line + ran.stderr)
+
     def test_local_install_refuses_directory_and_symbolic_link_targets(self):
         archive, checksum = candidate(self.root, "local.tar.gz")
         self.destination.mkdir()

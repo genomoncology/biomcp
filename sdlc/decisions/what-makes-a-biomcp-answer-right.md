@@ -1,0 +1,5 @@
+# What makes a BioMCP answer right?
+
+**Answer:** It says what the source's own interface says for the question asked. To check one, compare the caller's question, the request BioMCP sent, the source's reply and BioMCP's reply, using the source's documentation for what a field means. Fix a real mismatch in BioMCP. Rewrite an evaluation question that asks for something the source does not return. If the source evidence is missing, say what still needs checking. A clinical reviewer is an optional second opinion, not a step.
+
+**Why:** Ian, December 1, 2026: "This is just a proxy server, so there's not any interpretation needed. All you need to do is clearly specify whether the API is generating the right answer. And if the question doesn't mirror exactly what the API is responding with, then it's a bad question." On agents asking clinical questions while they investigate, November 4, 2026: "Agents can definitely ask clinical questions because that rule itself has become misconstrued in so many different ways, so get rid of that."

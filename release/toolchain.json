@@ -82,6 +82,7 @@
   "site-packages": {
     "@astrojs/starlight": "0.42.6",
     "astro": "7.4.14",
+    "entities": "4.5.0",
     "yaml": "2.9.1"
   }
 }

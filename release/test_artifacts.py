@@ -122,7 +122,13 @@ class ReleaseCommands(unittest.TestCase):
                 self.assertEqual(bundle.read(manifest['server']['entry_point']), (tools / 'biomcp').read_bytes())
                 self.assertEqual(manifest['tools'], json.loads((ROOT / 'manifest.json').read_text())['tools'])
             self.assertIn(archive.as_uri(), (output / 'biomcp.rb').read_text())
-            self.assertEqual(json.loads((output / 'server.json').read_text())['version'], '1.0.0')
+            # The registry entry gains only versions: it keeps the local package and the hosted service.
+            registry = json.loads((ROOT / 'server.json').read_text())
+            package, = registry['packages']
+            remote, = registry['remotes']
+            self.assertEqual(json.loads((output / 'server.json').read_text()),
+                             {**registry, 'version': '1.0.0', 'packages': [{**package, 'version': '1.0.0'}],
+                              'remotes': [remote]})
 
     def test_build_refuses_a_binary_that_names_a_build_folder(self):
         for embed in ('{root}/crates/biomcp/src/main.rs', '{root_windows}\\crates\\biomcp\\src\\main.rs',

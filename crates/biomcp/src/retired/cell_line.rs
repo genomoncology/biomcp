@@ -12,7 +12,7 @@ pub(super) fn message(words: &super::Words<'_>) -> Option<ErrorMessage> {
                     .skip(1)
                     .any(|s| matches!(*s, "drug_response" | "drug-response"))
             {
-                Some(ErrorMessage::CellLineDrugResponse)
+                Some(ErrorMessage::CellLineDrugResponseRemoved)
             } else {
                 None
             }
@@ -23,8 +23,8 @@ pub(super) fn message(words: &super::Words<'_>) -> Option<ErrorMessage> {
 
 pub(super) fn command(words: &[&str]) -> Option<ErrorMessage> {
     match words {
-        ["cell-line", "drug-response", ..] => Some(ErrorMessage::CellLineDrugResponse),
-        ["gene", "cell-lines", ..] => Some(ErrorMessage::CellLineExpression),
+        ["cell-line", "drug-response", ..] => Some(ErrorMessage::CellLineDrugResponseRemoved),
+        ["gene", "cell-lines", ..] => Some(ErrorMessage::CellLineExpressionRemoved),
         _ => None,
     }
 }

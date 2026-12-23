@@ -1,14 +1,17 @@
 ---
 title: biomcp get diagnostic
-description: "The BioMCP 1.0.0 command biomcp get diagnostic: Reads one
-  diagnostic test record, and optionally one section such as its genes or
-  conditions."
+head:
+  - tag: title
+    content: biomcp get diagnostic command reference
+description: "biomcp get diagnostic: Reads one diagnostic test record, and
+  optionally one section such as its genes or conditions. See its options,
+  limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get diagnostic.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: get diagnostic
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get diagnostic test or device details. Sources: fda-510k, fda-device-recall, fda-pma, gtr, who-ivd.
@@ -69,8 +72,8 @@ biomcp get diagnostic GTR000006692.3 --source gtr methods --section-limit 2
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.diagnostic-card/6`](/reference/schemas/biomcp-diagnostic-card-6/), [`biomcp.diagnostic-conditions/7`](/reference/schemas/biomcp-diagnostic-conditions-7/), [`biomcp.diagnostic-genes/7`](/reference/schemas/biomcp-diagnostic-genes-7/), [`biomcp.diagnostic-methods/5`](/reference/schemas/biomcp-diagnostic-methods-5/), [`biomcp.diagnostic-regulatory/4`](/reference/schemas/biomcp-diagnostic-regulatory-4/), [`biomcp.diagnostic-summary/2`](/reference/schemas/biomcp-diagnostic-summary-2/), [`biomcp.diagnostic-supplements/4`](/reference/schemas/biomcp-diagnostic-supplements-4/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.diagnostic-card/6`](/schemas/diagnostic-card.json), [`biomcp.diagnostic-conditions/7`](/schemas/diagnostic-conditions.json), [`biomcp.diagnostic-genes/7`](/schemas/diagnostic-genes.json), [`biomcp.diagnostic-methods/5`](/schemas/diagnostic-methods.json), [`biomcp.diagnostic-regulatory/4`](/schemas/diagnostic-regulatory.json), [`biomcp.diagnostic-summary/2`](/schemas/diagnostic-summary.json), [`biomcp.diagnostic-supplements/4`](/schemas/diagnostic-supplements.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [diagnostic guide](/user-guide/diagnostic/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Companion diagnostics](/how-to/companion-diagnostics/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

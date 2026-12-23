@@ -65,7 +65,7 @@ Keep the public cBioPortal study metadata API and DataHub catalog as the one stu
 
 The [DataHub README](https://github.com/cBioPortal/datahub) describes staging files and weekly validation against the portal. Weekly validation is not a promised weekly data release or archive publication schedule. Record source ETag/Last-Modified/commit metadata when provided; do not infer a release date from the paper's year. The [FAQ](https://docs.cbioportal.org/user-guide/faq/) names ODbL as the general grant but permits study-specific commercial restrictions. Retain study notices and use the existing restricted source declaration until specific rights are verified. Do not conflate the portal software's AGPL license with the data license.
 
-Drop new analysis engines, plots, local mutation/CNA/expression/SV aggregation, sample filtering, cohort stratification, co-occurrence and survival calculations under [Ian's entity boundary ruling](../../decisions/2026-10-25-entity-boundary-rulings.md). Drop unrelated GDC bulk downloads, whole-database MySQL exports, institutional portals, and tool installation: none is needed to get a public study and the counts it states.
+Drop new analysis engines, plots, local mutation/CNA/expression/SV aggregation, sample filtering, cohort stratification, co-occurrence and survival calculations under [Ian's entity boundary ruling](../../decisions/what-does-biomcp-leave-out.md). Drop unrelated GDC bulk downloads, whole-database MySQL exports, institutional portals, and tool installation: none is needed to get a public study and the counts it states.
 
 ## Cases for the proposed commands
 

@@ -1,95 +1,62 @@
 ---
 title: Quickstart
-description: Run your first BioMCP 1.0 search, get a record, request one section, read the JSON and Markdown output, and fix the two common failures.
-goal: The reader runs a search, gets a gene record, requests a section and can tell a good reply from a failure.
-reader: A researcher or developer with BioMCP installed and no prior use
+head:
+  - tag: title
+    content: "Quickstart: search clinical trials in your terminal | BioMCP"
+description: "Install BioMCP, find a recruiting clinical trial and read its eligibility criteria from your terminal. You need no account and no API key."
+goal: The reader finds a trial and reads one part of its record.
+reader: Someone comfortable in a terminal who has not used BioMCP
 kind: tutorial
-verified: 2026-12-03
+verified: 2026-12-21
 ---
-import Example from '../../../components/Example.astro';
+import PatientNotice from '../../../components/PatientNotice.astro';
 import InstallLine from '../../../components/InstallLine.astro';
-import Fact from '../../../components/Fact.astro';
 
-By the end of this page you will have searched for the BRAF gene with BioMCP <Fact k="version" />, fetched its record, asked for one section, and checked which sources answered. It takes about five minutes. Every command here is free and needs no key.
-
-## Before you start
-
-You need a network connection and, for the installer below, Bash and `curl`. The first query prints Markdown and needs no extra tools. Later examples use `jq` to show parts of a JSON reply. On Windows, run the commands in an MSYS, MINGW or Cygwin shell, as [install](/getting-started/installation/#install-with-the-script) explains, or install from PyPI.
-
-The output on this page comes from live public sources, so your rows, counts and dates can differ as the sources update.
-
-Each command sends its words and identifiers over the network to the public sources it names, such as HGNC, MyGene.info and gnomAD. Do not put names, record numbers or other identifying patient data in a query.
+Use BioMCP to find a clinical trial and read who can join it. You don't need an account or a key.
 
 ## 1. Install
 
+On a Mac or Linux:
+
 <InstallLine />
 
-Check that the command runs:
-
-<Example id="version" />
-
-If your shell says `command not found`, see [install](/getting-started/installation/#if-the-command-is-not-found).
+On Windows, or if `biomcp` is not found afterwards, see [install](/getting-started/installation/).
 
 ## 2. Search
 
-Every search starts with `biomcp search` and an [entity](/reference/entities/), the kind of record. Search for genes named BRAF and ask for Markdown:
+```sh
+biomcp search trial --condition melanoma --status recruiting --limit 3 --format md
+```
 
-<Example id="qs-search-gene" />
+You get three recruiting trials, each with its NCT number.
 
-The reply has five parts. **Next** lists commands to run after this one. **Page** counts the rows returned and the total. **Query** echoes what you asked. **Result** holds the rows. **Sources** names each source, its [use group](/sources/#use-groups) and its state. Here HGNC answered with state `ok`.
+## 3. Open one
 
-## 3. Get one record
+Use an NCT number from your results, or this one:
 
-`biomcp get` fetches one record by its name or identifier. JSON is the default output, so this command uses `jq` to show the gene and the source outcomes:
+```sh
+biomcp get trial NCT06887088 --format md
+```
 
-<Example id="qs-get-gene" status="complete" />
+## 4. Read the part you need
 
-Without `jq`, `biomcp get gene BRAF --format md` prints the same sources as a table under **Sources**.
+Add a word to ask for more. Here, the eligibility criteria:
 
-Read the `sources` list before the record. HGNC and MyGene.info answered. OncoKB was skipped in this example. It reports `no-key` with the default source policy because it needs your own key. The reply is still `complete` because HGNC and MyGene.info provided the record.
+```sh
+biomcp get trial NCT06887088 eligibility --format md
+```
 
-## 4. Ask for a section
+Each reply lists commands you can run next and the source it came from.
 
-A record comes back small. Add a [section word](/concepts/progressive-disclosure/) after the identifier to get more. The `constraint` section reads gnomAD's population constraint for the gene:
+Leave out `--format md` when a script or agent will read the reply. You get JSON.
 
-<Example id="qs-section" />
+## Before you rely on it
 
-Add `--format md` to read the same section as Markdown.
+<PatientNotice />
 
-The [get gene reference](/reference/commands/get-gene/) lists every section word. You do not need to memorize them. Each reply's `next` list names the commands that fetch them:
-
-<Example id="qs-next" />
-
-In a Markdown reply, the same commands sit under **Next** at the top, as in step 2.
-
-An agent can run those `args` as they are. That is how BioMCP keeps replies short and lets the caller ask for more.
-
-## Check that it worked
-
-You succeeded when:
-
-- `biomcp version` prints `biomcp` <Fact k="version" />.
-- `biomcp get gene BRAF` returns `"status": "complete"` and HGNC with state `ok`.
-- A section word returns that section with state `data`.
-
-## Two common failures
-
-A command without its required input exits with code 2. The CLI prints a short message to standard error and the JSON usage reply to standard output:
-
-<Example id="qs-usage-error" status="usage" />
-
-Check the command's arguments with `biomcp help get gene` or on its [reference page](/reference/commands/get-gene/).
-
-An identifier no source knows returns status `absent` and exit code 1:
-
-<Example id="qs-absent" status="absent" />
-
-Absent means the sources returned no matching record for that input. It does not prove the thing does not exist. [Results](/results/) explains each status.
-
-## Try one change
-
-Replace `BRAF` with `KRAS` in step 3 and predict the HGNC identifier format before you run it. Then add the `pathways` section word.
+- A listed trial doesn't mean a patient is eligible.
+- An empty result doesn't prove that nothing exists.
 
 ## Next
 
-Connect BioMCP to Claude, Codex or another MCP client in [connect an agent](/getting-started/mcp-clients/), read [how BioMCP works](/concepts/progressive-disclosure/) to learn the command grammar, or pick a task from the [how-to guides](/how-to/).
+[Pick a task](/how-to/), or [connect BioMCP to an agent on your computer](/getting-started/mcp-clients/).

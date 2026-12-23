@@ -1,13 +1,16 @@
 ---
 title: biomcp key set
-description: "The BioMCP 1.0.0 command biomcp key set: Stores a key for one
-  source, read from a hidden prompt or standard input."
+head:
+  - tag: title
+    content: biomcp key set command reference
+description: "biomcp key set: Stores a key for one source, read from a hidden
+  prompt or standard input. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp key set.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: key set
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-21
 ---
 
 Register one credential from a no-echo prompt or one standard-input line. Use --config PATH to choose the configuration file.
@@ -20,7 +23,7 @@ Options are local to the command and independent of source selection.
 biomcp key set [OPTIONS] <source>
 ```
 
-See [CA certificates](/reference/commands/help-network-ca_bundle/) for the separate certificate setting.
+See [company networks](/getting-started/api-keys/config-file/#company-networks) for the separate certificate setting.
 
 ## Arguments
 
@@ -35,9 +38,23 @@ See [CA certificates](/reference/commands/help-network-ca_bundle/) for the separ
 biomcp help key set
 ```
 
+## Keys
+
+| Source name | Environment variable | Field in config.json |
+| --- | --- | --- |
+| `ncbi` | `NCBI_API_KEY` | `keys.ncbi_api_key` |
+| `semantic-scholar` | `S2_API_KEY` | `keys.semantic_scholar_api_key` |
+| `orcid` | `ORCID_ACCESS_TOKEN` | `keys.orcid_access_token` |
+| `oncokb` | `ONCOKB_TOKEN` | `keys.oncokb_api_key` |
+| `alphagenome` | `ALPHAGENOME_API_KEY` | `keys.alphagenome_api_key` |
+| `nci` | `NCI_API_KEY` | `keys.nci_api_key` |
+| `openfda` | `OPENFDA_API_KEY` | `keys.openfda_api_key` |
+
+[Keys and configuration](/getting-started/api-keys/) says which sources need one.
+
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.registered-keys/6`](/reference/schemas/biomcp-registered-keys-6/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.registered-keys/6`](/schemas/registered-keys.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

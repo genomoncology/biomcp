@@ -31,7 +31,7 @@ Experiment 513's 14-tool Python prototype set the bar: the single tool cost 0.83
 - One build, one setting. `single` stays the default until the bench result and Ian's decision. Hosted modes and `hosted_max_use` apply identically in both.
 - Typed mode exposes query commands only. Each tool runs exactly one parsed CLI command, so CLI, single tool and typed tool give the same reply for the same request.
 - Help and schema stay reachable in typed mode through one small `biomcp_help` tool taking a command path, so an agent that lands on the wrong tool can find the right one without a second server.
-- The `search` and `fetch` research tools stay in typed mode, because the 2026-10-25 amendment to `decisions/2026-10-23-mcp-is-one-tool-over-the-cli.md` requires them for ChatGPT.
+- The `search` and `fetch` research tools stay in typed mode, because the 2026-10-25 amendment to `decisions/which-mcp-tools-does-biomcp-offer.md` requires them for ChatGPT.
 - Merging typed mode to main needs that decision amended.
 
 ### Naming
@@ -46,13 +46,13 @@ Experiment 513's 14-tool Python prototype set the bar: the single tool cost 0.83
 ### Inputs
 
 - Compact schemas, with each property keeping its own description (taken before a `$ref` is resolved) cut to 80 characters, no descriptions on `items` or `anyOf` branches, and enums only up to a configurable size (default 30), above which the description names the accepted form and the help call.
-- Strict clients must send every field, so optional inputs offer null or an explicit unset choice ([ticket 1172](../tickets/1172-typed-tools-strict-clients.md)). The existing per-tool and catalog budgets still apply.
+- Strict clients must send every field, so optional inputs offer null or an explicit unset choice (ticket 1172). The existing per-tool and catalog budgets still apply.
 - Names accepted wherever the command accepts them (0599 drug names, gene symbols, trial and variant text).
 
 ### Outputs and errors
 
 - `structuredContent` is the CLI JSON reply unchanged. Typed mode follows `mcp_reply_form` with default `both`, as single mode does: the first text block starts with the one-line summary (status and up to three executable typed calls) followed by the serialized JSON, because the MCP spec says structured results SHOULD also carry the JSON as text and some clients pass only `content[0].text` to the model, especially on errors. The size cap counts the JSON value alone in both modes, so the two modes refuse the same replies.
-- Load a named tool with `search_tools` to see its detailed reply schema. Each full-list description points to `biomcp schema <id>`, with the ID from the reply's `schema` field, for the reply contract. [Typed catalog size](../tickets/1356-typed-mcp-catalog-size.md).
+- Load a named tool with `search_tools` to see its detailed reply schema. Each full-list description points to `biomcp schema <id>`, with the ID from the reply's `schema` field, for the reply contract. Typed catalog size (ticket 1356).
 - Tool-search harnesses load a matched tool whole, so per-tool size is what an agent pays. The budget is 2,400 characters per tool for name, description and input schema (raised from a 2,000 design target by ticket 0905). See the complete catalog's measured size and byte ceilings in the [configuration guide](../../docs/configuration.md#mcp-tools).
 - Only unknown keys and non-object arguments are refused before parsing. Every other value is spelled into CLI words and parsed by `grammar::parse`, whose usage envelope (an `isError` tool result naming the argument, valid values and the exact next call) is the reply, so a string `"10"` for a number or a wrong enum value is recoverable in one step and the rules match the CLI exactly.
 - "Search for this name" guidance comes from the CLI's own usage error for a get command, never from word-shape guesses in the typed layer.

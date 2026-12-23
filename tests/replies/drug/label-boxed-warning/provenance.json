@@ -1,0 +1,151 @@
+{
+ "projection": "openFDA label name pages keep only effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage of each label; every other reply, meta and request identity are the original live reply's. sha256 is of the original body as canonical JSON.",
+ "retrieved": "2026-12-22",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "drugsfda/bbd72bd6f5fc81bb86309ff763ccabab4e931036799990988cba500f53182be5.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA075965%22%20OR%20%22ANDA075972%22%20OR%20%22ANDA075973%22%20OR%20%22ANDA076756%22%20OR%20%22ANDA077060%22%20OR%20%22ANDA077078%22%20OR%20%22ANDA077095%22%20OR%20%22ANDA077336%22%20OR%20%22ANDA077880%22%20OR%20%22ANDA078321%22%20OR%20%22ANDA078596%22%20OR%20%22ANDA079118%22%20OR%20%22ANDA090295%22%20OR%20%22ANDA090564%22%20OR%20%22ANDA090692%22%20OR%20%22ANDA090888%22%20OR%20%22ANDA091184%22%20OR%20%22ANDA091664%22%20OR%20%22ANDA200690%22%20OR%20%22ANDA201991%22%20OR%20%22ANDA202306%22%20OR%20%22ANDA203686%22%20OR%20%22ANDA203769%22%20OR%20%22ANDA203832%22%20OR%20%22ANDA205096%22%20OR%20%22ANDA205330%22%20OR%20%22ANDA206145%22%20OR%20%22ANDA206955%22%20OR%20%22ANDA207427%22%20OR%20%22ANDA209303%22%20OR%20%22ANDA209313%22%20OR%20%22ANDA209674%22%20OR%20%22ANDA209694%22%20OR%20%22ANDA209882%22%20OR%20%22ANDA211052%22%20OR%20%22ANDA211163%22%20OR%20%22ANDA211309%22%20OR%20%22ANDA212448%22%20OR%20%22ANDA212677%22%20OR%20%22ANDA212681%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "drugsfda/df8208565bcee03a3b4a0e1e723b14a18d350f3c6487d4a79f91af25aecc6013.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA040301%22%20OR%20%22ANDA040416%22%20OR%20%22ANDA040616%22%20OR%20%22ANDA090935%22%20OR%20%22ANDA202202%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "drugsfda/f07a78317c8dc10ef554ddd05ef38c17e632266f61df45741ebb4a81dd2ef18e.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA212969%22%20OR%20%22ANDA213320%22%20OR%20%22ANDA213344%22%20OR%20%22ANDA213359%22%20OR%20%22ANDA213651%22%20OR%20%22ANDA213962%22%20OR%20%22ANDA215008%22%20OR%20%22ANDA215629%22%20OR%20%22ANDA217631%22%20OR%20%22ANDA219151%22%20OR%20%22NDA021748%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "e12ea938b9ffe26f6750f9ea52c5a3669c18ee52679d544cc57bc7e2e32719b2",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/0969c20fea4e2bd3a2440945c4b26096506ba20f10a63b7c8f6b19127670114b.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22fb832474-88d9-4e29-95cd-fbc446944cc4%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "0b82fa49ae09c08ac11901db7d9882e44c5c666380072eb376c1db0b7a8825a9",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/1e40a1f985db6b9d2a23adba100c230e5658f3db5a3e4923ad20670041b4f934.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=8ad881e0-ca41-42ad-9d7d-eb85b3a30af0",
+   "sha256": "d2c49d3e43025c0fb437cda9185ac356a6d6e8a33abc33f288bc0c169c9e73f7",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/1ed635346e51cd964d5722a9605af6bfbedf8d73c48c588f6bca84a89461368b.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=350",
+   "sha256": "edecdd08076d5f4918c66e778089dd07cf9e986628f98012725d50be76bb2c89",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/201d042e5cc6aee4b30e8bc667125128ce2a9cac8eb81da70e1105492bf27844.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%228ad881e0-ca41-42ad-9d7d-eb85b3a30af0%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "fb8220f692a369adf51f1177526f88be1d6e47d87b52dd5ed5bfcdcb4497fa96",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/2a78aae4381556e8d42c1df47f115d5ee981a962f9e8da9a24928c0819eb36c4.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2238eea320-7e0c-485a-bc30-98c3c45e2763%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "cdc1753f6d9b472e249ed9fc232ffdf91122c4696eb3cf7d8362a3b874c7563f",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/3b0ccc13b1329a94dd9e677eb26d3921997a2949272b3326f70edb509b3f57c1.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "9465adb886cc3b2963c15ba0f1fe76d83ea85373d7b255fb759c11e8411ed96f",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/43ffee69980341a81b685d02dcd54702a0dacc3ab9c5b86a4b993ad1953fa985.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=38eea320-7e0c-485a-bc30-98c3c45e2763",
+   "sha256": "395691a106f7c6b1e6633522b61b8d9be3bc4158c992d8582c35327ba2b03d3a",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/4ff5ad776e16e23aab31d30dfd1ae2cfbd3f070e4ca8124b344c6ac485edcddb.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=300",
+   "sha256": "b44b6ce71ce792a22c278bcb873abecb04ea4e28f29c61f7c6ec4938cad3cff7",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/6590256cb89a9576c2452a27c74111396b53c6ba474fc6aa37e8bcd17fc68fe3.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "1e066fc42bb0ef490fe954886685293c5d2fbd6168eb41e8ad553f0a86a10b87",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/708cef5cc40227081d2caeb2c38730f2f641b4f6c884fc28b8bea14e65240580.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=200",
+   "sha256": "c14adf6eb43a985f012f09f9a1616612fe989f90fd2e9ee7dda861d2d67ecd56",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/81a1ead73f1e37556adbac6997c201ab9029f22d1b0d6de2bf58aea86e0625d6.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22warfarin%22%20OR%20openfda.generic_name%3A%22warfarin%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "71a9b72da8042c07fac42639f87509069c421e712b1b2a736c88e6fb047046d8",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/a74e82058054870584c4423685c115edc18ea286a34c47aa3523ab33490f6834.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=250",
+   "sha256": "0e9313b4e559b3b971adae0c3c0639385c2c9fe078ed026c2f4993f605ccf281",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/a8c44467d45c7e11ce50dd83b99583e639810e54830dfb9222cb22bc0d3b6848.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=fb832474-88d9-4e29-95cd-fbc446944cc4",
+   "sha256": "5d8879e49e061e7b6a66502b61e17a61da3002b581379cf5b546442d64b87df6",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/b718c1c63d30ad7e08750443df614cc987ef7eea8d319bd5980cb7de15e7fdb2.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=400",
+   "sha256": "5fbb7740695b6694c0ac680e28583cf953747dc951cf981649e4183df90ed84f",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/cd24d927d919e78a26241d767e3e36c879fd1b53cac0b497a2b0b819143f00ab.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%224c871c01-0564-411f-87e2-478aa42503cf%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "e57fa34e2eb1a86c949ce4f47da70b131f98803c70158002e3a5233c3e117759",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/d331f9da76312873dd716e618171836efdc126399c5d7d937de3f2533424d159.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22warfarin%22%20OR%20openfda.generic_name%3A%22warfarin%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "066c3b16c96db4eb9f012978c8fda52b6bd24dbe8d77d2dade73df1a7242d2c0",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/e281895c70ff523e0f4c0ec3519a2c87224fdcb7882e75b5e15fef7fca529b9d.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22vemurafenib%22%20OR%20openfda.generic_name%3A%22vemurafenib%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "a5ce8b649fa7b0b061d783b888646df9ef1989ea4d009a98898d6e7a8f4c769d",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/eed84268312e469806fc02b06f0d79f89bb3ac43102e28a085e0e1c93b803473.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=150",
+   "sha256": "a6b225bcfe32c774ea0a2be95626a8bf3a0c39281f319eb66fde12d1b86de1cc",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/f2433690a40685bd26c1e44e011400729e974e59cc9a3a5034451717036a83bf.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "86a86181c95e6612e5d59c09a25f3bdfc7e71ecbeb62bf88c159e55d1ca602d0",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/fe28d683363d7e1b206101e5eca70dd9c60c930456925b436cbbd8352788d6e7.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=4c871c01-0564-411f-87e2-478aa42503cf",
+   "sha256": "ae1e7ace1db5a4b832b7f3601b2c86788be021fa2adb10c863f0743e16308b5a",
+   "status": 200
+  }
+ ],
+ "synthetic": [
+  {
+   "file": "openfda-label/45971ab8538a3e057bead4e8812480eb94808d7711597d8d6cdf22585e960647.json",
+   "why": "Invented label whose warnings_and_cautions value is a number, so BioMCP reads only part of it."
+  }
+ ]
+}

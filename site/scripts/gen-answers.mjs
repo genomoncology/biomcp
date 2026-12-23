@@ -5,14 +5,13 @@ import path from 'node:path';
 import YAML from 'yaml';
 import site from '../src/data/site.json' with { type: 'json' };
 import { pages } from './pages.mjs';
+import { browserTitle } from '../src/lib/browser-title.mjs';
 import { exampleWithFiles, inputFiles, readExample } from '../src/lib/examples.mjs';
 
 const qdir = path.resolve('questions');
 const out = path.resolve('src/content/docs/answers');
-// The question list writes the version as {version}; site.json holds it.
-const withFacts = (v) => (typeof v === 'string' ? v.replaceAll('{version}', site.version) : v);
 const questions = fs.readdirSync(qdir).filter((f) => f.endsWith('.yaml')).flatMap((f) =>
-  (YAML.parse(fs.readFileSync(path.join(qdir, f), 'utf8')) ?? []).map((q) => ({ ...Object.fromEntries(Object.entries(q).map(([k, v]) => [k, withFacts(v)])), area: f.replace(/\.yaml$/, '') })),
+  (YAML.parse(fs.readFileSync(path.join(qdir, f), 'utf8')) ?? []).map((q) => ({ ...q, area: f.replace(/\.yaml$/, '') })),
 );
 const seen = new Set();
 for (const q of questions) {
@@ -76,9 +75,8 @@ const valueIn = (ids, field) => {
 };
 const shortValue = (v) => (v.length > 40 ? `${v.slice(0, 39)}…` : v);
 const stepsOf = (q) => (q.steps ?? [{ example: q.example, says: q.says, lines: q.lines }]);
-const PRODUCT = `${site.product} ${site.version} is a command-line tool and MCP server that reads biomedical data sources.`;
 for (const q of answered) {
-  for (const k of ['question', 'answer', 'why', 'limits', 'page', 'reference', 'explain']) if (!q[k]) throw new Error(`questions/${q.area}.yaml: ${q.id} lacks ${k}`);
+  for (const k of ['question', 'title', 'description', 'answer', 'why', 'limits', 'page', 'reference', 'explain']) if (!q[k]) throw new Error(`questions/${q.area}.yaml: ${q.id} lacks ${k}`);
   if (!q.example && !q.steps) throw new Error(`questions/${q.area}.yaml: ${q.id} lacks example or steps`);
   const explainFrom = stepsOf(q).map((st) => st.example).reverse();
   const rows = Object.entries(q.explain).map(([field, meaning]) => {
@@ -93,7 +91,7 @@ for (const q of answered) {
     "import Example from '../../../components/Example.astro';",
     ...(usesFiles ? ["import ExampleFile from '../../../components/ExampleFile.astro';"] : []),
     '',
-    `${PRODUCT} ${q.answer.trim()}`,
+    q.answer.trim(),
     '',
     `## ${steps.length > 1 ? 'Commands' : 'Command'}`,
     '',
@@ -119,16 +117,16 @@ for (const q of answered) {
     `- [${titleOf(q, 'reference')}](${q.reference})`,
     ...(q.more ?? []).map((route) => `- [${titleFor(q, 'more', route)}](${route})`),
     '',
-    q.hasVerifiedOutput ? `Verified on ${q.verified} with ${site.product} ${site.version}.` : 'Source output is omitted where its reuse terms differ from this site’s license. The command is shown without a reproduced result.',
+    q.hasVerifiedOutput ? `Verified on ${q.verified}.` : 'Source output is omitted where its reuse terms differ from this site’s license. The command is shown without a reproduced result.',
     '',
   ].join('\n');
   fs.writeFileSync(
     path.join(out, `${q.id}.mdx`),
-    fm({ title: q.question, description: q.description ?? q.answer.trim().split('\n')[0].slice(0, 300), goal: `Answer: ${q.question}`, reader: q.reader ?? 'Someone who searched for this question', kind: 'answer', verified: q.verified, sidebar: { hidden: true }, pagefind: true }) + '\n' + body,
+    fm({ title: q.question, head: browserTitle(q.title), description: q.description, goal: `Answer: ${q.question}`, reader: q.reader ?? 'Someone who searched for this question', kind: 'answer', verified: q.verified, sidebar: { hidden: true }, pagefind: true }) + '\n' + body,
   );
 }
 const index = [
-  `${site.product} is a command-line tool and MCP server that reads biomedical data sources. These pages answer one question each. Each answer shows the command, its real output with a table that reads it, why it works and its limits.`,
+  `Pick a question to see how ${site.product} answers it. Each page gives the answer first, then the command, its real output with a table that reads it, why it works and its limits.`,
   '',
   ...[...new Set(answered.map((q) => q.area))].flatMap((area) => [
     `## ${area[0].toUpperCase()}${area.slice(1).replace(/-/g, ' ')}`,
@@ -139,6 +137,6 @@ const index = [
 ].join('\n');
 fs.writeFileSync(
   path.join(out, 'index.mdx'),
-  fm({ title: 'Answers', description: `Short answers to common ${site.product} questions, each with a command and its real output.`, goal: 'List every answers page so a reader or agent can find one question.', reader: 'Anyone with one specific question', kind: 'index', verified: lastRun }) + '\n' + index,
+  fm({ title: 'Answers', head: browserTitle('Answers to biomedical data lookup questions | BioMCP'), description: 'Short answers with a command and its real output: find trials, convert PMIDs and HGVS names, read pLI scores, check drug approvals and more.', goal: 'List every answers page so a reader or agent can find one question.', reader: 'Anyone with one specific question', kind: 'index', verified: lastRun }) + '\n' + index,
 );
 console.log(`answers: ${answered.length} pages from ${questions.length} questions`);

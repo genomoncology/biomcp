@@ -159,6 +159,11 @@ pub struct DrugLabelText {
 pub struct DrugLabel {
     /// Selected native identity, checked independently of section facts.
     pub identity: DrugHeader,
+    /// Whether the label that was read has a boxed warning, in one plain sentence; says so when
+    /// the reply can't tell. It never speaks for the drug's other labels. Present when the reply
+    /// lists the label's sections, or was asked for the boxed warning and has no text for it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub boxed_warning_notice: Option<Text>,
     /// How to read one of those sections, which requested section the label lacks, or why a section returned no text in this reply.
     // Serialized before the section list so a reader that stops early still sees it.
     #[serde(default, skip_serializing_if = "Option::is_none")]

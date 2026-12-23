@@ -1,0 +1,16 @@
+feature: markdown-view
+story: A drug search opens with its drugs.
+live_check: local presentation over existing retained replies
+replay: drug/ranked-names
+steps:
+  - run: [search, drug, adalimumab, --limit, '1', --format, md]
+    expect:
+      '':
+        starts_with: |
+          ## Result
+
+          ### Items
+
+          | ID | Name | Matched name | Source | URL | Identity level |
+          | --- | --- | --- | --- | --- | --- |
+          | CHEMBL1201580 | Adalimumab | generic | mychem | https\://mychem.info/v1/chem/CHEMBL1201580 | unknown |

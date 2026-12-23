@@ -3,7 +3,6 @@
   "terms": {
     "envelope": {
       "page": [
-        "/reference/schemas/types/",
         "/results/",
         "/reference/envelope/"
       ]

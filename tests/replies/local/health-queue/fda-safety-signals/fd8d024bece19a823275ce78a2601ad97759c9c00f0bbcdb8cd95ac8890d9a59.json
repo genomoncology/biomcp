@@ -1,0 +1,17 @@
+{
+  "method": "GET",
+  "source": "fda-safety-signals",
+  "url": "https://www.fda.gov/drugs/fda-adverse-event-monitoring-system-aems/new-safety-information-or-potential-signals-serious-risks-identified-fda-adverse-event-monitoring",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "text/html",
+      "delay_ms": 500,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": ""
+      }
+    }
+  ]
+}

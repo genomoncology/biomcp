@@ -11,8 +11,9 @@ const SOURCE: &str = concat!(
 );
 // Ordinary punctuation reads plainly; only the autolink starts are escaped.
 const LITERAL: &[&str] = &[
-    "&lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x&gt; \\[link\\](https\\://example.org)",
-    "\\!\\[image\\](https\\://example.org/x) www\\.example.org name`@`example.org",
+    "\\<script>alert(1)\\</script> \\<img src=x> [link\\](https\\://example.org)",
+    "Cancer & chemotherapy",
+    "\\![image\\](https\\://example.org/x) www\\.example.org name`@`example.org",
     "mailto:name`@`example.org \u{e9}`@`example.org Phase 3 Study of MK-3475 vs. Chemotherapy: KEYNOTE-061 at 10:30 @ 5 mg.",
 ];
 // Values that open a list item stay text: no nested list, rule or code block (0938).
@@ -56,7 +57,8 @@ fn check() -> Check {
                 *body = json!(format!(
                     concat!(
                         "<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>33123537</PMID>",
-                        "<Article><ArticleTitle>{source}</ArticleTitle><Abstract>",
+                        "<Article><Journal><Title>Cancer &amp; chemotherapy</Title></Journal>",
+                        "<ArticleTitle>{source}</ArticleTitle><Abstract>",
                         "<AbstractText>{source}</AbstractText></Abstract>",
                         "<AuthorList>{authors}</AuthorList></Article>",
                         "</MedlineCitation></PubmedArticle></PubmedArticleSet>"
@@ -87,16 +89,22 @@ fn check() -> Check {
     args.extend(["--format".into(), "md".into()]);
     let output = env.command(env!("CARGO_BIN_EXE_biomcp"), &args).output()?;
     let text = String::from_utf8(output.stdout)?;
-    if !output.status.success()
-        || LITERAL.iter().any(|part| !text.contains(part))
-        || LIST_MARKDOWN.iter().any(|item| !text.contains(item))
-        || text.contains("&#46;")
-        || text.contains("&#58;")
-        || text.contains("&#64;")
-        || text.contains("\n# Heading")
-        || !text.contains("```sh\nbiomcp ")
+    if !output.status.success() {
+        return Err(format!("Markdown reply failed: {text}").into());
+    }
+    if let Some(part) = LITERAL
+        .iter()
+        .chain(LIST_MARKDOWN)
+        .chain(&["```sh\nbiomcp "])
+        .find(|part| !text.contains(*part))
     {
-        return Err(format!("Markdown source text is not literal and plain: {text}").into());
+        return Err(format!("Markdown lacks {part:?}").into());
+    }
+    if let Some(part) = ["&#", "&amp;", "&lt;", "&gt;", "\n# Heading"]
+        .iter()
+        .find(|part| text.contains(*part))
+    {
+        return Err(format!("Markdown holds {part:?}").into());
     }
     rendered(&text)?;
     fetched(&env, &replay)
@@ -148,7 +156,7 @@ fn rendered(text: &str) -> Check {
     .into_iter()
     .find(|form| html.contains(form));
     if let Some(form) = live {
-        return Err(format!("GFM rendered source text as live {form}: {html}").into());
+        return Err(format!("GFM rendered source text as live {form}").into());
     }
     for plain in [
         "https://example.org",
@@ -165,7 +173,7 @@ fn rendered(text: &str) -> Check {
         "<li>---</li>",
     ] {
         if !html.contains(plain) {
-            return Err(format!("GFM output lacks {plain}: {html}").into());
+            return Err(format!("GFM output lacks {plain}").into());
         }
     }
     Ok(())

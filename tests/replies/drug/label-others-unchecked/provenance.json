@@ -1,0 +1,107 @@
+{
+ "projection": "openFDA label name pages keep only effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage of each label; every other reply, meta and request identity are the original live reply's. sha256 is of the original body as canonical JSON.",
+ "retrieved": "2026-12-22",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "drugsfda/3811679ea3632ca0c5cbf9178483ec6a1df65f0618d1c3caf9644f77e4266712.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA018830%22&limit=1",
+   "sha256": "33b5264d92583fa5df7f9146383591a0ab8ee6aaed55b6d943ff7744c8ddaed5",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/507998b3d8d2ad43141a5b65230310d590a0b7aa235164821a08b5ced999f28b.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA075442%22%20OR%20%22ANDA075882%22%20OR%20%22ANDA076278%22%20OR%20%22ANDA079164%22%20OR%20%22ANDA202821%22%20OR%20%22ANDA210683%22%20OR%20%22ANDA215599%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "drugsfda/a4abbb91beded6d5cf943c27288fb71f02741cc8aca476329aadcb6c9c7f6a40.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name%3A%22Tambocor%22%20OR%20products.active_ingredients.name%3A%22Tambocor%22&limit=50",
+   "sha256": "c85509560b3c15be3557923fb26e6abb423f155146e770c22aaefbf60a531048",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/165d6ed0263fcfe2a8986a9e5b360e5d6ae4919c93df1144b1217597ff09aff1.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22flecainide%22%20OR%20openfda.generic_name%3A%22flecainide%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "7c562a86b9966aec3b0d793cf7f29aa853b2b7d64162569e51e6949e7dc1a14a",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/3afa8adc31ed02ce25cdc772bb124b1bfbf2d14003050a0d440e737db971e13c.json",
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22FLECAINIDE%20ACETATE%22%20OR%20openfda.generic_name%3A%22FLECAINIDE%20ACETATE%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+   "sha256": "6f69580c1d3b8ecedb6b9a57e4684d37c9c5bc89a99d9d7237e584b6478ef86c",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/4e1766b545a0fb9ebbb5508899919e4276d746068250e0738265f29d99de8297.json",
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22flecainide%22%20OR%20openfda.generic_name%3A%22flecainide%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+   "sha256": "6f69580c1d3b8ecedb6b9a57e4684d37c9c5bc89a99d9d7237e584b6478ef86c",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/6fe8317860b5089b069c7ba015d801878ea705aa54f9a68ad9b1768ff10a0869.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22flecainide%20acetate%22%20OR%20openfda.generic_name%3A%22flecainide%20acetate%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "7c562a86b9966aec3b0d793cf7f29aa853b2b7d64162569e51e6949e7dc1a14a",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/88e912db5ad4f0e0650ce36a256b743dab75d87c5625e8e00609155e66186480.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22ee9595d5-08a1-4529-9215-ddc3c7f929c4%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "0067ab81d29f1d41c0d11d180d7c51a18e5598f8b0da7ea63bf823f79ee084ed",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/9923a8d75ebb0d836600da80a3b074371ed5c36741bd7ddc84de2a99c2a111f6.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tambocor",
+   "sha256": "e37b47e2cab0b1cd49ac12b5ec2549e7bda233337b5629c57510b1d20805c6c3",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/9ca8eb81a896c20b7a3ce87f208412f11b31b814e7721214c0bc6ee7d9772a7a.json",
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22flecainide%20acetate%22%20OR%20openfda.generic_name%3A%22flecainide%20acetate%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+   "sha256": "6f69580c1d3b8ecedb6b9a57e4684d37c9c5bc89a99d9d7237e584b6478ef86c",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/b89040954180fef2d30c66a37adf4ffd291dcca3fea30dcbd361d9792eafc277.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?application_number=NDA018830",
+   "sha256": "0200a1b86a0f61b78aa4ec2886f6512e896f298dbb7a6b8b7e6e11b150fd237f",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/c735170b1462ef908fa0771f36ff1d5118d2ef98e51019efd30058d8580d195e.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Tambocor%22%20OR%20openfda.generic_name%3A%22Tambocor%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  },
+  {
+   "file": "openfda-label/e88c188207ef4c97bfd33890d0b6af952d9044f5806c89d067b18636a07973e3.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=ee9595d5-08a1-4529-9215-ddc3c7f929c4",
+   "sha256": "7fa00fff5065a12343bdd5e55ecca3cde6ebb45f099311305e344719c4b83496",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/fa4f575fb23c43f5b342a4bdaea9f00edd88eda49ca32a022bafcda8bdc9592d.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22FLECAINIDE%20ACETATE%22%20OR%20openfda.generic_name%3A%22FLECAINIDE%20ACETATE%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "7c562a86b9966aec3b0d793cf7f29aa853b2b7d64162569e51e6949e7dc1a14a",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/feb847f03fa11cee36dbee3b195022d4713c5fbb54f8f124349aad0b5612c615.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.application_number.exact%3A%22NDA018830%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d",
+   "status": 404
+  }
+ ],
+ "synthetic": [
+  {
+   "file": "openfda-label/3197270800029e454f08e408bbe196a23a9108b2e399a36d64d5e8800a89518e.json",
+   "why": "Two invented labels under one invented name."
+  },
+  {
+   "file": "openfda-label/6dbbef03ec85b5592c6d897662de5b43f2f496271390c1726bfaaa2e09526d46.json",
+   "why": "Invented label whose only text has no named section, so BioMCP can't tell whether it has a boxed warning."
+  }
+ ]
+}

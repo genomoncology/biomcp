@@ -1,0 +1,67 @@
+/* purple: pale lavender by day, a dark lab by night. src/lib/theme.mjs says what each token paints. */
+
+@font-face { font-family: 'BMCP Outfit'; src: url('/fonts/Outfit-Bold.48f16f639d.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'BMCP Outfit'; src: url('/fonts/Outfit-Regular.088d9222e0.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'BMCP Noto'; src: url('/fonts/NotoSans-Regular.c1bbac2425.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'BMCP Noto'; src: url('/fonts/NotoSans-Bold.cf0cc34d57.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'BMCP Mono'; src: url('/fonts/IoskeleyMono-Regular.da1434c8a1.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'BMCP Mono'; src: url('/fonts/IoskeleyMono-SemiBold.10716d3b5e.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'BMCP Fraunces'; src: url('/fonts/Fraunces-Bold.75d89f1fb3.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+/* A font the reader already has stands in while a site font downloads. Its letters are scaled to the
+   site font's width, measured over the text of every page, and its line height is matched, so the
+   text barely moves when the font arrives. Other characters keep their usual fallback. */
+@font-face { font-family: 'BMCP Noto as Arial'; src: local('Arial'), local('Liberation Sans'); font-weight: 400; size-adjust: 105.24%; ascent-override: 101.58%; descent-override: 27.84%; line-gap-override: 0%; unicode-range: U+20-FF; }
+@font-face { font-family: 'BMCP Noto as Arial'; src: local('Arial Bold'), local('Liberation Sans Bold'); font-weight: 700; size-adjust: 104.49%; ascent-override: 102.31%; descent-override: 28.04%; line-gap-override: 0%; unicode-range: U+20-FF; }
+@font-face { font-family: 'BMCP Noto as Roboto'; src: local('Roboto'), local('Roboto Regular'); font-weight: 400; size-adjust: 105.93%; ascent-override: 100.91%; descent-override: 27.66%; line-gap-override: 0%; unicode-range: U+20-FF; }
+@font-face { font-family: 'BMCP Noto as Roboto'; src: local('Roboto Bold'); font-weight: 700; size-adjust: 110.91%; ascent-override: 96.38%; descent-override: 26.42%; line-gap-override: 0%; unicode-range: U+20-FF; }
+@font-face { font-family: 'BMCP Outfit as Arial'; src: local('Arial Bold'), local('Liberation Sans Bold'); font-weight: 700; size-adjust: 95.98%; ascent-override: 104.18%; descent-override: 27.09%; line-gap-override: 0%; unicode-range: U+20-FF; }
+@font-face { font-family: 'BMCP Outfit as Roboto'; src: local('Roboto Bold'); font-weight: 700; size-adjust: 102.44%; ascent-override: 97.62%; descent-override: 25.38%; line-gap-override: 0%; unicode-range: U+20-FF; }
+@font-face { font-family: 'BMCP Mono as Menlo'; src: local('Menlo'), local('Menlo-Regular'), local('DejaVu Sans Mono'); font-weight: 400; size-adjust: 99.66%; ascent-override: 96.83%; descent-override: 28.6%; line-gap-override: 0%; unicode-range: U+20-7E; }
+@font-face { font-family: 'BMCP Mono as Consolas'; src: local('Consolas'); font-weight: 400; size-adjust: 109.13%; ascent-override: 88.43%; descent-override: 26.12%; line-gap-override: 0%; unicode-range: U+20-7E; }
+
+:root {
+  --font: 'BMCP Noto', 'BMCP Noto as Arial', 'BMCP Noto as Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-head: 'BMCP Outfit', 'BMCP Outfit as Arial', 'BMCP Outfit as Roboto', 'BMCP Noto', sans-serif;
+  --font-brand: 'BMCP Fraunces', Georgia, serif;
+  --mono: 'BMCP Mono', 'BMCP Mono as Menlo', 'BMCP Mono as Consolas', ui-monospace, monospace;
+
+  --radius: 0.25rem;
+  --radius-l: 0.5rem;
+  --radius-button: 2rem;
+  --radius-code: 0px;
+  --shadow:
+    0 8px 4px light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.08)), 0 5px 2px light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.08)),
+    0 3px 2px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.12)), 0 1px 1px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.15));
+  --shadow-pop:
+    0 25px 7px light-dark(rgb(0 0 0 / 0.01), rgb(0 0 0 / 0.03)), 0 16px 6px light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.1)),
+    0 9px 5px light-dark(rgb(22 24 29 / 0.08), rgb(22 24 29 / 0.33)), 0 4px 4px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.75)),
+    0 4px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.25));
+
+  --scrim:       light-dark(#545864A8, #16181DA8);
+
+  --bg:          light-dark(#FCFAFF, #110A1D);
+  --card:        light-dark(#F8F5FC, #1B1230);
+  --surface:     light-dark(#F1ECF8, #1B1230);
+  --line:        light-dark(#DDD3EC, #3B2D57);
+  --line-strong: light-dark(#8E80A6, #6E6188);
+
+  --ink:         light-dark(#3B2D57, #CFC6DD);
+  --ink-strong:  light-dark(#110A1D, #F5F1FA);
+  --muted:       light-dark(#5A4A75, #A89BBE);
+
+  --accent:      light-dark(#5B21B6, #CDB4FF);
+  --accent-ink:  light-dark(#FCFAFF, #110A1D);
+  --accent-soft: light-dark(#EADFFF, #3A006A);
+  --link:        light-dark(#5B21B6, #EADFFF);
+
+  --ok-ink:      light-dark(#067A59, #5FD6A8);
+  --bad-ink:     light-dark(#A1201A, #FFB4AB);
+
+  --code-ink:    light-dark(#403F53, #D6DEEB);
+  --code-string: light-dark(#984E4D, #ECC48D);
+  --code-word:   light-dark(#3B61B0, #ECC48D);
+  --code-name:   light-dark(#3B61B0, #82AAFF);
+  --code-number: light-dark(#AA0982, #F78C6C);
+  --code-key:    light-dark(#096E72, #7FDBCA);
+}

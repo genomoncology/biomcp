@@ -1,7 +1,11 @@
 ---
 title: Is there an MCP server for openFDA and FAERS?
-description: Connect BioMCP to an MCP client and search openFDA drug labels,
-  approvals and FAERS adverse event reports from that client.
+head:
+  - tag: title
+    content: openFDA and FAERS MCP server for drug safety | BioMCP
+description: Yes. BioMCP is a free MCP server for FDA drug labels, approvals,
+  recalls and FAERS adverse event reports. See a real query and what it can't
+  show.
 goal: "Answer: Is there an MCP server for openFDA and FAERS?"
 reader: Someone who searched for this question
 kind: answer
@@ -14,7 +18,11 @@ pagefind: true
 import Example from '../../../components/Example.astro';
 import ExampleFile from '../../../components/ExampleFile.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Yes, BioMCP 1.0 serves openFDA data over MCP: `adverse_event` searches FAERS drug safety reports by default, and `drug` reads FDA labels, Drugs@FDA approvals and recalls. Add the configuration from `biomcp mcp-config` to your MCP client so it can run those tools via `call_tool`. This stdio exchange asks openFDA FAERS for the total report count and two recent report headers for vemurafenib.
+Yes. BioMCP is a free MCP server for openFDA data: its `adverse_event` tool searches FAERS drug safety reports, and its `drug` tool reads FDA labels, Drugs@FDA approvals and recalls.
+
+In Claude, ChatGPT or another AI app, add `https://biomcp.org/mcp` as a custom connector and sign in with Google. [Connect your AI app](/getting-started/use-the-mcp/) has the steps.
+
+To run BioMCP on your own computer instead, give your client the entry that `biomcp mcp-config` prints. The example below starts a local server and asks FAERS, as a client would, for the number of vemurafenib reports and two recent ones.
 
 ## Command
 
@@ -45,10 +53,10 @@ FAERS counts are voluntary, unverified reports, not incidence rates, patient cou
 
 - [Find FDA adverse event reports for a drug](/how-to/faers-reports/)
 - [MCP server tools](/reference/mcp-server/)
-- [How to use the MCP](/getting-started/use-the-mcp/)
+- [Connect your AI app](/getting-started/use-the-mcp/)
 - [Connect an agent](/getting-started/mcp-clients/)
 - [Look up drugs, labels, safety reports and pharmacogenomics](/drugs-and-safety/)
 - [FDA Adverse Event Reporting System (faers)](/sources/faers/)
 - [openFDA drug labels (openfda-label)](/sources/openfda/)
 
-Verified on 2026-12-18 with BioMCP 1.0.0.
+Verified on 2026-12-18.

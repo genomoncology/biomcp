@@ -1,13 +1,16 @@
 ---
 title: biomcp mcp-config
-description: "The BioMCP 1.0.0 command biomcp mcp-config: Prints the
-  configuration an MCP client needs to start BioMCP."
+head:
+  - tag: title
+    content: biomcp mcp-config command reference
+description: "biomcp mcp-config: Prints the configuration an MCP client needs to
+  start BioMCP. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp mcp-config.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: mcp-config
 kind: reference
-verified: 2026-12-03
+verified: 2026-12-21
 ---
 
 Print MCP configuration with this executable’s absolute path. JSON formats name their top-level object and retain released client aliases. The codex client prints its shell registration command. No source requests or key reads.

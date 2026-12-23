@@ -1,9 +1,10 @@
 ---
 title: How do I get the keywords and MeSH terms of an article?
-description: "Request the `indexing` section: `biomcp get article PMID
-  indexing`. It returns PubMed's MeSH headings, the author keywords and the
-  author affiliations. This BioMCP 1.0 run shows the keywords of PMID 33123537;
-  its MeSH list is empty in PubMed."
+head:
+  - tag: title
+    content: Get MeSH terms and keywords for a PMID | BioMCP
+description: Read the MeSH headings, author keywords and affiliations PubMed
+  holds for an article, and learn why a new paper may have no MeSH terms yet.
 goal: "Answer: How do I get the keywords and MeSH terms of an article?"
 reader: Someone who searched for this question
 kind: answer
@@ -15,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Request the `indexing` section: `biomcp get article PMID indexing`. It returns PubMed's MeSH headings, the author keywords and the author affiliations. This BioMCP 1.0 run shows the keywords of PMID 33123537; its MeSH list is empty in PubMed.
+Run `biomcp get article PMID indexing`. BioMCP returns the MeSH headings, author keywords and author affiliations that PubMed holds for the article. The example shows the keywords of PMID 33123537, whose MeSH list is empty in PubMed.
 
 ## Command
 
@@ -42,4 +43,4 @@ New articles often have no MeSH headings yet, and some have no author keywords. 
 - [Search and read biomedical literature](/how-to/find-articles/)
 - [biomcp get article](/reference/commands/get-article/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

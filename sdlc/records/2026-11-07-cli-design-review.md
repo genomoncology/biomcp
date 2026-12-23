@@ -37,4 +37,4 @@ Recommendation: B for 1.0, then make entity-first the documented form together w
 Status: accepted. Checked against origin/main 1fea41534. Ian chose option B (0761).
 
 - Inconsistency 1, word order: fixed. 0761 (CLI accepts entity-first order) is COMPLETE; both orders run the same command.
-- Inconsistencies 2 to 5 (section names shared with facets, one spelling for two requests, the bare word's meaning, uneven short flags): still as described, and deferred past 1.0 by decision. 0761's Defers and `decisions/2026-11-07-entity-tools-in-1-0.md` keep today's verb-first order as the documented CLI form and leave section and facet names to the 1.1 design. They do not block 1.0, so no ticket was filed.
+- Inconsistencies 2 to 5 (section names shared with facets, one spelling for two requests, the bare word's meaning, uneven short flags): still as described, and deferred past 1.0 by decision. 0761's Defers and `decisions/which-mcp-tools-does-biomcp-offer.md` keep today's verb-first order as the documented CLI form and leave section and facet names to the 1.1 design. They do not block 1.0, so no ticket was filed.

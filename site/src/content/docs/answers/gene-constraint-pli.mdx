@@ -1,9 +1,10 @@
 ---
 title: How do I get the pLI and LOEUF constraint scores for a gene?
-description: "Request the gene's `constraint` section: `biomcp get gene SYMBOL
-  constraint`. It returns gnomAD's loss-of-function constraint for the gene's
-  canonical transcript. For TP53 this run returns gnomAD v4 values for
-  transcript ENST00000269305, with pLI near 1 and LOEUF about 0.42."
+head:
+  - tag: title
+    content: pLI and LOEUF score lookup for a gene | BioMCP
+description: Get a gene's gnomAD pLI and LOEUF scores with one command, see TP53
+  as a worked example, and learn what each constraint score means.
 goal: "Answer: How do I get the pLI and LOEUF constraint scores for a gene?"
 reader: Someone who searched for this question
 kind: answer
@@ -15,7 +16,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Request the gene's `constraint` section: `biomcp get gene SYMBOL constraint`. It returns gnomAD's loss-of-function constraint for the gene's canonical transcript. For TP53 this run returns gnomAD v4 values for transcript ENST00000269305, with pLI near 1 and LOEUF about 0.42.
+Run `biomcp get gene SYMBOL constraint`. BioMCP returns gnomAD's pLI and LOEUF scores for the gene's canonical transcript. For TP53, gnomAD v4 gives a pLI near 1 and a LOEUF of about 0.42 for transcript ENST00000269305.
 
 ## Command
 
@@ -44,4 +45,4 @@ The scores describe variation in the people gnomAD sequenced, for one transcript
 - [Quickstart](/getting-started/first-query/)
 - [biomcp get gene](/reference/commands/get-gene/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

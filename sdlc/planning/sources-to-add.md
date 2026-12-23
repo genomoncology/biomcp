@@ -2,7 +2,7 @@
 
 Ian, 2026-11-05: "I definitely want to keep a running list of sources to continue to add to BioMCP. These might be too technical, but potentially add them in."
 
-This is a running list, not a plan. Nothing here starts before 1.0 or before Ian's evaluation of what BioMCP agent testing finds (`decisions/2026-11-05-hosting-validates-before-1-0.md`). Each source needs a licence check before hosted use, and a source we hold no licence for needs Ian's approval before anyone fetches it. Add to the list freely and record who asked and why.
+This is a running list, not a plan. Nothing here starts before 1.0 or before Ian's evaluation of what BioMCP agent testing finds (`decisions/what-comes-in-1-1.md`). Each source needs a licence check before hosted use, and a source we hold no licence for needs Ian's approval before anyone fetches it. Add to the list freely and record who asked and why.
 
 ## From the hosted evaluation of 2026-11-05
 

@@ -1,14 +1,17 @@
 ---
 title: biomcp get pgx
-description: "The BioMCP 1.0.0 command biomcp get pgx: Reads pharmacogenomic
-  records from CPIC or ClinPGx, such as guidelines, recommendations or
-  annotations."
+head:
+  - tag: title
+    content: biomcp get pgx command reference
+description: "biomcp get pgx: Reads pharmacogenomic records from CPIC or
+  ClinPGx, such as guidelines, recommendations or annotations. See its options,
+  limits and reply."
 goal: Look up the arguments, sections and examples of biomcp get pgx.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: get pgx
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get pharmacogenomic evidence and source sections. Sources: clinpgx, cpic.
@@ -67,8 +70,8 @@ biomcp get pgx --gene DPYD --source cpic diplotype \
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.pgx-annotation/7`](/reference/schemas/biomcp-pgx-annotation-7/), [`biomcp.pgx-annotations/7`](/reference/schemas/biomcp-pgx-annotations-7/), [`biomcp.pgx-card/6`](/reference/schemas/biomcp-pgx-card-6/), [`biomcp.pgx-diplotype/5`](/reference/schemas/biomcp-pgx-diplotype-5/), [`biomcp.pgx-guidelines/5`](/reference/schemas/biomcp-pgx-guidelines-5/), [`biomcp.pgx-recommendations/7`](/reference/schemas/biomcp-pgx-recommendations-7/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.pgx-annotation/7`](/schemas/pgx-annotation.json), [`biomcp.pgx-annotations/7`](/schemas/pgx-annotations.json), [`biomcp.pgx-card/6`](/schemas/pgx-card.json), [`biomcp.pgx-diplotype/5`](/schemas/pgx-diplotype.json), [`biomcp.pgx-guidelines/5`](/schemas/pgx-guidelines.json), [`biomcp.pgx-recommendations/7`](/schemas/pgx-recommendations.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [pgx guide](/user-guide/pgx/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[CPIC guidelines and gene-drug pairs](/how-to/pgx-guidelines/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

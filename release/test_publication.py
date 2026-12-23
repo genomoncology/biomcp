@@ -49,6 +49,20 @@ class Publication(unittest.TestCase):
         for channel in ['pypi', 'ghcr', 'homebrew', 'registry']:
             self.assertIn('publish-' + channel, post)
 
+    def test_published_registry_record_names_the_package_and_the_hosted_service(self):
+        from release.published import registry
+        record = json.loads(Path('server.json').read_text())
+        record['version'] = record['packages'][0]['version'] = '1.0.1'
+        without_remote = {key: value for key, value in record.items() if key != 'remotes'}
+        with patch('release.published.pypi', return_value=['biomcp']) as install, \
+                patch('release.published.fetch') as fetched:
+            fetched.return_value = json.dumps({'server': without_remote})
+            with self.assertRaisesRegex(ValueError, 'hosted service differs'):
+                registry(Path('.'), '1.0.1')
+            install.assert_not_called()
+            fetched.return_value = json.dumps({'server': record})
+            self.assertEqual(registry(Path('.'), '1.0.1'), ['biomcp'])
+
     def test_pypi_selection_requires_both_versions_and_separates_uploads(self):
         from contextlib import chdir
         from release.publication import wheels

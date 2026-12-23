@@ -68,7 +68,7 @@ Against e196c73fe, text conflicts are now: 0710 in `crates/biomcp-fetch/src/lib.
 
 **Hidden break.** 0718 adds a field to `SourceNotice::RequestGuidance`. The merge is clean, then the build fails at new constructions in 0689 (2), 0710 (1) and 0719 (1).
 
-**Release tooling and the rule on real hosts.** `decisions/2026-11-05-release-finds-no-bugs.md` says a ticket that changes a release section is complete only when that section passed on its real host. For 0696, 0697, 0712, 0713, 0714 and 0716, the Windows and Intel hosts exist only in the preflight, which waits for Ian, and 0640 needs those tickets landed first. See the decision in the plan.
+**Release tooling and the rule on real hosts.** `decisions/what-does-the-release-run-check.md` says a ticket that changes a release section is complete only when that section passed on its real host. For 0696, 0697, 0712, 0713, 0714 and 0716, the Windows and Intel hosts exist only in the preflight, which waits for Ian, and 0640 needs those tickets landed first. See the decision in the plan.
 
 **Proofs that cannot fail or cannot run.**
 
@@ -270,7 +270,7 @@ Why `AMG 510` misses: the spaced form exists only inside one pipe-joined MyChem 
 
 **Smaller points (read).** NCI trial search returns before expansion (`trial.rs:17`), so `--source nci` stays exact with no note. Trial page 2 reruns the lookups, because `next` carries the typed query; if the lookup fails on page 2, the page token is used with a different query. Multi-word text such as `sotorasib lung` never expands and the reply does not say so. `article/drug_names.rs::reuse` reruns the lookups each time a stored pool without a drug notice is reused, so a repeat non-drug search that was free now costs the three lookups (reply-cached where the cache holds). The pool key is safe: `exact_term` serializes only when true, so old keys are unchanged and exact and expanded searches stay separate. No store or namespace change. The new `SourceNotice::DrugNameSearch` variant regenerates every schema (190 files), which collides with 0718 and 0720 in generated files only.
 
-**Rule check.** `decisions/2026-10-24-no-text-heuristics.md` says "no query rewriting or retries with altered queries" and also "the drug sources for drug names". 0717 is a source-driven rewrite, echoed in the reply. Stance 8 of the review stances says the PM marks the older text.
+**Rule check.** `decisions/does-biomcp-guess-meaning-from-text.md` says "no query rewriting or retries with altered queries" and also "the drug sources for drug names". 0717 is a source-driven rewrite, echoed in the reply. Stance 8 of the review stances says the PM marks the older text.
 
 **Risks and smallest derisks.**
 1. Passes its gate, fails the outcome, and the bench scores exactly this. Derisk: the amendment below, with real-shaped fixtures in the lane and one live name check on the bench binary.
@@ -405,7 +405,7 @@ Open Targets publishes its data version (`meta.dataVersion`, year and month), an
 
 **Hosting.** Recurrence calls the live cBioPortal API (`cohort`, `mutations`), not the store, so it does not depend on hosting's snapshot (read). 0710's study flags still apply, and 0710 is where that lives.
 
-**Decision needed.** "Frequency": `decisions/2026-10-24-variant-slice-rulings.md` rule 5 says the command "shows the denominator", while the option help says the selected size "is never an allele denominator". Recommendation: report the observed sample count and the selected sample count after reading all pages, and compute no percentage.
+**Decision needed.** "Frequency": `decisions/how-does-biomcp-read-variants.md` rule 5 says the command "shows the denominator", while the option help says the selected size "is never an allele denominator". Recommendation: report the observed sample count and the selected sample count after reading all pages, and compute no percentage.
 
 **Size.** M, done for forms. The gap is S.
 
@@ -588,7 +588,7 @@ The Proof's cases run per mechanism, not per family: a source token, a known-tot
 | Risk | Smallest derisk |
 |---|---|
 | Ranking inside a window cannot work: the slice records `NB4` with derived lines filling the first window. | Source-side filter, now confirmed live. No local pool. |
-| Default ranking conflicts with `decisions/2026-10-24-no-text-heuristics.md`, which rules out rerankers and allows "a sort the agent asks for". 0617 says free text alone stays byte-identical. | Decision below. |
+| Default ranking conflicts with `decisions/does-biomcp-guess-meaning-from-text.md`, which rules out rerankers and allows "a sort the agent asks for". 0617 says free text alone stays byte-identical. | Decision below. |
 | Silent incompleteness, the harm the report is about. Mutation text varies, `G12D` is stored as `p.Gly12Asp`, and the query does not tie gene and mutation to one variation. The 163-row sample had no false matches, but one sample does not show there are none. | The reply states the match is on source text. Conversion from `G12D` is allowed only as a typed parse of a marked option. |
 | A gene filter alone returns lines without the mutation, pushing callers to one card call per row. | Add the variation field to filtered searches only, and check `tests/cell-line-command-budgets.yaml`. |
 | Adding to `SEARCH_FIELDS` changes the request, so all 5 recorded search replies stop matching. | Request new fields only when a new filter is used. Unfiltered replies stay byte-identical. |
@@ -618,7 +618,7 @@ Request the new fields only when a new filter is used, so an unfiltered search s
 
 Changes also covers generated help, `docs/reference/commands.md`, `tests/replies/cell-line/` and `tests/cell-line-command-budgets.yaml`.
 
-The default order stays the source's, and callers choose the derived filter, because `decisions/2026-10-24-no-text-heuristics.md` rules out rerankers and allows a sort the caller asks for. (Ruled; see `planning/build-plan.md`.)
+The default order stays the source's, and callers choose the derived filter, because `decisions/does-biomcp-guess-meaning-from-text.md` rules out rerankers and allows a sort the caller asks for. (Ruled; see `planning/build-plan.md`.)
 ```
 
 ## 0723 — Schemas state each filter truthfully
@@ -711,9 +711,9 @@ Land after the bench scored build, because this ticket shares files with 0693, 0
 | **"One shared text cleaner" read as one cleaner for all sources.** Put in `NativeText`, it would reach 51 adapter files. Backslashes are markup only in ClinicalTrials.gov, and entities only where a source double-encodes. XML sources are already decoded by their parser, so decoding again could change meaning. | One shared module with two named functions, called only for EMA text and ClinicalTrials.gov text. Never in `NativeText`. |
 | **Trial results skip the mapping step.** They are the exact fields the report named, and they deserialize straight into public types (`TrialPostedOutcome`, `TrialEvent`; 57 `Box<str>` fields in `trial_results.rs`) with no adapter map. A cleaner on `problems.field` never reaches them. | Name this in the ticket. Clean them in `ctgov/detail/results.rs` before they become public values, not in `biomcp-types`. |
 | **The Markdown view adds its own escapes, on purpose.** `view/escape.rs` (0348) escapes `\`, `*`, `[`, `]`, `#` and more, and writes `<` as `&lt;`. After the fix, raw Markdown still shows `\[CR\]` and `&lt;`. A reviewer could read that as a failed fix, and removing it would undo a security control. | The Proof checks JSON for clean text. Markdown keeps 0348's escapes. Stated in the amendment. |
-| The Outcome says damaged characters are "repaired at their source or marked". The `?` cannot be spotted without guessing from text, which `decisions/2026-10-24-no-text-heuristics.md` forbids. | Leave the value. Say so in the ticket, and add one line to `docs/cautions.md`. |
+| The Outcome says damaged characters are "repaired at their source or marked". The `?` cannot be spotted without guessing from text, which `decisions/does-biomcp-guess-meaning-from-text.md` forbids. | Leave the value. Say so in the ticket, and add one line to `docs/cautions.md`. |
 | Asking the source for a different markup format might avoid unescaping, but it changes every recorded ClinicalTrials.gov request. I did not check whether it would work. | Unescape in the adapter instead. |
-| "FAERS codes" is open-ended. The route code list alone is long. Hand-made lists are forbidden, but a source's own lists are allowed. | Decision below. Copy labels from openFDA's published field reference, which `decisions/2026-10-29-source-number-units.md` already cites. |
+| "FAERS codes" is open-ended. The route code list alone is long. Hand-made lists are forbidden, but a source's own lists are allowed. | Decision below. Copy labels from openFDA's published field reference, which `decisions/how-does-biomcp-treat-a-value-it-does-not-know.md` already cites. |
 | GWAS: blindly dropping `p_value` loses a real value. | Omit it only when it is zero and `exact_p_value` is present. A synthetic reply is needed, because I found no fixture for this. |
 | 0718 is editing `ema/raw.rs`, `faers/counts.rs` and `ctgov/search_query.rs`, and it budgets EMA replies. | Start after 0718 lands. |
 

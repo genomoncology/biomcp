@@ -1,0 +1,21 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { wholeWordsInHtml } from '../lib/whole-words.mjs';
+const html = wholeWordsInHtml(await Astro.slots.render('default'));
+---
+<Default><Fragment set:html={html} /></Default>
+
+<script>
+  // A table wider than the page scrolls sideways by itself. Let the keyboard reach it only then.
+  const resized = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const table = target.closest('table')!;
+      if (table.scrollWidth > table.clientWidth + 1) table.tabIndex = 0;
+      else table.removeAttribute('tabindex');
+    }
+  });
+  for (const table of document.querySelectorAll<HTMLTableElement>('.sl-markdown-content table')) {
+    resized.observe(table);
+    if (table.rows[0]) resized.observe(table.rows[0]);
+  }
+</script>

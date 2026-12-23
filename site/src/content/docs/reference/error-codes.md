@@ -1,11 +1,13 @@
 ---
 title: Error and exit codes
-description: What each BioMCP 1.0.0 process exit code means, from 0 for a result
-  to 5 for a local failure.
+head:
+  - tag: title
+    content: BioMCP exit codes and error codes
+description: What each BioMCP exit code means and what a script or agent should do next.
 goal: Find what a BioMCP exit code means and what to do next.
 reader: A developer or agent scripting BioMCP
 kind: reference
-verified: 2026-12-08
+verified: 2026-12-21
 ---
 
 BioMCP sets each command's exit code from the reply's `status`. A script can branch on the exit code without reading the output.

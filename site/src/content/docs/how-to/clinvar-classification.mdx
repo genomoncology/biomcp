@@ -1,6 +1,9 @@
 ---
 title: Get the ClinVar classification of a variant
-description: Read ClinVar's germline, somatic and oncogenicity classifications for a variant with BioMCP 1.0, starting from an rsID, then page the submitted records behind them.
+head:
+  - tag: title
+    content: "Get a variant's ClinVar classification | BioMCP"
+description: "Start from an rsID and read the germline, somatic and oncogenicity classifications in ClinVar, then open the submissions behind them."
 goal: The reader picks the exact allele behind an rsID, reads ClinVar's variation-level classification in each domain with its review status and date, and pages the submitted records behind it.
 reader: A researcher, curator or agent builder who needs ClinVar's statement about one variant
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-10-27
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> reads ClinVar's classification of a variant in three steps: choose the allele, read the variation-level rows, then page the submitted records. Use this page when you have an rsID, an HGVS description or a ClinVar Variation ID and need what ClinVar says, with its review status and date. The example is BRAF V600E.
+Use this page when you have an rsID, an HGVS description or a ClinVar Variation ID and need what ClinVar says, with its review status and date. With BioMCP you do it in three steps: choose the allele, read the variation-level rows, then page the submitted records. The example is BRAF V600E.
 
 ## Requirements
 

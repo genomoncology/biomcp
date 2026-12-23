@@ -47,7 +47,7 @@ BioMCP is a read-only lookup server, and the agent is better placed than the ser
 
 ## Order
 
-1. [MCP serves the research skill](../tickets/1199-mcp-serves-research-skill.md): the core server and its cases.
-2. [Skill interop check in the landing gate](../tickets/1200-mcp-skill-interop-verify.md), after the interop stage's pinned Node.
+1. MCP serves the research skill (ticket 1199): the core server and its cases.
+2. Skill interop check in the landing gate (ticket 1200), after the interop stage's pinned Node.
 3. Hosting repin and a deployed skills check, in the hosting repo.
-4. [Saved delete-all asks to confirm](../tickets/1201-saved-delete-all-asks-to-confirm.md), independent of the others.
+4. Saved delete-all asks to confirm (ticket 1201), independent of the others.

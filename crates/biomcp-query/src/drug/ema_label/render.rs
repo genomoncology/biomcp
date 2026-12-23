@@ -184,6 +184,7 @@ pub(super) fn label_body(
     outline.sections = sections;
     (DrugLabel {
         identity,
+        boxed_warning_notice: None,
         hint,
         outline,
         label,

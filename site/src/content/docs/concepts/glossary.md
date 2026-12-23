@@ -1,6 +1,9 @@
 ---
 title: Glossary
-description: Definitions of BioMCP source and reply terms, including the reply statuses.
+head:
+  - tag: title
+    content: "Glossary of BioMCP and source terms"
+description: "Plain definitions of the words BioMCP uses in its replies and guides, such as source, section, bundle, partial and absent."
 goal: Look up the terms used to describe sources, records and paging.
 reader: A BioMCP reader checking terminology
 kind: reference

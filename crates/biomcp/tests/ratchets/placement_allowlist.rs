@@ -33,6 +33,10 @@ pub(super) const ALLOWED: &[(&str, &str)] = &[
         "Check idle bucket expiry after scaled refill without sleeping or exposing transport state.",
     ),
     (
+        "crates/biomcp/src/grammar/compatibility.rs",
+        "Compare this build's command reference and cache file with 1.0.0's at the private parser and path boundaries.",
+    ),
+    (
         "crates/biomcp/src/grammar/reference.rs",
         "Generate and compare documentation at the private parser boundary without adding a public command.",
     ),
@@ -55,6 +59,10 @@ pub(super) const ALLOWED: &[(&str, &str)] = &[
     (
         "crates/biomcp/src/mcp/hosted_tests.rs",
         "Count excluded-source computations per hosted help page at the private projection boundary without exporting a hook.",
+    ),
+    (
+        "crates/biomcp/src/view/tests.rs",
+        "Put one hostile text in a paragraph, a list item and a table cell at the private Markdown view, which no recorded reply does.",
     ),
     (
         "crates/biomcp-adapters/tests/deferred_keys_tests.rs",

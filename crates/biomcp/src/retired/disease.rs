@@ -54,7 +54,7 @@ pub(super) fn message(root: &clap::Command, args: &[OsString]) -> Option<ErrorMe
             return Some(found);
         }
         if flag == "--phenotype" && matches!(positional.as_slice(), ["get", "disease", ..]) {
-            return Some(ErrorMessage::DiseasePhenotypeFilter);
+            return Some(ErrorMessage::DiseasePhenotypeFilterRemoved);
         }
         phenotype |= flag == "--phenotype";
         hpo_release |= flag == "--hpo-release";
@@ -80,7 +80,7 @@ pub(super) fn message(root: &clap::Command, args: &[OsString]) -> Option<ErrorMe
         ["list", "disease", ..] => Some(ErrorMessage::DiseaseHelp),
         ["disease", "drugs", ..] => Some(ErrorMessage::DiseaseLabelSearch),
         ["search", "disease", _, ..] if phenotype && !hpo_release => {
-            Some(ErrorMessage::DiseasePhenotypeFilter)
+            Some(ErrorMessage::DiseasePhenotypeFilterRemoved)
         }
         ["search", "disease", ..] if matches!(source, Some("mondo" | "doid" | "mesh")) => {
             Some(ErrorMessage::DiseaseOntologySelector)
@@ -101,7 +101,7 @@ fn get_message(
     positional_section: Option<&str>,
 ) -> Option<ErrorMessage> {
     if section == Some("genes") && source == Some("opentargets") {
-        return Some(ErrorMessage::DiseaseOpenTargets);
+        return Some(ErrorMessage::DiseaseOpenTargetsRemoved);
     }
     if section == Some("survival") && source != Some("seer") {
         return Some(ErrorMessage::DiseaseSite);

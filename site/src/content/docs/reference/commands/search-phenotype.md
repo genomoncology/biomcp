@@ -1,13 +1,16 @@
 ---
 title: biomcp search phenotype
-description: "The BioMCP 1.0.0 command biomcp search phenotype: Searches Monarch
-  for Human Phenotype Ontology (HP) terms by text."
+head:
+  - tag: title
+    content: biomcp search phenotype command reference
+description: "biomcp search phenotype: Searches Monarch for Human Phenotype
+  Ontology (HP) terms by text. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp search phenotype.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: search phenotype
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Search human phenotypes in HPO. Sources: monarch.
@@ -45,8 +48,8 @@ biomcp search phenotype HP:0001263,HP:0001252,HP:0001250 --limit 3
 
 ## Reply
 
-The reply is one JSON object. Its schema is one of [`biomcp.phenotype-matches/2`](/reference/schemas/biomcp-phenotype-matches-2/), [`biomcp.phenotype-search/7`](/reference/schemas/biomcp-phenotype-search-7/), whose page lists its fields.
+The reply is one JSON object. Its format is one of [`biomcp.phenotype-matches/2`](/schemas/phenotype-matches.json), [`biomcp.phenotype-search/7`](/schemas/phenotype-search.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [phenotype guide](/user-guide/phenotype/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Diseases and phenotypes](/diseases-and-phenotypes/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

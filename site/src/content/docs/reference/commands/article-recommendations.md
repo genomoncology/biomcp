@@ -1,13 +1,16 @@
 ---
 title: biomcp article recommendations
-description: "The BioMCP 1.0.0 command biomcp article recommendations: Lists
-  papers that Semantic Scholar recommends from one or more seed papers."
+head:
+  - tag: title
+    content: biomcp article recommendations command reference
+description: "biomcp article recommendations: Lists papers that Semantic Scholar
+  recommends from one or more seed papers. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp article recommendations.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: article recommendations
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get related research article recommendations. Sources: semantic-scholar.
@@ -42,8 +45,8 @@ biomcp article recommendations 34096690 32955176 --negative 33433946 --limit 5
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.article-recommendations/14`](/reference/schemas/biomcp-article-recommendations-14/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.article-recommendations/14`](/schemas/article-recommendations.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [article guide](/user-guide/article/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Search and read biomedical literature](/how-to/find-articles/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

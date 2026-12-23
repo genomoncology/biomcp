@@ -1,6 +1,9 @@
 ---
 title: Changes in BioMCP 1.0
-description: What BioMCP 1.0 adds, renames and drops compared with 0.9, with links to the command map and the upgrade steps.
+head:
+  - tag: title
+    content: "BioMCP changes: added, renamed and removed"
+description: "What was added, renamed and removed in BioMCP, with links to the command map and the steps to upgrade."
 goal: The reader sees what changed in 1.0 at a glance and finds the upgrade page.
 reader: A BioMCP user or evaluator checking what a release contains
 kind: reference
@@ -10,7 +13,7 @@ sidebar:
 ---
 import Fact from '../../components/Fact.astro';
 
-This page lists the changes in BioMCP <Fact k="version" />. The steps to move a 0.9 setup are on [upgrading from 0.9](/upgrade-from-0-9/), and every 0.9 command's outcome is in the [command map](/reference/upgrade-map/).
+This page lists what BioMCP 1.0 added, renamed and removed. To move a 0.9 setup, follow [upgrading from 0.9](/upgrade-from-0-9/). To find one old command, use the [command map](/reference/upgrade-map/).
 
 ## Added
 
@@ -26,7 +29,7 @@ This page lists the changes in BioMCP <Fact k="version" />. The steps to move a 
 ## Changed
 
 - JSON is the default output. `--format md` gives Markdown.
-- The MCP server lists <Fact k="counts.mcp_tools" /> tools by default: <Fact k="mcp_tools" />. They reach <Fact k="counts.typed_mcp_tools" /> typed tools, most of them one per entity. Options list every typed tool, or the single `biomcp` tool with `search` and `fetch`; see [connect an agent](/getting-started/mcp-clients/#entity-tools).
+- The MCP server lists <Fact k="counts.mcp_tools" /> tools by default: <Fact k="mcp_tools" />. They reach <Fact k="counts.typed_mcp_tools" /> typed tools, most of them one per entity. Options list every typed tool, or the single `biomcp` tool with `search` and `fetch`; see [tool modes](/reference/mcp-server/#tool-modes).
 - `--source` is explicit and never falls back to another source.
 - `X sync` became `sync X`; `serve-http` became `serve --http ADDR --allow-host HOST`; `cache clean` became `store clean`.
 - One `config.json` holds format, disabled sources, proxy, `ca_bundle`, HTTP hosts and keys. Every source is on by default.
@@ -38,4 +41,4 @@ This page lists the changes in BioMCP <Fact k="version" />. The steps to move a 
 
 ## Next
 
-Upgrade with [upgrading from 0.9](/upgrade-from-0-9/). The 0.9 documentation is in the [BioMCP 0.9 documentation](/archive-0-9/) archive.
+Upgrade with [upgrading from 0.9](/upgrade-from-0-9/). It also says where to [find the 0.9 documentation](/upgrade-from-0-9/#find-the-09-documentation).

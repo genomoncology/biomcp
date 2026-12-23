@@ -1,7 +1,10 @@
 ---
 title: Healthcare agents need skills, not only models
-description: SkillsBench measured the largest gain from curated skills in healthcare. BioMCP 1.0 embeds one skill and worked examples; this post shows what they hold and how to install the skill.
-goal: Explain why BioMCP ships a skill, with the SkillsBench evidence, and show how to install the 1.0 skill.
+head:
+  - tag: title
+    content: "Healthcare agents need skills, not just models | BioMCP"
+description: "SkillsBench measured its largest gain from curated skills in healthcare. See what the BioMCP skill holds and how to give it to an agent."
+goal: Explain why BioMCP ships a skill, with the SkillsBench evidence, and show how to install the skill.
 reader: An agent builder or researcher deciding how to give an agent biomedical tools
 kind: blog
 verified: 2026-10-27
@@ -11,7 +14,7 @@ author: Ian Maurer
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" />, a command line tool and MCP server for biomedical data, ships an agent skill: a guide and worked examples that teach an agent its commands. This post explains why, with the SkillsBench evidence.
+An agent skill is a guide with worked examples that teaches an agent how to use a tool. BioMCP, a command line tool and MCP server for biomedical data, ships one. This post explains why, with the SkillsBench evidence.
 
 Agents reason well and handle biomedical data badly. Ask one to look up BRAF V600E across ClinVar, ClinicalTrials.gov and PubMed and it starts writing API clients: three identifier systems, three rate limits, three output formats. The context window fills with HTTP plumbing and the agent still misses sources it has never heard of.
 
@@ -29,7 +32,7 @@ All numbers are from the paper's tables. They are a rough signal about one bench
 
 ## What BioMCP's skill holds
 
-BioMCP 1.0 embeds the skill in the executable. It teaches one grammar, `search`, `get`, sections and [relation commands](/concepts/progressive-disclosure/), and it teaches the agent to read source outcomes before it trusts a result. It ships worked examples, each a command that ran against a recorded reply:
+BioMCP embeds the skill in the executable. It teaches one grammar, `search`, `get`, sections and [relation commands](/concepts/progressive-disclosure/), and it teaches the agent to read source outcomes before it trusts a result. It ships worked examples, each a command that ran against a recorded reply:
 
 <Example id="skill-list" />
 

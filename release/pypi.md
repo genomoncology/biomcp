@@ -17,4 +17,11 @@ The approved tag job publishes the five platform wheels first. Only after that s
 
 ## Review the project pages
 
-Before approving the release, Ian reviews the exact page text for [biomcp-python](biomcp-python.md) and [biomcp-cli](biomcp-cli.md). The CLI wheel also appends the MCP registry identifier. The staged check renders the descriptions from the wheels, opens their links and runs each displayed command. After publication, open [biomcp-python on PyPI](https://pypi.org/project/biomcp-python/) and [biomcp-cli on PyPI](https://pypi.org/project/biomcp-cli/). Check the version, installation instructions, code formatting and links on each page. Confirm the old name explains client migration and shows the unsupported 0.7.3 pin.
+Before approving the release, Ian reviews the exact page text for [biomcp-python](biomcp-python.md) and [biomcp-cli](biomcp-cli.md). The CLI wheel also ends with the MCP registry identifier in an HTML comment, which the page does not show. The staged check renders the descriptions from the wheels, opens their links and runs each displayed command. After publication, open [biomcp-python on PyPI](https://pypi.org/project/biomcp-python/) and [biomcp-cli on PyPI](https://pypi.org/project/biomcp-cli/). Check the version, installation instructions, code formatting and links on each page. Confirm the old name explains client migration and shows the unsupported 0.7.3 pin.
+
+## Check that the MCP registry accepts the version
+
+The [MCP registry](https://registry.modelcontextprotocol.io/) proves we own `biomcp-cli` by finding `mcp-name: io.github.genomoncology/biomcp` in PyPI's raw description. Version 1.0.1 is the first to hide that line in a comment. Until it is published, nobody has seen the registry accept it.
+
+1. Before approving the tag, run the registry's own check on the built description. In a checkout of the [registry source](https://github.com/modelcontextprotocol/registry), pass the text below the headers of the staged wheel's `METADATA` and the name `io.github.genomoncology/biomcp` to `containsMCPNameToken`, which `internal/validators/registries/pypi.go` calls. It must return true. PyPI never takes the same version twice, so a refusal after publication needs a new version number.
+2. After publication, confirm that the tag workflow's `publish-registry` job passed. Then run `python3 release/published.py registry --version "$VERSION"`, which must find the new version in the registry and install it.

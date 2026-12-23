@@ -1,6 +1,9 @@
 ---
 title: Get gnomAD allele counts for a variant
-description: Read gnomAD allele counts and allele numbers for one variant with BioMCP 1.0, from an rsID to the exact GRCh38 allele, then by ancestry group.
+head:
+  - tag: title
+    content: "Get gnomAD allele counts from an rsID | BioMCP"
+description: "Go from an rsID to the exact GRCh38 allele, then read its gnomAD allele count and allele number overall and by ancestry group."
 goal: The reader turns an rsID into one exact GRCh38 allele, reads gnomAD's allele count and allele number for it, and pages the ancestry groups.
 reader: A researcher or agent builder who needs how often a variant occurs in gnomAD
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-10-27
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> reads gnomAD counts for one exact GRCh38 allele with `biomcp variant population`. Use this page when you have an rsID or an HGVS description and need gnomAD's allele count (`ac`) and allele number (`an`), overall or by ancestry group. The example is rs7903146 in TCF7L2.
+Use this page when you have an rsID or an HGVS description and need gnomAD's allele count (`ac`) and allele number (`an`), overall or by ancestry group. BioMCP reads them for one exact GRCh38 allele with `biomcp variant population`, so you find the allele first. The example is rs7903146 in TCF7L2.
 
 ## Requirements
 

@@ -1,16 +1,22 @@
 ---
 title: How BioMCP works
-description: The BioMCP 1.0 command grammar explained, with search, get, sections, relation commands, typed next commands, pages and explicit sources.
+head:
+  - tag: title
+    content: "How BioMCP works: search, get and next commands"
+description: "Learn the one pattern behind every BioMCP command: search for records, get one, then ask for the section you need. Each reply suggests what to run next."
 goal: The reader can predict the command for a new question from the grammar, and knows how BioMCP picks a source.
 reader: A BioMCP user or agent builder who finished the quickstart
 kind: explanation
 verified: 2026-12-08
 ---
+import PatientNotice from '../../../components/PatientNotice.astro';
 import Example from '../../../components/Example.astro';
 import EnvelopeTable from '../../../components/EnvelopeTable.astro';
 import Fact from '../../../components/Fact.astro';
 
-How do you ask BioMCP <Fact k="version" /> for something new without reading every reference page? You use one grammar. Every data command has the same shape, every reply says what to run next, and every reply names the sources that answered it. A source you name with `--source` answers for itself; when BioMCP falls back to another source on its own, the reply says so.
+You can ask BioMCP for something new without reading every reference page, because every data command follows one grammar. The commands have the same shape, and every reply says what to run next and names the sources that answered it. A source you name with `--source` answers for itself; when BioMCP falls back to another source on its own, the reply says so.
+
+<PatientNotice />
 
 ## The short answer
 
@@ -24,7 +30,7 @@ Read the reply's `next` list and run what it offers. That is the whole loop.
 
 ## Entities
 
-An entity is a kind of record. BioMCP <Fact k="version" /> has <Fact k="counts.entities" />: <Fact k="entity_names" />. The [entities reference](/reference/entities/) lists each one's commands and sections.
+An entity is a kind of record. BioMCP has <Fact k="counts.entities" />: <Fact k="entity_names" />. The [entities reference](/reference/entities/) lists each one's commands and sections.
 
 ## Search finds, get reads
 
@@ -38,7 +44,7 @@ An identifier works in the spellings people type. Letter case, spaces around it,
 
 A record comes back small on purpose. A section word after the identifier adds one named part, such as `constraint` for a gene or `eligibility` for a trial. Several words fetch several parts, and `all` fetches every section's first page. Look up a section by its name in the reply. The displayed order can differ from the requested order.
 
-This keeps replies short for agents. An agent reads the card, then asks for the one part it needs. The [quickstart](/getting-started/first-query/#4-ask-for-a-section) shows a section in use.
+This keeps replies short for agents. An agent reads the card, then asks for the one part it needs. The [quickstart](/getting-started/first-query/#4-read-the-part-you-need) shows a section in use.
 
 ## Ask for less, or for several sections
 

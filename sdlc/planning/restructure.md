@@ -1,6 +1,6 @@
 # BioMCP 1.0 restructure: target architecture and test strategy
 
-Snapshot read: `origin/main` at c0a937899 (2026-10-28), plus the open ticket branches for 0407, 0408, 0413 and 0417. Inputs: `sdlc/planning/architecture.md`, the decisions it cites, `sdlc/records/2026-10-28-code-quality-review.md`, tickets 0407 to 0453, the adversarial review of the first draft, and the code. Ian ruled that this work ships in 1.0 (`decisions/2026-10-28-restructure-before-1-0.md`). Every step keeps the existing cases passing and changes no output unless this document names the change.
+Snapshot read: `origin/main` at c0a937899 (2026-10-28), plus the open ticket branches for 0407, 0408, 0413 and 0417. Inputs: `sdlc/planning/architecture.md`, the decisions it cites, `sdlc/records/2026-10-28-code-quality-review.md`, tickets 0407 to 0453, the adversarial review of the first draft, and the code. Ian ruled that this work ships in 1.0 (the 2026-10-28 ruling (in Git history)). Every step keeps the existing cases passing and changes no output unless this document names the change.
 
 This document says what to build and in what order. It records no status. The PM rulings of 2026-10-28 are listed at the end and cited by number as "ruling N".
 

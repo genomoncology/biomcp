@@ -1,19 +1,66 @@
 {
   "live_check": "local-only refusal; no source requests",
   "feature": "protein-chembl",
-  "story": "search drug --target stays unsupported and names get protein <ID> chembl for ChEMBL mechanisms on a protein or set of proteins.",
+  "story": "search drug --target and gene drugs were removed. The refusal says so, and next holds the protein call that lists drugs acting on the same protein or set of proteins.",
   "steps": [
     {
       "run": [
         "search",
         "drug",
         "--target",
-        "CHEMBL2337"
+        "BRAF"
       ],
       "exit": 2,
       "expect": {
         "/error/code": "usage.retired",
-        "/error/message": "drug search filter --target is not yet supported; use get protein <ID> chembl to list ChEMBL mechanisms acting on a protein or set of proteins."
+        "/error/message": "BioMCP 1.0 removed --target. Use get protein <ID> chembl to list drugs that act on a protein",
+        "/next": {
+          "count": 1
+        },
+        "/next/0/args": [
+          "get",
+          "protein",
+          "BRAF",
+          "chembl"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "--target=EGFR,BRAF",
+        "--source",
+        "chembl"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.retired",
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "protein",
+            "chembl"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "gene",
+        "drugs",
+        "BRAF"
+      ],
+      "exit": 2,
+      "expect": {
+        "/error/code": "usage.retired",
+        "/error/message": "BioMCP 1.0 removed gene drugs. Use get protein <ID> chembl to list drugs that act on a protein",
+        "/next/0/args": [
+          "get",
+          "protein",
+          "BRAF",
+          "chembl"
+        ]
       }
     }
   ]

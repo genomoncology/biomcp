@@ -1,13 +1,16 @@
 ---
 title: biomcp protein domains
-description: "The BioMCP 1.0.0 command biomcp protein domains: Lists the
-  InterPro domains of one protein, five at a time."
+head:
+  - tag: title
+    content: biomcp protein domains command reference
+description: "biomcp protein domains: Lists the InterPro domains of one protein,
+  five at a time. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp protein domains.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: protein domains
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 Get protein domains and families from InterPro. Sources: interpro.
@@ -42,8 +45,8 @@ biomcp protein domains P00533 --limit 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.protein-domains/10`](/reference/schemas/biomcp-protein-domains-10/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.protein-domains/10`](/schemas/protein-domains.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [protein guide](/user-guide/protein/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

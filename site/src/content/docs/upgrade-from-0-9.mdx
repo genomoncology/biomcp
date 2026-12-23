@@ -1,15 +1,19 @@
 ---
 title: Upgrade from BioMCP 0.9
-description: What changes when you move from BioMCP 0.9 to 1.0, with a table from old commands to new, the MCP tool change, JSON output, configuration and keys, and the steps to upgrade.
+head:
+  - tag: title
+    content: "Upgrade BioMCP: old commands and replacements"
+description: "Move scripts and AI apps from an older BioMCP: what each old command became, how output and MCP tools changed, and what to do about biomcp-python."
 goal: The reader upgrades a 0.9 installation, updates scripts and MCP clients to the 1.0 commands, and checks the result.
 reader: A BioMCP 0.9 user with scripts, agents or MCP clients that call it
 kind: how-to
 verified: 2026-10-27
 ---
+import PatientNotice from '../../components/PatientNotice.astro';
 import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
 
-This page moves a BioMCP 0.9 setup to BioMCP <Fact k="version" />. The package name `biomcp-cli`, the `biomcp` command and the stdio `serve` argument stay the same. Commands, output and the MCP tools change.
+This page moves a BioMCP 0.9 setup to BioMCP <Fact k="version" />. The package name `biomcp-cli`, the `biomcp` command and the stdio `serve` argument stay the same. Commands, output and the MCP tools change; [Changes in BioMCP 1.0](/changes/) lists what is new and what is gone.
 
 ## Who is affected
 
@@ -83,6 +87,12 @@ See [fix BioMCP usage errors](/troubleshooting/usage-errors/#an-unknown-or-dropp
 7. Run `biomcp sync` for each bundle you use; see [local data](/local-data/).
 8. Reinstall the agent skill with `biomcp skill install DIR --force`.
 
+## If you used biomcp-python
+
+`pip install --upgrade biomcp-python` installs the matching `biomcp-cli` and a launcher that forwards `biomcp` commands to it. To uninstall, remove both packages.
+
+Stdio clients can keep `biomcp run` and refresh their tool list. For HTTP, use `biomcp serve --http 127.0.0.1:8000` and connect to `/mcp` with Streamable HTTP. The Python library ended with 0.7.3 and receives no further updates. Pin `biomcp-python==0.7.3` for scripts that import `biomcp`, or switch to the CLI or MCP.
+
 ## Checks
 
 - `biomcp version` prints the new version.
@@ -94,6 +104,12 @@ See [fix BioMCP usage errors](/troubleshooting/usage-errors/#an-unknown-or-dropp
 - Use the command map to find replacements for dropped commands.
 - 1.0 has no CVX vaccine lookup, KEGG, MedlinePlus, DGIdb or PharmacoDB data, and no charts.
 
+## Find the 0.9 documentation
+
+Run `biomcp version` to see which version you have. For 0.9, use the [documentation at the v0.9.3 tag](https://github.com/genomoncology/biomcp/tree/v0.9.3/docs). Commands, options, output and MCP tools differ, so read the pages for the version you run. Old site addresses now take you to 1.0. The [command map](/reference/upgrade-map/) shows what happened to each 0.9 command.
+
+<PatientNotice />
+
 ## Next
 
-Look up the details of any command in the [reference](/reference/). To keep using 0.9 for now, read the [BioMCP 0.9 documentation](/archive-0-9/).
+Look up the details of any command in the [reference](/reference/).

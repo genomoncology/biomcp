@@ -1,6 +1,9 @@
 ---
 title: Search and read biomedical literature
-description: Use BioMCP 1.0 to search PubMed, Europe PMC and other sources for articles about a gene, variant, drug or disease, and read one article's card.
+head:
+  - tag: title
+    content: "Search PubMed from the command line | BioMCP"
+description: "Search PubMed, Europe PMC and other sources for papers about a gene, variant, drug or disease, then read the abstract, full text or citations."
 goal: The reader finds articles for a gene and variant in a chosen source, reads one article's card, and knows where to read its full text, supplements and citations.
 reader: A researcher or agent builder who needs papers about a gene, variant, drug or disease
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-12-08
 import Example from '../../../components/Example.astro';
 import Fact from '../../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> searches articles in PubMed, Europe PMC, LitVar2, Semantic Scholar, LitSense2 and PubTator3, and reads open-access full text and supplements from PMC. This page finds papers about BRAF V600E and reads one open-access review's card; the pages it links read the review's text, supplements and citations.
+Find papers about a gene, variant, drug or disease with BioMCP. It searches PubMed, Europe PMC, LitVar2, Semantic Scholar, LitSense2 and PubTator3, and reads open-access full text and supplements from PMC. This page finds papers about BRAF V600E and reads one open-access review's card; the pages it links read the review's text, supplements and citations.
 
 ## Requirements
 
@@ -71,6 +74,14 @@ In this run Semantic Scholar gave no summary, so the `tldr` section is `unavaila
 | <span id="7-follow-citations"></span>List the papers that cite an article, or that it cites | [Follow an article's citations](/how-to/find-articles/citations/) |
 | <span id="save-text-a-supplement-or-a-pdf"></span>Write the text, a supplement or the PDF to a file | [Save an article's text, supplement or PDF](/how-to/find-articles/save-files/) |
 
+## Find an author
+
+`search author` finds author records by name, and `author papers` lists the papers of one record:
+
+<Example id="author-search" />
+
+An author ID names a record at the source, not a confirmed person. The [search author](/reference/commands/search-author/) and [author papers](/reference/commands/author-papers/) references give the options.
+
 ## Verify
 
 You succeeded when the search returns PMIDs and `get article` returns a card with a PMID, a PMCID and a DOI.
@@ -81,7 +92,7 @@ A search returns what the source returned for those words. An empty search is no
 
 ## Related
 
-- [Article guide](/user-guide/article/) and [author guide](/user-guide/author/)
+- [Entities and sections](/reference/entities/): every article and author command
 - NIH-funded projects: `biomcp search grant 'KRAS G12C' --limit 3` searches NIH RePORTER; see the [search grant reference](/reference/commands/search-grant/).
 - Reference: [search article](/reference/commands/search-article/), [get article](/reference/commands/get-article/), [article text](/reference/commands/article-text/), [article supplement](/reference/commands/article-supplement/)
 - Sources: [PubMed](/sources/pubmed/), [Europe PMC](/sources/europepmc/), [PMC Open Access](/sources/pmc-oa/), [iCite](/sources/icite/)

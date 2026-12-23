@@ -2,6 +2,7 @@
 # gen-reference.mjs reads the value lists from the reply schemas and fails when a value
 # here is missing from the schema or a schema value has no meaning here.
 # Pages render these tables with <EnvelopeTable field="status" />, field="state" and field="kind" (next[].kind).
+# The envelope reference page prints problem (problems[].code).
 status:
   complete: Every source the command needed answered, or was skipped on purpose (turned off, no key, out of scope), and nothing asked for is marked missing.
   partial: There is an answer, but part of it is missing or may be out of date. A source failed, answered from an older local copy (`stale`) or is still downloading (`syncing`), or a requested section or row could not be read. The `incomplete` list says where each gap is. A partial reply can name no failed source at all.
@@ -13,6 +14,12 @@ state:
   syncing: The source reads a local copy that is still downloading. The reply's `next` list names the `sync` command.
   failed: The source gave no answer, either because it failed when asked or because BioMCP could not ask it, as with `--offline`. The `reason` says why.
   skipped: BioMCP did not ask the source, because of your settings or a missing key. The `reason` says why.
+problem:
+  value.unknown: BioMCP does not recognize the value the source sent.
+  collection.incomplete: The source's list was longer than BioMCP accepts in one page.
+  identity.conflict: The source sent two different records with the same identifier.
+  record.declined: A record had no identifier BioMCP can use, so the page leaves it out. Each problem names one such record.
+  filter.unsupported: The filter you asked for cannot read the records named in the field. They were not searched and may hold matches the page leaves out.
 kind:
   restart: Runs the query again to make a new pool or snapshot, for example after one expired.
   section: Fetches sections this card left out.

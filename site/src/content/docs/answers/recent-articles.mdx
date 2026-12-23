@@ -1,9 +1,11 @@
 ---
 title: How do I find the newest articles on a topic since a given year?
-description: Add `--since YEAR` and `--sort date` to `biomcp search article`.
-  PubMed then returns matches published in or after that year, with the most
-  recently added first. This BioMCP 1.0 run finds the three newest PubMed
-  articles that match "KRAS G12C sotorasib" since 2024.
+head:
+  - tag: title
+    content: Find the newest PubMed articles on a topic | BioMCP
+description: Search PubMed for articles published since a given year, newest
+  first, with one command. The example finds recent papers on KRAS G12C and
+  sotorasib.
 goal: "Answer: How do I find the newest articles on a topic since a given year?"
 reader: Someone who searched for this question
 kind: answer
@@ -15,7 +17,7 @@ pagefind: true
 
 import Example from '../../../components/Example.astro';
 
-BioMCP 1.0.0 is a command-line tool and MCP server that reads biomedical data sources. Add `--since YEAR` and `--sort date` to `biomcp search article`. PubMed then returns matches published in or after that year, with the most recently added first. This BioMCP 1.0 run finds the three newest PubMed articles that match "KRAS G12C sotorasib" since 2024.
+Add `--since YEAR` and `--sort date` to `biomcp search article`. BioMCP returns the PubMed articles published in or after that year, with the most recently added first. The example finds the three newest articles that match "KRAS G12C sotorasib" since 2024.
 
 ## Command
 
@@ -42,4 +44,4 @@ Other sources refuse `--sort date`. Date order is not relevance: add `--type rev
 - [Search and read biomedical literature](/how-to/find-articles/)
 - [biomcp search article](/reference/commands/search-article/)
 
-Verified on 2026-12-09 with BioMCP 1.0.0.
+Verified on 2026-12-09.

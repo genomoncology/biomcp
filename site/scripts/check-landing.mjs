@@ -45,6 +45,7 @@
 //                         "A term is/are/means".
 //   L9 overflow-390       At 390 px the page scrolls sideways (code blocks may scroll; long lines are L1)
 //                         sideways inside its box (code).
+//   L10 split-word        At 390 px a word in a table cell, or an option in a command, breaks across lines.
 //
 // Allowlist: src/data/landing-allow.json, {"allow": [{rule, route, match?, reason}]}. `route` is a
 // route or a glob with *; `match` is a substring of the violation's text. Each entry needs a reason.
@@ -61,6 +62,7 @@ import { createRequire } from 'node:module';
 import product from '../product.config.mjs';
 import words from '../src/data/words.json' with { type: 'json' };
 import { pages, splitCode } from './pages.mjs';
+import { splitWords } from './split-words.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -341,6 +343,7 @@ await pool(all, 1280, async (page, p) => {
 });
 await pool(all, 390, async (page, p) => {
   info.get(p.route).overflow = await page.evaluate(overflow);
+  info.get(p.route).splits = await page.evaluate(splitWords);
   if (shots && reps.has(p.route)) await page.screenshot({ path: path.join(SHOTS, `${famSlug(p.family)}-390.png`), fullPage: true });
 });
 if (shots) {
@@ -419,6 +422,8 @@ for (const p of all) {
   // Code cannot wrap, so a code block may scroll on a phone. Only page-level sideways scroll fails;
   // long lines are L1's job. Code-block scroll is kept as a note in the report, not a violation.
   for (const c of []) add(p, { rule: 'L9', where: `code block ${c.i + 1} at 390 px`, text: c.longest.length > 160 ? `${c.longest.slice(0, 157)}...` : c.longest, detail: { kind: 'code', scroll: c.scroll, box: c.box, example: c.example }, fix: 'Shorten the longest lines (break commands with \\, trim output) so the block scrolls only where it must.', cause: causeOf(p, c.longest.trim().slice(0, 60), { example: c.example, block: d.blocks[c.i]?.kind }) });
+  // L10
+  for (const { where, word } of d.splits) add(p, { rule: 'L10', where: `${where} at 390 px`, text: word, fix: 'Keep the word whole: only code, URLs and IDs may break (src/lib/whole-words.mjs, src/styles/brand.css).', cause: causeOf(p, word) });
 }
 
 // L6: shingles of the main-content text.
@@ -484,7 +489,7 @@ for (const p of all) for (const v of violations.get(p.route)) {
 }
 
 // ---------- report ----------
-const RULES = { L1: 'code-line-length', L2: 'one-line-json', L3: 'first-paragraph-context', L4: 'maintainer-text', L5: 'page-length', L6: 'near-duplicate', L7: 'title-is-id', L8: 'undefined-jargon', L9: 'overflow-390' };
+const RULES = { L1: 'code-line-length', L2: 'one-line-json', L3: 'first-paragraph-context', L4: 'maintainer-text', L5: 'page-length', L6: 'near-duplicate', L7: 'title-is-id', L8: 'undefined-jargon', L9: 'overflow-390', L10: 'split-word' };
 const ruleKey = (v) => (v.rule === 'L9' ? `L9 ${v.detail.kind}` : v.rule);
 const count = (vs) => vs.reduce((m, v) => ((m[ruleKey(v)] = (m[ruleKey(v)] ?? 0) + 1), m), {});
 const open = (vs) => vs.filter((v) => !v.allowed);

@@ -1,19 +1,24 @@
 ---
 title: WHO prequalified in vitro diagnostics (who-ivd)
-description: "How BioMCP 1.0.0 uses WHO prequalified in vitro diagnostics: what
-  it reads, an example, the key, the use group, terms and limits."
+head:
+  - tag: title
+    content: "WHO prequalified tests: MCP and command line access | BioMCP"
+description: "Read WHO prequalified tests from an AI app or terminal:
+  prequalified diagnostic products. Only in your own copy of BioMCP."
 goal: Find what BioMCP reads from WHO prequalified in vitro diagnostics, which
   commands reach it, its key, its terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: who-ivd
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
 
 BioMCP reads WHO prequalified diagnostic products from a local copy of the WHO export. A [bundle](/local-data/) is a local copy of the source that `biomcp sync who-ivd` downloads. Replies and `--disable-sources` use the name `who-ivd`.
+
+The hosted service at biomcp.org [leaves this source out](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out), so [install BioMCP](/getting-started/installation/) to use it from your own copy.
 
 | Field | Value |
 | --- | --- |

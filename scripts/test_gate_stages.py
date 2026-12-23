@@ -79,12 +79,13 @@ class GateStages(unittest.TestCase):
 
     def test_gate_runs_its_stages_in_order_and_stops_on_a_failing_stage(self):
         hygiene = ['docs-text-check', 'rights', 'audit', 'secrets', 'workflow-lint', 'shell-check', 'fmt']
-        quick = [*hygiene, 'ratchets', 'lint-workspace', 'reference-check', 'schema-check', 'first-read-check']
+        quick = [*hygiene, 'ratchets', 'lint-workspace', 'reference-check', 'schema-check', 'compatibility-check',
+                 'first-read-check']
         landing = [*quick, 'changed-schema-release-check', 'script-tests', 'pre-job', 'ratchets-proofs', 'release-tests',
                    'cases', 'changed-tool-proofs', 'changed-library-tests', 'site-build']
         full = ['audit', 'secrets-full', 'pre-job', 'mcp-interop', 'workflow-lint', 'docs-check',
-                'tensor-proto-check', 'library-tests', 'schema-release-check', 'tool-proofs', 'reach-check',
-                'site-build', 'cases']
+                'tensor-proto-check', 'library-tests', 'schema-release-check', 'compatibility-check',
+                'tool-proofs', 'reach-check', 'site-build', 'cases']
         self.assertNotIn('coverage', full)
         with tempfile.TemporaryDirectory() as temporary:
             tools = Path(temporary)

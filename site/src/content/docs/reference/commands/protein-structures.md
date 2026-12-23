@@ -1,13 +1,16 @@
 ---
 title: biomcp protein structures
-description: "The BioMCP 1.0.0 command biomcp protein structures: Lists PDB
-  structure references recorded for one protein, five at a time."
+head:
+  - tag: title
+    content: biomcp protein structures command reference
+description: "biomcp protein structures: Lists PDB structure references recorded
+  for one protein, five at a time. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp protein structures.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: protein structures
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-21
 ---
 
 Get protein structure references from PDB. Sources: hgnc, uniprot.
@@ -41,8 +44,8 @@ biomcp protein structures P00533 --limit 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.protein-structures/6`](/reference/schemas/biomcp-protein-structures-6/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.protein-structures/6`](/schemas/protein-structures.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [protein guide](/user-guide/protein/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.

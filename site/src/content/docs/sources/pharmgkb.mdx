@@ -1,19 +1,24 @@
 ---
 title: ClinPGx (clinpgx)
-description: "How BioMCP 1.0.0 uses ClinPGx: what it reads, an example, the key,
-  the use group, terms and limits."
+head:
+  - tag: title
+    content: "ClinPGx (PharmGKB): MCP and command line access | BioMCP"
+description: "Read ClinPGx (PharmGKB) from an AI app or terminal: clinical,
+  guideline and label annotations. Only in your own copy of BioMCP."
 goal: Find what BioMCP reads from ClinPGx, which commands reach it, its key, its
   terms and its limits.
 reader: A BioMCP user checking one data source
 sidebar:
   label: clinpgx
 kind: reference
-verified: 2026-12-09
+verified: 2026-12-21
 ---
 
 import Example from '../../../components/Example.astro';
 
 BioMCP reads ClinPGx clinical, guideline and label annotations for a gene. Replies and `--disable-sources` use the name `clinpgx`.
+
+The hosted service at biomcp.org [leaves this source out](/getting-started/use-the-mcp/#sources-the-hosted-service-leaves-out), so [install BioMCP](/getting-started/installation/) to use it from your own copy.
 
 | Field | Value |
 | --- | --- |

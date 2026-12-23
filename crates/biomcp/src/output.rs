@@ -60,6 +60,14 @@ pub(crate) fn first_download(bundle: &str) {
         .call_once(|| diagnostic(format!("biomcp: First-time download of {bundle}.\n").as_bytes()));
 }
 
+pub(crate) fn checking_health(limit: std::time::Duration) {
+    let seconds = limit.as_secs();
+    diagnostic(
+        format!("biomcp: Checking every source. This can take up to {seconds} seconds.\n")
+            .as_bytes(),
+    );
+}
+
 fn summary(reply: &Value, status: Status) -> String {
     let field = |path| reply.pointer(path).and_then(Value::as_str);
     let (fallback, advice) = match status {
@@ -82,7 +90,12 @@ fn summary(reply: &Value, status: Status) -> String {
         .or_else(|| field("/problems/0/code"))
         .or_else(|| field("/sources/0/reason"))
         .unwrap_or(fallback);
-    let message = field("/error/message").map(one_line);
+    if let Some(note) = crate::plain::turned_off(reply) {
+        return format!("biomcp: {code}: {note}\n");
+    }
+    let filled = crate::plain::message(reply);
+    let lists_values = filled.is_some() && code != "usage.retired";
+    let message = filled.or_else(|| field("/error/message").map(one_line));
     let message = if code == "usage.unknown_command" {
         field("/error/option")
             .map(|word| format!("Unknown command {word:?}."))
@@ -103,6 +116,9 @@ fn summary(reply: &Value, status: Status) -> String {
                 };
             }
             if let Some(value) = field("/error/valid_values/0").map(one_line) {
+                if lists_values {
+                    return String::new();
+                }
                 return match field("/error/option").map(one_line) {
                     Some(option) => format!("Use {value} for {option}."),
                     None => format!("Use {value}."),
@@ -113,9 +129,12 @@ fn summary(reply: &Value, status: Status) -> String {
     match message {
         // A cache another BioMCP process holds needs only a retry, which its message says (1504).
         Some(message) if field("/local_error") == Some("busy") => {
-            format!("biomcp: {code}: {message}\n")
+            format!("biomcp: {code}: {}\n", crate::plain::sentence(&message))
         }
-        Some(message) => format!("biomcp: {code}: {message} {fix}\n"),
+        Some(message) => {
+            let line = format!("{} {fix}", crate::plain::sentence(&message));
+            format!("biomcp: {code}: {}\n", line.trim_end())
+        }
         None => format!("biomcp: {code}: {fix}\n"),
     }
 }

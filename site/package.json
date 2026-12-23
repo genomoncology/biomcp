@@ -7,22 +7,27 @@
     "examples": "node scripts/run-examples.mjs",
     "reference": "node scripts/gen-reference.mjs",
     "answers": "node scripts/gen-answers.mjs",
-    "schema-calls": "node scripts/map-schemas.mjs",
     "dev": "astro dev",
     "build": "node scripts/check-example-paths.mjs && node scripts/run-examples.mjs --check --exact-only && node scripts/readme.mjs --check && node scripts/gen-reference.mjs --check && node scripts/gen-answers.mjs && node scripts/astro-build.mjs && node scripts/agent-files.mjs && node scripts/host-files.mjs && node scripts/check.mjs",
     "landing": "node scripts/check-landing.mjs",
     "preview": "astro preview",
     "readme": "node scripts/readme.mjs",
     "check:publish": "node scripts/check.mjs --publish",
+    "look": "node scripts/check-look.mjs",
     "social-card": "node scripts/social-card.mjs",
-    "test:installer": "node --test scripts/installer.test.mjs"
+    "test:installer": "node --test scripts/installer.test.mjs scripts/fonts.test.mjs scripts/look.test.mjs scripts/whole-words.test.mjs scripts/check.test.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.6",
     "astro": "7.4.14",
+    "entities": "4.5.0",
     "yaml": "2.9.1"
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0"
   }
 }

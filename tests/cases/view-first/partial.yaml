@@ -1,0 +1,20 @@
+feature: markdown-view
+story: A partial reply says that it is partial, and what is missing, before its results.
+live_check: local presentation over existing retained replies
+replay: article/fold/failed-pubmed
+steps:
+  - run: [search, article, AKT1, --author, Carpten, --source, 'pubmed,europepmc', --format, md]
+    expect:
+      '':
+        starts_with: |
+          **status:** partial
+
+          ## Incomplete
+
+          | At | Reason | Source |
+          | --- | --- | --- |
+          | /sources/0 | unavailable | pubmed |
+
+          ## Result
+
+          ### Items

@@ -1,12 +1,15 @@
 ---
 title: biomcp key remove
-description: "The BioMCP 1.0.0 command biomcp key remove: Removes a stored key."
+head:
+  - tag: title
+    content: biomcp key remove command reference
+description: "biomcp key remove: Removes a stored key. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp key remove.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: key remove
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
 Remove a stored credential while preserving other settings.
@@ -32,7 +35,7 @@ biomcp key remove oncokb
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.registered-keys/6`](/reference/schemas/biomcp-registered-keys-6/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.registered-keys/6`](/schemas/registered-keys.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 

@@ -1,13 +1,17 @@
 ---
 title: Commands
-description: Every BioMCP 1.0.0 command, grouped by entity, with what it does.
+head:
+  - tag: title
+    content: "BioMCP command list: every command by topic"
+description: Every BioMCP command grouped by topic, from searching genes,
+  variants, trials and papers to managing keys and local data.
 goal: Find the reference page for one BioMCP command.
 reader: A BioMCP user or agent looking up a command
 kind: reference
-verified: 2026-12-04
+verified: 2026-12-21
 ---
 
-BioMCP has 252 commands. They are grouped below by [entity](/reference/entities/), the kind of record they read, such as gene or trial. Each links to its page with arguments, sections and examples.
+BioMCP has 97 commands. They are grouped below by [entity](/reference/entities/), the kind of record they read, such as gene or trial. Each links to its page with arguments, sections and examples.
 
 ## adverse-event
 
@@ -192,159 +196,11 @@ BioMCP has 252 commands. They are grouped below by [entity](/reference/entities/
 | [`biomcp key set`](/reference/commands/key-set/) | Stores a key for one source, read from a hidden prompt or standard input. |
 | [`biomcp key remove`](/reference/commands/key-remove/) | Removes a stored key. |
 | [`biomcp serve`](/reference/commands/serve/) | Runs BioMCP as an MCP server over standard input and output, or over HTTP. |
-| [`biomcp help exit`](/reference/commands/help-exit/) | Process exit codes: 0: complete or partial reply 1: no matching record 2: invalid command or arguments 3: expired result [pool](/concepts/glossary/#pool) 4: source request failed 5: local configuration, storage or output failed Error codes: usage.schema, usage.arguments, usage.mcp_unavailable, usage.unknown_command, usage.retired, local.failure, pool.expired, usage.pool_mismatch, usage.too_many_pmids, usage.too_broad, usage.unsupported_filter. |
 | [`biomcp search`](/reference/commands/search/) | Search source records by entity and checked filters. |
 | [`biomcp get`](/reference/commands/get/) | Retrieve one entity and its source sections. |
 | [`biomcp store`](/reference/commands/store/) | Manage local cached replies and snapshots. |
 | [`biomcp key`](/reference/commands/key/) | Register and manage source credentials without showing values. |
 | [`biomcp schema`](/reference/commands/schema/) | Lists the schemas or prints the requested JSON Schema. |
-| [`biomcp help search`](/reference/commands/help-search/) | Show the help for biomcp search. |
-| [`biomcp help search biomarker`](/reference/commands/help-search-biomarker/) | Show the help for biomcp search biomarker. |
-| [`biomcp help search author`](/reference/commands/help-search-author/) | Show the help for biomcp search author. |
-| [`biomcp help search organization`](/reference/commands/help-search-organization/) | Show the help for biomcp search organization. |
-| [`biomcp help search cell-line`](/reference/commands/help-search-cell-line/) | Show the help for biomcp search cell-line. |
-| [`biomcp help search gwas`](/reference/commands/help-search-gwas/) | Show the help for biomcp search gwas. |
-| [`biomcp help search protein`](/reference/commands/help-search-protein/) | Show the help for biomcp search protein. |
-| [`biomcp help search phenotype`](/reference/commands/help-search-phenotype/) | Show the help for biomcp search phenotype. |
-| [`biomcp help search pathway`](/reference/commands/help-search-pathway/) | Show the help for biomcp search pathway. |
-| [`biomcp help search study`](/reference/commands/help-search-study/) | Show the help for biomcp search study. |
-| [`biomcp help search pgx`](/reference/commands/help-search-pgx/) | Show the help for biomcp search pgx. |
-| [`biomcp help search diagnostic`](/reference/commands/help-search-diagnostic/) | Show the help for biomcp search diagnostic. |
-| [`biomcp help search adverse-event`](/reference/commands/help-search-adverse-event/) | Show the help for biomcp search adverse-event. |
-| [`biomcp help search disease`](/reference/commands/help-search-disease/) | Show the help for biomcp search disease. |
-| [`biomcp help search drug`](/reference/commands/help-search-drug/) | Show the help for biomcp search drug. |
-| [`biomcp help search gene`](/reference/commands/help-search-gene/) | Show the help for biomcp search gene. |
-| [`biomcp help search article`](/reference/commands/help-search-article/) | Show the help for biomcp search article. |
-| [`biomcp help search trial`](/reference/commands/help-search-trial/) | Show the help for biomcp search trial. |
-| [`biomcp help search variant`](/reference/commands/help-search-variant/) | Show the help for biomcp search variant. |
-| [`biomcp help search grant`](/reference/commands/help-search-grant/) | Show the help for biomcp search grant. |
-| [`biomcp help get`](/reference/commands/help-get/) | Show the help for biomcp get. |
-| [`biomcp help get biomarker`](/reference/commands/help-get-biomarker/) | Show the help for biomcp get biomarker. |
-| [`biomcp help get author`](/reference/commands/help-get-author/) | Show the help for biomcp get author. |
-| [`biomcp help get cell-line`](/reference/commands/help-get-cell-line/) | Show the help for biomcp get cell-line. |
-| [`biomcp help get gwas`](/reference/commands/help-get-gwas/) | Show the help for biomcp get gwas. |
-| [`biomcp help get protein`](/reference/commands/help-get-protein/) | Show the help for biomcp get protein. |
-| [`biomcp help get phenotype`](/reference/commands/help-get-phenotype/) | Show the help for biomcp get phenotype. |
-| [`biomcp help get pathway`](/reference/commands/help-get-pathway/) | Show the help for biomcp get pathway. |
-| [`biomcp help get study`](/reference/commands/help-get-study/) | Show the help for biomcp get study. |
-| [`biomcp help get pgx`](/reference/commands/help-get-pgx/) | Show the help for biomcp get pgx. |
-| [`biomcp help get diagnostic`](/reference/commands/help-get-diagnostic/) | Show the help for biomcp get diagnostic. |
-| [`biomcp help get adverse-event`](/reference/commands/help-get-adverse-event/) | Show the help for biomcp get adverse-event. |
-| [`biomcp help get disease`](/reference/commands/help-get-disease/) | Show the help for biomcp get disease. |
-| [`biomcp help get drug`](/reference/commands/help-get-drug/) | Show the help for biomcp get drug. |
-| [`biomcp help get gene`](/reference/commands/help-get-gene/) | Show the help for biomcp get gene. |
-| [`biomcp help get article`](/reference/commands/help-get-article/) | Show the help for biomcp get article. |
-| [`biomcp help get trial`](/reference/commands/help-get-trial/) | Show the help for biomcp get trial. |
-| [`biomcp help get variant`](/reference/commands/help-get-variant/) | Show the help for biomcp get variant. |
-| [`biomcp help get clingen`](/reference/commands/help-get-clingen/) | Show the help for reading ClinGen with biomcp get gene ID clingen. |
-| [`biomcp help author`](/reference/commands/help-author/) | Show the help for biomcp author. |
-| [`biomcp help author papers`](/reference/commands/help-author-papers/) | Show the help for biomcp author papers. |
-| [`biomcp help cell-line`](/reference/commands/help-cell-line/) | Show the help for biomcp cell-line. |
-| [`biomcp help cell-line assay-count`](/reference/commands/help-cell-line-assay-count/) | Show the help for biomcp cell-line assay-count. |
-| [`biomcp help protein`](/reference/commands/help-protein/) | Show the help for biomcp protein. |
-| [`biomcp help protein features`](/reference/commands/help-protein-features/) | Show the help for biomcp protein features. |
-| [`biomcp help protein isoforms`](/reference/commands/help-protein-isoforms/) | Show the help for biomcp protein isoforms. |
-| [`biomcp help protein domains`](/reference/commands/help-protein-domains/) | Show the help for biomcp protein domains. |
-| [`biomcp help protein complexes`](/reference/commands/help-protein-complexes/) | Show the help for biomcp protein complexes. |
-| [`biomcp help protein complex-members`](/reference/commands/help-protein-complex-members/) | Show the help for biomcp protein complex-members. |
-| [`biomcp help protein structures`](/reference/commands/help-protein-structures/) | Show the help for biomcp protein structures. |
-| [`biomcp help protein sequence`](/reference/commands/help-protein-sequence/) | Show the help for biomcp protein sequence. |
-| [`biomcp help pathway`](/reference/commands/help-pathway/) | Show the help for biomcp pathway. |
-| [`biomcp help pathway genes`](/reference/commands/help-pathway-genes/) | Show the help for biomcp pathway genes. |
-| [`biomcp help pathway events`](/reference/commands/help-pathway-events/) | Show the help for biomcp pathway events. |
-| [`biomcp help article`](/reference/commands/help-article/) | Show the help for biomcp article. |
-| [`biomcp help article supplement`](/reference/commands/help-article-supplement/) | Show the help for biomcp article supplement. |
-| [`biomcp help article pdf`](/reference/commands/help-article-pdf/) | Show the help for biomcp article pdf. |
-| [`biomcp help article text`](/reference/commands/help-article-text/) | Show the help for biomcp article text. |
-| [`biomcp help article citations`](/reference/commands/help-article-citations/) | Show the help for biomcp article citations. |
-| [`biomcp help article references`](/reference/commands/help-article-references/) | Show the help for biomcp article references. |
-| [`biomcp help article citation-evidence`](/reference/commands/help-article-citation-evidence/) | Show the help for biomcp article citation-evidence. |
-| [`biomcp help article recommendations`](/reference/commands/help-article-recommendations/) | Show the help for biomcp article recommendations. |
-| [`biomcp help trial`](/reference/commands/help-trial/) | Show the help for biomcp trial. |
-| [`biomcp help trial document`](/reference/commands/help-trial-document/) | Show the help for biomcp trial document. |
-| [`biomcp help variant`](/reference/commands/help-variant/) | Show the help for biomcp variant. |
-| [`biomcp help variant assertions`](/reference/commands/help-variant-assertions/) | Show the help for biomcp variant assertions. |
-| [`biomcp help variant population`](/reference/commands/help-variant-population/) | Show the help for biomcp variant population. |
-| [`biomcp help variant recurrence`](/reference/commands/help-variant-recurrence/) | Show the help for biomcp variant recurrence. |
-| [`biomcp help variant normalize`](/reference/commands/help-variant-normalize/) | Show the help for biomcp variant normalize. |
-| [`biomcp help sync`](/reference/commands/help-sync/) | Show the help for biomcp sync. |
-| [`biomcp help sync hgnc`](/reference/commands/help-sync-hgnc/) | Show the help for biomcp sync hgnc. |
-| [`biomcp help sync clingen`](/reference/commands/help-sync-clingen/) | Show the help for biomcp sync clingen. |
-| [`biomcp help sync gencc`](/reference/commands/help-sync-gencc/) | Show the help for biomcp sync gencc. |
-| [`biomcp help sync wikipathways`](/reference/commands/help-sync-wikipathways/) | Show the help for biomcp sync wikipathways. |
-| [`biomcp help sync cbioportal-studies`](/reference/commands/help-sync-cbioportal-studies/) | Show the help for biomcp sync cbioportal-studies. |
-| [`biomcp help sync ema`](/reference/commands/help-sync-ema/) | Show the help for biomcp sync ema. |
-| [`biomcp help sync ddinter`](/reference/commands/help-sync-ddinter/) | Show the help for biomcp sync ddinter. |
-| [`biomcp help sync who-pq`](/reference/commands/help-sync-who-pq/) | Show the help for biomcp sync who-pq. |
-| [`biomcp help sync gtr`](/reference/commands/help-sync-gtr/) | Show the help for biomcp sync gtr. |
-| [`biomcp help sync who-ivd`](/reference/commands/help-sync-who-ivd/) | Show the help for biomcp sync who-ivd. |
-| [`biomcp help sync fda-cdx`](/reference/commands/help-sync-fda-cdx/) | Show the help for biomcp sync fda-cdx. |
-| [`biomcp help sync orphadata`](/reference/commands/help-sync-orphadata/) | Show the help for biomcp sync orphadata. |
-| [`biomcp help sync purple-book`](/reference/commands/help-sync-purple-book/) | Show the help for biomcp sync purple-book. |
-| [`biomcp help sync gnomad-constraint-v4.0`](/reference/commands/help-sync-gnomad-constraint-v40/) | Show the help for biomcp sync gnomad-constraint-v4.0. |
-| [`biomcp help sync gnomad-constraint-v4.1`](/reference/commands/help-sync-gnomad-constraint-v41/) | Show the help for biomcp sync gnomad-constraint-v4.1. |
-| [`biomcp help sync fda-safety-signals`](/reference/commands/help-sync-fda-safety-signals/) | Show the help for biomcp sync fda-safety-signals. |
-| [`biomcp help skill`](/reference/commands/help-skill/) | Show the help for biomcp skill. |
-| [`biomcp help skill list`](/reference/commands/help-skill-list/) | Show the help for biomcp skill list. |
-| [`biomcp help skill render`](/reference/commands/help-skill-render/) | Show the help for biomcp skill render. |
-| [`biomcp help skill status`](/reference/commands/help-skill-status/) | Show the help for biomcp skill status. |
-| [`biomcp help skill install`](/reference/commands/help-skill-install/) | Show the help for biomcp skill install. |
-| [`biomcp help source`](/reference/commands/help-source/) | Show the help for biomcp source. |
-| [`biomcp help source list`](/reference/commands/help-source-list/) | Show the help for biomcp source list. |
-| [`biomcp help version`](/reference/commands/help-version/) | Show the help for biomcp version. |
-| [`biomcp help mcp-config`](/reference/commands/help-mcp-config/) | Show the help for biomcp mcp-config. |
-| [`biomcp help health`](/reference/commands/help-health/) | Show the help for biomcp health. |
-| [`biomcp help store`](/reference/commands/help-store/) | Show the help for biomcp store. |
-| [`biomcp help store clean`](/reference/commands/help-store-clean/) | Show the help for biomcp store clean. |
-| [`biomcp help key`](/reference/commands/help-key/) | Show the help for biomcp key, or name a credential source to show its key settings. |
-| [`biomcp help key list`](/reference/commands/help-key-list/) | Show the help for biomcp key list. |
-| [`biomcp help key set`](/reference/commands/help-key-set/) | Show the help for biomcp key set. |
-| [`biomcp help key check`](/reference/commands/help-key-check/) | Show the help for biomcp key check. |
-| [`biomcp help key remove`](/reference/commands/help-key-remove/) | Show the help for biomcp key remove. |
-| [`biomcp help serve`](/reference/commands/help-serve/) | Show the help for biomcp serve. |
-| [`biomcp help schema`](/reference/commands/help-schema/) | Show the help for biomcp schema. |
-| [`biomcp help biomarker`](/reference/commands/help-biomarker/) | Show the help for biomcp search biomarker and biomcp get biomarker. |
-| [`biomcp help papers`](/reference/commands/help-papers/) | Show the help for biomcp author papers. |
-| [`biomcp help organization`](/reference/commands/help-organization/) | Show the help for biomcp search organization. |
-| [`biomcp help assay-count`](/reference/commands/help-assay-count/) | Show the help for biomcp cell-line assay-count. |
-| [`biomcp help gwas`](/reference/commands/help-gwas/) | Show the help for biomcp get gwas and biomcp search gwas. |
-| [`biomcp help features`](/reference/commands/help-features/) | Show the help for biomcp protein features. |
-| [`biomcp help isoforms`](/reference/commands/help-isoforms/) | Show the help for biomcp protein isoforms. |
-| [`biomcp help domains`](/reference/commands/help-domains/) | Show the help for biomcp protein domains. |
-| [`biomcp help complexes`](/reference/commands/help-complexes/) | Show the help for biomcp protein complexes. |
-| [`biomcp help complex-members`](/reference/commands/help-complex-members/) | Show the help for biomcp protein complex-members. |
-| [`biomcp help structures`](/reference/commands/help-structures/) | Show the help for biomcp protein structures. |
-| [`biomcp help sequence`](/reference/commands/help-sequence/) | Show the help for biomcp protein sequence. |
-| [`biomcp help phenotype`](/reference/commands/help-phenotype/) | Show the help for biomcp search phenotype and biomcp get phenotype. |
-| [`biomcp help genes`](/reference/commands/help-genes/) | Show the help for biomcp pathway genes. |
-| [`biomcp help events`](/reference/commands/help-events/) | Show the help for biomcp pathway events. |
-| [`biomcp help study`](/reference/commands/help-study/) | Show the help for biomcp search study and biomcp get study. |
-| [`biomcp help pgx`](/reference/commands/help-pgx/) | Show the help for biomcp search pgx and biomcp get pgx. |
-| [`biomcp help diagnostic`](/reference/commands/help-diagnostic/) | Show the help for biomcp search diagnostic and biomcp get diagnostic. |
-| [`biomcp help adverse-event`](/reference/commands/help-adverse-event/) | Show the help for biomcp search adverse-event and biomcp get adverse-event. |
-| [`biomcp help disease`](/reference/commands/help-disease/) | Show the help for biomcp search disease and biomcp get disease. |
-| [`biomcp help drug`](/reference/commands/help-drug/) | Show the help for biomcp search drug and biomcp get drug. |
-| [`biomcp help gene`](/reference/commands/help-gene/) | Show the help for biomcp get gene and biomcp search gene. |
-| [`biomcp help supplement`](/reference/commands/help-supplement/) | Show the help for biomcp article supplement. |
-| [`biomcp help pdf`](/reference/commands/help-pdf/) | Show the help for biomcp article pdf. |
-| [`biomcp help text`](/reference/commands/help-text/) | Show the help for biomcp article text. |
-| [`biomcp help citations`](/reference/commands/help-citations/) | Show the help for biomcp article citations. |
-| [`biomcp help references`](/reference/commands/help-references/) | Show the help for biomcp article references. |
-| [`biomcp help citation-evidence`](/reference/commands/help-citation-evidence/) | Show the help for biomcp article citation-evidence. |
-| [`biomcp help recommendations`](/reference/commands/help-recommendations/) | Show the help for biomcp article recommendations. |
-| [`biomcp help document`](/reference/commands/help-document/) | Show the help for biomcp trial document. |
-| [`biomcp help assertions`](/reference/commands/help-assertions/) | Show the help for biomcp variant assertions. |
-| [`biomcp help population`](/reference/commands/help-population/) | Show the help for biomcp variant population. |
-| [`biomcp help recurrence`](/reference/commands/help-recurrence/) | Show the help for biomcp variant recurrence. |
-| [`biomcp help normalize`](/reference/commands/help-normalize/) | Show the help for biomcp variant normalize. |
-| [`biomcp help grant`](/reference/commands/help-grant/) | Show the help for biomcp search grant. |
-| [`biomcp help help`](/reference/commands/help-help/) | Show the help for a help page, such as biomcp help help get gene. |
-| [`biomcp help network`](/reference/commands/help-network/) | Show the network settings proxy and ca_bundle. |
-| [`biomcp help sources`](/reference/commands/help-sources/) | Show every source and carried field, the groups that turn sources off, and each publisher's terms. |
-| [`biomcp help config`](/reference/commands/help-config/) | Show how to turn sources and source groups off in config.json or with --disable-sources. |
-| [`biomcp help questions`](/reference/commands/help-questions/) | List every command by the question it answers. |
-| [`biomcp help examples`](/reference/commands/help-examples/) | Show each use case's first call in CLI and typed form. |
-| [`biomcp help relations`](/reference/commands/help-relations/) | Follow source relationships through a named get section or a search filter. |
 | [`biomcp saved`](/reference/commands/saved/) | Keep named searches (search ... |
 | [`biomcp saved show`](/reference/commands/saved-show/) | Show every saved search, list and note, or the search or list with this name and its notes. |
 | [`biomcp saved changed`](/reference/commands/saved-changed/) | Re-read each saved search from its source, at most once an hour, and report the IDs it gained, lost or changed since its last check. |
@@ -353,22 +209,6 @@ BioMCP has 252 commands. They are grouped below by [entity](/reference/entities/
 | [`biomcp saved delete`](/reference/commands/saved-delete/) | Delete a saved search or list and its notes, one note with --note, or everything with --all; reply with what was deleted. |
 | [`biomcp saved list add`](/reference/commands/saved-list-add/) | Add record IDs that get ENTITY accepts to a list, making the list when it is new. |
 | [`biomcp saved list remove`](/reference/commands/saved-list-remove/) | Remove items with these IDs from a list. |
-| [`biomcp help key ncbi`](/reference/commands/help-key-ncbi/) | Shows how to set the NCBI key: the key name and its environment variable. |
-| [`biomcp help key semantic-scholar`](/reference/commands/help-key-semantic-scholar/) | Shows how to set the Semantic Scholar key: the key name and its environment variable. |
-| [`biomcp help key orcid`](/reference/commands/help-key-orcid/) | Shows how to set the ORCID key: the key name and its environment variable. |
-| [`biomcp help key oncokb`](/reference/commands/help-key-oncokb/) | Shows how to set the OncoKB key: the key name and its environment variable. |
-| [`biomcp help key alphagenome`](/reference/commands/help-key-alphagenome/) | Shows how to set the AlphaGenome key: the key name and its environment variable. |
-| [`biomcp help key nci`](/reference/commands/help-key-nci/) | Shows how to set the NCI key: the key name and its environment variable. |
-| [`biomcp help key openfda`](/reference/commands/help-key-openfda/) | Shows how to set the openFDA key: the key name and its environment variable. |
-
-## Help topics
-
-`biomcp help` does not list these topics. A reply names one in `next` when a source fails with reason `proxy` or `tls`.
-
-| Topic | Description |
-| --- | --- |
-| [`biomcp help network proxy`](/reference/commands/help-network-proxy/) | Shows how to make BioMCP reach the sources through a proxy. |
-| [`biomcp help network ca_bundle`](/reference/commands/help-network-ca_bundle/) | Shows how to make BioMCP trust a private certificate authority. |
 
 ## Next
 

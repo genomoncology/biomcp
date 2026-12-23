@@ -1,0 +1,103 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22vemurafenib%22%20OR%20openfda.generic_name%3A%22vemurafenib%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797967726,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 378,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-21",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260828",
+              "id": "fa75c9ca-ecdf-4906-9cd3-0552e59b91ca",
+              "openfda": {
+                "application_number": [
+                  "NDA202429"
+                ],
+                "brand_name": [
+                  "ZELBORAF"
+                ],
+                "generic_name": [
+                  "VEMURAFENIB"
+                ],
+                "manufacturer_name": [
+                  "Genentech, Inc."
+                ],
+                "product_ndc": [
+                  "50242-090"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "VEMURAFENIB"
+                ],
+                "rxcui": [
+                  "1147223",
+                  "1147228"
+                ],
+                "spl_id": [
+                  "fa75c9ca-ecdf-4906-9cd3-0552e59b91ca"
+                ],
+                "spl_set_id": [
+                  "38eea320-7e0c-485a-bc30-98c3c45e2763"
+                ],
+                "package_ndc": [
+                  "50242-090-02"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175605",
+                  "N0000175076",
+                  "N0000182138",
+                  "N0000185503"
+                ],
+                "pharm_class_epc": [
+                  "Kinase Inhibitor [EPC]"
+                ],
+                "pharm_class_moa": [
+                  "Protein Kinase Inhibitors [MoA]",
+                  "Cytochrome P450 1A2 Inhibitors [MoA]",
+                  "P-Glycoprotein Inhibitors [MoA]"
+                ],
+                "unii": [
+                  "207SMY3FQT"
+                ]
+              },
+              "set_id": "38eea320-7e0c-485a-bc30-98c3c45e2763",
+              "spl_product_data_elements": [
+                "ZELBORAF Vemurafenib VEMURAFENIB VEMURAFENIB HYPROMELLOSE ACETATE SUCCINATE 16070722 (3 MPA.S) CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE (90000 WAMW) POLYVINYL ALCOHOL, UNSPECIFIED TITANIUM DIOXIDE POLYETHYLENE GLYCOL 3350 TALC FERRIC OXIDE RED Pinkish white to orange white biconvex VEM"
+              ],
+              "version": "29",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE ZELBORAF \u00ae is a kinase inhibitor indicated for the treatment of patients with unresectable or metastatic melanoma with BRAF V600E mutation as detected by an FDA-approved test. ( 1.1 , 2.1 ) ZELBORAF \u00ae is indicated for the treatment of patients with Erdheim- Chester Disease with BRAF V600 mutation. ( 1.2 , 2.1 ) Limitation of Use: ZELBORAF is not indicated for treatment of patients with wild-type BRAF melanoma ( 2.1 , 5.2 ) 1.1 Unresectable or Metastatic Melanoma ZELBORAF \u00ae is indicated for the treatment of patients with unresectable or metastatic melanoma with BRAF V600E mutation as detected by an FDA-approved test. Limitation of Use: ZELBORAF is not indicated for treatment of patients with wild-type BRAF melanoma [see Warnings and Precautions (5.2) ] . 1.2 Erdheim-Chester Disease ZELBORAF \u00ae is indicated for the treatment of patients with Erdheim-Chester Disease (ECD) with BRAF V600 mutation."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

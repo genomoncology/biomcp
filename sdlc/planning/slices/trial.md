@@ -103,7 +103,7 @@ The adapter owns provider raw shapes and maps them once. The query layer owns co
 
 ## Accepted design decisions
 
-The PM accepted this design at `15ae48b1`. The table points to [the accepted trial slice rulings](../../decisions/2026-10-24-trial-slice-rulings.md). Those decisions govern the design; implementation belongs to the PM's trial tickets.
+The PM accepted this design at `15ae48b1`. The table points to [the accepted trial slice rulings](../../decisions/how-does-biomcp-search-and-read-trials.md). Those decisions govern the design; implementation belongs to the PM's trial tickets.
 
 | Question | Options and trade-offs | Accepted PM decision |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ Keep complete eligibility text recoverable when it exceeds one page. Preserve ch
 
 ## 0.9 command, option and section accounting
 
-The accepted [trial rulings](../../decisions/2026-10-24-trial-slice-rulings.md) define these migration answers. Generated `help search trial`, `help get trial` and `help trial document` describe the shipped schemas. Their examples come from executable replay steps. Global flags and aliases lie outside the historical command-specific option denominator. Section values are accounted separately below. The gene slice owns the `gene trials` ledger row.
+The accepted [trial rulings](../../decisions/how-does-biomcp-search-and-read-trials.md) define these migration answers. Generated `help search trial`, `help get trial` and `help trial document` describe the shipped schemas. Their examples come from executable replay steps. Global flags and aliases lie outside the historical command-specific option denominator. Section values are accounted separately below. The gene slice owns the `gene trials` ledger row.
 
 | 0.9 surface | 1.0 answer | Owning proof |
 | --- | --- | --- |

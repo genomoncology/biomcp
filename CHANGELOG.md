@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+
+This release fixes what new users ran into in 1.0.0. It removes no command, option or JSON field.
+
+### Drug labels
+
+- **A label section name BioMCP doesn't know is no longer reported as missing from the label.** In 1.0.0, `--label-section indications` answered that a label has no indications section. It now reads `indications_and_usage` and says so. A name BioMCP can't place is refused with exit code 2, and `next` lists the label's sections. In a comma-separated list, the known sections still return their text.
+- `get drug NAME label` says whether the label it read has a boxed warning section, in the new field `boxed_warning_notice`. If that label has none, or BioMCP can't tell, and there are other labels under the name, it also says that BioMCP did not check them and gives the command that does.
+
+### For people at a terminal
+
+- `biomcp --help` is a short page of plain text. Pipes, files, `--format json` and MCP keep the JSON. An agent that runs commands inside a terminal session adds `--format json`.
+- Error lines say what to type, with a real example, and name most of what 1.0 removed.
+- With `--format md`, the answer comes first. Search tables have at most eight named columns and list the fields they leave out. Abstracts read as plain words, without the formatting marks 1.0.0 showed. A backslash stays where Markdown would read a character as formatting, as in `HLA-B\*57:01`.
+- The installer says when its folder isn't on your `PATH` and prints the line that fixes it for bash, zsh or fish.
+
+### Keys and health
+
+- When NCBI, openFDA, NCI or Semantic Scholar rejects your saved API key, the reply says so and how to check or delete it. NCBI's `reason` is now `rejected` in place of `bad-reply`.
+- `biomcp health` says at once that it is checking. A source it had no time to ask is `skipped`, not `failed`, and ClinGen is no longer reported as failed when it works.
+
+### Packages
+
+- The PyPI page says what BioMCP does and how to install it.
+- The MCP registry entry also lists the hosted server, https://biomcp.org/mcp.
+
+See the [detailed release notes](release/notes.md).
+
 ## 1.0.0 (2026-12-21)
 
 BioMCP 1.0 gives researchers and agents one command grammar for finding biomedical records, reading selected parts of a record, and following the evidence back to its source. It keeps the names `biomcp-cli` and `biomcp` for the package and executable.

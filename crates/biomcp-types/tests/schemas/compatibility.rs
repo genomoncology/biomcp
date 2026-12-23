@@ -94,15 +94,22 @@ pub(super) fn check_reviewed(
         let new = new_shapes
             .get(&new_path)
             .ok_or("missing new structural path")?;
-        if !additive::compatible(saved, old, new, kind, reviews, (old_name, old_major, &path)) {
-            return Err(format!("incompatible contract at {path}"));
-        }
+        // First, so a removed required field is named.
         for (edge, child) in &old.children {
             let new_child = new
                 .children
                 .get(edge)
                 .ok_or_else(|| format!("removed {path}/{edge}"))?;
             pending.push((child.clone(), new_child.clone()));
+        }
+        if !additive::compatible(saved, old, new, kind, reviews, (old_name, old_major, &path)) {
+            let lost: Vec<_> = match (&old.values, &new.values) {
+                (Some(old), Some(new)) => old.difference(new).collect(),
+                _ => Vec::new(),
+            };
+            return Err(format!(
+                "incompatible contract at {path}, removed values {lost:?}"
+            ));
         }
     }
     Ok(())

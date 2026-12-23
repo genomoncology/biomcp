@@ -51,8 +51,7 @@ pub(super) fn sections() -> Check {
             "published but absent section must be empty with a complete source result".into(),
         );
     }
-    // A name openFDA does not use, or a record field that is no section, is absent from the
-    // label too: the reply names it and lists every section the record carries.
+    // A section this label lacks comes with the list of every section the record carries.
     let mut names: Vec<_> = record
         .as_object()
         .ok_or("record")?
@@ -61,19 +60,18 @@ pub(super) fn sections() -> Check {
         .map(|(k, _)| json!(k))
         .collect();
     names.sort_unstable_by(|a, b| a.as_str().cmp(&b.as_str()));
+    if absent.pointer("/result/sections") != Some(&json!(names)) {
+        return Err(format!("wrong record sections: {absent}"));
+    }
+    // A name openFDA does not use, or a record field that is no section, is refused by name and
+    // never reported as absent from the label.
     for heading in ["not_a_section", "openfda", "id"] {
-        let unknown = both(&env, args(record, heading, 0)?, 0)?;
-        let hint = unknown
-            .pointer("/result/hint")
-            .and_then(Value::as_str)
-            .unwrap_or_default();
-        if unknown.pointer("/result/label/state") != Some(&json!("empty"))
-            || !hint.contains(&format!("has no {heading} section"))
-        {
-            return Err(format!("unknown section not named absent: {unknown}"));
-        }
-        if unknown.pointer("/result/sections") != Some(&json!(names)) {
-            return Err(format!("wrong record sections: {unknown}"));
+        let unknown = both(&env, args(record, heading, 0)?, 2)?;
+        let message = format!(
+            "Unknown label section: {heading}. The call in next lists the sections this label has."
+        );
+        if unknown.pointer("/error/message") != Some(&json!(message)) {
+            return Err(format!("unknown section not refused by name: {unknown}"));
         }
     }
     if super::dailymed::openfda_reads(stub)? != 1 {

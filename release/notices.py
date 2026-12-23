@@ -12,7 +12,8 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ('LICENSE', 'THIRD-PARTY-NOTICES.txt')
-MARKER = 'mcp-name: io.github.genomoncology/biomcp'
+# The MCP registry reads this from PyPI's raw description. As a comment, the page does not show it.
+MARKER = '<!-- mcp-name: io.github.genomoncology/biomcp -->'
 PROTO_NOTICE = 'AlphaGenome protocol messages, Copyright 2024 Google LLC (Apache-2.0)'
 WORDS = 'crates/biomcp-query/src/drug/common_words.rs'
 
@@ -49,8 +50,8 @@ def word_list_notice():
 def metadata(value):
     if value.get('License') != 'MIT' or not value.get_all('Project-URL'):
         raise ValueError('wheel requires License and Project-URL metadata')
-    if MARKER not in value.get_payload():
-        raise ValueError('wheel description requires ' + MARKER)
+    if value.get_payload().splitlines()[-1:] != [MARKER]:
+        raise ValueError('wheel description requires the last line ' + MARKER)
 
 
 def configuration():

@@ -1,6 +1,9 @@
 ---
 title: Look up cell lines and cancer studies
-description: Use BioMCP 1.0 to find a cell line in Cellosaurus, read its variants and ChEMBL record, count its ChEMBL assays, and search cBioPortal study metadata from a local bundle.
+head:
+  - tag: title
+    content: "Look up cell lines and cBioPortal cancer studies | BioMCP"
+description: "Find a cell line in Cellosaurus, check the variants it carries, count its ChEMBL assays, and search cBioPortal cancer studies."
 goal: The reader finds a cell line's Cellosaurus accession, reads its sections, and searches cBioPortal study metadata after synchronizing it.
 reader: A lab researcher or agent builder choosing a cell line or a public cancer study
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-10-27
 import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> reads cell lines from Cellosaurus and ChEMBL, and cancer study metadata from cBioPortal. This page reads the A-375 melanoma cell line, which carries BRAF V600E, then searches cBioPortal studies.
+Look up a cell line in Cellosaurus and ChEMBL, or a cancer study in cBioPortal, with BioMCP. This page reads the A-375 melanoma cell line, which carries BRAF V600E, then searches cBioPortal studies.
 
 ## Requirements
 
@@ -66,7 +69,7 @@ Cellosaurus names stay as published, and a missing field is not a negative findi
 
 ## Related
 
-- [Entities](/reference/entities/): [cell-line](/user-guide/cell-line/), [study](/user-guide/study/)
+- [Entities and sections](/reference/entities/): every kind of record and its commands
 - Reference: [get cell-line](/reference/commands/get-cell-line/), [cell-line assay-count](/reference/commands/cell-line-assay-count/), [search study](/reference/commands/search-study/), [get study](/reference/commands/get-study/)
 - Sources: [Cellosaurus](/sources/cellosaurus/), [ChEMBL](/sources/chembl/), [cBioPortal](/sources/cbioportal/)
 

@@ -52,14 +52,18 @@ pub(crate) fn help(
         return usage(encoding, help_usage(UsageError::arguments()));
     }
     let docs_url = crate::help::documentation(root, &path);
-    let reply = Envelope::new(
-        Status::Complete,
-        HelpQuery { command: path },
-        Some(Help {
-            docs_url: Some(crate::help::documentation_reference(&docs_url)),
-            commands,
-        }),
-    );
+    let mut help = Help {
+        docs_url: Some(crate::help::documentation_reference(&docs_url)),
+        commands,
+    };
+    if let Some(width) = encoding.help_width() {
+        if path.len() == 1 {
+            help.commands.push(root_help());
+        }
+        let page = crate::help::plain::page(root, &path, &help, &docs_url, width)?;
+        return Ok(encoding.text(page));
+    }
+    let reply = Envelope::new(Status::Complete, HelpQuery { command: path }, Some(help));
     encoding.encode_help(&reply, &docs_url)
 }
 

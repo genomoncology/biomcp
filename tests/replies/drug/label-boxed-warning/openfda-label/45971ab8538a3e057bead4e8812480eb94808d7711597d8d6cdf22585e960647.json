@@ -1,0 +1,52 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2200000000-0000-4000-8000-000000001635%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1797967726,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 150,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-21",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "id": "00000000-0000-4000-8000-000000001636",
+              "set_id": "00000000-0000-4000-8000-000000001635",
+              "version": "2",
+              "effective_time": "20260401",
+              "openfda": {
+                "brand_name": [
+                  "Synthetic label"
+                ],
+                "spl_set_id": [
+                  "00000000-0000-4000-8000-000000001635"
+                ]
+              },
+              "indications_and_usage": [
+                "Synthetic indication."
+              ],
+              "warnings_and_cautions": [
+                1635
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

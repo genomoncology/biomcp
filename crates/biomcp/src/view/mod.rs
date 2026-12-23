@@ -4,26 +4,37 @@ mod cell_line;
 mod escape;
 mod help;
 mod hints;
+mod marks;
 pub(crate) mod protein;
+mod search;
+mod table;
+#[cfg(test)]
+mod tests;
 use biomcp_types::{Help, ResponseBody};
-use escape::{escape, source_link};
+use escape::{Form, source_link};
 use serde_json::Value;
-use std::{collections::BTreeSet, io};
+use std::io;
+use table::table;
 
+/// The Markdown page a person reads.
 pub(crate) fn markdown(value: &Value) -> io::Result<Vec<u8>> {
-    let value = &crate::key_order::sorted(value);
-    let identity = value
-        .get("schema")
-        .and_then(Value::as_str)
-        .unwrap_or_default();
-    let capped = cell_line::capped(identity, value);
-    let value = capped.as_ref().unwrap_or(value);
+    write(value, Form::Page)
+}
+/// The same page with every source character coded, for the `fetch` tool to decode.
+pub(crate) fn coded(value: &Value) -> io::Result<Vec<u8>> {
+    write(value, Form::Coded)
+}
+fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
+    let value = &arranged(value, form);
+    let identity = schema_id(value);
     let schema: Value = crate::schema::find(identity)
         .map(serde_json::from_str)
         .transpose()?
         .unwrap_or(Value::Null);
     let hint = hints::find(identity);
     let mut out = String::new();
+    let filled = crate::plain::view(value, &mut out);
+    let value = filled.as_ref().unwrap_or(value);
     if let Some(note) = protein::note(value) {
         out.push_str(note);
         out.push_str("\n\n");
@@ -41,7 +52,7 @@ pub(crate) fn markdown(value: &Value) -> io::Result<Vec<u8>> {
             .flatten()
         {
             if source.get("state").and_then(Value::as_str) == Some("ok") {
-                no_data(&source["source"], None, &mut out);
+                no_data(&source["source"], None, form, &mut out);
             }
         }
     }
@@ -58,18 +69,18 @@ pub(crate) fn markdown(value: &Value) -> io::Result<Vec<u8>> {
             .flatten()
         {
             if notice.get("kind").and_then(Value::as_str) == Some("litvar-rsid-hint") {
-                out.push_str(&scalar(&notice["message"]));
+                out.push_str(&form.block(&plain(&notice["message"])));
                 out.push_str("\n\n");
             }
             if notice.get("kind").and_then(Value::as_str) == Some("pubmed-warning") {
                 out.push_str("**PubMed warning ");
-                out.push_str(&scalar(&notice["name"]));
+                out.push_str(&scalar(&notice["name"], form));
                 out.push_str(":** ");
-                out.push_str(&scalar(&notice["phrases"]));
+                out.push_str(&form.labelled(&plain(&notice["phrases"])));
                 out.push_str("\n\n");
             } else if notice.get("kind").and_then(Value::as_str) == Some("not-found-words") {
                 out.push_str("**PubMed dropped supplied words:** ");
-                out.push_str(&scalar(&notice["words"]));
+                out.push_str(&form.labelled(&plain(&notice["words"])));
                 out.push_str("\n\n");
             }
         }
@@ -81,6 +92,9 @@ pub(crate) fn markdown(value: &Value) -> io::Result<Vec<u8>> {
         root: &schema,
         hint,
         source_links: false,
+        search: search::columns(identity).filter(|_| matches!(form, Form::Page)),
+        reader_marks: matches!(form, Form::Page) && marks::written_by_reader(identity),
+        form,
     };
     if identity == Help::SCHEMA {
         help::render(value, &mut out);
@@ -89,17 +103,37 @@ pub(crate) fn markdown(value: &Value) -> io::Result<Vec<u8>> {
     }
     Ok(out.into_bytes())
 }
+fn schema_id(value: &Value) -> &str {
+    value
+        .get("schema")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+}
+// The reply in reading order. The `fetch` tool's text and help keep their own.
+fn arranged(value: &Value, form: Form) -> Value {
+    let mut value = crate::key_order::sorted(value);
+    if matches!(form, Form::Page) && schema_id(&value) != Help::SCHEMA {
+        crate::key_order::answer_first(&mut value);
+    }
+    cell_line::capped(schema_id(&value), &value).unwrap_or(value)
+}
 struct View<'a> {
     root: &'a Value,
     hint: Option<&'a hints::Hint>,
     source_links: bool,
+    /// The leading columns of the search rows this part of the reply holds.
+    search: Option<&'static [search::Column]>,
+    /// Markdown fields hold the article reader's marks, which a page leaves out.
+    reader_marks: bool,
+    form: Form,
 }
 impl View<'_> {
     fn object(&self, value: &Value, schema: &Value, depth: usize, out: &mut String) {
         let Some(fields) = value.as_object() else {
             return;
         };
-        state_note(value, out);
+        let form = self.form;
+        state_note(value, form, out);
         let arm_section = fields
             .get("arms")
             .and_then(Value::as_array)
@@ -120,32 +154,35 @@ impl View<'_> {
                 continue;
             }
             if (value.is_object() || value.is_array()) && nonfinite(value).is_none() {
-                heading(name, depth, out);
-                if typed_step(value, node, self.root, out) {
+                heading(name, depth, form, out);
+                if typed_step(value, node, self.root, form, out) {
                     continue;
                 } else if name == "next" {
-                    steps(value, node, self.root, out);
+                    steps(value, node, self.root, form, out);
                 } else if !(name == "parts"
                     && self
                         .hint
                         .is_some_and(|hint| hint.schema == biomcp_types::ArticleCards::SCHEMA)
-                    && article::parts(value, out))
+                    && article::parts(value, form, out))
                 {
                     View {
-                        root: self.root,
-                        hint: self.hint,
                         source_links: depth == 2 && name == "sources",
+                        search: self.search.filter(|_| {
+                            matches!((depth, name.as_str()), (2, "result") | (3, "items"))
+                        }),
+                        ..*self
                     }
                     .render(value, node, depth + 1, out);
                 }
-            } else if self.source_links && name == "terms_url" {
-                out.push_str(&format!(
-                    "**{}:** {}\n\n",
-                    escape(name),
-                    source_link(value.as_str().unwrap_or_default())
-                ));
             } else {
-                out.push_str(&format!("**{}:** {}\n\n", escape(name), scalar(value)));
+                let text = if self.source_links && name == "terms_url" {
+                    source_link(value.as_str().unwrap_or_default())
+                } else if self.reader_marks && contains_markdown(node, self.root) {
+                    form.labelled(&marks::words(&plain(value)))
+                } else {
+                    form.labelled(&plain(value))
+                };
+                out.push_str(&format!("**{}:** {text}\n\n", form.line(name)));
             }
         }
         if let Some((arms, item_schema)) = arm_section {
@@ -161,14 +198,15 @@ impl View<'_> {
         out: &mut String,
     ) {
         let depth = depth.min(4);
-        heading("arms", depth, out);
+        heading("arms", depth, self.form, out);
         for arm in arms {
             let mut criteria = arm.clone();
             let title = criteria
                 .as_object_mut()
                 .and_then(|fields| fields.remove("heading"));
             if let Some(title) = title.as_ref().and_then(Value::as_str) {
-                out.push_str(&format!("{} {}\n\n", "#".repeat(depth + 1), escape(title)));
+                let title = self.form.line(title);
+                out.push_str(&format!("{} {title}\n\n", "#".repeat(depth + 1)));
             }
             self.object(&criteria, item_schema, depth + 2, out);
         }
@@ -179,7 +217,7 @@ impl View<'_> {
             Value::Object(_) => self.object(value, schema, depth, out),
             Value::Array(items) => self.array(items, schema, depth, out),
             _ => {
-                out.push_str(&scalar(value));
+                out.push_str(&self.form.block(&plain(value)));
                 out.push_str("\n\n");
             }
         }
@@ -192,7 +230,7 @@ impl View<'_> {
                 .all(|value| projected_step(value, item_schema, self.root))
         {
             for item in items {
-                typed_step(item, item_schema, self.root, out);
+                typed_step(item, item_schema, self.root, self.form, out);
             }
             return;
         }
@@ -200,12 +238,18 @@ impl View<'_> {
             out.push_str("None\n\n");
             return;
         }
-        if let Some(hint) = self.hint.filter(|h| !h.title.is_empty())
+        if let Some(columns) = self.search.filter(|_| items.iter().all(Value::is_object)) {
+            for item in items {
+                table_notes(item, self.form, out);
+            }
+            table::search(items, columns, self.form, out);
+        } else if let Some(hint) = self.hint.filter(|h| !h.title.is_empty())
             && items.iter().any(|item| item.pointer(hint.title).is_some())
         {
             for item in items {
                 let title = item.pointer(hint.title).or_else(|| item.get("input"));
-                out.push_str(&format!("# {}\n\n", title.map_or_else(String::new, scalar)));
+                let title = title.map_or_else(String::new, |title| scalar(title, self.form));
+                out.push_str(&format!("# {title}\n\n"));
                 self.object(item, item_schema, depth, out);
             }
         } else if items.iter().all(Value::is_object)
@@ -213,12 +257,13 @@ impl View<'_> {
             && !contains_markdown(item_schema, self.root)
         {
             for item in items {
-                table_notes(item, out);
+                table_notes(item, self.form, out);
             }
             table(
                 items,
                 self.hint.map_or(&[], |h| h.columns),
                 self.source_links,
+                self.form,
                 out,
             );
         } else {
@@ -226,7 +271,9 @@ impl View<'_> {
                 if item.is_object() {
                     self.object(item, item_schema, depth, out);
                 } else {
-                    out.push_str(&format!("- {}\n", scalar(item)));
+                    // Later lines line up with the first, so they stay in the item.
+                    let text = self.form.block(&plain(item)).replace('\n', "\n  ");
+                    out.push_str(&format!("- {text}\n"));
                 }
             }
             out.push('\n');
@@ -234,11 +281,11 @@ impl View<'_> {
     }
 }
 // Tables flatten nested objects, so visit their source states before flattening.
-fn table_notes(value: &Value, out: &mut String) {
-    state_note(value, out);
+fn table_notes(value: &Value, form: Form, out: &mut String) {
+    state_note(value, form, out);
     if let Some(fields) = value.as_object() {
         for field in fields.values().filter(|field| field.is_object()) {
-            table_notes(field, out);
+            table_notes(field, form, out);
         }
     }
 }
@@ -248,7 +295,8 @@ fn gnomad_lookup(record: &Value) -> bool {
 }
 
 // An empty answer names what the source was asked, so it does not read as a failed join.
-fn no_data(source: &Value, record: Option<&Value>, out: &mut String) {
+fn no_data(source: &Value, record: Option<&Value>, form: Form, out: &mut String) {
+    let scalar = |value: &Value| scalar(value, form);
     if source.as_str() == Some("gnomad")
         && let Some(record) = record.filter(|record| gnomad_lookup(record))
     {
@@ -267,7 +315,7 @@ fn no_data(source: &Value, record: Option<&Value>, out: &mut String) {
                 .and_then(Value::as_str)
             {
                 Some(namespace) if namespace != "unknown" => {
-                    format!(" for {}:{}", escape(namespace), scalar(id))
+                    format!(" for {}:{}", form.line(namespace), scalar(id))
                 }
                 _ => format!(" for {}", scalar(id)),
             }
@@ -275,12 +323,13 @@ fn no_data(source: &Value, record: Option<&Value>, out: &mut String) {
         .unwrap_or_default();
     out.push_str(&format!("{} returned no data{asked}.\n\n", scalar(source)));
 }
-fn state_note(value: &Value, out: &mut String) {
+fn state_note(value: &Value, form: Form, out: &mut String) {
+    let scalar = |value: &Value| scalar(value, form);
     let Some(source) = value.get("source").filter(|source| source.is_string()) else {
         return;
     };
     match value.get("state").and_then(Value::as_str) {
-        Some("empty") => no_data(source, value.get("record"), out),
+        Some("empty") => no_data(source, value.get("record"), form, out),
         Some("unavailable" | "failed") => {
             if let Some(reason) = value.get("reason") {
                 if reason.as_str() == Some("out-of-scope") {
@@ -306,11 +355,11 @@ fn eligibility_arm_schema<'a>(node: &'a Value, root: &'a Value) -> Option<&'a Va
         .then_some(item)
 }
 
-fn heading(name: &str, depth: usize, out: &mut String) {
+fn heading(name: &str, depth: usize, form: Form, out: &mut String) {
     out.push_str(&format!(
         "{} {}\n\n",
         "#".repeat(depth.min(6)),
-        escape(&label(name))
+        form.line(&label(name))
     ));
 }
 fn label(name: &str) -> String {
@@ -320,15 +369,14 @@ fn label(name: &str) -> String {
         c.to_uppercase().collect::<String>() + chars.as_str()
     })
 }
-fn scalar(value: &Value) -> String {
-    if let Some(label) = nonfinite(value) {
-        return label.to_owned();
-    }
-    escape(
-        &value
-            .as_str()
-            .map_or_else(|| value.to_string(), str::to_owned),
-    )
+// A value in a table cell, heading or label, on one line.
+fn scalar(value: &Value, form: Form) -> String {
+    form.line(&plain(value))
+}
+fn plain(value: &Value) -> String {
+    nonfinite(value)
+        .or_else(|| value.as_str())
+        .map_or_else(|| value.to_string(), str::to_owned)
 }
 // The native scalar union has exactly one field. Do not reinterpret source metadata objects.
 fn nonfinite(value: &Value) -> Option<&'static str> {
@@ -340,25 +388,6 @@ fn nonfinite(value: &Value) -> Option<&'static str> {
         _ => None,
     }
 }
-fn leaf_paths(value: &Value, prefix: &str, fields: &mut BTreeSet<String>) {
-    if nonfinite(value).is_some() {
-        fields.insert(prefix.to_owned());
-        return;
-    }
-    if let Some(object) = value.as_object().filter(|o| !o.is_empty()) {
-        for (key, value) in object {
-            let key = key.replace('~', "~0").replace('/', "~1");
-            let path = if prefix.is_empty() {
-                key
-            } else {
-                format!("{prefix}/{key}")
-            };
-            leaf_paths(value, &path, fields);
-        }
-    } else {
-        fields.insert(prefix.to_owned());
-    }
-}
 // Nested record collections need their own headings and tables, rather than
 // escaped JSON inside one cell of their parent's table.
 fn nested_records(value: &Value) -> bool {
@@ -367,55 +396,6 @@ fn nested_records(value: &Value) -> bool {
         Value::Array(items) => items.iter().any(|item| item.is_object() || item.is_array()),
         _ => false,
     }
-}
-fn table(items: &[Value], preferred: &[&str], source_links: bool, out: &mut String) {
-    let mut fields = BTreeSet::new();
-    for item in items {
-        leaf_paths(item, "", &mut fields);
-    }
-    let mut columns: Vec<_> = preferred
-        .iter()
-        .copied()
-        .filter(|k| fields.contains(*k))
-        .collect();
-    columns.extend(
-        fields
-            .iter()
-            .map(String::as_str)
-            .filter(|k| !preferred.contains(k)),
-    );
-    out.push_str("| ");
-    out.push_str(
-        &columns
-            .iter()
-            .map(|name| escape(&label(name)))
-            .collect::<Vec<_>>()
-            .join(" | "),
-    );
-    out.push_str(" |\n| ");
-    out.push_str(&vec!["---"; columns.len()].join(" | "));
-    out.push_str(" |\n");
-    for item in items {
-        out.push_str("| ");
-        out.push_str(
-            &columns
-                .iter()
-                .map(|name| {
-                    item.pointer(&format!("/{name}"))
-                        .map_or_else(String::new, |value| {
-                            if source_links && *name == "terms_url" {
-                                source_link(value.as_str().unwrap_or_default())
-                            } else {
-                                scalar(value)
-                            }
-                        })
-                })
-                .collect::<Vec<_>>()
-                .join(" | "),
-        );
-        out.push_str(" |\n");
-    }
-    out.push('\n');
 }
 // Fenced command text retains shell syntax while making terminal controls visible.
 fn controls(text: &str) -> String {
@@ -436,12 +416,12 @@ fn projected_step(value: &Value, schema: &Value, root: &Value) -> bool {
             .iter()
             .any(String::is_empty)
 }
-fn typed_step(value: &Value, schema: &Value, root: &Value, out: &mut String) -> bool {
+fn typed_step(value: &Value, schema: &Value, root: &Value, form: Form, out: &mut String) -> bool {
     if !projected_step(value, schema, root) {
         return false;
     }
     if let Some(kind) = value.get("kind") {
-        out.push_str(&format!("**{}:**\n\n", scalar(kind)));
+        out.push_str(&format!("**{}:**\n\n", scalar(kind, form)));
     }
     let call = serde_json::json!({"name":value["name"],"arguments":value["arguments"]}).to_string();
     let longest = call.split(|ch| ch != '`').map(str::len).max().unwrap_or(0);
@@ -450,17 +430,17 @@ fn typed_step(value: &Value, schema: &Value, root: &Value, out: &mut String) -> 
     true
 }
 
-fn steps(value: &Value, schema: &Value, root: &Value, out: &mut String) {
+fn steps(value: &Value, schema: &Value, root: &Value, form: Form, out: &mut String) {
     let item = member(schema, "items", root).unwrap_or(schema);
     for step in value.as_array().into_iter().flatten() {
-        if typed_step(step, item, root, out) {
+        if typed_step(step, item, root, form, out) {
             continue;
         }
         let Some(args) = step.get("args").and_then(Value::as_array) else {
             continue;
         };
         if let Some(kind) = step.get("kind") {
-            out.push_str(&format!("**{}:**\n\n", scalar(kind)));
+            out.push_str(&format!("**{}:**\n\n", scalar(kind, form)));
         }
         let args = args
             .iter()

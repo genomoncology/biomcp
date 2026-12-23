@@ -1,6 +1,9 @@
 ---
 title: Local bundles, the cache and offline use
-description: How BioMCP 1.0 stores source bundles and cached replies, how to synchronize a bundle with biomcp sync, work offline with --offline, bypass the cache with --fresh, and clean the store.
+head:
+  - tag: title
+    content: "Download data and work offline | BioMCP"
+description: "Download local copies of sources such as ClinGen, HGNC and EMA, run lookups without a network connection, and clear saved replies."
 goal: The reader synchronizes the bundles they need, runs a command offline, forces a fresh request, and cleans expired cache entries.
 reader: A BioMCP user preparing a machine, working without a network, or troubleshooting stale data
 kind: how-to
@@ -9,7 +12,7 @@ verified: 2026-12-08
 import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
 
-BioMCP <Fact k="version" /> keeps two kinds of local data. Bundles are whole downloads of a source, such as HGNC or DDInter, that commands read locally. The cache holds recent replies so a repeated command answers without a request. Both live in the store in your cache folder, `~/.cache/biomcp/` on Linux.
+BioMCP keeps two kinds of data on your computer: bundles and a cache. Bundles are whole downloads of a source, such as HGNC or DDInter, that commands read locally. The cache holds recent replies so a repeated command answers without a request. Both live in the store in your cache folder, `~/.cache/biomcp/` on Linux.
 
 ## When to synchronize
 

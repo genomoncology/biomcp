@@ -1,6 +1,9 @@
 ---
 title: Write config.json
-description: Set BioMCP 1.0's config.json for output format, disabled sources, a company proxy, a CA bundle and HTTP allowed hosts, and recognize the error a misspelled setting causes.
+head:
+  - tag: title
+    content: "Set up the BioMCP config.json file"
+description: "Set the output format, disabled sources, a company proxy or a custom certificate in config.json, and fix the error a misspelled setting causes."
 goal: The reader writes a valid config.json, configures a company proxy and certificate bundle, and fixes a file BioMCP rejects.
 reader: A BioMCP user on a company network, a commercial user turning sources off, or anyone setting a default format
 kind: how-to
@@ -31,7 +34,7 @@ A commercial user's configuration, for example:
 
 ## Company networks
 
-Without `proxy`, BioMCP reads proxy settings from the environment and prefers lowercase names when both forms are set. `NO_PROXY` and `no_proxy` accept hostnames, IPv4 and IPv6 addresses, IP ranges in CIDR notation, `.domain`, `*.domain`, optional ports and `*`. BioMCP refuses publisher PDF downloads when a proxy applies. A network that inspects TLS needs its root certificate in `ca_bundle`:
+Without `proxy`, BioMCP reads proxy settings from the environment and prefers lowercase names when both forms are set. `NO_PROXY` and `no_proxy` accept hostnames, IPv4 and IPv6 addresses, IP ranges in CIDR notation, `.domain`, `*.domain`, optional ports and `*`. BioMCP refuses publisher PDF downloads when a proxy applies. A network that inspects TLS needs its root certificate in `ca_bundle`, which adds to the certificates your system already trusts:
 
 ```json
 {

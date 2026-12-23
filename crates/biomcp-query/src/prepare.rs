@@ -6,6 +6,7 @@ impl Action {
     pub fn prepare(self) -> Result<Self, UsageError> {
         let action = prepare_disease(self).map_err(selector_error)?;
         drug_selector(&action)?;
+        crate::drug::section_name::check(&action)?;
         if let Some(error) = unsupported(&action) {
             return Err(error);
         }

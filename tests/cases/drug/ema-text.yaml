@@ -42,8 +42,8 @@
       "expect": {
         "": {
           "includes_all_of": [
-            "&lt;10 mg",
-            "&gt;2 mg"
+            "at doses <10 mg or >2 mg",
+            "\\&unknown; AT&T"
           ]
         }
       }

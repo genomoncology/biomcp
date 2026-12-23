@@ -1,6 +1,9 @@
 ---
 title: Read BioMCP results
-description: How to read a BioMCP 1.0 reply, its JSON envelope, status, source outcomes and next commands, and why an empty result is not an absence.
+head:
+  - tag: title
+    content: "Read BioMCP results: sources, status and gaps"
+description: "How to read a BioMCP reply: what was found, which source answered, which source failed, and why an empty result does not prove that nothing exists."
 goal: The reader can read any BioMCP reply, tell complete from partial, absent and failed, and knows what an empty result does and does not show.
 reader: A BioMCP user or developer parsing replies, often from an agent
 kind: explanation
@@ -10,7 +13,7 @@ import Example from '../../components/Example.astro';
 import Fact from '../../components/Fact.astro';
 import EnvelopeTable from '../../components/EnvelopeTable.astro';
 
-What does a BioMCP <Fact k="version" /> reply tell you, and what does it leave out? JSON data commands use a common envelope across [entities](/reference/entities/). Errors use a separate envelope.
+Every BioMCP reply says what was found, which source answered and what is missing. Data commands put this in the same JSON envelope for every [entity](/reference/entities/). Errors use a separate envelope.
 
 ## The short answer
 

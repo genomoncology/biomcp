@@ -6,8 +6,9 @@
   page: /how-to/find-trials/
   reference: /reference/commands/search-trial/
 - id: kras-g12c-lung-trials
-  description: Find recruiting KRAS G12C lung cancer trials and open their registry records with BioMCP.
   question: How do I find recruiting trials for KRAS G12C non-small cell lung cancer?
+  title: "KRAS G12C lung cancer trials: find recruiting ones | BioMCP"
+  description: "Search ClinicalTrials.gov for recruiting KRAS G12C non-small cell lung cancer trials, open each record, and see which trials a search can miss."
   source: product
   frequency: a common first agent task for trial search
   rank: 7
@@ -16,7 +17,7 @@
   answers_page: true
   example: a-kras-g12c-trials
   answer: |
-    Search ClinicalTrials.gov with the condition, the variant text and the status: `biomcp search trial --condition "non-small cell lung cancer" --variant "KRAS G12C" --status RECRUITING`. This BioMCP 1.0 run returns the first three recruiting trials that mention KRAS G12C in their registry text for that condition.
+    Search ClinicalTrials.gov through BioMCP for the condition, the variant and the status: `biomcp search trial --condition "non-small cell lung cancer" --variant "KRAS G12C" --status RECRUITING`. The example lists the first three recruiting trials whose registry text mentions KRAS G12C for that condition.
   why: |
     `--condition` searches the registry's condition field, `--variant` searches general text and eligibility criteria, including alternate spellings, and `--status RECRUITING` keeps trials whose overall status is recruiting. The registry ranks the results. Each NCT identifier goes to `biomcp get trial NCT eligibility` for the eligibility text.
   limits: |
@@ -26,6 +27,8 @@
     title: "The registered title. The `cut` filter shortens it to 56 characters and adds …."
 - id: trials-near-location
   question: How do I find clinical trials near a location?
+  title: "Find clinical trials near a location | BioMCP"
+  description: "Search ClinicalTrials.gov by distance from a latitude and longitude with one command. The example finds recruiting melanoma trials near New York City."
   source: product
   frequency: listed from --lat, --lon and --distance
   rank: 22
@@ -34,7 +37,7 @@
   answers_page: true
   example: a-trials-near
   answer: |
-    Add `--lat`, `--lon` and `--distance` with units to `biomcp search trial`. This example finds recruiting melanoma trials with a site within 50 miles of New York City.
+    Add a latitude, a longitude and a distance to `biomcp search trial`: `--lat`, `--lon` and `--distance`, with `mi` or `km`. BioMCP returns the ClinicalTrials.gov trials with a site in that range. The example finds recruiting melanoma trials with a site within 50 miles of New York City.
   note: |
     Use signed decimal coordinates. Both `--lon -74.0060` and `--lon=-74.0060` are valid.
   why: |
@@ -46,6 +49,8 @@
     title: "The registered title, cut to 56 characters by the `cut` filter."
 - id: trials-for-drug
   question: How do I find clinical trials that test a specific drug?
+  title: "Find clinical trials that test a specific drug | BioMCP"
+  description: "Search ClinicalTrials.gov by drug name and recruitment status with one command. The example lists recruiting trials that match sotorasib."
   source: product
   frequency: listed from --intervention; 0.9 drug trials helper
   rank: 24
@@ -54,7 +59,7 @@
   answers_page: true
   example: a-trials-intervention
   answer: |
-    Use `--intervention` with the drug name: `biomcp search trial --intervention sotorasib --status RECRUITING`. This BioMCP 1.0 run returns recruiting trials whose registered interventions or text match sotorasib.
+    Search by drug name with `--intervention`: `biomcp search trial --intervention sotorasib --status RECRUITING`. BioMCP returns the recruiting ClinicalTrials.gov trials whose registered interventions or text match the drug. The example lists three for sotorasib.
   why: |
     `--intervention` searches the registry's intervention field. When BioMCP identifies one drug, it can include a bounded set of other names from drug sources. The reply lists the names searched. Use `--exact-term` to keep the typed text.
   limits: |
@@ -71,6 +76,8 @@
   reference: /reference/commands/get-trial/
 - id: trials-with-results
   question: How do I count trials that have posted results?
+  title: "Count clinical trials with posted results | BioMCP"
+  description: "Count the trials for a condition that have results posted on ClinicalTrials.gov, using one command. The example counts melanoma trials."
   source: product
   frequency: listed from --has-results and --count-only
   rank: 41
@@ -79,7 +86,7 @@
   answers_page: true
   example: a-trials-results
   answer: |
-    Combine `--has-results` with `--count-only`. BioMCP returns ClinicalTrials.gov's own total without rows. This BioMCP 1.0 run counts melanoma trials with posted results.
+    Add `--has-results` and `--count-only` to `biomcp search trial`. BioMCP returns ClinicalTrials.gov's own total without listing the trials. The example counts the melanoma trials with posted results.
   why: |
     `--has-results` keeps trials with results posted to the registry. `--count-only` asks the registry for its total and returns it as the source's `count`.
   limits: |

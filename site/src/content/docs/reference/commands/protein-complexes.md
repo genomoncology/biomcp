@@ -1,13 +1,16 @@
 ---
 title: biomcp protein complexes
-description: "The BioMCP 1.0.0 command biomcp protein complexes: Lists the
-  Complex Portal complexes that hold one protein, five at a time."
+head:
+  - tag: title
+    content: biomcp protein complexes command reference
+description: "biomcp protein complexes: Lists the Complex Portal complexes that
+  hold one protein, five at a time. See its options, limits and reply."
 goal: Look up the arguments, sections and examples of biomcp protein complexes.
 reader: A BioMCP user or agent checking one command
 sidebar:
   label: protein complexes
 kind: reference
-verified: 2026-12-13
+verified: 2026-12-21
 ---
 
 List human Complex Portal complexes. Sources: complex-portal.
@@ -41,8 +44,8 @@ biomcp protein complexes P00533 --limit 1
 
 ## Reply
 
-The reply is one JSON object. Its schema is [`biomcp.protein-complexes/7`](/reference/schemas/biomcp-protein-complexes-7/), whose page lists its fields.
+The reply is one JSON object. Its format is [`biomcp.protein-complexes/7`](/schemas/protein-complexes.json). [Reply formats](/reference/schemas/) explains how to read it.
 
 ## Next
 
-The [protein guide](/user-guide/protein/) shows an example. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
+[Genes and proteins](/genes-and-proteins/) shows examples. [Exit codes](/reference/error-codes/) gives what each exit code means, and [global options](/reference/global-options/) the options every command takes.
