@@ -1,6 +1,6 @@
 # 1660 — The boxed warning sentence says when other labels were not checked
 
-Status: OPEN.
+Status: COMPLETE. Landed by hand at ce5802b86.
 
 Worth: A, because a clinician who asks for a drug's label can be told it has no boxed warning section and stop there, while most labels for that drug have one.
 
