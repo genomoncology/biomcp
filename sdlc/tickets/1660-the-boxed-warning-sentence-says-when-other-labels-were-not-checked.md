@@ -74,3 +74,11 @@ Vemurafenib has one label and gets no closing sentences. Warfarin's label has th
 | `drug/label-no-boxed-warning` | 2600 | 2609 | 2640 |
 | `drug/label-brand-prefix-many` | 4520 | 4522 | 4560 |
 | `drug/label-section-elsewhere` | 4440 | 4444 | 4480 |
+
+**Red, then green.** With main's code and the new expectations, the cases under `drug/label-` gave 117 passed and 4 failed: the new case, `label-boxed-warning`, `label-no-boxed-warning` and `label-brand-prefix-many`, each on `boxed_warning_notice`. With the change, all 324 cases under `drug/` pass, and so does the whole case suite (2,158 passed, 2 left out by default).
+
+**The printed commands were run as printed** in a shell on live data, for `"flecainide acetate"`, `"insulin glargine"`, `"lidocaine and prilocaine"`, Tambocor and Sudafed. Each answered, and its count matched the sentence: 34 others of 35, 11 of 12, 17 of 18, 34 of 35 and 16 of 17.
+
+**Other checks that pass, through `quick`:** lint, the ratchets, `make site-build`, `scripts/check_docs.py`, the help examples, and the query and types tests. The schema check reports no changed schema inputs.
+
+**Not run.** `make handoff-check`, on the PM's instruction. `make docs-check` stops at its first step under `quick`, which has no Git history to compare help routes with. Its reference tests, help examples and README cases passed when run on their own or in the case suite; its release script tests did not run.

@@ -41,13 +41,13 @@ mod who_eml;
 mod widen;
 pub(crate) mod withdrawals;
 use crate::{Ctx, Outcome, status};
-pub(crate) use openfda_label::others_unchecked;
 /// Search selected-source records, consulting source-stated names only after an empty lookup.
 pub(crate) use aliases::search as search_with_aliases;
 use biomcp_adapters::mychem;
 use biomcp_types::{
     DrugGet, DrugPage, DrugSearch, DrugSource, PageInfo, Request, Source, StepKind,
 };
+pub(crate) use openfda_label::others_unchecked;
 /// Search an openFDA drug source and name each typed value sent as other words (0841).
 fn openfda_search(cx: &Ctx<'_>, query: &DrugSearch) -> Option<Outcome> {
     let (mut out, source, values) = match query.source() {
