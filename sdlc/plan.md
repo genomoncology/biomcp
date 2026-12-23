@@ -22,10 +22,11 @@ Landed: search tables show what the search matched (1661), and a rejected key fr
 1. A server renews its GTR copy without running out of memory (1664).
 2. What was asked helps choose the record: drug labels first, then disease names, prevalence and variants (1665).
 3. A brand's numbers say whose they are (1666).
+4. The star count in the site's header keeps itself current (1667).
 
 A question that 1.0.1 answers is still answered; only a wrong choice or a refusal changes. A bug joins only if someone would be misled or stopped by it, and the ticket says who reported it.
 
-**Done when:** 1663 to 1666 have landed, the [release checks](decisions/what-does-the-release-run-check.md) pass, and Ian says it ships.
+**Done when:** 1663 to 1667 have landed, the [release checks](decisions/what-does-the-release-run-check.md) pass, and Ian says it ships.
 
 ## Milestone: later
 
