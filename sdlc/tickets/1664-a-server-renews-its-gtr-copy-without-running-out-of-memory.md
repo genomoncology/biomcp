@@ -20,9 +20,16 @@ GTR has three files: test versions, test relations and the full XML release, abo
 
 Separately, `refresh_if_due` waits a full period after a failure, so one failed renewal would leave a 7-day copy 14 days old.
 
+**More memory alone doesn't fix it.** The same run with 1,792 MB, later on December 23, renewed GTR in 121 seconds, but:
+
+- The program's own memory peaked at 1,317 MB and stayed at 924 MB afterwards.
+- For about 20 seconds just before GTR was published, every health check failed (503 after 2 seconds) and one question waited 20 seconds. Another server on the same machine, not renewing, answered normally. A host that checks health every 15 seconds could replace the server, and the new one would start the renewal again.
+- GenCC answered 429 (too many requests), so its copy stayed old. Today it would wait a full period.
+
 ## Decisions
 
 - **Read and store all three files in pieces.** Download to a temporary file, then parse and stage rows in small batches. Fixing only the XML file isn't enough.
+- **The server keeps answering while a copy is swapped in.** Find what blocks it for 20 seconds, and fix that too.
 - **All or nothing stays.** A reader sees the whole old copy or the whole new one. A failure at any point keeps the old copy and says why, as now.
 - Temporary files are removed on success, on failure and at the next start after a kill.
 - **Retry a failed renewal after an hour**, not after a full period. A source that says when to retry is obeyed.
@@ -31,7 +38,7 @@ Separately, `refresh_if_due` waits a full period after a failure, so one failed 
 
 ## Proof
 
-- One renewal of every copy at half a processor and 1,024 MB: nothing is killed, memory peaks under 60%, and questions asked throughout are answered. Report the peak and the time for GTR, before and after.
+- One renewal of every copy at half a processor and 1,024 MB: nothing is killed, memory peaks under 60%, no health check fails or takes over a second, and questions asked throughout are answered. Memory falls back afterwards, so a second renewal starts from the same place. Report the peak and the time for GTR, before and after.
 - The stored GTR rows are the same as those 1.0.1 stores from the same files.
 - Tests: a part that fails halfway keeps the old copy whole; a stop during a renewal leaves no temporary file after the next start; a failure is tried again after an hour, and a success is not. Tests wait for the event, not for a number of seconds.
 
