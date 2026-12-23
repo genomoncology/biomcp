@@ -82,3 +82,5 @@ Vemurafenib has one label and gets no closing sentences. Warfarin's label has th
 **Other checks that pass, through `quick`:** lint, the ratchets, `make site-build`, `scripts/check_docs.py`, the help examples, and the query and types tests. The schema check reports no changed schema inputs.
 
 **Not run.** `make handoff-check`, on the PM's instruction. `make docs-check` stops at its first step under `quick`, which has no Git history to compare help routes with. Its reference tests, help examples and README cases passed when run on their own or in the case suite; its release script tests did not run.
+
+**Added by the PM after the handoff, December 22, 2026.** The practice release failed to build on Windows: `usize: From<i32>` in `terminal_width` (`crates/biomcp/src/command/encoding.rs`), because the width used where the terminal can't be asked had no stated type. It came with the plain-text help, and only a Windows build shows it. It is now `0_u16`. The change list no longer says that abstracts have no backslashes, because `get article 30651100 --format md` shows `HLA-B\*57:01`. One planning page links to a skill page that still exists.

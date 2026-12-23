@@ -180,7 +180,7 @@ fn terminal_width() -> Option<usize> {
         #[cfg(unix)]
         let columns = rustix::termios::tcgetwinsize(&stdout).map_or(0, |size| size.ws_col);
         #[cfg(not(unix))]
-        let columns = 0;
+        let columns = 0_u16;
         match columns {
             0 => 80,
             columns => usize::from(columns).max(40),

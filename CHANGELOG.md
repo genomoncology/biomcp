@@ -13,7 +13,7 @@ This release fixes what new users ran into in 1.0.0. It removes no command, opti
 
 - `biomcp --help` is a short page of plain text. Pipes, files, `--format json` and MCP keep the JSON. An agent that runs commands inside a terminal session adds `--format json`.
 - Error lines say what to type, with a real example, and name most of what 1.0 removed.
-- With `--format md`, the answer comes first. Search tables have at most eight named columns and list the fields they leave out. Abstracts read as plain words, without the backslashes and formatting marks 1.0.0 showed.
+- With `--format md`, the answer comes first. Search tables have at most eight named columns and list the fields they leave out. Abstracts read as plain words, without the formatting marks 1.0.0 showed. A backslash stays where Markdown would read a character as formatting, as in `HLA-B\*57:01`.
 - The installer says when its folder isn't on your `PATH` and prints the line that fixes it for bash, zsh or fish.
 
 ### Keys and health
