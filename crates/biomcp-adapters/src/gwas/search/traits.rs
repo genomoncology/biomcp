@@ -7,8 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 const PATH: &str = "/efo-traits";
 const TRAITS: Endpoint = SPEC.get(PATH).fresh(Freshness::Days(1));
-const PAGE_SIZE: u32 = 10;
-const CANDIDATES: usize = 3;
+const PAGE_SIZE: u32 = 50;
 
 /// A name and ontology ID supplied by GWAS Catalog.
 #[derive(Debug, Deserialize)]
@@ -27,7 +26,7 @@ impl Reply for TraitCandidate {
     }
 }
 
-/// The exact catalog name or the nearest names on the bounded source page.
+/// The exact catalog name or the matching names on the bounded source page.
 #[derive(Debug)]
 pub enum TraitMatch {
     /// A catalog trait has the whole name.
@@ -36,7 +35,9 @@ pub enum TraitMatch {
     Similar {
         /// The page covered all catalog matches.
         exhaustive: bool,
-        /// Closest names on that page.
+        /// Catalog matches, including any past the page.
+        total: u64,
+        /// Every match on that page, shortest name first.
         candidates: Vec<TraitCandidate>,
     },
 }
@@ -138,9 +139,9 @@ pub fn trait_matches(leg: &Leg<'_>, name: &Text) -> Result<TraitMatch, RequestEr
         return Ok(TraitMatch::Exact);
     }
     candidates.sort_by_key(|row| row.name.as_str().chars().count());
-    candidates.truncate(CANDIDATES);
     Ok(TraitMatch::Similar {
         exhaustive: reply.page.total_elements <= u64::from(PAGE_SIZE),
+        total: reply.page.total_elements,
         candidates,
     })
 }

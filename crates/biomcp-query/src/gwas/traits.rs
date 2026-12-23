@@ -6,6 +6,11 @@ use biomcp_types::{
     GwasSearch, Reason, Request, Source, SourceNotice, SourceState, Status, StepKind,
 };
 
+/// Traits the notice names; past this it also gives the total.
+const NAMED: usize = 25;
+/// Traits offered as next searches.
+const OFFERED: usize = 3;
+
 pub(super) fn resolve(cx: &Ctx<'_>, q: &GwasSearch, deadline: Deadline<'_>, out: &mut Outcome) {
     if out.status() != Status::Complete || (q.trait_id().is_none() && q.trait_label().is_none()) {
         return;
@@ -34,10 +39,12 @@ pub(super) fn resolve(cx: &Ctx<'_>, q: &GwasSearch, deadline: Deadline<'_>, out:
     match result {
         Ok(Some(TraitMatch::Similar {
             exhaustive,
+            total,
             candidates,
         })) => {
             let names = candidates
                 .iter()
+                .take(NAMED)
                 .map(|row| format!("{} ({})", row.name, row.id))
                 .collect::<Vec<_>>()
                 .join(", ");
@@ -45,19 +52,23 @@ pub(super) fn resolve(cx: &Ctx<'_>, q: &GwasSearch, deadline: Deadline<'_>, out:
                 data_date: None,
                 message: if names.is_empty() {
                     "GWAS Catalog found no matching trait names.".into()
+                } else if candidates.len() > NAMED {
+                    format!("Similar GWAS Catalog traits ({NAMED} of {total}) include {names}.")
+                        .into()
                 } else {
                     format!("Similar GWAS Catalog traits include {names}.").into()
                 },
                 retry_after_seconds: None,
             });
-            out.next.extend(candidates.into_iter().map(|row| {
-                Step::run(
-                    StepKind::Disambiguate,
-                    &[Source::Gwas],
-                    Request::SearchGwas(q.choose_trait(row.id)),
-                    false,
-                )
-            }));
+            out.next
+                .extend(candidates.into_iter().take(OFFERED).map(|row| {
+                    Step::run(
+                        StepKind::Disambiguate,
+                        &[Source::Gwas],
+                        Request::SearchGwas(q.choose_trait(row.id)),
+                        false,
+                    )
+                }));
             let absent = exhaustive && incoming.state == SourceState::Ok;
             status::item(out, !absent, false, true);
         }
