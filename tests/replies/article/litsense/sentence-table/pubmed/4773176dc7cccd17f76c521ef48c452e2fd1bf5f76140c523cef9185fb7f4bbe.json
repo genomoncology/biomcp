@@ -1,0 +1,303 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "55f0015c3d14b4287e3665a3e8bb72475aba6ec24f5dc0c94ea12a6f4759fcee"
+  },
+  "exchanges": [
+    {
+      "fetched": 1797999075,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 203,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esummary",
+            "version": "0.3"
+          },
+          "result": {
+            "uids": [
+              "25706985",
+              "37046628"
+            ],
+            "25706985": {
+              "uid": "25706985",
+              "pubdate": "2015",
+              "epubdate": "2015 Feb 23",
+              "source": "PLoS One",
+              "authors": [
+                {
+                  "name": "Joshi M",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Rice SJ",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Liu X",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Miller B",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Belani CP",
+                  "authtype": "Author",
+                  "clusterid": ""
+                }
+              ],
+              "lastauthor": "Belani CP",
+              "title": "Trametinib with or without vemurafenib in BRAF mutated non-small cell lung cancer.",
+              "sorttitle": "trametinib with or without vemurafenib in braf mutated non small cell lung cancer",
+              "volume": "10",
+              "issue": "2",
+              "pages": "e0118210",
+              "lang": [
+                "eng"
+              ],
+              "nlmuniqueid": "101285081",
+              "issn": "",
+              "essn": "1932-6203",
+              "pubtype": [
+                "Journal Article"
+              ],
+              "recordstatus": "PubMed - indexed for MEDLINE",
+              "pubstatus": "258",
+              "articleids": [
+                {
+                  "idtype": "pubmed",
+                  "idtypen": 1,
+                  "value": "25706985"
+                },
+                {
+                  "idtype": "pmc",
+                  "idtypen": 8,
+                  "value": "PMC4338247"
+                },
+                {
+                  "idtype": "pmcid",
+                  "idtypen": 5,
+                  "value": "pmc-id: PMC4338247;"
+                },
+                {
+                  "idtype": "doi",
+                  "idtypen": 3,
+                  "value": "10.1371/journal.pone.0118210"
+                },
+                {
+                  "idtype": "pii",
+                  "idtypen": 4,
+                  "value": "PONE-D-14-40784"
+                }
+              ],
+              "history": [
+                {
+                  "pubstatus": "received",
+                  "date": "2014/09/10 00:00"
+                },
+                {
+                  "pubstatus": "accepted",
+                  "date": "2015/01/09 00:00"
+                },
+                {
+                  "pubstatus": "entrez",
+                  "date": "2015/02/24 06:00"
+                },
+                {
+                  "pubstatus": "pubmed",
+                  "date": "2015/02/24 06:00"
+                },
+                {
+                  "pubstatus": "medline",
+                  "date": "2015/11/17 06:00"
+                },
+                {
+                  "pubstatus": "pmc-release",
+                  "date": "2015/02/23 00:00"
+                }
+              ],
+              "references": [],
+              "attributes": [
+                "Has Abstract"
+              ],
+              "pmcrefcount": 38,
+              "fulljournalname": "PloS one",
+              "elocationid": "doi: 10.1371/journal.pone.0118210",
+              "doctype": "citation",
+              "srccontriblist": [],
+              "booktitle": "",
+              "medium": "",
+              "edition": "",
+              "publisherlocation": "",
+              "publishername": "",
+              "srcdate": "",
+              "reportnumber": "",
+              "availablefromurl": "",
+              "locationlabel": "",
+              "doccontriblist": [],
+              "docdate": "",
+              "bookname": "",
+              "chapter": "",
+              "sortpubdate": "2015/02/23 00:00",
+              "sortfirstauthor": "Joshi M",
+              "vernaculartitle": ""
+            },
+            "37046628": {
+              "uid": "37046628",
+              "pubdate": "2023 Mar 25",
+              "epubdate": "2023 Mar 25",
+              "source": "Cancers (Basel)",
+              "authors": [
+                {
+                  "name": "Song IW",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Vo HH",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Chen YS",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Baysal MA",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Kahle M",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Johnson A",
+                  "authtype": "Author",
+                  "clusterid": ""
+                },
+                {
+                  "name": "Tsimberidou AM",
+                  "authtype": "Author",
+                  "clusterid": ""
+                }
+              ],
+              "lastauthor": "Tsimberidou AM",
+              "title": "Precision Oncology: Evolving Clinical Trials across Tumor Types.",
+              "sorttitle": "precision oncology evolving clinical trials across tumor types",
+              "volume": "15",
+              "issue": "7",
+              "pages": "",
+              "lang": [
+                "eng"
+              ],
+              "nlmuniqueid": "101526829",
+              "issn": "2072-6694",
+              "essn": "2072-6694",
+              "pubtype": [
+                "Journal Article"
+              ],
+              "recordstatus": "PubMed",
+              "pubstatus": "3",
+              "articleids": [
+                {
+                  "idtype": "pubmed",
+                  "idtypen": 1,
+                  "value": "37046628"
+                },
+                {
+                  "idtype": "pmc",
+                  "idtypen": 8,
+                  "value": "PMC10093499"
+                },
+                {
+                  "idtype": "pmcid",
+                  "idtypen": 5,
+                  "value": "pmc-id: PMC10093499;"
+                },
+                {
+                  "idtype": "doi",
+                  "idtypen": 3,
+                  "value": "10.3390/cancers15071967"
+                },
+                {
+                  "idtype": "pii",
+                  "idtypen": 4,
+                  "value": "cancers15071967"
+                }
+              ],
+              "history": [
+                {
+                  "pubstatus": "received",
+                  "date": "2023/02/22 00:00"
+                },
+                {
+                  "pubstatus": "revised",
+                  "date": "2023/03/16 00:00"
+                },
+                {
+                  "pubstatus": "accepted",
+                  "date": "2023/03/20 00:00"
+                },
+                {
+                  "pubstatus": "medline",
+                  "date": "2023/04/14 06:01"
+                },
+                {
+                  "pubstatus": "entrez",
+                  "date": "2023/04/13 01:07"
+                },
+                {
+                  "pubstatus": "pubmed",
+                  "date": "2023/04/14 06:00"
+                },
+                {
+                  "pubstatus": "pmc-release",
+                  "date": "2023/03/25 00:00"
+                }
+              ],
+              "references": [],
+              "attributes": [
+                "Has Abstract"
+              ],
+              "pmcrefcount": 79,
+              "fulljournalname": "Cancers",
+              "elocationid": "doi: 10.3390/cancers15071967",
+              "doctype": "citation",
+              "srccontriblist": [],
+              "booktitle": "",
+              "medium": "",
+              "edition": "",
+              "publisherlocation": "",
+              "publishername": "",
+              "srcdate": "",
+              "reportnumber": "",
+              "availablefromurl": "",
+              "locationlabel": "",
+              "doccontriblist": [],
+              "docdate": "",
+              "bookname": "",
+              "chapter": "",
+              "sortpubdate": "2023/03/25 00:00",
+              "sortfirstauthor": "Song IW",
+              "vernaculartitle": ""
+            }
+          }
+        }
+      }
+    }
+  ]
+}

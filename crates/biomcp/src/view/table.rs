@@ -14,6 +14,7 @@ pub(super) fn table(
     items: &[Value],
     preferred: &[&str],
     source_links: bool,
+    between: &str,
     form: Form,
     out: &mut String,
 ) {
@@ -27,16 +28,24 @@ pub(super) fn table(
         .map(String::as_str)
         .collect();
     let shown = first(preferred.iter().copied(), &fields);
-    write(&rows, &shown, &names(&shown, &[]), source_links, form, out);
+    let names = names(&shown, &[]);
+    write(&rows, &shown, &names, between, source_links, form, out);
 }
 /// Search rows, with one line under the table naming the fields it leaves out.
-pub(super) fn search(items: &[Value], columns: &[search::Column], form: Form, out: &mut String) {
-    let rows = rows(items, columns);
+pub(super) fn search(
+    items: &[Value],
+    columns: &[search::Column],
+    between: &str,
+    form: Form,
+    out: &mut String,
+) {
+    let every_row = rows(items, columns);
+    let rows = rows(&matched(items), columns);
     let filled = |path: &str| {
         rows.iter()
             .any(|row| row.get(path).is_some_and(|parts| !parts.is_empty()))
     };
-    let fields: BTreeSet<_> = rows
+    let fields: BTreeSet<_> = every_row
         .iter()
         .flat_map(BTreeMap::keys)
         .map(String::as_str)
@@ -54,7 +63,7 @@ pub(super) fn search(items: &[Value], columns: &[search::Column], form: Form, ou
     let repeats = |path: &str| {
         shown.iter().any(|other| {
             last(path) == last(other)
-                && rows.iter().all(|row| {
+                && every_row.iter().all(|row| {
                     row.get(path)
                         .is_none_or(|parts| row.get(*other) == Some(parts))
                 })
@@ -64,13 +73,37 @@ pub(super) fn search(items: &[Value], columns: &[search::Column], form: Form, ou
     every.retain(|path| shown.contains(path) || !repeats(path));
     let names = names(&every, columns);
     let (heads, left) = names.split_at(shown.len());
-    write(&rows, &shown, heads, false, form, out);
+    write(&rows, &shown, heads, between, false, form, out);
+    let mut left: Vec<_> = left.iter().map(String::as_str).collect();
+    let values = |row: &Row, path: &str| row.get(path).map_or(0, Vec::len);
+    if every_row.iter().zip(&rows).any(|(every, row)| {
+        shown
+            .iter()
+            .any(|path| values(every, path) > values(row, path))
+    }) {
+        left.push(search::MATCHED.1);
+    }
     if !left.is_empty() {
         out.push_str(&format!(
             "Fields left out: {}. `--format json` shows them.\n\n",
             form.line(&left.join(", "))
         ));
     }
+}
+// Each item keeps only the records the search matched. An item with none marked keeps them all.
+fn matched(items: &[Value]) -> Vec<Value> {
+    let hit = |record: &Value| record.get("matched") == Some(&Value::Bool(true));
+    let mut items = items.to_vec();
+    for item in &mut items {
+        if let Some(records) = item
+            .get_mut(search::MATCHED.0)
+            .and_then(Value::as_array_mut)
+            .filter(|records| records.iter().any(hit))
+        {
+            records.retain(hit);
+        }
+    }
+    items
 }
 // The leading paths the rows hold, then every other path by name.
 fn first<'a>(leading: impl Iterator<Item = &'a str>, fields: &BTreeSet<&'a str>) -> Vec<&'a str> {
@@ -243,6 +276,7 @@ fn write(
     rows: &[Row],
     paths: &[&str],
     names: &[String],
+    between: &str,
     source_links: bool,
     form: Form,
     out: &mut String,
@@ -257,7 +291,7 @@ fn write(
                 .map(|path| {
                     let text = row
                         .get(*path)
-                        .map_or_else(String::new, |cell| cell.join(", "));
+                        .map_or_else(String::new, |cell| cell.join(between));
                     if source_links && *path == "terms_url" {
                         source_link(&text)
                     } else {

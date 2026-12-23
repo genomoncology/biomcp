@@ -93,6 +93,7 @@ fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
         hint,
         source_links: false,
         search: search::columns(identity).filter(|_| matches!(form, Form::Page)),
+        between: search::between(identity),
         reader_marks: matches!(form, Form::Page) && marks::written_by_reader(identity),
         form,
     };
@@ -123,6 +124,8 @@ struct View<'a> {
     source_links: bool,
     /// The leading columns of the search rows this part of the reply holds.
     search: Option<&'static [search::Column]>,
+    /// What stands between the values one table cell holds.
+    between: &'static str,
     /// Markdown fields hold the article reader's marks, which a page leaves out.
     reader_marks: bool,
     form: Form,
@@ -242,7 +245,7 @@ impl View<'_> {
             for item in items {
                 table_notes(item, self.form, out);
             }
-            table::search(items, columns, self.form, out);
+            table::search(items, columns, self.between, self.form, out);
         } else if let Some(hint) = self.hint.filter(|h| !h.title.is_empty())
             && items.iter().any(|item| item.pointer(hint.title).is_some())
         {
@@ -263,6 +266,7 @@ impl View<'_> {
                 items,
                 self.hint.map_or(&[], |h| h.columns),
                 self.source_links,
+                self.between,
                 self.form,
                 out,
             );

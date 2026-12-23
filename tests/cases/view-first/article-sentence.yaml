@@ -1,0 +1,12 @@
+feature: markdown-view
+story: A sentence search shows the sentence it found for each paper.
+live_check: local presentation over a recorded reply, cut to two CC BY papers
+replay: article/litsense/sentence-table
+steps:
+  - run: [search, article, BRAF V600E resistance to vemurafenib, --source, litsense, --limit, '2', --format, md]
+    expect:
+      '':
+        includes_all_of:
+          - '| PMID | Title | Sentence | Journal |'
+          - '| 37046628 | Precision Oncology: Evolving Clinical Trials across Tumor Types. | Examples of tumor types, FDA-approved drugs, and molecular alterations include the following: ovarian cancer, olaparib and rucabarib for BRCA1 and BRCA2 (blood); breast cancer, olaparib and talazoparib for BRCA1 and BRCA2 (blood); pancreatic cancer, olaparib for BRCA1 and BRCA2 (blood); NSCLC, adagrasib for KRAS G12C (plasma), osimertinib for EGFR T790M (tissue), osimertinib for EGFR exon 19 deletion or exon 21 L858R substitution mutation (tissue or plasma), and gefinitib for exon 19 deletion or exon 21 L858R substitution mutation; metastatic castrate-resistant prostate cancer, olaparib for BRCA1 and BRCA2 (blood); and melanoma, vemurafenib for BRAF V600E (tissue) and cobimetinib in combination with vemurafenib for BRAF V600E and BRAF V600K (tissue). | '
+          - '| 25706985 | Trametinib with or without vemurafenib in BRAF mutated non-small cell lung cancer. | A colon cancer cell line with a BRAF V600E mutation was shown to escape vemurafenib inhibition by activating the epithelial growth factor receptor (EGFR); however, treatment of these cells with vemurafenib and an EGFR inhibitor prevented vemurafenib resistance and induced apoptosis. | '

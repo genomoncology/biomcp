@@ -31,10 +31,10 @@ pub(super) fn parts(value: &Value, form: Form, out: &mut String) -> bool {
         return false;
     }
     let mut compact = String::new();
-    super::table(&rows, &[], false, form, &mut compact);
+    super::table(&rows, &[], false, ", ", form, &mut compact);
     compact.push_str("^ repeats the preceding title.\n\n");
     let mut ordinary = String::new();
-    super::table(items, &[], false, form, &mut ordinary);
+    super::table(items, &[], false, ", ", form, &mut ordinary);
     if compact.len() >= ordinary.len() {
         return false;
     }

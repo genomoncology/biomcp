@@ -1,0 +1,18 @@
+feature: markdown-view
+story: A variant row shows the change the search matched, not the change of a transcript it did not match.
+live_check: local presentation over a recorded reply
+replay: variant/search/cdkn2a-r80-stop
+steps:
+  - run: [search, variant, --gene, CDKN2A, --protein, 'R80*', --limit, '3', --format, md]
+    expect:
+      '':
+        starts_with: |
+          ## Result
+
+          ### Items
+
+          | ID | Protein change | Coding change | Genes | Identifiers | Source |
+          | --- | --- | --- | --- | --- | --- |
+          | chr9:g.21971121G>A | p.Arg80\* | c.238C>T | CDKN2A | rs121913388; clinvar:9409 | myvariant |
+
+          Fields left out: Component terms, Representations, Namespace, Component, Gene, Matched, Transcript, other transcripts' changes. `--format json` shows them.
