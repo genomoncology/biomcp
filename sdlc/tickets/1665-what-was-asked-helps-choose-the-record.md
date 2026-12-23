@@ -8,7 +8,7 @@ Kind: bug.
 Milestone: 1.0.2.
 Worth: A, because a person who asks for a drug's boxed warning can be shown a different kind of product that has none.
 Reported by: our ten questions in ordinary words, asked of the published 1.0.1 on December 23, 2026, and an independent review of the code the same day.
-Files: crates/biomcp-query/src/drug/ (resolve/named.rs, label_choice.rs, label_elsewhere.rs), crates/biomcp/src/retired/disease.rs, crates/biomcp-types/src/query/disease/, crates/biomcp-query/src/prepare.rs, crates/biomcp-query/src/disease/orphadata.rs, crates/biomcp-query/src/variant/ (shorthand.rs, sections.rs), tests/cases/, tests/replies/, release/notes.md
+Files: crates/biomcp-query/src/drug/ (resolve/named.rs, label_choice.rs, label_elsewhere.rs), crates/biomcp/src/retired/disease.rs, crates/biomcp-types/src/query/disease/, crates/biomcp-query/src/prepare.rs, crates/biomcp-query/src/disease/orphadata.rs, crates/biomcp-query/src/variant/ (shorthand.rs, sections.rs), the usage-error text for `get cell-line`, tests/cases/, tests/replies/, release/notes.md
 
 ## Outcome
 
@@ -28,6 +28,7 @@ BioMCP settles which record or source to read before it looks at the section ask
 2. **Diseases.** Open a name when it is the label of exactly one MONDO disease and no other disease carries it as a name. Otherwise offer the candidates, each with a command that keeps the section asked for. A section that only one source has uses that source.
 3. **Prevalence.** With no stored copy, read Orphanet's address for that one disease, about 15 KB.
 4. **Variants.** With two or three candidates, show the asked section for each. With more, list them as now.
+5. **Cell lines, the message only.** `get cell-line HeLa` is still refused, but the message is wrong. In the terminal it blames `search cell-line`, a command nobody typed. In JSON it says "value not accepted: give error.option a value valid_values accepts". Both should say that `get cell-line` needs an accession, such as CVCL_0030, and give the search to run: `biomcp search cell-line HeLa`. Check whether other `get` commands blame a search the same way, and fix the shared cause.
 
 ## Keeps
 
@@ -41,6 +42,7 @@ This reverses two earlier limits: 1660 left alone which label a generic name ope
 
 - Each case above fails on main and passes here, from replies recorded on the day.
 - Clindamycin still opens the capsules, flecainide's reply names the labels that carry the warning, and a name with one label sends the same requests as before.
+- `get cell-line HeLa` names the right command in the terminal and in JSON, and the search it gives runs as printed.
 - "Lupus" offers two diseases, and each offered command runs as printed.
 - State the requests each path sends, before and after. Expect one more for a label or a disease name, two for prevalence, and one or two for each variant candidate.
 - Name every existing case that changes, and why. The review expects six cases and one runner test.
