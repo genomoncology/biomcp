@@ -35,6 +35,10 @@ Separately, `refresh_if_due` waits a full period after a failure, so one failed 
 - The stored GTR rows are the same as those 1.0.1 stores from the same files.
 - Tests: a part that fails halfway keeps the old copy whole; a stop during a renewal leaves no temporary file after the next start; a failure is tried again after an hour, and a success is not. Tests wait for the event, not for a number of seconds.
 
+## First, a test that fails on a busy machine
+
+`drug-purple-book/every-shipped-name` failed two more checks on December 23, 2026. It sends 16 questions at once to a server that runs one at a time, so on a busy machine the last ones wait past the 10-second queue limit and the server rightly refuses them. In `every_name` (crates/biomcp/tests/runner/purple_book.rs), set `mcp_queue_wait_seconds` to 120, as the queue tests do. The test isn't about waiting, and every name must still be found.
+
 ## Defers
 
 Whether a hosted server turns the setting on, and how often it renews each source.
