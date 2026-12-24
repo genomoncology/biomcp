@@ -30,6 +30,7 @@ All top-level settings are optional. [Write config.json](/getting-started/api-ke
 | `hosted_bundle_recheck_seconds` | positive integer | 60 | `{"hosted_bundle_recheck_seconds":120}` | Check for a missing hosted bundle at this interval. |
 | `hosted_bundle_refresh` | boolean | false | `{"hosted_bundle_refresh":true}` | Enable scheduled bundle refreshes on a hosted server. |
 | `hosted_bundle_refresh_interval_seconds` | positive integer | Each bundle's declared refresh interval | `{"hosted_bundle_refresh_interval_seconds":86400}` | Override each hosted bundle's scheduled refresh interval. |
+| `hosted_bundle_start_delay_seconds` | positive integer | 300 | `{"hosted_bundle_start_delay_seconds":600}` | In BioMCP 1.0.2 or later, wait this long after a hosted server starts before its first scheduled bundle refresh. |
 | `hosted_max_use` | `"restricted"`, `"commercial"`, `"academic"` | academic | `{"hosted_max_use":"restricted"}` | Highest reviewed source use category admitted in hosted mode. |
 | `http_max_calls` | positive integer | 8 | `{"http_max_calls":4}` | Maximum concurrent HTTP calls. |
 | `http_max_connections` | positive integer | Twice http_max_calls | `{"http_max_connections":16}` | Maximum concurrent HTTP connections. |

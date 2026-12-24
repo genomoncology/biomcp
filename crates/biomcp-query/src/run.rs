@@ -128,7 +128,7 @@ pub fn run_with_arm_projection(
         Request::GetGene(query) => gene::get::get(cx, query),
         Request::SearchGene(query) => gene::search::search(cx, query),
     };
-    crate::publish::finish(&mut out, request);
+    crate::publish::finish(&mut out, request, cx.fresh);
     crate::status::settle_get(&mut out, request);
     crate::route_scope::explain(request, &mut out);
     out
@@ -139,7 +139,7 @@ pub fn run_drug_parts(cx: &Ctx<'_>, parts: &[biomcp_types::DrugGet]) -> Vec<Outc
     for (part, out) in parts.iter().zip(&mut outcomes) {
         crate::drug::others_unchecked(part, out);
         let request = Request::GetDrug(part.clone());
-        crate::publish::finish(out, &request);
+        crate::publish::finish(out, &request, cx.fresh);
         crate::status::settle_get(out, &request);
         crate::route_scope::explain(&request, out);
     }

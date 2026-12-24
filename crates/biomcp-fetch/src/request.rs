@@ -462,6 +462,18 @@ impl Leg<'_> {
                 ));
             }
         }
+        // A keyed reply is scanned for its key, and a recording or observation needs the bytes.
+        if let Some(file) = codec.file
+            && status == 200
+            && !recording
+            && !self.keyed()
+            && prepared.outgoing.is_empty()
+            && !prepared.double_gzip
+            && self.fetch.config.observations.is_none()
+        {
+            self.save_body(response, status, limit, codec.overflow_reason, file)?;
+            return Ok(Vec::new());
+        }
         let body = self.read_body(
             response,
             status,

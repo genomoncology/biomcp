@@ -1,6 +1,26 @@
 use super::{BundleRejection, Keys, Row, RowFormat};
-use crate::BadReply;
-use std::collections::BTreeSet;
+use crate::{BadReply, CacheError};
+use std::{collections::BTreeSet, io::Read};
+
+/// One source row as a decoder reads it, with its logical row number.
+pub(super) enum Decoded<R> {
+    /// The row as stored JSON, and decoded.
+    Row(usize, String, R),
+    Rejected(usize, &'static str),
+}
+/// Takes each row as it is decoded; an error stops the decoder.
+pub(super) type Keep<'a, R> = dyn FnMut(Decoded<R>) -> Result<(), BadReply> + 'a;
+/// Why one set part's rows were not all staged.
+pub(super) enum PartError {
+    BadReply,
+    Local(CacheError),
+}
+impl From<BadReply> for PartError {
+    fn from(_: BadReply) -> Self {
+        Self::BadReply
+    }
+}
+
 #[derive(Default)]
 pub(super) struct ParsedRows {
     pub rows: Vec<Parsed>,
@@ -26,18 +46,20 @@ impl ParsedRows {
         };
         self.accept(value.to_string(), decoded.keys(), row);
     }
-    pub(super) fn accept(&mut self, value: String, keys: Keys, row: usize) {
+    /// Keep a row that a query can find, or reject it. Says whether it was kept.
+    pub(super) fn accept(&mut self, value: String, keys: Keys, row: usize) -> bool {
         if !keys.exact.iter().any(|(_, key)| !key.trim().is_empty())
             && !keys.words.iter().any(|key| super::query_word(key))
         {
             self.reject(row, "no usable query key");
-            return;
+            return false;
         }
         self.rows.push(Parsed {
             number: row as u64,
             row: value,
             keys,
         });
+        true
     }
 }
 pub(super) struct Parsed {
@@ -69,29 +91,89 @@ fn admit_lines<R: Row>(lines: Vec<biomcp_decode::table::Line>) -> ParsedRows {
     rows
 }
 
-/// Check one set part's rows. `expired` stops a long check once the sync's time limit has
-/// passed (1429); the caller reports that as the time limit, not as a bad reply.
+/// Check one set part's rows and hand them to `stage` in batches, so a large part's rows are never
+/// held together. Return the rejected ones. `expired` stops a long check once the sync's time
+/// limit has passed (1429); the caller reports that as the time limit, not as a bad reply.
 pub(super) fn part_rows<R: Row>(
-    body: &[u8],
+    body: &mut dyn Read,
+    bytes: u64,
     format: RowFormat,
     part: &str,
     expired: &dyn Fn() -> bool,
-) -> Result<ParsedRows, BadReply> {
-    let rows = match format {
+    stage: &mut dyn FnMut(Vec<Parsed>) -> Result<(), CacheError>,
+) -> Result<Vec<BundleRejection>, PartError> {
+    let mut parsed = ParsedRows::default();
+    let mut local = None;
+    let mut refused = Vec::new();
+    let mut keep = |row: Decoded<R>| {
+        match row {
+            Decoded::Rejected(number, reason) => parsed.reject(number, reason),
+            Decoded::Row(number, json, row) => {
+                if parsed.accept(json, row.keys(), number) {
+                    row.check_part(part)?;
+                }
+            }
+        }
+        if parsed.rows.len() >= super::publish::BATCH_ROWS {
+            stage(std::mem::take(&mut parsed.rows)).map_err(|error| {
+                local = Some(error);
+                BadReply
+            })?;
+        }
+        Ok(())
+    };
+    let read = match format {
         RowFormat::StreamedXml {
             max_bytes,
             max_decoded_bytes,
-        } => super::streamed::rows::<R>(body, max_bytes, max_decoded_bytes, expired)?,
-        _ => rows::<R>(body, format)?,
-    };
-    for (index, row) in rows.iter().enumerate() {
-        if index % 4096 == 0 && expired() {
-            return Err(BadReply);
+        } => super::streamed::rows::<R>(
+            body,
+            bytes,
+            (max_bytes, max_decoded_bytes),
+            expired,
+            &mut keep,
+        ),
+        RowFormat::NativeTsv {
+            gzip,
+            max_decoded_bytes,
+        } => super::native::rows::<R>(body, gzip, max_decoded_bytes, expired, &mut keep),
+        // Every other format is small and decoded whole.
+        _ => {
+            let mut whole = Vec::new();
+            body.read_to_end(&mut whole)
+                .map_err(|_| PartError::Local(CacheError::Filesystem))?;
+            let whole = rows::<R>(&whole, format)?;
+            refused = whole.rejections;
+            whole.rows.into_iter().try_for_each(|row| {
+                let decoded: R = serde_json::from_str(&row.row).map_err(|_| BadReply)?;
+                keep(Decoded::Row(row.number as usize, row.row, decoded))
+            })
         }
-        let decoded: R = serde_json::from_str(&row.row).map_err(|_| BadReply)?;
-        decoded.check_part(part)?;
+    };
+    if let Some(error) = local {
+        return Err(PartError::Local(error));
     }
-    Ok(rows)
+    read?;
+    stage(parsed.rows).map_err(PartError::Local)?;
+    refused.append(&mut parsed.rejections);
+    Ok(refused)
+}
+
+/// Decode every row of a single published bundle.
+fn collect<R: Row>(
+    decode: impl FnOnce(&mut Keep<'_, R>) -> Result<(), BadReply>,
+) -> Result<ParsedRows, BadReply> {
+    let mut parsed = ParsedRows::default();
+    decode(&mut |row| {
+        match row {
+            Decoded::Rejected(number, reason) => parsed.reject(number, reason),
+            Decoded::Row(number, json, row) => {
+                parsed.accept(json, row.keys(), number);
+            }
+        }
+        Ok(())
+    })?;
+    Ok(parsed)
 }
 
 pub(super) fn rows<R: Row>(body: &[u8], format: RowFormat) -> Result<ParsedRows, BadReply> {
@@ -113,11 +195,16 @@ pub(super) fn rows<R: Row>(body: &[u8], format: RowFormat) -> Result<ParsedRows,
         RowFormat::NativeTsv {
             gzip,
             max_decoded_bytes,
-        } => super::native::rows::<R>(body, gzip, max_decoded_bytes),
+        } => {
+            collect(|keep| super::native::rows::<R>(body, gzip, max_decoded_bytes, &|| false, keep))
+        }
         RowFormat::StreamedXml {
             max_bytes,
             max_decoded_bytes,
-        } => super::streamed::rows::<R>(body, max_bytes, max_decoded_bytes, &|| false),
+        } => collect(|keep| {
+            let limits = (max_bytes, max_decoded_bytes);
+            super::streamed::rows::<R>(body, body.len() as u64, limits, &|| false, keep)
+        }),
         RowFormat::Tsv => tsv::<R>(body),
         RowFormat::CommentedTsv => commented_tsv::<R>(body),
         RowFormat::Csv { banner_lines } => csv::<R>(body, banner_lines, false),

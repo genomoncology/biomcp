@@ -49,11 +49,26 @@ pub(crate) struct Store<'a> {
     _access: CacheAccess,
 }
 impl<'a> Store<'a> {
+    /// Open for a request that needs the store, waiting until the deadline to set up a new one.
     pub(crate) fn open(access: CacheAccess, deadline: Deadline<'a>) -> Result<Self, CacheError> {
+        Self::open_with(access, deadline, |access| access.write(deadline, set_up))
+    }
+    /// Open only to save. Setting up a new store then waits no longer than the save may (1664).
+    pub(crate) fn open_to_save(
+        access: CacheAccess,
+        deadline: Deadline<'a>,
+    ) -> Result<Self, CacheError> {
+        Self::open_with(access, deadline, |access| access.save(deadline, set_up))
+    }
+    fn open_with(
+        access: CacheAccess,
+        deadline: Deadline<'a>,
+        create: impl FnOnce(&CacheAccess) -> Result<(), CacheError>,
+    ) -> Result<Self, CacheError> {
         if deadline.expired() {
             return Err(CacheError::Busy);
         }
-        with_connection(&access, deadline, |connection| {
+        let current = access.admit(deadline, |connection| {
             biomcp_fetch::check_owners(
                 connection,
                 &[
@@ -65,40 +80,11 @@ impl<'a> Store<'a> {
                     OWNER,
                 ],
             )?;
-            let version: Option<u32> = connection
-                .query_row(
-                    "SELECT version FROM meta WHERE owner=?1",
-                    [OWNER.name],
-                    |r| r.get(0),
-                )
-                .optional()
-                .map_err(|error| db(error))?;
-            if version == Some(VERSION) {
-                return Ok(());
-            }
-            let tx = connection
-                .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)
-                .map_err(|error| db(error))?;
-            biomcp_fetch::check_owners(&tx, &[OWNER])?;
-            tx.execute_batch(include_str!("schema.sql"))
-                .map_err(|error| db(error))?;
-            if version.is_some_and(|stored| stored < POOL_KEY_VERSION) {
-                tx.execute_batch(
-                    "DELETE FROM pool_current; DELETE FROM pool_item; DELETE FROM pool;",
-                )
-                .map_err(|error| db(error))?;
-            }
-            tx.execute(
-                "INSERT INTO meta(owner,version) VALUES (?1,?2) ON CONFLICT(owner) DO UPDATE SET version=excluded.version",
-                params![OWNER.name, VERSION],
-            )
-            .map_err(|error| db(error))?;
-            tx.commit().map_err(|error| db(error))?;
-            connection
-                .pragma_update(None, "journal_mode", "WAL")
-                .map_err(|error| db(error))?;
-            Ok(())
+            Ok(version(connection)? == Some(VERSION))
         })?;
+        if !current {
+            create(&access)?;
+        }
         Ok(Self {
             deadline,
             _access: access,
@@ -108,7 +94,7 @@ impl<'a> Store<'a> {
         &self,
         operation: impl FnOnce(&Connection) -> Result<T, CacheError>,
     ) -> Result<T, CacheError> {
-        with_connection(&self._access, self.deadline(), |connection| {
+        self._access.admit(self.deadline(), |connection| {
             if !self._access.is_hosted() {
                 return operation(connection);
             }
@@ -120,17 +106,23 @@ impl<'a> Store<'a> {
             Ok(result)
         })
     }
+    /// Save what a later request can ask for. Busy after a limited wait: the reply must then
+    /// answer without naming it (1664).
     pub(super) fn write<T>(
         &mut self,
         operation: impl FnOnce(&rusqlite::Transaction<'_>) -> Result<T, CacheError>,
     ) -> Result<T, CacheError> {
-        with_connection(&self._access, self.deadline(), |connection| {
-            let tx = connection
-                .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)
-                .map_err(|error| db(error))?;
-            let result = operation(&tx)?;
-            tx.commit().map_err(|error| db(error))?;
-            Ok(result)
+        self._access.save(self.deadline(), |connection| {
+            transact(connection, operation)
+        })
+    }
+    /// Run a change that the user asked for, waiting for its turn until the deadline.
+    pub(super) fn write_when_free<T>(
+        &mut self,
+        operation: impl FnOnce(&rusqlite::Transaction<'_>) -> Result<T, CacheError>,
+    ) -> Result<T, CacheError> {
+        self._access.write(self.deadline(), |connection| {
+            transact(connection, operation)
         })
     }
     pub(crate) fn set_deadline(&mut self, deadline: Deadline<'a>) {
@@ -152,18 +144,52 @@ impl<'a> Store<'a> {
             .unwrap_or(0)
     }
 }
-// Opening and closing SQLite can acquire file locks too. Keep the entire local
-// connection lifetime inside ordinary SQL admission, including error unwinding.
-fn with_connection<T>(
-    access: &CacheAccess,
-    deadline: Deadline<'_>,
-    operation: impl FnOnce(&mut Connection) -> Result<T, CacheError>,
+fn version(connection: &Connection) -> Result<Option<u32>, CacheError> {
+    connection
+        .query_row(
+            "SELECT version FROM meta WHERE owner=?1",
+            [OWNER.name],
+            |r| r.get(0),
+        )
+        .optional()
+        .map_err(|error| db(error))
+}
+/// Create this owner's tables, or bring an older version's up to date.
+fn set_up(connection: &Connection) -> Result<(), CacheError> {
+    transact(connection, |tx| {
+        biomcp_fetch::check_owners(tx, &[OWNER])?;
+        // Another command can finish this while the write waits its turn.
+        let version = version(tx)?;
+        if version == Some(VERSION) {
+            return Ok(());
+        }
+        tx.execute_batch(include_str!("schema.sql"))
+            .map_err(|error| db(error))?;
+        if version.is_some_and(|stored| stored < POOL_KEY_VERSION) {
+            tx.execute_batch("DELETE FROM pool_current; DELETE FROM pool_item; DELETE FROM pool;")
+                .map_err(|error| db(error))?;
+        }
+        tx.execute(
+            "INSERT INTO meta(owner,version) VALUES (?1,?2) ON CONFLICT(owner) DO UPDATE SET version=excluded.version",
+            params![OWNER.name, VERSION],
+        )
+        .map(drop)
+        .map_err(|error| db(error))
+    })?;
+    connection
+        .pragma_update(None, "journal_mode", "WAL")
+        .map_err(|error| db(error))
+}
+fn transact<T>(
+    connection: &Connection,
+    operation: impl FnOnce(&rusqlite::Transaction<'_>) -> Result<T, CacheError>,
 ) -> Result<T, CacheError> {
-    access.admit(deadline, || {
-        let mut connection = access.connect()?;
-        biomcp_fetch::configure_sqlite_deadline(&connection, deadline)?;
-        operation(&mut connection)
-    })
+    let tx =
+        rusqlite::Transaction::new_unchecked(connection, rusqlite::TransactionBehavior::Immediate)
+            .map_err(|error| db(error))?;
+    let result = operation(&tx)?;
+    tx.commit().map_err(|error| db(error))?;
+    Ok(result)
 }
 #[track_caller]
 fn db(error: rusqlite::Error) -> CacheError {
@@ -178,15 +204,17 @@ fn db(error: rusqlite::Error) -> CacheError {
     }
 }
 
-/// Validate and open the owned query store without making a source request.
+/// Validate and open the owned query store without making a source request. It reads on its own
+/// connection, so it waits for neither the readers nor the writer of this process (1664).
 pub fn health(fetch: &biomcp_fetch::Fetch, budget: std::time::Duration) -> Result<(), CacheError> {
-    let access = fetch.cache_access()?;
-    let deadline = fetch.deadline(budget);
-    access.admit(deadline, || {
-        let connection = access.connect_read_only()?;
-        biomcp_fetch::configure_sqlite_deadline(&connection, deadline)?;
-        biomcp_fetch::check_owners(&connection, &[OWNER])
-    })
+    let connection = fetch.cache_access()?.connect_read_only()?;
+    biomcp_fetch::configure_sqlite_deadline(&connection, fetch.deadline(budget))?;
+    biomcp_fetch::check_owners(&connection, &[OWNER])
+}
+/// Create the query tables before a server starts to replace stored copies, so that its first
+/// question does not have to wait for that (1664).
+pub fn prepare(fetch: &biomcp_fetch::Fetch, budget: std::time::Duration) -> Result<(), CacheError> {
+    Store::open(fetch.cache_access()?, fetch.deadline(budget)).map(drop)
 }
 
 #[cfg(test)]

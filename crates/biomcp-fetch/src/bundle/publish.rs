@@ -9,14 +9,66 @@ use crate::{
     cache::{Cache, db_error, sql_deadline, write_transaction},
 };
 use rusqlite::{Connection, params};
+use std::time::{Duration, Instant};
 
-const BATCH_ROWS: usize = 256;
+pub(super) const BATCH_ROWS: usize = 256;
+/// The longest wait for earlier readers before SQLite's log is left to a later save.
+const LOG_WAIT: Duration = Duration::from_secs(5);
 const TABLES: [&str; 3] = ["bundle_row", "bundle_key", "bundle_words"];
 const STAGING: &str = "CREATE TEMP TABLE stage_row(bundle TEXT,n INTEGER,row TEXT);
 CREATE TEMP TABLE stage_key(bundle TEXT,kind INTEGER,key TEXT,n INTEGER);
 CREATE TEMP TABLE stage_words(bundle TEXT,n INTEGER,words TEXT);";
+// Keys copied in index order fill the index from one end. In row order they would rewrite pages
+// all over it, and other programs cannot save for that much longer (1664).
+const SORT_KEYS: &str = "CREATE TEMP TABLE stage_sorted AS SELECT bundle,kind,key,n FROM temp.stage_key ORDER BY kind,key,n;
+DROP TABLE temp.stage_key;
+ALTER TABLE temp.stage_sorted RENAME TO stage_key;";
+
+/// Checked rows in this connection's temporary tables, kept on disk until they are published.
+pub(super) struct Staged {
+    connection: Connection,
+    pub(super) rows: u64,
+}
+impl Staged {
+    /// Add rows after those already staged, in order.
+    pub(super) fn add(
+        &mut self,
+        name: &str,
+        rows: &[Parsed],
+        deadline: Deadline<'_>,
+    ) -> Result<(), CacheError> {
+        for chunk in rows.chunks(BATCH_ROWS) {
+            sql_deadline(&self.connection, deadline)?;
+            let tx = self
+                .connection
+                .unchecked_transaction()
+                .map_err(|error| db_error(error))?;
+            insert(&tx, name, self.rows as usize, chunk)?;
+            tx.commit().map_err(|error| db_error(error))?;
+            self.rows += chunk.len() as u64;
+        }
+        Ok(())
+    }
+}
+
+/// What must still hold when a publication replaces the stored copy.
+pub(super) struct Claim<'a> {
+    pub holder: Option<&'a str>,
+    pub newer_than_stored: Option<&'a str>,
+}
 
 impl Cache {
+    pub(super) fn stage(&self) -> Result<Staged, CacheError> {
+        let connection = self.owned_connection()?;
+        connection
+            .execute_batch(STAGING)
+            .map_err(|error| db_error(error))?;
+        Ok(Staged {
+            connection,
+            rows: 0,
+        })
+    }
+
     pub(super) fn publish<R: Row>(
         &self,
         bundle: &Bundle<R>,
@@ -37,47 +89,54 @@ impl Cache {
         deadline: Deadline<'_>,
         newer_than_stored: Option<&str>,
     ) -> Result<bool, CacheError> {
-        let connection = self.owned_connection()?;
-        connection
-            .execute_batch(STAGING)
+        let claim = Claim {
+            holder,
+            newer_than_stored,
+        };
+        let Some(rows) = rows else {
+            let connection = self.owned_connection()?;
+            return self.replace(bundle, &claim, meta, &connection, false, deadline);
+        };
+        let mut staged = self.stage()?;
+        staged.add(bundle.name, rows, deadline)?;
+        self.publish_staged(bundle, &claim, meta, staged, deadline)
+    }
+
+    /// Replace the stored copy with the staged rows, in one transaction: a reader sees the whole
+    /// old copy or the whole new one, and a stop leaves the old one and nothing else.
+    pub(super) fn publish_staged<R: Row>(
+        &self,
+        bundle: &Bundle<R>,
+        claim: &Claim<'_>,
+        meta: &Meta,
+        staged: Staged,
+        deadline: Deadline<'_>,
+    ) -> Result<bool, CacheError> {
+        sql_deadline(&staged.connection, deadline)?;
+        staged
+            .connection
+            .execute_batch(SORT_KEYS)
             .map_err(|error| db_error(error))?;
-        if let Some(rows) = rows {
-            for (batch, chunk) in rows.chunks(BATCH_ROWS).enumerate() {
-                sql_deadline(&connection, deadline)?;
-                let tx = connection
-                    .unchecked_transaction()
-                    .map_err(|error| db_error(error))?;
-                insert(&tx, bundle.name, batch * BATCH_ROWS, chunk)?;
-                tx.commit().map_err(|error| db_error(error))?;
-            }
-        }
+        self.replace(bundle, claim, meta, &staged.connection, true, deadline)
+    }
+
+    fn replace<R: Row>(
+        &self,
+        bundle: &Bundle<R>,
+        claim: &Claim<'_>,
+        meta: &Meta,
+        connection: &Connection,
+        rows: bool,
+        deadline: Deadline<'_>,
+    ) -> Result<bool, CacheError> {
         // Reserve the writer before reading ownership. A deferred read snapshot
         // cannot upgrade after a concurrent query owner commits a new WAL frame.
         self.publish_sql(deadline, || {
-            let tx = write_transaction(&connection, deadline)?;
-            if let Some(holder) = holder {
-                let owned: bool = tx
-                    .query_row(
-                        "SELECT EXISTS(SELECT 1 FROM bundle_sync WHERE name=?1 AND holder=?2)",
-                        params![bundle.name, holder],
-                        |row| row.get(0),
-                    )
-                    .map_err(|error| db_error(error))?;
-                if !owned {
-                    return Ok(false);
-                }
+            let tx = write_transaction(connection, deadline)?;
+            if !claim.holds(&tx, bundle)? {
+                return Ok(false);
             }
-            if let Some(date) = newer_than_stored {
-                let stored = super::store::first_row(&tx, bundle.name)?;
-                if let Some(stored) = stored {
-                    let stored: R =
-                        serde_json::from_str(&stored).map_err(|_| CacheError::Encoding)?;
-                    if stored.data_date().ok_or(CacheError::Encoding)? >= date {
-                        return Ok(false);
-                    }
-                }
-            }
-            if rows.is_some() {
+            if rows {
                 for table in TABLES {
                     tx.execute(
                         &format!("DELETE FROM {table} WHERE bundle=?1"),
@@ -92,10 +151,54 @@ impl Cache {
                     .map_err(|error| db_error(error))?;
                 }
             }
-            metadata(&tx, bundle.name, holder, meta)?;
+            metadata(&tx, bundle.name, claim.holder, meta)?;
             tx.commit().map_err(|error| db_error(error))?;
+            empty_log(connection);
             Ok(true)
         })
+    }
+}
+
+/// Move the published rows from SQLite's log into the store while this process's turn to write is
+/// still held. Otherwise its next save does that, and a question waits for it (1664). Readers that
+/// began before the publication keep part of the log in use until they finish.
+fn empty_log(connection: &Connection) {
+    let end = Instant::now() + LOG_WAIT;
+    loop {
+        let left = connection.query_row("PRAGMA wal_checkpoint(PASSIVE)", [], |row| {
+            Ok(row.get::<_, bool>(0)? || row.get::<_, i64>(2)? < row.get::<_, i64>(1)?)
+        });
+        // The copy is published either way, and a later save can still empty the log.
+        if left != Ok(true) || Instant::now() >= end {
+            return;
+        }
+        std::thread::park_timeout(Duration::from_millis(10));
+    }
+}
+
+impl Claim<'_> {
+    fn holds<R: Row>(&self, tx: &Connection, bundle: &Bundle<R>) -> Result<bool, CacheError> {
+        if let Some(holder) = self.holder {
+            let owned: bool = tx
+                .query_row(
+                    "SELECT EXISTS(SELECT 1 FROM bundle_sync WHERE name=?1 AND holder=?2)",
+                    params![bundle.name, holder],
+                    |row| row.get(0),
+                )
+                .map_err(|error| db_error(error))?;
+            if !owned {
+                return Ok(false);
+            }
+        }
+        if let Some(date) = self.newer_than_stored
+            && let Some(stored) = super::store::first_row(tx, bundle.name)?
+        {
+            let stored: R = serde_json::from_str(&stored).map_err(|_| CacheError::Encoding)?;
+            if stored.data_date().ok_or(CacheError::Encoding)? >= date {
+                return Ok(false);
+            }
+        }
+        Ok(true)
     }
 }
 

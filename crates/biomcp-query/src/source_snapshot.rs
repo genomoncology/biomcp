@@ -92,7 +92,7 @@ pub(crate) fn write(
     deadline: Deadline<'_>,
 ) -> Result<biodata::Text, RequestError> {
     let payload = encode(payload)?;
-    let mut store = Store::open(cx.fetch.cache_access()?, deadline)?;
+    let mut store = Store::open_to_save(cx.fetch.cache_access()?, deadline)?;
     Ok(store.save_source_snapshot(key, &payload, sources)?)
 }
 /// Entity-owned membership completeness, independent of optional field problems.
@@ -157,7 +157,7 @@ pub(crate) fn publish(
 ) -> Result<crate::store::Pool, RequestError> {
     let incomplete = !payload.whole();
     let payload = encode(payload)?;
-    let mut store = Store::open(cx.fetch.cache_access()?, deadline)?;
+    let mut store = Store::open_to_save(cx.fetch.cache_access()?, deadline)?;
     Ok(if let Some(pool) = pool {
         store.extend_source_pool(pool, &payload, size, sources, incomplete)?
     } else {
@@ -176,7 +176,7 @@ pub(crate) fn intern(
 ) -> Result<crate::store::Pool, RequestError> {
     let incomplete = !payload.whole();
     let payload = encode(payload)?;
-    let mut store = Store::open(cx.fetch.cache_access()?, deadline)?;
+    let mut store = Store::open_to_save(cx.fetch.cache_access()?, deadline)?;
     if !incomplete
         && sources_whole(sources)
         && let Some((pool, retained)) =

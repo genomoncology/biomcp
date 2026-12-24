@@ -1,15 +1,28 @@
 //! Gzip XML parts read once as a stream; only rows the source emits are kept.
-use super::{MAX_STREAMED_BYTES, MAX_STREAMED_DECODED_BYTES, Row, parse::ParsedRows};
+use super::{
+    MAX_STREAMED_BYTES, MAX_STREAMED_DECODED_BYTES, Row,
+    parse::{Decoded, Keep},
+};
 use crate::BadReply;
 use std::io::{BufReader, Read};
 
 /// Counts decoded bytes so a part over its bound fails instead of being read further, and
 /// stops reading once the sync's time limit has passed (1429).
-struct Bounded<'a, R> {
+pub(super) struct Bounded<'a, R> {
     inner: R,
     left: u64,
     over: bool,
     expired: &'a dyn Fn() -> bool,
+}
+impl<'a, R> Bounded<'a, R> {
+    pub(super) fn new(inner: R, limit: u64, expired: &'a dyn Fn() -> bool) -> Self {
+        Self {
+            inner,
+            left: limit,
+            over: false,
+            expired,
+        }
+    }
 }
 impl<R: Read> Read for Bounded<'_, R> {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
@@ -36,45 +49,48 @@ impl<R: Read> Read for Bounded<'_, R> {
 }
 
 pub(super) fn rows<R: Row>(
-    body: &[u8],
-    max_bytes: u64,
-    max_decoded_bytes: u64,
+    body: impl Read,
+    bytes: u64,
+    (max_bytes, max_decoded_bytes): (u64, u64),
     expired: &dyn Fn() -> bool,
-) -> Result<ParsedRows, BadReply> {
+    keep: &mut Keep<'_, R>,
+) -> Result<(), BadReply> {
     if max_bytes == 0
         || max_bytes > MAX_STREAMED_BYTES
         || max_decoded_bytes == 0
         || max_decoded_bytes > MAX_STREAMED_DECODED_BYTES
-        || body.len() as u64 > max_bytes
+        || bytes > max_bytes
     {
         return Err(BadReply);
     }
-    let mut xml = BufReader::new(Bounded {
-        inner: flate2::read::MultiGzDecoder::new(body),
-        left: max_decoded_bytes,
-        over: false,
+    let mut xml = BufReader::new(Bounded::new(
+        flate2::read::MultiGzDecoder::new(body),
+        max_decoded_bytes,
         expired,
-    });
-    let mut parsed = ParsedRows::default();
+    ));
     let mut index = 0_usize;
     let mut failed = false;
     let mut emit = |row: Option<String>| {
         index += 1;
-        let Some(row) = row else {
-            parsed.reject(index, "cannot decode element");
+        if failed {
             return;
-        };
-        match serde_json::from_str::<R>(&row) {
-            Ok(decoded) if decoded.check_bundle(0).is_ok() => {
-                parsed.accept(row, decoded.keys(), index);
-            }
-            Ok(_) => failed = true,
-            Err(_) => parsed.reject(index, "cannot decode row"),
         }
+        let row = match row {
+            None => Decoded::Rejected(index, "cannot decode element"),
+            Some(row) => match serde_json::from_str::<R>(&row) {
+                Ok(decoded) if decoded.check_bundle(0).is_ok() => Decoded::Row(index, row, decoded),
+                Ok(_) => {
+                    failed = true;
+                    return;
+                }
+                Err(_) => Decoded::Rejected(index, "cannot decode row"),
+            },
+        };
+        failed = keep(row).is_err();
     };
     let streamed = R::stream_xml(&mut xml, &mut emit);
     if streamed.is_err() || failed || xml.get_ref().over {
         return Err(BadReply);
     }
-    Ok(parsed)
+    Ok(())
 }

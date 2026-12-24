@@ -1,7 +1,9 @@
 //! Features adverse-event-get and maude-reports: fetched exact records need no retained token.
 use super::super::{faers_get, launch::Environment, maude, network_stub::Stub, schema::Registry};
 use serde_json::{Value, json};
-use std::{fs, sync::mpsc};
+use std::{fs, sync::mpsc, time::Instant};
+
+use super::release;
 
 pub(super) fn check(device: bool, section: Option<&str>) -> Result<(), String> {
     let env = Environment::new().map_err(|e| e.to_string())?;
@@ -27,7 +29,9 @@ pub(super) fn check(device: bool, section: Option<&str>) -> Result<(), String> {
         let db = rusqlite::Connection::open(&path).map_err(|e| e.to_string())?;
         db.execute_batch("BEGIN IMMEDIATE")
             .map_err(|e| e.to_string())?;
-        writer.send(db).map_err(|e| e.to_string())?;
+        writer
+            .send((db, Instant::now()))
+            .map_err(|e| e.to_string())?;
         Ok(body.clone())
     })?;
     stub.retain(env.shared_root());
@@ -62,7 +66,7 @@ pub(super) fn check(device: bool, section: Option<&str>) -> Result<(), String> {
         .command(env!("CARGO_BIN_EXE_biomcp"), &args)
         .output()
         .map_err(|e| e.to_string())?;
-    drop(held.try_recv().map_err(|e| e.to_string())?);
+    release(&held)?;
     let requests = stub.finish()?;
     let answer: Value = serde_json::from_slice(&output.stdout).map_err(|e| e.to_string())?;
     Registry::embedded()?.validate(&answer, &args, true)?;
@@ -93,6 +97,9 @@ fn retained_answer(answer: &Value, id: &str) -> bool {
             .get("next")
             .and_then(Value::as_array)
             .is_some_and(|next| {
-                next.len() == 1 && next.iter().all(|n| n.get("kind") == Some(&json!("fresh")))
+                next.len() == 1
+                    && next
+                        .iter()
+                        .all(|n| n.get("kind") == Some(&json!("restart")))
             })
 }

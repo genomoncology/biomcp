@@ -6,7 +6,49 @@ use super::{
 };
 use crate::{CacheError, Leg, Mode, RequestError};
 use biomcp_types::Reason;
-use std::io::{Read, Seek, Write};
+use std::{
+    fs::File,
+    io::{Cursor, Read, Seek, Write},
+};
+
+/// One part's bytes, on disk in a live sync, else in memory.
+pub(super) enum PartBody {
+    Held(Cursor<Vec<u8>>),
+    Saved(File, u64),
+}
+impl PartBody {
+    pub(super) fn bytes(&self) -> u64 {
+        match self {
+            Self::Held(body) => body.get_ref().len() as u64,
+            Self::Saved(_, bytes) => *bytes,
+        }
+    }
+    /// Add the whole body to `digest`, then go back to its start.
+    pub(super) fn digest(&mut self, digest: &mut sha2::Sha256) -> Result<(), CacheError> {
+        let local = |_| CacheError::Filesystem;
+        let mut buffer = vec![0_u8; 64 * 1024];
+        loop {
+            let read = self.read(&mut buffer).map_err(local)?;
+            let Some(chunk) = buffer.get(..read).filter(|chunk| !chunk.is_empty()) else {
+                break;
+            };
+            sha2::Digest::update(digest, chunk);
+        }
+        match self {
+            Self::Held(body) => body.rewind(),
+            Self::Saved(file, _) => file.rewind(),
+        }
+        .map_err(local)
+    }
+}
+impl Read for PartBody {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        match self {
+            Self::Held(body) => body.read(buf),
+            Self::Saved(file, _) => file.read(buf),
+        }
+    }
+}
 
 #[derive(Default)]
 pub(super) struct Parts(Vec<PartFile>);
@@ -30,10 +72,10 @@ impl Parts {
         set: &BundleSet<R>,
         part: &BundlePart,
         limit: u64,
-        fetch: impl FnOnce() -> Result<Vec<u8>, RequestError>,
-    ) -> Result<Vec<u8>, RequestError> {
+        fetch: impl FnOnce(Option<&File>) -> Result<Vec<u8>, RequestError>,
+    ) -> Result<PartBody, RequestError> {
         if !matches!(leg.fetch.mode, Mode::Live { .. }) {
-            return fetch();
+            return fetch(None).map(|body| PartBody::Held(Cursor::new(body)));
         }
         // The first part's lease also lets stored readers detect the active set sync.
         let key = if set
@@ -47,7 +89,7 @@ impl Parts {
         };
         let url = format!("{}{}", set.spec.base.trim_end_matches('/'), part.path);
         let mut download = PartFile::claim(leg, &key, &url, set.fresh, !leg.fresh, false)?;
-        let body = read_body(&mut download, leg, limit, fetch);
+        let body = save_body(&mut download, leg, limit, fetch);
         self.0.push(download);
         body
     }
@@ -68,30 +110,26 @@ impl Parts {
     }
 }
 
-fn read_body(
+fn save_body(
     download: &mut PartFile,
     leg: &Leg<'_>,
     limit: u64,
-    fetch: impl FnOnce() -> Result<Vec<u8>, RequestError>,
-) -> Result<Vec<u8>, RequestError> {
+    fetch: impl FnOnce(Option<&File>) -> Result<Vec<u8>, RequestError>,
+) -> Result<PartBody, RequestError> {
+    let local = |_| CacheError::Filesystem;
     if download.part.complete() {
         if download.part.bytes > limit {
             return Err(leg.failure(Reason::TooLarge, None).into());
         }
-        let mut body = Vec::new();
-        download.file.rewind().map_err(|_| CacheError::Filesystem)?;
-        download
-            .file
-            .read_to_end(&mut body)
-            .map_err(|_| CacheError::Filesystem)?;
-        return Ok(body);
+    } else {
+        // The body is empty when the transport wrote it to the file itself.
+        let body = fetch(Some(download.file.as_file()))?;
+        download.file.write_all(&body).map_err(local)?;
+        download.part.bytes = download.file.as_file().metadata().map_err(local)?.len();
+        download.part.total = Some(download.part.bytes);
     }
-    let body = fetch()?;
-    download
-        .file
-        .write_all(&body)
-        .map_err(|_| CacheError::Filesystem)?;
-    download.part.bytes = body.len() as u64;
-    download.part.total = Some(download.part.bytes);
-    Ok(body)
+    // This handle shares the download's lock, and is only read from here on.
+    let mut file = download.file.as_file().try_clone().map_err(local)?;
+    file.rewind().map_err(local)?;
+    Ok(PartBody::Saved(file, download.part.bytes))
 }

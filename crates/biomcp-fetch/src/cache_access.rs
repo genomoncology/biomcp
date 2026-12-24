@@ -28,13 +28,34 @@ impl CacheAccess {
     pub(crate) fn path(&self) -> &std::path::Path {
         &self.path
     }
-    /// Serialize SQL across schema owners sharing this Fetch, without holding admission during HTTP.
+    /// Read on the connection that every reader of this Fetch shares; never hold it during HTTP.
+    /// `operation` must not write: every reader would then wait for the writer (1664).
     pub fn admit<T>(
         &self,
         deadline: crate::Deadline<'_>,
-        operation: impl FnOnce() -> Result<T, CacheError>,
+        operation: impl FnOnce(&rusqlite::Connection) -> Result<T, CacheError>,
     ) -> Result<T, CacheError> {
         self._cache.admit(deadline, operation)
+    }
+
+    /// Save pages that a later request can ask for. Waits a limited time for the turn to write,
+    /// then reports Busy, and the reply must not name those pages (1664).
+    pub fn save<T>(
+        &self,
+        deadline: crate::Deadline<'_>,
+        operation: impl FnOnce(&rusqlite::Connection) -> Result<T, CacheError>,
+    ) -> Result<T, CacheError> {
+        self._cache
+            .save_sql(crate::cache::PAGE_WAIT, deadline, operation)
+    }
+
+    /// Run a write that its caller cannot do without, waiting for its turn until the deadline.
+    pub fn write<T>(
+        &self,
+        deadline: crate::Deadline<'_>,
+        operation: impl FnOnce(&rusqlite::Connection) -> Result<T, CacheError>,
+    ) -> Result<T, CacheError> {
+        self._cache.write_sql(deadline, operation)
     }
 
     /// Inspect the selected owned file without creating a database or journal.

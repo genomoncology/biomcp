@@ -363,7 +363,7 @@ tool_only! {
         let (done, completion) = mpsc::channel();
         let result = std::thread::scope(|scope| {
             access
-                .admit(fetch.deadline(machine_wait(Duration::from_secs(60))), || {
+                .admit(fetch.deadline(machine_wait(Duration::from_secs(60))), |_| {
                     scope.spawn(|| {
                         let _ = done.send(biomcp_query::run(
                             &biomcp_query::Ctx {

@@ -95,6 +95,7 @@ pub(crate) struct ConfigFile {
     pub(super) hosted_bundle_refresh: Option<bool>,
     pub(super) hosted_bundle_refresh_interval_seconds: Option<std::num::NonZeroU32>,
     pub(super) hosted_bundle_recheck_seconds: Option<std::num::NonZeroU32>,
+    pub(super) hosted_bundle_start_delay_seconds: Option<std::num::NonZeroU32>,
     pub(super) hosted_max_use: Option<crate::command::DeclaredUse>,
     pub(super) mcp_tool_mode: Option<ToolMode>,
     pub(super) mcp_skills: Option<bool>,
@@ -244,6 +245,7 @@ fn diagnose(bytes: &[u8]) -> Result<ConfigFile, ConfigError> {
         hosted_bundle_refresh: take(&mut map, "hosted_bundle_refresh")?,
         hosted_bundle_refresh_interval_seconds,
         hosted_bundle_recheck_seconds: take(&mut map, "hosted_bundle_recheck_seconds")?,
+        hosted_bundle_start_delay_seconds: take(&mut map, "hosted_bundle_start_delay_seconds")?,
         hosted_max_use: take(&mut map, "hosted_max_use")?,
         mcp_tool_mode: take(&mut map, "mcp_tool_mode")?,
         mcp_skills: take(&mut map, "mcp_skills")?,
@@ -395,6 +397,9 @@ pub(super) fn bundle_settings(file: Option<&ConfigFile>) -> biomcp_fetch::FetchC
         settings.hosted_bundle_refresh = file.hosted_bundle_refresh.unwrap_or(false);
         if let Some(seconds) = file.hosted_bundle_recheck_seconds {
             settings.hosted_bundle_recheck_seconds = seconds;
+        }
+        if let Some(seconds) = file.hosted_bundle_start_delay_seconds {
+            settings.hosted_bundle_start_delay_seconds = seconds;
         }
         if let Some(seconds) = file.auto_sync_retry_seconds {
             settings.auto_sync_retry_seconds = seconds.get();

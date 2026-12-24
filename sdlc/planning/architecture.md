@@ -257,6 +257,7 @@ The runner tool proof `schema-discovery/capture-retains-replay-owner` drops the 
 | `crates/biomcp-fetch/tests/bundle/sets.rs` | Exercise complete-set publication and failed replacement through the public transport API. |
 | `crates/biomcp-fetch/tests/bundle/streamed.rs` | Exercise streamed gzip XML parts and their decoded bound through the public transport API. |
 | `crates/biomcp-fetch/tests/bundle/set_record.rs` | Record and replay a multi-file sync whose part exceeds the ordinary record limits through the public Fetch API. |
+| `crates/biomcp-fetch/tests/bundle/renewal.rs` | Answer while a large copy is replaced, retry a failure and leave nothing of a killed server through the public Fetch API. |
 | `crates/biomcp-fetch/tests/bundle/shutdown.rs` | Cancel and join server-owned bundle work while preserving caller cancellation independence and published rows through the public Fetch API. |
 | `crates/biomcp-fetch/tests/cache.rs` | Exercise transport ownership, local server behavior and cache/record failures through its public API. |
 | `crates/biomcp-fetch/tests/cache/ceiling.rs` | Exercise transport ownership, local server behavior and cache/record failures through its public API. |

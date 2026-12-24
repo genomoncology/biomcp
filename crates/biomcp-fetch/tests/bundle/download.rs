@@ -403,7 +403,7 @@ fn bundle_publication_finishes_while_another_owner_holds_the_reply_connection() 
         let answer = access
             .admit(
                 fetch.deadline(machine_wait(Duration::from_secs(10))),
-                || {
+                |_| {
                     // The request proves claim has finished. Keep the ordinary SQL
                     // connection held while a multi-batch publication completes.
                     let body = format!(
@@ -470,7 +470,7 @@ fn replay_sync_waits_for_an_external_writer_and_an_admission_owner_doing_no_sql(
         let worker = access
             .admit(
                 fetch.deadline(machine_wait(Duration::from_secs(60))),
-                || {
+                |_| {
                     let worker = scope.spawn(|| {
                         done.send(fetch.sync(&bundle)).unwrap();
                     });

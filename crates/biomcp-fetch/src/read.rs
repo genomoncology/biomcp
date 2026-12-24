@@ -32,6 +32,8 @@ pub struct Read<'a, T> {
     pub(crate) set_part: bool,
     pub(crate) cache_only: bool,
     pub(crate) part_length: Option<&'a dyn Fn(u64)>,
+    /// Where a live set part's body goes instead of memory (1664). The reply is then empty.
+    pub(crate) file: Option<&'a std::fs::File>,
     parse: fn(&[u8]) -> Option<T>,
     range_check: Option<&'a RangeCheck<'a, T>>,
 }
@@ -153,6 +155,7 @@ impl<'a, T: Reply> Read<'a, T> {
             set_part: false,
             cache_only: false,
             part_length: None,
+            file: None,
             limit: None,
             overflow_reason: biomcp_types::Reason::TooLarge,
             json_rejections: false,
@@ -189,6 +192,7 @@ impl<'a, T: Reply> Read<'a, T> {
             set_part: false,
             cache_only: false,
             part_length: None,
+            file: None,
             limit: None,
             overflow_reason: biomcp_types::Reason::TooLarge,
             json_rejections: false,
@@ -266,6 +270,7 @@ impl Read<'_, Probe> {
             set_part: false,
             cache_only: false,
             part_length: None,
+            file: None,
             parse: |_| Some(Probe),
         }
     }
@@ -300,6 +305,7 @@ impl<'a> Read<'a, Bytes> {
             set_part: false,
             cache_only: false,
             part_length: None,
+            file: None,
             limit: None,
             overflow_reason: biomcp_types::Reason::TooLarge,
             json_rejections: false,
