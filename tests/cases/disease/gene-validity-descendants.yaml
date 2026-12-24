@@ -1,6 +1,6 @@
 feature: disease-gene-validity
 story: Fanconi anemia includes gene validity assertions submitted under its MONDO descendants on the CLI and the typed disease tool.
-live_check: Replay of the saved 2026-11-27 ClinGen export. The OLS descendant IDs match 16 rows in addition to the exact FANCM Refuted row. The cancer OLS pages are trimmed live replies from 2026-12-02. GenCC rows and the ambiguous MONDO label are synthetic.
+live_check: Replay of the saved 2026-11-27 ClinGen export. The OLS descendant IDs match 16 rows in addition to the exact FANCM Refuted row. The cancer OLS pages are trimmed live replies from 2026-12-02. GenCC rows, the ambiguous MONDO label and the broad MONDO synonym are synthetic.
 replay: reach/clingen
 config: {mcp_tool_mode: typed, mcp_typed_output_schema: true}
 steps:
@@ -55,6 +55,11 @@ steps:
       /sources/0/source: ols
       /sources/*/notices/*/message:
         includes: MONDO:0004992 has 2266 MONDO descendants, more than the 200 one read expands. Query a narrower MONDO term for their curations.
+  - run: [get, disease, Fixture broad disorder, gene-validity, --source, clingen]
+    expect:
+      /status: complete
+      /page/total: 17
+      /sources/*/notices/*/message: {includes: "Matching curations on MONDO descendants of MONDO:0019391 total 16."}
   - run: [get, disease, Fixture ambiguous disorder, gene-validity, --source, clingen, --classification, Definitive, --section-limit, '2', --section-offset, '1']
     expect:
       /status: partial

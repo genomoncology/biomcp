@@ -1,0 +1,93 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/search?q=NSCLC&ontology=mondo&exact=true&rows=50",
+  "exchanges": [
+    {
+      "fetched": 1798102632,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "response": {
+            "docs": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0005233",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0005233",
+                "description": [
+                  "A group of at least three distinct histological types of lung cancer, including non-small cell squamous cell carcinoma, adenocarcinoma, and large cell carcinoma. Non-small cell lung carcinomas have a poor response to conventional chemotherapy."
+                ],
+                "label": "non-small cell lung carcinoma",
+                "obo_id": "MONDO:0005233",
+                "type": "class"
+              }
+            ],
+            "numFound": 1,
+            "start": 0
+          },
+          "responseHeader": {
+            "QTime": 0,
+            "status": 0
+          },
+          "facet_counts": {
+            "facet_fields": {
+              "ontologyPreferredPrefix": [
+                "MONDO",
+                "1"
+              ],
+              "isDefiningOntology": [
+                "true",
+                "1"
+              ],
+              "ontologyId": [
+                "medgen",
+                "2",
+                "doid",
+                "1",
+                "ohpi",
+                "1",
+                "efo",
+                "1",
+                "vo",
+                "1",
+                "pride",
+                "1",
+                "clo",
+                "1",
+                "bao",
+                "1",
+                "ncit",
+                "1",
+                "bmont",
+                "1",
+                "cpont",
+                "1",
+                "mondo",
+                "1",
+                "htn",
+                "1"
+              ],
+              "ontologyIri": [
+                "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+                "1"
+              ],
+              "isObsolete": [
+                "false",
+                "1"
+              ],
+              "type": [
+                "class",
+                "1"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

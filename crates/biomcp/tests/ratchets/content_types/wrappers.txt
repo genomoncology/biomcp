@@ -275,8 +275,8 @@ crates/biomcp-adapters/src/ols/ancestors.rs::Ancestors | adapter-result | seeded
 crates/biomcp-adapters/src/ols/descendants.rs::DescendantLookup | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::Descendants | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::Descendants.ids | name-resolution: descendant identifiers folded to the case the local bundle index uses, a lookup set BioMCP builds
-crates/biomcp-adapters/src/ols/diseases.rs::NamedDisease | adapter-result | a MONDO disease that carries a typed name, with whether the name is its label: an adapter result holding a source header
-crates/biomcp-adapters/src/ols/diseases.rs::NamedDisease.labelled | name-resolution: whether the typed name is the disease's label, which BioMCP works out to decide if the name opens it
+crates/biomcp-adapters/src/ols/diseases.rs::NameScope | name-resolution | what a typed name is to a MONDO disease (label, exact, broad, narrow or related synonym), read to decide if the name opens it and to word the notice
+crates/biomcp-adapters/src/ols/diseases.rs::NamedDisease | adapter-result | a MONDO disease that carries a typed name, with what MONDO says the name is: an adapter result holding a source header
 crates/biomcp-adapters/src/ols/get.rs::Record | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/named.rs::NamedTerms | adapter-result | the OLS terms named exactly as typed, with the ontologies asked: an adapter result holding disease headers
 crates/biomcp-adapters/src/ols/search.rs::SearchPage | adapter-result | seeded: an adapter result or an exposed decode row

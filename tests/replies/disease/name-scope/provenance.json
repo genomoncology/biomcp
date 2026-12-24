@@ -1,0 +1,73 @@
+{
+ "projection": "Every reply is the original live reply, except the OLS reply for NSCLC, whose exact_synonyms list is removed to stand for a name with no stated scope; no live MONDO name without one was found. sha256 is of the original body as canonical JSON.",
+ "retrieved": "2026-12-24",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "mydisease/0e4944c92f692c28c2771d712bb3d3cf2872d5ae7908cccd4962844a37892601.json",
+   "url": "https://mydisease.info/v1/disease/MONDO%3A0018874?fields=mondo%2Cdisease_ontology",
+   "sha256": "a1bc33ce39d41de12e07b53709690755d4449facc69167af283759786a0fba5a",
+   "status": 200
+  },
+  {
+   "file": "mydisease/749a4549962ac69d787503129c18b3318b5a68c08ff7879650d28f637fc923b6.json",
+   "url": "https://mydisease.info/v1/disease/MONDO%3A0700126?fields=mondo%2Cdisease_ontology",
+   "sha256": "6fd34e2f31f248426404508a46812276eced13f682b7453840bb9e6a137da28a",
+   "status": 200
+  },
+  {
+   "file": "ols/09cdf0f51ac561660382c10171041e1295ff4b0e6b73514bb9c2b3037792877c.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=NSCLC&ontology=mondo&exact=true&rows=50",
+   "sha256": "2d9b281213f070069602f5cf71c6e9cc2581be9b3ed6dfd342bd4bab41d3f774",
+   "status": 200
+  },
+  {
+   "file": "ols/1410ded538a1f35d279195323bdf553ad15163613b334964cb6dd3f4b4f66ae2.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=acute%20myeloid%20leukaemia&rows=10&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+   "sha256": "2439ab794dcc5f4e892fd44e716ecaec9fc1a6b4857e147bf9a41ae6ba4ff13e",
+   "status": 200
+  },
+  {
+   "file": "ols/3e14503397c5e003bd166d9e07b0b074f7ba9ea8ca550268ebfa1796cac2e48d.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=hemochromatosis&ontology=mondo&exact=true&rows=50",
+   "sha256": "8e6f8c34d69332b917bcaad036cba30eb0ee170f54da33bc8eee6f42d66935c6",
+   "status": 200
+  },
+  {
+   "file": "ols/3ef2f534bfbb70727367d637901b19e63ed1ede38f8552374d394de3431b3f8c.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=acute%20myeloid%20leukemia&ontology=mondo&exact=true&rows=50",
+   "sha256": "3fe3a08837f068d373d694cce22b47d9b7fe549a4db7dd2d6c0b57e831a38b72",
+   "status": 200
+  },
+  {
+   "file": "ols/6c3e32705d4b7ad96ce67284eabd8e98a122172c4ed176e59d5890cfd64a122f.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=acute%20myeloid%20leukaemia&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+   "sha256": "75ec6c057cbc72318a9c869e922fa92669b5aa2e5aaf4f1457b7b2e0c759ec62",
+   "status": 200
+  },
+  {
+   "file": "ols/8550842940c95094eddbe65ff37a230d23f3b306d8137dc0cc53959c1ddebe7c.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=acute%20myeloid%20leukaemia&ontology=mondo&exact=true&rows=50",
+   "sha256": "7f6efd1aeb9cfd3807fab0478096ba47f071d2da2782bd89510ca68f3c3ed706",
+   "status": 200
+  },
+  {
+   "file": "ols/b2801bf424d1c1fc5de8539f87160e80ef1ff3100b909605c4fe0698db84c8e8.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=fibrocystic%20disease%20of%20the%20pancreas&ontology=mondo&exact=true&rows=50",
+   "sha256": "4a6112e4b055898e2ad81529f2232b3d1af447becb7680ac8751329bf74e173b",
+   "status": 200
+  },
+  {
+   "file": "ols/def70d32644a88175d224cc38a88377621511c1305abe92ddfad8e1b139481ea.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=AML&ontology=mondo&exact=true&rows=50",
+   "sha256": "44540a1e7231f49ab4c3628c6a07cda5fb868ede4b380842d7cc77e6c348ef0a",
+   "status": 200
+  },
+  {
+   "file": "ols/e157dfd96c7344ea58b2eee19158c97027cc50031a9ebbf2742d8969dfc19b0b.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=trisomy%2021&ontology=mondo&exact=true&rows=50",
+   "sha256": "d6c24178f26614360d8b6bde197ca2c7b4f08d0def98dd3dc3aa362f933b87d7",
+   "status": 200
+  }
+ ]
+}

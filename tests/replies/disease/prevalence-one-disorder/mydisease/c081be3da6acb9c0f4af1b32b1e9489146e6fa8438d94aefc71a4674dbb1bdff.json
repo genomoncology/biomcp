@@ -1,0 +1,162 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/MONDO%3A0008608?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "fetched": 1798104495,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "_id": "MONDO:0008608",
+          "_version": 1,
+          "disease_ontology": {
+            "_license": "https://github.com/DiseaseOntology/HumanDiseaseOntology/blob/master/DO_LICENSE.txt",
+            "ancestors": [
+              "DOID:4",
+              "DOID:0060429",
+              "DOID:630",
+              "DOID:0080014"
+            ],
+            "children": [],
+            "def": "\"A chromosomal duplication syndrome that is characterized by flat-looking facial features and weak muscle tone (hypotonia) in infancy and is caused by trisomy of all or a critical portion of chromosome 21 and is associated with intellectual disability.\" [url:http\\://en.wikipedia.org/wiki/Down_syndrome, url:http\\://ghr.nlm.nih.gov/condition/down-syndrome, url:http\\://www.nichd.nih.gov/health/topics/down/Pages/default.aspx, url:http\\://www.omim.org/entry/19068]",
+            "descendants": [],
+            "doid": "DOID:14250",
+            "name": "Down syndrome",
+            "parents": [
+              "DOID:0060429"
+            ],
+            "synonyms": {
+              "exact": [
+                "Complete trisomy 21 syndrome",
+                "Down's syndrome",
+                "Down's syndrome - trisomy 21",
+                "Downs syndrome",
+                "G Trisomy",
+                "trisomy 21 syndrome"
+              ]
+            },
+            "xrefs": {
+              "gard": "10247",
+              "icd10": "Q90",
+              "icd9": "758.0",
+              "mesh": "D004314",
+              "mim": "190685",
+              "ncit": "C2993",
+              "ordo": "870",
+              "snomedct_us_2025_09_01": "157019002",
+              "umls_cui": "C0013080"
+            }
+          },
+          "mondo": {
+            "ancestors": [
+              "MONDO:0700096",
+              "MONDO:0000001",
+              "MONDO:0020049",
+              "MONDO:7770009",
+              "MONDO:7770008",
+              "MONDO:0019040",
+              "MONDO:0700124"
+            ],
+            "children": [
+              "MONDO:0700126",
+              "MONDO:0700128",
+              "MONDO:0700130"
+            ],
+            "definition": "Down syndrome is a chromosomal abnormality caused by the presence of a third (partial or total) copy of the chromosome 21 genetic material and that is characterized by variable intellectual disability, muscular hypotonia, and joint laxity, often associated with a characteristic facial dysmorphism and various anomalies such as cardiac, gastrointestinal, or endocrine defects. [https://orcid.org/0000-0002-4142-7153, Orphanet:870]",
+            "descendants": [
+              "MONDO:0700129",
+              "MONDO:0700126",
+              "MONDO:0700083",
+              "MONDO:0700128",
+              "MONDO:0700094",
+              "MONDO:0700030",
+              "MONDO:0700093",
+              "MONDO:0700127",
+              "MONDO:0700082",
+              "MONDO:0700130"
+            ],
+            "disease_has_feature": {
+              "hp": [
+                "HP:0001249"
+              ],
+              "mondo": [
+                "MONDO:0005027"
+              ]
+            },
+            "excluded_subClassOf": {
+              "mondo": [
+                "MONDO:0000508"
+              ]
+            },
+            "label": "Down syndrome",
+            "mondo": "MONDO:0008608",
+            "parents": [
+              "MONDO:0700124"
+            ],
+            "synonym": {
+              "exact": [
+                "Down syndrome",
+                "Down syndrome, Isolated cases",
+                "Down's syndrome",
+                "leukemia, megakaryoblastic, with or without Down syndrome, somatic",
+                "trisomy 21 (Down syndrome)"
+              ]
+            },
+            "xrefs": {
+              "doid": [
+                "DOID:14250"
+              ],
+              "efo": [
+                "EFO:0001064"
+              ],
+              "icd10cm": [
+                "Q90"
+              ],
+              "icd10who": [
+                "Q90"
+              ],
+              "icd11": [
+                "foundation:1624623908"
+              ],
+              "icd9": [
+                "758.0"
+              ],
+              "meddra": [
+                "10044688"
+              ],
+              "medgen": [
+                "4385"
+              ],
+              "mesh": [
+                "D004314"
+              ],
+              "nando": [
+                "2200965"
+              ],
+              "ncit": [
+                "C2993"
+              ],
+              "omim": [
+                "190685"
+              ],
+              "orphanet": [
+                "870"
+              ],
+              "sctid": [
+                "41040004"
+              ],
+              "umls": [
+                "C0013080"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

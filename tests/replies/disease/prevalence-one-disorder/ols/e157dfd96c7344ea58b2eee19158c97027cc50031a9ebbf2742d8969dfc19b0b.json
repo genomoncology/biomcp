@@ -1,0 +1,110 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/search?q=trisomy%2021&ontology=mondo&exact=true&rows=50",
+  "exchanges": [
+    {
+      "fetched": 1798102627,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "response": {
+            "docs": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0700126",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0700126",
+                "description": [
+                  "A chromosomal disorder consisting of the presence of an extra chromosome 21."
+                ],
+                "label": "trisomy 21",
+                "obo_id": "MONDO:0700126",
+                "type": "class"
+              },
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0008608",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0008608",
+                "description": [
+                  "Down syndrome is a chromosomal abnormality caused by the presence of a third (partial or total) copy of the chromosome 21 genetic material and that is characterized by variable intellectual disability, muscular hypotonia, and joint laxity, often associated with a characteristic facial dysmorphism and various anomalies such as cardiac, gastrointestinal, or endocrine defects.",
+                  "May be replaced by Down syndrome (http://www.orpha.net/ORDO/Orphanet_870) in the future"
+                ],
+                "narrow_synonyms": [
+                  "complete trisomy 21 syndrome",
+                  "trisomy 21 syndrome",
+                  "trisomy 21"
+                ],
+                "label": "Down syndrome",
+                "obo_id": "MONDO:0008608",
+                "type": "class",
+                "exact_synonyms": [
+                  "Down syndrome, Isolated cases",
+                  "leukemia, megakaryoblastic, with or without Down syndrome, somatic",
+                  "Down syndrome",
+                  "Down's syndrome",
+                  "trisomy 21 (Down syndrome)"
+                ]
+              }
+            ],
+            "numFound": 2,
+            "start": 0
+          },
+          "responseHeader": {
+            "QTime": 0,
+            "status": 0
+          },
+          "facet_counts": {
+            "facet_fields": {
+              "ontologyPreferredPrefix": [
+                "MONDO",
+                "2"
+              ],
+              "isDefiningOntology": [
+                "true",
+                "2"
+              ],
+              "ontologyId": [
+                "medgen",
+                "4",
+                "ncit",
+                "2",
+                "mondo",
+                "2",
+                "efo",
+                "2",
+                "pride",
+                "2",
+                "gsso",
+                "1",
+                "ordo",
+                "1",
+                "mesh",
+                "1",
+                "snomed",
+                "1"
+              ],
+              "ontologyIri": [
+                "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+                "2"
+              ],
+              "isObsolete": [
+                "false",
+                "2"
+              ],
+              "type": [
+                "class",
+                "2"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

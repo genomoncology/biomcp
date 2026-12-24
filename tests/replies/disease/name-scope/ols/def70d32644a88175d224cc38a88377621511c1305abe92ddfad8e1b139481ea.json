@@ -1,0 +1,121 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/search?q=AML&ontology=mondo&exact=true&rows=50",
+  "exchanges": [
+    {
+      "fetched": 1798102626,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "response": {
+            "docs": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0018874",
+                "ontology_name": "mondo",
+                "related_synonyms": [
+                  "acute non lymphoblastic leukaemia",
+                  "acute non lymphoblastic leukemia"
+                ],
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0018874",
+                "description": [
+                  "Acute myeloid leukemia (AML) is a group of neoplasms arising from precursor cells committed to the myeloid cell-line differentiation. All of them are characterized by clonal expansion of myeloid blasts. AML manifests by fever, pallor, anemia, hemorrhages and recurrent infections."
+                ],
+                "label": "acute myeloid leukemia",
+                "obo_id": "MONDO:0018874",
+                "type": "class",
+                "exact_synonyms": [
+                  "acute myeloid leukemia, somatic",
+                  "leukemia, acute myeloid, autosomal dominant, somatic mutation",
+                  "leukemia, acute myeloid, reduced survival in, somatic",
+                  "leukemia, acute myeloid, somatic",
+                  "leukemia, acute myeloid, susceptibility to, autosomal dominant, somatic mutation",
+                  "myeloid leukemia, acute, M4/M4Eo subtype, somatic",
+                  "AML - acute myeloid leukaemia",
+                  "AML - acute myeloid leukemia",
+                  "AML",
+                  "ANLL",
+                  "LAML",
+                  "acute Nonlymphocytic leukaemia",
+                  "acute Nonlymphocytic leukemia",
+                  "acute granulocytic leukaemia",
+                  "acute granulocytic leukemia",
+                  "acute myeloblastic leukemia",
+                  "acute myelocytic leukaemia",
+                  "acute myelocytic leukemia",
+                  "acute myelogenous leukemia",
+                  "acute myelogenous leukemias",
+                  "acute myeloid leukaemia (AML)",
+                  "acute myeloid leukemia (AML)",
+                  "acute myeloid leukemia",
+                  "acute nonlymphocytic leukaemia",
+                  "acute nonlymphocytic leukemia",
+                  "hematopoeitic - acute Myleogenous leukaemia (AML)",
+                  "hematopoeitic - acute Myleogenous leukemia (AML)",
+                  "leukemia, acute myeloid",
+                  "leukemia, myelocytic, acute",
+                  "myeloid leukemia, acute"
+                ]
+              }
+            ],
+            "numFound": 1,
+            "start": 0
+          },
+          "responseHeader": {
+            "QTime": 0,
+            "status": 0
+          },
+          "facet_counts": {
+            "facet_fields": {
+              "ontologyPreferredPrefix": [
+                "MONDO",
+                "1"
+              ],
+              "isDefiningOntology": [
+                "true",
+                "1"
+              ],
+              "ontologyId": [
+                "medgen",
+                "2",
+                "efo",
+                "1",
+                "ordo",
+                "1",
+                "pride",
+                "1",
+                "ror",
+                "1",
+                "valuesets",
+                "1",
+                "hp",
+                "1",
+                "mondo",
+                "1",
+                "ncit",
+                "1"
+              ],
+              "ontologyIri": [
+                "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+                "1"
+              ],
+              "isObsolete": [
+                "false",
+                "1"
+              ],
+              "type": [
+                "class",
+                "1"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

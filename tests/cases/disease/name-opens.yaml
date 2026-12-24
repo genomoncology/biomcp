@@ -199,7 +199,9 @@
         "/next/0/args": [
           "search",
           "disease",
-          "zorbax disease"
+          "zorbax disease",
+          "--limit",
+          "10"
         ]
       }
     }

@@ -45,7 +45,7 @@ mod xrefs;
 pub use ancestors::{Ancestors, ancestors};
 pub use descendants::{DescendantLookup, Descendants, MAX_DESCENDANTS, descendants};
 use diseases::exact_labels;
-pub use diseases::{NamedDisease, diseases_named};
+pub use diseases::{NameScope, NamedDisease, diseases_named, opened_by_name};
 pub use get::{Record, get};
 pub use map::components;
 pub use named::{NamedTerms, named, plain_name};

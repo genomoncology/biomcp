@@ -108,7 +108,9 @@
         "/next/0/args": [
           "search",
           "disease",
-          "breast_cancer"
+          "breast_cancer",
+          "--limit",
+          "10"
         ]
       }
     }

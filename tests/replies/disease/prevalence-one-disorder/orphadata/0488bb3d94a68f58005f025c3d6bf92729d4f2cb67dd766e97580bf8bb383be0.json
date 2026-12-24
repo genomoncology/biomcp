@@ -1,0 +1,65 @@
+{
+  "method": "GET",
+  "source": "orphadata",
+  "url": "https://api.orphadata.com/rd-epidemiology/orphacodes/870",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "__count": 1,
+            "__licence": {
+              "identifier": "CC-BY-4.0",
+              "link": "https://creativecommons.org/licenses/by/4.0",
+              "name": "Creative Commons Attribution 4.0 International"
+            },
+            "results": {
+              "DisorderGroup": "Disorder",
+              "ORPHAcode": 870,
+              "OrphanetURL": "https://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=en&Expert=870",
+              "Preferred term": "Synthetic disorder 870",
+              "Typology": "Disease",
+              "Date": "2026-12-14 08:15:36",
+              "Prevalence": [
+                {
+                  "PrevalenceClass": "1-5 / 10 000",
+                  "PrevalenceGeographic": "SYNTHETIC REGION A",
+                  "PrevalenceQualification": null,
+                  "PrevalenceType": "Prevalence at birth",
+                  "PrevalenceValidationStatus": "Validated",
+                  "Source": "90000002[PMID]",
+                  "ValMoy": "31.5"
+                },
+                {
+                  "PrevalenceClass": "1-9 / 100 000",
+                  "PrevalenceGeographic": "SYNTHETIC REGION B",
+                  "PrevalenceQualification": null,
+                  "PrevalenceType": "Point prevalence",
+                  "PrevalenceValidationStatus": "Validated",
+                  "Source": "90000003[PMID]",
+                  "ValMoy": "6.5"
+                }
+              ]
+            }
+          },
+          "datasetCategory": {
+            "lang": "en",
+            "name": "Epidemiology of rare diseases"
+          },
+          "parameters": {
+            "path": {
+              "ORPHAcode": 870
+            },
+            "query": {}
+          },
+          "uri": "https://api.orphadata.com/rd-epidemiology/orphacodes/870"
+        }
+      }
+    }
+  ]
+}

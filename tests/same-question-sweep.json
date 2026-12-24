@@ -790,9 +790,12 @@
  ]},
  "disease.get.aml": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0018874"],
-  ["get", "disease", "acute myeloid leukaemia"],
   ["get", "disease", "acute myeloid leukemia"],
   ["get", "disease", "AML"]
+ ]},
+ "disease.get.aml-british": {"agree": "record", "why": "MONDO gives acute myeloid leukaemia only as a broad synonym of MONDO:0015667, and not as a name of MONDO:0018874", "ways": [
+  ["get", "disease", "MONDO:0015667"],
+  ["get", "disease", "acute myeloid leukaemia"]
  ]},
  "disease.get.gbm": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0018177"],
@@ -827,7 +830,10 @@
  ]},
  "disease.get.down": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0008608"],
-  ["get", "disease", "Down syndrome"],
+  ["get", "disease", "Down syndrome"]
+ ]},
+ "disease.get.trisomy-21": {"agree": "record", "why": "trisomy 21 is MONDO's label for MONDO:0700126, and only a narrow synonym of MONDO:0008608 (Down syndrome)", "ways": [
+  ["get", "disease", "MONDO:0700126"],
   ["get", "disease", "trisomy 21"]
  ]},
  "disease.genes.als": {"agree": "total", "ways": [

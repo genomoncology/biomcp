@@ -465,6 +465,10 @@ These commands return terminology. `search diagnostic --biomarker` filters diagn
 
 # ols
 
+## Disease names
+
+In BioMCP 1.0.2 or later, `get disease` also takes a name, which OLS looks up in MONDO. A name opens a disease when it is that disease's label and no other disease's label or exact synonym. The reply says which disease it opened, and names any other that has it only as a broader, narrower or related name, with a command for it. For any other name, the reply lists each disease that has it, with a command for each. "Acute myeloid leukaemia" is one: MONDO gives it only as a broader name for one type of acute myeloid leukemia, so the reply says that and also offers a search.
+
 ## Cross-reference links
 
 `get disease MONDO:0016512 xrefs --source ols --section-limit 50` shows publisher-supplied HTTP(S) links in `target_url`. The row's `attribution` identifies the MONDO record that states the cross-reference. BioMCP copies the target without opening it. The NORD link for `NORD:1318` leads to the Kabuki syndrome page, which lists All Things Kabuki. The old GARD query link on the same record does not establish a link to GARD's Kabuki syndrome page. [OLS MONDO record](https://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms?obo_id=MONDO:0016512) · [NORD Kabuki syndrome page](https://rarediseases.org/rare-diseases/kabuki-syndrome/)

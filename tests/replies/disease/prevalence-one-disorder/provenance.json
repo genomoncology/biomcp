@@ -4,6 +4,12 @@
  "keep": "all",
  "originals": [
   {
+   "file": "mydisease/749a4549962ac69d787503129c18b3318b5a68c08ff7879650d28f637fc923b6.json",
+   "url": "https://mydisease.info/v1/disease/MONDO%3A0700126?fields=mondo%2Cdisease_ontology",
+   "sha256": "6fd34e2f31f248426404508a46812276eced13f682b7453840bb9e6a137da28a",
+   "status": 200
+  },
+  {
    "file": "mydisease/b3095d9aa64143dd9ca9225da16e30945ff153e6153d7f0798d41a4d4d379b8b.json",
    "url": "https://mydisease.info/v1/disease/MONDO%3A0015912?fields=mondo%2Cdisease_ontology",
    "sha256": "717e2e445fe2a2a3f553049cb76e0fe3149b77ae1302ca8b2de99e7b8fead0e1",
@@ -13,6 +19,12 @@
    "file": "mydisease/baf2b8428d1b83333a973804c93867311735ce56fc0073d739fd977a7996f508.json",
    "url": "https://mydisease.info/v1/disease/MONDO%3A0009061?fields=mondo%2Cdisease_ontology",
    "sha256": "f28846c65628516c09d4a980fff110fecc4456cbbd67bda98536e17ad92d5158",
+   "status": 200
+  },
+  {
+   "file": "mydisease/c081be3da6acb9c0f4af1b32b1e9489146e6fa8438d94aefc71a4674dbb1bdff.json",
+   "url": "https://mydisease.info/v1/disease/MONDO%3A0008608?fields=mondo%2Cdisease_ontology",
+   "sha256": "1a63e025eaf0f26719981850f39a9121c1c98f8b0746ab476011ddcc96dc17e3",
    "status": 200
   },
   {
@@ -32,6 +44,15 @@
    "url": "https://www.ebi.ac.uk/ols4/api/search?q=cystic%20fibrosis&ontology=mondo&exact=true&rows=50",
    "sha256": "1c9565f5630bb70831c0c1b2ec5adb99b9f596399331e660a85a94e7a28f20dc",
    "status": 200
+  },
+  {
+   "file": "ols/e157dfd96c7344ea58b2eee19158c97027cc50031a9ebbf2742d8969dfc19b0b.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=trisomy%2021&ontology=mondo&exact=true&rows=50",
+   "sha256": "d6c24178f26614360d8b6bde197ca2c7b4f08d0def98dd3dc3aa362f933b87d7",
+   "status": 200
   }
- ]
+ ],
+ "retrieved_later": {
+  "2026-12-24": "the replies for trisomy 21, MONDO:0700126 and MONDO:0008608"
+ }
 }

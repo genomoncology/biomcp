@@ -1,8 +1,8 @@
 {
   "feature": "disease-orphadata",
   "live_check": "public",
-  "story": "A person who asks for a disease's prevalence gets Orphanet's estimates with no source to name and no file to download: with no stored copy, BioMCP reads the two pages Orphanet publishes for each record MONDO links the disease to. One reply reads three records at most, names the rest and offers each, and it names any it read that Orphanet has nothing for. The answer is the same by name and by number.",
-  "verified": "tests/replies/disease/prevalence-one-disorder/provenance.json records the live OLS and MyDisease replies of 2026-12-23. The Orphanet pages are made up in the shape of that day's, because real Orphadata replies do not belong in this repo; README.md there says what was kept. That day the two real cystic fibrosis pages were about 21 KB and 1 KB. MONDO linked cystic fibrosis to one Orphanet record, Marfan syndrome to two, and MONDO:0015912 to five; of its first three, Orphanet had pages for ORPHA:182050 only. BioMCP 1.0.1 refused the name and the number, and with the source named it downloaded two whole files and failed (1665).",
+  "story": "A person who asks for a disease's prevalence gets Orphanet's estimates with no source to name and no file to download: with no stored copy, BioMCP reads the two pages Orphanet publishes for each record MONDO links the disease to. One reply reads three records at most, names the rest and offers each, and it names any it read that Orphanet has nothing for. The answer is the same by name and by number. When the disease a name opens has none, the reply says so and offers any other disease that has the name less exactly.",
+  "verified": "tests/replies/disease/prevalence-one-disorder/provenance.json records the live OLS and MyDisease replies of 2026-12-23. The Orphanet pages are made up in the shape of that day's, because real Orphadata replies do not belong in this repo; README.md there says what was kept. That day the two real cystic fibrosis pages were about 21 KB and 1 KB. MONDO linked cystic fibrosis to one Orphanet record, Marfan syndrome to two, and MONDO:0015912 to five; of its first three, Orphanet had pages for ORPHA:182050 only. BioMCP 1.0.1 refused the name and the number, and with the source named it downloaded two whole files and failed (1665). The OLS and MyDisease replies for trisomy 21 and Down syndrome are live from 2026-12-24, when MONDO linked trisomy 21 to no Orphanet record and Down syndrome to ORPHA:870 (1669).",
   "replay": "disease/prevalence-one-disorder",
   "steps": [
     {
@@ -136,6 +136,63 @@
             "prevalence"
           ]
         }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "trisomy 21",
+        "prevalence"
+      ],
+      "mcp": [
+        "get",
+        "disease",
+        "trisomy 21",
+        "prevalence"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/query/id": "MONDO:0700126",
+        "/result/items": {
+          "count": 0
+        },
+        "/incomplete/0/at": "/result/items",
+        "/incomplete/0/reason": "no-join-id",
+        "/sources/0/notices/0/message": "Opened MONDO:0700126 (trisomy 21): it is the one MONDO disease labelled \"trisomy 21\". MONDO gives it as a narrower name for MONDO:0008608 (Down syndrome). BioMCP found no prevalence for MONDO:0700126; the other disease may have it, and next reads it.",
+        "/next": {
+          "count": 1
+        },
+        "/next/0/args": [
+          "get",
+          "disease",
+          "MONDO:0008608",
+          "prevalence",
+          "--limit",
+          "5",
+          "--source",
+          "orphadata"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO:0008608",
+        "prevalence",
+        "--limit",
+        "5",
+        "--source",
+        "orphadata"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/id": "Orphanet:870",
+        "/result/items/0/prevalence": {
+          "count": 2
+        },
+        "/result/items/0/prevalence/0/value": "31.5"
       }
     }
   ]

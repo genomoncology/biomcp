@@ -1,5 +1,5 @@
 //! Checked MONDO is-a descendants used to select native curation rows.
-use super::{SPEC, exact_labels};
+use super::{SPEC, exact_labels, opened_by_name};
 use biodata::Curie;
 use biomcp_fetch::{Arg, BadReply, Freshness, Input, Leg, Read, Reply, RequestError, bad_reply};
 use biomcp_types::{DiseaseId, DiseaseOntology, NumericDiseaseId, Source};
@@ -37,7 +37,7 @@ pub enum DescendantLookup {
     NoMondo,
 }
 
-/// Read the complete descendant set for a MONDO ID or an unambiguous exact label.
+/// Read the complete descendant set for a MONDO ID or a name that opens one disease.
 pub fn descendants(leg: &Leg<'_>, id: &DiseaseId) -> Result<DescendantLookup, RequestError> {
     crate::disease_sources::components::ontology(leg, DiseaseOntology::Mondo)?;
     let root = match id {
@@ -49,9 +49,9 @@ pub fn descendants(leg: &Leg<'_>, id: &DiseaseId) -> Result<DescendantLookup, Re
         },
         DiseaseId::CurationName(name) => {
             let candidates = exact_labels(leg, name.as_str())?;
-            match candidates.as_slice() {
-                [one] if one.labelled => one.id.clone(),
-                [] | [_] => return Ok(DescendantLookup::NoMondo),
+            match (opened_by_name(&candidates), candidates.as_slice()) {
+                (Some(one), _) => one.id.clone(),
+                (None, [] | [_]) => return Ok(DescendantLookup::NoMondo),
                 _ => {
                     return Ok(DescendantLookup::Ambiguous(
                         candidates.into_iter().map(|disease| disease.id).collect(),
