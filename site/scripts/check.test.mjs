@@ -97,6 +97,7 @@ test('the built site reports lost addresses, chains, bad metadata, big pages and
   fs.unlinkSync(path.join(dist, 'schemas/error.json'));
   change('llms.txt', (text) => text.replace('/results.md', '/reference/settings.md').replace('> BioMCP is', '> It is'));
   fs.unlinkSync(path.join(dist, 'install.sh'));
+  change('stars.json', () => '{"stars":-1}');
   change('theme/theme.css', (css) => css.replace('--bg:', '--was-bg:'));
   change('llms-full.txt', (text) => text.replace('# BioMCP:', '# BioMCP 1.0:'));
   change(`${linked.route}index.html`, (html) => html.replace('"@type":"SoftwareApplication",', '"@type":"SoftwareApplication","softwareVersion":"1.0",'));
@@ -116,7 +117,7 @@ test('the built site reports lost addresses, chains, bad metadata, big pages and
     '/schemas/error.json: missing, or differs from the checked-in schema',
     'llms.txt: does not open with product.llmsIntro',
     'llms.txt: does not list /results.md', 'llms.txt: lists /reference/settings.md',
-    'dist: install.sh missing', '/theme/theme.css: missing, or not the theme in use', 'llms-full.txt: says "BioMCP 1.0"', `${linked.route}: structured data names a version`,
+    'dist: install.sh missing', 'dist/stars.json: not the star count in site.json', '/theme/theme.css: missing, or not the theme in use', 'llms-full.txt: says "BioMCP 1.0"', `${linked.route}: structured data names a version`,
     'duplicate title', 'duplicate description', 'missing title', 'missing description',
   ]) assert.ok(result.stderr.includes(message), `missing diagnostic: ${message}`);
   // Listed among the failures: a warning printed before them would not stop the build.

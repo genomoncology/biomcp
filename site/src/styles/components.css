@@ -3,6 +3,8 @@ h1, h2, h3, h4, .hero h1 { font-family: var(--font-head); }
 header .right-group { display: flex; }
 header .social-icons a { color: var(--accent); white-space: nowrap; text-decoration: none; }
 header .social-icons a:hover { text-decoration: underline; }
+/* Room for four digits, and a little for rounding, so nothing moves when the count changes. */
+header .stars { display: inline-block; min-width: 4.1ch; font-variant-numeric: tabular-nums; text-decoration: inherit; }
 @media (width < 50rem) {
   header .repository { font-size: 0.875rem; }
   header .site-title { gap: 0.375rem; }

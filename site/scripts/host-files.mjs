@@ -7,6 +7,7 @@
 //   redirects.json direct 301s for pages and their Markdown twins
 //   version.json   the version, the commit of this site's source, the program's build commit
 //                  when it reports one, and the build time
+//   stars.json     the saved star count, for a site served without the server that keeps a newer one
 // install.sh is copied byte for byte from the release installer.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -50,4 +51,5 @@ const version = {
   program: { version: info.version, commit: info.commit },
 };
 fs.writeFileSync(path.join(dist, 'version.json'), JSON.stringify(version, null, 2) + '\n');
-console.log(`host files: schemas/, redirects.json, robots.txt, sitemap.xml, version.json (${site.version}${info.commit ? `, program commit ${info.commit.slice(0, 7)}` : ''})`);
+fs.writeFileSync(path.join(dist, 'stars.json'), JSON.stringify({ stars: site.githubStars }));
+console.log(`host files: schemas/, redirects.json, robots.txt, sitemap.xml, stars.json, version.json (${site.version}${info.commit ? `, program commit ${info.commit.slice(0, 7)}` : ''})`);

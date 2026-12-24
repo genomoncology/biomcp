@@ -3,4 +3,17 @@ import site from '../data/site.json';
 const stars = site.githubStars;
 ---
 <a class="docs-link" href="/how-to/">Docs</a>
-<a class="repository" href={site.repo}>GitHub{Number.isSafeInteger(stars) && stars >= 0 && ` ★ ${stars}`}</a>
+<a class="repository" href={site.repo}>GitHub{Number.isSafeInteger(stars) && stars >= 0 && <>{' ★ '}<span class="stars">{stars}</span></>}</a>
+
+<script>
+  // The saved count shows at once. The site's own server may have a newer one.
+  const counts = document.querySelectorAll('.stars');
+  if (counts.length) {
+    fetch('/stars.json', { signal: AbortSignal.timeout(5000) })
+      .then((response) => response.ok && response.json())
+      .then(({ stars }) => {
+        if (Number.isSafeInteger(stars) && stars >= 0) for (const count of counts) count.textContent = stars;
+      })
+      .catch(() => {});
+  }
+</script>

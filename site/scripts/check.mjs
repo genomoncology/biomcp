@@ -184,7 +184,7 @@ for (const p of all) {
   const main = html.slice(html.indexOf('<main'), html.lastIndexOf('</main>'));
   const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? '';
   const stars = site.githubStars;
-  const repository = Number.isSafeInteger(stars) && stars >= 0 ? `GitHub ★ ${stars}` : 'GitHub';
+  const repository = Number.isSafeInteger(stars) && stars >= 0 ? `GitHub ★ <span class="stars">${stars}</span>` : 'GitHub';
   if (!header.includes(`href="${site.repo}">${repository}</a>`)) errors.push(`${p.route}: missing repository link or wrong star count`);
   const connector = ['/', '/getting-started/use-the-mcp/', '/getting-started/mcp-clients/claude-desktop/'].includes(p.route);
   if (connector && (!main.includes('https://biomcp.org/mcp') || !main.includes('aria-label="Copy address"'))) errors.push(`${p.route}: missing copyable connector address`);
@@ -326,13 +326,15 @@ for (const f of formats) {
   if (!fs.existsSync(built) || !fs.readFileSync(built).equals(fs.readFileSync(path.join(SCHEMAS, f)))) errors.push(`/schemas/${f}: missing, or differs from the checked-in schema`);
 }
 
-// Host files: sitemaps, robots.txt, version.json and the social card.
-for (const f of ['sitemap-index.xml', 'sitemap.xml', 'robots.txt', 'version.json', 'social-card.png']) if (!fs.existsSync(path.join(dist, f))) errors.push(`dist: ${f} missing`);
+// Host files: sitemaps, robots.txt, stars.json, version.json and the social card.
+for (const f of ['sitemap-index.xml', 'sitemap.xml', 'robots.txt', 'stars.json', 'version.json', 'social-card.png']) if (!fs.existsSync(path.join(dist, f))) errors.push(`dist: ${f} missing`);
 if (fs.existsSync(path.join(dist, 'robots.txt')) && !fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8').includes(`Sitemap: ${new URL('/sitemap.xml', product.site).href}`)) errors.push('dist/robots.txt: does not name the sitemap');
 if (fs.existsSync(path.join(dist, 'version.json'))) {
   const v = JSON.parse(fs.readFileSync(path.join(dist, 'version.json'), 'utf8'));
   if (v.version !== site.version) errors.push(`dist/version.json: version ${v.version}, site.json ${site.version}`);
 }
+const starsFile = path.join(dist, 'stars.json');
+if (fs.existsSync(starsFile) && fs.readFileSync(starsFile, 'utf8') !== JSON.stringify({ stars: site.githubStars })) errors.push('dist/stars.json: not the star count in site.json');
 const card = path.join(dist, 'social-card.png');
 if (fs.existsSync(card)) {
   const b = fs.readFileSync(card);
