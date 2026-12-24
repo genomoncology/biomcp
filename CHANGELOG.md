@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.0.2 (2026-12-24)
+
+This release fixes answers that came from the wrong record or gave a number without saying what it counted. It removes no command, option or JSON field.
+
+### Drugs
+
+- **The label section you ask for now helps choose the label.** In 1.0.1, `get drug minoxidil label --label-section boxed_warning` opened a skin product that has no boxed warning, although 27 minoxidil labels have one, all for tablets taken by mouth. It now opens the label of an oral tablet and shows the warning. The reply first says how many labels have the section, and which label the name usually opens. When that usual label has the section, it still opens.
+- **A count of side-effect reports says how many use the name you typed.** `search adverse-event Injectafer --exact-term` finds 4,740 reports in FAERS, FDA's database of side-effect reports. In 1,695 of them, only the drug names that FDA adds say Injectafer. The reply now adds "3,045 of 4,740 say this name or a longer name." The total is counted as before.
+- **A drug recall search puts the recalls that mention the name you typed first.** `search drug Zantac --source fda-drug-recall` finds 112 recalls, and 12 of them mention Zantac. In 1.0.1 none of the 12 was among the first ten. They now come first, and the reply says how many there are, so a newer recall may follow an older one.
+
+### Diseases, variants and cell lines
+
+- **`get disease` opens a disease by its name in MONDO, the disease list BioMCP uses.** `get disease "cystic fibrosis"`, which 1.0.1 refused, now opens MONDO:0009061 and says so. BioMCP doesn't choose when two diseases share a name, as with lupus, or when the name isn't the disease's main one, as with SLE. It offers each disease with the command that opens it.
+- `get disease ID prevalence` works without `--source` and without `sync orphadata` first. Other sections that only one source has (`genes`, `phenotypes`, `incidence` and `survival`) don't need `--source` either.
+- When a variant name fits two or three records, as in `get variant "MEFV M694V" clinvar`, each one shows the section you asked for. 1.0.1 listed them without it.
+- `search gwas --trait diabetes` names all 18 traits with that word, type 2 diabetes among them. 1.0.1 named only three, and type 2 was not one of them. When more than 25 traits match, the reply names 25 and gives the total.
+- `get cell-line HeLa` says that it needs an accession, such as CVCL_0030, and gives the search that finds one. The old message blamed a command you hadn't typed.
+
+### For people at a terminal
+
+- With `--format md`, search tables show what the search matched. A LitSense search shows the sentence it found in each paper. A variant row shows the change in the transcript that matched, not those in other transcripts. Several values in one cell are separated by semicolons, so `Carcinoma, Non-Small-Cell Lung` reads as one condition.
+- When a source rejects an API key that came from an environment variable, the reply names the variable. 1.0.1 told you to remove a saved key that didn't exist.
+
+### Hosted servers
+
+- A server that renews its own saved copies (`hosted_bundle_refresh`) no longer runs out of memory on GTR, the genetic test registry, and keeps answering while it renews. In 1.0.1 a server with 1,024 MB was killed. A failed renewal is tried again after an hour, not after a full period. The first renewal starts five minutes after the server does, which `hosted_bundle_start_delay_seconds` changes.
+
+### What is slower or different
+
+- Side-effect and drug recall searches send openFDA one more request. A recall page after the first can need up to three, so it can fail where 1.0.1 needed only one. The error offers the same call again.
+- Most disease names that 1.0.1 refused now open a disease or offer some. Check scripts that relied on the refusal.
+- A `search gwas --trait` that finds no associations but 11 to 50 matching traits is now `absent` with exit code 1. It was `partial` with exit code 0.
+- A `get variant` that names a section and fits two or three records sends more requests, because it reads the section for each. Its status can now be `complete`; in 1.0.1 it was `partial`. BioMCP still doesn't choose, and `resolution` still says `candidates`.
+- While a server's renewal or `biomcp sync` puts a large copy in place, a question waits up to about three seconds to save its result, and is then answered without saving. The reply says so, and offers the same search again in place of a link to the next page. In 1.0.1 the question could wait until its time limit.
+
+See the [detailed release notes](release/notes.md).
+
 ## 1.0.1 (2026-12-23)
 
 This release fixes what new users ran into in 1.0.0. It removes no command, option or JSON field.

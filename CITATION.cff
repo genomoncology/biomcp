@@ -6,7 +6,7 @@ abstract: >-
   BioMCP retrieves biomedical evidence for cancer care and human health research
   through a command line and the Model Context Protocol.
 version: 1.0.2
-date-released: '2026-12-23'
+date-released: '2026-12-24'
 license: MIT
 repository-code: https://github.com/genomoncology/biomcp
 url: https://biomcp.org
