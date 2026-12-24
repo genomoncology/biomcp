@@ -17,11 +17,11 @@ BioMCP 1.0.1 was published on December 23, 2026, two days after 1.0.0, and the h
 
 ## Milestone 1.0.2: small fixes to misleading replies
 
-Landed: search tables show what the search matched (1661), a rejected key from the environment names its variable (1662), a trait search for a common word lists every matching trait (1663), what was asked helps choose the record (1665), a brand's numbers say whose they are (1666), the star count in the site's header keeps itself current (1667), the nightly check knows that a disease name now opens (1668), and a broader name is not offered as the disease's own (1669). In work: a server renews its GTR copy without running out of memory (1664).
+Landed: search tables show what the search matched (1661), a rejected key from the environment names its variable (1662), a trait search for a common word lists every matching trait (1663), what was asked helps choose the record (1665), a brand's numbers say whose they are (1666), the star count in the site's header keeps itself current (1667), the nightly check knows that a disease name now opens (1668), a broader name is not offered as the disease's own (1669), and a server renews its GTR copy without running out of memory (1664). In work: main is ready for the release (1670).
 
 A question that 1.0.1 answers is still answered; only a wrong choice or a refusal changes. A bug joins only if someone would be misled or stopped by it, and the ticket says who reported it.
 
-**Done when:** 1664 has landed, GenCC's own renewal has run once from the live source, the [release checks](decisions/what-does-the-release-run-check.md) pass, and Ian says it ships.
+**Done when:** 1670 has landed, GenCC's own renewal has run once from the live source, the [release checks](decisions/what-does-the-release-run-check.md) pass, and Ian says it ships.
 
 ## Milestone: later
 
