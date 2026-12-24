@@ -301,7 +301,7 @@
         },
         "id": {
           "$ref": "#/$defs/Reply_Text",
-          "description": "Disease CURIE, SEER site code or name, or exact curation name.",
+          "description": "Disease CURIE or exact MONDO name, SEER site code or name, or exact curation name.",
           "x-positional": 0
         },
         "interval": {

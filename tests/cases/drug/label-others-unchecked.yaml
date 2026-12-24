@@ -1,8 +1,8 @@
 {
   "feature": "drug-label",
   "live_check": "public, except the invented Syntheticol labels",
-  "story": "A clinician who opens a drug's label by name is never left to think the drug has no boxed warning. When the label that opened has no such section, or BioMCP can't tell, the sentence says how many other labels under the name were not checked and gives the command that checks them. The command holds the name typed, in quotes when it has more than one word, and also when a brand no label carries, Tambocor, opened the label of its ingredient. A label opened by set ID, or asked for its boxed warning, gets no such command; the second already says in hint and next what the other labels carry.",
-  "verified": "tests/replies/drug/label-others-unchecked/provenance.json lists the live openFDA, Drugs@FDA and DailyMed replies of 2026-12-22 and declares the two invented ones. That day openFDA itself counted 35 labels whose brand or generic name holds the word flecainide, 30 with a boxed_warning section; 25 of them, 20 with the section, match the name flecainide by BioMCP's own rule and all 35 match flecainide acetate; set ee9595d5-08a1-4529-9215-ddc3c7f929c4 prints its mortality warning under WARNINGS.",
+  "story": "A clinician who opens a drug's label by name is never left to think the drug has no boxed warning. When the label that opened has no such section, or BioMCP can't tell, the sentence says how many other labels under the name were not checked and gives the command that checks them. The command holds the name typed, in quotes when it has more than one word, and also when a brand no label carries, Tambocor, opened the label of its ingredient. A label opened by set ID gets no such command. Asked for the boxed warning by name, BioMCP reads the first label that has one and says which label the name usually opens (1665).",
+  "verified": "tests/replies/drug/label-others-unchecked/provenance.json lists the live openFDA, Drugs@FDA and DailyMed replies of 2026-12-22 and declares the two invented ones. That day openFDA itself counted 35 labels whose brand or generic name holds the word flecainide, 30 with a boxed_warning section; 25 of them, 20 with the section, match the name flecainide by BioMCP's own rule and all 35 match flecainide acetate; set ee9595d5-08a1-4529-9215-ddc3c7f929c4 prints its mortality warning under WARNINGS. The pages of sets 1a2a5e08-2697-4a00-94fe-de07148acbd9 and 5a12889a-52ce-4dc4-9240-22d126f071ac, the first with the section under each name, were added on 2026-12-23.",
   "replay": "drug/label-others-unchecked",
   "steps": [
     {
@@ -29,9 +29,10 @@
       ],
       "expect": {
         "/status": "partial",
-        "/result/label/state": "empty",
-        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings.",
-        "/result/hint": "Flecainide Acetate's label (set ee9595d5-08a1-4529-9215-ddc3c7f929c4, version 11) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; 20 of the 25 labels under this name carry a boxed_warning section; next reads the first 5 of them",
+        "/result/identity/id": "1a2a5e08-2697-4a00-94fe-de07148acbd9",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "boxed_warning",
+        "/result/hint": "20 of the 25 labels under this name carry a boxed_warning section (by route: ORAL 20). The label usually opened, Flecainide Acetate (ORAL, set ee9595d5-08a1-4529-9215-ddc3c7f929c4), does not, so this is the first that does: Flecainide Acetate (ORAL, set 1a2a5e08-2697-4a00-94fe-de07148acbd9). next also reads 5 of the others.",
         "/next": {
           "count": 5
         }
@@ -75,9 +76,10 @@
       ],
       "expect": {
         "/status": "partial",
-        "/result/label/state": "empty",
-        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings.",
-        "/result/hint": "Flecainide Acetate's label (set ee9595d5-08a1-4529-9215-ddc3c7f929c4, version 11) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; 30 of the 35 labels under this name carry a boxed_warning section; next reads the first 5 of them",
+        "/result/identity/id": "5a12889a-52ce-4dc4-9240-22d126f071ac",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "boxed_warning",
+        "/result/hint": "30 of the 35 labels under this name carry a boxed_warning section (by route: ORAL 30). The label usually opened, Flecainide Acetate (ORAL, set ee9595d5-08a1-4529-9215-ddc3c7f929c4), does not, so this is the first that does: Flecainide Acetate (ORAL, set 5a12889a-52ce-4dc4-9240-22d126f071ac). next also reads 5 of the others.",
         "/next": {
           "count": 5
         }
@@ -107,9 +109,10 @@
       ],
       "expect": {
         "/status": "partial",
-        "/result/label/state": "empty",
-        "/result/boxed_warning_notice": "This label (Flecainide Acetate, version 11) has no boxed warning section, but it may print the warning under another heading, such as Warnings.",
-        "/result/hint": "Flecainide Acetate's label (set ee9595d5-08a1-4529-9215-ddc3c7f929c4, version 11) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; 30 of the 35 labels under this name carry a boxed_warning section; next reads the first 5 of them",
+        "/result/identity/id": "5a12889a-52ce-4dc4-9240-22d126f071ac",
+        "/result/label/state": "data",
+        "/result/label/data/heading": "boxed_warning",
+        "/result/hint": "30 of the 35 labels under this name carry a boxed_warning section (by route: ORAL 30). The label usually opened, Flecainide Acetate (ORAL, set ee9595d5-08a1-4529-9215-ddc3c7f929c4), does not, so this is the first that does: Flecainide Acetate (ORAL, set 5a12889a-52ce-4dc4-9240-22d126f071ac). next also reads 5 of the others.",
         "/next": {
           "count": 5
         }

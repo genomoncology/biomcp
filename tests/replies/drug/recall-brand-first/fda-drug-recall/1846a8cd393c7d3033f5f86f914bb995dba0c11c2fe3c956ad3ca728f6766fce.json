@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Semaglutide%22%20OR%20openfda.brand_name%3A%22Semaglutide%22%20OR%20openfda.generic_name%3A%22Semaglutide%22%20OR%20product_description%3A%22NN9535%22%20OR%20openfda.brand_name%3A%22NN9535%22%20OR%20openfda.generic_name%3A%22NN9535%22%20OR%20product_description%3A%22Wegovy%22%20OR%20openfda.brand_name%3A%22Wegovy%22%20OR%20openfda.generic_name%3A%22Wegovy%22%20OR%20product_description%3A%22NN-9535%22%20OR%20openfda.brand_name%3A%22NN-9535%22%20OR%20openfda.generic_name%3A%22NN-9535%22%20OR%20product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%20OR%20product_description%3A%22Kayshild%22%20OR%20openfda.brand_name%3A%22Kayshild%22%20OR%20openfda.generic_name%3A%22Kayshild%22%20OR%20product_description%3A%22Rybelsus%22%20OR%20openfda.brand_name%3A%22Rybelsus%22%20OR%20openfda.generic_name%3A%22Rybelsus%22%20OR%20product_description%3A%22NNC0480%200389%22%20OR%20openfda.brand_name%3A%22NNC0480%200389%22%20OR%20openfda.generic_name%3A%22NNC0480%200389%22%29&limit=10&skip=0&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068335,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 10,
+              "total": 60
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0140-2027",
+              "event_id": "100168",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Victory Medical Center Pharmacy",
+              "product_description": "SEMAGLUTIDE/L-CARNITINE 5/50MG/ML (1ML MDV), VMC, Victory Medical Center Pharmacy, Austin, Texas",
+              "recall_initiation_date": "20261019",
+              "report_date": "20261111"
+            },
+            {
+              "recall_number": "D-0141-2027",
+              "event_id": "100168",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Victory Medical Center Pharmacy",
+              "product_description": "SEMAGLUTIDE/L-CARNITINE 5/50MG/ML (3ML MDV), VMC, Victory Medical Center Pharmacy, Austin, Texas",
+              "recall_initiation_date": "20261019",
+              "report_date": "20261111"
+            },
+            {
+              "recall_number": "D-0139-2027",
+              "event_id": "100168",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Victory Medical Center Pharmacy",
+              "product_description": "SEMAGLUTIDE/L-CARNITINE 2.5/25MG/ML **1ML** MDV, VMC, Victory Medical Center Pharmacy, Austin, Texas",
+              "recall_initiation_date": "20261019",
+              "report_date": "20261111"
+            },
+            {
+              "recall_number": "D-0026-2027",
+              "event_id": "99867",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Carolina Infusion, LLC",
+              "product_description": "SEMAGLUTIDE/CYANOCOBALAMIN 9/2 MG/ML INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
+              "recall_initiation_date": "20260910",
+              "report_date": "20261014"
+            },
+            {
+              "recall_number": "D-0019-2027",
+              "event_id": "99867",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Carolina Infusion, LLC",
+              "product_description": "SEMAGLUTIDE/CYANOCOBALAMIN 3/2 MG/ML INJECTABLE,  Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
+              "recall_initiation_date": "20260910",
+              "report_date": "20261014"
+            },
+            {
+              "recall_number": "D-0018-2027",
+              "event_id": "99867",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Carolina Infusion, LLC",
+              "product_description": "SEMAGLUTIDE 3 MG/ML INJECTABLE, 8 x 0.1 mL syringes, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
+              "recall_initiation_date": "20260910",
+              "report_date": "20261014"
+            },
+            {
+              "recall_number": "D-0755-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 7.5mg (5mg/mL), Glycine 7.5 mg (5mg/mL), 1.5 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202. NDC 71170-721-01",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0747-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 12.5MG (2.5MG/mL), 5 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202. NDC 71170-495-05",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0748-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 2.25MG (0.9 mg/mL), 2.5 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202 NDC 71170-811-02",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0753-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 2.5mg (1mg/mL), Glycine 12.5 mg (5mg/mL), 2.5 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801Mojave Ct, Ste 102, Columbia, MO 65202. NDC 71170-711-02",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

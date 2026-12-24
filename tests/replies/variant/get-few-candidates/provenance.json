@@ -1,0 +1,97 @@
+{
+ "projection": "the HGNC file keeps its header and the rows of MEFV, CFTR; every other reply is the original live reply. sha256 is of the original body as canonical JSON.",
+ "retrieved": "2026-12-23",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "car/7e7fbbb51f5cc6a33ec15083b58ada62d8b169cfed0e0038cd5721f158d461e0.json",
+   "url": "https://reg.genome.network/alleles?ClinVar.variationId=449657&fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+   "sha256": "a4d49ba67784d9bc3722b3d85585024a062309eb74b1306aae32d91107308334",
+   "status": 200
+  },
+  {
+   "file": "car/d6f1b50ef71a3462f22b40c34df4c2e9132ab2506a853a6b983ad4a96a88516f.json",
+   "url": "https://reg.genome.network/allele?hgvs=NC_000016.10%3Ag.3243407T%3EC&fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+   "sha256": "19a6360a19a2fb172e5370c85c42a2ae68c95801d9f474c7e67b601629a08cc3",
+   "status": 200
+  },
+  {
+   "file": "clinvar/29bffbe69bf06ce658b491534463f8c9bfb67e618990923081bc5b5cbe2a1a33.json",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=375475%2C38728%2C7211&retmode=json&tool=biomcp",
+   "sha256": "f73d2a3be28bf4f7a3df49af7f5106858b758b2f68a62d4d39fed4d7a1ff9440",
+   "status": 200
+  },
+  {
+   "file": "clinvar/550296e4a576021bb2cb223494a507b315be4b49722f8ce299ffffa6bb1eb3f1.json",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=clinvar&id=375475&rettype=vcv&is_variationid=true&retmode=xml&tool=biomcp",
+   "sha256": "f2598d789f7da60cfd599e66758eeba7d5278a6e0716bddec339e91f646caf36",
+   "status": 200
+  },
+  {
+   "file": "clinvar/61904d2e84dd06bae5a0819efd239afacc9d5e7f665cc824bac1a0b43fa742e2.json",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=clinvar&id=7211&rettype=vcv&is_variationid=true&retmode=xml&tool=biomcp",
+   "sha256": "b406e55aa3d46d12f62414dbd1b1071f24a166092c88e96927a61e80de67f507",
+   "status": 200
+  },
+  {
+   "file": "clinvar/c21eafb6932a664aa3c53d13cf260830de5a5e3bc3bd524aa5ec880d4cb3a65d.json",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=clinvar&id=38728&rettype=vcv&is_variationid=true&retmode=xml&tool=biomcp",
+   "sha256": "f6198e73284f44cbe087d8727cdc96fc69f36b189a25d87098157aa635aba4be",
+   "status": 200
+  },
+  {
+   "file": "clinvar/c422fea7d58d90a08c2133e41b4531895bfa14458ae6639ed74637b8638aab2f.json",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=clinvar&id=2538&rettype=vcv&is_variationid=true&retmode=xml&tool=biomcp",
+   "sha256": "059ac49b93ccce345b2d40dcedbb2e34cfd754261c5054ef02010b237d675d9a",
+   "status": 200
+  },
+  {
+   "file": "clinvar/d664278f8ef0f3640b69e7077ee4bc1bd9ae0ba91df56ddfb370b10d42da8fc7.json",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=CFTR%5Bgene%5D%20AND%20%22Y1092X%22%5BVRNM%5D&retmode=json&retmax=50&tool=biomcp",
+   "sha256": "0e20f009f507fec19fdf620b61d1c828cebfbff5ef662e850ae84a63e3f6b311",
+   "status": 200
+  },
+  {
+   "file": "clinvar/e6be7b9ad79d17bf90d64b9ef6c49cfba0abb547e490cfcefff86054dea47bb0.json",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=clinvar&id=449657&rettype=vcv&is_variationid=true&retmode=xml&tool=biomcp",
+   "sha256": "59a5bee81f763570fcd07a3506f3f7a61c17975579d29c9dc1f319b4db5a0042",
+   "status": 200
+  },
+  {
+   "file": "erepo/30e785c2b512efcdbd0e54c9ef30dc620dff7b00d61c319c19351eaa6ae6c442.json",
+   "url": "https://erepo.clinicalgenome.org/evrepo/api/summary/classifications?columns=caId&values=CA280091&matchTypes=exact&pgSize=3&pg=1",
+   "sha256": "f846b58030d65e8ca799c9a86f4083be3cf94616e453831fb1d75e8aa42b384c",
+   "status": 404
+  },
+  {
+   "file": "erepo/a5e5a62cab07f6e2ec26d059c29327a4175380e67f143cd653423da1b3d37bdc.json",
+   "url": "https://erepo.clinicalgenome.org/evrepo/api/summary/classifications?columns=caId&values=CA658656509&matchTypes=exact&pgSize=3&pg=1",
+   "sha256": "41b6983ece4cbc060c0c3f2f1df938cf4a1dd93f5e5d6cbb6d936e11c8ef483a",
+   "status": 404
+  },
+  {
+   "file": "gnomad/f1f688030675287eff63a27776771a8c34d960665c20822bb9bd2fec73c982e5.json",
+   "url": "https://gnomad.broadinstitute.org/api",
+   "sha256": "45349b0fd3346ed14597666df50431a60c4c9c7bc7d1a19ac906d7fcc8f80444",
+   "status": 200
+  },
+  {
+   "file": "hgnc/0887a33cc809657a2a564d65e8cbfcddf45adc3810a8bfb0653e03b418cf2953.json",
+   "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+   "sha256": "8d938789e45c0c5f4bfa62b04e783f301114915f59932964ea6764bfa549d1cf",
+   "status": 200
+  },
+  {
+   "file": "myvariant/0953ef2eb1c6823fd60c2502656d95bed4703adfcee3f969449fbdb9a57c46e1.json",
+   "url": "https://myvariant.info/v1/query?q=snpeff.ann.genename%3AMEFV%20AND%20snpeff.ann.hgvs_p%3A%28%22M694V%22%20OR%20%22Met694Val%22%20OR%20%22p.M694V%22%20OR%20%22p.Met694Val%22%29&size=1&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Cchrom%2Chg19%2Chg38%2Csnpeff.ann&assembly=hg38",
+   "sha256": "e26449518a1923be988c377856d49842b02e363917b03f918f50c8f8ae7b4f9d",
+   "status": 200
+  },
+  {
+   "file": "myvariant/c26b190e2e6f3848858ef92e3bfa237e65dc7968657cbe4b2e37b5c43d4002c6.json",
+   "url": "https://myvariant.info/v1/query?q=snpeff.ann.genename%3AMEFV%20AND%20snpeff.ann.hgvs_p%3A%28%22M694V%22%20OR%20%22Met694Val%22%20OR%20%22p.M694V%22%20OR%20%22p.Met694Val%22%29&size=10&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Cchrom%2Chg19%2Chg38%2Csnpeff.ann&assembly=hg38",
+   "sha256": "86fcf9db19cca11702c289594c63688d385dce9c1755587535eaebc224348292",
+   "status": 200
+  }
+ ]
+}

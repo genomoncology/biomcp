@@ -1,0 +1,564 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=375475%2C38728%2C7211&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798063520,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 80,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esummary",
+            "version": "0.3"
+          },
+          "result": {
+            "uids": [
+              "375475",
+              "38728",
+              "7211"
+            ],
+            "375475": {
+              "uid": "375475",
+              "obj_type": "single nucleotide variant",
+              "accession": "VCV000375475",
+              "accession_version": "VCV000375475.1",
+              "title": "NM_000492.4(CFTR):c.3276C>R (p.Tyr1092Ter)",
+              "variation_set": [
+                {
+                  "measure_id": "362284",
+                  "variation_xrefs": [
+                    {
+                      "db_source": "LOVD 3",
+                      "db_id": "Y1092X"
+                    },
+                    {
+                      "db_source": "OMIM",
+                      "db_id": "602421.0106"
+                    },
+                    {
+                      "db_source": "dbSNP",
+                      "db_id": "121908761"
+                    }
+                  ],
+                  "variation_name": "NM_000492.4(CFTR):c.3276C>R (p.Tyr1092Ter)",
+                  "cdna_change": "c.3276C>R",
+                  "aliases": [
+                    "CFTR, TYR1092TER"
+                  ],
+                  "variation_loc": [
+                    {
+                      "status": "current",
+                      "assembly_name": "GRCh38",
+                      "chr": "7",
+                      "band": "7q31.2",
+                      "start": "117611717",
+                      "stop": "117611717",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "117611717",
+                      "display_stop": "117611717",
+                      "assembly_acc_ver": "GCF_000001405.38",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    },
+                    {
+                      "status": "previous",
+                      "assembly_name": "GRCh37",
+                      "chr": "7",
+                      "band": "7q31.2",
+                      "start": "117251771",
+                      "stop": "117251771",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "117251771",
+                      "display_stop": "117251771",
+                      "assembly_acc_ver": "GCF_000001405.25",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    }
+                  ],
+                  "allele_freq_set": [],
+                  "variant_type": "single nucleotide variant",
+                  "canonical_spdi": "NC_000007.14:117611716:C:R",
+                  "common_name": ""
+                }
+              ],
+              "supporting_submissions": {
+                "scv": [
+                  "SCV000027833"
+                ],
+                "rcv": [
+                  "RCV000119251"
+                ]
+              },
+              "germline_classification": {
+                "description": "Pathogenic",
+                "last_evaluated": "1993/01/01 00:00",
+                "review_status": "no assertion criteria provided",
+                "fda_recognized_database": "",
+                "trait_set": [
+                  {
+                    "trait_xrefs": [
+                      {
+                        "db_source": "Orphanet",
+                        "db_id": "586"
+                      },
+                      {
+                        "db_source": "MedGen",
+                        "db_id": "C0010674"
+                      },
+                      {
+                        "db_source": "MONDO",
+                        "db_id": "MONDO:0009061"
+                      },
+                      {
+                        "db_source": "OMIM",
+                        "db_id": "219700"
+                      }
+                    ],
+                    "trait_name": "Cystic fibrosis"
+                  }
+                ]
+              },
+              "clinical_impact_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "oncogenicity_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "record_status": "",
+              "gene_sort": "CFTR",
+              "chr_sort": "07",
+              "location_sort": "00000000000117611717",
+              "variation_set_name": "",
+              "variation_set_id": "",
+              "genes": [
+                {
+                  "symbol": "CFTR",
+                  "geneid": "1080",
+                  "strand": "+",
+                  "source": "submitted"
+                },
+                {
+                  "symbol": "CFTR-AS2",
+                  "geneid": "140577507",
+                  "strand": "-",
+                  "source": "submitted"
+                },
+                {
+                  "symbol": "LOC111674472",
+                  "geneid": "111674472",
+                  "strand": "+",
+                  "source": "submitted"
+                }
+              ],
+              "molecular_consequence_list": [
+                "nonsense"
+              ],
+              "protein_change": "Y1092*",
+              "fda_recognized_database": ""
+            },
+            "38728": {
+              "uid": "38728",
+              "obj_type": "single nucleotide variant",
+              "accession": "VCV000038728",
+              "accession_version": "VCV000038728.59",
+              "title": "NM_000492.4(CFTR):c.3276C>A (p.Tyr1092Ter)",
+              "variation_set": [
+                {
+                  "measure_id": "47333",
+                  "variation_xrefs": [
+                    {
+                      "db_source": "ClinGen",
+                      "db_id": "CA269813"
+                    },
+                    {
+                      "db_source": "Genetic Testing Registry (GTR)",
+                      "db_id": "GTR000074114"
+                    },
+                    {
+                      "db_source": "OMIM",
+                      "db_id": "602421.0106"
+                    },
+                    {
+                      "db_source": "dbSNP",
+                      "db_id": "121908761"
+                    }
+                  ],
+                  "variation_name": "NM_000492.4(CFTR):c.3276C>A (p.Tyr1092Ter)",
+                  "cdna_change": "c.3276C>A",
+                  "aliases": [
+                    "Y1092X C->A"
+                  ],
+                  "variation_loc": [
+                    {
+                      "status": "current",
+                      "assembly_name": "GRCh38",
+                      "chr": "7",
+                      "band": "7q31.2",
+                      "start": "117611717",
+                      "stop": "117611717",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "117611717",
+                      "display_stop": "117611717",
+                      "assembly_acc_ver": "GCF_000001405.38",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    },
+                    {
+                      "status": "previous",
+                      "assembly_name": "GRCh37",
+                      "chr": "7",
+                      "band": "7q31.2",
+                      "start": "117251771",
+                      "stop": "117251771",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "117251771",
+                      "display_stop": "117251771",
+                      "assembly_acc_ver": "GCF_000001405.25",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    }
+                  ],
+                  "allele_freq_set": [
+                    {
+                      "source": "Exome Aggregation Consortium (ExAC)",
+                      "value": "0.00001",
+                      "minor_allele": ""
+                    },
+                    {
+                      "source": "The Genome Aggregation Database (gnomAD), exomes",
+                      "value": "0.00001",
+                      "minor_allele": ""
+                    },
+                    {
+                      "source": "Trans-Omics for Precision Medicine (TOPMed)",
+                      "value": "0.00002",
+                      "minor_allele": ""
+                    },
+                    {
+                      "source": "The Genome Aggregation Database (gnomAD)",
+                      "value": "0.00003",
+                      "minor_allele": ""
+                    }
+                  ],
+                  "variant_type": "single nucleotide variant",
+                  "canonical_spdi": "NC_000007.14:117611716:C:A",
+                  "common_name": ""
+                }
+              ],
+              "supporting_submissions": {
+                "scv": [
+                  "SCV000071565",
+                  "SCV001169281",
+                  "SCV001711960",
+                  "SCV001739694",
+                  "SCV002612074",
+                  "SCV000893744",
+                  "SCV001446980",
+                  "SCV007097387",
+                  "SCV007096852",
+                  "SCV002083621",
+                  "SCV007702740",
+                  "SCV000143751",
+                  "SCV001163182",
+                  "SCV001194063",
+                  "SCV001967151",
+                  "SCV000886190",
+                  "SCV004563283",
+                  "SCV004213375",
+                  "SCV000854906",
+                  "SCV001584104",
+                  "SCV007579563",
+                  "SCV004727965",
+                  "SCV000616674",
+                  "SCV000919166",
+                  "SCV001955636",
+                  "SCV007110891"
+                ],
+                "rcv": [
+                  "RCV000056379",
+                  "RCV000522700",
+                  "RCV000763157",
+                  "RCV000781257",
+                  "RCV001004305",
+                  "RCV001831621",
+                  "RCV003473243",
+                  "RCV006249567"
+                ]
+              },
+              "germline_classification": {
+                "description": "Pathogenic",
+                "last_evaluated": "2017/03/17 00:00",
+                "review_status": "reviewed by expert panel",
+                "fda_recognized_database": "",
+                "trait_set": [
+                  {
+                    "trait_xrefs": [
+                      {
+                        "db_source": "Orphanet",
+                        "db_id": "586"
+                      },
+                      {
+                        "db_source": "MedGen",
+                        "db_id": "C0010674"
+                      },
+                      {
+                        "db_source": "MONDO",
+                        "db_id": "MONDO:0009061"
+                      },
+                      {
+                        "db_source": "OMIM",
+                        "db_id": "219700"
+                      }
+                    ],
+                    "trait_name": "Cystic fibrosis"
+                  }
+                ]
+              },
+              "clinical_impact_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "oncogenicity_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "record_status": "",
+              "gene_sort": "CFTR-AS2",
+              "chr_sort": "07",
+              "location_sort": "00000000000117611717",
+              "variation_set_name": "",
+              "variation_set_id": "",
+              "genes": [
+                {
+                  "symbol": "CFTR-AS2",
+                  "geneid": "140577507",
+                  "strand": "-",
+                  "source": "submitted"
+                },
+                {
+                  "symbol": "CFTR",
+                  "geneid": "1080",
+                  "strand": "+",
+                  "source": "submitted"
+                },
+                {
+                  "symbol": "LOC111674472",
+                  "geneid": "111674472",
+                  "strand": "+",
+                  "source": "submitted"
+                }
+              ],
+              "molecular_consequence_list": [
+                "nonsense"
+              ],
+              "protein_change": "Y1092*",
+              "fda_recognized_database": ""
+            },
+            "7211": {
+              "uid": "7211",
+              "obj_type": "single nucleotide variant",
+              "accession": "VCV000007211",
+              "accession_version": "VCV000007211.12",
+              "title": "NM_000492.4(CFTR):c.3276C>G (p.Tyr1092Ter)",
+              "variation_set": [
+                {
+                  "measure_id": "22250",
+                  "variation_xrefs": [
+                    {
+                      "db_source": "ClinGen",
+                      "db_id": "CA269811"
+                    },
+                    {
+                      "db_source": "Genetic Testing Registry (GTR)",
+                      "db_id": "GTR000074114"
+                    },
+                    {
+                      "db_source": "OMIM",
+                      "db_id": "602421.0106"
+                    },
+                    {
+                      "db_source": "dbSNP",
+                      "db_id": "121908761"
+                    }
+                  ],
+                  "variation_name": "NM_000492.4(CFTR):c.3276C>G (p.Tyr1092Ter)",
+                  "cdna_change": "c.3276C>G",
+                  "aliases": [
+                    "Y1092X (C->G)"
+                  ],
+                  "variation_loc": [
+                    {
+                      "status": "current",
+                      "assembly_name": "GRCh38",
+                      "chr": "7",
+                      "band": "7q31.2",
+                      "start": "117611717",
+                      "stop": "117611717",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "117611717",
+                      "display_stop": "117611717",
+                      "assembly_acc_ver": "GCF_000001405.38",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    },
+                    {
+                      "status": "previous",
+                      "assembly_name": "GRCh37",
+                      "chr": "7",
+                      "band": "7q31.2",
+                      "start": "117251771",
+                      "stop": "117251771",
+                      "inner_start": "",
+                      "inner_stop": "",
+                      "outer_start": "",
+                      "outer_stop": "",
+                      "display_start": "117251771",
+                      "display_stop": "117251771",
+                      "assembly_acc_ver": "GCF_000001405.25",
+                      "annotation_release": "",
+                      "alt": "",
+                      "ref": ""
+                    }
+                  ],
+                  "allele_freq_set": [],
+                  "variant_type": "single nucleotide variant",
+                  "canonical_spdi": "NC_000007.14:117611716:C:G",
+                  "common_name": ""
+                }
+              ],
+              "supporting_submissions": {
+                "scv": [
+                  "SCV000917166",
+                  "SCV002083622",
+                  "SCV004295559",
+                  "SCV000087510",
+                  "SCV001169609",
+                  "SCV001194062"
+                ],
+                "rcv": [
+                  "RCV000056380",
+                  "RCV000780122",
+                  "RCV001009514",
+                  "RCV001831551"
+                ]
+              },
+              "germline_classification": {
+                "description": "Pathogenic",
+                "last_evaluated": "2017/03/17 00:00",
+                "review_status": "reviewed by expert panel",
+                "fda_recognized_database": "",
+                "trait_set": [
+                  {
+                    "trait_xrefs": [
+                      {
+                        "db_source": "Orphanet",
+                        "db_id": "586"
+                      },
+                      {
+                        "db_source": "MedGen",
+                        "db_id": "C0010674"
+                      },
+                      {
+                        "db_source": "MONDO",
+                        "db_id": "MONDO:0009061"
+                      },
+                      {
+                        "db_source": "OMIM",
+                        "db_id": "219700"
+                      }
+                    ],
+                    "trait_name": "Cystic fibrosis"
+                  }
+                ]
+              },
+              "clinical_impact_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "oncogenicity_classification": {
+                "description": "",
+                "last_evaluated": "1/01/01 00:00",
+                "review_status": "",
+                "fda_recognized_database": "",
+                "trait_set": []
+              },
+              "record_status": "",
+              "gene_sort": "CFTR",
+              "chr_sort": "07",
+              "location_sort": "00000000000117611717",
+              "variation_set_name": "",
+              "variation_set_id": "",
+              "genes": [
+                {
+                  "symbol": "CFTR",
+                  "geneid": "1080",
+                  "strand": "+",
+                  "source": "submitted"
+                },
+                {
+                  "symbol": "CFTR-AS2",
+                  "geneid": "140577507",
+                  "strand": "-",
+                  "source": "submitted"
+                },
+                {
+                  "symbol": "LOC111674472",
+                  "geneid": "111674472",
+                  "strand": "+",
+                  "source": "submitted"
+                }
+              ],
+              "molecular_consequence_list": [
+                "nonsense"
+              ],
+              "protein_change": "Y1092*",
+              "fda_recognized_database": ""
+            }
+          }
+        }
+      }
+    }
+  ]
+}

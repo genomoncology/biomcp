@@ -16,7 +16,9 @@ pub(crate) fn keep<T>(
         Err(error) => Err(error),
     }
 }
-pub(crate) fn finish(out: &mut Outcome, request: &Request) {
+/// Replace the steps of a reply that was not saved with the same request from its first page. It is
+/// fresh only when the caller's was, since most app transports refuse a fresh read (1664).
+pub(crate) fn finish(out: &mut Outcome, request: &Request, fresh: bool) {
     let Some(error) = out.publish_error.take() else {
         return;
     };
@@ -33,10 +35,14 @@ pub(crate) fn finish(out: &mut Outcome, request: &Request) {
     }
     out.next.clear();
     out.next.push(crate::next::Step::run(
-        StepKind::Fresh,
+        if fresh {
+            StepKind::Fresh
+        } else {
+            StepKind::Restart
+        },
         &out.sources.iter().map(|s| s.source).collect::<Vec<_>>(),
         restart(request),
-        true,
+        fresh,
     ));
 }
 fn restart(request: &Request) -> Request {

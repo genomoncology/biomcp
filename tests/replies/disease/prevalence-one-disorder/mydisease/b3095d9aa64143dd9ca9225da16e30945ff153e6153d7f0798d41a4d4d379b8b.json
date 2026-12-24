@@ -1,0 +1,157 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/MONDO%3A0015912?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "_id": "MONDO:0015912",
+          "_version": 1,
+          "disease_ontology": {
+            "_license": "https://github.com/DiseaseOntology/HumanDiseaseOntology/blob/master/DO_LICENSE.txt",
+            "ancestors": [
+              "DOID:7",
+              "DOID:2218",
+              "DOID:4",
+              "DOID:74",
+              "DOID:1247"
+            ],
+            "children": [],
+            "def": "\"A blood platelet disease that has_material_basis_in mutations in the MYH9 gene. It is characterized by thrombocytopenia, enlarged platelets, sensorineural hearing loss and presenile cataract.\" [url:https\\://ghr.nlm.nih.gov/condition/myh9-related-disorder, url:https\\://www.ncbi.nlm.nih.gov/pubmed/21567368]",
+            "descendants": [],
+            "doid": "DOID:0060651",
+            "name": "MYH-9 related disease",
+            "parents": [
+              "DOID:2218"
+            ],
+            "synonyms": {},
+            "xrefs": {
+              "icd10": "D69.4",
+              "mim": "155100",
+              "ordo": "182050"
+            }
+          },
+          "mondo": {
+            "ancestors": [
+              "MONDO:0700096",
+              "MONDO:0018795",
+              "MONDO:0002049",
+              "MONDO:0003847",
+              "MONDO:0000001",
+              "MONDO:0100241",
+              "MONDO:0002243",
+              "MONDO:7770009",
+              "MONDO:0002254",
+              "MONDO:7770008",
+              "MONDO:0005570",
+              "MONDO:7770006",
+              "MONDO:0000009",
+              "MONDO:0002245"
+            ],
+            "curated_content_resource": {
+              "https": [
+                "https://search.clinicalgenome.org/kb/conditions/MONDO:0015912"
+              ]
+            },
+            "definition": "An inherited giant platelet disorder with a complex phenotype characterized by congenital thrombocytopenia and possible subsequent manifestations of sensorineural hearing loss, presenile cataracts, elevation of liver enzymes, and/or progressive nephropathy often leading to end-stage renal disease (ESRD). Epstein syndrome, Fechtner syndrome, May-Hegglin anomaly and Sebastian syndrome, previously described as distinct disorders, represent some of the different clinical presentations of MYH9-RD. [Orphanet:182050]",
+            "has_material_basis_in_germline_mutation_in": {
+              "http": [
+                "http://identifiers.org/hgnc/7579"
+              ]
+            },
+            "label": "macrothrombocytopenia and granulocyte inclusions with or without nephritis or sensorineural hearing loss",
+            "mondo": "MONDO:0015912",
+            "parents": [
+              "MONDO:0000009",
+              "MONDO:0002254",
+              "MONDO:0018795"
+            ],
+            "synonym": {
+              "exact": [
+                "Epstein syndrome",
+                "Fechtner syndrome",
+                "FTNS",
+                "giant platelet syndrome with thrombocytopenia",
+                "macrothrombocytopenia and granulocyte inclusions with or without nephritis or sensorineural hearing loss",
+                "macrothrombocytopenia and progressive sensorineural deafness",
+                "macrothrombocytopenia progressive deafness",
+                "MATINS",
+                "May-Hegglin anomaly",
+                "MHA",
+                "MYH9 related disorders",
+                "MYH9-RD",
+                "MYH9-related disease",
+                "MYH9-related disorder",
+                "MYH9-related macrothrombocytopenia and granulocyte inclusions with or without nephritis and/or sensorineural hearing loss",
+                "MYH9-related syndrome",
+                "MYH9-related syndromic thrombocytopenia",
+                "SBS",
+                "Sebastian platelet syndrome",
+                "Sebastian syndrome"
+              ],
+              "related": [
+                "Brodie Chole griffin syndrome",
+                "Brodie Chole gryphon syndrome",
+                "MYH9 related thrombocytopenia"
+              ]
+            },
+            "xrefs": {
+              "doid": [
+                "DOID:0060651"
+              ],
+              "efo": [
+                "EFO:0009646"
+              ],
+              "gard": [
+                "0000180"
+              ],
+              "icd9": [
+                "759.89",
+                "582.89",
+                "287.33"
+              ],
+              "medgen": [
+                "1704278"
+              ],
+              "mesh": [
+                "C537831"
+              ],
+              "ncit": [
+                "C158788",
+                "C131646"
+              ],
+              "omim": [
+                "605249",
+                "153640",
+                "600208",
+                "155100"
+              ],
+              "orphanet": [
+                "807",
+                "182050",
+                "1984",
+                "850",
+                "1019"
+              ],
+              "sctid": [
+                "234485006",
+                "234484005",
+                "236422008",
+                "712922002"
+              ],
+              "umls": [
+                "C5200934"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

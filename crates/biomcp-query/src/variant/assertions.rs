@@ -276,6 +276,7 @@ fn select(source: AssertionSource, candidates: &[VariantHeader]) -> Selection<'_
         .ids
         .iter()
         .filter(|id| native_id(source, id))
+        .filter(|id| !restated(id, &row.identity.ids))
         .collect::<BTreeSet<_>>();
     if ids.len() > 1 {
         return Selection::Ambiguous;
@@ -283,6 +284,17 @@ fn select(source: AssertionSource, candidates: &[VariantHeader]) -> Selection<'_
     ids.into_iter()
         .next()
         .map_or(Selection::Missing, Selection::Found)
+}
+
+/// Whether a VCV accession only restates a ClinVar variation the row also has: ClinVar numbers
+/// both alike, so clinvar:7211 and VCV000007211 are one record.
+fn restated(id: &VariantId, ids: &[VariantId]) -> bool {
+    let VariantId::Vcv(vcv) = id else {
+        return false;
+    };
+    let number = vcv.get().to_string();
+    ids.iter()
+        .any(|id| matches!(id, VariantId::ClinVarVariation(id) if id.get().to_string() == number))
 }
 
 fn unreadable_selector(

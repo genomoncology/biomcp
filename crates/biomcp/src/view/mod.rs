@@ -39,6 +39,7 @@ fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
         out.push_str(note);
         out.push_str("\n\n");
     }
+    opened(value, form, &mut out);
     if value.get("status").and_then(Value::as_str) == Some("absent")
         && !value
             .pointer("/result/population")
@@ -93,6 +94,7 @@ fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
         hint,
         source_links: false,
         search: search::columns(identity).filter(|_| matches!(form, Form::Page)),
+        between: search::between(identity),
         reader_marks: matches!(form, Form::Page) && marks::written_by_reader(identity),
         form,
     };
@@ -103,6 +105,29 @@ fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
     }
     Ok(out.into_bytes())
 }
+/// Put first which disease a name opened, and why. The reply states it on the source that settled
+/// it, after a result that can run to pages (1665).
+fn opened(reply: &Value, form: Form, out: &mut String) {
+    let notices = reply
+        .pointer("/sources/0/notices")
+        .and_then(Value::as_array)
+        .filter(|_| schema_id(reply).starts_with("biomcp.disease-"));
+    let opened = |message: &&Value| {
+        message
+            .as_str()
+            .is_some_and(|text| text.starts_with("Opened "))
+    };
+    if let Some(message) = notices
+        .into_iter()
+        .flatten()
+        .filter_map(|notice| notice.get("message"))
+        .find(opened)
+    {
+        out.push_str(&form.block(&plain(message)));
+        out.push_str("\n\n");
+    }
+}
+
 fn schema_id(value: &Value) -> &str {
     value
         .get("schema")
@@ -123,6 +148,8 @@ struct View<'a> {
     source_links: bool,
     /// The leading columns of the search rows this part of the reply holds.
     search: Option<&'static [search::Column]>,
+    /// What stands between the values one table cell holds.
+    between: &'static str,
     /// Markdown fields hold the article reader's marks, which a page leaves out.
     reader_marks: bool,
     form: Form,
@@ -242,7 +269,7 @@ impl View<'_> {
             for item in items {
                 table_notes(item, self.form, out);
             }
-            table::search(items, columns, self.form, out);
+            table::search(items, columns, self.between, self.form, out);
         } else if let Some(hint) = self.hint.filter(|h| !h.title.is_empty())
             && items.iter().any(|item| item.pointer(hint.title).is_some())
         {
@@ -263,6 +290,7 @@ impl View<'_> {
                 items,
                 self.hint.map_or(&[], |h| h.columns),
                 self.source_links,
+                self.between,
                 self.form,
                 out,
             );

@@ -1,0 +1,52 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ranitidine%22%20OR%20openfda.brand_name%3A%22Ranitidine%22%20OR%20openfda.generic_name%3A%22Ranitidine%22%20OR%20product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%20OR%20product_description%3A%22zenetac%22%20OR%20openfda.brand_name%3A%22zenetac%22%20OR%20openfda.generic_name%3A%22zenetac%22%20OR%20product_description%3A%22NSC-757851%22%20OR%20openfda.brand_name%3A%22NSC-757851%22%20OR%20openfda.generic_name%3A%22NSC-757851%22%20OR%20product_description%3A%22Ranitidina%22%20OR%20openfda.brand_name%3A%22Ranitidina%22%20OR%20openfda.generic_name%3A%22Ranitidina%22%20OR%20product_description%3A%22Ranitidinum%22%20OR%20openfda.brand_name%3A%22Ranitidinum%22%20OR%20openfda.generic_name%3A%22Ranitidinum%22%20OR%20product_description%3A%22ranitidine%20HCl%22%20OR%20openfda.brand_name%3A%22ranitidine%20HCl%22%20OR%20openfda.generic_name%3A%22ranitidine%20HCl%22%20OR%20product_description%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ranitidine%20hydrochloride%22%29%20AND%20NOT%20%28product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%29&limit=10&skip=98&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068312,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 98,
+              "limit": 10,
+              "total": 100
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-829-2013",
+              "event_id": "65338",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Actavis South Atlantic LLC",
+              "product_description": "Ranitidine Syrup (Ranitidine Oral Solution USP) 15 mg/mL, Rx Only.  Manufactured by VistaPharm, Inc., Birmingham, AL 35242.  Distributed by Actavis Mid Atlantic LLC 1877 Kawai Road, Lincolnton, NC  28092 USA",
+              "recall_initiation_date": "20130515",
+              "report_date": "20130807"
+            },
+            {
+              "recall_number": "D-1612-2012",
+              "event_id": "62443",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Franck's Lab Inc., d.b.a. Franck's Compounding Lab",
+              "product_description": "RANITIDINE 25MG/ML INJECTABLE\t200 ML  \t480 ML  \t800 ML  (3 DIFFERENT PRODUCTS)",
+              "recall_initiation_date": "20120521",
+              "report_date": "20120822"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

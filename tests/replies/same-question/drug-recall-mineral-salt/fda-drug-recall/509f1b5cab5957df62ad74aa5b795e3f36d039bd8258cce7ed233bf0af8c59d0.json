@@ -1,0 +1,62 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22potassium%20chloride%22%20OR%20openfda.brand_name%3A%22potassium%20chloride%22%20OR%20openfda.generic_name%3A%22potassium%20chloride%22%29&limit=3&skip=0&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068373,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 3,
+              "total": 56
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0832-2026",
+              "event_id": "99633",
+              "classification": "Class I",
+              "status": "Ongoing",
+              "recalling_firm": "B BRAUN MEDICAL INC",
+              "product_description": "Lactated Ringer's Injection USP, 1000 mL EXCEL container, Rx only, L7500, B. Braun Medical, Inc., Bethlehem, PA 18018-3524 USA, NDC 0264-7750-00",
+              "recall_initiation_date": "20260812",
+              "report_date": "20260902"
+            },
+            {
+              "recall_number": "D-0540-2026",
+              "event_id": "98795",
+              "classification": "Class I",
+              "status": "Ongoing",
+              "recalling_firm": "B BRAUN MEDICAL INC",
+              "product_description": "Lactated Ringer's Injection USP, 1000 mL container, Rx only, B. Braun Medical, Inc., Bethlehem, PA 18018-3524 USA, NDC 0264-7750-07.",
+              "recall_initiation_date": "20260428",
+              "report_date": "20260513"
+            },
+            {
+              "recall_number": "D-0498-2026",
+              "event_id": "98693",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "B BRAUN MEDICAL INC",
+              "product_description": "LACTATED RINGER'S IRRIGATION, 3000 mL bags, Sterile, Ex only, B. Braun Medical Inc., Bethlehem, PA 18018-3524, USA, NDC: 0264-7389-60.",
+              "recall_initiation_date": "20260402",
+              "report_date": "20260429"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

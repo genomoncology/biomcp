@@ -1,0 +1,73 @@
+{
+ "projection": "Every reply is the original live reply. sha256 is of the original body as canonical JSON.",
+ "retrieved": "2026-12-23",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "monarch/09f35cde5b5cd4d66176f01fb3babe2a0adf2dec060ba7225d4c3823cb9a36ce.json",
+   "url": "https://api-v3.monarchinitiative.org/v3/api/association?subject=MONDO%3A0007915&object_category=biolink%3APhenotypicFeature&limit=1&offset=0",
+   "sha256": "21de10c44dc2bdf509710ee893c210a1ca5c2932895d448eee9bfcb6264f95b3",
+   "status": 200
+  },
+  {
+   "file": "monarch/41be9e5796ec85199286f261a5cb5c3876c2ddc37c8a629276876807c7ffd5f5.json",
+   "url": "https://api-v3.monarchinitiative.org/v3/api/association?object=MONDO%3A0009061&subject_category=biolink%3AGene&limit=2&offset=0",
+   "sha256": "da207246da923d413270f5cfc0ab3cf0ade3547e02dcc79984f63cfb9acedf41",
+   "status": 200
+  },
+  {
+   "file": "monarch/5609d37793cc37427ada42e5db34a187c5f08f60266d36f6723cb840b64f921c.json",
+   "url": "https://api-v3.monarchinitiative.org/v3/api/entity/MONDO%3A0009061",
+   "sha256": "61955767fcd07449d15f08b4826dcb04176147ebabd99fbdec94272889e0691b",
+   "status": 200
+  },
+  {
+   "file": "monarch/612bb4164cd337cd6267ebfee4817ce726bff26c6059dc331f712b3e680482f2.json",
+   "url": "https://api-v3.monarchinitiative.org/v3/api/entity/MONDO%3A0007915",
+   "sha256": "986cfeaf9ce114cd301f8aed8ead6c2fd6417c5fb29a41104a6c238be92cc163",
+   "status": 200
+  },
+  {
+   "file": "monarch/d89c409951a7c2550fa7be8e5fe3428483013d34c45adfb8fc015ca0b02fc219.json",
+   "url": "https://api-v3.monarchinitiative.org/v3/api/entity/MONDO%3A0004670",
+   "sha256": "9bae161088f52fc5b344beff70fcdba5cd229b9852c4a2785b61747f78ca7dd0",
+   "status": 200
+  },
+  {
+   "file": "monarch/e22bcd496b39ff44270e2c4c79390da58648bfffcf794024fb466899b1df05a2.json",
+   "url": "https://api-v3.monarchinitiative.org/v3/api/association?subject=MONDO%3A0004670&object_category=biolink%3APhenotypicFeature&limit=1&offset=0",
+   "sha256": "c6d65fa22e176ed3d18d0f2ce173921d461e3712befd92818cfcb7e67a79cafe",
+   "status": 200
+  },
+  {
+   "file": "mydisease/baf2b8428d1b83333a973804c93867311735ce56fc0073d739fd977a7996f508.json",
+   "url": "https://mydisease.info/v1/disease/MONDO%3A0009061?fields=mondo%2Cdisease_ontology",
+   "sha256": "f28846c65628516c09d4a980fff110fecc4456cbbd67bda98536e17ad92d5158",
+   "status": 200
+  },
+  {
+   "file": "ols/225987563941fb4f1f388edaafefe9a57df0b0c62bc44fcc95e693a680bd447b.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=zorbax%20disease&ontology=mondo&exact=true&rows=50",
+   "sha256": "50242d5f30980e2c89c9052555f8bd16431a1d6790f6083b6f4166c61c29afd0",
+   "status": 200
+  },
+  {
+   "file": "ols/22957a9d09ebcc67bf7046176782008b2ddbec0d6b223df3b3dd1495b8200795.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=SLE&ontology=mondo&exact=true&rows=50",
+   "sha256": "604f2cfa4b6779920dbd1f045efefcda3d7a3bbdcd880ffc65c29c9b9a087467",
+   "status": 200
+  },
+  {
+   "file": "ols/761d9059a9e8da87958c0f2949ce5d3e6e2d0ac339e70e8e1e05db1945dc94b2.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=lupus&ontology=mondo&exact=true&rows=50",
+   "sha256": "45fc1581945f033008dcb5c2f0313086b681f0bf257b44d124250fac06a3969b",
+   "status": 200
+  },
+  {
+   "file": "ols/c8538f3825889a076c594c90a16939d4d35c7d75d6173b185465211f7d39b6ab.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?q=cystic%20fibrosis&ontology=mondo&exact=true&rows=50",
+   "sha256": "1c9565f5630bb70831c0c1b2ec5adb99b9f596399331e660a85a94e7a28f20dc",
+   "status": 200
+  }
+ ]
+}

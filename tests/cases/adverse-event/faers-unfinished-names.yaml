@@ -26,6 +26,7 @@
       "expect": {
         "/status": "partial",
         "/page/total": 268039,
+        "/sources/*/notices/*/message": {"includes": "78,285 of 268,039 say the typed name or a longer name."},
         "/incomplete/0/source": "faers",
         "/sources/*/source": {"unique": true},
         "/sources/1/source": "mychem",

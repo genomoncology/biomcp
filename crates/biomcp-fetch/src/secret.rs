@@ -24,16 +24,30 @@ impl fmt::Debug for KeyFingerprint {
 }
 
 /// A credential that never formats its value.
-pub struct Secret(Box<str>);
+pub struct Secret {
+    value: Box<str>,
+    from_environment: bool,
+}
 
 impl Secret {
     /// Store an explicitly supplied credential.
     pub fn new(value: impl Into<Box<str>>) -> Self {
-        Self(value.into())
+        Self {
+            value: value.into(),
+            from_environment: false,
+        }
+    }
+
+    /// Store a credential read from its environment variable, so a refusal can name the variable.
+    pub fn from_environment(value: impl Into<Box<str>>) -> Self {
+        Self {
+            value: value.into(),
+            from_environment: true,
+        }
     }
 
     pub(crate) fn value(&self) -> &str {
-        &self.0
+        &self.value
     }
 }
 
@@ -75,17 +89,19 @@ impl fmt::Debug for DeferredSecret {
 }
 impl SecretValue {
     fn get(&self) -> Option<&str> {
+        self.secret().map(Secret::value)
+    }
+    fn secret(&self) -> Option<&Secret> {
         match self {
-            Self::Ready(secret) | Self::Caller(secret) => Some(secret.value()),
+            Self::Ready(secret) | Self::Caller(secret) => Some(secret),
             Self::Deferred(secret) => secret
                 .resolved
                 .get_or_init(|| (secret.load)())
                 .as_ref()
                 .ok()
-                .and_then(Option::as_ref)
-                .map(Secret::value),
+                .and_then(Option::as_ref),
         }
-        .filter(|v| !v.is_empty())
+        .filter(|secret| !secret.value().is_empty())
     }
 }
 
@@ -153,6 +169,13 @@ impl Secrets {
     /// Whether the hosted caller supplied this credential.
     pub(crate) fn caller_supplied(&self, name: SecretName) -> bool {
         matches!(self.0.get(&name), Some(SecretValue::Caller(_)))
+    }
+    /// Whether the credential in use was read from its environment variable.
+    pub(crate) fn environment_supplied(&self, name: SecretName) -> bool {
+        self.0
+            .get(&name)
+            .and_then(SecretValue::secret)
+            .is_some_and(|secret| secret.from_environment)
     }
     pub(crate) fn get(&self, name: SecretName) -> Option<&str> {
         self.0.get(&name).and_then(SecretValue::get)

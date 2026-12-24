@@ -12,3 +12,8 @@ The akt1-licensed-subset capture is a synthetic edited subset of the successful 
 The unmodified 100-sentence, 65-paper capture and its original ten-ID PubMed summary remain outside Git. Their archive has SHA256 `c1f862c22f18de048015c536024458fef7c989b7e635a9117b9aaefdde89754c`. The six-ID PubMed summary is a separate actual keyless capture, made through the transport recorder for the exact selected PMID request; its canonical request identity is unchanged. The original summary was never rewritten or reused for the subset.
 
 The new raw PubMed capture and six rights records are archived outside Git with SHA256 `3917e302e5092ade3403d667967445f6b4527af0c42b82162312fe787ada831f`. The fixture copies the matching summary record unchanged.
+
+The sentence-table capture is a subset of the reply to `search article 'BRAF V600E resistance to vemurafenib' --source litsense`, recorded on 2026-12-22. It keeps two unchanged sentences, in provider order, from two papers whose PMC metadata says `CC BY`. The other papers and sentences are left out. The longer sentence, 760 characters, was the longest in the reply. BioMCP recorded the two PubMed replies for exactly those PMIDs, and they are unchanged. The licenses directory holds the metadata retrieved the same day.
+
+- [PMID 37046628](https://pubmed.ncbi.nlm.nih.gov/37046628/), PMC10093499.1: [PMC rights metadata](https://pmc-oa-opendata.s3.amazonaws.com/PMC10093499.1/PMC10093499.1.json).
+- [PMID 25706985](https://pubmed.ncbi.nlm.nih.gov/25706985/), PMC4338247.1: [PMC rights metadata](https://pmc-oa-opendata.s3.amazonaws.com/PMC4338247.1/PMC4338247.1.json).

@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/search?q=hemochromatosis&ontology=mondo&exact=true&rows=50",
+  "exchanges": [
+    {
+      "fetched": 1798102629,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "response": {
+            "docs": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0021001",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0021001",
+                "description": [
+                  "Hemochromatosis type 1 (classic) is the most common form of hereditary hemochromatosis (HH), a group of diseases characterized by excessive tissue iron deposition. Due to its incidence (1/200-1/1000), it is not considered as a rare disease, unlike the other subforms of the disease"
+                ],
+                "narrow_synonyms": [
+                  "symptomatic form of hemochromatosis type 1"
+                ],
+                "label": "hemochromatosis type 1",
+                "obo_id": "MONDO:0021001",
+                "type": "class",
+                "exact_synonyms": [
+                  "C282Y/C282Y hemochromatosis",
+                  "HFE-associated hereditary hemochromatosis",
+                  "HFE-related hemochromatosis",
+                  "HFE1",
+                  "classic hemochromatosis",
+                  "hemochromatosis type 1",
+                  "hemochromatosis",
+                  "hemochromatosis, type 1"
+                ]
+              },
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0006507",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0006507",
+                "broad_synonyms": [
+                  "haemochromatosis",
+                  "hemochromatosis"
+                ],
+                "description": [
+                  "Editor notes: HH1 is not rare, so the current placement of generic HH under rare inborn errors of metabolism is technically incorrect. However, reclassifying on the basis of prelvalence does not make biological sense since the mechanism is the same. See notes on MONDO:0019052",
+                  "An inherited metabolic disorder characterized by iron accumulation in the tissues."
+                ],
+                "label": "hereditary hemochromatosis",
+                "obo_id": "MONDO:0006507",
+                "type": "class",
+                "exact_synonyms": [
+                  "hemochromatosis, hereditary"
+                ]
+              }
+            ],
+            "numFound": 2,
+            "start": 0
+          },
+          "responseHeader": {
+            "QTime": 0,
+            "status": 0
+          },
+          "facet_counts": {
+            "facet_fields": {
+              "ontologyPreferredPrefix": [
+                "MONDO",
+                "2"
+              ],
+              "isDefiningOntology": [
+                "true",
+                "2"
+              ],
+              "ontologyId": [
+                "medgen",
+                "4",
+                "efo",
+                "3",
+                "pride",
+                "3",
+                "mondo",
+                "2",
+                "hgnc",
+                "1",
+                "bao",
+                "1",
+                "ncit",
+                "1",
+                "mesh",
+                "1",
+                "snomed",
+                "1",
+                "scdo",
+                "1",
+                "chiro",
+                "1",
+                "clo",
+                "1",
+                "omit",
+                "1",
+                "upheno",
+                "1",
+                "doid",
+                "1",
+                "mp",
+                "1"
+              ],
+              "ontologyIri": [
+                "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+                "2"
+              ],
+              "isObsolete": [
+                "false",
+                "2"
+              ],
+              "type": [
+                "class",
+                "2"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -22,13 +22,16 @@ steps:
       /query/received_to: "2026-09-30"
       /page/returned: 5
       /page/total: 86
+      /sources/0/notices/*/message: {includes: "70 of 86 say the typed name or a longer name for a suspect drug."}
   - run: [search, adverse-event, Brukinsa, --drug-role, suspect, --received-from, "2026-09-01", --received-to, "2026-09-10", --limit, "100"]
     expect:
       /status: complete
       /page/returned: 34
       /page/total: 34
+      /sources/0/notices/*/message: {includes: "24 of 34 say the typed name or a longer name for a suspect drug."}
   - run: [search, adverse-event, zanubrutinib, --drug-role, suspect, --received-from, "2026-09-01", --received-to, "2026-09-10", --limit, "100"]
     expect:
       /status: complete
       /page/returned: 34
       /page/total: 34
+      /sources/0/notices/*/message: {includes: "10 of 34 say the typed name or a longer name for a suspect drug."}

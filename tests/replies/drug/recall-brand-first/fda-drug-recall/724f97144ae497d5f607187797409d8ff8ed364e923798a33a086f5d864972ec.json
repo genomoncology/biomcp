@@ -1,0 +1,532 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ranitidine%22%20OR%20openfda.brand_name%3A%22Ranitidine%22%20OR%20openfda.generic_name%3A%22Ranitidine%22%20OR%20product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%20OR%20product_description%3A%22zenetac%22%20OR%20openfda.brand_name%3A%22zenetac%22%20OR%20openfda.generic_name%3A%22zenetac%22%20OR%20product_description%3A%22NSC-757851%22%20OR%20openfda.brand_name%3A%22NSC-757851%22%20OR%20openfda.generic_name%3A%22NSC-757851%22%20OR%20product_description%3A%22Ranitidina%22%20OR%20openfda.brand_name%3A%22Ranitidina%22%20OR%20openfda.generic_name%3A%22Ranitidina%22%20OR%20product_description%3A%22Ranitidinum%22%20OR%20openfda.brand_name%3A%22Ranitidinum%22%20OR%20openfda.generic_name%3A%22Ranitidinum%22%20OR%20product_description%3A%22ranitidine%20HCl%22%20OR%20openfda.brand_name%3A%22ranitidine%20HCl%22%20OR%20openfda.generic_name%3A%22ranitidine%20HCl%22%20OR%20product_description%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ranitidine%20hydrochloride%22%29&limit=50&skip=0&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068317,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 112
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0017-2021",
+              "event_id": "86498",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Direct Rx",
+              "product_description": "Ranitidine 300 mg, 30 Tabs bottles, Rx only, Packaged and Distributed By: Direct Rx Dawsonville, GA 30534  NDC 61919-455-30",
+              "recall_initiation_date": "20200115",
+              "report_date": "20201014"
+            },
+            {
+              "recall_number": "D-0016-2021",
+              "event_id": "86498",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Direct Rx",
+              "product_description": "Ranitidine 150 mg, a) 60 Tabs (NDC 61919-339-60); and b) 90 Tabs (NDC 61919-339-90) bottles, Rx only, Packaged and Distributed By: Direct Rx Dawsonville, GA 30534",
+              "recall_initiation_date": "20200115",
+              "report_date": "20201014"
+            },
+            {
+              "recall_number": "D-0825-2020",
+              "event_id": "84799",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Spectrum Laboratory Products",
+              "product_description": "Ranitidine Hydrochloride (powder), USP, Rx only, Spectrum Chemical Mfg Corp., a) 1 gram, b) 5 grams, c) 25 grams, d)100 grams, e) 500 grams, f) 1 Kilogram",
+              "recall_initiation_date": "20200114",
+              "report_date": "20200212"
+            },
+            {
+              "recall_number": "D-0826-2020",
+              "event_id": "84820",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "PD-Rx Pharmaceuticals, Inc.",
+              "product_description": "ranitidine hydrochloride, USP ,150 mg tablets   a) 14-count bottles ( NDC 43063-844-14); b) 30-count bottles (NDC 43063-844-30); c) 60 -count bottles( NDC 43063-844-60); d) 90-count bottles (NDC 43063-844-90); e) 100-count bottles ( NDC 43063-844-01), Rx Only, Distributed by: PD-Rx Pharmaceuticals Incorporated Oklahoma City, OK 73127",
+              "recall_initiation_date": "20200110",
+              "report_date": "20200212"
+            },
+            {
+              "recall_number": "D-0648-2020",
+              "event_id": "84610",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Appco Pharma LLC",
+              "product_description": "Ranitidine Capsules 300 mg, 30 count bottles. Rx only, Manufactured by: Appco Pharma LLC, Piscataway, NJ 08854, Distributed by: ANI Pharmaceuticals, Inc., Baudette, MN 56623, NDC 62559-691-30.",
+              "recall_initiation_date": "20200107",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0797-2020",
+              "event_id": "84671",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Preferred Pharmaceuticals, Inc",
+              "product_description": "Preferred Pharmaceuticals, Inc, Ranitidine Tablets, 300 mg, Rx Only, a) 14 count bottles (NDC: 68788-6382-1), b) 30 count bottles (NDC: 68788-6382-3), c) 90 count bottles (NDC: 68788-6382-9), d) 100 count bottles (NDC: 68788-6382-0)",
+              "recall_initiation_date": "20200107",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0796-2020",
+              "event_id": "84671",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Preferred Pharmaceuticals, Inc",
+              "product_description": "Preferred Pharmaceuticals, Inc, Ranitidine Tablets, 150 mg, a) 30 count bottles (NDC: 68788-7388-3), b) 60 count bottles (NDC: 68788-7388-6), c) 90 count bottles (NDC: 68788-7388-9), d) 100 count bottles (NDC: 68788-7388-1)",
+              "recall_initiation_date": "20200107",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0649-2020",
+              "event_id": "84610",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Appco Pharma LLC",
+              "product_description": "Ranitidine Capsules 150 mg, (a) 60 count bottles (NDC 62559-690-60) , (b) 500 count bottles (NDC 62559-690-05), Rx only, Manufactured by: Appco Pharma LLC, Piscataway, NJ 08854, Distributed by: ANI Pharmaceuticals, Inc., Baudette, MN 56623.",
+              "recall_initiation_date": "20200107",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0793-2020",
+              "event_id": "84637",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "H J Harkins Company Inc dba Pharma Pac",
+              "product_description": "Ranitidine, 150 mg Tablets, a) 7 count, b) 14 count, c) 20 count, d) 30 count, e) 60 count; Rx, Only, H.J. Harkins Company, Inc. dba Pharma Pac  Grover Beach, CA 93433 NDC #s: 52959-0502-07, 52959-0502-14, 52959-0502-20, 52959-0502-30 and 52959-0502-60",
+              "recall_initiation_date": "20200106",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0645-2020",
+              "event_id": "84583",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AAA Pharmaceutical, Inc.",
+              "product_description": "Ranitidine 150 mg tablets, 24 count bottles, NDC 37808-196-01.",
+              "recall_initiation_date": "20191226",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0646-2020",
+              "event_id": "84583",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AAA Pharmaceutical, Inc.",
+              "product_description": "Ranitidine 150 mg tablets, 130 count bottles, NDC 37808-196-04.",
+              "recall_initiation_date": "20191226",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0794-2020",
+              "event_id": "84657",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Denton Pharma, Inc.",
+              "product_description": "Ranitidine Tablets, USP 150 mg , a). 4 count bottle (NDC 70934-017-04), b). 20-count bottle (NDC 70934-017-20), c). 24-count bottle (NDC 70934-017-24) d). 30-count bottle (NDC 70934-017-30) e). 90-count bottle (NDC 70934-017-90), Rx Only, Repackaged by: Northwind Pharmaceuticals North Brenheim, NY 12131.",
+              "recall_initiation_date": "20191220",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0795-2020",
+              "event_id": "84657",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Denton Pharma, Inc.",
+              "product_description": "Ranitidine Tablets, USP 300 mg a). 15-count bottles (NDC 70934-287-15), b). 90-count bottles (NDC 70934-287-90), Rx Only, Repackaged by: Northwind Pharmaceuticals North Brenheim, NY 12131",
+              "recall_initiation_date": "20191220",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0643-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 300 mg Rx Only 250 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-249-20",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0642-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 300 mg Rx Only 100 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India   Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-249-01",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0639-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 150 mg Rx Only 60 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-248-60",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0644-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 150 mg Rx Only 500 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India   Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-248-05",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0640-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 150 mg Rx Only 100 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-248-01",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0641-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 300 mg Rx Only 30 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India   Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-249-30",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0632-2020",
+              "event_id": "84522",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Granules India Limited",
+              "product_description": "RANITIDINE TABLETS, USP 150mg, 10,000-count bag, Country of Origin: INDIA  NDC 62207-773-32",
+              "recall_initiation_date": "20191213",
+              "report_date": "20200108"
+            },
+            {
+              "recall_number": "D-0798-2020",
+              "event_id": "84696",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "RemedyRepack Inc.",
+              "product_description": "Ranitidine 150 mg tablet  Original Supplier's NDC 65162-0253-10  Remedy Repackaged NDC 70518-1714-00",
+              "recall_initiation_date": "20191211",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0617-2020",
+              "event_id": "84422",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Preferred Pharmaceuticals, Inc",
+              "product_description": "Ranitidine Tablets, USP 150 mg, OTC, a.) 30 count bottle (NDC 68788-7078-03), b.) 60 count bottle (NDC 68788-7078-06), Mfg: Amneal Pharmaceuticals",
+              "recall_initiation_date": "20191202",
+              "report_date": "20191218"
+            },
+            {
+              "recall_number": "D-0613-2020",
+              "event_id": "84353",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Amneal Pharmaceuticals, Inc.",
+              "product_description": "Ranitidine Tablets, USP 300 mg - a).30-count bottles (NDC 65162-254-30), b).100-count bottles (NDC 65162-254-10) and c). 250-count bottles (NDC 65162-254-25).",
+              "recall_initiation_date": "20191122",
+              "report_date": "20191218"
+            },
+            {
+              "recall_number": "D-0616-2020",
+              "event_id": "84353",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Amneal Pharmaceuticals, Inc.",
+              "product_description": "Ranitidine Tablets, USP 300 mg, 250-count bottles, NDC 53746-254-02.",
+              "recall_initiation_date": "20191122",
+              "report_date": "20191218"
+            },
+            {
+              "recall_number": "D-0612-2020",
+              "event_id": "84353",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Amneal Pharmaceuticals, Inc.",
+              "product_description": "Ranitidine Tablets, USP 150 mg  a).60-count bottles (NDC 65162-253-06) , b).100-count bottles (NDC 65162-253-10), c).180-count bottles (NDC 65162-253-18), d).500-count bottles (NDC 65162-253-50) and e)1000-count bottles (NDC 65162-253-11).",
+              "recall_initiation_date": "20191122",
+              "report_date": "20191218"
+            },
+            {
+              "recall_number": "D-0615-2020",
+              "event_id": "84353",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Amneal Pharmaceuticals, Inc.",
+              "product_description": "Ranitidine Tablets, USP 150 mg, 1000-count bottles, NDC 53746-253-10.",
+              "recall_initiation_date": "20191122",
+              "report_date": "20191218"
+            },
+            {
+              "recall_number": "D-0614-2020",
+              "event_id": "84353",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Amneal Pharmaceuticals, Inc.",
+              "product_description": "Ranitidine Syrup Oral Solution 15 mg/mL 6. fl. oz. (473 mL), NDC 65162-664-90.",
+              "recall_initiation_date": "20191122",
+              "report_date": "20191218"
+            },
+            {
+              "recall_number": "D-1003-2020",
+              "event_id": "85070",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "American Health Packaging",
+              "product_description": "Ranitidine Tablets, USP, 150 mg, 100 Tablets (10 tablets x 10 blister card), Rx Only, Packaged and Distributed by: American Health Packaging, Columbus, Ohio 43217.  NDC carton: 60687-322-01; NDC Unit Dose Card: 60687-322-11",
+              "recall_initiation_date": "20191120",
+              "report_date": "20200318"
+            },
+            {
+              "recall_number": "D-0524-2020",
+              "event_id": "84287",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AVKARE Inc.",
+              "product_description": "AVKARE Ranitidine Tablets, USP 150 mg Rx Only Manufactured for: AvKARE, Inc. Pulaski, TN 38478 Manufactured by: Amneal Pharmaceuticals of NY Hauppauge, NY 11788 a) 1000 tablets NDC 42291-724-10; b) 180 tablets NDC 42291-724-18; c) 60 tablets NDC 42291-724-60",
+              "recall_initiation_date": "20191114",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0525-2020",
+              "event_id": "84287",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AVKARE Inc.",
+              "product_description": "AVKARE Ranitidine Tablets, USP 300 mg Rx Only NDC Manufactured for: AvKARE, Inc. Pulaski, TN 38478 a) 250 tablets NDC 42291-725-25; b) 30 tablets NDC 42291-725-30",
+              "recall_initiation_date": "20191114",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-1004-2020",
+              "event_id": "85039",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Precision Dose Inc.",
+              "product_description": "Ranitidine Oral Solution, USP, 150 mg/10 mL, [10 mL x 30 Unit Dose Cups per case, NDC: 68094-204-62; 10 mL x 100 Unit Dose Cups per case, NDC: 68094-204-61; Unit Dose Cup NDC: 68094-204-59], Rx only, Precision Dose, Inc., South Beloit, IL 61080",
+              "recall_initiation_date": "20191113",
+              "report_date": "20200318"
+            },
+            {
+              "recall_number": "D-0529-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "Ranitidine Syrup (Ranitidine Oral Solution, USP), 15 mg/mL (75 mg/5mL) 474 mL bottle, Rx only Distributed by: Aurobindo Pharma USA Inc. 279 Princeton-Hightstown Road East Windsor, NJ 08520 Made in India  NDC 65862-431-74",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0528-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "Aurobindo Ranitidine Capsules 300 mg, 30-count bottle, Rx Only Distributed by: Aurobindo Pharma USA, Inc. 279 Princeton-Hightstown Road East Windsor, NJ 08520  NDC 59651-145-30",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0527-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "Aurobindo Ranitidine Caspules 150 mg, 60-count bottle, Rx Only Distributed by: Aurobindo Pharma USA, Inc. 279 Princeton-Hightstown Road East Windsor, NJ 08520  NDC 59651-144-60",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0530-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "Aurobindo Ranitidine Capsules 150 mg, 500 count bottle, Rx Only Distributed by: Aurobindo Pharma USA, Inc. 279 Princeton-Hightstown Road East Windsor, NJ 08520 NDC 59651-144-05",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0307-2020",
+              "event_id": "84233",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Golden State Medical Supply Inc.",
+              "product_description": "GSMS: Ranitidine Capsules 150 mg, Rx only, 500 count bottles (NDC 51407-097-05) Manufactured by Novitium Pharma LLC, 70 Lake Drive, East Windsor, New Jersey 08520; Packaged by GSMS, Incorporated, Carmillo, CA 93012 USA.",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0526-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "DG Health Acid Reducer Ranitidine Tablets 150 mg, 8-count carton, Distributed by: Dolgencorp LLC 100 Mission Ridge Goodletville TN 37072  NDC 55910-092-79",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0308-2020",
+              "event_id": "84233",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Golden State Medical Supply Inc.",
+              "product_description": "GSMS: Ranitidine Capsules 300 mg, Rx only, 100 count bottles (NDC 51407-098-01) Manufactured by Novitium Pharma LLC, 70 Lake Drive, East Windsor, New Jersey 08520; Packaged by GSMS, Incorporated, Carmillo, CA 93012 USA.",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0631-2020",
+              "event_id": "84208",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "American Health Packaging",
+              "product_description": "Ranitidine Syrup (Ranitidine Oral Solution USP), 15 mg/mL, 150 mg/10 mL per cup, Rx Only, Distributed by: American Health Packaging, Columbus, Ohio.  (a) Case of 50 cups (NDC 60687-260-69) (b) Case of 40 cups (NDC 60687-260-23 (c) Unit Dose Cup (NDC 60687-260-69)",
+              "recall_initiation_date": "20191101",
+              "report_date": "20200108"
+            },
+            {
+              "recall_number": "D-0309-2020",
+              "event_id": "84149",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Lannett Company, Inc.",
+              "product_description": "Lannett Ranitidine Syrup (Ranitidine Oral Solution, USP),  15mg/mL Rx Only Distributed by: Lannett Company, Inc. Philadelphia, PA 19154  NDC 54838-550-80",
+              "recall_initiation_date": "20191028",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0311-2020",
+              "event_id": "84147",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Novitium Pharma LLC",
+              "product_description": "Novitium Pharma Ranitidine Capsules 150 mg 500 capsules Rx Only Manufactured by: Novitium Pharma LLC 70 Lake Drive, East Windsor, New Jersey 08520 NDC 70954-001-40",
+              "recall_initiation_date": "20191025",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0310-2020",
+              "event_id": "84147",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Novitium Pharma LLC",
+              "product_description": "Novitium Pharma Ranitidine Capsules 150 mg 60 capsules Rx Only Manufactured by: Novitium Pharma LLC 70 Lake Drive, East Windsor, New Jersey 08520  NDC 70954-001-20",
+              "recall_initiation_date": "20191025",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0312-2020",
+              "event_id": "84147",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Novitium Pharma LLC",
+              "product_description": "Novitium Pharma Ranitidine Capsules 300 mg 30 capsules Rx Only Manufactured by: Novitium Pharma LLC 70 Lake Drive, East Windsor, New Jersey 08520  NDC 70954-002-10",
+              "recall_initiation_date": "20191025",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0313-2020",
+              "event_id": "84147",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Novitium Pharma LLC",
+              "product_description": "Novitium Pharma Ranitidine Capsules 300 mg 100 capsules Rx Only Manufactured by: Novitium Pharma LLC 70 Lake Drive, East Windsor, New Jersey 08520  NDC 70954-002-40",
+              "recall_initiation_date": "20191025",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-1014-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Regular Strength Acid Reducer, Ranitidine tablets, USP 75 mg, 80 tablets per bottle. [NDC: Brand] NDC Basic Care: 0113-7876-27; NDC CVS Health: 69842-293-27; NDC Leader: 70000-0375-2;  NDC Up & Up: 11673-876-27; NDC  Walgreens: 0363-1876-27",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1021-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Ranitidine tablets, USP 150 mg, 50 tablets per bottle. [Brand, NDC] NDC DG Health: 55910-852-71; NDC Good Neighbor Pharmacy: 46122-224-71; NDC Good Sense: 0113-0852-71; NDC Harris Teeter: 69256-041-71; NDC Kroger: 30142-600-71; NDC Major: 0904-6716-51; NDC Meijer: 41250-852-71; NDC Publix: 56062-099-71; NDC Rite Aid: 11822-0852-2; NDC Signature Care: 21130-116-71; NDC Topcare: 36800-852-71",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1012-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Regular Strength Acid Reducer, Ranitidine tablets, USP 75 mg, 30 tablets per bottle. [NDC: Brand] NDC CVS Health: 69842-293-65; NDC Equaline 41163-931-65; NDC Family Wellness: 55319-876-65; NDC Good Sense 0113-0876-65; NDC H.E.B.: 37808-876-65; NDC Harris Teeter: 69256-876-65; NDC Health Mart: 62011-0283-1; NDC Leader: 62011-0283-1; NDC Major: 0904-6715-46; NDC Signature Care: 21130-118-65; NDC Sunmark: 49348-136-44; NDC Up & Up: 11673-876-65; NDC Walgreens: 0363-1876-65",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1027-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Cool Mint Ranitidine tablets, USP 150 mg, 95 tablets per bottle. [Brand, NDC] NDC Basic Care: 0113-7950-01; NDC CVS Health: 59779-950-01",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1018-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Ranitidine tablets, USP 150 mg, 24 tablets per bottle. [Brand, NDC] NDC Being Well: 46994-852-62; NDC Care One 41520-392-02; NDC CVS Health: 59779-540-02; NDC DG Health: 55910-852-02; NDC Equaline: 41163-852-62; NDC Equate: 49035-608-02; NDC Exchange Select: 55301-852-02; NDC Family Wellness: 55319-852-02; NDC Good Neighbor Pharmacy: 46122-224-62; NDC Good Sense 0113-0852-62; NDC Harris Teeter: 69256-041-62; NDC Health Mart 49348-109-04; NDC Kroger 30142-600-02; NDC Major 0904-6716-24; NDC Meijer: 41250-852-02; NDC Publix: 56062-099-02; NDC Rite Aid 11822-0852-5; NDC Select 7: 10202-852-62; NDC Shop Rite 41190-852-62; NDC Shopko: 37012-852-62; NDC Signature Care: 21130-116-02; NDC Sound Body: 50594-852-02; NDC Sunmark: 62011-0282-1; NDC Topcare: 36800-852-02; NDC Up & Up: 11673-023-02; NDC Walgreens: 0363-0852-62",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1016-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Regular Strength Acid Reducer, Ranitidine tablets, USP 75 mg, 160 tablets per bottle. [NDC: Brand] NDC CVS Health.: 69842-293-06",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

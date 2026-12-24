@@ -1,0 +1,113 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/search?q=lupus&ontology=mondo&exact=true&rows=50",
+  "exchanges": [
+    {
+      "fetched": 1798059750,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 574,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "response": {
+            "docs": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0007915",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0007915",
+                "description": [
+                  "An autoimmune multi-organ disease typically associated with vasculopathy and autoantibody production. Most patients have antinuclear antibodies (ANA). The presence of anti-dsDNA or anti-Smith antibodies are highly-specific."
+                ],
+                "label": "systemic lupus erythematosus",
+                "obo_id": "MONDO:0007915",
+                "type": "class",
+                "exact_synonyms": [
+                  "systemic lupus erythematosus susceptibility to",
+                  "Lupus",
+                  "SLE - lupus erythematosus, systemic",
+                  "SLE",
+                  "disseminated lupus erythematosus",
+                  "lupus erythematosus, systemic",
+                  "systemic lupus erythematosus (disease)",
+                  "systemic lupus erythematosus"
+                ]
+              },
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0004670",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0004670",
+                "description": [
+                  "An autoimmune, connective tissue chronic inflammatory disorder affecting the skin, joints, kidneys, lungs, heart, and the peripheral blood cells. It is more commonly seen in women than men. Variants include discoid and systemic lupus erythematosus."
+                ],
+                "label": "lupus erythematosus",
+                "obo_id": "MONDO:0004670",
+                "type": "class",
+                "exact_synonyms": [
+                  "lupus erythematosus",
+                  "lupus"
+                ]
+              }
+            ],
+            "numFound": 2,
+            "start": 0
+          },
+          "responseHeader": {
+            "QTime": 0,
+            "status": 0
+          },
+          "facet_counts": {
+            "facet_fields": {
+              "ontologyPreferredPrefix": [
+                "MONDO",
+                "2"
+              ],
+              "isDefiningOntology": [
+                "true",
+                "2"
+              ],
+              "ontologyId": [
+                "medgen",
+                "4",
+                "efo",
+                "2",
+                "pride",
+                "2",
+                "mondo",
+                "2",
+                "ncit",
+                "1",
+                "cpont",
+                "1",
+                "epio",
+                "1",
+                "genepio",
+                "1",
+                "bao",
+                "1",
+                "doid",
+                "1"
+              ],
+              "ontologyIri": [
+                "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+                "2"
+              ],
+              "isObsolete": [
+                "false",
+                "2"
+              ],
+              "type": [
+                "class",
+                "2"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

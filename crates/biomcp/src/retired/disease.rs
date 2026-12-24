@@ -1,5 +1,5 @@
 //! Disease migration is fixed guidance, never a source request or query rewrite.
-use biomcp_types::{DiseaseSection, ErrorMessage};
+use biomcp_types::ErrorMessage;
 use std::ffi::OsString;
 const FLAGS: &[(&str, ErrorMessage)] = &[
     ("-q", ErrorMessage::DiseaseText),
@@ -85,38 +85,22 @@ pub(super) fn message(root: &clap::Command, args: &[OsString]) -> Option<ErrorMe
         ["search", "disease", ..] if matches!(source, Some("mondo" | "doid" | "mesh")) => {
             Some(ErrorMessage::DiseaseOntologySelector)
         }
-        ["get", "disease", id, rest @ ..] => {
-            let positional_section = rest.first().copied();
-            let section = section.or(positional_section.filter(|_| !literal));
-            get_message(id, source, section, positional_section).or(option)
+        ["get", "disease", _, rest @ ..] => {
+            let section = section.or(rest.first().copied().filter(|_| !literal));
+            section
+                .and_then(|section| get_message(source, section))
+                .or(option)
         }
         _ => option,
     }
 }
 
-fn get_message(
-    id: &str,
-    source: Option<&str>,
-    section: Option<&str>,
-    positional_section: Option<&str>,
-) -> Option<ErrorMessage> {
-    if section == Some("genes") && source == Some("opentargets") {
+fn get_message(source: Option<&str>, section: &str) -> Option<ErrorMessage> {
+    if section == "genes" && source == Some("opentargets") {
         return Some(ErrorMessage::DiseaseOpenTargetsRemoved);
     }
-    if section == Some("survival") && source != Some("seer") {
+    if section == "survival" && source.is_some_and(|source| source != "seer") {
         return Some(ErrorMessage::DiseaseSite);
     }
-    if let Some(retired) = section.and_then(|s| super::find(SECTIONS, s)) {
-        return Some(retired);
-    }
-    let validity = section
-        .or(positional_section)
-        .is_some_and(|word| word.eq_ignore_ascii_case(DiseaseSection::GeneValidity.as_str()));
-    // An ID in its PURL spelling, such as MONDO_0005105, is read as its CURIE when decoded.
-    (crate::grammar::obo_curie(id)
-        .parse::<biodata::Curie>()
-        .is_err()
-        && source != Some("seer")
-        && !validity)
-        .then_some(ErrorMessage::DiseaseName)
+    super::find(SECTIONS, section)
 }

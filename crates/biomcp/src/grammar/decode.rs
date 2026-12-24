@@ -1,5 +1,5 @@
 //! Decode each field once and retain only its grammar-owned identity on failure.
-use biomcp_types::{CheckedQuery, QueryInvalid};
+use biomcp_types::{CheckedQuery, QueryInvalid, obo_curie};
 use serde::de::{DeserializeSeed, IntoDeserializer, MapAccess};
 use serde_json::Value;
 
@@ -96,23 +96,6 @@ fn respellings(typed: &Value) -> Vec<Value> {
         }
     }
     values
-}
-
-/// An ontology ID in its OBO PURL spelling, such as MONDO_0005105, Orphanet_586 or
-/// HP_0001250, in its CURIE spelling; any other text unchanged. An ontology's local ID holds a
-/// digit, so a name such as breast_cancer stays a name.
-pub(crate) fn obo_curie(text: &str) -> String {
-    match text.split_once('_') {
-        Some((prefix, local))
-            if !prefix.is_empty()
-                && prefix.bytes().all(|b| b.is_ascii_alphabetic())
-                && local.bytes().any(|b| b.is_ascii_digit())
-                && local.bytes().all(|b| b.is_ascii_alphanumeric()) =>
-        {
-            format!("{prefix}:{local}")
-        }
-        _ => text.to_owned(),
-    }
 }
 
 fn decode_once<T: CheckedQuery>(value: Value) -> Result<T, QueryInvalid> {

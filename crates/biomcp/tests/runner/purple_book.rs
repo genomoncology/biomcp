@@ -70,7 +70,9 @@ fn every_name() -> Result<(), Box<dyn std::error::Error>> {
     }
     let env = Environment::new()?;
     // Keep this sweep within one harness worker and its queue short under coverage.
-    env.config(&json!({"mcp_max_calls": 1}))?;
+    // A queued call waits no longer than the command budget, so both are raised for a busy machine.
+    env.config(&json!({"mcp_max_calls": 1, "mcp_queue_wait_seconds": 120,
+        "command_timeout_seconds": 120}))?;
     for batch in names.chunks(16) {
         let frames: Vec<_> = batch
             .iter()

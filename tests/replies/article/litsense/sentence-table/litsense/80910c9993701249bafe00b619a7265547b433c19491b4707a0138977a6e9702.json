@@ -1,0 +1,79 @@
+{
+  "method": "GET",
+  "source": "litsense",
+  "url": "https://www.ncbi.nlm.nih.gov/research/litsense2-api/api/sentences/?query=BRAF%20V600E%20resistance%20to%20vemurafenib&rerank=true",
+  "exchanges": [
+    {
+      "fetched": 1797998457,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 4036,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "section": "CONCL",
+            "pmcid": "PMC10093499",
+            "text": "Examples of tumor types, FDA-approved drugs, and molecular alterations include the following: ovarian cancer, olaparib and rucabarib for BRCA1 and BRCA2 (blood); breast cancer, olaparib and talazoparib for BRCA1 and BRCA2 (blood); pancreatic cancer, olaparib for BRCA1 and BRCA2 (blood); NSCLC, adagrasib for KRAS G12C (plasma), osimertinib for EGFR T790M (tissue), osimertinib for EGFR exon 19 deletion or exon 21 L858R substitution mutation (tissue or plasma), and gefinitib for exon 19 deletion or exon 21 L858R substitution mutation; metastatic castrate-resistant prostate cancer, olaparib for BRCA1 and BRCA2 (blood); and melanoma, vemurafenib for BRAF V600E (tissue) and cobimetinib in combination with vemurafenib for BRAF V600E and BRAF V600K (tissue).",
+            "annotations": [
+              "366|11|chemical|MESH:C000596361",
+              "329|11|chemical|MESH:C000596361",
+              "314|4|mutation|rs121913530",
+              "295|9|chemical|MESH:C000718190",
+              "137|5|gene|672",
+              "509|5|mutation|rs121434568",
+              "637|11|chemical|MESH:D000077484",
+              "206|5|gene|672",
+              "110|8|chemical|MESH:C531550",
+              "730|5|mutation|rs113488022",
+              "216|5|gene|675",
+              "147|5|gene|675",
+              "350|5|mutation|rs121434569",
+              "598|5|gene|672",
+              "725|4|gene|673",
+              "263|5|gene|672",
+              "608|5|gene|675",
+              "745|5|mutation|rs121913227",
+              "345|4|gene|1956",
+              "658|5|mutation|rs113488022",
+              "467|9|chemical|-",
+              "250|8|chemical|MESH:C531550",
+              "415|5|mutation|rs121434568",
+              "709|11|chemical|MESH:D000077484",
+              "190|11|chemical|MESH:C586365",
+              "585|8|chemical|MESH:C531550",
+              "273|5|gene|675",
+              "177|8|chemical|MESH:C531550",
+              "740|4|gene|673",
+              "653|4|gene|673",
+              "677|11|chemical|MESH:C574276",
+              "123|9|chemical|-",
+              "382|4|gene|1956"
+            ],
+            "score": 0.5598834204673767,
+            "pmid": 37046628
+          },
+          {
+            "section": "INTRO",
+            "pmcid": "PMC4338247",
+            "text": "A colon cancer cell line with a BRAF V600E mutation was shown to escape vemurafenib inhibition by activating the epithelial growth factor receptor (EGFR); however, treatment of these cells with vemurafenib and an EGFR inhibitor prevented vemurafenib resistance and induced apoptosis.",
+            "annotations": [
+              "113|33|gene|1956",
+              "148|4|gene|1956",
+              "238|11|chemical|MESH:D000077484",
+              "213|4|gene|1956",
+              "2|12|disease|MESH:D015179",
+              "194|11|chemical|MESH:D000077484",
+              "32|4|gene|673",
+              "72|11|chemical|MESH:D000077484",
+              "37|5|mutation|rs113488022"
+            ],
+            "score": 1.0,
+            "pmid": 25706985
+          }
+        ]
+      }
+    }
+  ]
+}

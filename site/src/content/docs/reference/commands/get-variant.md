@@ -10,7 +10,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get variant
 kind: reference
-verified: 2026-12-21
+verified: 2026-12-23
 ---
 
 Get genetic variants. Sources: alphagenome, car, civic, clinvar, dbsnp, erepo, gnomad, gwas, hotspots, mutalyzer, myvariant, oncokb, variantvalidator.
@@ -29,7 +29,7 @@ biomcp get variant [OPTIONS] <input> [section]...
 | Argument | Type | Required | Limits | Choices | Description |
 | --- | --- | --- | --- | --- | --- |
 | `--build` | string | no |  | `GRCh37`, `GRCh38` | Assembly<br />MyVariant identity assembly defaults to GRCh38; chromosome genomic HGVS requires an explicit build. Value form: string; example: --build GRCh37. |
-| `--candidate-limit` | string | no |  |  | The candidates' --limit when a section is named. Value form: string; example: --candidate-limit &lt;candidate-limit&gt; (syntax; replace the placeholder with your retained value). |
+| `--candidate-limit` | string | no |  |  | The candidates' --limit when a section is named. Value form: string; example: --candidate-limit 1. |
 | `--candidate-offset` | string | no |  |  | The candidates' --offset when a section is named. Value form: string; example: --candidate-offset &lt;candidate-offset&gt; (syntax; replace the placeholder with your retained value). |
 | `--civic-cursor` | string | no |  |  | Cursor<br />Source CIViC cursor, retained unchanged. Only with section civic or all. Value form: string; example: --civic-cursor &lt;cursor from next&gt;. |
 | `--civic-kind` | string | no |  | `evidence`, `assertions` | Claims<br />Source CIViC claim collection within the selected profile. Only with section civic or all. Value form: string; example: --civic-kind evidence. |

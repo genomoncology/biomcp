@@ -8,12 +8,31 @@ use super::{
 use crate::runner::transcript::trial as transcript_trial;
 use libtest_mimic::Trial;
 use serde_json::{Value, json};
+use std::{
+    sync::mpsc::Receiver,
+    time::{Duration, Instant},
+};
 
 mod article_publish;
 mod held_setup;
 mod record_publish;
 mod retention;
 mod store_locks;
+
+/// The longest an answer may take after its store is held. Waiting for the store would take the
+/// 20-second command budget (1664).
+const SAVE_WAIT: Duration = Duration::from_secs(8);
+
+/// Let go of the store a source's reply held, and refuse an answer that waited for it.
+fn release(held: &Receiver<(rusqlite::Connection, Instant)>) -> Result<(), String> {
+    let (db, since) = held.try_recv().map_err(|e| e.to_string())?;
+    let waited = since.elapsed();
+    drop(db);
+    if waited > SAVE_WAIT {
+        return Err(format!("the answer waited {waited:?} for a held store"));
+    }
+    Ok(())
+}
 
 pub(super) fn trials() -> Vec<Trial> {
     let mut trials = vec![
@@ -69,30 +88,7 @@ pub(super) fn trials() -> Vec<Trial> {
         "cache-resilience/held-cache-setup-keeps-each-mcp-call-in-its-budget",
         || held_setup::calls().map_err(Into::into),
     ));
-    trials.push(transcript_trial(
-        "article-search/late-store-lock-keeps-fetched-items",
-        || article_publish::check().map_err(Into::into),
-    ));
-    trials.push(transcript_trial(
-        "article-search/failed-pool-store-keeps-pubmed-titles",
-        || {
-            article_publish::pubmed_titles(
-                "esearch.fcgi",
-                "CREATE TRIGGER refuse BEFORE INSERT ON pool BEGIN SELECT RAISE(ABORT,'refused'); END",
-            )
-            .map_err(Into::into)
-        },
-    ));
-    trials.push(transcript_trial(
-        "article-search/failed-title-store-keeps-pubmed-titles",
-        || {
-            article_publish::pubmed_titles(
-                "esummary.fcgi",
-                "CREATE TRIGGER refuse BEFORE UPDATE ON pool_item BEGIN SELECT RAISE(ABORT,'refused'); END",
-            )
-            .map_err(Into::into)
-        },
-    ));
+    trials.extend(article_publish::trials());
     trials
 }
 

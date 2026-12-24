@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=8bf0000c-95f3-4a4d-830b-f5ac1539823d",
+  "exchanges": [
+    {
+      "fetched": 1798059782,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 124,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 4,
+              "published_date": "Nov 04, 2024",
+              "title": "WOMENS ROGAINE UNSCENTED (MINOXIDIL) SOLUTION [KENVUE BRANDS LLC]",
+              "setid": "8bf0000c-95f3-4a4d-830b-f5ac1539823d"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 22, 2026 08:34:31PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=8bf0000c-95f3-4a4d-830b-f5ac1539823d",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

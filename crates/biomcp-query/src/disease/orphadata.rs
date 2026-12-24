@@ -93,24 +93,29 @@ pub(crate) fn get(cx: &Ctx<'_>, query: &DiseaseGet, id: &Curie) -> Outcome {
         command.finish(deadline.remaining());
         return out;
     }
-    let leg = cx.fetch.leg(&orphadata::SPEC, deadline);
-    let reply = orphadata::epidemiology(&leg, &codes);
+    let (reply, mut source) = super::epidemiology::read(cx, &codes, deadline);
     let error = reply.as_ref().err().copied();
-    let mut source = status::source(Source::Orphadata, leg.finish(), error);
     let sync = crate::next::wants_sync(&source);
     out.local = out.local.or(error.and_then(status::local));
     match reply {
-        Ok((mapped, acquired)) => {
-            out.include_refusals(mapped.refusals);
-            out.problems.extend(mapped.problems);
-            let (items, total) = slice(mapped.value, query);
-            if items.is_empty() {
+        Ok(mut records) => {
+            out.include_refusals(records.mapped.refusals);
+            out.problems.append(&mut records.mapped.problems);
+            let (items, total) = slice(std::mem::take(&mut records.mapped.value), query);
+            if items.is_empty()
+                && let Some(acquired) = records.acquired
+            {
                 source.copies.push(CopyReceipt::cached(acquired, None));
             }
             page(&mut out, query, items.len() as u32, total);
-            let found = total > 0;
             out.body = body(query, items, links);
-            status::item(&mut out, found, false, false);
+            status::item(
+                &mut out,
+                total > 0 || records.short(),
+                false,
+                records.short(),
+            );
+            records.report(&mut source, &mut out);
         }
         Err(_) => {
             out.body = body(query, Vec::new(), links);
@@ -270,7 +275,7 @@ pub(crate) fn step(
     prevalence_step(id, problems)
 }
 
-fn prevalence_step(
+pub(super) fn prevalence_step(
     id: &Curie,
     problems: &mut Vec<biomcp_types::Problem>,
 ) -> Option<crate::next::Step> {

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "fetched": 1798061342,
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 8961,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tlocation\talias_symbol\talias_name\tprev_symbol\tprev_name\tgene_group\tgene_group_id\tdate_approved_reserved\tdate_symbol_changed\tdate_name_changed\tdate_modified\tentrez_id\tensembl_gene_id\tvega_id\tucsc_id\tena\trefseq_accession\tccds_id\tuniprot_ids\tpubmed_id\tmgd_id\trgd_id\tlsdb\tcosmic\tomim_id\tmirbase\thomeodb\tsnornabase\tbioparadigms_slc\torphanet\tpseudogene.org\thorde_id\tmerops\timgt\tiuphar\tkznf_gene_catalog\tmamit-trnadb\tcd\tlncrnadb\tenzyme_id\tintermediate_filament_db\trna_central_id\tlncipedia\tgtrnadb\tagr\tmane_select\tgencc\nHGNC:6998\tMEFV\tMEFV innate immunity regulator, pyrin\tprotein-coding gene\tgene with protein product\tApproved\t16p13.3\t\"FMF|TRIM20\"\tmarenostrin\tMEF\t\"Mediterranean fever|MEFV, pyrin innate immunity regulator\"\t\"Tripartite motif family|Pyrin domain containing\"\t\"59|994\"\t1989-10-30\t\t2022-10-10\t2023-01-20\t4210\tENSG00000103313\tOTTHUMG00000129324\tuc002cun.1\tAF018080\tNM_000243\t\"CCDS10498|CCDS55981\"\tO15553\t\"9288094|27066000\"\tMGI:1859396\tRGD:61889\t\"INFEVERS: The repertory of Familial Mediterranean Fever (FMF) and Hereditary Inflammatory Disorders Mutations|http://fmf.igh.cnrs.fr/infevers/|LRG_190|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_190.xml\"\t\t608107\t\t\t\t\t123191\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHGNC:6998\t\"ENST00000219596.6|NM_000243.3\"\tHGNC:6998\nHGNC:1884\tCFTR\tCF transmembrane conductance regulator\tprotein-coding gene\tgene with protein product\tApproved\t7q31.2\t\"MRP7|ABC35|TNR-CFTR|dJ760C5.1|CFTR/MRP\"\tATP-binding cassette sub-family C, member 7\t\"CF|ABCC7\"\tcystic fibrosis transmembrane conductance regulator, ATP-binding cassette (sub-family C, member 7)\t\"Chloride channels, ATP-gated CFTR|ATP binding cassette subfamily C\"\t\"309|807\"\t1986-01-01\t\t2019-05-16\t2025-10-02\t1080\tENSG00000001626\tOTTHUMG00000023076\tuc003vjd.4\tM28668\tNM_000492\tCCDS5773\tP13569\t2772657\tMGI:88388\tRGD:2332\t\"Cystic Fibrosis|http://www.genet.sickkids.on.ca/cftr/|LRG_663|http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_663.xml\"\t\t602421\t\t\t\t\t119382\t\t\t\t\tHGNC:1884\t\t\t\t\t5.6.1.6\t\t\t\t\tHGNC:1884\t\"ENST00000003084.11|NM_000492.4\"\tHGNC:1884\n"
+      }
+    }
+  ]
+}

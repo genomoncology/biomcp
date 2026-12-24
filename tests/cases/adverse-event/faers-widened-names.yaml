@@ -18,6 +18,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 282309,
+        "/sources/*/notices/*/message": {"includes": "69,029 of 282,309 say the typed name or a longer name."},
         "/result/items/0/serious": {
           "equals": {
             "meaning": "not_serious",
@@ -49,6 +50,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 271006,
+        "/sources/*/notices/*/message": {"includes": "78,285 of 271,006 say the typed name or a longer name."},
         "/sources/0/notices/1/names": [
           "valsartan",
           "Diovan",

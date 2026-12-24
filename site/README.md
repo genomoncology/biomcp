@@ -101,7 +101,7 @@ A scheduled job can run `make site-live-check` to check recorded live examples w
 - an old address in `src/data/old-addresses.txt`, or the `.md` twin of an old page address, no longer resolves, or a redirect in `src/data/redirects.json` leads to another redirect or a missing target;
 - a page uses a character that a full font has and its served cut lacks, or the served fonts, their addresses and `fonts/` do not match;
 - a file outside `themes/` writes a color, font family, corner size or shadow, or a theme lacks a token, has text under 4.5 to 1 or a control border or focus ring under 3 to 1, or its social card is out of date;
-- `robots.txt`, `sitemap.xml`, `version.json`, the social card, or a page's `og:image` is missing.
+- `robots.txt`, `sitemap.xml`, `stars.json`, `version.json`, the social card, or a page's `og:image` is missing, or `stars.json` isn't the saved star count.
 
 Keep every published page in `src/data/old-addresses.txt`. Append new addresses and leave removed pages on the list. When moving a page, point its old address and every earlier alias directly to the final target in `src/data/redirects.json`. The build writes `dist/redirects.json` with a 301 status and target per address, including each Markdown twin. Include the final slash on directory targets so the server reaches the page in one step. Use plain local paths without fragments, queries, percent escapes, backslashes or dot segments. Targets must exist in the build or be one of the server pages `/privacy`, `/terms` or `/support`. Both versions of an old address go to the same server page when it has no Markdown twin.
 
@@ -109,16 +109,18 @@ Keep every published page in `src/data/old-addresses.txt`. Append new addresses 
 
 ## Visual checks
 
-The normal build checks content, generated reference, links, examples and the exact installer. Browser layout and screenshot checks run separately in an approved isolated browser runner; they are not prerequisites for routine site builds.
+The normal build checks content, generated reference, links, examples and the exact installer. Browser layout and screenshot checks run separately in an approved isolated browser runner; they are not prerequisites for routine site builds. After a build, `node --test scripts/address.test.mjs scripts/questions.test.mjs scripts/stars.test.mjs` tests the connection address, the homepage questions and the star count, with Playwright and axe-core on `NODE_PATH`.
 
 ## Publishing
 
 Publish only after the release that `site.json` names has its artifacts, since every install line installs that release.
 
-`dist/` holds every page, its Markdown twin, the reply formats at `/schemas/NAME.json`, `llms.txt` (guides, Answers, sources and the command list), `llms-full.txt` (the guides), `llms-reference.txt` (the generated reference and source pages), `robots.txt`, `sitemap-index.xml` and the same index at `sitemap.xml`, the icons, the theme in use at `/theme/`, and `version.json` (the version, the source commit and branch, the program's build commit and the build time).
+`dist/` holds every page, its Markdown twin, the reply formats at `/schemas/NAME.json`, `llms.txt` (guides, Answers, sources and the command list), `llms-full.txt` (the guides), `llms-reference.txt` (the generated reference and source pages), `robots.txt`, `sitemap-index.xml` and the same index at `sitemap.xml`, the icons, the theme in use at `/theme/`, `stars.json` (the saved star count), and `version.json` (the version, the source commit and branch, the program's build commit and the build time).
 
 The shell installer lives at `https://biomcp.org/install.sh`. The build copies `release/install.sh` to `dist/install.sh` and refuses a missing or changed copy. Publishing preserves that file.
 
 ## GitHub stars
 
-Run `node site/scripts/update-stars.mjs` from the repository root before a site deploy, then build the site. It updates only `githubStars` in `site/src/data/site.json`. A failed request leaves the saved count intact. Without a saved count the header shows the repository link alone. Site builds and page views use no GitHub API requests.
+The header shows the count saved as `githubStars` in `src/data/site.json`. The page then asks its own site for `/stars.json`, which holds `{"stars":705}`, and shows that count instead. The build writes the saved count to `dist/stars.json`; on biomcp.org the server gives its own newer count at that address instead. If the request fails, takes over five seconds or brings no whole number of 0 or more, the saved count stays. When a request fails the browser writes its own line to the console, for example on the 404 the server gives until its first count. Neither the build nor a page asks GitHub.
+
+Run `node site/scripts/update-stars.mjs` from the repository root when a release sets its version, so the saved count starts close. It updates only `githubStars`, and a failed request leaves the saved count as it was. Without a saved count the header shows the repository link alone.

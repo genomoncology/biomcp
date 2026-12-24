@@ -4,10 +4,10 @@
   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22minoxidil%22%20OR%20openfda.generic_name%3A%22minoxidil%22&limit=50&sort=effective_time%3Adesc&skip=100",
   "exchanges": [
     {
-      "fetched": 1796699599,
+      "fetched": 1798059764,
       "status": 200,
       "content_type": "application/json; charset=utf-8",
-      "delay_ms": 249,
+      "delay_ms": 473,
       "retry_after_ms": null,
       "body": {
         "kind": "json",
@@ -16,25 +16,1017 @@
             "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
             "terms": "https://open.fda.gov/terms/",
             "license": "https://open.fda.gov/license/",
-            "last_updated": "2026-12-07",
+            "last_updated": "2026-12-23",
             "results": {
               "skip": 100,
               "limit": 50,
-              "total": 363
+              "total": 370
             }
           },
           "results": [
             {
+              "effective_time": "20260827",
+              "id": "5a03675b-0bfe-7058-e063-6294a90acf4d",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "MINOXIDIL 5% TOPICAL AEROSOL60g"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Shenzhen Joyuflsh Technology Co.,Ltd."
+                ],
+                "product_ndc": [
+                  "83766-005"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL",
+                  "BIOTIN"
+                ],
+                "rxcui": [
+                  "2723100"
+                ],
+                "spl_id": [
+                  "5a03675b-0bfe-7058-e063-6294a90acf4d"
+                ],
+                "spl_set_id": [
+                  "5a03675b-0bfd-7058-e063-6294a90acf4d"
+                ],
+                "package_ndc": [
+                  "83766-005-01",
+                  "83766-005-02"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1",
+                  "6SO6U10H04"
+                ]
+              },
+              "set_id": "5a03675b-0bfd-7058-e063-6294a90acf4d",
               "spl_product_data_elements": [
-                "GOOD SENSE HAIR REGROWTH TREATMENT Minoxidil MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+                "MINOXIDIL 5% TOPICAL AEROSOL60g Minoxidil MINOXIDIL MINOXIDIL BIOTIN BIOTIN CETYL ALCOHOL CITRIC ACID GLYCERIN ISOBUTANE LACTIC ACID POLYSORBATE 60 WATER ALCOHOL STEARYL ALCOHOL BUTANE EDETATE DISODIUM"
               ],
+              "version": "1",
               "indications_and_usage": [
-                "Use to regrow hair on the scalp"
+                "Use to regrow hair on the top of the scalp"
+              ]
+            },
+            {
+              "effective_time": "20260825",
+              "id": "59e01b3f-17d8-badc-e063-6294a90a3245",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826",
+                  "ANDA071839"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "American Health Packaging"
+                ],
+                "product_ndc": [
+                  "68084-204",
+                  "68084-205"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197986",
+                  "197987"
+                ],
+                "spl_id": [
+                  "59e01b3f-17d8-badc-e063-6294a90a3245"
+                ],
+                "spl_set_id": [
+                  "0b4fc036-9497-442b-b629-c4b386932789"
+                ],
+                "package_ndc": [
+                  "68084-204-11",
+                  "68084-204-01",
+                  "68084-205-11",
+                  "68084-205-01"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256",
+                  "49884-257"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "0b4fc036-9497-442b-b629-c4b386932789",
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE par;256;MINOXIDIL;2;1;2 Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE par;257;MINOXIDIL;10"
               ],
-              "set_id": "b1bf381e-8f13-4a7e-a2f6-ba750d4d67e7",
-              "id": "f0a3fa22-b52e-466c-a09a-aa41940a4929",
-              "effective_time": "20260806",
+              "version": "12",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ]
+            },
+            {
+              "effective_time": "20260823",
+              "id": "59b52a5e-d3b3-b00f-e063-6394a90a7ac1",
+              "openfda": {
+                "application_number": [
+                  "M032"
+                ],
+                "brand_name": [
+                  "Minoxidil Hair Regrowth Treatment"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Shenzhen Earth Surface Trading Co., Ltd."
+                ],
+                "product_ndc": [
+                  "85636-032"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "1537948"
+                ],
+                "spl_id": [
+                  "59b52a5e-d3b3-b00f-e063-6394a90a7ac1"
+                ],
+                "spl_set_id": [
+                  "59b52a52-dab0-87b5-e063-6294a90a0596"
+                ],
+                "package_ndc": [
+                  "85636-032-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "59b52a52-dab0-87b5-e063-6294a90a0596",
+              "spl_product_data_elements": [
+                "Minoxidil Hair Regrowth Treatment MINOXIDIL MINOXIDIL MINOXIDIL PROPYLENE GLYCOL POTASSIUM SORBATE CASTOR OIL WATER CHAMOMILE CYMBOPOGON CITRATUS LEAF ROSEMARY BIOTIN LAVENDER OIL GINGER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Use Use to regrow hair of the scalp and beard growth for men and wemen"
+              ]
+            },
+            {
+              "effective_time": "20260820",
+              "id": "597582b0-cfcd-f7b7-e063-6394a90a0e9a",
+              "openfda": {
+                "brand_name": [
+                  "5% Minoxidil hair growth Serum"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangzhou Huanmei Cosmetics Co., Ltd."
+                ],
+                "product_ndc": [
+                  "87710-003"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "597582b0-cfcd-f7b7-e063-6394a90a0e9a"
+                ],
+                "spl_set_id": [
+                  "597582b0-cfcc-f7b7-e063-6394a90a0e9a"
+                ],
+                "package_ndc": [
+                  "87710-003-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "597582b0-cfcc-f7b7-e063-6394a90a0e9a",
+              "spl_product_data_elements": [
+                "5% Minoxidil hair growth Serum MINOXIDIL MINOXIDIL MINOXIDIL WATER PROPYLENE GLYCOL ALCOHOL GLYCERIN PHENOXYETHANOL HYDROGENATED CASTOR OIL EDETATE DISODIUM ALOE BARBADENSIS LEAF PROPANEDIOL PENTYLENE GLYCOL CAPRYLYL GLYCOL"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Uses Helps regrow hair on the scalp in adults with thinning hair."
+              ]
+            },
+            {
+              "effective_time": "20260820",
+              "id": "a31276c5-3bc1-47ed-9a2f-6d1b5dba2416",
+              "openfda": {
+                "application_number": [
+                  "ANDA071826"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "63629-9433"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "a31276c5-3bc1-47ed-9a2f-6d1b5dba2416"
+                ],
+                "spl_set_id": [
+                  "75b2832c-0a6c-4125-9514-19a6d8dbf6cf"
+                ],
+                "package_ndc": [
+                  "63629-9433-1",
+                  "63629-9433-2",
+                  "63629-9433-3",
+                  "63629-9433-4"
+                ],
+                "original_packager_product_ndc": [
+                  "49884-256"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "75b2832c-0a6c-4125-9514-19a6d8dbf6cf",
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par256;Minoxidil;2;5 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+              ],
+              "version": "106",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ]
+            },
+            {
+              "effective_time": "20260820",
+              "id": "bdaf2f64-637e-462b-ab1f-1025cd5b9225",
+              "openfda": {
+                "application_number": [
+                  "ANDA071344"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-3174"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "197987"
+                ],
+                "spl_id": [
+                  "bdaf2f64-637e-462b-ab1f-1025cd5b9225"
+                ],
+                "spl_set_id": [
+                  "8ccd07ab-07ed-4b42-b182-3d22b98abca7"
+                ],
+                "package_ndc": [
+                  "71335-3174-1",
+                  "71335-3174-2",
+                  "71335-3174-3",
+                  "71335-3174-4"
+                ],
+                "original_packager_product_ndc": [
+                  "0591-5642"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "8ccd07ab-07ed-4b42-b182-3d22b98abca7",
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL ANHYDROUS LACTOSE DOCUSATE SODIUM MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE SODIUM BENZOATE SODIUM STARCH GLYCOLATE TYPE A POTATO DAN;5642;2;5 Structural formula of minoxidil Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram Patient Information Diagram"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ]
+            },
+            {
+              "effective_time": "20260820",
+              "id": "efbe7224-66a2-4e92-bebc-9d82f5528e91",
+              "openfda": {
+                "application_number": [
+                  "ANDA091344"
+                ],
+                "brand_name": [
+                  "KIRKLAND SIGNATURE MINOXIDIL"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Costco Wholesale Company"
+                ],
+                "product_ndc": [
+                  "63981-098"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "efbe7224-66a2-4e92-bebc-9d82f5528e91"
+                ],
+                "spl_set_id": [
+                  "90137bb7-f0e3-4c3c-9cfb-d4d5eed13a9c"
+                ],
+                "package_ndc": [
+                  "63981-098-01",
+                  "63981-098-06"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "90137bb7-f0e3-4c3c-9cfb-d4d5eed13a9c",
+              "spl_product_data_elements": [
+                "KIRKLAND SIGNATURE MINOXIDIL minoxidil MINOXIDIL MINOXIDIL BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL CITRIC ACID MONOHYDRATE ISOBUTANE LACTIC ACID, UNSPECIFIED FORM POLYSORBATE 60 PROPANE WATER STEARYL ALCOHOL"
+              ],
               "version": "2",
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of this carton)"
+              ]
+            },
+            {
+              "effective_time": "20260819",
+              "id": "596d0c4e-5eb9-bf37-e063-6394a90a157e",
+              "openfda": {
+                "application_number": [
+                  "M032"
+                ],
+                "brand_name": [
+                  "apgwgzminoxidil5%"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangdong Jiaoyu Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "87722-092"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "596d0c4e-5eb9-bf37-e063-6394a90a157e"
+                ],
+                "spl_set_id": [
+                  "596d0b43-5cb1-be25-e063-6394a90abbed"
+                ],
+                "package_ndc": [
+                  "87722-092-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "596d0b43-5cb1-be25-e063-6394a90abbed",
+              "spl_product_data_elements": [
+                "apgwgzminoxidil5% minoxidil MINOXIDIL MINOXIDIL WATER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Helps regrow hair."
+              ]
+            },
+            {
+              "effective_time": "20260818",
+              "id": "5d8ff259-bc22-4e95-8367-8cda4630eee6",
+              "openfda": {
+                "application_number": [
+                  "ANDA208092"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Keranique"
+                ],
+                "product_ndc": [
+                  "70550-116"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "5d8ff259-bc22-4e95-8367-8cda4630eee6"
+                ],
+                "spl_set_id": [
+                  "4af782f4-68d5-4338-a0a6-85d11a23ce98"
+                ],
+                "package_ndc": [
+                  "70550-116-02",
+                  "70550-116-20"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0885418012797"
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "4af782f4-68d5-4338-a0a6-85d11a23ce98",
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL ANHYDROUS CITRIC ACID GLYCERIN ISOBUTANE LACTIC ACID POLYSORBATE 60 PROPANE WATER ALCOHOL STEARYL ALCOHOL"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (see pictures on side of this carton)"
+              ]
+            },
+            {
+              "effective_time": "20260818",
+              "id": "5957c949-5dc2-956f-e063-6294a90ac22b",
+              "openfda": {
+                "application_number": [
+                  "M032"
+                ],
+                "brand_name": [
+                  "apgwgzminoxidil2%"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Guangdong Jiaoyu Biotechnology Co., Ltd"
+                ],
+                "product_ndc": [
+                  "87722-091"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311723"
+                ],
+                "spl_id": [
+                  "5957c949-5dc2-956f-e063-6294a90ac22b"
+                ],
+                "spl_set_id": [
+                  "5957c990-e274-6278-e063-6394a90af2b7"
+                ],
+                "package_ndc": [
+                  "87722-091-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "5957c990-e274-6278-e063-6394a90af2b7",
+              "spl_product_data_elements": [
+                "apgwgzminoxidil2% minoxidil MINOXIDIL MINOXIDIL WATER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Helps regrow hair on the scalp"
+              ]
+            },
+            {
+              "effective_time": "20260818",
+              "id": "595d2fa4-5108-3867-e063-6294a90ae1e4",
+              "openfda": {
+                "application_number": [
+                  "505G(a)(3)"
+                ],
+                "brand_name": [
+                  "5% MINOXIDIL SERUM"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL SERUM"
+                ],
+                "manufacturer_name": [
+                  "GUANGZHOU YUSONG FINE CHEMICLS Co., Ltd"
+                ],
+                "product_ndc": [
+                  "84558-031"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "595d2fa4-5108-3867-e063-6294a90ae1e4"
+                ],
+                "spl_set_id": [
+                  "595d2e2f-ce05-3a42-e063-6294a90ab0d2"
+                ],
+                "package_ndc": [
+                  "84558-031-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "595d2e2f-ce05-3a42-e063-6294a90ab0d2",
+              "spl_product_data_elements": [
+                "5% MINOXIDIL SERUM 5% MINOXIDIL SERUM MINOXIDIL MINOXIDIL WATER PROPYLENE GLYCOL GLYCERIN BUTANEDIOL (MIXED ISOMERS) PEG-40 HYDROGENATED CASTOR OIL GLYCINE XANTHAN GUM"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Use Use to regrow hair on the vertex (top of scalp) in men with androgenetic alopecia."
+              ]
+            },
+            {
+              "effective_time": "20260817",
+              "id": "5947dda0-c713-abfa-e063-6394a90ad675",
+              "openfda": {
+                "brand_name": [
+                  "ValBello"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "ValBello LLC"
+                ],
+                "product_ndc": [
+                  "87942-0001"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "5947dda0-c713-abfa-e063-6394a90ad675"
+                ],
+                "spl_set_id": [
+                  "5947dda0-c712-abfa-e063-6394a90ad675"
+                ],
+                "package_ndc": [
+                  "87942-0001-1"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "5947dda0-c712-abfa-e063-6394a90ad675",
+              "spl_product_data_elements": [
+                "ValBello Minoxidil MINOXIDIL MINOXIDIL WATER PROPYLENE GLYCOL ALCOHOL DMDM HYDANTOIN PHENOXYETHANOL BENZYL ALCOHOL HYDROXYACETOPHENONE CASTOR OIL BERGAMOT OIL"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Uses Helps regrow hair on the scalp."
+              ]
+            },
+            {
+              "effective_time": "20260817",
+              "id": "593f9d01-5c19-7e54-e063-6294a90a9664",
+              "openfda": {
+                "application_number": [
+                  "ANDA076239"
+                ],
+                "brand_name": [
+                  "Olivita Extra Strength Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "Olivita Beauty Inc"
+                ],
+                "product_ndc": [
+                  "87695-008"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "311724"
+                ],
+                "spl_id": [
+                  "593f9d01-5c19-7e54-e063-6294a90a9664"
+                ],
+                "spl_set_id": [
+                  "b2da549b-eb79-46ed-aaec-87326c4a1fbe"
+                ],
+                "package_ndc": [
+                  "87695-008-00"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "b2da549b-eb79-46ed-aaec-87326c4a1fbe",
+              "spl_product_data_elements": [
+                "Olivita Extra Strength Minoxidil MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Uses To regrow hair on the scalp (vertex only, see picture on side of carton)"
+              ]
+            },
+            {
+              "effective_time": "20260813",
+              "id": "58e8f7a9-54a2-3db5-e063-6294a90a22e8",
+              "openfda": {
+                "brand_name": [
+                  "5% Minoxidil Topical Solution"
+                ],
+                "generic_name": [
+                  "5% MINOXIDIL TOPICAL SOLUTION"
+                ],
+                "manufacturer_name": [
+                  "Shenzhen Jinyang E-commerce Business Department (A Sole Proprietorship)"
+                ],
+                "product_ndc": [
+                  "87863-021"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "CUTANEOUS"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "spl_id": [
+                  "58e8f7a9-54a2-3db5-e063-6294a90a22e8"
+                ],
+                "spl_set_id": [
+                  "57f7058b-68c0-66c8-e063-6394a90a5bb9"
+                ],
+                "package_ndc": [
+                  "87863-021-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "57f7058b-68c0-66c8-e063-6394a90a5bb9",
+              "spl_product_data_elements": [
+                "5% Minoxidil Topical Solution 5% Minoxidil Topical Solution MINOXIDIL MINOXIDIL WATER 2-(ETHYLTHIO)ETHANOL DIPROPYLENE GLYCOL"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp.Use only on the scalp. Avoid contact with eyes. If contact occurs, rinse thoroughly with cool water.Wash hands immediately after application.This product is flammable. Keep away from fire or flame until dry.Do not use if pregnant or breastfeeding."
+              ]
+            },
+            {
+              "effective_time": "20260806",
+              "id": "5eda5f90-d06c-41a2-b97b-c8e132cc9516",
+              "openfda": {
+                "application_number": [
+                  "ANDA208092"
+                ],
+                "brand_name": [
+                  "Minoxidil"
+                ],
+                "generic_name": [
+                  "MINOXIDIL"
+                ],
+                "manufacturer_name": [
+                  "P & L Development, LLC"
+                ],
+                "product_ndc": [
+                  "59726-125"
+                ],
+                "product_type": [
+                  "HUMAN OTC DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "MINOXIDIL"
+                ],
+                "rxcui": [
+                  "645146"
+                ],
+                "spl_id": [
+                  "5eda5f90-d06c-41a2-b97b-c8e132cc9516"
+                ],
+                "spl_set_id": [
+                  "869ce741-3094-4123-9059-0669f3591b2f"
+                ],
+                "package_ndc": [
+                  "59726-125-60",
+                  "59726-125-70"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175379",
+                  "N0000175564"
+                ],
+                "pharm_class_pe": [
+                  "Arteriolar Vasodilation [PE]"
+                ],
+                "pharm_class_epc": [
+                  "Arteriolar Vasodilator [EPC]"
+                ],
+                "unii": [
+                  "5965120SH1"
+                ]
+              },
+              "set_id": "869ce741-3094-4123-9059-0669f3591b2f",
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL BUTANE BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL CITRIC ACID MONOHYDRATE GLYCERIN ISOBUTANE LACTIC ACID POLYSORBATE 60 PROPANE WATER ALCOHOL STEARYL ALCOHOL"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of carton)"
+              ]
+            },
+            {
+              "effective_time": "20260806",
+              "id": "f0a3fa22-b52e-466c-a09a-aa41940a4929",
               "openfda": {
                 "application_number": [
                   "ANDA075357"
@@ -89,19 +1081,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "b1bf381e-8f13-4a7e-a2f6-ba750d4d67e7",
+              "spl_product_data_elements": [
+                "GOOD SENSE HAIR REGROWTH TREATMENT Minoxidil MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "Use to regrow hair on the scalp"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Good Sense Hair Regrowth Treatment minoxidil MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of carton)"
-              ],
-              "set_id": "a3bfdd6f-2b41-406e-8a20-c1e5de0c186b",
-              "id": "79def80a-271f-467f-94ec-72c874736835",
               "effective_time": "20260804",
-              "version": "5",
+              "id": "79def80a-271f-467f-94ec-72c874736835",
               "openfda": {
                 "application_number": [
                   "ANDA075598"
@@ -157,19 +1149,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "a3bfdd6f-2b41-406e-8a20-c1e5de0c186b",
+              "spl_product_data_elements": [
+                "Good Sense Hair Regrowth Treatment minoxidil MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of carton)"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "INTELLIGENT Mens Minoxidil Extra Strength 5 Minoxidil MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the scalp (vertex only, see picture on side of carton)"
-              ],
-              "set_id": "b9156b21-b410-45ae-a9f0-517e427f5e9b",
-              "id": "57d6b3bf-00f8-ca9d-e063-6294a90a75a9",
               "effective_time": "20260803",
-              "version": "2",
+              "id": "57d6b3bf-00f8-ca9d-e063-6294a90a75a9",
               "openfda": {
                 "application_number": [
                   "ANDA076239"
@@ -226,19 +1218,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "b9156b21-b410-45ae-a9f0-517e427f5e9b",
+              "spl_product_data_elements": [
+                "INTELLIGENT Mens Minoxidil Extra Strength 5 Minoxidil MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "Use to regrow hair on the scalp (vertex only, see picture on side of carton)"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "JOHNSON FOAM MINOXIDIL FINASTERIDE FINASTERIDE MINOXIDIL MINOXIDIL EDETATE DISODIUM ALCOHOL GLYCERIN WATER UBIQUINOL ZINC PIDOLATE BUTYLATED HYDROXYTOLUENE CETYL PEG/PPG-10/1 DIMETHICONE (HLB 5) LEVOMENTHOL POLOXAMER 407 POLYSORBATE 80"
-              ],
-              "indications_and_usage": [
-                "Fight primary cause of hair loss in men.Anti hair lossto help increase hair density and volume do not apply on other parts of the body. avoid contactwith eyes.In case of accidental contactrinse eyes with large amounts of cool tap water. some people have experienced changes in hair colorand/or texture"
-              ],
-              "set_id": "1d44a75c-c940-680c-e063-6394a90a5839",
-              "id": "581d5ca7-ed15-8a92-e063-6294a90aa8a8",
               "effective_time": "20260802",
-              "version": "8",
+              "id": "581d5ca7-ed15-8a92-e063-6294a90aa8a8",
               "openfda": {
                 "application_number": [
                   "M032"
@@ -297,19 +1289,19 @@
                   "57GNO57U7G",
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "1d44a75c-c940-680c-e063-6394a90a5839",
+              "spl_product_data_elements": [
+                "JOHNSON FOAM MINOXIDIL FINASTERIDE FINASTERIDE MINOXIDIL MINOXIDIL EDETATE DISODIUM ALCOHOL GLYCERIN WATER UBIQUINOL ZINC PIDOLATE BUTYLATED HYDROXYTOLUENE CETYL PEG/PPG-10/1 DIMETHICONE (HLB 5) LEVOMENTHOL POLOXAMER 407 POLYSORBATE 80"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "Fight primary cause of hair loss in men.Anti hair lossto help increase hair density and volume do not apply on other parts of the body. avoid contactwith eyes.In case of accidental contactrinse eyes with large amounts of cool tap water. some people have experienced changes in hair colorand/or texture"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "JOHNSON FOAM PRO FINASTERIDE FOAM WITH 5% MINOXIDIL FINASTERIDE FINASTERIDE MINOXIDIL MINOXIDIL ALCOHOL POLOXAMER 407 ZINC PIDOLATE GLYCERIN EDETATE DISODIUM CETYL PEG/PPG-10/1 DIMETHICONE (HLB 5) BUTYLATED HYDROXYTOLUENE WATER LEVOMENTHOL UBIQUINOL POLYSORBATE 80"
-              ],
-              "indications_and_usage": [
-                "Fight primarycause ofhalr loss in men.Antihalrlosstohelpincreasehairdenslty andvolume."
-              ],
-              "set_id": "27697b1c-f713-f7e0-e063-6394a90a7514",
-              "id": "581d631c-ecc9-940c-e063-6294a90aa0e1",
               "effective_time": "20260802",
-              "version": "5",
+              "id": "581d631c-ecc9-940c-e063-6294a90aa0e1",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -368,19 +1360,19 @@
                   "57GNO57U7G",
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "27697b1c-f713-f7e0-e063-6394a90a7514",
+              "spl_product_data_elements": [
+                "JOHNSON FOAM PRO FINASTERIDE FOAM WITH 5% MINOXIDIL FINASTERIDE FINASTERIDE MINOXIDIL MINOXIDIL ALCOHOL POLOXAMER 407 ZINC PIDOLATE GLYCERIN EDETATE DISODIUM CETYL PEG/PPG-10/1 DIMETHICONE (HLB 5) BUTYLATED HYDROXYTOLUENE WATER LEVOMENTHOL UBIQUINOL POLYSORBATE 80"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "Fight primarycause ofhalr loss in men.Antihalrlosstohelpincreasehairdenslty andvolume."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5% Minoxidil Hair Growth Serum Roll-on Minoxidil 5% , Rosemary 1% MINOXIDIL MINOXIDIL ROSEMARY ROSEMARY AQUA BUTANEDIOL (MIXED ISOMERS) BIOTIN THUJA OCCIDENTALIS LEAFY TWIG VIGNA RADIATA WHOLE RED CLOVER POTASSIUM SORBATE SODIUM HYALURONATE PANTOTHENIC ACID PREZATIDE COPPER PEA"
-              ],
-              "indications_and_usage": [
-                "1.Naturally activate hair follicles and promote hair regrowth. 2.Extend the hair growth cycle,enhance hair resilience, and effectively reduce hair loss. 3.Balance scalp sebum secretion and optimize the scalp tissue microenvironment."
-              ],
-              "set_id": "57e4ccae-7989-a36e-e063-6394a90a9927",
-              "id": "57e4ccae-798a-a36e-e063-6394a90a9927",
               "effective_time": "20260731",
-              "version": "1",
+              "id": "57e4ccae-798a-a36e-e063-6394a90a9927",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -434,19 +1426,19 @@
                   "5965120SH1",
                   "IJ67X351P9"
                 ]
-              }
+              },
+              "set_id": "57e4ccae-7989-a36e-e063-6394a90a9927",
+              "spl_product_data_elements": [
+                "5% Minoxidil Hair Growth Serum Roll-on Minoxidil 5% , Rosemary 1% MINOXIDIL MINOXIDIL ROSEMARY ROSEMARY AQUA BUTANEDIOL (MIXED ISOMERS) BIOTIN THUJA OCCIDENTALIS LEAFY TWIG VIGNA RADIATA WHOLE RED CLOVER POTASSIUM SORBATE SODIUM HYALURONATE PANTOTHENIC ACID PREZATIDE COPPER PEA"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1.Naturally activate hair follicles and promote hair regrowth. 2.Extend the hair growth cycle,enhance hair resilience, and effectively reduce hair loss. 3.Balance scalp sebum secretion and optimize the scalp tissue microenvironment."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Follicly Minoxidil Hair Regrowth Treatment MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the top of the scalp"
-              ],
-              "set_id": "7cc287ea-d5d3-4bd6-b118-e103992126f9",
-              "id": "57425aef-804a-b172-e063-6394a90abeb6",
               "effective_time": "20260730",
-              "version": "1",
+              "id": "57425aef-804a-b172-e063-6394a90abeb6",
               "openfda": {
                 "application_number": [
                   "ANDA076239"
@@ -500,88 +1492,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "7cc287ea-d5d3-4bd6-b118-e103992126f9",
               "spl_product_data_elements": [
-                "5% Minoxidil Hair Growth Topical Solution Minoxidil MINOXIDIL MINOXIDIL BIOTIN BIOTIN BUTYLENE GLYCOL PANTOTHENIC ACID ALCOHOL WATER"
+                "Follicly Minoxidil Hair Regrowth Treatment MINOXIDIL MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
               ],
-              "indications_and_usage": [
-                "For Men and Women Reduce hair loss Restore thinning hair Stimulate hair regrowth"
-              ],
-              "set_id": "57bbba24-6795-c914-e063-6394a90aa1ae",
-              "id": "57bbba24-6796-c914-e063-6394a90aa1ae",
-              "effective_time": "20260729",
               "version": "1",
-              "openfda": {
-                "application_number": [
-                  "505G(a)(3)"
-                ],
-                "brand_name": [
-                  "5% Minoxidil Hair Growth Topical Solution"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "Yiwu Pu Feather Trading Co., LTD"
-                ],
-                "product_ndc": [
-                  "87112-002"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL",
-                  "BIOTIN"
-                ],
-                "rxcui": [
-                  "2691097"
-                ],
-                "spl_id": [
-                  "57bbba24-6796-c914-e063-6394a90aa1ae"
-                ],
-                "spl_set_id": [
-                  "57bbba24-6795-c914-e063-6394a90aa1ae"
-                ],
-                "package_ndc": [
-                  "87112-002-01",
-                  "87112-002-02"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1",
-                  "6SO6U10H04"
-                ]
-              }
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5% Minoxidil Sprays HAIR EGROWTH TREATMENT Minoxidil 5% MINOXIDIL MINOXIDIL ALCOHOL WATER GLYCERIN NIACINAMIDE BIOTIN CASTOR OIL ROSEMARY OIL PANTHENOL"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the scalp"
-              ],
-              "set_id": "573fb89e-38e2-4a4e-e063-6394a90ae0e7",
-              "id": "57a3794d-b4a2-8ee8-e063-6294a90acb8a",
               "effective_time": "20260727",
-              "version": "2",
+              "id": "57a3794d-b4a2-8ee8-e063-6294a90acb8a",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -635,19 +1558,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "573fb89e-38e2-4a4e-e063-6394a90ae0e7",
               "spl_product_data_elements": [
-                "5%Minoxidil Hair Growth Sprays Serum Minoxidil MINOXIDIL MINOXIDIL MENTHOL PAEONIA LACTIFLORA ROOT BUTYLENE GLYCOL CYCLODEXTRIN ROSMARINUS OFFICINALIS (ROSEMARY) LEAF OIL ALCOHOL AQUA NIACINAMIDE CAFFEINE PROPYLENE GLYCOL CITRIC ACID PAEONIA SUFFRUTICOSA ROOT BARK CHRYSANTHEMUM INDICUM FLOWER HYDROXYPHENYL PROPAMIDOBENZOIC ACID"
+                "5% Minoxidil Sprays HAIR EGROWTH TREATMENT Minoxidil 5% MINOXIDIL MINOXIDIL ALCOHOL WATER GLYCERIN NIACINAMIDE BIOTIN CASTOR OIL ROSEMARY OIL PANTHENOL"
               ],
+              "version": "2",
               "indications_and_usage": [
                 "Use to regrow hair on the scalp"
-              ],
-              "set_id": "2f7f3b80-48d8-9e24-e063-6394a90a43f5",
-              "id": "5706e9f0-ad6d-630b-e063-6394a90ad3d6",
+              ]
+            },
+            {
               "effective_time": "20260720",
-              "version": "3",
+              "id": "5706e9f0-ad6d-630b-e063-6394a90ad3d6",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -701,19 +1624,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "2f7f3b80-48d8-9e24-e063-6394a90a43f5",
               "spl_product_data_elements": [
-                "5%Minoxidil Topical Aerosol(For Men) MINOXIDIL MINOXIDIL MINOXIDIL CAFFEINE GLYCERIN NIACINAMIDE BIOTIN AQUA ALCOHOL CYCLODEXTRIN OLIVE OIL PROPANE SODIUM HYDROXIDE LAURETH-2 SULFATE POLYSORBATE 60 BUTANE ROSMARINUS OFFICINALIS (ROSEMARY) LEAF POWDER"
+                "5%Minoxidil Hair Growth Sprays Serum Minoxidil MINOXIDIL MINOXIDIL MENTHOL PAEONIA LACTIFLORA ROOT BUTYLENE GLYCOL CYCLODEXTRIN ROSMARINUS OFFICINALIS (ROSEMARY) LEAF OIL ALCOHOL AQUA NIACINAMIDE CAFFEINE PROPYLENE GLYCOL CITRIC ACID PAEONIA SUFFRUTICOSA ROOT BARK CHRYSANTHEMUM INDICUM FLOWER HYDROXYPHENYL PROPAMIDOBENZOIC ACID"
               ],
+              "version": "3",
               "indications_and_usage": [
                 "Use to regrow hair on the scalp"
-              ],
-              "set_id": "3514a9f1-d343-9312-e063-6394a90ac16c",
-              "id": "5708017e-78da-ed9f-e063-6294a90a5f03",
+              ]
+            },
+            {
               "effective_time": "20260720",
-              "version": "3",
+              "id": "5708017e-78da-ed9f-e063-6294a90a5f03",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -767,19 +1690,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "3514a9f1-d343-9312-e063-6394a90ac16c",
+              "spl_product_data_elements": [
+                "5%Minoxidil Topical Aerosol(For Men) MINOXIDIL MINOXIDIL MINOXIDIL CAFFEINE GLYCERIN NIACINAMIDE BIOTIN AQUA ALCOHOL CYCLODEXTRIN OLIVE OIL PROPANE SODIUM HYDROXIDE LAURETH-2 SULFATE POLYSORBATE 60 BUTANE ROSMARINUS OFFICINALIS (ROSEMARY) LEAF POWDER"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "Use to regrow hair on the scalp"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5% MINOXIDIL HAIR REGROWTH SERUM With Biotin 5% Minoxidil MINOXIDIL MINOXIDIL ALCOHOL BIOTIN BUTYLENE GLYCOL GLYCERIN WATER"
-              ],
-              "indications_and_usage": [
-                "to help regrow hair on the scalp"
-              ],
-              "set_id": "570899ce-bb74-b3f1-e063-6294a90a4497",
-              "id": "570899ce-bb75-b3f1-e063-6294a90a4497",
               "effective_time": "20260720",
-              "version": "1",
+              "id": "570899ce-bb75-b3f1-e063-6294a90a4497",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -834,19 +1757,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "570899ce-bb74-b3f1-e063-6294a90a4497",
+              "spl_product_data_elements": [
+                "5% MINOXIDIL HAIR REGROWTH SERUM With Biotin 5% Minoxidil MINOXIDIL MINOXIDIL ALCOHOL BIOTIN BUTYLENE GLYCOL GLYCERIN WATER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "to help regrow hair on the scalp"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5%MINOXIDIL TOPICAL FOAM MINOXIDIL MINOXIDIL MINOXIDIL PROPYLENE GLYCOL ALCOHOL PHENOXYETHANOL AMINO ACIDS, SOURCE UNSPECIFIED BUTYLATED HYDROXYTOLUENE POLYOXYL 40 HYDROGENATED CASTOR OIL ETHYLHEXYLGLYCERIN"
-              ],
-              "indications_and_usage": [
-                "DIRECTIONS 1.Hold the bottle upside down and gently press the valve to dispense foam onto your handor a cold surface,approximately half a capful in size.2.Massage the foam into your scalp with your fingers, parting your hair into rows to ensureeven application to areas of thinning hair. Finally, wash your hands thoroughly."
-              ],
-              "set_id": "56f87881-653f-17e6-e063-6294a90a6787",
-              "id": "56f87881-6540-17e6-e063-6294a90a6787",
               "effective_time": "20260719",
-              "version": "1",
+              "id": "56f87881-6540-17e6-e063-6294a90a6787",
               "openfda": {
                 "application_number": [
                   "M032"
@@ -900,19 +1823,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "56f87881-653f-17e6-e063-6294a90a6787",
+              "spl_product_data_elements": [
+                "5%MINOXIDIL TOPICAL FOAM MINOXIDIL MINOXIDIL MINOXIDIL PROPYLENE GLYCOL ALCOHOL PHENOXYETHANOL AMINO ACIDS, SOURCE UNSPECIFIED BUTYLATED HYDROXYTOLUENE POLYOXYL 40 HYDROGENATED CASTOR OIL ETHYLHEXYLGLYCERIN"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "DIRECTIONS 1.Hold the bottle upside down and gently press the valve to dispense foam onto your handor a cold surface,approximately half a capful in size.2.Massage the foam into your scalp with your fingers, parting your hair into rows to ensureeven application to areas of thinning hair. Finally, wash your hands thoroughly."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "MINOXIDIL minoxidil MINOXIDIL MINOXIDIL 2;5;MP;84"
-              ],
-              "indications_and_usage": [
-                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
-              ],
-              "set_id": "5fea137a-bc88-4b24-85db-538c90ad1870",
-              "id": "56d2a0be-54a8-4c84-e063-6394a90a4da7",
               "effective_time": "20260717",
-              "version": "12",
+              "id": "56d2a0be-54a8-4c84-e063-6394a90a4da7",
               "openfda": {
                 "application_number": [
                   "ANDA072709"
@@ -969,19 +1892,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "5fea137a-bc88-4b24-85db-538c90ad1870",
               "spl_product_data_elements": [
-                "MINOXIDIL minoxidil MINOXIDIL MINOXIDIL 10;MP;89"
+                "MINOXIDIL minoxidil MINOXIDIL MINOXIDIL 2;5;MP;84"
               ],
+              "version": "12",
               "indications_and_usage": [
                 "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
-              ],
-              "set_id": "f0dae476-8d0b-4d0c-a505-ad51bf27a1c8",
-              "id": "56d2b6b3-9149-7192-e063-6394a90a72d3",
+              ]
+            },
+            {
               "effective_time": "20260717",
-              "version": "11",
+              "id": "56d2b6b3-9149-7192-e063-6394a90a72d3",
               "openfda": {
                 "application_number": [
                   "ANDA072709"
@@ -1038,19 +1961,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "f0dae476-8d0b-4d0c-a505-ad51bf27a1c8",
+              "spl_product_data_elements": [
+                "MINOXIDIL minoxidil MINOXIDIL MINOXIDIL 10;MP;89"
+              ],
+              "version": "11",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mm Hg or to 90 mm Hg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Minoxidil Minoxidil SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE MINOXIDIL MINOXIDIL Par257;Minoxidil10"
-              ],
-              "indications_and_usage": [
-                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
-              ],
-              "set_id": "665cba3d-5f26-468a-a047-188a413fbede",
-              "id": "5ea31ab8-1be6-4835-a446-f0d9e669fb8f",
               "effective_time": "20260716",
-              "version": "102",
+              "id": "5ea31ab8-1be6-4835-a446-f0d9e669fb8f",
               "openfda": {
                 "application_number": [
                   "ANDA071839"
@@ -1104,19 +2027,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "665cba3d-5f26-468a-a047-188a413fbede",
               "spl_product_data_elements": [
-                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par257;Minoxidil10 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+                "Minoxidil Minoxidil SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE MINOXIDIL MINOXIDIL Par257;Minoxidil10"
               ],
+              "version": "102",
               "indications_and_usage": [
                 "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
-              ],
-              "set_id": "b138c404-028c-4a73-a127-c96f2072e1f8",
-              "id": "0df93965-db5b-4c9e-99ac-2b45cb79edff",
+              ]
+            },
+            {
               "effective_time": "20260714",
-              "version": "103",
+              "id": "0df93965-db5b-4c9e-99ac-2b45cb79edff",
               "openfda": {
                 "application_number": [
                   "ANDA071839"
@@ -1170,19 +2093,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "b138c404-028c-4a73-a127-c96f2072e1f8",
               "spl_product_data_elements": [
-                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par256;Minoxidil;2;5"
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par257;Minoxidil10 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
               ],
+              "version": "103",
               "indications_and_usage": [
                 "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
-              ],
-              "set_id": "cdfd3330-4836-4655-80a2-441380529a67",
-              "id": "c63e26b2-6d7c-49b8-a548-22d9bd490c94",
+              ]
+            },
+            {
               "effective_time": "20260714",
-              "version": "5",
+              "id": "c63e26b2-6d7c-49b8-a548-22d9bd490c94",
               "openfda": {
                 "application_number": [
                   "ANDA071826"
@@ -1236,19 +2159,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "cdfd3330-4836-4655-80a2-441380529a67",
               "spl_product_data_elements": [
-                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par257;Minoxidil10 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par256;Minoxidil;2;5"
               ],
+              "version": "5",
               "indications_and_usage": [
                 "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
-              ],
-              "set_id": "e39469e6-d4f6-450f-872c-6f538e67c71a",
-              "id": "9821ce87-a238-4fe8-a477-4cf0f2cfbe1c",
+              ]
+            },
+            {
               "effective_time": "20260714",
-              "version": "102",
+              "id": "9821ce87-a238-4fe8-a477-4cf0f2cfbe1c",
               "openfda": {
                 "application_number": [
                   "ANDA071839"
@@ -1303,19 +2226,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "e39469e6-d4f6-450f-872c-6f538e67c71a",
               "spl_product_data_elements": [
                 "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par257;Minoxidil10 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
               ],
+              "version": "102",
               "indications_and_usage": [
                 "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
-              ],
-              "set_id": "934508f8-9252-4d48-ae91-0ce96454dc7b",
-              "id": "fd828701-01fb-43c4-af0a-2273144195f4",
+              ]
+            },
+            {
               "effective_time": "20260713",
-              "version": "104",
+              "id": "fd828701-01fb-43c4-af0a-2273144195f4",
               "openfda": {
                 "application_number": [
                   "ANDA071839"
@@ -1369,19 +2292,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "934508f8-9252-4d48-ae91-0ce96454dc7b",
               "spl_product_data_elements": [
-                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par257;Minoxidil10 Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par256;Minoxidil;2;5"
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE Par257;Minoxidil10 this is the chemical structure this is an artery this is the brain and eye this is the prescription pad This is tablets This is the tablet This is the heartrate This is the scale. This is breathing This is body pain This is a headache"
               ],
+              "version": "104",
               "indications_and_usage": [
                 "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
-              ],
-              "set_id": "1d134237-3e94-258e-e063-6294a90af556",
-              "id": "55f96a38-ea4b-9c5b-e063-6394a90a8356",
+              ]
+            },
+            {
               "effective_time": "20260706",
-              "version": "3",
+              "id": "55f96a38-ea4b-9c5b-e063-6394a90a8356",
               "openfda": {
                 "application_number": [
                   "ANDA071826",
@@ -1440,19 +2363,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "1d134237-3e94-258e-e063-6294a90af556",
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par257;Minoxidil10 Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par256;Minoxidil;2;5"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Yzmoffer Minoxidil Serum Minoxidil Serum .GAMMA.-AMINOBUTYRIC ACID POTASSIUM SORBATE WATER PROPYLENE GLYCOL ALCOHOL MINOXIDIL MINOXIDIL"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the top of the scalp"
-              ],
-              "set_id": "55ecc699-b912-3e92-e063-6294a90a08a7",
-              "id": "55ecc699-b913-3e92-e063-6294a90a08a7",
               "effective_time": "20260706",
-              "version": "1",
+              "id": "55ecc699-b913-3e92-e063-6294a90a08a7",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -1506,19 +2429,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "55ecc699-b912-3e92-e063-6294a90a08a7",
+              "spl_product_data_elements": [
+                "Yzmoffer Minoxidil Serum Minoxidil Serum .GAMMA.-AMINOBUTYRIC ACID POTASSIUM SORBATE WATER PROPYLENE GLYCOL ALCOHOL MINOXIDIL MINOXIDIL"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Use to regrow hair on the top of the scalp"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5% Minoxidil(For Men) Minoxidil ROSMARINUS OFFICINALIS (ROSEMARY) LEAF OIL ETHYLHEXYLGLYCERIN DEHYDRATED ALCOHOL POTASSIUM COCOATE PHENOXYETHANOL SODIUM LAURYL GLYCOL CARBOXYLATE GLYCERIN MINOXIDIL MINOXIDIL PROPYLENE GLYCOL CITRIC ACID PLATYCLADUS ORIENTALIS LEAF WATER"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the scalp"
-              ],
-              "set_id": "55d59902-5461-d604-e063-6394a90a292e",
-              "id": "55d59902-5462-d604-e063-6394a90a292e",
               "effective_time": "20260704",
-              "version": "1",
+              "id": "55d59902-5462-d604-e063-6394a90a292e",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -1572,19 +2495,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "55d59902-5461-d604-e063-6394a90a292e",
+              "spl_product_data_elements": [
+                "5% Minoxidil(For Men) Minoxidil ROSMARINUS OFFICINALIS (ROSEMARY) LEAF OIL ETHYLHEXYLGLYCERIN DEHYDRATED ALCOHOL POTASSIUM COCOATE PHENOXYETHANOL SODIUM LAURYL GLYCOL CARBOXYLATE GLYCERIN MINOXIDIL MINOXIDIL PROPYLENE GLYCOL CITRIC ACID PLATYCLADUS ORIENTALIS LEAF WATER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Use to regrow hair on the scalp"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Minoxidil Hair Generation Serum 5% Minoxidil with Biotin 1,4-BUTANEDIOL COCAMIDOPROPYL BETAINE DIMETHYLSILANOL HYALURONATE SODIUM CHLORIDE ZINC PCA WATER ALCOHOL MENTHOL, (+)- SODIUM LAURETH-5 CARBOXYLATE SODIUM COCOYL GLYCINATE DISODIUM COCOYL GLUTAMATE SORBITOL POLOXAMER 407 PANTHENOL FINASTERIDE FINASTERIDE MINOXIDIL MINOXIDIL"
-              ],
-              "indications_and_usage": [
-                "1. PREP HANDS WITH COLD WATER Rinse your fingers in cold water and dry them. Note: Foam will melt on contact with warm surfaces 2.OPEN THE CAP Tilt cap back and pull off. 3.DISPENSE VERTICALLY ONTO A COLD SURFACE Press nozzle to dispense half acapful of foam onto cold surface(e.g.dish.or cold hands) 4.APPLY TO SCALP, NOT HAIR Part your hair to expose hair lossarea.Massage foam into scalp, notHair, repeat until all hair loss areashave been covered. 5.CLOSE CAP AND WASH HANDS Snap cap back into place, wash hands and any surface thoroughly after use."
-              ],
-              "set_id": "460a4533-10ca-195a-e063-6294a90a3097",
-              "id": "55a48347-aa5b-48c1-e063-6394a90ae28f",
               "effective_time": "20260702",
-              "version": "2",
+              "id": "55a48347-aa5b-48c1-e063-6394a90ae28f",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -1643,19 +2566,19 @@
                   "57GNO57U7G",
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "460a4533-10ca-195a-e063-6294a90a3097",
+              "spl_product_data_elements": [
+                "Minoxidil Hair Generation Serum 5% Minoxidil with Biotin 1,4-BUTANEDIOL COCAMIDOPROPYL BETAINE DIMETHYLSILANOL HYALURONATE SODIUM CHLORIDE ZINC PCA WATER ALCOHOL MENTHOL, (+)- SODIUM LAURETH-5 CARBOXYLATE SODIUM COCOYL GLYCINATE DISODIUM COCOYL GLUTAMATE SORBITOL POLOXAMER 407 PANTHENOL FINASTERIDE FINASTERIDE MINOXIDIL MINOXIDIL"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1. PREP HANDS WITH COLD WATER Rinse your fingers in cold water and dry them. Note: Foam will melt on contact with warm surfaces 2.OPEN THE CAP Tilt cap back and pull off. 3.DISPENSE VERTICALLY ONTO A COLD SURFACE Press nozzle to dispense half acapful of foam onto cold surface(e.g.dish.or cold hands) 4.APPLY TO SCALP, NOT HAIR Part your hair to expose hair lossarea.Massage foam into scalp, notHair, repeat until all hair loss areashave been covered. 5.CLOSE CAP AND WASH HANDS Snap cap back into place, wash hands and any surface thoroughly after use."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Minoxidil Hair Growth Serum Minoxidil WATER ROSMARINUS OFFICINALIS (ROSEMARY) LEAF OIL NIACINAMIDE ETHYLHEXYLGLYCERIN ALOE BARBADENSIS LEAF JUICE CAFFEINE SODIUM POLYGLUTAMATE (200000 MW) MINOXIDIL MINOXIDIL DIPOTASSIUM GLYCYRRHIZATE CYCLODEXTRIN PHENOXYETHANOL BIOTIN ALCOHOL BUTYLENE GLYCOL PROPYLENE GLYCOL 1,2-HEXANEDIOL POLYGLYCERYL-10 ISOSTEARATE"
-              ],
-              "indications_and_usage": [
-                "To regrow hair on the scalp"
-              ],
-              "set_id": "5588032c-c5f7-6339-e063-6294a90a36e7",
-              "id": "5588032c-c5f8-6339-e063-6294a90a36e7",
               "effective_time": "20260701",
-              "version": "1",
+              "id": "5588032c-c5f8-6339-e063-6294a90a36e7",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -1711,19 +2634,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "5588032c-c5f7-6339-e063-6294a90a36e7",
+              "spl_product_data_elements": [
+                "Minoxidil Hair Growth Serum Minoxidil WATER ROSMARINUS OFFICINALIS (ROSEMARY) LEAF OIL NIACINAMIDE ETHYLHEXYLGLYCERIN ALOE BARBADENSIS LEAF JUICE CAFFEINE SODIUM POLYGLUTAMATE (200000 MW) MINOXIDIL MINOXIDIL DIPOTASSIUM GLYCYRRHIZATE CYCLODEXTRIN PHENOXYETHANOL BIOTIN ALCOHOL BUTYLENE GLYCOL PROPYLENE GLYCOL 1,2-HEXANEDIOL POLYGLYCERYL-10 ISOSTEARATE"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "To regrow hair on the scalp"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Minoxidil Hair Regrowth Kit Minoxidil AQUA PROPYLENE GLYCOL NIACINAMIDE ALCOHOL MINOXIDIL MINOXIDIL BUTYLENE GLYCOL BIOTIN DIPROPYLENE GLYCOL PHENOXYETHANOL EDETATE DISODIUM ETHYLHEXYLGLYCERIN ALOE BARBADENSIS LEAF"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair of scalp and beard"
-              ],
-              "set_id": "550bce76-4c78-80f0-e063-6394a90ad58f",
-              "id": "550bce76-4c79-80f0-e063-6394a90ad58f",
               "effective_time": "20260624",
-              "version": "1",
+              "id": "550bce76-4c79-80f0-e063-6394a90ad58f",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -1777,19 +2700,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "550bce76-4c78-80f0-e063-6394a90ad58f",
+              "spl_product_data_elements": [
+                "Minoxidil Hair Regrowth Kit Minoxidil AQUA PROPYLENE GLYCOL NIACINAMIDE ALCOHOL MINOXIDIL MINOXIDIL BUTYLENE GLYCOL BIOTIN DIPROPYLENE GLYCOL PHENOXYETHANOL EDETATE DISODIUM ETHYLHEXYLGLYCERIN ALOE BARBADENSIS LEAF"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Use to regrow hair of scalp and beard"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "carols daughter hair regrowth treatment Minoxidil MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the scalp"
-              ],
-              "set_id": "9701797c-76bb-44d4-b28a-2c15a4444b41",
-              "id": "9701797c-76bb-44d4-b28a-2c15a4444b41",
               "effective_time": "20260623",
-              "version": "1",
+              "id": "9701797c-76bb-44d4-b28a-2c15a4444b41",
               "openfda": {
                 "application_number": [
                   "ANDA075357"
@@ -1843,19 +2766,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "9701797c-76bb-44d4-b28a-2c15a4444b41",
+              "spl_product_data_elements": [
+                "carols daughter hair regrowth treatment Minoxidil MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Use to regrow hair on the scalp"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Nuvarra Mens Minoxidil Hair Regrowth Treatment MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER MINOXIDIL MINOXIDIL"
-              ],
-              "indications_and_usage": [
-                "Use To regrow hair on the top of the scalp (vertex only, see picture on side of carton)"
-              ],
-              "set_id": "6b11b347-6a07-4998-b127-1edfad4965d7",
-              "id": "54715279-a14c-8715-e063-6294a90a8b0b",
               "effective_time": "20260617",
-              "version": "1",
+              "id": "54715279-a14c-8715-e063-6294a90a8b0b",
               "openfda": {
                 "application_number": [
                   "ANDA076239"
@@ -1909,19 +2832,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "6b11b347-6a07-4998-b127-1edfad4965d7",
+              "spl_product_data_elements": [
+                "Nuvarra Mens Minoxidil Hair Regrowth Treatment MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER MINOXIDIL MINOXIDIL"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Use To regrow hair on the top of the scalp (vertex only, see picture on side of carton)"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5% Minoxidil Hair Growth Sprays Serum Minoxidil DEXPANTHENOL CASTOR OIL BIOTIN BIOTIN ALCOHOL GLYCERIN BUTYLENE GLYCOL WATER MINOXIDIL MINOXIDIL"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair and beard."
-              ],
-              "set_id": "540b9a4a-5591-8276-e063-6294a90ac516",
-              "id": "540b9a4a-5592-8276-e063-6294a90ac516",
               "effective_time": "20260612",
-              "version": "1",
+              "id": "540b9a4a-5592-8276-e063-6294a90ac516",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -1978,19 +2901,19 @@
                   "6SO6U10H04",
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "540b9a4a-5591-8276-e063-6294a90ac516",
+              "spl_product_data_elements": [
+                "5% Minoxidil Hair Growth Sprays Serum Minoxidil DEXPANTHENOL CASTOR OIL BIOTIN BIOTIN ALCOHOL GLYCERIN BUTYLENE GLYCOL WATER MINOXIDIL MINOXIDIL"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Use to regrow hair and beard."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par257;Minoxidil10 Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par256;Minoxidil;2;5"
-              ],
-              "indications_and_usage": [
-                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
-              ],
-              "set_id": "8f3800f0-b6da-4dfe-8c32-39bb5eb0262a",
-              "id": "fa5b8657-84d5-4cf6-bde1-f1044f51eb77",
               "effective_time": "20260611",
-              "version": "11",
+              "id": "fa5b8657-84d5-4cf6-bde1-f1044f51eb77",
               "openfda": {
                 "application_number": [
                   "ANDA071826",
@@ -2053,19 +2976,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "8f3800f0-b6da-4dfe-8c32-39bb5eb0262a",
+              "spl_product_data_elements": [
+                "Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par257;Minoxidil10 Minoxidil Minoxidil MINOXIDIL MINOXIDIL SILICON DIOXIDE STARCH, CORN ANHYDROUS LACTOSE MAGNESIUM STEARATE CELLULOSE, MICROCRYSTALLINE Par256;Minoxidil;2;5"
+              ],
+              "version": "11",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Because of the potential for serious adverse effects, minoxidil tablets are indicated only in the treatment of hypertension that is symptomatic or associated with target organ damage and is not manageable with maximum therapeutic doses of a diuretic plus two other antihypertensive drugs. At the present time use in milder degrees of hypertension is not recommended because the benefit-risk relationship in such patients has not been defined. Minoxidil reduced supine diastolic blood pressure by 20 mmHg or to 90 mmHg or less in approximately 75% of patients, most of who had hypertension that could not be controlled by other drugs."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "Minoxidil Hair Growth Serum Minoxidil PANTHENOL POLYSORBATE 20 DIMETHYL ISOSORBIDE WATER PROPYLENE GLYCOL ACETIC ACID MINOXIDIL MINOXIDIL NIACINAMIDE"
-              ],
-              "indications_and_usage": [
-                "1.Apply 2-3 drops of the serum directly to the affected area of the scalp. 2.Massage into the scalp with your fingers, then wash your hands thoroughly. 3.Using more serum or applying it more frequently will not improve your results. 4.Continued use is necessary to promote and maintain hair regrowth. 5.Discontinuing use may lead to hair loss."
-              ],
-              "set_id": "535cdf78-90bc-86b4-e063-6294a90a2c20",
-              "id": "53796d44-0ad2-fe13-e063-6394a90a122e",
               "effective_time": "20260604",
-              "version": "2",
+              "id": "53796d44-0ad2-fe13-e063-6394a90a122e",
               "openfda": {
                 "application_number": [
                   "M032"
@@ -2120,19 +3043,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "535cdf78-90bc-86b4-e063-6294a90a2c20",
+              "spl_product_data_elements": [
+                "Minoxidil Hair Growth Serum Minoxidil PANTHENOL POLYSORBATE 20 DIMETHYL ISOSORBIDE WATER PROPYLENE GLYCOL ACETIC ACID MINOXIDIL MINOXIDIL NIACINAMIDE"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1.Apply 2-3 drops of the serum directly to the affected area of the scalp. 2.Massage into the scalp with your fingers, then wash your hands thoroughly. 3.Using more serum or applying it more frequently will not improve your results. 4.Continued use is necessary to promote and maintain hair regrowth. 5.Discontinuing use may lead to hair loss."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "MINOXIDIL (FOR MEN) Minoxidil CETYL ALCOHOL GLYCERIN ISOBUTANE WATER BUTYLATED HYDROXYTOLUENE PROPANE BUTANE POLYSORBATE 60 STEARYL ALCOHOL MINOXIDIL MINOXIDIL"
-              ],
-              "indications_and_usage": [
-                "INDICATIONS & USAGE SECTION"
-              ],
-              "set_id": "53793182-8a03-1b0f-e063-6294a90acca6",
-              "id": "53793182-8a04-1b0f-e063-6294a90acca6",
               "effective_time": "20260604",
-              "version": "1",
+              "id": "53793182-8a04-1b0f-e063-6294a90acca6",
               "openfda": {
                 "application_number": [
                   "ANDA218616"
@@ -2187,19 +3110,19 @@
                 "unii": [
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "53793182-8a03-1b0f-e063-6294a90acca6",
+              "spl_product_data_elements": [
+                "MINOXIDIL (FOR MEN) Minoxidil CETYL ALCOHOL GLYCERIN ISOBUTANE WATER BUTYLATED HYDROXYTOLUENE PROPANE BUTANE POLYSORBATE 60 STEARYL ALCOHOL MINOXIDIL MINOXIDIL"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE SECTION"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5% Minoxidil Hair Regrowth Serum With Biotin Minoxidil BIOTIN BIOTIN MINOXIDIL MINOXIDIL ALCOHOL PANTHENOL GLYCERIN ANHYDROUS CITRIC ACID CARBOMER HOMOPOLYMER, UNSPECIFIED TYPE WATER POLYSORBATE 60"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the scalp and promote beard growth for men."
-              ],
-              "set_id": "5356bc3d-7bba-8e97-e063-6394a90af9c8",
-              "id": "5356bc3d-7bbb-8e97-e063-6394a90af9c8",
               "effective_time": "20260603",
-              "version": "1",
+              "id": "5356bc3d-7bbb-8e97-e063-6394a90af9c8",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -2258,19 +3181,19 @@
                   "6SO6U10H04",
                   "5965120SH1"
                 ]
-              }
+              },
+              "set_id": "5356bc3d-7bba-8e97-e063-6394a90af9c8",
+              "spl_product_data_elements": [
+                "5% Minoxidil Hair Regrowth Serum With Biotin Minoxidil BIOTIN BIOTIN MINOXIDIL MINOXIDIL ALCOHOL PANTHENOL GLYCERIN ANHYDROUS CITRIC ACID CARBOMER HOMOPOLYMER, UNSPECIFIED TYPE WATER POLYSORBATE 60"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Use to regrow hair on the scalp and promote beard growth for men."
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5% Minoxidil Hair Growth Serum 5% Minoxidil Hair Growth Serum NIACINAMIDE NIACINAMIDE GLYCERIN DIPROPYLENE GLYCOL WATER MINOXIDIL MINOXIDIL CAFFEINE CAFFEINE BIOTIN BIOTIN ALCOHOL"
-              ],
-              "indications_and_usage": [
-                "To regrow hair of scalp and beard"
-              ],
-              "set_id": "12fd5db7-aaaa-6d21-e063-6394a90a5140",
-              "id": "52b39d2d-6557-eae5-e063-6394a90a748b",
               "effective_time": "20260526",
-              "version": "4",
+              "id": "52b39d2d-6557-eae5-e063-6394a90a748b",
               "openfda": {
                 "brand_name": [
                   "5% Minoxidil Hair Growth Serum"
@@ -2334,19 +3257,19 @@
                   "3G6A5W338E",
                   "6SO6U10H04"
                 ]
-              }
+              },
+              "set_id": "12fd5db7-aaaa-6d21-e063-6394a90a5140",
+              "spl_product_data_elements": [
+                "5% Minoxidil Hair Growth Serum 5% Minoxidil Hair Growth Serum NIACINAMIDE NIACINAMIDE GLYCERIN DIPROPYLENE GLYCOL WATER MINOXIDIL MINOXIDIL CAFFEINE CAFFEINE BIOTIN BIOTIN ALCOHOL"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "To regrow hair of scalp and beard"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5% Minoxidil Hair Growth Foam 5% Minoxidil Hair Growth Foam ROSEMARY AQUA ALCOHOL PROPYLENE GLYCOL GLYCERIN MINOXIDIL MINOXIDIL NIACINAMIDE NIACINAMIDE CAFFEINE CAFFEINE BIOTIN BIOTIN SODIUM LAURYL GLYCOL CARBOXYLATE"
-              ],
-              "indications_and_usage": [
-                "Use Use to Regrow Hair on Scalp and Beard"
-              ],
-              "set_id": "32cde708-aed4-2943-e063-6394a90ac715",
-              "id": "52b38dd1-24bb-d9dd-e063-6394a90a00ce",
               "effective_time": "20260526",
-              "version": "4",
+              "id": "52b38dd1-24bb-d9dd-e063-6394a90a00ce",
               "openfda": {
                 "brand_name": [
                   "5% Minoxidil Hair Growth Foam"
@@ -2410,19 +3333,19 @@
                   "3G6A5W338E",
                   "6SO6U10H04"
                 ]
-              }
+              },
+              "set_id": "32cde708-aed4-2943-e063-6394a90ac715",
+              "spl_product_data_elements": [
+                "5% Minoxidil Hair Growth Foam 5% Minoxidil Hair Growth Foam ROSEMARY AQUA ALCOHOL PROPYLENE GLYCOL GLYCERIN MINOXIDIL MINOXIDIL NIACINAMIDE NIACINAMIDE CAFFEINE CAFFEINE BIOTIN BIOTIN SODIUM LAURYL GLYCOL CARBOXYLATE"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "Use Use to Regrow Hair on Scalp and Beard"
+              ]
             },
             {
-              "spl_product_data_elements": [
-                "5% Minoxidil Hair Growth Sprays Serum Minoxidil, Biotin DEXPANTHENOL CASTOR OIL WATER BUTYLENE GLYCOL BIOTIN BIOTIN MINOXIDIL MINOXIDIL GLYCERIN ALCOHOL"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair and beard."
-              ],
-              "set_id": "52b05542-b2fc-b223-e063-6394a90afd3e",
-              "id": "52b05542-b2fd-b223-e063-6394a90afd3e",
               "effective_time": "20260525",
-              "version": "1",
+              "id": "52b05542-b2fd-b223-e063-6394a90afd3e",
               "openfda": {
                 "application_number": [
                   "505G(a)(3)"
@@ -2478,946 +3401,15 @@
                   "6SO6U10H04",
                   "5965120SH1"
                 ]
-              }
-            },
-            {
+              },
+              "set_id": "52b05542-b2fc-b223-e063-6394a90afd3e",
               "spl_product_data_elements": [
-                "Regenivade Hair Growth Foam Minoxidil PUMPKIN SEED OIL NIACINAMIDE PEPPERMINT OIL COCAMIDOPROPYL BETAINE ALLANTOIN VITIS VINIFERA SEED GREEN TEA LEAF TEA TREE OIL HYALURONIC ACID CAFFEINE URTICA DIOICA JOJOBA OIL XANTHAN GUM REYNOUTRIA JAPONICA LEAF SAW PALMETTO ROSEMARY OIL ETHYLHEXYLGLYCERIN PROPYLENE GLYCOL MINOXIDIL MINOXIDIL WATER HAIR KERATIN AMINO ACIDS .ALPHA.-TOCOPHEROL GLYCERIN GLYOXYLOYL CARBOCYSTEINE ALOE VERA LEAF BIOTIN ARGAN OIL"
+                "5% Minoxidil Hair Growth Sprays Serum Minoxidil, Biotin DEXPANTHENOL CASTOR OIL WATER BUTYLENE GLYCOL BIOTIN BIOTIN MINOXIDIL MINOXIDIL GLYCERIN ALCOHOL"
               ],
-              "indications_and_usage": [
-                "Use to regrow hair"
-              ],
-              "set_id": "085de93f-dae3-9964-e063-6394a90a5853",
-              "id": "529d3904-cdf3-7c04-e063-6294a90af3b5",
-              "effective_time": "20260524",
-              "version": "4",
-              "openfda": {
-                "application_number": [
-                  "505G(a)(3)"
-                ],
-                "brand_name": [
-                  "Regenivade Hair Growth Foam"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "Guangzhou Jianyuan Biological Technology.Co.,Ltd"
-                ],
-                "product_ndc": [
-                  "81653-007"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "645146"
-                ],
-                "spl_id": [
-                  "529d3904-cdf3-7c04-e063-6294a90af3b5"
-                ],
-                "spl_set_id": [
-                  "085de93f-dae3-9964-e063-6394a90a5853"
-                ],
-                "package_ndc": [
-                  "81653-007-01"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "ELEVATE HAIR GROWTH SERUM Minoxidil ANGELICA SINENSIS WHOLE PLATYCLADUS ORIENTALIS LEAF LIGUSTRUM LUCIDUM FRUIT GLYCYRRHIZA URALENSIS WHOLE CAPSAICIN DICTAMNUS DASYCARPUS ROOT BARK MARINE COLLAGEN, SOLUBLE ALCOHOL ASIAN GINSENG LIGUSTICUM SINENSE SUBSP. CHUANXIONG ROOT BIOTIN CARTHAMUS TINCTORIUS WHOLE GINGER ARCTIUM LAPPA WHOLE MINOXIDIL MINOXIDIL WATER REYNOUTRIA MULTIFLORA WHOLE"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of carton)"
-              ],
-              "set_id": "0bab4001-f409-695f-e063-6294a90a1717",
-              "id": "529d3a51-a245-7c02-e063-6294a90a10ae",
-              "effective_time": "20260524",
-              "version": "5",
-              "openfda": {
-                "application_number": [
-                  "505G(a)(3)"
-                ],
-                "brand_name": [
-                  "ELEVATE HAIR GROWTH SERUM"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "Guangzhou Jianyuan Biological Technology.Co.,Ltd"
-                ],
-                "product_ndc": [
-                  "81653-010"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "311724"
-                ],
-                "spl_id": [
-                  "529d3a51-a245-7c02-e063-6294a90a10ae"
-                ],
-                "spl_set_id": [
-                  "0bab4001-f409-695f-e063-6294a90a1717"
-                ],
-                "package_ndc": [
-                  "81653-010-01"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "SOTI HAIR GROWTH SERUM Minoxidil ANGELICA SINENSIS WHOLE PLATYCLADUS ORIENTALIS LEAF LIGUSTRUM LUCIDUM FRUIT GLYCYRRHIZA URALENSIS WHOLE CAPSAICIN DICTAMNUS DASYCARPUS ROOT BARK ALCOHOL ASIAN GINSENG LIGUSTICUM SINENSE SUBSP. CHUANXIONG ROOT BIOTIN CARTHAMUS TINCTORIUS WHOLE GINGER ARCTIUM LAPPA WHOLE WATER REYNOUTRIA MULTIFLORA WHOLE MARINE COLLAGEN, SOLUBLE MINOXIDIL MINOXIDIL"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the top of the scalp (vertex only, see pictures on side of carton)"
-              ],
-              "set_id": "0d8beb7c-48be-54de-e063-6394a90a4149",
-              "id": "529d33c1-574b-29bc-e063-6294a90a3474",
-              "effective_time": "20260524",
-              "version": "4",
-              "openfda": {
-                "application_number": [
-                  "505G(a)(3)"
-                ],
-                "brand_name": [
-                  "SOTI HAIR GROWTH SERUM"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "Guangzhou Jianyuan Biological Technology Co., Ltd."
-                ],
-                "product_ndc": [
-                  "81653-013"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "311724"
-                ],
-                "spl_id": [
-                  "529d33c1-574b-29bc-e063-6294a90a3474"
-                ],
-                "spl_set_id": [
-                  "0d8beb7c-48be-54de-e063-6394a90a4149"
-                ],
-                "package_ndc": [
-                  "81653-013-01"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "HAIRFX HAIR GROWTH FOAM Minoxidil WATER SAFFLOWER CAPSAICIN LIGUSTICUM SINENSE SUBSP. CHUANXIONG ROOT LIGUSTRUM LUCIDUM FRUIT ANGELICA SINENSIS ROOT REYNOUTRIA MULTIFLORA ROOT BIOTIN PORK COLLAGEN MINOXIDIL MINOXIDIL PANAX GINSENG FRUIT FRANGULA ALNUS BARK GLYCYRRHIZA URALENSIS ROOT PLATYCLADUS ORIENTALIS WHOLE"
-              ],
-              "indications_and_usage": [
-                "for hair loss Apply half a capful once daily to directly to the scalp in the hair loss area massage into scalp with fingers. then wash hands well.Using more or more often will not improve results. Continued use is necessary to increase and keep your hair regrowth, or hair loss will begin again"
-              ],
-              "set_id": "dec7249c-e1f9-b5eb-e053-2995a90acf37",
-              "id": "529d33c1-5748-29bc-e063-6294a90a3474",
-              "effective_time": "20260524",
-              "version": "5",
-              "openfda": {
-                "application_number": [
-                  "505G(a)(3)"
-                ],
-                "brand_name": [
-                  "HAIRFX HAIR GROWTH FOAM"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "Guangzhou Jianyuan Biological Technology.Co.,Ltd"
-                ],
-                "product_ndc": [
-                  "81653-003"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "645146"
-                ],
-                "spl_id": [
-                  "529d33c1-5748-29bc-e063-6294a90a3474"
-                ],
-                "spl_set_id": [
-                  "dec7249c-e1f9-b5eb-e053-2995a90acf37"
-                ],
-                "package_ndc": [
-                  "81653-003-01"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "Hair regrowth treatment Minoxidil ALCOHOL LIGUSTICUM SINENSE SUBSP. CHUANXIONG ROOT CAPSAICIN DICTAMNUS DASYCARPUS ROOT PLATYCLADUS ORIENTALIS WHOLE LIGUSTRUM LUCIDUM FRUIT GLYCYRRHIZA URALENSIS WHOLE REYNOUTRIA MULTIFLORA ROOT MINOXIDIL MINOXIDIL ANGELICA SINENSIS WHOLE BIOTIN WATER CARTHAMUS TINCTORIUS WHOLE ASIAN GINSENG"
-              ],
-              "indications_and_usage": [
-                "Remixidil Foam is for some people who have a general thinning of hair on the top of the scalp (vertex only, as shownbelow). Not intended for frontal baldness or a receding hairline. Remixidil Foam has been shown to regrow hair in some people with the following degrees of thinning hair or hair loss. usage"
-              ],
-              "set_id": "eb87ff2d-7708-4c4d-e053-2a95a90ac72b",
-              "id": "529d3660-75b4-6036-e063-6294a90a3170",
-              "effective_time": "20260524",
-              "version": "4",
-              "openfda": {
-                "application_number": [
-                  "505G(a)(3)"
-                ],
-                "brand_name": [
-                  "Hair regrowth treatment"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "Guangzhou Jianyuan Biological Technology.Co.,Ltd"
-                ],
-                "product_ndc": [
-                  "81653-005"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "645146"
-                ],
-                "spl_id": [
-                  "529d3660-75b4-6036-e063-6294a90a3170"
-                ],
-                "spl_set_id": [
-                  "eb87ff2d-7708-4c4d-e053-2a95a90ac72b"
-                ],
-                "package_ndc": [
-                  "81653-005-01",
-                  "81653-005-02"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "upc": [
-                  "4607086410639"
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "5% Minoxidil Hair Regrowth Treatment MINOXIDIL PROPYLENE GLYCOL POTASSIUM SORBATE CASTOR OIL WATER CHAMOMILE MINOXIDIL MINOXIDIL CYMBOPOGON CITRATUS LEAF ROSEMARY BIOTIN LAVENDER OIL GINGER"
-              ],
-              "indications_and_usage": [
-                "Use Use to regrow hair of the scalp and beard growth for men and wemen"
-              ],
-              "set_id": "5278c9c2-4bce-fed4-e063-6394a90a7f33",
-              "id": "5278cf40-4545-212d-e063-6394a90a8cae",
-              "effective_time": "20260523",
               "version": "1",
-              "openfda": {
-                "application_number": [
-                  "M032"
-                ],
-                "brand_name": [
-                  "5% Minoxidil Hair Regrowth Treatment"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "Shenzhen Earth Surface Trading Co., Ltd."
-                ],
-                "product_ndc": [
-                  "85636-023"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "1537948"
-                ],
-                "spl_id": [
-                  "5278cf40-4545-212d-e063-6394a90a8cae"
-                ],
-                "spl_set_id": [
-                  "5278c9c2-4bce-fed4-e063-6394a90a7f33"
-                ],
-                "package_ndc": [
-                  "85636-023-01"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "VeraRoot Minoxidil Topical Solution VeraRoot Minoxidil Topical Solution MINOXIDIL MINOXIDIL PROPYLENE GLYCOL WATER ALCOHOL"
-              ],
               "indications_and_usage": [
-                "Use regrows hair on the scalp"
-              ],
-              "set_id": "52794d53-43ba-98ea-e063-6394a90a80a9",
-              "id": "52794d53-43bb-98ea-e063-6394a90a80a9",
-              "effective_time": "20260523",
-              "version": "1",
-              "openfda": {
-                "application_number": [
-                  "M032"
-                ],
-                "brand_name": [
-                  "VeraRoot Minoxidil Topical Solution"
-                ],
-                "generic_name": [
-                  "VERAROOT MINOXIDIL TOPICAL SOLUTION"
-                ],
-                "manufacturer_name": [
-                  "Shenzhen Xinxin Yunhai Technology Co., Ltd."
-                ],
-                "product_ndc": [
-                  "83818-033"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "311724"
-                ],
-                "spl_id": [
-                  "52794d53-43bb-98ea-e063-6394a90a80a9"
-                ],
-                "spl_set_id": [
-                  "52794d53-43ba-98ea-e063-6394a90a80a9"
-                ],
-                "package_ndc": [
-                  "83818-033-01"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "Minoxidil Topical Solution Minoxidil Topical Solution GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE ROSMARINUS OFFICINALIS (ROSEMARY) LEAF POWDER BIOTIN ONION GREEN TEA LEAF SODIUM COCOYL ISETHIONATE ALCOHOL COCO/OLEAMIDOPROPYL BETAINE DIETHYLENE GLYCOL MONOETHYL ETHER SODIUM LAUROYL SARCOSINATE GLYCERIN NIACINAMIDE POLYSORBATE 80 CAFFEINE ALOE BARBADENSIS LEAF PANTHENOL SERENOA SERRULATA FRUIT POWDER PERSEA GRATISSIMA (AVOCADO) OIL COCODIMONIUM HYDROXYPROPYL HYDROLYZED KERATIN (1000 MW) SODIUM CHLORIDE WATER PROPYLENE GLYCOL ZINC PCA OLEIC ACID ETHYLHEXYLGLYCERIN PHENOXYETHANOL MINOXIDIL MINOXIDIL ROSMANOL"
-              ],
-              "indications_and_usage": [
-                "Use Uses Regrows hair on the top of the scalp, (vertex only)."
-              ],
-              "set_id": "51e5ee21-3cc1-011d-e063-6394a90a0b77",
-              "id": "51e5e66c-9d83-4167-e063-6394a90a0891",
-              "effective_time": "20260515",
-              "version": "1",
-              "openfda": {
-                "application_number": [
-                  "505G(a)(3)"
-                ],
-                "brand_name": [
-                  "Minoxidil Topical Solution"
-                ],
-                "generic_name": [
-                  "MINOXIDIL TOPICAL SOLUTION"
-                ],
-                "manufacturer_name": [
-                  "Growth Essence LLC"
-                ],
-                "product_ndc": [
-                  "87399-002"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "spl_id": [
-                  "51e5e66c-9d83-4167-e063-6394a90a0891"
-                ],
-                "spl_set_id": [
-                  "51e5ee21-3cc1-011d-e063-6394a90a0b77"
-                ],
-                "package_ndc": [
-                  "87399-002-01"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "upc": [
-                  "0199874012186"
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "Mens Jivexa Extra Strength Minoxidil MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER MINOXIDIL MINOXIDIL"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the top of the scalp (vertex only, see picture on side of carton)"
-              ],
-              "set_id": "7f77f4de-e66a-4352-a6d3-809c78824953",
-              "id": "51c82743-0258-8266-e063-6394a90a5bb2",
-              "effective_time": "20260514",
-              "version": "1",
-              "openfda": {
-                "application_number": [
-                  "ANDA076239"
-                ],
-                "brand_name": [
-                  "Mens Jivexa Extra Strength Minoxidil"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "SMC Essentials LLC"
-                ],
-                "product_ndc": [
-                  "87688-955"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "311724"
-                ],
-                "spl_id": [
-                  "51c82743-0258-8266-e063-6394a90a5bb2"
-                ],
-                "spl_set_id": [
-                  "7f77f4de-e66a-4352-a6d3-809c78824953"
-                ],
-                "package_ndc": [
-                  "87688-955-00"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "upc": [
-                  "0000000000000"
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "Foligain Professional Series Extra Strength For Men Minoxidil Hair Regrowth Treatment MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER MINOXIDIL MINOXIDIL"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the scalp. (vertex only, see picture on side of carton)"
-              ],
-              "set_id": "9eac6012-4db8-455e-a60c-bb06c70884cf",
-              "id": "51b06d50-4358-d9fe-e063-6294a90aa202",
-              "effective_time": "20260513",
-              "version": "1",
-              "openfda": {
-                "application_number": [
-                  "ANDA076239"
-                ],
-                "brand_name": [
-                  "Foligain Professional Series Extra Strength For Men Minoxidil Hair Regrowth Treatment"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "WR Group, Inc."
-                ],
-                "product_ndc": [
-                  "69607-9540"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "311724"
-                ],
-                "spl_id": [
-                  "51b06d50-4358-d9fe-e063-6294a90aa202"
-                ],
-                "spl_set_id": [
-                  "9eac6012-4db8-455e-a60c-bb06c70884cf"
-                ],
-                "package_ndc": [
-                  "69607-9540-0"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "upc": [
-                  "0850080512043"
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "Foligain Professional Series Extra Strength for Women Minoxidil Topical Hair Regrowth Treatment MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER MINOXIDIL MINOXIDIL"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the scalp. (see picture on side of carton)"
-              ],
-              "set_id": "a765cc59-ab59-4e49-ba28-926a2e0a78b1",
-              "id": "51b0803c-0bbd-c834-e063-6294a90aab95",
-              "effective_time": "20260513",
-              "version": "1",
-              "openfda": {
-                "application_number": [
-                  "ANDA078176"
-                ],
-                "brand_name": [
-                  "Foligain Professional Series Extra Strength for Women Minoxidil Topical Hair Regrowth Treatment"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "WR Group, Inc."
-                ],
-                "product_ndc": [
-                  "69607-9530"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "311723"
-                ],
-                "spl_id": [
-                  "51b0803c-0bbd-c834-e063-6294a90aab95"
-                ],
-                "spl_set_id": [
-                  "a765cc59-ab59-4e49-ba28-926a2e0a78b1"
-                ],
-                "package_ndc": [
-                  "69607-9530-0"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "upc": [
-                  "0850080512050"
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "equate hair regrowth treatment Minoxidil MINOXIDIL MINOXIDIL ALCOHOL PROPYLENE GLYCOL WATER"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the scalp"
-              ],
-              "set_id": "fd67b4d2-e71d-4145-bf69-437d0aa86cd3",
-              "id": "fb11375e-5851-41da-8350-2c6bd1429035",
-              "effective_time": "20260512",
-              "version": "2",
-              "openfda": {
-                "application_number": [
-                  "ANDA075357"
-                ],
-                "brand_name": [
-                  "equate hair regrowth treatment"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "WALMART INC."
-                ],
-                "product_ndc": [
-                  "79903-072"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "311723"
-                ],
-                "spl_id": [
-                  "fb11375e-5851-41da-8350-2c6bd1429035"
-                ],
-                "spl_set_id": [
-                  "fd67b4d2-e71d-4145-bf69-437d0aa86cd3"
-                ],
-                "package_ndc": [
-                  "79903-072-30"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "Minoxidil Minoxidil Foam 5% (Womens) STEARYL ALCOHOL MINOXIDIL MINOXIDIL BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL ANHYDROUS CITRIC ACID ALCOHOL ISOBUTANE LACTIC ACID, UNSPECIFIED FORM BUTANE POLYSORBATE 60 PROPANE WATER white to off-white foam"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the top of the scalp (see pictures on side of this carton)"
-              ],
-              "set_id": "1b54eca8-4a96-1b5e-e063-6394a90a7b94",
-              "id": "5155446f-5934-e3b4-e063-6394a90adc2d",
-              "effective_time": "20260508",
-              "version": "2",
-              "openfda": {
-                "application_number": [
-                  "ANDA209074"
-                ],
-                "brand_name": [
-                  "Minoxidil"
-                ],
-                "generic_name": [
-                  "MINOXIDIL FOAM 5% (WOMENS)"
-                ],
-                "manufacturer_name": [
-                  "Clarity Cosmetics Inc."
-                ],
-                "product_ndc": [
-                  "84382-001"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "645146"
-                ],
-                "spl_id": [
-                  "5155446f-5934-e3b4-e063-6394a90adc2d"
-                ],
-                "spl_set_id": [
-                  "1b54eca8-4a96-1b5e-e063-6394a90a7b94"
-                ],
-                "package_ndc": [
-                  "84382-001-04"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
-            },
-            {
-              "spl_product_data_elements": [
-                "hair regrowth treatment Minoxidil MINOXIDIL MINOXIDIL BUTYLATED HYDROXYTOLUENE CETYL ALCOHOL CITRIC ACID MONOHYDRATE ALCOHOL ISOBUTANE LACTIC ACID, UNSPECIFIED FORM POLYSORBATE 60 WATER STEARYL ALCOHOL off-white, clear"
-              ],
-              "indications_and_usage": [
-                "Use to regrow hair on the top of the scalp (see pictures on side of this carton)"
-              ],
-              "set_id": "57cd1b56-e120-488f-951a-26e447aa4657",
-              "id": "4e15adf1-8204-43df-a5f5-d00e1c9f3150",
-              "effective_time": "20260508",
-              "version": "9",
-              "openfda": {
-                "application_number": [
-                  "ANDA091344"
-                ],
-                "brand_name": [
-                  "hair regrowth treatment"
-                ],
-                "generic_name": [
-                  "MINOXIDIL"
-                ],
-                "manufacturer_name": [
-                  "CVS Pharmacy"
-                ],
-                "product_ndc": [
-                  "69842-599"
-                ],
-                "product_type": [
-                  "HUMAN OTC DRUG"
-                ],
-                "route": [
-                  "TOPICAL"
-                ],
-                "substance_name": [
-                  "MINOXIDIL"
-                ],
-                "rxcui": [
-                  "645146"
-                ],
-                "spl_id": [
-                  "4e15adf1-8204-43df-a5f5-d00e1c9f3150"
-                ],
-                "spl_set_id": [
-                  "57cd1b56-e120-488f-951a-26e447aa4657"
-                ],
-                "package_ndc": [
-                  "69842-599-01",
-                  "69842-599-02",
-                  "69842-599-03"
-                ],
-                "is_original_packager": [
-                  true
-                ],
-                "nui": [
-                  "N0000175379",
-                  "N0000175564"
-                ],
-                "pharm_class_pe": [
-                  "Arteriolar Vasodilation [PE]"
-                ],
-                "pharm_class_epc": [
-                  "Arteriolar Vasodilator [EPC]"
-                ],
-                "unii": [
-                  "5965120SH1"
-                ]
-              }
+                "Use to regrow hair and beard."
+              ]
             }
           ]
         }

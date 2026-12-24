@@ -145,6 +145,14 @@ pub(super) fn check(
     release: impl FnOnce() -> Result<(), String>,
 ) -> Result<Vec<Value>, String> {
     let mut peers = [Peer::with_globals(env, &[])?, Peer::with_globals(env, &[])?];
+    // A search waits under a second to save its pages, so both processes start before either asks.
+    for peer in &mut peers {
+        peer.send(&request(json!("started"), "ping", json!({})))?;
+        let reply = peer.next()?;
+        if reply.get("id") != Some(&json!("started")) || reply.get("error").is_some() {
+            return Err(format!("process did not start: {reply}"));
+        }
+    }
     for peer in &mut peers {
         peer.send(&request(
             json!("search"),

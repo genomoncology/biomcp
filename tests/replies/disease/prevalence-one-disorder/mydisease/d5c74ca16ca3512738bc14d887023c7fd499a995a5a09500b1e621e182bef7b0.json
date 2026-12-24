@@ -1,0 +1,169 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/MONDO%3A0007947?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "fetched": 1798063554,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 250,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "_id": "MONDO:0007947",
+          "_version": 1,
+          "disease_ontology": {
+            "_license": "https://github.com/DiseaseOntology/HumanDiseaseOntology/blob/master/DO_LICENSE.txt",
+            "ancestors": [
+              "DOID:0050828",
+              "DOID:178",
+              "DOID:0050155",
+              "DOID:1287",
+              "DOID:7",
+              "DOID:5614",
+              "DOID:4",
+              "DOID:863",
+              "DOID:17",
+              "DOID:65",
+              "DOID:520"
+            ],
+            "children": [],
+            "def": "\"A connective tissue disease that is characterized by tall stature, elongated extremities, mitral valve prolapse, aortic dilatation, aortic dissection, and subluxation of the lens.\" [url:https\\://ghr.nlm.nih.gov/condition/marfan-syndrome#inheritance, url:https\\://ncit.nci.nih.gov/ncitbrowser/ConceptReport.jsp?dictionary=NCI_Thesaurus&version=16.12d&ns=NCI_Thesaurus&code=C34807, url:https\\://rarediseases.org/rare-diseases/marfan-syndrome/]",
+            "descendants": [],
+            "doid": "DOID:14323",
+            "name": "Marfan syndrome",
+            "parents": [
+              "DOID:520",
+              "DOID:5614",
+              "DOID:65"
+            ],
+            "synonyms": {
+              "exact": [
+                "Marfan's syndrome"
+              ]
+            },
+            "xrefs": {
+              "gard": "6975",
+              "icd10": "Q87.4",
+              "icd9": "759.82",
+              "mesh": "D008382",
+              "mim": "154700",
+              "ncit": "C34807",
+              "snomedct_us_2025_09_01": "19346006",
+              "umls_cui": "C0024796"
+            }
+          },
+          "mondo": {
+            "ancestors": [
+              "MONDO:0700096",
+              "MONDO:0003900",
+              "MONDO:0002081",
+              "MONDO:0023603",
+              "MONDO:0017310",
+              "MONDO:0000426",
+              "MONDO:0003847",
+              "MONDO:0000001",
+              "MONDO:7770009",
+              "MONDO:0002254",
+              "MONDO:7770008",
+              "MONDO:7770006",
+              "MONDO:0000429",
+              "MONDO:0005172"
+            ],
+            "children": [
+              "MONDO:0017309"
+            ],
+            "curated_content_resource": {
+              "https": [
+                "https://search.clinicalgenome.org/kb/conditions/MONDO:0007947"
+              ]
+            },
+            "definition": "A disorder of the connective tissue. Connective tissue provides strength and flexibility to structures throughout the body such as bones, ligaments, muscles, walls of blood vessels, and heart valves. Marfan syndrome affects most organs and tissues, especially the skeleton, lungs, eyes, heart, and the large blood vessel that distributes blood from the heart to the rest of the body (the aorta). It is caused by mutations in the FBN1 gene, which provides instructions for making a protein called fibrillin-1. Marfan syndrome is inherited in an autosomal dominant pattern. At least 25% of cases are due to a new (de novo) mutation. Treatment is based on the signs and symptoms in each person. [https://rarediseases.info.nih.gov/diseases/6975/marfan-syndrome]",
+            "descendants": [
+              "MONDO:0017309"
+            ],
+            "excluded_subClassOf": {
+              "mondo": [
+                "MONDO:0017311"
+              ]
+            },
+            "has_material_basis_in_germline_mutation_in": {
+              "http": [
+                "http://identifiers.org/hgnc/3603"
+              ]
+            },
+            "label": "Marfan syndrome",
+            "mondo": "MONDO:0007947",
+            "parents": [
+              "MONDO:0000426",
+              "MONDO:0002254",
+              "MONDO:0005172",
+              "MONDO:0017310"
+            ],
+            "synonym": {
+              "exact": [
+                "Marfan syndrome",
+                "Marfan syndrome type 1",
+                "Marfan syndrome, type 1",
+                "Marfan's syndrome",
+                "MFS",
+                "MFS1"
+              ]
+            },
+            "xrefs": {
+              "doid": [
+                "DOID:14323"
+              ],
+              "gard": [
+                "0016535"
+              ],
+              "icd10cm": [
+                "Q87.4"
+              ],
+              "icd11": [
+                "foundation:236564145"
+              ],
+              "icd9": [
+                "759.82"
+              ],
+              "meddra": [
+                "10026829"
+              ],
+              "medgen": [
+                "44287"
+              ],
+              "mesh": [
+                "D008382"
+              ],
+              "nando": [
+                "1200644",
+                "2200968"
+              ],
+              "ncit": [
+                "C34807"
+              ],
+              "nord": [
+                "1403"
+              ],
+              "omim": [
+                "154700"
+              ],
+              "orphanet": [
+                "284963",
+                "558"
+              ],
+              "sctid": [
+                "19346006"
+              ],
+              "umls": [
+                "C0024796"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

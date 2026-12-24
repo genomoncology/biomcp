@@ -114,7 +114,12 @@ fn nonpositive_declarations_child() {
         let server = support::Server::new();
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("cache.sqlite");
-        let fetch = cached(&path);
+        let fetch = Fetch::open(FetchConfig {
+            cache: Some(path.clone()),
+            hosted_bundle_start_delay_seconds: NonZeroU32::MIN,
+            ..Default::default()
+        })
+        .unwrap();
         let mut excluded = declared(&server);
         let mut active = declared(&server);
         active.name = "active";
@@ -542,6 +547,9 @@ mod native;
 
 #[path = "bundle/rejections.rs"]
 mod rejections;
+
+#[path = "bundle/renewal.rs"]
+mod renewal;
 
 #[path = "bundle/resume.rs"]
 mod resume;

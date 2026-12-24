@@ -243,3 +243,78 @@ fn the_coded_form_keeps_every_source_character() {
         )
     );
 }
+
+fn search_page(schema: &str, items: Value) -> String {
+    let page = json!({"schema": schema, "result": {"items": items}});
+    String::from_utf8(super::markdown(&page).unwrap()).unwrap()
+}
+
+// A sentence can hold a line break or a bar, and must stay in its own cell.
+#[test]
+fn a_search_table_keeps_a_sentence_on_one_line_and_lists_apart() {
+    let text = search_page(
+        biomcp_types::ArticlePage::SCHEMA,
+        json!([
+            {"pmid": "1", "header": {"title": "One", "types": ["a, b", "c"]},
+                "sentence": {"section": "METHODS", "text": "first |\nsecond"}},
+            {"pmid": "2", "header": {"title": "Two"}},
+        ]),
+    );
+    assert!(
+        text.contains(concat!(
+            "| PMID | Title | Sentence | Types | Section |\n",
+            "| --- | --- | --- | --- | --- |\n",
+            "| 1 | One | first \\| second | a, b; c | METHODS |\n",
+            "| 2 | Two |  |  |  |\n\n",
+        )),
+        "{text}"
+    );
+}
+
+// Gene regions have no leading columns of their own; a list in one still reads apart.
+#[test]
+fn every_table_of_a_search_reply_joins_a_list_the_same_way() {
+    let row = json!([{"names": ["a, b", "c"]}]);
+    for (schema, cell) in [
+        (biomcp_types::GenePage::SCHEMA, "| a, b; c |"),
+        (biomcp_types::PgxDiscovery::SCHEMA, "| a, b; c |"),
+        (biomcp_types::GeneCards::SCHEMA, "| a, b, c |"),
+    ] {
+        let page = json!({"schema": schema, "result": {"regions": row}});
+        let text = String::from_utf8(super::markdown(&page).unwrap()).unwrap();
+        assert!(text.contains(cell), "{schema}: {text}");
+    }
+}
+
+#[test]
+fn a_variant_row_shows_the_changes_its_search_matched_or_all() {
+    let rows = |marks: [bool; 3]| {
+        let [first, second, third] = marks;
+        json!([{"record": {"id": "v"}, "source": "myvariant", "transcripts": [
+            {"hgvs_p": "p.A1B", "hgvs_c": "c.1A>G", "matched": first},
+            {"hgvs_p": "p.C2D", "hgvs_c": "c.1A>G", "matched": second},
+            {"hgvs_c": "c.9A>G", "matched": third},
+        ]}])
+    };
+    let left = "other transcripts' changes";
+    for (marks, cells, says) in [
+        ([true, false, false], "| v | p.A1B | c.1A>G |", true),
+        ([true, true, false], "| v | p.A1B; p.C2D | c.1A>G |", true),
+        (
+            [true, true, true],
+            "| v | p.A1B; p.C2D | c.1A>G; c.9A>G |",
+            false,
+        ),
+        (
+            [false, false, false],
+            "| v | p.A1B; p.C2D | c.1A>G; c.9A>G |",
+            false,
+        ),
+        // The matched transcript has no protein change, so the column has nothing to show.
+        ([false, false, true], "| v | c.9A>G |", true),
+    ] {
+        let text = search_page(biomcp_types::VariantPage::SCHEMA, rows(marks));
+        assert!(text.contains(cells), "{marks:?}: {text}");
+        assert_eq!(text.contains(left), says, "{marks:?}: {text}");
+    }
+}

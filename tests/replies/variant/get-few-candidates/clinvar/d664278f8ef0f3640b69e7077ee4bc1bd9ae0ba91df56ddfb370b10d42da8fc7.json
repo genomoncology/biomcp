@@ -1,0 +1,50 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=CFTR%5Bgene%5D%20AND%20%22Y1092X%22%5BVRNM%5D&retmode=json&retmax=50&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798063518,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 130,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esearch",
+            "version": "0.3"
+          },
+          "esearchresult": {
+            "count": "3",
+            "retmax": "3",
+            "retstart": "0",
+            "idlist": [
+              "375475",
+              "38728",
+              "7211"
+            ],
+            "translationset": [],
+            "translationstack": [
+              {
+                "term": "CFTR[gene]",
+                "field": "gene",
+                "count": "6604",
+                "explode": "N"
+              },
+              {
+                "term": "\"Y1092X\"[VRNM]",
+                "field": "VRNM",
+                "count": "8",
+                "explode": "N"
+              },
+              "AND"
+            ],
+            "querytranslation": "CFTR[gene] AND \"Y1092X\"[VRNM]"
+          }
+        }
+      }
+    }
+  ]
+}

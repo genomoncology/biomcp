@@ -13,6 +13,7 @@ format: Default CLI reply format. The `--format` flag overrides it.
 hosted_bundle_refresh: Enable scheduled bundle refreshes on a hosted server.
 hosted_bundle_refresh_interval_seconds: Override each hosted bundle's scheduled refresh interval.
 hosted_bundle_recheck_seconds: Check for a missing hosted bundle at this interval.
+hosted_bundle_start_delay_seconds: In BioMCP 1.0.2 or later, wait this long after a hosted server starts before its first scheduled bundle refresh.
 hosted_max_use: Highest reviewed source use category admitted in hosted mode.
 http.allowed_hosts: Host header allowlist inside the `http` object. See [HTTP setup](/getting-started/remote-http/#3-listen-beyond-loopback).
 http_max_calls: Maximum concurrent HTTP calls.

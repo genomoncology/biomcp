@@ -385,6 +385,10 @@ pub(super) const ALLOWED: &[(&str, &str)] = &[
         "Record and replay a multi-file sync whose part exceeds the ordinary record limits through the public Fetch API.",
     ),
     (
+        "crates/biomcp-fetch/tests/bundle/renewal.rs",
+        "Answer while a large copy is replaced, retry a failure and leave nothing of a killed server through the public Fetch API.",
+    ),
+    (
         "crates/biomcp-fetch/tests/bundle/shutdown.rs",
         "Cancel and join server-owned bundle work while preserving caller cancellation independence and published rows through the public Fetch API.",
     ),

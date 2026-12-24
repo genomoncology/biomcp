@@ -2,7 +2,7 @@
   "feature": "drug-recall",
   "story": "Drug recall search widens a drug name by default in one native query whose total is the source's own count, and --exact-term searches the typed name only.",
   "live_check": "public",
-  "verified": "The actual CLI recorded these replies from the public sources on 2026-11-12 with --record (job j38466). Metformin finds 91 recall records widened and 91 as typed: its other names add no records. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: metformin's record adds Glucophage and its salt names; the count stays 91.",
+  "verified": "The actual CLI recorded these replies from the public sources on 2026-11-12 with --record (job j38466). Metformin finds 91 recall records widened and 91 as typed: its other names add no records. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: metformin's record adds Glucophage and its salt names; the count stays 91. Recall replies read again on 2026-12-23 (1666): still 91 both ways.",
   "replay": "drug/recall-widened-names",
   "steps": [
     {

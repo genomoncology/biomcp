@@ -1,0 +1,52 @@
+{
+  "method": "GET",
+  "source": "orphadata",
+  "url": "https://api.orphadata.com/rd-natural_history/orphacodes/586",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "__count": 1,
+            "__licence": {
+              "identifier": "CC-BY-4.0",
+              "link": "https://creativecommons.org/licenses/by/4.0",
+              "name": "Creative Commons Attribution 4.0 International"
+            },
+            "results": {
+              "DisorderGroup": "Disorder",
+              "ORPHAcode": 586,
+              "OrphanetURL": "https://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=en&Expert=586",
+              "Preferred term": "Synthetic disorder 586",
+              "Typology": "Disease",
+              "Date": "2026-12-14 08:14:34",
+              "AverageAgeOfOnset": [
+                "Childhood",
+                "Adult"
+              ],
+              "TypeOfInheritance": [
+                "X-linked recessive"
+              ]
+            }
+          },
+          "datasetCategory": {
+            "lang": "en",
+            "name": "Natural history of rare diseases"
+          },
+          "parameters": {
+            "path": {
+              "ORPHAcode": 586
+            },
+            "query": {}
+          },
+          "uri": "https://api.orphadata.com/rd-natural_history/orphacodes/586"
+        }
+      }
+    }
+  ]
+}

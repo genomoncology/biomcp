@@ -150,6 +150,7 @@ crates/biomcp-adapters/src/faers/detail.rs::Detail | adapter-result | seeded: an
 crates/biomcp-adapters/src/faers/detail.rs::Detail.url | the credential-free request URL BioMCP built and fetched for this report
 crates/biomcp-adapters/src/faers/positions.rs::Positions | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/faers/search.rs::Page | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/faers/search.rs::Page.reported | BioMCP counts the suspect-role matches it checked whose reported product carries a typed name; no publisher field states it.
 crates/biomcp-adapters/src/faers/search.rs::Page.unread | positions among the suspect-role candidates, newest first, of reports BioMCP could not read because each alone was over its reply size limit: a reply status of BioMCP's own reads
 crates/biomcp-adapters/src/faers/search.rs::SearchResult | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/faers/suspect.rs::CandidateCap | adapter-result | seeded: an adapter result or an exposed decode row
@@ -175,6 +176,7 @@ crates/biomcp-adapters/src/fda_drug_recall/mod.rs::Failure | adapter-result | se
 crates/biomcp-adapters/src/fda_drug_recall/mod.rs::Failure.identity_field | the field whose returned recall identity BioMCP refused
 crates/biomcp-adapters/src/fda_drug_recall/mod.rs::Page | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/fda_drug_recall/mod.rs::Page.consumed | how many native records BioMCP read on the page, so the next page starts after them
+crates/biomcp-adapters/src/fda_drug_recall/mod.rs::Page.named | the publisher's count of the matched records that carry the typed name, read by a second request: an aggregate
 crates/biomcp-adapters/src/fda_dsc/read.rs::Communications | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/fda_dsc/read.rs::Communications.hint | BioMCP's sentence on what FDA's list holds, where it starts and FDA's terms
 crates/biomcp-adapters/src/fda_dsc/seed.rs::SearchRow | adapter-result | seeded: an adapter result or an exposed decode row
@@ -273,6 +275,8 @@ crates/biomcp-adapters/src/ols/ancestors.rs::Ancestors | adapter-result | seeded
 crates/biomcp-adapters/src/ols/descendants.rs::DescendantLookup | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::Descendants | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::Descendants.ids | name-resolution: descendant identifiers folded to the case the local bundle index uses, a lookup set BioMCP builds
+crates/biomcp-adapters/src/ols/diseases.rs::NameScope | name-resolution | what a typed name is to a MONDO disease (label, exact, broad, narrow or related synonym), read to decide if the name opens it and to word the notice
+crates/biomcp-adapters/src/ols/diseases.rs::NamedDisease | adapter-result | a MONDO disease that carries a typed name, with what MONDO says the name is: an adapter result holding a source header
 crates/biomcp-adapters/src/ols/get.rs::Record | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/named.rs::NamedTerms | adapter-result | the OLS terms named exactly as typed, with the ontologies asked: an adapter result holding disease headers
 crates/biomcp-adapters/src/ols/search.rs::SearchPage | adapter-result | seeded: an adapter result or an exposed decode row

@@ -1,0 +1,107 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/search?q=Marfan%20syndrome&ontology=mondo&exact=true&rows=50",
+  "exchanges": [
+    {
+      "fetched": 1798063554,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 392,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "response": {
+            "docs": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0007947",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0007947",
+                "description": [
+                  "A disorder of the connective tissue. Connective tissue provides strength and flexibility to structures throughout the body such as bones, ligaments, muscles, walls of blood vessels, and heart valves. Marfan syndrome affects most organs and tissues, especially the skeleton, lungs, eyes, heart, and the large blood vessel that distributes blood from the heart to the rest of the body (the aorta). It is caused by mutations in the FBN1 gene, which provides instructions for making a protein called fibrillin-1. Marfan syndrome is inherited in an autosomal dominant pattern. At least 25% of cases are due to a new (de novo) mutation. Treatment is based on the signs and symptoms in each person."
+                ],
+                "label": "Marfan syndrome",
+                "obo_id": "MONDO:0007947",
+                "type": "class",
+                "exact_synonyms": [
+                  "MFS",
+                  "MFS1",
+                  "Marfan syndrome type 1",
+                  "Marfan syndrome",
+                  "Marfan syndrome, type 1",
+                  "Marfan's syndrome"
+                ]
+              }
+            ],
+            "numFound": 1,
+            "start": 0
+          },
+          "responseHeader": {
+            "QTime": 0,
+            "status": 0
+          },
+          "facet_counts": {
+            "facet_fields": {
+              "ontologyPreferredPrefix": [
+                "MONDO",
+                "1"
+              ],
+              "isDefiningOntology": [
+                "true",
+                "1"
+              ],
+              "ontologyId": [
+                "medgen",
+                "2",
+                "ordo",
+                "2",
+                "ncit",
+                "2",
+                "efo",
+                "1",
+                "pride",
+                "1",
+                "hgnc",
+                "1",
+                "gexo",
+                "1",
+                "reto",
+                "1",
+                "bao",
+                "1",
+                "mesh",
+                "1",
+                "mondo",
+                "1",
+                "cco",
+                "1",
+                "rexo",
+                "1",
+                "omit",
+                "1",
+                "clo",
+                "1",
+                "doid",
+                "1"
+              ],
+              "ontologyIri": [
+                "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+                "1"
+              ],
+              "isObsolete": [
+                "false",
+                "1"
+              ],
+              "type": [
+                "class",
+                "1"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

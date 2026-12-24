@@ -1,6 +1,7 @@
 //! Source-native drug recall search and exact retrieval.
 use super::empty;
-use crate::{Ctx, Outcome, status};
+use crate::{Ctx, Outcome, count_text::grouped, status};
+use biodata::Text;
 use biomcp_adapters::fda_drug_recall as source;
 use biomcp_fetch::{Leg, RequestError};
 use biomcp_types::Paged;
@@ -9,7 +10,19 @@ use biomcp_types::{
     DrugGet, DrugRecallPage, DrugSearch, DrugSource, PageInfo, Request, Source, SourceState,
     Status, StepKind,
 };
-pub(super) fn search(cx: &Ctx<'_>, q: &DrugSearch) -> Outcome {
+
+/// The order every page of a widened search follows, settled by its first page.
+#[derive(Clone, Copy, serde::Serialize, serde::Deserialize)]
+enum Order {
+    /// The records that carry the typed name, then the rest, each part newest first.
+    NamedFirst { named: u64, total: u64 },
+    /// Newest first: which records carry the typed name could not be read.
+    Newest,
+}
+
+/// Search recalls. A search a person asked for puts the records that carry the typed name first
+/// (1666); `named_first` is false for a get, which reads these rows only to find a record.
+pub(super) fn search(cx: &Ctx<'_>, q: &DrugSearch, named_first: bool) -> Outcome {
     let mut out = empty(
         (DrugRecallPage {
             count_unit: biomcp_types::DrugRecallCountUnit::RecallRecords,
@@ -29,7 +42,7 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DrugSearch) -> Outcome {
     };
     let leg = cx.fetch.leg(&source::SPEC, deadline).fresh(cx.fresh);
     let result = match widened.as_mut() {
-        Some(saved) => widened_page(&leg, q, saved),
+        Some(saved) => widened_page(&leg, q, saved, named_first),
         None => source::search_names(&leg, q, &typed(q)),
     };
     let error = result.as_ref().err().copied();
@@ -75,6 +88,7 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DrugSearch) -> Outcome {
     }
     finish(&mut out, leg, error);
     status::search(&mut out);
+    let order = widened.as_ref().and_then(|saved| saved.step);
     if let Some(saved) = widened {
         super::widen::finish(query, saved, SEARCHED, &mut out);
     }
@@ -84,7 +98,7 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DrugSearch) -> Outcome {
             .iter_mut()
             .find(|report| report.source == Source::FdaDrugRecall)
     {
-        report.guide("Newest drug recall initiation date first.");
+        report.guide(order_note(order, query.query().map_or("", Text::as_str)));
     }
     command.finish(deadline.remaining());
     out
@@ -115,18 +129,75 @@ fn record_steps(fresh: bool, items: &[biomcp_types::DrugRecallHeader], out: &mut
 /// How the names were searched, for the one notice.
 const SEARCHED: &str = "one recall query";
 
-/// Search the name group; after a refusal, search the typed name alone and keep it.
+/// Search the name group in the order its first page settled; after a refusal, search the typed
+/// name alone and keep it.
 fn widened_page(
     leg: &Leg<'_>,
     q: &DrugSearch,
-    saved: &mut super::widen::Saved<()>,
+    saved: &mut super::widen::Saved<Order>,
+    named_first: bool,
 ) -> Result<source::Page, RequestError> {
-    let result = source::search_names(leg, q, &saved.names);
-    if saved.names.len() < 2 || !super::search_names::rejected(result.as_ref().err()) {
-        return result;
+    let typed = q.query().filter(|typed| {
+        named_first
+            && saved.names.len() > 1
+            && saved
+                .names
+                .iter()
+                .any(|name| name.as_str().eq_ignore_ascii_case(typed.as_str()))
+    });
+    let result = match (typed, saved.step) {
+        (None, _) | (_, Some(Order::Newest)) => source::search_names(leg, q, &saved.names),
+        (Some(typed), _) if q.offset() == 0 => source::first_page(leg, q, &saved.names, typed),
+        (Some(typed), step) => {
+            let known = match step {
+                Some(Order::NamedFirst { named, total }) => Some((named, total)),
+                _ => None,
+            };
+            source::later_page(leg, q, &saved.names, typed, known)
+        }
+    };
+    match result {
+        Ok(page) => {
+            if typed.is_some() && page.total > 0 {
+                saved.step = Some(page.named.map_or(Order::Newest, |named| Order::NamedFirst {
+                    named,
+                    total: page.total,
+                }));
+            }
+            Ok(page)
+        }
+        // A page after an answered first one keeps its names: the typed name alone has another
+        // total.
+        Err(error)
+            if saved.names.len() > 1
+                && !matches!(saved.step, Some(Order::NamedFirst { .. }))
+                && super::search_names::rejected(Some(&error)) =>
+        {
+            saved.reject(q);
+            source::search_names(leg, q, &saved.names)
+        }
+        Err(error) => Err(error),
     }
-    saved.reject(q);
-    source::search_names(leg, q, &saved.names)
+}
+
+/// Say how the records are ordered and how many mention `name` when not all of them do. The name
+/// is quoted because a search that found nothing is tried again with a name nobody typed.
+fn order_note(order: Option<Order>, name: &str) -> String {
+    const NEWEST: &str = "Newest drug recall initiation date first.";
+    match order {
+        Some(Order::NamedFirst { named: 0, total }) => {
+            format!("0 of {} recalls mention {name:?}. {NEWEST}", grouped(total))
+        }
+        Some(Order::NamedFirst { named, total }) if named < total => format!(
+            "{} of {} recalls mention {name:?}, alone or in a longer name, and come first, so newer ones may follow. Each part is newest initiation date first.",
+            grouped(named),
+            grouped(total)
+        ),
+        Some(Order::Newest) => {
+            format!("How many recalls mention {name:?} couldn't be read. {NEWEST}")
+        }
+        _ => NEWEST.into(),
+    }
 }
 pub(super) fn get(cx: &Ctx<'_>, q: &DrugGet) -> Outcome {
     let mut out = empty(biomcp_types::DrugRecallCard::into_reply(q.clone(), None));

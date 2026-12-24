@@ -1,0 +1,62 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22metformin%22%20OR%20openfda.brand_name%3A%22metformin%22%20OR%20openfda.generic_name%3A%22metformin%22%29&limit=3&skip=0&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068369,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 3,
+              "total": 91
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0657-2026",
+              "event_id": "99233",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Boehringer Ingelheim Pharmaceuticals, Inc.",
+              "product_description": "Synjardy XR Tablets (empagliflozin and metformin hydrochloride extended-release tablets), 12.5/1000 mg, 60 Tablets per Bottle, Rx only, Distributed by: Boehringer Ingelheim Pharmaceuticals, Inc., Ridgefield, CT 06877 USA.  NDC: 00597-0300-45",
+              "recall_initiation_date": "20260612",
+              "report_date": "20260708"
+            },
+            {
+              "recall_number": "D-0328-2025",
+              "event_id": "96474",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Metformin Hydrochloride Extended-Release Tablets 1000mg, 90-count bottle. Manufactured by: Glenmark Pharmaceuticals Limited, Pithampur, Madhya Pradesh 454775, India, Manufactured for: Glenmark Pharmaceuticals Inc. USA, Mahwah, NJ 07430. NDC 68462-521-90.",
+              "recall_initiation_date": "20250313",
+              "report_date": "20250416"
+            },
+            {
+              "recall_number": "D-0292-2025",
+              "event_id": "96313",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "A-S Medication Solutions LLC",
+              "product_description": "METFORMIN HYDROCHLORIDE EXTENDED- RELEASE 500MG, 180 TABLETS, Packaged BY: A-S Medication Solutions, Libertyville, IL 60048 NDC 50090-1494-3.",
+              "recall_initiation_date": "20250225",
+              "report_date": "20250402"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

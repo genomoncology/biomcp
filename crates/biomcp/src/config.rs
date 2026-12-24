@@ -533,7 +533,7 @@ fn configured_secret(
             value
                 .into_os_string()
                 .into_string()
-                .map(Secret::new)
+                .map(Secret::from_environment)
                 .map_err(|_| biomcp_fetch::InputError::CredentialEncoding)
         })
         .transpose()

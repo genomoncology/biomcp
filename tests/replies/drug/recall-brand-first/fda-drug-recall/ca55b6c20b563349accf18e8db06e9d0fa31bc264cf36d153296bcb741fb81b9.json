@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Semaglutide%22%20OR%20openfda.brand_name%3A%22Semaglutide%22%20OR%20openfda.generic_name%3A%22Semaglutide%22%20OR%20product_description%3A%22NN9535%22%20OR%20openfda.brand_name%3A%22NN9535%22%20OR%20openfda.generic_name%3A%22NN9535%22%20OR%20product_description%3A%22Wegovy%22%20OR%20openfda.brand_name%3A%22Wegovy%22%20OR%20openfda.generic_name%3A%22Wegovy%22%20OR%20product_description%3A%22NN-9535%22%20OR%20openfda.brand_name%3A%22NN-9535%22%20OR%20openfda.generic_name%3A%22NN-9535%22%20OR%20product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%20OR%20product_description%3A%22Kayshild%22%20OR%20openfda.brand_name%3A%22Kayshild%22%20OR%20openfda.generic_name%3A%22Kayshild%22%20OR%20product_description%3A%22Rybelsus%22%20OR%20openfda.brand_name%3A%22Rybelsus%22%20OR%20openfda.generic_name%3A%22Rybelsus%22%20OR%20product_description%3A%22NNC0480%200389%22%20OR%20openfda.brand_name%3A%22NNC0480%200389%22%20OR%20openfda.generic_name%3A%22NNC0480%200389%22%29%20AND%20NOT%20%28product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%29&limit=10&skip=29&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068339,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 29,
+              "limit": 10,
+              "total": 59
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0119-2026",
+              "event_id": "97808",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "Semaglutide Injection, 5 mg/2 mL (2.5 mg/mL), 2mL Multidose Vial, For Subcutaneous Use, Rx Only, Mfd by: ProRx, 619 Jeffers Cir, Exton, PA 19341.  NDC:  84139-225-02",
+              "recall_initiation_date": "20251015",
+              "report_date": "20251105"
+            },
+            {
+              "recall_number": "D-0091-2026",
+              "event_id": "97369",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "GenoGenix  LLC",
+              "product_description": "Semaglutide for Injection, a) 20 mg b) 20 mg/mL, 10 mL Multi-Dose Vials, GenoGenix, LLC, 2840 NW 2nd Ave Ste 204 Boca Raton, FL 33431-6692. Also labeled as manufactured for Synergy Wellness, 20 mg, 10mL vial lyophilized.",
+              "recall_initiation_date": "20250730",
+              "report_date": "20251015"
+            },
+            {
+              "recall_number": "D-0083-2026",
+              "event_id": "97369",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "GenoGenix  LLC",
+              "product_description": "Semaglutide with B12 for Injection, all strengths and presentations, GenoGenix, LLC, 2840 NW 2nd Ave Ste 204 Boca Raton, FL 33431-6692.",
+              "recall_initiation_date": "20250730",
+              "report_date": "20251015"
+            },
+            {
+              "recall_number": "D-0563-2025",
+              "event_id": "97292",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AEQUITA PHARMACY",
+              "product_description": "Semaglutide +Cyanocobalamin 1.5 mg + 0.25mg/0.5 mL Inj Sol, Inject 0.5 mL (50 units on syringe) subcutaneously, Sterile, 2 mL Multi Dose Vial, Refrigerate, Do not freeze, Aequita Pharmacy LLC, Kirkland, WA 98034.",
+              "recall_initiation_date": "20250718",
+              "report_date": "20250813"
+            },
+            {
+              "recall_number": "D-0564-2025",
+              "event_id": "97292",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AEQUITA PHARMACY",
+              "product_description": "Semaglutide + Cyanocobalamin injection solution, 2.21 mg + 0.25mg/0.5 mL Inj Sol, Inject 0.5 mL (50 units on syringe) subcutaneously, Sterile, 2 mL Multi Dose Vial, Refrigerate, Do not freeze, Aequita Pharmacy LLC, Kirkland, WA 98034.",
+              "recall_initiation_date": "20250718",
+              "report_date": "20250813"
+            },
+            {
+              "recall_number": "D-0562-2025",
+              "event_id": "97292",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AEQUITA PHARMACY",
+              "product_description": "Semaglutide + Cyanocobalamin 0.88 mg + 0.25mg/0.5 mL Inj Sol, Inject 0.5 mL (50 units on syringe) subcutaneously, Sterile, 2 mL Multi Dose Vial, Refrigerate, Do not freeze, Aequita Pharmacy LLC, Kirkland, WA 98034.",
+              "recall_initiation_date": "20250718",
+              "report_date": "20250813"
+            },
+            {
+              "recall_number": "D-0553-2025",
+              "event_id": "97292",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AEQUITA PHARMACY",
+              "product_description": "Semaglutide + Cyanocobalamin 0.22 mg + 0.25mg/0.5 ml Inj Sol, Inject 0.5 mL (50 units on syringe) subcutaneously, Sterile, Multi Dose Vial, Refrigerate, Do not freeze, Aequita Pharmacy LLC, Kirkland, WA 98034.",
+              "recall_initiation_date": "20250718",
+              "report_date": "20250813"
+            },
+            {
+              "recall_number": "D-0561-2025",
+              "event_id": "97292",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AEQUITA PHARMACY",
+              "product_description": "Semaglutide + Cyanocobalamin 0.44 mg + 0.25mg/0.5 mL Inj Sol,  Inject 0.5 mL (50 units on syringe) subcutaneously, Sterile, 2 mL Multi Dose Vial, Refrigerate, Do not freeze, Aequita Pharmacy LLC, Kirkland, WA 98034.",
+              "recall_initiation_date": "20250718",
+              "report_date": "20250813"
+            },
+            {
+              "recall_number": "D-0565-2025",
+              "event_id": "97292",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AEQUITA PHARMACY",
+              "product_description": "Semaglutide + Cyanocobalamin 2.67 mg + 0.25mg/0.5 mL Inj Sol, Inject 0.5 mL (50 units on syringe) subcutaneously, Sterile, 2 mL Multi Dose Vial, Refrigerate, Do not freeze, Aequita Pharmacy LLC, Kirkland, WA 98034.",
+              "recall_initiation_date": "20250718",
+              "report_date": "20250813"
+            },
+            {
+              "recall_number": "D-0608-2025",
+              "event_id": "97202",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Boothwyn Pharmacy LLC",
+              "product_description": "Semaglutide, 2.5 mg/mL injection, 0.8 mL, Boothwyn Pharmacy",
+              "recall_initiation_date": "20250709",
+              "report_date": "20250910"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

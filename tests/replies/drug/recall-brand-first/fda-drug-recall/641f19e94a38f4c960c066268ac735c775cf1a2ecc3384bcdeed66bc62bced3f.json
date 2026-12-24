@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Semaglutide%22%20OR%20openfda.brand_name%3A%22Semaglutide%22%20OR%20openfda.generic_name%3A%22Semaglutide%22%20OR%20product_description%3A%22NN9535%22%20OR%20openfda.brand_name%3A%22NN9535%22%20OR%20openfda.generic_name%3A%22NN9535%22%20OR%20product_description%3A%22Wegovy%22%20OR%20openfda.brand_name%3A%22Wegovy%22%20OR%20openfda.generic_name%3A%22Wegovy%22%20OR%20product_description%3A%22NN-9535%22%20OR%20openfda.brand_name%3A%22NN-9535%22%20OR%20openfda.generic_name%3A%22NN-9535%22%20OR%20product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%20OR%20product_description%3A%22Kayshild%22%20OR%20openfda.brand_name%3A%22Kayshild%22%20OR%20openfda.generic_name%3A%22Kayshild%22%20OR%20product_description%3A%22Rybelsus%22%20OR%20openfda.brand_name%3A%22Rybelsus%22%20OR%20openfda.generic_name%3A%22Rybelsus%22%20OR%20product_description%3A%22NNC0480%200389%22%20OR%20openfda.brand_name%3A%22NNC0480%200389%22%20OR%20openfda.generic_name%3A%22NNC0480%200389%22%29%20AND%20NOT%20%28product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%29&limit=10&skip=19&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068339,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 19,
+              "limit": 10,
+              "total": 59
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0392-2026",
+              "event_id": "98496",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "New Life Pharma LLC",
+              "product_description": "Semaglutide Inj, 2mg x 10, Sterile Multi-Dose Vial, Rx only, Nomida, 25055 W Valley Pkwy, Suite 106, Olathe, KS 66061, NDC 84223-001-07.",
+              "recall_initiation_date": "20260226",
+              "report_date": "20260311"
+            },
+            {
+              "recall_number": "D-0380-2026",
+              "event_id": "98438",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Harbin Jixianglong Biotech Co., Ltd.",
+              "product_description": "Semaglutide,  For Rx compounding use only, packaged in a) 1g, NDC 84385-106-01; b) 5g, NDC 84385-106-02; c) 10g, NDC 84385-106-06; d) 25g, NDC 84385-106-03; d) 50g, NDC 84385-106-04; e) 100g, NDC 84385-106-05Manufacturer: Harbin Jixianglong Biotech Co., Ltd., North of Baoan Road, East of Changqing Street, Limin Development Zone, Harbin, China.",
+              "recall_initiation_date": "20260213",
+              "report_date": "20260311"
+            },
+            {
+              "recall_number": "D-0379-2026",
+              "event_id": "98438",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Harbin Jixianglong Biotech Co., Ltd.",
+              "product_description": "Semaglutide, For Rx compounding use only, packaged in a) 1g, NDC 84385-106-01; b) 5g, NDC 84385-106-02; c) 10g, NDC 84385-106-06; d) 25g, NDC 84385-106-03; d) 50g, NDC 84385-106-04 Manufacturer: Harbin Jixianglong Biotech Co., Ltd., North of Baoan Road, East of Changqing Street, Limin Development Zone, Harbin, China",
+              "recall_initiation_date": "20260213",
+              "report_date": "20260311"
+            },
+            {
+              "recall_number": "D-0245-2026",
+              "event_id": "98100",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Novo Nordisk Inc.",
+              "product_description": "Wegovy (semaglutide) Injection, 1 mg/0.5 mL, 4 Single-Dose Prefilled Pens, Manufactured by: Novo Nordisk A/S, DK-2880 Bagsvaerd, Denmark, Product of Denmark, Novo Nordisk A/S, Novo Nordisk Inc., Plainsboro, NJ 08536, NDC 0169-4501-14",
+              "recall_initiation_date": "20251219",
+              "report_date": "20260107"
+            },
+            {
+              "recall_number": "D-0244-2026",
+              "event_id": "98100",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Novo Nordisk Inc.",
+              "product_description": "Wegovy (semaglutide) Injection, 0.5 mg/0.5 mL, 4 Single-Dose Prefilled Pens, Manufactured by: Novo Nordisk A/S, DK-2880 Bagsvaerd, Denmark, Product of Denmark, Novo Nordisk A/S, Novo Nordisk Inc., Plainsboro, NJ 08536, NDC 0169-4505-14",
+              "recall_initiation_date": "20251219",
+              "report_date": "20260107"
+            },
+            {
+              "recall_number": "D-0115-2026",
+              "event_id": "97808",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "Semaglutide Injection, 10 mg/4 mL (2.5 mg/mL), 4mL Multidose Vial, For Subcutaneous Use, Rx Only, Mfd by: ProRx, 619 Jeffers Cir, Exton, PA 19341.  NDC:  84139-225-04",
+              "recall_initiation_date": "20251015",
+              "report_date": "20251105"
+            },
+            {
+              "recall_number": "D-0116-2026",
+              "event_id": "97808",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "Semaglutide Injection, 6mg/2.4mL (2.5 mg/mL), 2.4mL Multidose Vial, For Subcutaneous Use, Rx Only, Mfd by: ProRx, 619 Jeffers Cir, Exton, PA 19341.  NDC:  84139-225-08",
+              "recall_initiation_date": "20251015",
+              "report_date": "20251105"
+            },
+            {
+              "recall_number": "D-0118-2026",
+              "event_id": "97808",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "Semaglutide Injection, 2.5mg/1mL (2.5 mg/mL), 1mL Multidose Vial, For Subcutaneous Use, Rx Only, Mfd by: ProRx, 619 Jeffers Cir, Exton, PA 19341.  NDC:  84139-225-06",
+              "recall_initiation_date": "20251015",
+              "report_date": "20251105"
+            },
+            {
+              "recall_number": "D-0117-2026",
+              "event_id": "97808",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "Semaglutide Injection, 8mg/3.2mL (2.5 mg/mL), 3.2mL Multidose Vial, For Subcutaneous Use, Rx Only, Mfd by: ProRx, 619 Jeffers Cir, Exton, PA 19341.  NDC:  84139-225-09",
+              "recall_initiation_date": "20251015",
+              "report_date": "20251105"
+            },
+            {
+              "recall_number": "D-0114-2026",
+              "event_id": "97808",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "Semaglutide Injection, 12.5/5mL (2.5 mg/mL), 5mL Multidose Vial, For Subcutaneous Use, Rx Only, Mfd by: ProRx, 619 Jeffers Cir, Exton, PA 19341.  NDC:  84139-225-09",
+              "recall_initiation_date": "20251015",
+              "report_date": "20251105"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/search?q=SLE&ontology=mondo&exact=true&rows=50",
+  "exchanges": [
+    {
+      "fetched": 1798059756,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 686,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "response": {
+            "docs": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0007915",
+                "ontology_name": "mondo",
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0007915",
+                "description": [
+                  "An autoimmune multi-organ disease typically associated with vasculopathy and autoantibody production. Most patients have antinuclear antibodies (ANA). The presence of anti-dsDNA or anti-Smith antibodies are highly-specific."
+                ],
+                "label": "systemic lupus erythematosus",
+                "obo_id": "MONDO:0007915",
+                "type": "class",
+                "exact_synonyms": [
+                  "systemic lupus erythematosus susceptibility to",
+                  "Lupus",
+                  "SLE - lupus erythematosus, systemic",
+                  "SLE",
+                  "disseminated lupus erythematosus",
+                  "lupus erythematosus, systemic",
+                  "systemic lupus erythematosus (disease)",
+                  "systemic lupus erythematosus"
+                ]
+              }
+            ],
+            "numFound": 1,
+            "start": 0
+          },
+          "responseHeader": {
+            "QTime": 0,
+            "status": 0
+          },
+          "facet_counts": {
+            "facet_fields": {
+              "ontologyPreferredPrefix": [
+                "MONDO",
+                "1"
+              ],
+              "isDefiningOntology": [
+                "true",
+                "1"
+              ],
+              "ontologyId": [
+                "ncit",
+                "3",
+                "medgen",
+                "2",
+                "efo",
+                "2",
+                "pride",
+                "2",
+                "cpont",
+                "1",
+                "hp",
+                "1",
+                "mondo",
+                "1",
+                "pr",
+                "1",
+                "cco",
+                "1",
+                "upheno",
+                "1",
+                "wbphenotype",
+                "1",
+                "ordo",
+                "1",
+                "enm",
+                "1",
+                "bmont",
+                "1"
+              ],
+              "ontologyIri": [
+                "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+                "1"
+              ],
+              "isObsolete": [
+                "false",
+                "1"
+              ],
+              "type": [
+                "class",
+                "1"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

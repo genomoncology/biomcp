@@ -1,0 +1,12 @@
+feature: adverse-event-search
+story: When the count of reports that give the brand as the product fails, the search still gives its total and says the second number couldn't be read, never zero.
+replay: adverse-event/faers-brand-count-unread
+live_check: recorded public report reply with an authored outage of the second count
+verified: The first reply is openFDA's of 2026-12-23. The second request's 503 is authored.
+steps:
+  - run: [search, adverse-event, Injectafer, --exact-term, --limit, '1']
+    mcp: [search, adverse-event, Injectafer, --exact-term, --limit, '1']
+    expect:
+      /status: complete
+      /page/total: 4740
+      /sources/0/notices/*/message: {includes: "How many say this name or a longer name couldn't be read."}

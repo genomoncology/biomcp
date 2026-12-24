@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ondansetron%22%20OR%20openfda.brand_name%3A%22Ondansetron%22%20OR%20openfda.generic_name%3A%22Ondansetron%22%20OR%20product_description%3A%22Zofran%22%20OR%20openfda.brand_name%3A%22Zofran%22%20OR%20openfda.generic_name%3A%22Zofran%22%20OR%20product_description%3A%22A04AA01%22%20OR%20openfda.brand_name%3A%22A04AA01%22%20OR%20openfda.generic_name%3A%22A04AA01%22%20OR%20product_description%3A%22Zuplenz%22%20OR%20openfda.brand_name%3A%22Zuplenz%22%20OR%20openfda.generic_name%3A%22Zuplenz%22%20OR%20product_description%3A%22EUR-1025%22%20OR%20openfda.brand_name%3A%22EUR-1025%22%20OR%20openfda.generic_name%3A%22EUR-1025%22%20OR%20product_description%3A%22GR-38032%22%20OR%20openfda.brand_name%3A%22GR-38032%22%20OR%20openfda.generic_name%3A%22GR-38032%22%20OR%20product_description%3A%22GR38032F%22%20OR%20openfda.brand_name%3A%22GR38032F%22%20OR%20openfda.generic_name%3A%22GR38032F%22%20OR%20product_description%3A%22GR-38032F%22%20OR%20openfda.brand_name%3A%22GR-38032F%22%20OR%20openfda.generic_name%3A%22GR-38032F%22%20OR%20product_description%3A%22NSC-757870%22%20OR%20openfda.brand_name%3A%22NSC-757870%22%20OR%20openfda.generic_name%3A%22NSC-757870%22%20OR%20product_description%3A%22Zofran%20odt%22%20OR%20openfda.brand_name%3A%22Zofran%20odt%22%20OR%20openfda.generic_name%3A%22Zofran%20odt%22%20OR%20product_description%3A%22ondansetron%20HCl%22%20OR%20openfda.brand_name%3A%22ondansetron%20HCl%22%20OR%20openfda.generic_name%3A%22ondansetron%20HCl%22%20OR%20product_description%3A%22GR-38032F%2FGR-38032%22%20OR%20openfda.brand_name%3A%22GR-38032F%2FGR-38032%22%20OR%20openfda.generic_name%3A%22GR-38032F%2FGR-38032%22%20OR%20product_description%3A%22Desmethylondansetron%22%20OR%20openfda.brand_name%3A%22Desmethylondansetron%22%20OR%20openfda.generic_name%3A%22Desmethylondansetron%22%20OR%20product_description%3A%22ondansetron%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ondansetron%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ondansetron%20hydrochloride%22%20OR%20product_description%3A%22ondansetron%20hydrochloride%20dihydrate%22%20OR%20openfda.brand_name%3A%22ondansetron%20hydrochloride%20dihydrate%22%20OR%20openfda.generic_name%3A%22ondansetron%20hydrochloride%20dihydrate%22%29&limit=10&skip=0&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068344,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 10,
+              "total": 24
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0246-2026",
+              "event_id": "98233",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Ondansetron Orally Disintegrating Tablets, USP, 4mg, 30 Tablets (3 blistercards each containing 10 tablets), Rx only, Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ 07430, Product of India, NDC 68462-157-13",
+              "recall_initiation_date": "20251230",
+              "report_date": "20260107"
+            },
+            {
+              "recall_number": "D-0239-2026",
+              "event_id": "98141",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Preferred Pharmaceuticals, Inc.",
+              "product_description": "Ondansetron ODT Tablets, USP 4mg,  1x10 unit dose tablets, Mfg: Glenmark Pharmaceuticals Limited, Repackaged by Preferred Pharmaceuticals NDC 68788-8666-01",
+              "recall_initiation_date": "20251117",
+              "report_date": "20251224"
+            },
+            {
+              "recall_number": "D-0146-2024",
+              "event_id": "93359",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Baxter Healthcare Corporation",
+              "product_description": "Ondansetron Injection, USP, 4 mg/2 mL (2 mg/mL), 2 mL per vial, Rx only, Manufactured for: Baxter Healthcare Corporation, Deerfield, IL 60015 USA.  Manufactured by: Baxter Pharmaceuticals India Private Ltd, Ahmedabad 382213, India. NDC 36000-012-25",
+              "recall_initiation_date": "20231114",
+              "report_date": "20231213"
+            },
+            {
+              "recall_number": "D-0312-2023",
+              "event_id": "91466",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Sentara Infusion Services",
+              "product_description": "ONDANSETRON 8MG IN NS 100ML, antimetic, Rx Only, Sentara Home Infusion Pharmacy Services, 535 Independence Pkwy, Ste 300, Chesapeake, VA 23320",
+              "recall_initiation_date": "20221227",
+              "report_date": "20230222"
+            },
+            {
+              "recall_number": "D-0943-2022",
+              "event_id": "90204",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Olympia Compounding Pharmacy dba Olympia Pharmacy",
+              "product_description": "Ondansetron Hydrochloride, 1 mg/mL, Multi-Dose 30 mL vial, Rx Only, Olympia Pharmaceuticals, 6700 Conroy Rd., Ste. 155 Orlando, FL 32835. NDC 73198-0127-30.",
+              "recall_initiation_date": "20220509",
+              "report_date": "20220601"
+            },
+            {
+              "recall_number": "D-1103-2022",
+              "event_id": "89646",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Mckesson Medical-Surgical Inc. Corporate Office",
+              "product_description": "Ondansetron HCL, Tab 8 mg filmcoated, 30-count bottle, Rx only, MFG: Sandoz Pharma, NDC 65862-188-30",
+              "recall_initiation_date": "20220413",
+              "report_date": "20220615"
+            },
+            {
+              "recall_number": "D-0440-2021",
+              "event_id": "87512",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Cardinal Health Inc.",
+              "product_description": "ONDANSETRON HCL 4MG 30; NDC/UPC 65862018730; RX; TABLETS",
+              "recall_initiation_date": "20210315",
+              "report_date": "20210602"
+            },
+            {
+              "recall_number": "D-1691-2019",
+              "event_id": "83074",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "RXQ Compounding LLC",
+              "product_description": "ONDANSETRON 2 MG/ML INJECTION SOLUTION (PFV), 2 ML per vial, RXQ Compounding, 340 West State Street, Unit 9, Athens, OH 45701. NDC: 70731-0158-02",
+              "recall_initiation_date": "20190619",
+              "report_date": "20190814"
+            },
+            {
+              "recall_number": "D-1690-2019",
+              "event_id": "83074",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "RXQ Compounding LLC",
+              "product_description": "ONDANSETRON 2 MG/ML INJECTION SOLUTION (NPF), 20ML per vial, RXQ Compounding, 340 West State Street, Unit 9, Athens, OH 45701. NDC: 70731-0157-20",
+              "recall_initiation_date": "20190619",
+              "report_date": "20190814"
+            },
+            {
+              "recall_number": "D-1794-2019",
+              "event_id": "83136",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Infusion Options, Inc.",
+              "product_description": "ONDANSETRON 8 MG / 50 ml NS IVPB, Rx Only, Infusion Options, Inc. 5924 13the Ave, Brooklyn, NY 11219-4934, 718-283-7233",
+              "recall_initiation_date": "20190612",
+              "report_date": "20190821"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

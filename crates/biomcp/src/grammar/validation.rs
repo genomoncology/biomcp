@@ -385,6 +385,9 @@ pub(super) fn checked_invalid(
                     })
                 });
             super::recovery::next(&mut arguments, corrected);
+            if let Some(needs) = super::recovery::needs((verb, entity), &arguments.next) {
+                arguments.message = Some(needs);
+            }
             arguments
         })
         .map(UsageError::Arguments)

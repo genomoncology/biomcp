@@ -1,0 +1,155 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/alleles?ClinVar.variationId=449657&fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1798061355,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 139,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "@id": "http://reg.genome.network/allele/CA658656509",
+            "communityStandardTitle": [
+              "NM_000243.3(MEFV):c.2080_2082delinsGTA (p.Met694Val)"
+            ],
+            "externalRecords": {
+              "ClinVarVariations": [
+                {
+                  "@id": "http://www.ncbi.nlm.nih.gov/clinvar/variation/449657",
+                  "RCV": [
+                    "RCV000519280"
+                  ],
+                  "variationId": 449657
+                }
+              ],
+              "dbSNP": [
+                {
+                  "@id": "http://www.ncbi.nlm.nih.gov/snp/1555458284",
+                  "rs": 1555458284
+                }
+              ]
+            },
+            "genomicAlleles": [
+              {
+                "chromosome": "16",
+                "coordinates": [
+                  {
+                    "allele": "TAC",
+                    "end": 3243407,
+                    "referenceAllele": "CAT",
+                    "start": 3243404
+                  }
+                ],
+                "hgvs": [
+                  "NC_000016.10:g.3243405_3243407delinsTAC",
+                  "CM000678.2:g.3243405_3243407delinsTAC"
+                ],
+                "referenceGenome": "GRCh38",
+                "referenceSequence": "http://reg.genome.network/refseq/RS000064"
+              },
+              {
+                "chromosome": "16",
+                "coordinates": [
+                  {
+                    "allele": "TAC",
+                    "end": 3293407,
+                    "referenceAllele": "CAT",
+                    "start": 3293404
+                  }
+                ],
+                "hgvs": [
+                  "NC_000016.9:g.3293405_3293407delinsTAC",
+                  "CM000678.1:g.3293405_3293407delinsTAC"
+                ],
+                "referenceGenome": "GRCh37",
+                "referenceSequence": "http://reg.genome.network/refseq/RS000040"
+              },
+              {
+                "chromosome": "16",
+                "coordinates": [
+                  {
+                    "allele": "TAC",
+                    "end": 3233408,
+                    "referenceAllele": "CAT",
+                    "start": 3233405
+                  }
+                ],
+                "hgvs": [
+                  "NC_000016.8:g.3233406_3233408delinsTAC"
+                ],
+                "referenceGenome": "NCBI36",
+                "referenceSequence": "http://reg.genome.network/refseq/RS000016"
+              },
+              {
+                "coordinates": [
+                  {
+                    "allele": "GTA",
+                    "end": 18223,
+                    "referenceAllele": "ATG",
+                    "start": 18220
+                  }
+                ],
+                "hgvs": [
+                  "NG_007871.1:g.18221_18223delinsGTA",
+                  "LRG_190:g.18221_18223delinsGTA"
+                ],
+                "referenceSequence": "http://reg.genome.network/refseq/RS000680"
+              }
+            ],
+            "transcriptAlleles": [
+              {
+                "MANE": {
+                  "maneVersion": "1.5",
+                  "maneStatus": "MANE Select",
+                  "nucleotide": {
+                    "Ensembl": {
+                      "hgvs": "ENST00000219596.6:c.2080_2082delinsGTA"
+                    },
+                    "RefSeq": {
+                      "hgvs": "NM_000243.3:c.2080_2082delinsGTA"
+                    }
+                  },
+                  "protein": {
+                    "Ensembl": {
+                      "hgvs": "ENSP00000219596.1:p.Met694Val"
+                    },
+                    "RefSeq": {
+                      "hgvs": "NP_000234.1:p.Met694Val"
+                    }
+                  }
+                }
+              },
+              {
+                "MANE": {
+                  "maneVersion": "1.5",
+                  "maneStatus": "MANE Select",
+                  "nucleotide": {
+                    "Ensembl": {
+                      "hgvs": "ENST00000219596.6:c.2080_2082delinsGTA"
+                    },
+                    "RefSeq": {
+                      "hgvs": "NM_000243.3:c.2080_2082delinsGTA"
+                    }
+                  },
+                  "protein": {
+                    "Ensembl": {
+                      "hgvs": "ENSP00000219596.1:p.Met694Val"
+                    },
+                    "RefSeq": {
+                      "hgvs": "NP_000234.1:p.Met694Val"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -112,7 +112,9 @@ fn local_write_busy_keeps_the_checked_live_reply_and_deadline() {
     expire(&path);
     let connection = Connection::open(&path).unwrap();
     connection.execute_batch("BEGIN IMMEDIATE").unwrap();
-    let deadline = fetch.deadline(Duration::from_millis(500));
+    // The save may take only a small part of this budget (1664).
+    let budget = Duration::from_secs(10);
+    let deadline = fetch.deadline(budget);
     let (reply, report) = thread::scope(|scope| {
         let worker = scope.spawn(|| {
             let leg = fetch.leg(spec, deadline);
@@ -135,7 +137,10 @@ fn local_write_busy_keeps_the_checked_live_reply_and_deadline() {
         Ok(reply) => {
             assert!(reply.answer);
             assert_eq!(report.cache_problems, [CacheError::Busy]);
-            assert!(deadline.remaining() < Duration::from_millis(20));
+            assert!(
+                deadline.remaining() > budget / 2,
+                "the question waited for the held store"
+            );
             assert!(report.failures.is_empty());
         }
     }
@@ -485,7 +490,7 @@ fn busy_read_is_a_miss_before_the_live_deadline() {
     let access = fetch.cache_access().unwrap();
     let report = thread::scope(|scope| {
         let worker = access
-            .admit(deadline, || {
+            .admit(deadline, |_| {
                 let worker = scope.spawn(|| {
                     let leg = fetch.leg(spec, deadline);
                     assert!(

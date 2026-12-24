@@ -1,0 +1,146 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=%22Injectafer%22%20OR%20drugbank.synonyms%3A%22Injectafer%22%20OR%20gtopdb.synonyms%3A%22Injectafer%22%20OR%20drugcentral.synonyms%3A%22Injectafer%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Injectafer%22&size=50&fields=drugbank.name%2Cdrugbank.synonyms%2Cchembl.pref_name%2Cchembl.molecule_type%2Cchembl.molecule_synonyms%2Cdrugcentral.synonyms%2Cgtopdb.name%2Cgtopdb.type%2Cgtopdb.synonyms%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Copenfda.generic_name%2Copenfda.brand_name",
+  "exchanges": [
+    {
+      "fetched": 1798061964,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 306,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "took": 3,
+          "total": 6,
+          "max_score": 17.677261,
+          "hits": [
+            {
+              "_id": "0517-0602",
+              "_score": 17.677261,
+              "ndc": {
+                "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                "nonproprietaryname": "Ferric Carboxymaltose Injection",
+                "producttypename": "HUMAN PRESCRIPTION DRUG",
+                "proprietaryname": "Injectafer"
+              }
+            },
+            {
+              "_id": "0517-0620",
+              "_score": 17.662651,
+              "ndc": {
+                "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                "nonproprietaryname": "Ferric Carboxymaltose",
+                "producttypename": "HUMAN PRESCRIPTION DRUG",
+                "proprietaryname": "Injectafer"
+              }
+            },
+            {
+              "_id": "0517-0650",
+              "_score": 17.153797,
+              "ndc": {
+                "_license": "https://www.fda.gov/AboutFDA/AboutThisWebsite/WebsitePolicies/default.htm#linking",
+                "nonproprietaryname": "Ferric Carboxymaltose Injection",
+                "producttypename": "HUMAN PRESCRIPTION DRUG",
+                "proprietaryname": "Injectafer"
+              }
+            },
+            {
+              "_id": "C3665032",
+              "_score": 17.153797
+            },
+            {
+              "_id": "MFBBZTDYOYZJGB-HAONTEFVSA-L",
+              "_score": 7.054391,
+              "drugbank": {
+                "_license": "https://bit.ly/3Hikpvm",
+                "name": "Ferric carboxymaltose",
+                "synonyms": [
+                  "Ferric carboxymaltose",
+                  "Iron carboxymaltose",
+                  "Iron dextri-maltose"
+                ]
+              },
+              "drugcentral": {
+                "_license": "http://bit.ly/2SeEhUy",
+                "synonyms": [
+                  "ferric carboxymaltose",
+                  "injectafer",
+                  "iron dextri-maltose",
+                  "ferinject"
+                ]
+              },
+              "unii": {
+                "_license": "http://bit.ly/2Pg8Oo9",
+                "display_name": "FERRIC CARBOXYMALTOSE",
+                "ingredient_type": "INGREDIENT SUBSTANCE"
+              }
+            },
+            {
+              "_id": "CHEMBL2108597",
+              "_score": 6.4271784,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_synonyms": [
+                  {
+                    "molecule_synonym": "Carboximaltosa ferrica",
+                    "syn_type": "INN_SPANISH",
+                    "synonyms": "CARBOXIMALTOSA FERRICA"
+                  },
+                  {
+                    "molecule_synonym": "Carboxymaltose ferrique",
+                    "syn_type": "INN_FRENCH",
+                    "synonyms": "CARBOXYMALTOSE FERRIQUE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "FDA",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "INN",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "JAN",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "OTHER",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "USAN",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Injectafer",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "INJECTAFER"
+                  },
+                  {
+                    "molecule_synonym": "Iron dextri-maltose",
+                    "syn_type": "OTHER",
+                    "synonyms": "IRON DEXTRI-MALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "VIT-45",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "VIT-45"
+                  }
+                ],
+                "molecule_type": "Unknown",
+                "pref_name": "FERRIC CARBOXYMALTOSE"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

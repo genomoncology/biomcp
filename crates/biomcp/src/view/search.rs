@@ -1,10 +1,10 @@
 //! The columns that lead each search table: the record's ID, its title, then what tells rows apart.
 use biomcp_types::{
-    AdverseEventPage, ArticlePage, AuthorPage, BiomarkerPage, DiagnosticPage, DiseasePage,
-    DrugCrlPage, DrugFdaPage, DrugPage, DrugPurpleBookPage, DrugRecallPage,
-    DrugSafetyCommunicationPage, DrugSafetySignalPage, DrugWhoPage, DrugWithdrawalPage, GenePage,
-    NciTrialPage, OrganizationPage, PgxPage, PhenotypePage, ProteinPage, ResponseBody, StudyPage,
-    TrialPage, VariantPage,
+    AdverseEventPage, ArticlePage, AuthorPage, BiomarkerPage, DiagnosticCompanion, DiagnosticPage,
+    DiseasePage, DrugCrlPage, DrugFdaPage, DrugPage, DrugPurpleBookPage, DrugPurpleBookProducts,
+    DrugRecallPage, DrugSafetyCommunicationPage, DrugSafetySignalPage, DrugWhoPage,
+    DrugWithdrawalPage, GenePage, GwasPage, NciTrialPage, OrganizationPage, PgxDiscovery, PgxPage,
+    PhenotypePage, ProteinPage, ResponseBody, StudyPage, TrialPage, VariantPage,
 };
 
 /// The most columns a search table shows.
@@ -14,6 +14,10 @@ pub(super) const WIDEST: usize = 8;
 /// An empty name takes the field's own.
 pub(super) type Column = (&'static str, &'static str);
 
+/// The list whose records say whether the search matched them, and what the note under a table
+/// calls the values of those it did not.
+pub(super) const MATCHED: (&str, &str) = ("transcripts", "other transcripts' changes");
+
 /// Columns in order; a table that must leave fields out shows the first eight its rows hold.
 pub(super) fn columns(schema: &str) -> Option<&'static [Column]> {
     SEARCHES
@@ -21,6 +25,23 @@ pub(super) fn columns(schema: &str) -> Option<&'static [Column]> {
         .find(|(name, _)| *name == schema)
         .map(|(_, columns)| *columns)
 }
+
+/// What stands between the values of one cell. A search's values can hold commas, as the
+/// condition "Carcinoma, Non-Small-Cell Lung" does.
+pub(super) fn between(schema: &str) -> &'static str {
+    if columns(schema).is_some() || LISTS.contains(&schema) {
+        "; "
+    } else {
+        ", "
+    }
+}
+/// Searches with lists in their rows and no leading columns of their own.
+const LISTS: &[&str] = &[
+    DiagnosticCompanion::SCHEMA,
+    DrugPurpleBookProducts::SCHEMA,
+    GwasPage::SCHEMA,
+    PgxDiscovery::SCHEMA,
+];
 
 const SEARCHES: &[(&str, &[Column])] = &[
     (
@@ -56,6 +77,7 @@ const SEARCHES: &[(&str, &[Column])] = &[
         &[
             ("pmid", ""),
             ("header/title", ""),
+            ("sentence/text", "Sentence"),
             ("header/journal", ""),
             ("header/date", ""),
             ("header/first_author", ""),

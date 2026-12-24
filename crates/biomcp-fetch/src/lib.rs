@@ -157,6 +157,8 @@ pub struct FetchConfig {
     pub hosted_bundle_refresh: bool,
     /// Seconds between hosted schedule checks for a bundle without a stored copy.
     pub hosted_bundle_recheck_seconds: std::num::NonZeroU32,
+    /// Seconds a server waits after it starts before its first scheduled bundle refresh.
+    pub hosted_bundle_start_delay_seconds: std::num::NonZeroU32,
     /// Maximum stored reply body bytes, enforced when a reply is written.
     pub reply_cache_max_bytes: u64,
     /// Days after a publisher dataset date before replies flag old data.

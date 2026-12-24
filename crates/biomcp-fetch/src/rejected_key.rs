@@ -17,8 +17,10 @@ pub struct RejectedKey {
 /// Where the refused key came from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum KeyHolder {
-    /// The person running BioMCP on their own machine.
+    /// The person running BioMCP on their own machine, who saved it in the settings.
     Local,
+    /// The person running BioMCP on their own machine, who set its environment variable.
+    Environment,
     /// The hosted caller, who saved it in their account.
     Caller,
     /// The hosted server, whose key a caller can neither see nor change.
@@ -97,7 +99,11 @@ impl Leg<'_> {
             name,
             detail: refusal(name, status, body)?,
             holder: if !self.fetch.is_hosted() {
-                KeyHolder::Local
+                if self.fetch.secrets.environment_supplied(name) {
+                    KeyHolder::Environment
+                } else {
+                    KeyHolder::Local
+                }
             } else if self.fetch.secrets.caller_supplied(name) {
                 KeyHolder::Caller
             } else {

@@ -55,7 +55,7 @@ pub fn clean(
 ) -> Result<StoreClean, CacheError> {
     let deadline = fetch.deadline(budget);
     let mut store = Store::open(fetch.cache_access()?, deadline)?;
-    let mut counts = store.write(|tx| expired(tx, -1))?;
+    let mut counts = store.write_when_free(|tx| expired(tx, -1))?;
     counts.replies = fetch.clean_expired_replies(deadline)?;
     counts.files = store
         ._access

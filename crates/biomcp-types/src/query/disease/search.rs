@@ -128,7 +128,8 @@ impl TryFrom<SearchFields> for DiseaseSearch {
     }
 }
 impl DiseaseSearch {
-    /// Search OLS for a disease name in the default ontology.
+    /// Search OLS for a disease name in the default ontology, on a page wide enough to show the
+    /// general disease below its kinds: "acute myeloid leukaemia" has it seventh (1669).
     pub fn ols_named(text: &str) -> Result<Self, QueryInvalid> {
         Self::try_from(SearchFields {
             text: Some(text.into()),
@@ -136,7 +137,7 @@ impl DiseaseSearch {
             phenotype: Box::default(),
             hpo_release: None,
             ontology: None,
-            limit: default_limit(),
+            limit: 10,
             offset: 0,
         })
     }

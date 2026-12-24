@@ -41,8 +41,19 @@ struct ApiData {
 }
 
 #[derive(Deserialize)]
-struct ApiLicence {
+pub(super) struct ApiLicence {
     identifier: String,
+}
+
+impl ApiLicence {
+    /// Refuse a reply under any other licence.
+    pub(super) fn check(&self) -> Result<(), BadReply> {
+        if self.identifier.trim() == super::xml::LICENCE {
+            Ok(())
+        } else {
+            Err(BadReply)
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -71,9 +82,7 @@ struct ApiExternalReference {
 
 impl Reply for ApiDocument {
     fn check(&self) -> Result<(), BadReply> {
-        if self.data.licence.identifier.trim() != super::xml::LICENCE {
-            return Err(BadReply);
-        }
+        self.data.licence.check()?;
         if self.data.results.date.trim().is_empty() {
             return Err(BadReply);
         }
@@ -99,7 +108,7 @@ impl Reply for ApiDocument {
     }
 }
 
-fn trimmed(value: Option<String>) -> Option<String> {
+pub(super) fn trimmed(value: Option<String>) -> Option<String> {
     value
         .map(|text| text.trim().to_owned())
         .filter(|text| !text.is_empty())

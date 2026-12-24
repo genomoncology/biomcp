@@ -1,0 +1,112 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ranitidine%22%20OR%20openfda.brand_name%3A%22Ranitidine%22%20OR%20openfda.generic_name%3A%22Ranitidine%22%20OR%20product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%20OR%20product_description%3A%22zenetac%22%20OR%20openfda.brand_name%3A%22zenetac%22%20OR%20openfda.generic_name%3A%22zenetac%22%20OR%20product_description%3A%22NSC-757851%22%20OR%20openfda.brand_name%3A%22NSC-757851%22%20OR%20openfda.generic_name%3A%22NSC-757851%22%20OR%20product_description%3A%22Ranitidina%22%20OR%20openfda.brand_name%3A%22Ranitidina%22%20OR%20openfda.generic_name%3A%22Ranitidina%22%20OR%20product_description%3A%22Ranitidinum%22%20OR%20openfda.brand_name%3A%22Ranitidinum%22%20OR%20openfda.generic_name%3A%22Ranitidinum%22%20OR%20product_description%3A%22ranitidine%20HCl%22%20OR%20openfda.brand_name%3A%22ranitidine%20HCl%22%20OR%20openfda.generic_name%3A%22ranitidine%20HCl%22%20OR%20product_description%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ranitidine%20hydrochloride%22%29%20AND%20NOT%20%28product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%29&limit=8&skip=0&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068295,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 8,
+              "total": 100
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0017-2021",
+              "event_id": "86498",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Direct Rx",
+              "product_description": "Ranitidine 300 mg, 30 Tabs bottles, Rx only, Packaged and Distributed By: Direct Rx Dawsonville, GA 30534  NDC 61919-455-30",
+              "recall_initiation_date": "20200115",
+              "report_date": "20201014"
+            },
+            {
+              "recall_number": "D-0016-2021",
+              "event_id": "86498",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Direct Rx",
+              "product_description": "Ranitidine 150 mg, a) 60 Tabs (NDC 61919-339-60); and b) 90 Tabs (NDC 61919-339-90) bottles, Rx only, Packaged and Distributed By: Direct Rx Dawsonville, GA 30534",
+              "recall_initiation_date": "20200115",
+              "report_date": "20201014"
+            },
+            {
+              "recall_number": "D-0825-2020",
+              "event_id": "84799",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Spectrum Laboratory Products",
+              "product_description": "Ranitidine Hydrochloride (powder), USP, Rx only, Spectrum Chemical Mfg Corp., a) 1 gram, b) 5 grams, c) 25 grams, d)100 grams, e) 500 grams, f) 1 Kilogram",
+              "recall_initiation_date": "20200114",
+              "report_date": "20200212"
+            },
+            {
+              "recall_number": "D-0826-2020",
+              "event_id": "84820",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "PD-Rx Pharmaceuticals, Inc.",
+              "product_description": "ranitidine hydrochloride, USP ,150 mg tablets   a) 14-count bottles ( NDC 43063-844-14); b) 30-count bottles (NDC 43063-844-30); c) 60 -count bottles( NDC 43063-844-60); d) 90-count bottles (NDC 43063-844-90); e) 100-count bottles ( NDC 43063-844-01), Rx Only, Distributed by: PD-Rx Pharmaceuticals Incorporated Oklahoma City, OK 73127",
+              "recall_initiation_date": "20200110",
+              "report_date": "20200212"
+            },
+            {
+              "recall_number": "D-0648-2020",
+              "event_id": "84610",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Appco Pharma LLC",
+              "product_description": "Ranitidine Capsules 300 mg, 30 count bottles. Rx only, Manufactured by: Appco Pharma LLC, Piscataway, NJ 08854, Distributed by: ANI Pharmaceuticals, Inc., Baudette, MN 56623, NDC 62559-691-30.",
+              "recall_initiation_date": "20200107",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0797-2020",
+              "event_id": "84671",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Preferred Pharmaceuticals, Inc",
+              "product_description": "Preferred Pharmaceuticals, Inc, Ranitidine Tablets, 300 mg, Rx Only, a) 14 count bottles (NDC: 68788-6382-1), b) 30 count bottles (NDC: 68788-6382-3), c) 90 count bottles (NDC: 68788-6382-9), d) 100 count bottles (NDC: 68788-6382-0)",
+              "recall_initiation_date": "20200107",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0796-2020",
+              "event_id": "84671",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Preferred Pharmaceuticals, Inc",
+              "product_description": "Preferred Pharmaceuticals, Inc, Ranitidine Tablets, 150 mg, a) 30 count bottles (NDC: 68788-7388-3), b) 60 count bottles (NDC: 68788-7388-6), c) 90 count bottles (NDC: 68788-7388-9), d) 100 count bottles (NDC: 68788-7388-1)",
+              "recall_initiation_date": "20200107",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0649-2020",
+              "event_id": "84610",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Appco Pharma LLC",
+              "product_description": "Ranitidine Capsules 150 mg, (a) 60 count bottles (NDC 62559-690-60) , (b) 500 count bottles (NDC 62559-690-05), Rx only, Manufactured by: Appco Pharma LLC, Piscataway, NJ 08854, Distributed by: ANI Pharmaceuticals, Inc., Baudette, MN 56623.",
+              "recall_initiation_date": "20200107",
+              "report_date": "20200115"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

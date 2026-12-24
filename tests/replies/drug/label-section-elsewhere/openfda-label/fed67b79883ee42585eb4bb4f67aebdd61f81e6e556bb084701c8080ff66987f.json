@@ -4,9 +4,10 @@
   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%228bf0000c-95f3-4a4d-830b-f5ac1539823d%22&limit=1&sort=effective_time%3Adesc",
   "exchanges": [
     {
+      "fetched": 1798059766,
       "status": 200,
       "content_type": "application/json; charset=utf-8",
-      "delay_ms": 0,
+      "delay_ms": 170,
       "retry_after_ms": null,
       "body": {
         "kind": "json",
@@ -15,7 +16,7 @@
             "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
             "terms": "https://open.fda.gov/terms/",
             "license": "https://open.fda.gov/license/",
-            "last_updated": "2026-12-08",
+            "last_updated": "2026-12-23",
             "results": {
               "skip": 0,
               "limit": 1,
@@ -65,7 +66,7 @@
                 "Directions apply one mL with dropper 2 times a day directly onto the scalp in the hair loss area using more or more often will not improve results continued use is necessary to increase and keep your hair regrowth, or hair loss will begin again"
               ],
               "storage_and_handling": [
-                "Other information see hair loss pictures on side of this carton before use, read all information on carton and enclosed booklet keep the carton. It contains important information. In clinical studies of mostly white women aged 18-45 years with mild to moderate degrees of hair loss, the following response to 2% minoxidil topical solution was reported: 19% of women reported moderate hair regrowth after using 2% minoxidil topical solution for 8 months (19% had moderate regrowth; 40% had minimal regrowth). This compares with 7% of women reporting moderate hair regrowth after using the placebo, the liquid without minoxidil in it, for 8 months (7% had moderate regrowth; 33% had minimal regrowth). store at controlled room temperature 20\u00b0 to 25\u00b0 C (68\u00b0 to 77\u00b0 F)"
+                "Other information see hair loss pictures on side of this carton before use, read all information on carton and enclosed booklet keep the carton. It contains important information. In clinical studies of mostly white women aged 18-45 years with mild to moderate degrees of hair loss, the following response to 2% minoxidil topical solution was reported: 19% of women reported moderate hair regrowth after using 2% minoxidil topical solution for 8 months (19% had moderate regrowth; 40% had minimal regrowth). This compares with 7% of women reporting moderate hair regrowth after using the placebo, the liquid without minoxidil in it, for 8 months (7% had moderate regrowth; 33% had minimal regrowth). store at controlled room temperature 20° to 25° C (68° to 77° F)"
               ],
               "inactive_ingredient": [
                 "Inactive ingredients alcohol, propylene glycol, purified water"
@@ -74,7 +75,7 @@
                 "Questions? call toll-free 800-764-2463 or 215-273-8755 (collect) visit www.rogaine.com"
               ],
               "package_label_principal_display_panel": [
-                "PRINCIPAL DISPLAY PANEL - 60 mL Bottle Carton #1 DERMATOLOGIST RECOMMENDED BRAND WOMEN\u2019S Rogaine \u00ae 2% Minoxidil Topical Solution Hair Regrowth Treatment REACTIVATES HAIR FOLLICLES TO STIMULATE REGROWTH CLINICALLY PROVEN TO HELP REGROW HAIR Topical Solution UNSCENTED One Month Supply One 60 mL (2 fl oz) Bottle Rogaine_01"
+                "PRINCIPAL DISPLAY PANEL - 60 mL Bottle Carton #1 DERMATOLOGIST RECOMMENDED BRAND WOMEN’S Rogaine ® 2% Minoxidil Topical Solution Hair Regrowth Treatment REACTIVATES HAIR FOLLICLES TO STIMULATE REGROWTH CLINICALLY PROVEN TO HELP REGROW HAIR Topical Solution UNSCENTED One Month Supply One 60 mL (2 fl oz) Bottle Rogaine_01"
               ],
               "set_id": "8bf0000c-95f3-4a4d-830b-f5ac1539823d",
               "id": "216dc8a4-5da7-7a49-e063-6294a90a6333",

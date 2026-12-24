@@ -11,6 +11,14 @@ use crate::openfda_phrase as literal;
 impl super::AdverseEventSearch {
     /// Literal native FAERS query, checked against FAERS_QUERY_MAX_BYTES at construction.
     pub fn faers_expression(&self) -> String {
+        self.faers_selector(name_expression)
+    }
+    /// The same query on the product as the reporter gave it, without the drug names FDA added.
+    /// It is never longer than [`Self::faers_expression`].
+    pub fn faers_reported_expression(&self) -> String {
+        self.faers_selector(reported_expression)
+    }
+    fn faers_selector(&self, name_expression: fn(&str) -> String) -> String {
         let query = self;
         let names = query
             .text()
@@ -64,4 +72,8 @@ fn name_expression(name: &str) -> String {
     format!(
         "(patient.drug.openfda.generic_name:{text} OR patient.drug.openfda.brand_name:{text} OR patient.drug.medicinalproduct:{text})"
     )
+}
+
+fn reported_expression(name: &str) -> String {
+    format!("patient.drug.medicinalproduct:{}", literal(name))
 }

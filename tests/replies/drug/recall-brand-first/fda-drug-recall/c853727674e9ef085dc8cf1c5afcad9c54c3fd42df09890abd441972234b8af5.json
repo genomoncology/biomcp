@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ranitidine%22%20OR%20openfda.brand_name%3A%22Ranitidine%22%20OR%20openfda.generic_name%3A%22Ranitidine%22%20OR%20product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%20OR%20product_description%3A%22zenetac%22%20OR%20openfda.brand_name%3A%22zenetac%22%20OR%20openfda.generic_name%3A%22zenetac%22%20OR%20product_description%3A%22NSC-757851%22%20OR%20openfda.brand_name%3A%22NSC-757851%22%20OR%20openfda.generic_name%3A%22NSC-757851%22%20OR%20product_description%3A%22Ranitidina%22%20OR%20openfda.brand_name%3A%22Ranitidina%22%20OR%20openfda.generic_name%3A%22Ranitidina%22%20OR%20product_description%3A%22Ranitidinum%22%20OR%20openfda.brand_name%3A%22Ranitidinum%22%20OR%20openfda.generic_name%3A%22Ranitidinum%22%20OR%20product_description%3A%22ranitidine%20HCl%22%20OR%20openfda.brand_name%3A%22ranitidine%20HCl%22%20OR%20openfda.generic_name%3A%22ranitidine%20HCl%22%20OR%20product_description%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ranitidine%20hydrochloride%22%29%20AND%20NOT%20%28product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%29&limit=10&skip=28&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068299,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 28,
+              "limit": 10,
+              "total": 100
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0524-2020",
+              "event_id": "84287",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AVKARE Inc.",
+              "product_description": "AVKARE Ranitidine Tablets, USP 150 mg Rx Only Manufactured for: AvKARE, Inc. Pulaski, TN 38478 Manufactured by: Amneal Pharmaceuticals of NY Hauppauge, NY 11788 a) 1000 tablets NDC 42291-724-10; b) 180 tablets NDC 42291-724-18; c) 60 tablets NDC 42291-724-60",
+              "recall_initiation_date": "20191114",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0525-2020",
+              "event_id": "84287",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AVKARE Inc.",
+              "product_description": "AVKARE Ranitidine Tablets, USP 300 mg Rx Only NDC Manufactured for: AvKARE, Inc. Pulaski, TN 38478 a) 250 tablets NDC 42291-725-25; b) 30 tablets NDC 42291-725-30",
+              "recall_initiation_date": "20191114",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-1004-2020",
+              "event_id": "85039",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Precision Dose Inc.",
+              "product_description": "Ranitidine Oral Solution, USP, 150 mg/10 mL, [10 mL x 30 Unit Dose Cups per case, NDC: 68094-204-62; 10 mL x 100 Unit Dose Cups per case, NDC: 68094-204-61; Unit Dose Cup NDC: 68094-204-59], Rx only, Precision Dose, Inc., South Beloit, IL 61080",
+              "recall_initiation_date": "20191113",
+              "report_date": "20200318"
+            },
+            {
+              "recall_number": "D-0529-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "Ranitidine Syrup (Ranitidine Oral Solution, USP), 15 mg/mL (75 mg/5mL) 474 mL bottle, Rx only Distributed by: Aurobindo Pharma USA Inc. 279 Princeton-Hightstown Road East Windsor, NJ 08520 Made in India  NDC 65862-431-74",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0528-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "Aurobindo Ranitidine Capsules 300 mg, 30-count bottle, Rx Only Distributed by: Aurobindo Pharma USA, Inc. 279 Princeton-Hightstown Road East Windsor, NJ 08520  NDC 59651-145-30",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0527-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "Aurobindo Ranitidine Caspules 150 mg, 60-count bottle, Rx Only Distributed by: Aurobindo Pharma USA, Inc. 279 Princeton-Hightstown Road East Windsor, NJ 08520  NDC 59651-144-60",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0530-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "Aurobindo Ranitidine Capsules 150 mg, 500 count bottle, Rx Only Distributed by: Aurobindo Pharma USA, Inc. 279 Princeton-Hightstown Road East Windsor, NJ 08520 NDC 59651-144-05",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0307-2020",
+              "event_id": "84233",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Golden State Medical Supply Inc.",
+              "product_description": "GSMS: Ranitidine Capsules 150 mg, Rx only, 500 count bottles (NDC 51407-097-05) Manufactured by Novitium Pharma LLC, 70 Lake Drive, East Windsor, New Jersey 08520; Packaged by GSMS, Incorporated, Carmillo, CA 93012 USA.",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0526-2020",
+              "event_id": "84218",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "DG Health Acid Reducer Ranitidine Tablets 150 mg, 8-count carton, Distributed by: Dolgencorp LLC 100 Mission Ridge Goodletville TN 37072  NDC 55910-092-79",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191204"
+            },
+            {
+              "recall_number": "D-0308-2020",
+              "event_id": "84233",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Golden State Medical Supply Inc.",
+              "product_description": "GSMS: Ranitidine Capsules 300 mg, Rx only, 100 count bottles (NDC 51407-098-01) Manufactured by Novitium Pharma LLC, 70 Lake Drive, East Windsor, New Jersey 08520; Packaged by GSMS, Incorporated, Carmillo, CA 93012 USA.",
+              "recall_initiation_date": "20191106",
+              "report_date": "20191120"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

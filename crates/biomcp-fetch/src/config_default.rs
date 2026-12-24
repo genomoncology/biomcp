@@ -3,6 +3,7 @@ use crate::{FetchConfig, Mode, Network, RateShare, Secrets, SourcePacing, grpc};
 use std::{collections::BTreeMap, num::NonZeroU32, time::Duration};
 
 const DEFAULT_HOSTED_BUNDLE_RECHECK_SECONDS: NonZeroU32 = NonZeroU32::new(60).unwrap();
+const DEFAULT_HOSTED_BUNDLE_START_DELAY_SECONDS: NonZeroU32 = NonZeroU32::new(300).unwrap();
 
 impl Default for FetchConfig {
     fn default() -> Self {
@@ -32,6 +33,7 @@ impl Default for FetchConfig {
             auto_sync_retry_seconds: 60,
             hosted_bundle_refresh: false,
             hosted_bundle_recheck_seconds: DEFAULT_HOSTED_BUNDLE_RECHECK_SECONDS,
+            hosted_bundle_start_delay_seconds: DEFAULT_HOSTED_BUNDLE_START_DELAY_SECONDS,
             auto_sync_max_bytes: 32 * 1024 * 1024,
             reply_cache_max_bytes: crate::cache::REPLY_CACHE_MAX_BYTES,
             source_data_max_age_days: 365,

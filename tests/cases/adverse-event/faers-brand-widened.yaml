@@ -1,0 +1,13 @@
+feature: adverse-event-search
+story: A brand searched together with its ingredient's names is still told how many of the reports give the brand itself as the product.
+replay: adverse-event/faers-brand-widened
+live_check: public
+verified: BioMCP recorded these replies with --record on 2026-12-23. FAERS finds 4,773 reports for Injectafer with its other names and 3,045 whose medicinalproduct says Injectafer. FAERS rows keep only report identity, version, seriousness and receipt date.
+steps:
+  - run: [search, adverse-event, Injectafer, --source, faers, --limit, '1']
+    mcp: [search, adverse-event, Injectafer, --source, faers, --limit, '1']
+    expect:
+      /status: complete
+      /page/total: 4773
+      /sources/0/notices/1/kind: drug-name-search
+      /sources/0/notices/*/message: {includes: '3,045 of 4,773 say the typed name or a longer name.'}

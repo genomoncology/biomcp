@@ -16,6 +16,7 @@ format: { default: json, example: md }
 hosted_bundle_refresh: { from: biomcp-fetch/src/config_default.rs#hosted_bundle_refresh, example: true }
 hosted_bundle_refresh_interval_seconds: { default: Each bundle's declared refresh interval, example: 86400 }
 hosted_bundle_recheck_seconds: { from: biomcp-fetch/src/config_default.rs#DEFAULT_HOSTED_BUNDLE_RECHECK_SECONDS, example: 120 }
+hosted_bundle_start_delay_seconds: { from: biomcp-fetch/src/config_default.rs#DEFAULT_HOSTED_BUNDLE_START_DELAY_SECONDS, example: 600 }
 hosted_max_use: { default: academic, example: restricted }
 http.allowed_hosts: { default: [], example: [biomcp.example.org] }
 http_max_calls: { from: biomcp/src/config.rs#DEFAULT_HTTP_CAPACITY, example: 4 }

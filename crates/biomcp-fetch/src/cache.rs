@@ -13,7 +13,10 @@ pub(crate) use schema::{check_current_owners, db_error, predecessor_is_current};
 )]
 use std::{
     path::Path,
-    sync::{Mutex, RwLock},
+    sync::{
+        Mutex, RwLock,
+        atomic::{AtomicBool, Ordering},
+    },
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
@@ -31,9 +34,24 @@ pub(crate) const REPLY_CACHE_MAX_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 const ROW_OVERHEAD: usize = 64;
 /// How long a cache open waits for another process when its caller gives no command budget.
 pub(crate) const OPEN_WAIT: Duration = Duration::from_secs(5);
+/// How long a question's save waits while this process's other writes go first. A question's
+/// sources save side by side, and at a second a save the longest queue took 8 seconds (1664).
+const TURN_WAIT: Duration = Duration::from_secs(10);
+/// How long it then waits for another program's write. Most take far less, and one that puts in a
+/// large copy takes many seconds, which a question should not wait out (1664).
+const STORE_WAIT: Duration = Duration::from_secs(3);
+/// The wait to save a source's reply while this process puts in a stored copy, which can hold the
+/// store for many seconds. The question is then answered without saving (1664).
+const REPLY_WAIT: Duration = Duration::from_millis(250);
+/// The same for the pages behind a link, which the answer then does not give.
+pub(crate) const PAGE_WAIT: Duration = Duration::from_millis(750);
+/// The wait once a save has given up, until one succeeds, so that one question's many saves do
+/// not each wait their full time.
+const HELD_WAIT: Duration = Duration::from_millis(10);
 
-// One connection is shared by source legs. Its lock covers only SQLite work;
-// callers decode and check owned bytes after the guard has been released.
+// Readers share the first connection. Its lock covers only SQLite work, and nothing that can wait
+// for a writer runs under it: writers take the second one, which is also this process's turn to
+// write (1664). Callers decode and check owned bytes after the guard has been released.
 #[derive(Debug)]
 #[expect(
     clippy::disallowed_types,
@@ -43,9 +61,13 @@ pub(crate) struct Cache(
     Mutex<Connection>,
     pub(crate) std::path::PathBuf,
     pub(crate) std::path::PathBuf,
-    Mutex<()>,
+    Mutex<Connection>,
     RwLock<()>,
     u64,
+    /// The last save gave up because the store was held.
+    AtomicBool,
+    /// This process is putting in a stored copy.
+    AtomicBool,
 );
 
 #[derive(Debug, serde::Serialize)]
@@ -147,13 +169,16 @@ impl Cache {
         })?;
         // Ownership is validated before changing the file's journal mode.
         retry_wal(&connection, deadline, || enable_wal(&connection, deadline))?;
+        let writer = Connection::open(path).map_err(|error| db_error(error))?;
         let cache = Self(
             Mutex::new(connection),
             path.with_extension("parts"),
             path.to_owned(),
-            Mutex::new(()),
+            Mutex::new(writer),
             RwLock::new(()),
             u64::MAX,
+            AtomicBool::new(false),
+            AtomicBool::new(false),
         );
         Ok((cache, setup))
     }
@@ -176,40 +201,100 @@ impl Cache {
         operation(&connection)
     }
 
-    // Other schema owners retain the same connection guard around their callback.
+    // Other schema owners read on the same connection, under the same guard.
     // Optional transport reads may bypass this hold so network work can progress.
     pub(crate) fn admit<T>(
         &self,
         deadline: Deadline<'_>,
-        operation: impl FnOnce() -> Result<T, CacheError>,
+        operation: impl FnOnce(&Connection) -> Result<T, CacheError>,
     ) -> Result<T, CacheError> {
         let connection = wait_mutex(&self.0, deadline, &deadline.local(), None)?;
         sql_deadline(&connection, deadline)?;
         let _owner = admission::Owner::enter(&self.4, &connection, deadline)?;
-        operation()
+        operation(&connection)
     }
 
-    // Ordinary transport mutations take the connection before write admission.
+    /// Run a write that its caller cannot do without, waiting its turn until the deadline.
     pub(crate) fn write_sql<T>(
         &self,
         deadline: Deadline<'_>,
         operation: impl FnOnce(&Connection) -> Result<T, CacheError>,
     ) -> Result<T, CacheError> {
-        let wall_bound = deadline.local();
-        let connection = wait_mutex(&self.0, deadline, &wall_bound, None)?;
-        let _writer = wait_mutex(&self.3, deadline, &wall_bound, None)?;
+        let connection = wait_mutex(&self.3, deadline, &deadline.local(), None)?;
         sql_deadline(&connection, deadline)?;
         operation(&connection)
     }
 
-    // Publishers borrow only write admission, never the ordinary connection.
+    /// How long a save may wait now: briefly while this process puts in a copy or after a save
+    /// has given up, and otherwise the `usual` time.
+    fn patience(&self, during_copy: Duration, usual: Duration) -> Duration {
+        if self.6.load(Ordering::Acquire) {
+            HELD_WAIT
+        } else if self.7.load(Ordering::Acquire) {
+            during_copy
+        } else {
+            usual
+        }
+    }
+
+    /// Run a save that a question can answer without. It waits for its turn, then for another
+    /// program's write, only as long as `patience` allows, and then reports Busy (1664).
+    pub(crate) fn save_sql<T>(
+        &self,
+        during_copy: Duration,
+        deadline: Deadline<'_>,
+        operation: impl FnOnce(&Connection) -> Result<T, CacheError>,
+    ) -> Result<T, CacheError> {
+        let result = self
+            .save_turn(during_copy, deadline)
+            .and_then(|connection| {
+                let wait = self.patience(during_copy, STORE_WAIT);
+                connection
+                    .busy_timeout(wait.min(deadline.remaining()))
+                    .map_err(|error| db_error(error))?;
+                operation(&connection)
+            });
+        match &result {
+            Ok(_) => self.6.store(false, Ordering::Release),
+            Err(CacheError::Busy) => self.6.store(true, Ordering::Release),
+            Err(_) => {}
+        }
+        result
+    }
+
+    fn save_turn(
+        &self,
+        during_copy: Duration,
+        deadline: Deadline<'_>,
+    ) -> Result<std::sync::MutexGuard<'_, Connection>, CacheError> {
+        let started = std::time::Instant::now();
+        loop {
+            if deadline.expired() {
+                return Err(CacheError::Busy);
+            }
+            match try_mutex(&self.3) {
+                // Asked on every try: a copy can start, or another save give up, meanwhile.
+                Err(CacheError::Busy)
+                    if started.elapsed() < self.patience(during_copy, TURN_WAIT) =>
+                {
+                    std::thread::park_timeout(Duration::from_millis(1));
+                }
+                result => return result,
+            }
+        }
+    }
+
+    // Publishers borrow only the turn to write; their rows are staged on their own connection.
     pub(crate) fn publish_sql<T>(
         &self,
         deadline: Deadline<'_>,
         operation: impl FnOnce() -> Result<T, CacheError>,
     ) -> Result<T, CacheError> {
         let _writer = wait_mutex(&self.3, deadline, &deadline.local(), None)?;
-        operation()
+        self.7.store(true, Ordering::Release);
+        let result = operation();
+        self.7.store(false, Ordering::Release);
+        result
     }
 
     pub(crate) fn read(
@@ -262,7 +347,7 @@ impl Cache {
                             if pagination.as_ref().is_none_or(crate::Pagination::valid) =>
                         {
                             if body.is_none() && !oversized {
-                                self.delete(connection, key)?;
+                                self.remove_now(key)?;
                             }
                             Ok(body.map(|body| Entry {
                                 status,
@@ -275,13 +360,13 @@ impl Cache {
                             }))
                         }
                         _ => {
-                            self.delete(connection, key)?;
+                            self.remove_now(key)?;
                             Ok(None)
                         }
                     }
                 }
                 Some(_) => {
-                    self.delete(connection, key)?;
+                    self.remove_now(key)?;
                     Ok(None)
                 }
                 None => Ok(None),
@@ -344,16 +429,17 @@ impl Cache {
         operation(&connection)
     }
 
+    /// Remove an entry that this question found it cannot use. It waits its turn, but not for
+    /// another program: the question goes on without the entry either way.
     pub(crate) fn remove(&self, key: &[u8; 32], deadline: Deadline<'_>) -> Result<(), CacheError> {
-        self.try_sql(deadline, |connection| self.delete(connection, key))
+        let connection = self.save_turn(REPLY_WAIT, deadline)?;
+        delete(&connection, key)
     }
 
-    fn delete(&self, connection: &Connection, key: &[u8; 32]) -> Result<(), CacheError> {
-        let _writer = try_mutex(&self.3)?;
-        connection
-            .execute("DELETE FROM reply WHERE key=?1", [key])
-            .map_err(|error| db_error(error))?;
-        Ok(())
+    // A read may not wait, so it removes an entry it cannot use only when the turn is free.
+    fn remove_now(&self, key: &[u8; 32]) -> Result<(), CacheError> {
+        let connection = try_mutex(&self.3)?;
+        delete(&connection, key)
     }
 
     pub(crate) fn write(
@@ -364,8 +450,9 @@ impl Cache {
         entry: &Entry,
         deadline: Deadline<'_>,
     ) -> Result<(), CacheError> {
-        self.write_sql(deadline, |connection| {
-            let tx = connection.unchecked_transaction().map_err(|error| db_error(error))?;
+        self.save_sql(REPLY_WAIT, deadline, |connection| {
+            let tx = rusqlite::Transaction::new_unchecked(connection, rusqlite::TransactionBehavior::Immediate)
+                .map_err(|error| db_error(error))?;
             let at = now();
             tx.execute("DELETE FROM reply WHERE fresh_until<=?1", [at.saturating_sub(STALE_GRACE_SECONDS)]).map_err(|error| db_error(error))?;
             // A row counts its body, its URL and 64 bytes of overhead, as the reply_bytes
@@ -429,6 +516,15 @@ impl Cache {
             tx.commit().map_err(|error| db_error(error))
         })
     }
+}
+
+// Never waits for another program.
+fn delete(connection: &Connection, key: &[u8; 32]) -> Result<(), CacheError> {
+    connection
+        .busy_timeout(Duration::ZERO)
+        .and_then(|()| connection.execute("DELETE FROM reply WHERE key=?1", [key]))
+        .map(drop)
+        .map_err(|error| db_error(error))
 }
 
 // Hold the sibling lock only while the file is set up. A file system without

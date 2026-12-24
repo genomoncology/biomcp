@@ -11,6 +11,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 1005351,
+        "/sources/*/notices/*/message": {"includes": "238,116 of 1,005,351 say the typed name or a longer name."},
         "/sources/0/notices/1/kind": "drug-name-search",
         "/sources/0/notices/1/names": {
           "includes_all_of": ["Tylenol", "Acetaminophen", "Paracetamol", "APAP"]
@@ -23,6 +24,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 1005351,
+        "/sources/*/notices/*/message": {"includes": "497,960 of 1,005,351 say the typed name or a longer name."},
         "/sources/0/notices/1/kind": "drug-name-search",
         "/sources/0/notices/1/names": {
           "includes_all_of": ["acetaminophen", "Paracetamol", "APAP"]
@@ -35,6 +37,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 569704,
+        "/sources/*/notices/*/message": {"includes": "67,602 of 569,704 say the typed name or a longer name."},
         "/sources/0/notices/1/kind": "drug-name-search",
         "/sources/0/notices/1/names": {
           "includes_all_of": ["Advil", "Ibuprofen"]
@@ -47,6 +50,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 569704,
+        "/sources/*/notices/*/message": {"includes": "221,639 of 569,704 say the typed name or a longer name."},
         "/sources/0/notices/1/kind": "drug-name-search",
         "/sources/0/notices/1/names": {
           "includes_all_of": ["ibuprofen", "Advil"]
@@ -59,6 +63,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 111489,
+        "/sources/*/notices/*/message": {"includes": "70,863 of 111,489 say the typed name or a longer name."},
         "/sources/0/notices/1/kind": "drug-name-search",
         "/sources/0/notices/1/names": {
           "includes_all_of": ["Ozempic", "Semaglutide", "Wegovy", "Rybelsus"]
@@ -72,6 +77,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 111489,
+        "/sources/*/notices/*/message": {"includes": "8,260 of 111,489 say the typed name or a longer name."},
         "/sources/0/notices/1/kind": "drug-name-search",
         "/sources/0/notices/1/names": {
           "includes_all_of": ["semaglutide", "Ozempic", "Wegovy", "Rybelsus"]
@@ -85,6 +91,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 268631,
+        "/sources/*/notices/*/message": {"includes": "5,231 of 268,631 say this name or a longer name."},
         "/sources/0/notices/1/names": ["Robitussin"],
         "/sources/0/notices/1/message": "multiple products with different active ingredients; typed only"
       }
@@ -105,6 +112,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 100974,
+        "/sources/*/notices/*/message": {"includes": "100,914 of 100,974 say the typed name or a longer name."},
         "/sources/0/notices/1/names": ["Symbicort", "Budesonide and Formoterol Fumarate Dihydrate"],
         "/sources/0/notices/1/message": "combination of budesonide and formoterol; one FAERS query, so a report naming several counts once"
       }
@@ -115,6 +123,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 27012,
+        "/sources/*/notices/*/message": {"includes": "26,196 of 27,012 say the typed name or a longer name."},
         "/sources/0/notices/1/names": ["Suboxone", "buprenorphine hydrochloride, naloxone hydrochloride"],
         "/sources/0/notices/1/message": "combination of buprenorphine and naloxone; one FAERS query, so a report naming several counts once"
       }
@@ -135,6 +144,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 116365,
+        "/sources/*/notices/*/message": {"includes": "116,345 of 116,365 say the typed name or a longer name."},
         "/sources/0/notices/1/names": ["Entresto", "Sacubitril and Valsartan"],
         "/sources/0/notices/1/message": "combination of sacubitril and valsartan; one FAERS query, so a report naming several counts once"
       }
@@ -155,6 +165,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 132428,
+        "/sources/*/notices/*/message": {"includes": "125,324 of 132,428 say the typed name or a longer name."},
         "/sources/0/notices/1/names": ["Advair", "fluticasone propionate and salmeterol"],
         "/sources/0/notices/1/message": "combination of fluticasone propionate and salmeterol; one FAERS query, so a report naming several counts once"
       }
@@ -165,6 +176,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 29560,
+        "/sources/*/notices/*/message": {"includes": "27,802 of 29,560 say the typed name or a longer name."},
         "/sources/0/notices/1/names": ["Combivent", "Combivent Respimat", "ipratropium bromide and albuterol"],
         "/sources/0/notices/1/message": "combination of albuterol and ipratropium; one FAERS query, so a report naming several counts once"
       }

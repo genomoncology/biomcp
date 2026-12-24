@@ -4,7 +4,7 @@ use crate::{Ctx, Outcome};
 use biodata::DrugId;
 use biomcp_adapters::dailymed::{self, CurrentLabel, Filter};
 use biomcp_fetch::{Deadline, Leg, RequestError};
-use biomcp_types::{DrugHeader, ReplyData};
+use biomcp_types::{DrugGet, DrugHeader, DrugSection, ReplyData, Source};
 use std::collections::BTreeMap;
 
 pub(super) const UNCHECKED: &str = "Label currency wasn't checked with DailyMed.";
@@ -89,6 +89,47 @@ pub(super) fn check(cx: &Ctx<'_>, deadline: Deadline<'_>, id: &DrugId, parts: &m
     for part in parts {
         disclose(part, listed);
     }
+}
+
+/// Say that a label was read without the check.
+pub(in crate::drug) fn unchecked(part: &mut Outcome) {
+    disclose(part, Listing::Unchecked);
+}
+
+/// Check labels that were read without this check, once per label, as [`super::read::get`] does.
+pub(in crate::drug) fn check_current(cx: &Ctx<'_>, queries: &[DrugGet], parts: &mut [Outcome]) {
+    let command = cx.fetch.command_deadline(cx.budget);
+    let deadline = command.deadline();
+    let mut checked: Vec<DrugId> = Vec::new();
+    for at in 0..parts.len() {
+        let Some((part, rest)) = parts.get_mut(at..).and_then(<[_]>::split_first_mut) else {
+            break;
+        };
+        let label = queries
+            .get(at)
+            .is_some_and(|query| query.sections() == [DrugSection::Label]);
+        // A label read from DailyMed itself is DailyMed's current one.
+        let daily = part
+            .sources
+            .iter()
+            .any(|row| row.source == Source::Dailymed);
+        let Some(id) = identity(&mut part.body).map(|header| header.id.clone()) else {
+            continue;
+        };
+        if !label || daily || checked.contains(&id) {
+            continue;
+        }
+        let leg = cx.fetch.leg(&dailymed::SPEC, deadline).fresh(cx.fresh);
+        let listed = set_version(&leg, &id);
+        disclose(part, listed);
+        for other in rest {
+            if identity(&mut other.body).is_some_and(|header| header.id == id) {
+                disclose(other, listed);
+            }
+        }
+        checked.push(id);
+    }
+    command.finish(deadline.remaining());
 }
 
 /// Compare the listing to the record actually read, once per returned label.

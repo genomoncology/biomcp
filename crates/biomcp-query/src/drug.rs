@@ -49,10 +49,10 @@ use biomcp_types::{
 };
 pub(crate) use openfda_label::others_unchecked;
 /// Search an openFDA drug source and name each typed value sent as other words (0841).
-fn openfda_search(cx: &Ctx<'_>, query: &DrugSearch) -> Option<Outcome> {
+fn openfda_search(cx: &Ctx<'_>, query: &DrugSearch, named_first: bool) -> Option<Outcome> {
     let (mut out, source, values) = match query.source() {
         DrugSource::FdaDrugRecall => (
-            recall::search(cx, query),
+            recall::search(cx, query, named_first),
             Source::FdaDrugRecall,
             vec![
                 ("--firm", query.firm()),
@@ -83,7 +83,15 @@ fn openfda_search(cx: &Ctx<'_>, query: &DrugSearch) -> Option<Outcome> {
 }
 /// Search the selected source directly without consulting another source.
 fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
-    if let Some(out) = openfda_search(cx, query) {
+    search_rows(cx, query, true)
+}
+/// Search for a get, which reads the rows only for the record a name opens, so recalls keep the
+/// source's own order and one request a page (1666).
+fn search_for_get(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
+    search_rows(cx, query, false)
+}
+fn search_rows(cx: &Ctx<'_>, query: &DrugSearch, named_first: bool) -> Outcome {
+    if let Some(out) = openfda_search(cx, query, named_first) {
         return out;
     }
     if query.source() == DrugSource::WhoPq {
@@ -581,6 +589,7 @@ fn search_results(
 }
 
 pub(crate) mod label_bound;
+mod label_carriers;
 
 /// Refuse an internal native selection failure with source and field diagnostics.
 pub(super) fn rejected_input(source: DrugSource, field: &str, mut out: Outcome) -> Outcome {

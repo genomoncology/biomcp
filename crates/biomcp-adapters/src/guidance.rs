@@ -17,19 +17,23 @@ pub fn rejected_key(key: RejectedKey) -> Option<SourceNotice> {
             return None;
         }
     };
-    let remedy = match key.holder {
-        KeyHolder::Local => {
-            let word = crate::decl::key_name(key.name);
-            format!(
-                "Check it with `biomcp key check {word}`, or delete it with `biomcp key remove {word}`."
-            )
-        }
-        KeyHolder::Caller => "Check or delete it in your account settings.".to_owned(),
+    let word = crate::decl::key_name(key.name);
+    let message = match key.holder {
+        KeyHolder::Local => format!(
+            "{publisher} rejected your saved API key. Check it with `biomcp key check {word}`, or delete it with `biomcp key remove {word}`."
+        ),
+        KeyHolder::Environment => format!(
+            "{publisher} rejected the API key in {}. Check it with `biomcp key check {word}`, or correct or unset that variable.",
+            key.name.environment()
+        ),
+        KeyHolder::Caller => format!(
+            "{publisher} rejected your saved API key. Check or delete it in your account settings."
+        ),
         KeyHolder::Server => return None,
     };
     Some(SourceNotice::RequestGuidance {
         data_date: None,
-        message: format!("{publisher} rejected your saved API key. {remedy}").into(),
+        message: message.into(),
         retry_after_seconds: None,
     })
 }

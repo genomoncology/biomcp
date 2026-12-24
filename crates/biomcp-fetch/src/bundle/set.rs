@@ -1,6 +1,6 @@
 //! Complete multi-file publication through the ordinary checked-byte transport.
-use super::set_downloads::Parts;
-use super::{Bundle, BundleInfo, Row, RowFormat, parse, store};
+use super::set_downloads::{PartBody, Parts};
+use super::{Bundle, BundleInfo, Row, RowFormat, parse, publish, store};
 use crate::{Fetch, Freshness, RequestError, SourceSpec};
 use biomcp_types::Reason;
 use serde::Deserialize;
@@ -112,7 +112,7 @@ impl crate::Leg<'_> {
         let bundle = set.stored();
         leg.bundle_source(&bundle)?;
         let cache = leg.bundle_cache()?;
-        let mut complete = Vec::new();
+        let mut staged = cache.stage()?;
         let mut rejections = Vec::new();
         let mut revision = Sha256::new();
         let mut bytes = 0_u64;
@@ -132,14 +132,14 @@ impl crate::Leg<'_> {
                 return Err(leg.failure(biomcp_types::Reason::TooLarge, None).into());
             }
             let total = auto.filter(|_| index + 1 == set.parts.len());
-            let body = part_body(leg, set, part, downloads, ceiling, |length| {
+            let mut body = part_body(leg, set, part, downloads, ceiling, |length| {
                 if let Some(size) = total {
                     size.set(bytes.checked_add(length));
                 }
             })?;
-            bytes = bytes.saturating_add(body.len() as u64);
+            bytes = bytes.saturating_add(body.bytes());
             if !streamed {
-                held = held.saturating_add(body.len() as u64);
+                held = held.saturating_add(body.bytes());
             }
             if held > super::MAX_BUNDLE_BYTES {
                 return Err(leg
@@ -148,14 +148,13 @@ impl crate::Leg<'_> {
             }
             revision.update((part.path.len() as u64).to_be_bytes());
             revision.update(part.path.as_bytes());
-            revision.update((body.len() as u64).to_be_bytes());
-            revision.update(&body);
-            let rows = checked_part::<R>(leg, downloads, part, format, &body)?;
-            rejections.extend(rows.rejections.into_iter().map(|mut rejection| {
+            revision.update(body.bytes().to_be_bytes());
+            body.digest(&mut revision)?;
+            let rejected = staged_part(leg, set, downloads, part, &mut body, &mut staged)?;
+            rejections.extend(rejected.into_iter().map(|mut rejection| {
                 rejection.reason = format!("{}: {}", part.name, rejection.reason);
                 rejection
             }));
-            append_part(leg, &mut complete, part, rows.rows)?;
         }
         if set.parts.is_empty() {
             return Err(leg.failure(Reason::BadReply, None).into());
@@ -165,19 +164,17 @@ impl crate::Leg<'_> {
         }
         let metadata = set_metadata(
             set.fresh,
-            complete.len(),
+            staged.rows,
             bytes,
             rejections,
             revision,
             downloads.retrieved_at(),
         );
-        if !cache.publish(
-            &bundle,
-            downloads.holder(),
-            &metadata,
-            Some(&complete),
-            leg.budget(),
-        )? {
+        let claim = publish::Claim {
+            holder: downloads.holder(),
+            newer_than_stored: None,
+        };
+        if !cache.publish_staged(&bundle, &claim, &metadata, staged, leg.budget())? {
             return Err(leg.lost_transfer(bundle.name)?.into());
         }
         Ok(store::info(&bundle, &metadata))
@@ -185,7 +182,7 @@ impl crate::Leg<'_> {
 }
 fn set_metadata(
     fresh: Freshness,
-    rows: usize,
+    rows: u64,
     bytes: u64,
     rejections: Vec<super::BundleRejection>,
     revision: Sha256,
@@ -194,7 +191,7 @@ fn set_metadata(
     store::Meta {
         rejections,
         bytes,
-        rows: rows as u64,
+        rows,
         fresh_until: retrieved_at
             .saturating_add(i64::try_from(fresh.seconds().unwrap_or(0)).unwrap_or(i64::MAX)),
         // Publisher HTTP validators never hold a computed set digest.
@@ -208,28 +205,39 @@ fn set_metadata(
     }
 }
 
-fn checked_part<R: Row>(
+/// Check one part and stage its rows as they are read. Returns the rejected ones.
+fn staged_part<R: Row>(
     leg: &crate::Leg<'_>,
+    set: &BundleSet<R>,
     downloads: &mut Parts,
     part: &BundlePart,
-    format: RowFormat,
-    body: &[u8],
-) -> Result<parse::ParsedRows, RequestError> {
-    let parsed = parse::part_rows::<R>(body, format, part.name, &|| leg.budget().expired());
-    if let Ok(rows) = parsed
-        && (!matches!(format, RowFormat::StreamedXml { .. }) || !rows.is_empty())
-    {
-        return Ok(rows);
-    }
+    body: &mut PartBody,
+    staged: &mut publish::Staged,
+) -> Result<Vec<super::BundleRejection>, RequestError> {
+    let before = staged.rows;
+    let bytes = body.bytes();
+    let read = parse::part_rows::<R>(
+        body,
+        bytes,
+        part.format.unwrap_or(set.format),
+        part.name,
+        &|| leg.budget().expired(),
+        &mut |rows| staged.add(set.name, &in_set(part, rows)?, leg.budget()),
+    );
     // A check stopped by the time limit keeps the finished download for the next sync (1429).
     if leg.budget().expired() {
         return Err(leg.failure(Reason::DeadlineExceeded, None).into());
     }
-    downloads.reject_last();
-    Err(leg.failure(Reason::BadReply, Some(200)).into())
+    match read {
+        Ok(rejected) if staged.rows > before => Ok(rejected),
+        Err(parse::PartError::Local(error)) => Err(error.into()),
+        _ => {
+            downloads.reject_last();
+            Err(leg.failure(Reason::BadReply, Some(200)).into())
+        }
+    }
 }
-/// Read one part's checked body. A streamed part is decoded once, after download,
-/// instead of once in the transport check and again for its rows.
+/// Download one part, or reuse a finished download. Its rows are checked as they are staged.
 fn part_body<R: Row>(
     leg: &crate::Leg<'_>,
     set: &BundleSet<R>,
@@ -237,7 +245,7 @@ fn part_body<R: Row>(
     downloads: &mut Parts,
     ceiling: Option<u64>,
     part_length: impl Fn(u64),
-) -> Result<Vec<u8>, RequestError> {
+) -> Result<PartBody, RequestError> {
     let format = part.format.unwrap_or(set.format);
     let limit = match format {
         RowFormat::NativeCsv { max_bytes } => max_bytes.min(super::MAX_BUNDLE_BYTES),
@@ -246,53 +254,37 @@ fn part_body<R: Row>(
     }
     .min(ceiling.unwrap_or(u64::MAX));
     let endpoint = set.spec.get(part.path).bytes(limit).fresh(Freshness::Never);
-    let check = |body: &[u8]| {
-        let parsed = parse::part_rows::<R>(body, format, part.name, &|| false)
-            .map_err(|_| biomcp_types::Reason::BadReply)?;
-        if parsed.is_empty() {
-            return Err(biomcp_types::Reason::BadReply);
+    let body = downloads.read(leg, set, part, limit, |file| {
+        let mut read = crate::Read::bytes().set_part();
+        if let RowFormat::Document { media } = format {
+            read = read.document_media(media);
         }
-        Ok(())
-    };
-    let read = match format {
-        RowFormat::StreamedXml { .. } => crate::Read::bytes().set_part(),
-        _ => crate::Read::bytes().set_part().validate_body(&check),
-    };
-    let read = match format {
-        RowFormat::Document { media } => read.document_media(media),
-        _ => read,
-    };
-    let mut read = read;
-    read.part_length = ceiling.map(|_| &part_length as &dyn Fn(u64));
-    let body = downloads.read(leg, set, part, limit, || {
+        read.part_length = ceiling.map(|_| &part_length as &dyn Fn(u64));
+        read.file = file;
         Ok(leg
             .call(&endpoint, crate::Input::Params(&[]), read)?
             .value
             .0)
     })?;
-    part_length(body.len() as u64);
+    part_length(body.bytes());
     Ok(body)
 }
-fn append_part(
-    leg: &crate::Leg<'_>,
-    complete: &mut Vec<parse::Parsed>,
+/// Name the part and row that each stored row came from.
+fn in_set(
     part: &BundlePart,
     rows: Vec<parse::Parsed>,
-) -> Result<(), RequestError> {
-    for (index, row) in rows.into_iter().enumerate() {
-        if index % 4096 == 0 && leg.budget().expired() {
-            return Err(leg.failure(Reason::DeadlineExceeded, None).into());
-        }
-        let value: serde_json::Value =
-            serde_json::from_str(&row.row).map_err(|_| crate::CacheError::Encoding)?;
-        let document = serde_json::json!({"part":part.name,"row":row.number,"value":value});
-        complete.push(parse::Parsed {
-            number: row.number,
-            row: document.to_string(),
-            keys: row.keys,
-        });
-    }
-    Ok(())
+) -> Result<Vec<parse::Parsed>, crate::CacheError> {
+    rows.into_iter()
+        .map(|row| {
+            let value: serde_json::Value =
+                serde_json::from_str(&row.row).map_err(|_| crate::CacheError::Encoding)?;
+            let document = serde_json::json!({"part":part.name,"row":row.number,"value":value});
+            Ok(parse::Parsed {
+                row: document.to_string(),
+                ..row
+            })
+        })
+        .collect()
 }
 impl crate::Leg<'_> {
     /// Read one validated complete set; a stored set is never refreshed on read. With no

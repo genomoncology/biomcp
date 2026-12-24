@@ -181,13 +181,174 @@ fn replay_required_write_waits_for_held_writer_within_budget() {
         .unwrap();
 }
 
+// A question that waited for its turn to write used to hold the readers' connection meanwhile,
+// so every reader and the health check waited too (1664).
+#[test]
+fn readers_never_wait_for_the_turn_to_write_and_a_save_soon_gives_up() {
+    fn long() -> Deadline<'static> {
+        Deadline::start(machine_wait(Duration::from_secs(30)), None)
+    }
+    fn save(cache: &Cache, key: u8) -> (Result<(), CacheError>, Duration) {
+        let started = std::time::Instant::now();
+        let entry = super::Entry::new(200, b"{}".to_vec(), 60, "json");
+        let source = biomcp_types::Source::PubMed;
+        let saved = cache.write(&[key; 32], source, "https://example.test", &entry, long());
+        (saved, started.elapsed())
+    }
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let cache = std::sync::Arc::new(Cache::open_with_owners(&path, &[]).unwrap());
+    let (required, saving) = (cache.clone(), cache.clone());
+    let waiter = cache
+        .publish_sql(long(), || {
+            let waiter = std::thread::spawn(move || required.write_sql(long(), |_| Ok(())));
+            let saver = std::thread::spawn(move || save(&saving, 1));
+            while !saver.is_finished() {
+                let started = std::time::Instant::now();
+                cache.sql(long(), |_| Ok(())).unwrap();
+                cache.admit(long(), |_| Ok(())).unwrap();
+                assert!(cache.read(&[1; 32], 10, long(), true).unwrap().is_none());
+                assert!(
+                    started.elapsed() < Duration::from_secs(5),
+                    "a reader waited for the writer"
+                );
+            }
+            let (saved, waited) = saver.join().unwrap();
+            assert_eq!(saved, Err(CacheError::Busy));
+            assert!(waited < Duration::from_secs(5), "a save waited {waited:?}");
+            // One question can save many replies, so the wait must not add up.
+            let started = std::time::Instant::now();
+            for key in 0..20 {
+                assert_eq!(save(&cache, key).0, Err(CacheError::Busy));
+            }
+            assert!(started.elapsed() < super::REPLY_WAIT * 20);
+            assert!(!waiter.is_finished(), "a required write gave up");
+            Ok(waiter)
+        })
+        .unwrap();
+    waiter.join().unwrap().unwrap();
+    // Neither kind of write needs the readers' connection, so neither can hold it while it waits.
+    cache
+        .sql(long(), |_| {
+            assert_eq!(save(&cache, 1).0, Ok(()));
+            cache.write_sql(long(), |_| Ok(()))
+        })
+        .unwrap();
+    assert!(cache.read(&[1; 32], 10, long(), true).unwrap().is_some());
+}
+
+// A question's sources save side by side, and on a slow disk each holds the others up. Giving up
+// after a short wait left replies unsaved with no copy going in (1664). A slow machine only makes
+// a wait longer, so a save that gives up is judged by the least time it must have waited.
+#[test]
+fn a_save_waits_its_turn_when_no_copy_is_going_in() {
+    fn save(cache: &Cache) -> (Result<(), CacheError>, Duration) {
+        let deadline = Deadline::start(machine_wait(Duration::from_secs(60)), None);
+        let started = std::time::Instant::now();
+        let saved = cache.save_sql(super::PAGE_WAIT, deadline, |connection| {
+            connection
+                .execute("DELETE FROM reply", [])
+                .map(drop)
+                .map_err(|error| super::db_error(error))
+        });
+        (saved, started.elapsed())
+    }
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let cache = std::sync::Arc::new(Cache::open_with_owners(&path, &[]).unwrap());
+    // Another save of this process has the turn for longer than the short waits.
+    let saving = cache.clone();
+    let turn = cache.3.lock().unwrap();
+    let saver = std::thread::spawn(move || save(&saving));
+    std::thread::sleep(super::PAGE_WAIT * 2);
+    drop(turn);
+    let (saved, waited) = saver.join().unwrap();
+    assert!(
+        saved == Ok(()) || waited >= Duration::from_secs(10),
+        "a save gave up its turn after {waited:?}"
+    );
+    // Another program holds the store and does not let go.
+    let program = Connection::open(&path).unwrap();
+    program.execute_batch("BEGIN IMMEDIATE").unwrap();
+    let long = Duration::from_secs(2);
+    let (saved, waited) = save(&cache);
+    assert_eq!(saved, Err(CacheError::Busy));
+    assert!(waited >= long, "a save gave up the store after {waited:?}");
+    assert!(waited < 15 * long, "a save waited {waited:?} for the store");
+    // Only the first save of a question waits that long.
+    let started = std::time::Instant::now();
+    assert!((0..20).all(|_| save(&cache).0 == Err(CacheError::Busy)));
+    assert!(started.elapsed() < 20 * long, "the waits add up");
+}
+
+#[test]
+fn a_save_waits_only_briefly_while_this_process_puts_in_a_copy() {
+    let directory = tempfile::tempdir().unwrap();
+    let cache = Cache::open_with_owners(&directory.path().join("cache.sqlite"), &[]).unwrap();
+    let wait = || cache.patience(super::PAGE_WAIT, super::TURN_WAIT);
+    let deadline = Deadline::start(machine_wait(Duration::from_secs(5)), None);
+    assert_eq!(wait(), super::TURN_WAIT);
+    for result in [Ok(()), Err(CacheError::Busy)] {
+        let copied = cache.publish_sql(deadline, || {
+            assert_eq!(wait(), super::PAGE_WAIT);
+            result
+        });
+        assert_eq!(copied, result);
+        assert_eq!(wait(), super::TURN_WAIT, "a finished copy still counts");
+    }
+    // A copy can also start while a save waits its turn, and the save then stops waiting for it.
+    let cache = std::sync::Arc::new(cache);
+    let saving = cache.clone();
+    let turn = cache.3.lock().unwrap();
+    let saver = std::thread::spawn(move || {
+        let started = std::time::Instant::now();
+        let deadline = Deadline::start(machine_wait(Duration::from_secs(60)), None);
+        let saved = saving.save_sql(super::PAGE_WAIT, deadline, |_| Ok(()));
+        (saved, started.elapsed())
+    });
+    std::thread::sleep(super::PAGE_WAIT / 2);
+    cache.7.store(true, super::Ordering::Release);
+    let (saved, waited) = saver.join().unwrap();
+    drop(turn);
+    assert_eq!(saved, Err(CacheError::Busy));
+    assert!(waited < super::TURN_WAIT, "a save waited {waited:?}");
+}
+
+// A read holds the readers' connection, and a question has yet to ask its source, so neither waits
+// for another program to remove an entry it cannot use (1664).
+#[test]
+fn removing_an_entry_never_waits_for_another_program() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let cache = Cache::open_with_owners(&path, &[]).unwrap();
+    let deadline = Deadline::start(machine_wait(Duration::from_secs(30)), None);
+    let failed = super::Entry::new(500, b"{}".to_vec(), 60, "json");
+    let source = biomcp_types::Source::PubMed;
+    cache
+        .write(&[1; 32], source, "https://example.test", &failed, deadline)
+        .unwrap();
+    let read = || cache.read(&[1; 32], 10, deadline, true);
+    let program = Connection::open(&path).unwrap();
+    program.execute_batch("BEGIN IMMEDIATE").unwrap();
+    let started = std::time::Instant::now();
+    assert!(matches!(read(), Err(CacheError::Busy)));
+    let waited = started.elapsed();
+    assert!(waited < super::STORE_WAIT, "a read waited {waited:?}");
+    let started = std::time::Instant::now();
+    assert_eq!(cache.remove(&[1; 32], deadline), Err(CacheError::Busy));
+    let waited = started.elapsed();
+    assert!(waited < super::STORE_WAIT, "a removal waited {waited:?}");
+    program.execute_batch("ROLLBACK").unwrap();
+    assert!(matches!(read(), Ok(None)));
+}
+
 #[test]
 fn schema_admission_clears_ownership_before_poison_is_observed() {
     let directory = tempfile::tempdir().unwrap();
     let cache = Cache::open_with_owners(&directory.path().join("cache.sqlite"), &[]).unwrap();
     let deadline = || Deadline::start(machine_wait(Duration::from_secs(5)), None);
     assert_eq!(
-        cache.admit(deadline(), || {
+        cache.admit(deadline(), |_| {
             assert!(matches!(
                 cache.4.try_read(),
                 Err(std::sync::TryLockError::WouldBlock)
@@ -198,7 +359,7 @@ fn schema_admission_clears_ownership_before_poison_is_observed() {
     );
     assert!(cache.4.try_read().is_ok());
     let failed = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        cache.admit(deadline(), || -> Result<(), CacheError> {
+        cache.admit(deadline(), |_| -> Result<(), CacheError> {
             panic!("schema owner panic");
         })
     }));

@@ -3,6 +3,10 @@ use super::{Bundle, BundleInfo, BundleSet, Row};
 use crate::{Fetch, Freshness, Mode, RequestError, SourceSpec};
 use std::time::Duration;
 
+/// How long a server waits after a failed refresh, unless the source asks for longer or the
+/// refresh period is shorter (1664).
+const RETRY: Duration = Duration::from_secs(60 * 60);
+
 /// A declared bundle or complete set that can be refreshed by a server.
 pub trait ScheduledBundle: Sync {
     /// The underlying publisher, store name and declared refresh period.
@@ -26,6 +30,13 @@ pub trait ScheduledBundle: Sync {
             return (interval, Ok(None));
         }
         let leg = fetch.sync_leg(spec);
+        let retry = |error: &RequestError| {
+            let asked = match error {
+                RequestError::Source(error) => error.retry_after,
+                _ => None,
+            };
+            interval.min(RETRY).max(asked.unwrap_or_default())
+        };
         // A 304 advances the freshness deadline but preserves the acquisition date.
         // Measure the interval from that last check, including after a restart.
         let due = leg.bundle_cache().and_then(|cache| {
@@ -38,14 +49,17 @@ pub trait ScheduledBundle: Sync {
         });
         match due {
             Ok(Some(wait @ 1..)) => (Duration::from_secs(wait as u64), Ok(None)),
-            Ok(Some(_)) => (interval, self.synchronize(fetch).map(Some)),
+            Ok(Some(_)) => {
+                let result = self.synchronize(fetch).map(Some);
+                (result.as_ref().map_or_else(retry, |_| interval), result)
+            }
             // First reads still own initial acquisition. Recheck soon in case a reader creates it.
             Ok(None) => {
                 let recheck =
                     Duration::from_secs(fetch.config.hosted_bundle_recheck_seconds.get().into());
                 (interval.min(recheck), Ok(None))
             }
-            Err(error) => (interval, Err(error)),
+            Err(error) => (retry(&error), Err(error)),
         }
     }
 }

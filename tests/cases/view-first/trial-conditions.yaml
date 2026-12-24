@@ -1,0 +1,11 @@
+feature: markdown-view
+story: A reader can count a trial's conditions when one of them holds commas.
+live_check: local presentation over a recorded reply
+replay: trial/variant-kras-g12c
+steps:
+  - run: [search, trial, --variant, KRAS G12C, --limit, '5', --format, md]
+    expect:
+      '':
+        includes_all_of:
+          - '| PHASE1 | Neoplasms; Carcinoma, Non-Small-Cell Lung; Pancreatic Neoplasms (4 in all) | V941; Pembrolizumab |'
+          - '| PHASE2; PHASE3 | Non-Small Cell Lung Cancer | Alectinib; Atezolizumab; Pemetrexed (12 in all) |'

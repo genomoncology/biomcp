@@ -1,5 +1,6 @@
 //! Resolve checked human gene inputs through authoritative source adapters.
 pub mod article;
+mod count_text;
 mod gene;
 pub mod store;
 

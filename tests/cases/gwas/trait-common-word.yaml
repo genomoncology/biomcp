@@ -1,0 +1,38 @@
+{
+  "feature": "gwas-search",
+  "story": "A common word names every catalog trait whose label holds it, or the first 25 and the total when more match.",
+  "replay": "gwas/common-trait",
+  "steps": [
+    {
+      "run": ["search", "gwas", "--trait", "diabetes"],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/page/total": 0,
+        "/result/items": [],
+        "/sources/0/notices/0/message": "Similar GWAS Catalog traits include diabetes mellitus (MONDO_0005015), diabetes insipidus (MONDO_0004782), prediabetes syndrome (MONDO_0006920), gestational diabetes (MONDO_0005406), type 2 diabetes mellitus (MONDO_0005148), type 1 diabetes mellitus (MONDO_0005147), family history of diabetes (EFO_0900004), type 1 diabetes nephropathy (EFO_0004996), type 2 diabetes nephropathy (EFO_0004997), diabetes mellitus biomarker (EFO_0006842), nephrogenic diabetes insipidus (MONDO_0016383), Cystic fibrosis-related diabetes (EFO_0801077), latent autoimmune diabetes in adults (EFO_0009706), Drugs used in diabetes use measurement (EFO_0009924), macrovascular complications of diabetes (EFO_0010977), age of onset of type 2 diabetes mellitus (OBA_2001013), age of onset of type 1 diabetes mellitus (OBA_2001012), diabetes mellitus type 2 associated cataract (MONDO_0005408).",
+        "/next": {
+          "count": 3
+        },
+        "/next/0/args": ["search", "gwas", "--trait-id", "MONDO_0005015"],
+        "/next/1/args": ["search", "gwas", "--trait-id", "MONDO_0004782"],
+        "/next/2/args": ["search", "gwas", "--trait-id", "MONDO_0006920"]
+      }
+    },
+    {
+      "run": ["search", "gwas", "--trait", "carcinoma"],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/result/items": [],
+        "/sources/0/notices/0/message": "Similar GWAS Catalog traits (25 of 148) include hidradenocarcinoma (MONDO_0006245), verrucous carcinoma (MONDO_0006006), large cell carcinoma (MONDO_0005232), goblet cell carcinoma (MONDO_0018017), sarcomatoid carcinoma (MONDO_0006406), eye carcinoma in situ (MONDO_0004659), lip carcinoma in situ (MONDO_0004636), tubular adenocarcinoma (MONDO_0005606), lung carcinoma in situ (MONDO_0004660), penis carcinoma in situ (MONDO_0004671), apocrine adenocarcinoma (MONDO_0003214), colon carcinoma in situ (MONDO_0004663), skin appendage carcinoma (MONDO_0006973), sebaceous adenocarcinoma (MONDO_0006962), adrenal cortex carcinoma (MONDO_0006639), scirrhous adenocarcinoma (MONDO_0005953), rectum carcinoma in situ (MONDO_0004725), larynx carcinoma in situ (MONDO_0004696), hilar cholangiocarcinoma (MONDO_0003345), mucoepidermoid carcinoma (MONDO_0003036), papillary adenocarcinoma (MONDO_0002512), hypopharyngeal carcinoma (MONDO_0005216), serous cystadenocarcinoma (MONDO_0024621), pharynx carcinoma in situ (MONDO_0000372), stomach carcinoma in situ (MONDO_0004716).",
+        "/next": {
+          "count": 3
+        },
+        "/next/0/args": ["search", "gwas", "--trait-id", "MONDO_0006245"],
+        "/next/1/args": ["search", "gwas", "--trait-id", "MONDO_0006006"],
+        "/next/2/args": ["search", "gwas", "--trait-id", "MONDO_0005232"]
+      }
+    }
+  ]
+}

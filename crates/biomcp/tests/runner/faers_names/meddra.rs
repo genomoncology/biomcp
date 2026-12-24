@@ -59,28 +59,37 @@ fn expanded(value: &Value, offset: u32) -> Check {
     }
     Ok(())
 }
+/// The second count of a search for the typed name.
+const AS_REPORTED: &str = r#"patient.drug.medicinalproduct:"Typed drug""#;
+
 fn wire(requests: &[(String, String)], expression: &str, reports: usize) -> Check {
     let mut lookups = 0;
     let mut searches = 0;
+    let mut counts = 0;
     for (_, request) in requests {
         let target = request.split_whitespace().nth(1).ok_or("request target")?;
         lookups += usize::from(target.starts_with("/v1/query?") || target.starts_with("/v1/chem/"));
         if target.starts_with("/drug/event.json?") {
             let url = url::Url::parse(&format!("https://synthetic.test{target}"))
                 .map_err(|e| e.to_string())?;
-            if !url
-                .query_pairs()
-                .any(|(key, value)| key == "search" && value == expression)
-            {
+            let sent = |expected: &str| {
+                url.query_pairs()
+                    .any(|(key, value)| key == "search" && value == expected)
+            };
+            if sent(expression) {
+                searches += 1;
+            } else if sent(AS_REPORTED) {
+                counts += 1;
+            } else {
                 return Err("MedDRA-off native FAERS expression changed".into());
             }
-            searches += 1;
         }
     }
     // One resolution: the phrase lookup and the read of the record it found by key (1420).
-    if lookups != 2 || searches != reports {
+    // Each report search sends one more request, for the typed name as the product reported (1666).
+    if lookups != 2 || searches != reports || counts != reports {
         return Err(format!(
-            "unexpected MedDRA-off source traffic: lookups={lookups} reports={searches}"
+            "unexpected MedDRA-off source traffic: lookups={lookups} reports={searches} counts={counts}"
         ));
     }
     Ok(())

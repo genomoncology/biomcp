@@ -17,6 +17,9 @@ pub(super) struct SearchResponse {
     pub start: u32,
     pub docs: Vec<Hit>,
 }
+/// The synonyms a search hit gives one scope.
+#[cfg(feature = "fetch")]
+pub(super) type Synonyms = Option<Field<Vec<Field<NativeText>>>>;
 #[cfg(feature = "fetch")]
 #[derive(Deserialize)]
 pub(super) struct Hit {
@@ -26,6 +29,10 @@ pub(super) struct Hit {
     pub ontology_name: String,
     pub iri: Option<Field<Text>>,
     pub is_obsolete: Option<crate::raw::Field<bool>>,
+    pub exact_synonyms: Synonyms,
+    pub broad_synonyms: Synonyms,
+    pub narrow_synonyms: Synonyms,
+    pub related_synonyms: Synonyms,
 }
 #[cfg(feature = "fetch")]
 impl Reply for Search {

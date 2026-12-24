@@ -1,0 +1,257 @@
+{
+  "feature": "disease-ols",
+  "live_check": "public",
+  "story": "A person who types a disease's name gets what MONDO says the name is. A name that is one disease's label, and no other's label or exact synonym, opens that disease, and the reply names any disease that has it only as a broader or narrower name, with a command for each. A name a disease has only as a broader, narrower or related one is offered with MONDO's word for it and a search. Where OLS states no scope, the reply makes no claim.",
+  "verified": "tests/replies/disease/name-scope/provenance.json records the live OLS and MyDisease replies of 2026-12-24, and the one list removed from the NSCLC reply to stand for a name with no scope. Before 1669 every synonym counted alike: acute myeloid leukemia opened nothing, and acute myeloid leukaemia was offered as MONDO:0015667's own name.",
+  "replay": "disease/name-scope",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "disease",
+        "acute myeloid leukemia"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0018874",
+        "/result/concept/id": "MONDO:0018874",
+        "/sources/0/source": "ols",
+        "/sources/0/notices/0/message": "Opened MONDO:0018874 (acute myeloid leukemia): it is the one MONDO disease labelled \"acute myeloid leukemia\". MONDO gives it as a broader name for MONDO:0015667 (acute myeloid leukemia by FAB classification).",
+        "/next/*/args/2": {
+          "includes": "MONDO:0015667"
+        }
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "acute myeloid leukemia"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/concept/id": "MONDO:0018874",
+        "/sources/0/notices/0/message": "Opened MONDO:0018874 (acute myeloid leukemia): it is the one MONDO disease labelled \"acute myeloid leukemia\". MONDO gives it as a broader name for MONDO:0015667 (acute myeloid leukemia by FAB classification)."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "trisomy 21"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0700126",
+        "/result/concept/id": "MONDO:0700126",
+        "/sources/0/notices/0/message": "Opened MONDO:0700126 (trisomy 21): it is the one MONDO disease labelled \"trisomy 21\". MONDO gives it as a narrower name for MONDO:0008608 (Down syndrome).",
+        "/next/*/args/2": {
+          "includes": "MONDO:0008608"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "acute myeloid leukaemia",
+        "genes"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/sources/0",
+        "/sources/0/notices/0/message": "No MONDO disease has the label \"acute myeloid leukaemia\". MONDO gives it as a broader name for MONDO:0015667 (acute myeloid leukemia by FAB classification). BioMCP did not choose it; next reads it, and searches for the name.",
+        "/next": {
+          "count": 2
+        },
+        "/next/0/args": [
+          "get",
+          "disease",
+          "MONDO:0015667",
+          "genes",
+          "--limit",
+          "2",
+          "--source",
+          "monarch"
+        ],
+        "/next/1/args": [
+          "search",
+          "disease",
+          "acute myeloid leukaemia",
+          "--limit",
+          "10"
+        ],
+        "": {
+          "omits": [
+            "result"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "disease",
+        "acute myeloid leukaemia",
+        "--limit",
+        "10"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 23,
+        "/result/items/6/concept/id": "MONDO:0018874"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "acute myeloid leukaemia",
+        "--format",
+        "md"
+      ],
+      "expect": {
+        "": {
+          "includes": "MONDO gives it as a broader name for MONDO:0015667 (acute myeloid leukemia by FAB classification)."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "AML"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/sources/0",
+        "/sources/0/notices/0/message": "No MONDO disease has the label \"AML\". One gives it as another name: MONDO:0018874 (acute myeloid leukemia). BioMCP did not choose it; next reads it.",
+        "/next": {
+          "count": 1
+        },
+        "/next/0/args": [
+          "get",
+          "disease",
+          "MONDO:0018874",
+          "--limit",
+          "5"
+        ],
+        "": {
+          "omits": [
+            "result"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "hemochromatosis"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/sources/0",
+        "/sources/0/notices/0/message": "No MONDO disease has the label \"hemochromatosis\". One gives it as another name: MONDO:0021001 (hemochromatosis type 1). MONDO gives it as a broader name for MONDO:0006507 (hereditary hemochromatosis). BioMCP does not choose between them; next reads each.",
+        "/next": {
+          "count": 2
+        },
+        "/next/0/args": [
+          "get",
+          "disease",
+          "MONDO:0021001",
+          "--limit",
+          "5"
+        ],
+        "/next/1/args": [
+          "get",
+          "disease",
+          "MONDO:0006507",
+          "--limit",
+          "5"
+        ],
+        "": {
+          "omits": [
+            "result"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "fibrocystic disease of the pancreas"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/sources/0",
+        "/sources/0/notices/0/message": "No MONDO disease has the label \"fibrocystic disease of the pancreas\". MONDO gives it as a related name for MONDO:0009061 (cystic fibrosis). BioMCP did not choose it; next reads it, and searches for the name.",
+        "/next": {
+          "count": 2
+        },
+        "/next/0/args": [
+          "get",
+          "disease",
+          "MONDO:0009061",
+          "--limit",
+          "5"
+        ],
+        "/next/1/args": [
+          "search",
+          "disease",
+          "fibrocystic disease of the pancreas",
+          "--limit",
+          "10"
+        ],
+        "": {
+          "omits": [
+            "result"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "NSCLC"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/sources/0",
+        "/sources/0/notices/0/message": "No MONDO disease has the label \"NSCLC\". OLS does not say what kind of name it is for MONDO:0005233 (non-small cell lung carcinoma). BioMCP did not choose it; next reads it, and searches for the name.",
+        "/next": {
+          "count": 2
+        },
+        "/next/0/args": [
+          "get",
+          "disease",
+          "MONDO:0005233",
+          "--limit",
+          "5"
+        ],
+        "/next/1/args": [
+          "search",
+          "disease",
+          "NSCLC",
+          "--limit",
+          "10"
+        ],
+        "": {
+          "omits": [
+            "result"
+          ]
+        }
+      }
+    }
+  ]
+}

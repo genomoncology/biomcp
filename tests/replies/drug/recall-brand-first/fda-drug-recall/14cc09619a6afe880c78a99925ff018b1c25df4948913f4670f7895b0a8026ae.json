@@ -1,0 +1,72 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ondansetron%22%20OR%20openfda.brand_name%3A%22Ondansetron%22%20OR%20openfda.generic_name%3A%22Ondansetron%22%20OR%20product_description%3A%22Zofran%22%20OR%20openfda.brand_name%3A%22Zofran%22%20OR%20openfda.generic_name%3A%22Zofran%22%20OR%20product_description%3A%22A04AA01%22%20OR%20openfda.brand_name%3A%22A04AA01%22%20OR%20openfda.generic_name%3A%22A04AA01%22%20OR%20product_description%3A%22Zuplenz%22%20OR%20openfda.brand_name%3A%22Zuplenz%22%20OR%20openfda.generic_name%3A%22Zuplenz%22%20OR%20product_description%3A%22EUR-1025%22%20OR%20openfda.brand_name%3A%22EUR-1025%22%20OR%20openfda.generic_name%3A%22EUR-1025%22%20OR%20product_description%3A%22GR-38032%22%20OR%20openfda.brand_name%3A%22GR-38032%22%20OR%20openfda.generic_name%3A%22GR-38032%22%20OR%20product_description%3A%22GR38032F%22%20OR%20openfda.brand_name%3A%22GR38032F%22%20OR%20openfda.generic_name%3A%22GR38032F%22%20OR%20product_description%3A%22GR-38032F%22%20OR%20openfda.brand_name%3A%22GR-38032F%22%20OR%20openfda.generic_name%3A%22GR-38032F%22%20OR%20product_description%3A%22NSC-757870%22%20OR%20openfda.brand_name%3A%22NSC-757870%22%20OR%20openfda.generic_name%3A%22NSC-757870%22%20OR%20product_description%3A%22Zofran%20odt%22%20OR%20openfda.brand_name%3A%22Zofran%20odt%22%20OR%20openfda.generic_name%3A%22Zofran%20odt%22%20OR%20product_description%3A%22ondansetron%20HCl%22%20OR%20openfda.brand_name%3A%22ondansetron%20HCl%22%20OR%20openfda.generic_name%3A%22ondansetron%20HCl%22%20OR%20product_description%3A%22GR-38032F%2FGR-38032%22%20OR%20openfda.brand_name%3A%22GR-38032F%2FGR-38032%22%20OR%20openfda.generic_name%3A%22GR-38032F%2FGR-38032%22%20OR%20product_description%3A%22Desmethylondansetron%22%20OR%20openfda.brand_name%3A%22Desmethylondansetron%22%20OR%20openfda.generic_name%3A%22Desmethylondansetron%22%20OR%20product_description%3A%22ondansetron%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ondansetron%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ondansetron%20hydrochloride%22%20OR%20product_description%3A%22ondansetron%20hydrochloride%20dihydrate%22%20OR%20openfda.brand_name%3A%22ondansetron%20hydrochloride%20dihydrate%22%20OR%20openfda.generic_name%3A%22ondansetron%20hydrochloride%20dihydrate%22%29%20AND%20NOT%20%28product_description%3A%22Zofran%22%20OR%20openfda.brand_name%3A%22Zofran%22%20OR%20openfda.generic_name%3A%22Zofran%22%29&limit=10&skip=20&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068347,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 20,
+              "limit": 10,
+              "total": 24
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-013-2014",
+              "event_id": "66422",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Hospira Inc.",
+              "product_description": "Ondansetron Injection, USP, 4 mg/2 mL (2 mg/mL), 2 mL Single-dose Vial, Rx Only, Sterile, Hospira Inc., Lake Forest IL 60045, USA, NDC 0409-4755-03",
+              "recall_initiation_date": "20130924",
+              "report_date": "20131127"
+            },
+            {
+              "recall_number": "D-851-2013",
+              "event_id": "65300",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Hospira, Inc.",
+              "product_description": "Ondansetron Injection, USP, 4mg/2mL, (2mg/ml), 2mL single-dose Fliptop Vial, Rx only, Sterile, NDC 0409-4755-03, Hospira, Inc, Lake Forest, IL 60045.",
+              "recall_initiation_date": "20130520",
+              "report_date": "20130814"
+            },
+            {
+              "recall_number": "D-0296-2015",
+              "event_id": "63451",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Fresenius Kabi USA, LLC",
+              "product_description": "ONDANSETRON INJECTION, USP, 4 mg/ 2 mL (2 mg/mL),  For IM or IV Use, Single Dose 2 mL Vials, Rx only.  APP Pharmaceuticals, LLC, Schaumburg, IL 60173. NDC: 63323-373-02",
+              "recall_initiation_date": "20120927",
+              "report_date": "20141217"
+            },
+            {
+              "recall_number": "D-1589-2012",
+              "event_id": "62443",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Franck's Lab Inc., d.b.a. Franck's Compounding Lab",
+              "product_description": "ONDANSETRON HCL, MDV 2MG/ML (40MG/20ML) INJECTABLE\t200 ML  \t40 ML  \t400 ML  \t48 ML  \t600 ML  \t800 ML;  ONDANSETRON HCL, P.F. 2MG/ML (4MG/2ML) INJECTABLE\t20 ML  \t  \t  \t  \t200 ML  \t24 ML  \t40 ML  \t48 ML  (11 DIFFERENT PRODUCTS)",
+              "recall_initiation_date": "20120521",
+              "report_date": "20120822"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

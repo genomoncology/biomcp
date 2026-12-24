@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Semaglutide%22%20OR%20openfda.brand_name%3A%22Semaglutide%22%20OR%20openfda.generic_name%3A%22Semaglutide%22%20OR%20product_description%3A%22NN9535%22%20OR%20openfda.brand_name%3A%22NN9535%22%20OR%20openfda.generic_name%3A%22NN9535%22%20OR%20product_description%3A%22Wegovy%22%20OR%20openfda.brand_name%3A%22Wegovy%22%20OR%20openfda.generic_name%3A%22Wegovy%22%20OR%20product_description%3A%22NN-9535%22%20OR%20openfda.brand_name%3A%22NN-9535%22%20OR%20openfda.generic_name%3A%22NN-9535%22%20OR%20product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%20OR%20product_description%3A%22Kayshild%22%20OR%20openfda.brand_name%3A%22Kayshild%22%20OR%20openfda.generic_name%3A%22Kayshild%22%20OR%20product_description%3A%22Rybelsus%22%20OR%20openfda.brand_name%3A%22Rybelsus%22%20OR%20openfda.generic_name%3A%22Rybelsus%22%20OR%20product_description%3A%22NNC0480%200389%22%20OR%20openfda.brand_name%3A%22NNC0480%200389%22%20OR%20openfda.generic_name%3A%22NNC0480%200389%22%29%20AND%20NOT%20%28product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%29&limit=10&skip=49&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068341,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 49,
+              "limit": 10,
+              "total": 59
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-1105-2023",
+              "event_id": "92896",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "TMC Acquisitions LLC dba Tailor Made Compounding",
+              "product_description": "Semaglutide/Cyanocobalamin 2mg/0.4mg/mL, 1mLvials, Tailor Made Compounding.",
+              "recall_initiation_date": "20230815",
+              "report_date": "20230830"
+            },
+            {
+              "recall_number": "D-0538-2023",
+              "event_id": "92121",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Pharmacy Plus, Inc. dba Vital Care Compounder",
+              "product_description": "C-Semaglutide 5mg/mL injection,  0.5mL vials, Rx only, Vital Care Compounder 115 South 40th Ave, Suite A Hattiesburg, MS 39402",
+              "recall_initiation_date": "20230413",
+              "report_date": "20230426"
+            },
+            {
+              "recall_number": "D-0236-2023",
+              "event_id": "91332",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Pharmacy Innovations",
+              "product_description": "SEMAGLUTIDE 0.5MG/ML (0.5ML VIAL) INJECTABLE SEMAGLUTIDE 1MG/ML (0.5ML VIAL) INJECTABLE SEMAGLUTIDE 2MG/ML (0.5ML VIAL) INJECTABLE SEMAGLUTIDE 4MG/ML (0.5ML VIAL) INJECTABLE SEMAGLUTIDE 5.4MG/ML (0.5ML VIAL) INJECTABLE, Rx Only, Pharmacy Innovations, 2936 W 17th St., Erie, PA.",
+              "recall_initiation_date": "20221222",
+              "report_date": "20230201"
+            },
+            {
+              "recall_number": "D-0053-2023",
+              "event_id": "90982",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Pharmacy Plus, Inc. dba Vital Care Compounder",
+              "product_description": "SEMAGLUTIDE INJECTION 5MG/ML (0.25MG/0.05ML) SOLN, various amounts in unit dose vials, Rx only, Vital Care Compounder, 115 S. 40th Ave., Hattiesburg, MS  39402",
+              "recall_initiation_date": "20221007",
+              "report_date": "20221109"
+            },
+            {
+              "recall_number": "D-1521-2022",
+              "event_id": "90798",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Carolina Infusion",
+              "product_description": "Semaglutide/Cyanocobalamin 24/2 MG/ML Injectable, 0.4 ML syringe, Rx only, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936.",
+              "recall_initiation_date": "20220826",
+              "report_date": "20220921"
+            },
+            {
+              "recall_number": "D-1519-2022",
+              "event_id": "90798",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Carolina Infusion",
+              "product_description": "Semaglutide/Cyanocobalamin 5/2 MG/ML Injectable, 0.2 ML syringe, Rx only, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936.",
+              "recall_initiation_date": "20220826",
+              "report_date": "20220921"
+            },
+            {
+              "recall_number": "D-1520-2022",
+              "event_id": "90798",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Carolina Infusion",
+              "product_description": "Semaglutide/Cyanocobalamin 10/2 MG/ML Injectable, 0.4 ML syringe, Rx only, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936.",
+              "recall_initiation_date": "20220826",
+              "report_date": "20220921"
+            },
+            {
+              "recall_number": "D-1225-2022",
+              "event_id": "89909",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "TMC Acquisition LLC dba Tailor Made Compounding",
+              "product_description": "Semaglutide/Cyanocobalamin 5mg/0.2mg/ml, 2ml-vial,  Refrigerate, Tailor Made Compounding",
+              "recall_initiation_date": "20220307",
+              "report_date": "20220720"
+            },
+            {
+              "recall_number": "D-1224-2022",
+              "event_id": "89909",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "TMC Acquisition LLC dba Tailor Made Compounding",
+              "product_description": "Semaglutide/Cyanocobalamin 2mg/0.4mg/ml, 1mL-vial,  Refrigerate, Tailor Made Compounding",
+              "recall_initiation_date": "20220307",
+              "report_date": "20220720"
+            },
+            {
+              "recall_number": "D-0536-2021",
+              "event_id": "87512",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Cardinal Health Inc.",
+              "product_description": "Rybelsus (semaglutide) Tablets 7 mg Once daily Each tablet contains 7 mg semaglutide 30 tablets 3 blister packs. Each pack contains 10 tablets. Rx only NDC 0169-4307-13 Manufactured by: Novo Nordisk A/S DK-2880 Bagsvaerd, Denmark",
+              "recall_initiation_date": "20210315",
+              "report_date": "20210602"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

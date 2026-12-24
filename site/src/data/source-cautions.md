@@ -203,6 +203,8 @@ FAERS refuses a `--drug` value containing a standalone OR between names, regardl
 
 FAERS widens a drug name by default: it looks up the drug's other names through the drug-name resolver and searches them with the typed name in one native OR query. The reply carries one notice on FAERS that lists the names searched and each name left out with its reason. FAERS supplies the report total for that one query, never a sum of per-name counts, and the names found do not claim every report for the drug.
 
+FDA adds its own brand and generic names to a report's drugs, so a brand's total also holds reports whose own product names never say the brand. In BioMCP 1.0.2 or later, when the two numbers differ, a report search gives both, such as "3,045 of 4,740 say this name or a longer name." The first number counts the reports whose own drug names contain what you typed. Diovan therefore also counts Diovan HCT, which is a different product, and other spellings are not counted.
+
 Add `--exact-term` to search only the typed names. Caller source/component exclusions and name/query limits still apply. Failed name sources appear as skipped, including when a later source supplies names. If no source resolves a name after a lookup failure, FAERS searches that name as typed and returns a partial result with an incomplete entry.
 
 Returned pages carry `--name-snapshot` to keep their first page's names and evidence without repeating the lookup; keep the filters unchanged. Missing, expired or newly disallowed snapshots offer a restart. Reaction aggregates use the same names. MAUDE and VAERS search the text as typed: MAUDE has no drug field and VAERS takes fixed vaccine codes.
@@ -278,6 +280,12 @@ Search rows carry the same classification. One exact enforcement request per pag
 `--classification "Class I"` selects [device enforcement](https://open.fda.gov/apis/device/enforcement/) records first, because device recall records hold no class, then reads their recall records in one exact request. An enforcement record without a recall record still shows its own `reason_for_recall`, which both datasets publish. Under that filter a source notice says the total counts enforcement records, the firm phrase and initiation dates match the enforcement fields, and `--product-code` is refused because enforcement records carry no product code. A failed join keeps the rows and discloses a partial result.
 
 The MAUDE next step selects the recall's product code across manufacturers. Recall records and adverse-event reports remain separate source facts. Neither establishes product-specific harm or clinical suitability.
+
+# fda-drug-recall
+
+## Order
+
+A drug name also searches the drug's other names, so a brand finds the recalls of its ingredient. In BioMCP 1.0.2 or later, recalls that mention the name you typed come first, in the product description or in the brand and generic names FDA adds. The rest follow, and each part is newest first. The reply says how many mention the name, such as `12 of 112 recalls mention "Zantac", alone or in a longer name, and come first, so newer ones may follow.` The latest recall of the drug may therefore be under another name, further down the list. A recall can mention a name without being for that product. If that number can't be read, the reply says so and the whole list is newest first. With `--exact-term`, or with no drug name, the list is newest first. A page after the first can need up to three replies from openFDA. If it cannot get them, it returns an error whose next step repeats the same call.
 
 # fda-crl
 
@@ -457,6 +465,10 @@ These commands return terminology. `search diagnostic --biomarker` filters diagn
 
 # ols
 
+## Disease names
+
+In BioMCP 1.0.2 or later, `get disease` also takes a name, which OLS looks up in MONDO. A name opens a disease when it is that disease's label and no other disease's label or exact synonym. The reply says which disease it opened, and names any other that has it only as a broader, narrower or related name, with a command for it. For any other name, the reply lists each disease that has it, with a command for each. "Acute myeloid leukaemia" is one: MONDO gives it only as a broader name for one type of acute myeloid leukemia, so the reply says that and also offers a search.
+
 ## Cross-reference links
 
 `get disease MONDO:0016512 xrefs --source ols --section-limit 50` shows publisher-supplied HTTP(S) links in `target_url`. The row's `attribution` identifies the MONDO record that states the cross-reference. BioMCP copies the target without opening it. The NORD link for `NORD:1318` leads to the Kabuki syndrome page, which lists All Things Kabuki. The old GARD query link on the same record does not establish a link to GARD's Kabuki syndrome page. [OLS MONDO record](https://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms?obo_id=MONDO:0016512) · [NORD Kabuki syndrome page](https://rarediseases.org/rare-diseases/kabuki-syndrome/)
@@ -497,7 +509,7 @@ A lookup by drug name that reads several label pages checks that no label record
 
 `get disease ORPHA:699029` uses the Orphadata disorder catalog when MyDisease finds no MONDO mapping, and `get disease ORPHA:119 xrefs --source orphadata` reads Orphanet's OMIM mappings with their published relation and release date. A stored copy installed with `biomcp sync orphadata --xrefs` answers first; when the file is not stored, BioMCP reads the single disorder from Orphadata's API (`api.orphadata.com`) without downloading the full product 1 file. If MyDisease returns an unusable record, the Orphadata card is partial and lists the MyDisease failure. Read the prevalence section directly with `get disease ORPHA:699029 prevalence`.
 
-`get disease MONDO:0016512 prevalence --source orphadata` reads Orphanet's prevalence estimates, average age of onset and type of inheritance from a local copy of two Orphadata files, `en_product9_prev.xml` and `en_product9_ages.xml`. Run `sync orphadata` to install or refresh them; a live first read fetches a missing copy under `auto_sync_max_bytes`, reads never refresh a stored copy, and offline and replay never fetch.
+`get disease MONDO:0016512 prevalence` reads Orphanet's prevalence estimates, average age of onset and type of inheritance. In BioMCP 1.0.2 or later, with no stored copy, it reads the two pages for that one disorder from Orphadata's API. MONDO links a few diseases to several Orphanet records: BioMCP reads the first three, names any others, and offers a command for each. It also names any record Orphanet has nothing for. Run `sync orphadata` to keep a local copy of the two whole files, `en_product9_prev.xml` and `en_product9_ages.xml`; a stored copy answers first, reads never refresh it, and it also answers offline.
 
 A MONDO or DOID concept reaches Orphanet only through the Orphanet cross-references MONDO states for it, which the reply lists under `links`; BioMCP adds no name or ontology matching. A MONDO Orphanet link can name a related or broader Orphanet entity, such as a clinical subtype, so each item carries Orphanet's own label and disorder type. A concept without an Orphanet link returns no rows and marks `orphadata` skipped with `no-join-id`. `Orphanet:2322` reads one disorder directly.
 

@@ -3338,7 +3338,7 @@
         },
         {
           "name": "id",
-          "description": "Disease CURIE, SEER site code or name, or exact curation name.\nForm: get disease ID SECTION; not --id.",
+          "description": "Disease CURIE or exact MONDO name, SEER site code or name, or exact curation name.\nForm: get disease ID SECTION; not --id.",
           "value_type": "string",
           "required": true,
           "position": 0
@@ -6255,7 +6255,7 @@
         },
         {
           "name": "--candidate-limit",
-          "description": "The candidates' --limit when a section is named. Value form: string; example: --candidate-limit <candidate-limit> (syntax; replace the placeholder with your retained value).",
+          "description": "The candidates' --limit when a section is named. Value form: string; example: --candidate-limit 1.",
           "value_type": "string",
           "required": false
         },

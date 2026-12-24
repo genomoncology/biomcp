@@ -286,9 +286,11 @@ fn check_match_and_warm_empty(case: SourceCase) -> Check {
     }
     assert_dataset_date(&empty, case)?;
     let requests = stub.finish()?;
-    if requests.len() != 2 {
+    // A FAERS match also counts the reports giving the typed name as the product (1666).
+    let expected = if path == "/drug/event.json" { 3 } else { 2 };
+    if requests.len() != expected {
         return Err(format!(
-            "expected 2 requests (match + empty), got {}: {requests:?}",
+            "expected {expected} requests (match + empty), got {}: {requests:?}",
             requests.len()
         ));
     }

@@ -49,7 +49,8 @@ fn read(scenario: Scenario) -> Result<(), String> {
     let ca = env.root().join("ca.pem");
     fs::write(&ca, &stub.certificate).map_err(|e| e.to_string())?;
     let mut config = json!({"proxy":format!("http://{}",stub.address),"ca_bundle":ca,
-        "disable_sources":["oncokb"],"hosted_bundle_refresh":scenario != Scenario::Disabled});
+        "disable_sources":["oncokb"],"hosted_bundle_refresh":scenario != Scenario::Disabled,
+        "hosted_bundle_start_delay_seconds":1});
     if scenario == Scenario::Failure {
         config
             .as_object_mut()

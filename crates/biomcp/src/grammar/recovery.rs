@@ -164,6 +164,20 @@ pub(crate) fn cell_line_name(name: &str) -> Option<Step> {
     )
 }
 
+/// What a `get` needs, when its correction is a search. The generic message names no command, so
+/// a reader took the search beside it for the command that refused (1665).
+pub(crate) fn needs(path: (&str, &str), next: &[Step]) -> Option<biomcp_types::ErrorMessage> {
+    use biomcp_types::ErrorMessage;
+    let searches = next.first().is_some_and(|step| {
+        matches!(step.args.as_ref(), [verb, leaf, ..] if &**verb == "search" && &**leaf == path.1)
+    });
+    match path {
+        ("get", "cell-line") if searches => Some(ErrorMessage::CellLineAccession),
+        ("get", "drug") if searches => Some(ErrorMessage::DrugCommunicationId),
+        _ => None,
+    }
+}
+
 /// A refusal with one known correction. FDA communication IDs come from search, markets
 /// takes a name and at most a source, and label history offsets need every-version mode.
 pub(super) fn fixed(

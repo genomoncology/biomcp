@@ -2,7 +2,7 @@
   "feature": "drug-recall",
   "story": "A recall search for potassium chloride searches potassium chloride and its brands, not the bare ion potassium: a mineral salt has no molecule apart from its salt, and potassium alone found potassium nitrate toothpaste and every other potassium product.",
   "live_check": "public",
-  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j55192). Before the review fix, pm job j55179 searched the extra name potassium and got 303 recalls, the first a potassium nitrate toothpaste; after it, 56. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: potassium chloride's record states more of its brands (K-Dur, Klor-Con, Slow-K and others, up to the name limit), never the bare ion, and finds 70 recalls. Re-recorded whole on 2026-12-11 (ticket 1473): \"KCl\", which PubMed holds in 54,179 articles of which 8,145 name potassium chloride, is left out as a short name mostly of other things, and the search finds 56 recalls. Re-recorded whole on 2026-12-11 (ticket 1476): a short name sent to openFDA is judged by openFDA's own measurement, and all 16 recalls holding \"KCl\" are potassium chloride products, 14 of them never spelling out the name, so \"KCl\" is searched again and the search finds 70 recalls.",
+  "verified": "Recorded live from the public sources on 2026-12-04 with scripts/same_question_sweep.py --record (pm job j55192). Before the review fix, pm job j55179 searched the extra name potassium and got 303 recalls, the first a potassium nitrate toothpaste; after it, 56. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: potassium chloride's record states more of its brands (K-Dur, Klor-Con, Slow-K and others, up to the name limit), never the bare ion, and finds 70 recalls. Re-recorded whole on 2026-12-11 (ticket 1473): \"KCl\", which PubMed holds in 54,179 articles of which 8,145 name potassium chloride, is left out as a short name mostly of other things, and the search finds 56 recalls. Re-recorded whole on 2026-12-11 (ticket 1476): a short name sent to openFDA is judged by openFDA's own measurement, and all 16 recalls holding \"KCl\" are potassium chloride products, 14 of them never spelling out the name, so \"KCl\" is searched again and the search finds 70 recalls. Recall reply read again on 2026-12-23 with the count of recalls carrying the typed name (1666): 56 of the same 70.",
   "replay": "same-question/drug-recall-mineral-salt",
   "steps": [
     {
@@ -18,6 +18,7 @@
       "expect": {
         "/status": "complete",
         "/page/total": 70,
+        "/sources/0/notices/*/message": {"includes": "56 of 70 recalls mention \"potassium chloride\", alone or in a longer name, and come first, so newer ones may follow. Each part is newest initiation date first."},
         "/sources/0/notices/1/names": {
           "includes": "KCl",
           "excludes": "potassium"

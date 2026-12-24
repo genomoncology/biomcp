@@ -1,0 +1,3009 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22ketorolac%22%20OR%20openfda.generic_name%3A%22ketorolac%22&limit=50&sort=effective_time%3Adesc&skip=50",
+  "exchanges": [
+    {
+      "fetched": 1798059770,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 652,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-23",
+            "results": {
+              "skip": 50,
+              "limit": 50,
+              "total": 150
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260202",
+              "id": "cc594527-566a-4fd8-944a-41e39918cbc3",
+              "openfda": {
+                "application_number": [
+                  "ANDA204216"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Civica, Inc."
+                ],
+                "product_ndc": [
+                  "72572-356",
+                  "72572-357"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860092",
+                  "1665461"
+                ],
+                "spl_id": [
+                  "cc594527-566a-4fd8-944a-41e39918cbc3"
+                ],
+                "spl_set_id": [
+                  "32198544-4a46-495c-ab65-0836dcbc2c49"
+                ],
+                "package_ndc": [
+                  "72572-356-01",
+                  "72572-356-25",
+                  "72572-357-01",
+                  "72572-357-25"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "32198544-4a46-495c-ab65-0836dcbc2c49",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine ketorolac tromethamine ketorolac alcohol sodium chloride water sodium hydroxide hydrochloric acid Ketorolac Tromethamine ketorolac tromethamine ketorolac tromethamine ketorolac alcohol sodium chloride water sodium hydroxide hydrochloric acid"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20260131",
+              "id": "49ade7c8-9d56-53d7-e063-6294a90a63c1",
+              "openfda": {
+                "application_number": [
+                  "ANDA218204"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Redpharm Drug"
+                ],
+                "product_ndc": [
+                  "67296-2210"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860107"
+                ],
+                "spl_id": [
+                  "49ade7c8-9d56-53d7-e063-6294a90a63c1"
+                ],
+                "spl_set_id": [
+                  "49ade79d-4d23-6611-e063-6294a90adfaa"
+                ],
+                "package_ndc": [
+                  "67296-2210-1"
+                ],
+                "original_packager_product_ndc": [
+                  "70512-790"
+                ],
+                "upc": [
+                  "0370512790103",
+                  "0370512790059"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "49ade79d-4d23-6611-e063-6294a90adfaa",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine BENZALKONIUM CHLORIDE EDETATE DISODIUM OCTOXYNOL-40 SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Ketorolac tromethamine ophthalmic solution is indicated for the temporary relief of ocular itching due to seasonal allergic conjunctivitis. Ketorolac tromethamine ophthalmic solution is also indicated for the treatment of postoperative inflammation in patients who have undergone cataract extraction. Ketorolac tromethamine ophthalmic solution is a nonsteroidal, anti-inflammatory indicated for: The treatment of inflammation following cataract surgery. ( 1 ) The temporary relief of ocular itching due to seasonal allergic conjunctivitis. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20260108",
+              "id": "47db17be-5162-7575-e063-6294a90a923a",
+              "openfda": {
+                "brand_name": [
+                  "Ketorocaine LM Kit"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE, LIDOCAINE HYDROCHLORIDE, BUPIVACAINE HYDROCHLORIDE, POVIDINE IODINE"
+                ],
+                "manufacturer_name": [
+                  "Asclemed USA, Inc."
+                ],
+                "product_ndc": [
+                  "76420-772"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "EPIDURAL",
+                  "INFILTRATION",
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS",
+                  "TOPICAL"
+                ],
+                "rxcui": [
+                  "797544",
+                  "797730",
+                  "1665461",
+                  "1725078",
+                  "1725082",
+                  "1737568"
+                ],
+                "spl_id": [
+                  "47db17be-5162-7575-e063-6294a90a923a"
+                ],
+                "spl_set_id": [
+                  "35ffe071-8bc1-4c88-8c85-645847acf169"
+                ],
+                "package_ndc": [
+                  "76420-772-01",
+                  "72266-118-01",
+                  "55150-158-72",
+                  "0409-1159-18",
+                  "67777-419-02"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "35ffe071-8bc1-4c88-8c85-645847acf169",
+              "spl_product_data_elements": [
+                "Ketorocaine LM Kit Ketorolac Tromethamine, Lidocaine Hydrochloride, Bupivacaine Hydrochloride, Povidine Iodine ketorolac tromethamine ketorolac tromethamine ALCOHOL SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER KETOROLAC TROMETHAMINE KETOROLAC Lidocaine Hydrochloride Lidocaine Hydrochloride SODIUM CHLORIDE WATER SODIUM HYDROXIDE HYDROCHLORIC ACID LIDOCAINE HYDROCHLORIDE LIDOCAINE LIDOCAINE HYDROCHLORIDE ANHYDROUS BUPIVACAINE HYDROCHLORIDE bupivacaine hydrochloride SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID WATER BUPIVACAINE HYDROCHLORIDE BUPIVACAINE BUPIVACAINE HYDROCHLORIDE ANHYDROUS Povidine Iodine Povidine Iodine GLYCERIN POLYSORBATE 80 SODIUM CITRATE SODIUM PHOSPHATE, DIBASIC, ANHYDROUS CITRIC ACID ACETATE WATER POVIDONE-IODINE IODINE Isopropyl Alcohol Isopropyl Alcohol WATER ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL"
+              ],
+              "version": "14",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupivacaine Hydrochloride Injection is indicated in adults for the production of local or regional anesthesia or analgesia for surgery, dental and oral surgery procedures, diagnostic and therapeutic procedures, and for obstetrical procedures. Specific concentrations and presentations of Bupivacaine Hydrochloride Injection are recommended for each type of block indicated to produce local or regional anesthesia or analgesia [see Dosage and Administration (2.2) ]. Bupivacaine Hydrochloride Injection contains bupivacaine, an amide local anesthetic. Bupivacaine Hydrochloride Injection is indicated in adults for the production of local or regional anesthesia or analgesia for surgery, dental and oral surgery procedures, diagnostic and therapeutic procedures, and for obstetrical procedures. For each type of block indicated to produce local or regional anesthesia or analgesia, specific concentrations and presentations are recommended. ( 1 , 2.2 ) Limitations of Use Not all blocks are indicated for use with Bupivacaine Hydrochloride Injection given clinically significant risks associated with use. ( 1 , 2.2 , 4 , 5.1 , 5.4 , 5.5 , 5.7 , 5.9 ) Limitations of Use Not all blocks are indicated for use with Bupivacaine Hydrochloride Injection given clinically significant risks associated with use [see Dosage and Administration (2.2) , Contraindications (4) , Warnings and Precautions (5.1 , 5.4 , 5.5 , 5.7 , 5.9) ] .",
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days.",
+                "INDICATIONS AND USAGE Lidocaine hydrochloride injection is indicated for production of local or regional anesthesia by infiltration techniques such as percutaneous injection and intravenous regional anesthesia by peripheral nerve block techniques such as brachial plexus and intercostal and by central neural techniques such as lumbar and caudal epidural blocks, when the accepted procedures for these techniques as described in standard textbooks are observed.",
+                "For use as an first aid antiseptic pre-operative skin preperation",
+                "Uses For first aid to decrease germs in minor cuts scrapes burns For preparation of the skin prior to injection"
+              ]
+            },
+            {
+              "effective_time": "20260108",
+              "id": "47e5aabd-6afa-7c55-e063-6394a90a2e81",
+              "openfda": {
+                "application_number": [
+                  "ANDA211445"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Nephron Pharmaceuticals Corporation"
+                ],
+                "product_ndc": [
+                  "0487-6232"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1665459"
+                ],
+                "spl_id": [
+                  "47e5aabd-6afa-7c55-e063-6394a90a2e81"
+                ],
+                "spl_set_id": [
+                  "ae6c60c0-e88a-45b2-e053-2995a90ac62f"
+                ],
+                "package_ndc": [
+                  "0487-6232-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "ae6c60c0-e88a-45b2-e053-2995a90ac62f",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine SODIUM CHLORIDE ALCOHOL WATER SODIUM HYDROXIDE HYDROCHLORIC ACID KETOROLAC TROMETHAMINE KETOROLAC NITROGEN"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS, PRECAUTIONS, DOSAGE AND ADMINISTRATION, and ADVERSE REACTION S). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20260108",
+              "id": "13abaed4-8500-4f56-ae13-16803092fc78",
+              "openfda": {
+                "application_number": [
+                  "ANDA217789"
+                ],
+                "brand_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "GLENMARK PHARMACEUTICALS INC., USA"
+                ],
+                "product_ndc": [
+                  "68462-755",
+                  "68462-756",
+                  "68462-757"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860092",
+                  "1665459",
+                  "1665461"
+                ],
+                "spl_id": [
+                  "13abaed4-8500-4f56-ae13-16803092fc78"
+                ],
+                "spl_set_id": [
+                  "ce992bee-a9f5-48bd-a00e-513f590d69f2"
+                ],
+                "package_ndc": [
+                  "68462-755-01",
+                  "68462-755-25",
+                  "68462-756-01",
+                  "68462-756-25",
+                  "68462-757-02",
+                  "68462-757-25"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0368462756010",
+                  "0368462757024",
+                  "0368462755259",
+                  "0368462757253",
+                  "0368462755013",
+                  "0368462756256"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "ce992bee-a9f5-48bd-a00e-513f590d69f2",
+              "spl_product_data_elements": [
+                "KETOROLAC TROMETHAMINE ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC ALCOHOL SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC ALCOHOL SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC ALCOHOL SODIUM HYDROXIDE SODIUM CHLORIDE HYDROCHLORIC ACID WATER"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20260108",
+              "id": "47db2936-2458-975c-e063-6294a90aaae3",
+              "openfda": {
+                "brand_name": [
+                  "Ketorocaine L Kit"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE, LIDOCAINE HYDROCHLORIDE, POVIDINE IODINE"
+                ],
+                "manufacturer_name": [
+                  "Asclemed USA, Inc."
+                ],
+                "product_ndc": [
+                  "76420-771"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INFILTRATION",
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS",
+                  "TOPICAL"
+                ],
+                "rxcui": [
+                  "797544",
+                  "797730",
+                  "1665461",
+                  "1737568"
+                ],
+                "spl_id": [
+                  "47db2936-2458-975c-e063-6294a90aaae3"
+                ],
+                "spl_set_id": [
+                  "ee0d396c-5caa-4a1a-9865-1a742d9d8d68"
+                ],
+                "package_ndc": [
+                  "76420-771-01",
+                  "72266-118-01",
+                  "55150-158-72",
+                  "67777-419-02"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "ee0d396c-5caa-4a1a-9865-1a742d9d8d68",
+              "spl_product_data_elements": [
+                "Ketorocaine L Kit Ketorolac Tromethamine, Lidocaine Hydrochloride, Povidine Iodine ketorolac tromethamine ketorolac tromethamine ALCOHOL SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER KETOROLAC TROMETHAMINE KETOROLAC Lidocaine Hydrochloride Lidocaine Hydrochloride SODIUM CHLORIDE WATER SODIUM HYDROXIDE HYDROCHLORIC ACID LIDOCAINE HYDROCHLORIDE LIDOCAINE LIDOCAINE HYDROCHLORIDE ANHYDROUS Povidine Iodine Povidine Iodine GLYCERIN POLYSORBATE 80 SODIUM CITRATE SODIUM PHOSPHATE, DIBASIC, ANHYDROUS CITRIC ACID ACETATE WATER POVIDONE-IODINE IODINE Isopropyl Alcohol Isopropyl Alcohol WATER ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL"
+              ],
+              "version": "11",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days.",
+                "INDICATIONS AND USAGE Lidocaine hydrochloride injection is indicated for production of local or regional anesthesia by infiltration techniques such as percutaneous injection and intravenous regional anesthesia by peripheral nerve block techniques such as brachial plexus and intercostal and by central neural techniques such as lumbar and caudal epidural blocks, when the accepted procedures for these techniques as described in standard textbooks are observed.",
+                "For use as an first aid antiseptic pre-operative skin preperation",
+                "Uses For first aid to decrease germs in minor cuts scrapes burns For preparation of the skin prior to injection"
+              ]
+            },
+            {
+              "effective_time": "20260107",
+              "id": "47d99edc-46e9-f065-e063-6294a90a5c70",
+              "openfda": {
+                "brand_name": [
+                  "Toronova SUIK"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Asclemed USA, Inc."
+                ],
+                "product_ndc": [
+                  "76420-250"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "spl_id": [
+                  "47d99edc-46e9-f065-e063-6294a90a5c70"
+                ],
+                "spl_set_id": [
+                  "e0ed6947-5520-403b-bc0e-1caa95ab3302"
+                ],
+                "package_ndc": [
+                  "76420-250-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "e0ed6947-5520-403b-bc0e-1caa95ab3302",
+              "spl_product_data_elements": [
+                "Toronova SUIK Ketorolac Tromethamine ALCOHOL WATER SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "9",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20260101",
+              "id": "4af43a96-9b8b-f47b-e063-6394a90a145b",
+              "openfda": {
+                "application_number": [
+                  "ANDA074754"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Northwind Health Company, LLC"
+                ],
+                "product_ndc": [
+                  "51655-170"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "4af43a96-9b8b-f47b-e063-6394a90a145b"
+                ],
+                "spl_set_id": [
+                  "d17ed469-677b-4a2e-96a9-5cfd0f50ecd9"
+                ],
+                "package_ndc": [
+                  "51655-170-20",
+                  "51655-170-54"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-0314"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "d17ed469-677b-4a2e-96a9-5cfd0f50ecd9",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) HYPROMELLOSE 2910 (50 MPA.S) LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 400 TITANIUM DIOXIDE KETOROLAC TROMETHAMINE KETOROLAC 93;314"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets, USP and other treatment options before deciding to use ketorolac tromethamine tablets, USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets, USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and ketorolac tromethamine tablets, USP are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets, USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251218",
+              "id": "463ebf0c-f557-c4f9-e063-6394a90a614b",
+              "openfda": {
+                "application_number": [
+                  "ANDA204216"
+                ],
+                "brand_name": [
+                  "ketorolac tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "ProPharma Distribution"
+                ],
+                "product_ndc": [
+                  "84549-119"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1665459"
+                ],
+                "spl_id": [
+                  "463ebf0c-f557-c4f9-e063-6394a90a614b"
+                ],
+                "spl_set_id": [
+                  "42dfd39e-53a3-e9ee-e063-6394a90ab51e"
+                ],
+                "package_ndc": [
+                  "84549-119-25"
+                ],
+                "original_packager_product_ndc": [
+                  "72266-119"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "42dfd39e-53a3-e9ee-e063-6394a90ab51e",
+              "spl_product_data_elements": [
+                "ketorolac tromethamine ketorolac tromethamine ALCOHOL HYDROCHLORIC ACID SODIUM CHLORIDE SODIUM HYDROXIDE KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251218",
+              "id": "46434a40-d138-fe1d-e063-6394a90ab347",
+              "openfda": {
+                "application_number": [
+                  "ANDA217789"
+                ],
+                "brand_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Medical Purchasing Solutions, LLC"
+                ],
+                "product_ndc": [
+                  "71872-7363"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1665461"
+                ],
+                "spl_id": [
+                  "46434a40-d138-fe1d-e063-6394a90ab347"
+                ],
+                "spl_set_id": [
+                  "46434a32-b727-0c5b-e063-6394a90a0c48"
+                ],
+                "package_ndc": [
+                  "71872-7363-1"
+                ],
+                "original_packager_product_ndc": [
+                  "65145-145"
+                ],
+                "upc": [
+                  "0365145145017"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "46434a32-b727-0c5b-e063-6394a90a0c48",
+              "spl_product_data_elements": [
+                "KETOROLAC TROMETHAMINE ketorolac tromethamine ALCOHOL SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS & USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251213",
+              "id": "45d25e37-c06e-0803-e063-6394a90a77a0",
+              "openfda": {
+                "application_number": [
+                  "ANDA215788"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Redpharm Drug"
+                ],
+                "product_ndc": [
+                  "67296-2163"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "45d25e37-c06e-0803-e063-6394a90a77a0"
+                ],
+                "spl_set_id": [
+                  "37453bcd-e34b-5902-e063-6294a90a0245"
+                ],
+                "package_ndc": [
+                  "67296-2163-2",
+                  "67296-2163-1"
+                ],
+                "original_packager_product_ndc": [
+                  "27241-316"
+                ],
+                "upc": [
+                  "0327241316012"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "37453bcd-e34b-5902-e063-6294a90a0245",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine HYPROMELLOSE 2910 (6 MPA.S) TITANIUM DIOXIDE KETOROLAC TROMETHAMINE KETOROLAC POLYETHYLENE GLYCOL 400 LACTOSE MONOHYDRATE CELLULOSE, MICROCRYSTALLINE MAGNESIUM STEARATE A;39"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of Ketorolac Tromethamine Tablets USP and other treatment options before deciding to use Ketorolac Tromethamine Tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and Ketorolac Tromethamine Tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of Ketorolac Tromethamine Tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251210",
+              "id": "df9dbdf8-2d7d-46e8-8b7b-d32a725ec89c",
+              "openfda": {
+                "application_number": [
+                  "ANDA215788"
+                ],
+                "brand_name": [
+                  "ketorolac tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Amici Pharma Inc."
+                ],
+                "product_ndc": [
+                  "69292-650"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "df9dbdf8-2d7d-46e8-8b7b-d32a725ec89c"
+                ],
+                "spl_set_id": [
+                  "8b26240c-b72b-42a6-ab33-a1e38224fbe0"
+                ],
+                "package_ndc": [
+                  "69292-650-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0369292650011"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "8b26240c-b72b-42a6-ab33-a1e38224fbe0",
+              "spl_product_data_elements": [
+                "ketorolac tromethamine ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC LACTOSE MONOHYDRATE MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) TITANIUM DIOXIDE POLYETHYLENE GLYCOL 400 Bi-convex, unscored A;39"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of Ketorolac Tromethamine Tablets USP and other treatment options before deciding to use Ketorolac Tromethamine Tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and Ketorolac Tromethamine Tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of Ketorolac Tromethamine Tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251208",
+              "id": "457271ef-6508-6596-e063-6394a90a039d",
+              "openfda": {
+                "application_number": [
+                  "ANDA217789"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "SOLA Pharmaceuticals, LLC"
+                ],
+                "product_ndc": [
+                  "70512-842",
+                  "70512-843",
+                  "70512-844"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860092",
+                  "1665459",
+                  "1665461"
+                ],
+                "spl_id": [
+                  "457271ef-6508-6596-e063-6394a90a039d"
+                ],
+                "spl_set_id": [
+                  "2301a6a2-b88a-4c0d-bb6c-ad4a8af7da39"
+                ],
+                "package_ndc": [
+                  "70512-842-01",
+                  "70512-842-25",
+                  "70512-843-01",
+                  "70512-843-25",
+                  "70512-844-01",
+                  "70512-844-25"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0370512844011",
+                  "0370512844257"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "2301a6a2-b88a-4c0d-bb6c-ad4a8af7da39",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine ALCOHOL SODIUM CHLORIDE WATER HYDROCHLORIC ACID KETOROLAC TROMETHAMINE KETOROLAC SODIUM HYDROXIDE Ketorolac Tromethamine Ketorolac Tromethamine ALCOHOL SODIUM CHLORIDE WATER HYDROCHLORIC ACID KETOROLAC TROMETHAMINE KETOROLAC SODIUM HYDROXIDE Ketorolac Tromethamine Ketorolac Tromethamine SODIUM HYDROXIDE KETOROLAC TROMETHAMINE KETOROLAC WATER ALCOHOL HYDROCHLORIC ACID SODIUM CHLORIDE"
+              ],
+              "version": "9",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ).Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251208",
+              "id": "4572771c-8bb4-abe9-e063-6294a90a6c69",
+              "openfda": {
+                "application_number": [
+                  "ANDA218204"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "SOLA Pharmaceuticals, LLC"
+                ],
+                "product_ndc": [
+                  "70512-790"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860107"
+                ],
+                "spl_id": [
+                  "4572771c-8bb4-abe9-e063-6294a90a6c69"
+                ],
+                "spl_set_id": [
+                  "b08a46f3-36c9-405d-a963-9739a5c87f9c"
+                ],
+                "package_ndc": [
+                  "70512-790-03",
+                  "70512-790-05",
+                  "70512-790-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0370512790103",
+                  "0370512790059"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "b08a46f3-36c9-405d-a963-9739a5c87f9c",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine BENZALKONIUM CHLORIDE EDETATE DISODIUM OCTOXYNOL-40 SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Ketorolac tromethamine ophthalmic solution is indicated for the temporary relief of ocular itching due to seasonal allergic conjunctivitis. Ketorolac tromethamine ophthalmic solution is also indicated for the treatment of postoperative inflammation in patients who have undergone cataract extraction. Ketorolac tromethamine ophthalmic solution is a nonsteroidal, anti-inflammatory indicated for: The treatment of inflammation following cataract surgery. ( 1 ) The temporary relief of ocular itching due to seasonal allergic conjunctivitis. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20251205",
+              "id": "453ddff7-832e-d00f-e063-6394a90a734a",
+              "openfda": {
+                "application_number": [
+                  "ANDA210616"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Chartwell RX, LLC"
+                ],
+                "product_ndc": [
+                  "62135-811"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "453ddff7-832e-d00f-e063-6394a90a734a"
+                ],
+                "spl_set_id": [
+                  "3855f527-fd6c-4f24-a4b4-cd47eec1193d"
+                ],
+                "package_ndc": [
+                  "62135-811-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0362135811600"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "3855f527-fd6c-4f24-a4b4-cd47eec1193d",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine MICROCRYSTALLINE CELLULOSE LACTOSE MONOHYDRATE MAGNESIUM STEARATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED POLYSORBATE 80 KETOROLAC TROMETHAMINE KETOROLAC white to off-white CE;203"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets and other treatment options before deciding to use ketorolac tromethamine tablets. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with ketorolac tromethamine-IV or IM and ketorolac tromethamine tablets are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine-IV/IM and ketorolac tromethamine tablets is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine tablet therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251204",
+              "id": "67a04f71-8022-4936-a8b3-54455e4c8178",
+              "openfda": {
+                "application_number": [
+                  "ANDA217038"
+                ],
+                "brand_name": [
+                  "ketorolac tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7808"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "67a04f71-8022-4936-a8b3-54455e4c8178"
+                ],
+                "spl_set_id": [
+                  "d8e928ac-c1e7-4b7a-87cd-9d11e36d53c0"
+                ],
+                "package_ndc": [
+                  "50090-7808-0",
+                  "50090-7808-3"
+                ],
+                "original_packager_product_ndc": [
+                  "70710-1710"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "d8e928ac-c1e7-4b7a-87cd-9d11e36d53c0",
+              "spl_product_data_elements": [
+                "ketorolac tromethamine ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC LACTOSE MONOHYDRATE CELLULOSE, MICROCRYSTALLINE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE, UNSPECIFIED MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) TITANIUM DIOXIDE PEG-180 17;10"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets and other treatment options before deciding to use ketorolac tromethamine tablets. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and ketorolac tromethamine tablets are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine tablet therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251118",
+              "id": "43eb6809-9fcc-46d2-8b92-13dfff0599d0",
+              "openfda": {
+                "application_number": [
+                  "ANDA214456"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-6772"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1665459"
+                ],
+                "spl_id": [
+                  "43eb6809-9fcc-46d2-8b92-13dfff0599d0"
+                ],
+                "spl_set_id": [
+                  "3321b610-1c9b-4314-adbb-a2e163234dec"
+                ],
+                "package_ndc": [
+                  "50090-6772-0",
+                  "50090-6772-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62332-601"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "3321b610-1c9b-4314-adbb-a2e163234dec",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC DEHYDRATED ALCOHOL SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID AQUA"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251112",
+              "id": "891f69bd-d76b-434d-8e4d-500efaa97b64",
+              "openfda": {
+                "application_number": [
+                  "ANDA204216"
+                ],
+                "brand_name": [
+                  "Ketorolac tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-5428"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1665461"
+                ],
+                "spl_id": [
+                  "891f69bd-d76b-434d-8e4d-500efaa97b64"
+                ],
+                "spl_set_id": [
+                  "5e42914f-de71-4176-819b-9fa26a8bdce6"
+                ],
+                "package_ndc": [
+                  "50090-5428-0",
+                  "50090-5428-1"
+                ],
+                "original_packager_product_ndc": [
+                  "72266-118"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "5e42914f-de71-4176-819b-9fa26a8bdce6",
+              "spl_product_data_elements": [
+                "Ketorolac tromethamine ketorolac tromethamine ALCOHOL HYDROCHLORIC ACID SODIUM CHLORIDE SODIUM HYDROXIDE KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "13",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251027",
+              "id": "2833a9fe-4416-4012-8d2c-c9d5090fd2e7",
+              "openfda": {
+                "application_number": [
+                  "ANDA076583"
+                ],
+                "brand_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Sandoz Inc"
+                ],
+                "product_ndc": [
+                  "61314-126"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860107"
+                ],
+                "spl_id": [
+                  "2833a9fe-4416-4012-8d2c-c9d5090fd2e7"
+                ],
+                "spl_set_id": [
+                  "79e29a86-1b44-4d95-8d84-5a2e8f23ddcf"
+                ],
+                "package_ndc": [
+                  "61314-126-05",
+                  "61314-126-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "79e29a86-1b44-4d95-8d84-5a2e8f23ddcf",
+              "spl_product_data_elements": [
+                "KETOROLAC TROMETHAMINE ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC BENZALKONIUM CHLORIDE EDETATE DISODIUM WATER SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE OCTOXYNOL-40"
+              ],
+              "version": "9",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Ketorolac tromethamine ophthalmic solution is indicated for the temporary relief of ocular itching due to seasonal allergic conjunctivitis. Ketorolac tromethamine ophthalmic solution is also indicated for the treatment of postoperative inflammation in patients who have undergone cataract extraction. Ketorolac tromethamine ophthalmic solution is a nonsteroidal, anti-inflammatory drug (NSAID) indicated for: • The temporary relief of ocular itching due to seasonal allergic conjunctivitis. ( 1 ) • The treatment of inflammation following cataract surgery. ( 1 ) •"
+              ]
+            },
+            {
+              "effective_time": "20251014",
+              "id": "252f3889-6ec8-479f-aa6c-78758771512a",
+              "openfda": {
+                "application_number": [
+                  "ANDA216651"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7695"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "252f3889-6ec8-479f-aa6c-78758771512a"
+                ],
+                "spl_set_id": [
+                  "49e04373-568d-48fa-ac1c-b7d6b493e777"
+                ],
+                "package_ndc": [
+                  "50090-7695-0",
+                  "50090-7695-3"
+                ],
+                "original_packager_product_ndc": [
+                  "31722-686"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "49e04373-568d-48fa-ac1c-b7d6b493e777",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine HYDROXYPROPYL CELLULOSE (1600000 WAMW) MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE 112 LACTOSE MONOHYDRATE HYPROMELLOSE 2910 (6 MPA.S) PEG-180 CI 77891 KETOROLAC TROMETHAMINE KETOROLAC white to off-white K;H"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets and other treatment options before deciding to use ketorolac tromethamine tablets. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets are indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine, and Ketorolac Tromethamine Tablets are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS, PRECAUTIONS, DOSAGE AND ADMINISTRATION, and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine tablets therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20251001",
+              "id": "38fc11a0-50d1-4ba5-8d46-331eb74a00d6",
+              "openfda": {
+                "application_number": [
+                  "ANDA216759"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Proficient Rx LP"
+                ],
+                "product_ndc": [
+                  "82804-248"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "38fc11a0-50d1-4ba5-8d46-331eb74a00d6"
+                ],
+                "spl_set_id": [
+                  "38fc11a0-50d1-4ba5-8d46-331eb74a00d6"
+                ],
+                "package_ndc": [
+                  "82804-248-15",
+                  "82804-248-20"
+                ],
+                "original_packager_product_ndc": [
+                  "69452-275"
+                ],
+                "upc": [
+                  "0382804248155"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "38fc11a0-50d1-4ba5-8d46-331eb74a00d6",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine LACTOSE MONOHYDRATE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE SILICON DIOXIDE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE POLYDEXTROSE TRIACETIN SODIUM LAURYL SULFATE POLYETHYLENE GLYCOL, UNSPECIFIED KETOROLAC TROMETHAMINE KETOROLAC KT"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets and other treatment options before deciding to use ketorolac tromethamine tablets. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and ketorolac tromethamine tablets are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine tablets therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250930",
+              "id": "45964863-b614-400a-e063-6294a90ac151",
+              "openfda": {
+                "application_number": [
+                  "ANDA201155"
+                ],
+                "brand_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Onesource Specialty Pharma Limited"
+                ],
+                "product_ndc": [
+                  "83270-157",
+                  "83270-158",
+                  "83270-159"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860113",
+                  "860114",
+                  "860115"
+                ],
+                "spl_id": [
+                  "45964863-b614-400a-e063-6294a90ac151"
+                ],
+                "spl_set_id": [
+                  "4596483b-990b-eaa4-e063-6394a90ac08f"
+                ],
+                "package_ndc": [
+                  "83270-157-01",
+                  "83270-158-01",
+                  "83270-159-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "4596483b-990b-eaa4-e063-6394a90ac08f",
+              "spl_product_data_elements": [
+                "KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE SODIUM CHLORIDE ALCOHOL SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE KETOROLAC KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE SODIUM CHLORIDE ALCOHOL SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE KETOROLAC KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE SODIUM CHLORIDE ALCOHOL SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250930",
+              "id": "459667e8-a18d-b56f-e063-6294a90a34ef",
+              "openfda": {
+                "application_number": [
+                  "ANDA078299"
+                ],
+                "brand_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Onesource Specialty Pharma Limited"
+                ],
+                "product_ndc": [
+                  "83270-153",
+                  "83270-154",
+                  "83270-155"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860092",
+                  "1665459",
+                  "1665461"
+                ],
+                "spl_id": [
+                  "459667e8-a18d-b56f-e063-6294a90a34ef"
+                ],
+                "spl_set_id": [
+                  "45966992-5af6-bf10-e063-6294a90af25b"
+                ],
+                "package_ndc": [
+                  "83270-153-03",
+                  "83270-154-03",
+                  "83270-155-03"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0383270155015",
+                  "0383270154018",
+                  "0383270153011"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "45966992-5af6-bf10-e063-6294a90af25b",
+              "spl_product_data_elements": [
+                "KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE SODIUM CHLORIDE ALCOHOL SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE KETOROLAC KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE KETOROLAC SODIUM CHLORIDE ALCOHOL SODIUM HYDROXIDE KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE SODIUM CHLORIDE ALCOHOL SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250929",
+              "id": "3febb42b-8d54-b958-e063-6394a90acea3",
+              "openfda": {
+                "application_number": [
+                  "ANDA203410"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Micro Labs Limited"
+                ],
+                "product_ndc": [
+                  "42571-137"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860107"
+                ],
+                "spl_id": [
+                  "3febb42b-8d54-b958-e063-6394a90acea3"
+                ],
+                "spl_set_id": [
+                  "631c2c31-cd4f-4a17-85c6-be96746a753e"
+                ],
+                "package_ndc": [
+                  "42571-137-31",
+                  "42571-137-25",
+                  "42571-137-26"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0342571137311"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "631c2c31-cd4f-4a17-85c6-be96746a753e",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine SODIUM CHLORIDE EDETATE DISODIUM OCTOXYNOL-40 HYDROCHLORIC ACID WATER BENZALKONIUM CHLORIDE SODIUM HYDROXIDE KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Ketorolac tromethamine ophthalmic solution 0.5% is indicated for the temporary relief of ocular itching due to seasonal allergic conjunctivitis. Ketorolac tromethamine ophthalmic solution 0.5% is also indicated for the treatment of postoperative inflammation in patients who have undergone cataract extraction. Ketorolac tromethamine ophthalmic solution 0.5% is a nonsteroidal anti-inflammatory drug (NSAID) indicated for: The temporary relief of ocular itching due to seasonal allergic conjunctivitis. ( 1 ) The treatment of inflammation following cataract surgery. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250918",
+              "id": "3f2956d9-9e69-f35e-e063-6394a90a706d",
+              "openfda": {
+                "application_number": [
+                  "ANDA204216"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "ProPharma Distribution"
+                ],
+                "product_ndc": [
+                  "84549-701"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1665461"
+                ],
+                "spl_id": [
+                  "3f2956d9-9e69-f35e-e063-6394a90a706d"
+                ],
+                "spl_set_id": [
+                  "3f2956d9-9e68-f35e-e063-6394a90a706d"
+                ],
+                "package_ndc": [
+                  "84549-701-01"
+                ],
+                "original_packager_product_ndc": [
+                  "25021-701"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "3f2956d9-9e68-f35e-e063-6394a90a706d",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine ALCOHOL SODIUM CHLORIDE WATER SODIUM HYDROXIDE HYDROCHLORIC ACID KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250908",
+              "id": "644697a0-1927-43a6-ac5b-e955f98c8e6b",
+              "openfda": {
+                "application_number": [
+                  "NDA019700"
+                ],
+                "brand_name": [
+                  "Acular"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Allergan, Inc."
+                ],
+                "product_ndc": [
+                  "0023-2181"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860107",
+                  "860109"
+                ],
+                "spl_id": [
+                  "644697a0-1927-43a6-ac5b-e955f98c8e6b"
+                ],
+                "spl_set_id": [
+                  "c94644d3-7b64-4f3d-a0c7-12c77466a0fc"
+                ],
+                "package_ndc": [
+                  "0023-2181-05"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "c94644d3-7b64-4f3d-a0c7-12c77466a0fc",
+              "spl_product_data_elements": [
+                "Acular Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC BENZALKONIUM CHLORIDE EDETATE DISODIUM OCTOXYNOL-40 WATER SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE"
+              ],
+              "version": "17",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE ACULAR is indicated for the temporary relief of ocular itching due to seasonal allergic conjunctivitis. ACULAR is also indicated for the treatment of postoperative inflammation in patients who have undergone cataract extraction. ACULAR is a nonsteroidal anti-inflammatory drug (NSAID) indicated for: The temporary relief of ocular itching due to seasonal allergic conjunctivitis. ( 1 ) The treatment of inflammation following cataract surgery. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250828",
+              "id": "3d746288-681b-5232-e063-6394a90afabd",
+              "openfda": {
+                "application_number": [
+                  "ANDA074802"
+                ],
+                "brand_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "HF Acquisition Co LLC, DBA HealthFirst"
+                ],
+                "product_ndc": [
+                  "51662-1669"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1665459"
+                ],
+                "spl_id": [
+                  "3d746288-681b-5232-e063-6394a90afabd"
+                ],
+                "spl_set_id": [
+                  "3d746288-681a-5232-e063-6394a90afabd"
+                ],
+                "package_ndc": [
+                  "51662-1669-1",
+                  "51662-1669-2",
+                  "51662-1669-3"
+                ],
+                "original_packager_product_ndc": [
+                  "0409-3796"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "3d746288-681a-5232-e063-6394a90afabd",
+              "spl_product_data_elements": [
+                "KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE ALCOHOL SODIUM CHLORIDE WATER HYDROCHLORIC ACID KETOROLAC TROMETHAMINE KETOROLAC SODIUM HYDROXIDE"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS, PRECAUTIONS, DOSAGE AND ADMINISTRATION, and ADVERSE REACTIONS). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250828",
+              "id": "3d6fc385-f5d1-ff60-e063-6394a90aadc0",
+              "openfda": {
+                "application_number": [
+                  "ANDA074754"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "American Health Packaging"
+                ],
+                "product_ndc": [
+                  "60687-104"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "3d6fc385-f5d1-ff60-e063-6394a90aadc0"
+                ],
+                "spl_set_id": [
+                  "48244614-53ec-47e6-ad48-50814bdcceb7"
+                ],
+                "package_ndc": [
+                  "60687-104-11",
+                  "60687-104-21"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-0314"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "48244614-53ec-47e6-ad48-50814bdcceb7",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) HYPROMELLOSE 2910 (50 MPA.S) LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 400 TITANIUM DIOXIDE KETOROLAC TROMETHAMINE KETOROLAC 93;314"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets USP and other treatment options before deciding to use ketorolac tromethamine tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and ketorolac tromethamine tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250826",
+              "id": "31c46849-c104-43f5-aa02-74873756a3e5",
+              "openfda": {
+                "application_number": [
+                  "ANDA215788"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7638"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "31c46849-c104-43f5-aa02-74873756a3e5"
+                ],
+                "spl_set_id": [
+                  "0952d430-2665-4952-ba06-ab99f054f4df"
+                ],
+                "package_ndc": [
+                  "50090-7638-0",
+                  "50090-7638-3"
+                ],
+                "original_packager_product_ndc": [
+                  "27241-316"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "0952d430-2665-4952-ba06-ab99f054f4df",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC LACTOSE MONOHYDRATE MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) TITANIUM DIOXIDE PEG-8 A;39"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of Ketorolac Tromethamine Tablets USP and other treatment options before deciding to use Ketorolac Tromethamine Tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and Ketorolac Tromethamine Tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of Ketorolac Tromethamine Tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250731",
+              "id": "3b3cc686-c54a-af69-e063-6294a90aeef2",
+              "openfda": {
+                "application_number": [
+                  "ANDA076109"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68071-3880"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860107"
+                ],
+                "spl_id": [
+                  "3b3cc686-c54a-af69-e063-6294a90aeef2"
+                ],
+                "spl_set_id": [
+                  "3b3cc67c-e1ff-3a0a-e063-6394a90adb9a"
+                ],
+                "package_ndc": [
+                  "68071-3880-5"
+                ],
+                "original_packager_product_ndc": [
+                  "60505-1003"
+                ],
+                "upc": [
+                  "0368071388053"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "3b3cc67c-e1ff-3a0a-e063-6394a90adb9a",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine EDETATE DISODIUM OCTOXYNOL-40 WATER SODIUM CHLORIDE BENZALKONIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Ketorolac tromethamine ophthalmic solution is indicated for the temporary relief of ocular itching due to seasonal allergic conjunctivitis. Ketorolac tromethamine ophthalmic solution is also indicated for the treatment of postoperative inflammation in patients who have undergone cataract extraction. Ketorolac tromethamine ophthalmic solution is a nonsteroidal, anti-inflammatory indicated for: The treatment of inflammation following cataract surgery. The temporary relief of ocular itching due to seasonal allergic conjunctivitis ( 1 )."
+              ]
+            },
+            {
+              "effective_time": "20250729",
+              "id": "3b0ad5fe-5943-a868-e063-6294a90aa786",
+              "openfda": {
+                "application_number": [
+                  "ANDA216759"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Redpharm Drug"
+                ],
+                "product_ndc": [
+                  "67296-2171"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "3b0ad5fe-5943-a868-e063-6294a90aa786"
+                ],
+                "spl_set_id": [
+                  "3b0aaf7f-c2fe-83c6-e063-6294a90a6f27"
+                ],
+                "package_ndc": [
+                  "67296-2171-2",
+                  "67296-2171-1"
+                ],
+                "original_packager_product_ndc": [
+                  "69452-275"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "3b0aaf7f-c2fe-83c6-e063-6294a90a6f27",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine LACTOSE MONOHYDRATE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE SILICON DIOXIDE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE POLYDEXTROSE TRIACETIN SODIUM LAURYL SULFATE POLYETHYLENE GLYCOL, UNSPECIFIED KETOROLAC TROMETHAMINE KETOROLAC KT"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets and other treatment options before deciding to use ketorolac tromethamine tablets. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and ketorolac tromethamine tablets are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine tablets therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250623",
+              "id": "270a9819-ffe3-435b-a02e-73878076565d",
+              "openfda": {
+                "application_number": [
+                  "ANDA215788"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2658"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "270a9819-ffe3-435b-a02e-73878076565d"
+                ],
+                "spl_set_id": [
+                  "afc691f8-517a-4d88-8322-87dafec8f064"
+                ],
+                "package_ndc": [
+                  "71335-2658-1",
+                  "71335-2658-2",
+                  "71335-2658-3",
+                  "71335-2658-4",
+                  "71335-2658-5",
+                  "71335-2658-6",
+                  "71335-2658-7",
+                  "71335-2658-8",
+                  "71335-2658-9",
+                  "71335-2658-0"
+                ],
+                "original_packager_product_ndc": [
+                  "27241-316"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "afc691f8-517a-4d88-8322-87dafec8f064",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC LACTOSE MONOHYDRATE MICROCRYSTALLINE CELLULOSE MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) TITANIUM DIOXIDE POLYETHYLENE GLYCOL 400 A;39 Image"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of Ketorolac Tromethamine Tablets USP and other treatment options before deciding to use Ketorolac Tromethamine Tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and Ketorolac Tromethamine Tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of Ketorolac Tromethamine Tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250515",
+              "id": "3531818e-2753-d40a-e063-6394a90a117b",
+              "openfda": {
+                "application_number": [
+                  "ANDA216759"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2444"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "3531818e-2753-d40a-e063-6394a90a117b"
+                ],
+                "spl_set_id": [
+                  "8f36fde8-bc59-4a59-8659-b173cfd15774"
+                ],
+                "package_ndc": [
+                  "71335-2444-1",
+                  "71335-2444-2",
+                  "71335-2444-3",
+                  "71335-2444-4",
+                  "71335-2444-5",
+                  "71335-2444-6",
+                  "71335-2444-7",
+                  "71335-2444-8",
+                  "71335-2444-9",
+                  "71335-2444-0"
+                ],
+                "original_packager_product_ndc": [
+                  "69452-275"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "8f36fde8-bc59-4a59-8659-b173cfd15774",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine LACTOSE MONOHYDRATE CROSCARMELLOSE SODIUM MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE SILICON DIOXIDE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE POLYDEXTROSE TRIACETIN SODIUM LAURYL SULFATE POLYETHYLENE GLYCOL, UNSPECIFIED KETOROLAC TROMETHAMINE KETOROLAC KT"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets and other treatment options before deciding to use ketorolac tromethamine tablets. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and ketorolac tromethamine tablets are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine tablets therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250425",
+              "id": "33a10385-9c5e-478b-e063-6294a90a1a20",
+              "openfda": {
+                "application_number": [
+                  "ANDA217038"
+                ],
+                "brand_name": [
+                  "ketorolac tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals,Inc."
+                ],
+                "product_ndc": [
+                  "68071-2983"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "33a10385-9c5e-478b-e063-6294a90a1a20"
+                ],
+                "spl_set_id": [
+                  "fe7eb195-48be-753b-e053-6294a90a8500"
+                ],
+                "package_ndc": [
+                  "68071-2983-2",
+                  "68071-2983-8"
+                ],
+                "original_packager_product_ndc": [
+                  "70710-1710"
+                ],
+                "upc": [
+                  "0368071298321"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "fe7eb195-48be-753b-e053-6294a90a8500",
+              "spl_product_data_elements": [
+                "ketorolac tromethamine ketorolac tromethamine LACTOSE MONOHYDRATE MICROCRYSTALLINE CELLULOSE CROSCARMELLOSE SODIUM HYDROXYPROPYL CELLULOSE, UNSPECIFIED MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) TITANIUM DIOXIDE POLYETHYLENE GLYCOL 8000 KETOROLAC TROMETHAMINE KETOROLAC 17;10"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets and other treatment options before deciding to use ketorolac tromethamine tablets. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and ketorolac tromethamine tablets are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine tablet therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250224",
+              "id": "2eec3d0f-0dcf-c045-e063-6294a90a9011",
+              "openfda": {
+                "application_number": [
+                  "ANDA215788"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Golden State Medical Supply, Inc."
+                ],
+                "product_ndc": [
+                  "51407-677"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "2eec3d0f-0dcf-c045-e063-6294a90a9011"
+                ],
+                "spl_set_id": [
+                  "ec6d453b-4b84-53d4-e053-2995a90a6006"
+                ],
+                "package_ndc": [
+                  "51407-677-01"
+                ],
+                "original_packager_product_ndc": [
+                  "43598-139"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "ec6d453b-4b84-53d4-e053-2995a90a6006",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine LACTOSE MONOHYDRATE CELLULOSE, MICROCRYSTALLINE MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) TITANIUM DIOXIDE POLYETHYLENE GLYCOL 400 KETOROLAC TROMETHAMINE KETOROLAC A;39"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of Ketorolac Tromethamine Tablets USP and other treatment options before deciding to use Ketorolac Tromethamine Tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and Ketorolac Tromethamine Tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of Ketorolac Tromethamine Tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250213",
+              "id": "f6b3d103-c860-4256-8342-111a08b634b2",
+              "openfda": {
+                "application_number": [
+                  "ANDA215788"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Ajanta Pharma USA Inc."
+                ],
+                "product_ndc": [
+                  "27241-316"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "f6b3d103-c860-4256-8342-111a08b634b2"
+                ],
+                "spl_set_id": [
+                  "36713fb3-d301-432d-a95d-06e368fc8a22"
+                ],
+                "package_ndc": [
+                  "27241-316-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0327241316012"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "36713fb3-d301-432d-a95d-06e368fc8a22",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC LACTOSE MONOHYDRATE CELLULOSE, MICROCRYSTALLINE MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) TITANIUM DIOXIDE POLYETHYLENE GLYCOL 400 A;39"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of Ketorolac Tromethamine Tablets USP and other treatment options before deciding to use Ketorolac Tromethamine Tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and Ketorolac Tromethamine Tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of Ketorolac Tromethamine Tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250206",
+              "id": "ceb5f90c-3ac7-4753-afac-c001f6ad150e",
+              "openfda": {
+                "application_number": [
+                  "ANDA074754"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-0601"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "ceb5f90c-3ac7-4753-afac-c001f6ad150e"
+                ],
+                "spl_set_id": [
+                  "9fdba2e6-969f-4624-b08b-a42f99e4eff9"
+                ],
+                "package_ndc": [
+                  "50090-0601-5",
+                  "50090-0601-2",
+                  "50090-0601-3",
+                  "50090-0601-0"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-0314"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "9fdba2e6-969f-4624-b08b-a42f99e4eff9",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) HYPROMELLOSE 2910 (50 MPA.S) LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 400 CI 77891 93;314"
+              ],
+              "version": "17",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets, USP and other treatment options before deciding to use ketorolac tromethamine tablets, USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets, USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and ketorolac tromethamine tablets, USP are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets, USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250130",
+              "id": "2cf758ae-264f-cb5a-e063-6394a90aab02",
+              "openfda": {
+                "application_number": [
+                  "ANDA216651"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Advanced Rx of Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "80425-0489"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "2cf758ae-264f-cb5a-e063-6394a90aab02"
+                ],
+                "spl_set_id": [
+                  "2cf7516b-ac86-ca72-e063-6394a90a4339"
+                ],
+                "package_ndc": [
+                  "80425-0489-1",
+                  "80425-0489-3",
+                  "80425-0489-2",
+                  "80425-0489-4",
+                  "80425-0489-5"
+                ],
+                "original_packager_product_ndc": [
+                  "31722-686"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "2cf7516b-ac86-ca72-e063-6394a90a4339",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine HYDROXYPROPYL CELLULOSE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE 112 LACTOSE MONOHYDRATE HYPROMELLOSE 2910 (6 MPA.S) POLYETHYLENE GLYCOL 8000 TITANIUM DIOXIDE KETOROLAC TROMETHAMINE KETOROLAC white to off-white K;H"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets and other treatment options before deciding to use ketorolac tromethamine tablets. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets are indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine, and Ketorolac Tromethamine Tablets are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS, PRECAUTIONS, DOSAGE AND ADMINISTRATION, and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine tablets therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20250123",
+              "id": "2fc3da7c-dbd4-4de7-a55f-40d94991e6d8",
+              "openfda": {
+                "application_number": [
+                  "ANDA218204"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Caplin Steriles Limited"
+                ],
+                "product_ndc": [
+                  "65145-138",
+                  "65145-139",
+                  "65145-140"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860107"
+                ],
+                "spl_id": [
+                  "2fc3da7c-dbd4-4de7-a55f-40d94991e6d8"
+                ],
+                "spl_set_id": [
+                  "4ba4a228-75d6-4a77-bf34-0381b2a89602"
+                ],
+                "package_ndc": [
+                  "65145-138-01",
+                  "65145-139-01",
+                  "65145-140-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0365145140012",
+                  "0365145138019",
+                  "0365145139016"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "4ba4a228-75d6-4a77-bf34-0381b2a89602",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC Benzalkonium Chloride EDETATE DISODIUM SODIUM CHLORIDE Octoxynol-40 SODIUM HYDROXIDE HYDROCHLORIC ACID WATER Ketorolac Tromethamine Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC Benzalkonium Chloride EDETATE DISODIUM SODIUM CHLORIDE Octoxynol-40 SODIUM HYDROXIDE HYDROCHLORIC ACID WATER Ketorolac Tromethamine Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC Benzalkonium Chloride EDETATE DISODIUM SODIUM CHLORIDE Octoxynol-40 SODIUM HYDROXIDE HYDROCHLORIC ACID WATER"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Ketorolac tromethamine ophthalmic solution is indicated for the temporary relief of ocular itching due to seasonal allergic conjunctivitis. Ketorolac tromethamine ophthalmic solution is also indicated for the treatment of postoperative inflammation in patients who have undergone cataract extraction. Ketorolac tromethamine ophthalmic solution is a nonsteroidal, anti- inflammatory indicated for: The treatment of inflammation following cataract surgery. ( 1 ) The temporary relief of ocular itching due to seasonal allergic conjunctivitis. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250121",
+              "id": "2c3d8ffc-3ef5-cfa1-e063-6394a90a868e",
+              "openfda": {
+                "application_number": [
+                  "ANDA203410"
+                ],
+                "brand_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Direct Rx"
+                ],
+                "product_ndc": [
+                  "72189-335"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860107"
+                ],
+                "spl_id": [
+                  "2c3d8ffc-3ef5-cfa1-e063-6394a90a868e"
+                ],
+                "spl_set_id": [
+                  "d9a589b4-bd32-0e45-e053-2a95a90ae67d"
+                ],
+                "package_ndc": [
+                  "72189-335-05"
+                ],
+                "original_packager_product_ndc": [
+                  "42571-137"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "d9a589b4-bd32-0e45-e053-2a95a90ae67d",
+              "spl_product_data_elements": [
+                "KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE SODIUM CHLORIDE WATER BENZALKONIUM CHLORIDE SODIUM HYDROXIDE KETOROLAC TROMETHAMINE KETOROLAC OCTOXYNOL-40 HYDROCHLORIC ACID EDETATE DISODIUM"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "Before you use Ketorolac Tromethamine Ophthalmic solution 0.5% for the first time: 1.Check to make sure that the tamper evident ring between the bottle and the cap is not broken ( See Figure A). If the tamper evident ring is broken or missing, contact your pharmacist. [Img-fig-a] 2.Tear off the tamper evident ring ( See Figure B). [Img-fig-b] 3.To open the bottle, remove the cap by turning it in the counterclockwise direction ( See Figure C). [Img-fig-c] This Instructions for Use has been approved by the U.S. Food and Drug Administration. Rev.10/2021",
+                "Ketorolac tromethamine ophthalmic solution 0.5% is indicated for the temporary relief of ocular itching due to seasonal allergic conjunctivitis. Ketorolac tromethamine ophthalmic solution 0.5% is also indicated for the treatment of postoperative inflammation in patients who have undergone cataract extraction."
+              ]
+            },
+            {
+              "effective_time": "20241231",
+              "id": "2a99c981-daeb-71e5-e063-6294a90a5c1d",
+              "openfda": {
+                "application_number": [
+                  "ANDA074754"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Advanced Rx Pharmacy of Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "80425-0139"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "2a99c981-daeb-71e5-e063-6294a90a5c1d"
+                ],
+                "spl_set_id": [
+                  "c1717245-cef3-b3d7-e053-2a95a90a1ac5"
+                ],
+                "package_ndc": [
+                  "80425-0139-1",
+                  "80425-0139-3",
+                  "80425-0139-2"
+                ],
+                "original_packager_product_ndc": [
+                  "0093-0314"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "c1717245-cef3-b3d7-e053-2a95a90a1ac5",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC 93;314"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "Indications and Usage Section INDICATIONS AND USAGE Carefully consider the potential benefits and risks of Ketorolac Tromethamine Tablets USP and other treatment options before deciding to use Ketorolac Tromethamine Tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and Ketorolac Tromethamine Tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of Ketorolac Tromethamine Tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS, PRECAUTIONS, DOSAGE AND ADMINISTRATION, and ADVERSE REACTIONS). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20241231",
+              "id": "2a9ad9e4-1654-c0dc-e063-6294a90a6e45",
+              "openfda": {
+                "application_number": [
+                  "ANDA215788"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Advanced Rx Pharmacy of Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "80425-0267"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "2a9ad9e4-1654-c0dc-e063-6294a90a6e45"
+                ],
+                "spl_set_id": [
+                  "f4e7f1c8-e458-0860-e053-2a95a90a1bf0"
+                ],
+                "package_ndc": [
+                  "80425-0267-1",
+                  "80425-0267-2",
+                  "80425-0267-3",
+                  "80425-0267-4",
+                  "80425-0267-5"
+                ],
+                "original_packager_product_ndc": [
+                  "43598-139"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "f4e7f1c8-e458-0860-e053-2a95a90a1bf0",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC A;39"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "Carefully consider the potential benefits and risks of Ketorolac Tromethamine Tablets USP and other treatment options before deciding to use Ketorolac Tromethamine Tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and Ketorolac Tromethamine Tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of Ketorolac Tromethamine Tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS, PRECAUTIONS, DOSAGE AND ADMINISTRATION, and ADVERSE REACTIONS). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20241231",
+              "id": "2a9ad9e4-1651-c0dc-e063-6294a90a6e45",
+              "openfda": {
+                "brand_name": [
+                  "Ketorocaine LM Kit"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE, LIDOCAINE HYDROCHLORIDE, BUPIVACAINE HYDROCHLORIDE, POVIDINE IODINE"
+                ],
+                "manufacturer_name": [
+                  "Advanced Rx Pharmacy of Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "80425-0245"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "EPIDURAL",
+                  "INFILTRATION",
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS",
+                  "TOPICAL"
+                ],
+                "rxcui": [
+                  "797544",
+                  "797730",
+                  "1665461",
+                  "1725078",
+                  "1725082",
+                  "1737568"
+                ],
+                "spl_id": [
+                  "2a9ad9e4-1651-c0dc-e063-6294a90a6e45"
+                ],
+                "spl_set_id": [
+                  "fb81d452-30e0-f019-e053-6394a90a7634"
+                ],
+                "package_ndc": [
+                  "80425-0245-1",
+                  "72611-722-01",
+                  "55150-158-72",
+                  "0409-1159-18",
+                  "67777-419-02"
+                ],
+                "original_packager_product_ndc": [
+                  "76420-772"
+                ]
+              },
+              "set_id": "fb81d452-30e0-f019-e053-6394a90a7634",
+              "spl_product_data_elements": [
+                "Ketorocaine LM Kit Ketorolac Tromethamine, Lidocaine Hydrochloride, Bupivacaine Hydrochloride, Povidine Iodine Ketorolac Tromethamine Ketorolac Tromethamine ALCOHOL SODIUM CHLORIDE HYDROCHLORIC ACID SODIUM HYDROXIDE WATER KETOROLAC TROMETHAMINE KETOROLAC Lidocaine Hydrochloride Lidocaine Hydrochloride SODIUM CHLORIDE WATER SODIUM HYDROXIDE HYDROCHLORIC ACID LIDOCAINE HYDROCHLORIDE LIDOCAINE LIDOCAINE HYDROCHLORIDE ANHYDROUS BUPIVACAINE HYDROCHLORIDE bupivacaine hydrochloride SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID WATER BUPIVACAINE HYDROCHLORIDE BUPIVACAINE BUPIVACAINE HYDROCHLORIDE ANHYDROUS Povidine Iodine Povidine Iodine GLYCERIN POLYSORBATE 80 SODIUM CITRATE SODIUM PHOSPHATE, DIBASIC, ANHYDROUS CITRIC ACID ACETATE WATER POVIDONE-IODINE IODINE Isopropyl Alcohol Isopropyl Alcohol WATER ISOPROPYL ALCOHOL ISOPROPYL ALCOHOL"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Bupivacaine Hydrochloride Injection contains bupivacaine, an amide local anesthetic. Bupivacaine Hydrochloride Injection is indicated in adults for the production of local or regional anesthesia or analgesia for surgery, dental and oral surgery procedures, diagnostic and therapeutic procedures, and for obstetrical procedures. For each type of block indicated to produce local or regional anesthesia or analgesia, specific concentrations and presentations are recommended. ( 1, 2.2) Limitations of Use Not all blocks are indicated for use with Bupivacaine Hydrochloride Injection given clinically significant risks associated with use. ( 1, 2.2, 4, 5.1, 5.4, 5.5, 5.7, 5.9) Bupivacaine Hydrochloride Injection is indicated in adults for the production of local or regional anesthesia or analgesia for surgery, dental and oral surgery procedures, diagnostic and therapeutic procedures, and for obstetrical procedures. Specific concentrations and presentations of Bupivacaine Hydrochloride Injection are recommended for each type of block indicated to produce local or regional anesthesia or analgesia [see Dosage and Administration (2.2)]. Limitations of Use Not all blocks are indicated for use with Bupivacaine Hydrochloride Injection given clinically significant risks associated with use [see Dosage and Administration (2.2) , Contraindications (4) , Warnings and Precautions (5.1 , 5.4 , 5.5 , 5.7 , 5.9) ] .",
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection, and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days (see DOSAGE AND ADMINISTRATION, Pharmaceutical Information for Ketorolac Tromethamine Injection ) .",
+                "INDICATIONS AND USAGE Lidocaine hydrochloride injection is indicated for production of local or regional anesthesia by infiltration techniques such as percutaneous injection and intravenous regional anesthesia by peripheral nerve block techniques such as brachial plexus and intercostal and by central neural techniques such as lumbar and caudal epidural blocks, when the accepted procedures for these techniques as described in standard textbooks are observed.",
+                "For use as an first aid antiseptic pre-operative skin preperation",
+                "Uses For first aid to decrease germs in minor cuts scrapes burns For preparation of the skin prior to injection"
+              ]
+            },
+            {
+              "effective_time": "20241212",
+              "id": "06cd0a02-e137-4ae7-9f76-a416efe1f191",
+              "openfda": {
+                "application_number": [
+                  "ANDA074754"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Teva Pharmaceuticals USA, Inc."
+                ],
+                "product_ndc": [
+                  "0093-0314"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "06cd0a02-e137-4ae7-9f76-a416efe1f191"
+                ],
+                "spl_set_id": [
+                  "688f5dec-a6db-43c6-a1f8-5df99d08d395"
+                ],
+                "package_ndc": [
+                  "0093-0314-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "688f5dec-a6db-43c6-a1f8-5df99d08d395",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC HYDROXYPROPYL CELLULOSE (90000 WAMW) HYPROMELLOSE 2910 (3 MPA.S) HYPROMELLOSE 2910 (50 MPA.S) LACTOSE MONOHYDRATE MAGNESIUM STEARATE MICROCRYSTALLINE CELLULOSE POLYETHYLENE GLYCOL 400 TITANIUM DIOXIDE 93;314"
+              ],
+              "version": "19",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine tablets, USP and other treatment options before deciding to use ketorolac tromethamine tablets, USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac tromethamine tablets, USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and ketorolac tromethamine tablets, USP are to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine tablets, USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20241211",
+              "id": "2900d61a-584e-00bf-e063-6394a90a547d",
+              "openfda": {
+                "application_number": [
+                  "ANDA214456"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Medical Purchasing Solutions, LLC"
+                ],
+                "product_ndc": [
+                  "71872-7328"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1665459"
+                ],
+                "spl_id": [
+                  "2900d61a-584e-00bf-e063-6394a90a547d"
+                ],
+                "spl_set_id": [
+                  "2900e69d-29ec-210a-e063-6294a90a5008"
+                ],
+                "package_ndc": [
+                  "71872-7328-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62332-601"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "2900e69d-29ec-210a-e063-6294a90a5008",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine ALCOHOL SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20241210",
+              "id": "2929b2c3-2af3-b88b-e063-6294a90aea6e",
+              "openfda": {
+                "application_number": [
+                  "ANDA214456"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Medical Purchasing Solutions, LLC"
+                ],
+                "product_ndc": [
+                  "71872-7327"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1665461"
+                ],
+                "spl_id": [
+                  "2929b2c3-2af3-b88b-e063-6294a90aea6e"
+                ],
+                "spl_set_id": [
+                  "29003279-8f27-bcdc-e063-6394a90aa639"
+                ],
+                "package_ndc": [
+                  "71872-7327-1"
+                ],
+                "original_packager_product_ndc": [
+                  "62332-600"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "29003279-8f27-bcdc-e063-6394a90aa639",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine Ketorolac Tromethamine ALCOHOL SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID WATER KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20241205",
+              "id": "288893cd-4785-6ddd-e063-6394a90a7144",
+              "openfda": {
+                "brand_name": [
+                  "Toronova SUIK"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Advanced Rx of Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "80425-0455"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "spl_id": [
+                  "288893cd-4785-6ddd-e063-6394a90a7144"
+                ],
+                "spl_set_id": [
+                  "275f9131-5915-a585-e063-6294a90ab0fc"
+                ],
+                "package_ndc": [
+                  "80425-0455-1"
+                ],
+                "original_packager_product_ndc": [
+                  "76420-250"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "275f9131-5915-a585-e063-6294a90ab0fc",
+              "spl_product_data_elements": [
+                "Toronova SUIK Ketorolac Tromethamine ALCOHOL WATER SODIUM CHLORIDE SODIUM HYDROXIDE HYDROCHLORIC ACID KETOROLAC TROMETHAMINE KETOROLAC"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20241205",
+              "id": "6ec8c9cf-7780-4bb1-8233-8a4e28ab43f0",
+              "openfda": {
+                "application_number": [
+                  "NDA022382"
+                ],
+                "brand_name": [
+                  "Sprix"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Zyla Life Sciences US LLC"
+                ],
+                "product_ndc": [
+                  "69344-144"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "NASAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1797855",
+                  "1797857"
+                ],
+                "spl_id": [
+                  "6ec8c9cf-7780-4bb1-8233-8a4e28ab43f0"
+                ],
+                "spl_set_id": [
+                  "97005a1c-167e-4676-bae7-e49b38c36f9e"
+                ],
+                "package_ndc": [
+                  "69344-144-63",
+                  "69344-144-53",
+                  "69344-144-43"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "97005a1c-167e-4676-bae7-e49b38c36f9e",
+              "spl_product_data_elements": [
+                "Sprix ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC EDETATE DISODIUM POTASSIUM PHOSPHATE, MONOBASIC SODIUM HYDROXIDE WATER"
+              ],
+              "version": "14",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE SPRIX is indicated in adult patients for the short term (up to 5 days) management of moderate to moderately severe pain that requires analgesia at the opioid level. Limitations of Use Sprix is not for use in pediatric patients less than 2 years of age. SPRIX is a nonsteroidal anti-inflammatory drug indicated in adult patients for the short term (up to 5 days) management of moderate to moderately severe pain that requires analgesia at the opioid level. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241115",
+              "id": "538955b5-8216-4656-b6dc-377d7c1c5d00",
+              "openfda": {
+                "application_number": [
+                  "ANDA215788"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7453"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "834022"
+                ],
+                "spl_id": [
+                  "538955b5-8216-4656-b6dc-377d7c1c5d00"
+                ],
+                "spl_set_id": [
+                  "6fa20b41-f860-4fea-b1fb-ab6d3fa34a90"
+                ],
+                "package_ndc": [
+                  "50090-7453-0",
+                  "50090-7453-3"
+                ],
+                "original_packager_product_ndc": [
+                  "43598-139"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "6fa20b41-f860-4fea-b1fb-ab6d3fa34a90",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine ketorolac tromethamine KETOROLAC TROMETHAMINE KETOROLAC LACTOSE MONOHYDRATE CELLULOSE, MICROCRYSTALLINE MAGNESIUM STEARATE HYPROMELLOSE 2910 (6 MPA.S) CI 77891 PEG-400 A;39"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of Ketorolac Tromethamine Tablets USP and other treatment options before deciding to use Ketorolac Tromethamine Tablets USP. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. Acute Pain in Adult Patients Ketorolac Tromethamine Tablets USP are indicated for the short-term (≤ 5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with IV or IM dosing of ketorolac tromethamine and Ketorolac Tromethamine Tablets USP are to be used only as continuation treatment, if necessary. The total combined duration of use of Ketorolac Tromethamine Tablets USP and ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but Ketorolac Tromethamine Tablet USP therapy is not to exceed 5 days."
+              ]
+            },
+            {
+              "effective_time": "20241104",
+              "id": "36757566-9551-4adc-8783-3f5054c370e8",
+              "openfda": {
+                "application_number": [
+                  "ANDA209900"
+                ],
+                "brand_name": [
+                  "Ketorolac Tromethamine"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Civica, Inc."
+                ],
+                "product_ndc": [
+                  "72572-354",
+                  "72572-355"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860092",
+                  "1665461"
+                ],
+                "spl_id": [
+                  "36757566-9551-4adc-8783-3f5054c370e8"
+                ],
+                "spl_set_id": [
+                  "1e8ddf13-c513-4e16-a91a-9d55726d9071"
+                ],
+                "package_ndc": [
+                  "72572-354-01",
+                  "72572-354-10",
+                  "72572-355-01",
+                  "72572-355-25"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "set_id": "1e8ddf13-c513-4e16-a91a-9d55726d9071",
+              "spl_product_data_elements": [
+                "Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE KETOROLAC SODIUM CHLORIDE ALCOHOL WATER SODIUM HYDROXIDE HYDROCHLORIC ACID Ketorolac Tromethamine KETOROLAC TROMETHAMINE KETOROLAC TROMETHAMINE KETOROLAC SODIUM CHLORIDE ALCOHOL WATER SODIUM HYDROXIDE HYDROCHLORIC ACID"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Carefully consider the potential benefits and risks of ketorolac tromethamine and other treatment options before deciding to use ketorolac. Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals (see WARNINGS ). Acute Pain in Adult Patients Ketorolac tromethamine is indicated for the short-term (≤5 days) management of moderately severe acute pain that requires analgesia at the opioid level, usually in a postoperative setting. Therapy should always be initiated with intravenous or intramuscular dosing of ketorolac tromethamine, and oral ketorolac tromethamine is to be used only as continuation treatment, if necessary. The total combined duration of use of ketorolac tromethamine injection and oral ketorolac tromethamine is not to exceed 5 days of use because of the potential of increasing the frequency and severity of adverse reactions associated with the recommended doses (see WARNINGS , PRECAUTIONS , DOSAGE AND ADMINISTRATION , and ADVERSE REACTIONS ). Patients should be switched to alternative analgesics as soon as possible, but ketorolac tromethamine therapy is not to exceed 5 days."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

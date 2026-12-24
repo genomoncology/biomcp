@@ -18,6 +18,7 @@
       ],
       "expect": {
         "/page/total": 72577,
+        "/sources/*/notices/*/message": {"includes": "24,464 of 72,577 say one of these names or a longer name."},
         "/result/source_query": "((patient.drug.openfda.generic_name:\"imatinib\" OR patient.drug.openfda.brand_name:\"imatinib\" OR patient.drug.medicinalproduct:\"imatinib\") OR (patient.drug.openfda.generic_name:\"nilotinib\" OR patient.drug.openfda.brand_name:\"nilotinib\" OR patient.drug.medicinalproduct:\"nilotinib\"))",
         "/query/drug": [
           "imatinib",

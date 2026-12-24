@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ranitidine%22%20OR%20openfda.brand_name%3A%22Ranitidine%22%20OR%20openfda.generic_name%3A%22Ranitidine%22%20OR%20product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%20OR%20product_description%3A%22zenetac%22%20OR%20openfda.brand_name%3A%22zenetac%22%20OR%20openfda.generic_name%3A%22zenetac%22%20OR%20product_description%3A%22NSC-757851%22%20OR%20openfda.brand_name%3A%22NSC-757851%22%20OR%20openfda.generic_name%3A%22NSC-757851%22%20OR%20product_description%3A%22Ranitidina%22%20OR%20openfda.brand_name%3A%22Ranitidina%22%20OR%20openfda.generic_name%3A%22Ranitidina%22%20OR%20product_description%3A%22Ranitidinum%22%20OR%20openfda.brand_name%3A%22Ranitidinum%22%20OR%20openfda.generic_name%3A%22Ranitidinum%22%20OR%20product_description%3A%22ranitidine%20HCl%22%20OR%20openfda.brand_name%3A%22ranitidine%20HCl%22%20OR%20openfda.generic_name%3A%22ranitidine%20HCl%22%20OR%20product_description%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ranitidine%20hydrochloride%22%29%20AND%20NOT%20%28product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%29&limit=10&skip=48&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068303,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 48,
+              "limit": 10,
+              "total": 100
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-1018-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Ranitidine tablets, USP 150 mg, 24 tablets per bottle. [Brand, NDC] NDC Being Well: 46994-852-62; NDC Care One 41520-392-02; NDC CVS Health: 59779-540-02; NDC DG Health: 55910-852-02; NDC Equaline: 41163-852-62; NDC Equate: 49035-608-02; NDC Exchange Select: 55301-852-02; NDC Family Wellness: 55319-852-02; NDC Good Neighbor Pharmacy: 46122-224-62; NDC Good Sense 0113-0852-62; NDC Harris Teeter: 69256-041-62; NDC Health Mart 49348-109-04; NDC Kroger 30142-600-02; NDC Major 0904-6716-24; NDC Meijer: 41250-852-02; NDC Publix: 56062-099-02; NDC Rite Aid 11822-0852-5; NDC Select 7: 10202-852-62; NDC Shop Rite 41190-852-62; NDC Shopko: 37012-852-62; NDC Signature Care: 21130-116-02; NDC Sound Body: 50594-852-02; NDC Sunmark: 62011-0282-1; NDC Topcare: 36800-852-02; NDC Up & Up: 11673-023-02; NDC Walgreens: 0363-0852-62",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1016-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Regular Strength Acid Reducer, Ranitidine tablets, USP 75 mg, 160 tablets per bottle. [NDC: Brand] NDC CVS Health.: 69842-293-06",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1024-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Ranitidine tablets, USP 150 mg, 90 tablets per bottle. [Brand, NDC] NDC Equate: 49035-608-75; NDC Up & Up: 11673-023-75",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1020-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Cool Mint Ranitidine tablets, USP 150 mg, 40 tablets per bottle. [Brand, NDC] NDC Up & Up: 11673-950-58",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1028-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Ranitidine tablets, USP 150 mg, 200 tablets per bottle.  [Brand, NDC] NDC Basic Care: 0113-7852-82; NDC CVS Health: 59779-540-82; NDC HEB: 37808-507-82; NDC Signature Care: 21130-116-82; NDC Walgreens: 0363-0852-82",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1019-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Cool Mint Ranitidine tablets, USP 150 mg, 24 tablets per bottle. [Brand, NDC] NDC Care One: 41520-609-62; NDC CVS Health: 59779-950-62; NDC DG Health: 55910-423-62; NDC Equaline: 41163-950-62; NDC Family Wellness: 55319-523-62; NDC Good Neighbor Pharmacy: 46122-041-62; NDC HEB:  37808-710-02; NDC Kroger: 30142-891-02; NDC Leader: 70000-0378-1; NDC Meijer: 41250-950-02; NDC Rite Aid: 11822-0950-0; NDC Shopko: 37012-950-62; NDC Signature Care: 21130-568-62; NDC Topcare: 36800-950-62; NDC Walgreens: 0363-0950-02",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1022-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Ranitidine tablets, USP 150 mg, 65 tablets per bottle. [Brand, NDC] NDC Care One: 41520-392-09; NDC CVS Health: 59779-540-09; NDC Family Wellness: 55319-852-09; NDC Good Neighbor Pharmacy: 46122-532-09; NDC HEB: 37808-507-09; NDC Health Mart: 49348-109-54; NDC Meijer: 41250-891-09; NDC Rite Aid: 11822-0852-3; NDC Shopko: 37012-852-09; NDC Sound Body: 50594-852-09; NDC Sunmark: 49348-109-54; NDC Up & Up: 11673-852-09; NDC Walgreens: 0363-0852-09",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1023-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Cool Mint Ranitidine tablets, USP 150 mg, 65 tablets per bottle. [Brand, NDC] NDC Basic Care: 0113-7950-09; NDC CVS Health: 59779-950-09; NDC Equate: 49035-800-09; NDC Good Neighbor Pharmacy: 46122-533-09; NDC Kroger: 30142-891-09; NDC Topcare: 36800-950-09; NDC Up & Up: 11673-950-09; NDC Walgreens: 0363-0950-09",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1015-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Regular Strength Acid Reducer, Ranitidine tablets, USP 75 mg, 150 tablets per bottle. [NDC: Brand] NDC H.E.B.: 37808-876-47; NDC Equate: 49035-876-47",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1026-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Ranitidine tablets, USP 150 mg, 95 tablets per bottle. [Brand, NDC] NDC Basic Care: 0113-7852-01; NDC Berkley Jensen: 68391-852-56; NDC: CVS Health: 59779-540-01; NDC DG Health: 55910-011-01; NDC Kirkland: 63981-852-56; NDC Kroger: 30142-600-56; NDC Meijer: 41250-852-01; NDC Rite Aid: 11822-0852-4; NDC Walgreens: 0363-0852-01",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

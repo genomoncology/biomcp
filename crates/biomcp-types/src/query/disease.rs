@@ -20,4 +20,4 @@ fn get_source() -> DiseaseSource {
 }
 
 mod numeric_id;
-pub use numeric_id::{NumericDiseaseId, canonical_disease_id};
+pub use numeric_id::{NumericDiseaseId, canonical_disease_id, obo_curie};

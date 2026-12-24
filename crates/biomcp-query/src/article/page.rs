@@ -241,9 +241,8 @@ fn filter_stored_text<'a>(
             row.item = item;
         }
         store.set_deadline(consume(store.deadline(), started, leg.remaining()));
-        if !changed.is_empty() {
-            store.rewrite_article_text(id, &changed)?;
-        }
+        // Unsaved, the stored text is checked again by the next read of this page.
+        super::access::keep(store, id, &changed, out)?;
     }
     Ok(())
 }

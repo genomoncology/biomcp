@@ -102,16 +102,58 @@ pub(crate) fn part_name(name: &str) -> bool {
         .is_some_and(|n| n.len() == PART_RANDOM && n.bytes().all(|b| b.is_ascii_alphanumeric()))
 }
 pub(super) fn create_part(folder: &std::path::Path) -> Result<tempfile::NamedTempFile, CacheError> {
-    let file = tempfile::Builder::new()
-        .prefix(PART_PREFIX)
-        .rand_bytes(PART_RANDOM)
-        .tempfile_in(folder)
-        .map_err(|_| CacheError::Filesystem)?;
-    // The transfer file witnesses this holder's lifetime, including process death.
-    file.as_file()
-        .try_lock()
-        .map_err(|_| CacheError::Filesystem)?;
-    Ok(file)
+    // A starting server can take a new file for an abandoned one until it is locked (1664).
+    for _ in 0..3 {
+        let file = tempfile::Builder::new()
+            .prefix(PART_PREFIX)
+            .rand_bytes(PART_RANDOM)
+            .tempfile_in(folder)
+            .map_err(|_| CacheError::Filesystem)?;
+        // The transfer file witnesses this holder's lifetime, including process death.
+        if file.as_file().try_lock().is_ok() && file.path().exists() {
+            return Ok(file);
+        }
+    }
+    Err(CacheError::Filesystem)
+}
+/// Remove the download files that no claim in `kept` names and no process holds. A publication
+/// ends its claim with the new copy, so a process killed just after leaves such a file (1664).
+fn remove_unclaimed(
+    folder: &std::path::Path,
+    kept: &std::collections::BTreeSet<std::ffi::OsString>,
+) -> Result<(), CacheError> {
+    let entries = match std::fs::read_dir(folder) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(_) => return Err(CacheError::Filesystem),
+    };
+    for entry in entries {
+        let entry = entry.map_err(|_| CacheError::Filesystem)?;
+        let name = entry.file_name();
+        let ours = name.to_str().is_some_and(part_name) && !kept.contains(&name);
+        if !ours || !entry.file_type().is_ok_and(|kind| kind.is_file()) {
+            continue;
+        }
+        let path = entry.path();
+        let gone = |error: &std::io::Error| error.kind() == std::io::ErrorKind::NotFound;
+        let file = match std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&path)
+        {
+            Ok(file) => file,
+            Err(error) if gone(&error) => continue,
+            Err(_) => return Err(CacheError::Filesystem),
+        };
+        // The lock is held until the file is gone, so its next owner cannot take it meanwhile.
+        if file.try_lock().is_ok()
+            && let Err(error) = std::fs::remove_file(&path)
+            && !gone(&error)
+        {
+            return Err(CacheError::Filesystem);
+        }
+    }
+    Ok(())
 }
 pub(crate) fn initialize(c: &Connection) -> Result<(), CacheError> {
     c.execute_batch(
@@ -285,6 +327,44 @@ impl Cache {
             .map_err(|error| db_error(error))?;
             tx.commit().map_err(|error| db_error(error))?;
             Ok(part)
+        })
+    }
+    /// Remove the downloads of processes that stopped before finishing them. A finished or
+    /// resumable download that its owner kept has no holder, and stays.
+    pub(super) fn remove_abandoned_parts(
+        &self,
+        wait: std::time::Duration,
+    ) -> Result<(), CacheError> {
+        let deadline = Deadline::start(wait, None);
+        self.write_sql(deadline, |c| {
+            // Nobody can claim or release a download until this transaction ends.
+            let tx = write_transaction(c, deadline)?;
+            let claims = tx
+                .prepare("SELECT name,holder IS NOT NULL,part FROM bundle_sync")
+                .and_then(|mut claims| {
+                    claims
+                        .query_map([], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)))?
+                        .collect::<Result<Vec<(String, bool, String)>, _>>()
+                })
+                .map_err(|error| db_error(error))?;
+            let mut kept = std::collections::BTreeSet::new();
+            for (name, held, path) in claims {
+                let mut part = Part {
+                    path,
+                    bytes: 0,
+                    etag: None,
+                    total: None,
+                };
+                part.relocate(&self.1)?;
+                if held && !part.in_use(&self.1)? {
+                    tx.execute("DELETE FROM bundle_sync WHERE name=?1", [name])
+                        .map_err(|error| db_error(error))?;
+                } else if let Some(file) = std::path::Path::new(&part.path).file_name() {
+                    kept.insert(file.to_owned());
+                }
+            }
+            remove_unclaimed(&self.1, &kept)?;
+            tx.commit().map_err(|error| db_error(error))
         })
     }
     pub(super) fn discard(

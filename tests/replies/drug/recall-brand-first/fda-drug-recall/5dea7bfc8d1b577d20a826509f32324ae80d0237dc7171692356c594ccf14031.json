@@ -1,0 +1,62 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Dulaglutide%22%20OR%20openfda.brand_name%3A%22Dulaglutide%22%20OR%20openfda.generic_name%3A%22Dulaglutide%22%20OR%20product_description%3A%22LY2189265%22%20OR%20openfda.brand_name%3A%22LY2189265%22%20OR%20openfda.generic_name%3A%22LY2189265%22%20OR%20product_description%3A%22Trulicity%22%20OR%20openfda.brand_name%3A%22Trulicity%22%20OR%20openfda.generic_name%3A%22Trulicity%22%20OR%20product_description%3A%22Dulaglutida%22%20OR%20openfda.brand_name%3A%22Dulaglutida%22%20OR%20openfda.generic_name%3A%22Dulaglutida%22%29&limit=10&skip=0&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068329,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 10,
+              "total": 3
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0884-2022",
+              "event_id": "89976",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Cardinal Health Inc.",
+              "product_description": "Trulicity (dulaglutide) injection, 0.75 mg/0.5mL once weekly, 4 Single-Dose Pens, Rx only,  Eli Lilly and Company, Indianapolis, IN 46285, NDC 0002-1433-80",
+              "recall_initiation_date": "20220405",
+              "report_date": "20220525"
+            },
+            {
+              "recall_number": "D-0883-2022",
+              "event_id": "89976",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Cardinal Health Inc.",
+              "product_description": "Trulicity (dulaglutide) injection, 1.5 mg/0.5mL once weekly, 4 Single-Dose Pens, Rx only, Eli Lilly and Company, Indianapolis, IN 46285, NDC 00002-1434-80",
+              "recall_initiation_date": "20220405",
+              "report_date": "20220525"
+            },
+            {
+              "recall_number": "D-0773-2021",
+              "event_id": "88505",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Eli Lilly & Company",
+              "product_description": "Trulicity (dulaglutide), 0.75 mg/0.5 mL, 4 Single-Dose Pens per box, Rx only, Eli Lilly and Company, Indianapolis, IN 46285, NDC 0002-1433-80",
+              "recall_initiation_date": "20210819",
+              "report_date": "20210901"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

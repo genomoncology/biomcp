@@ -1,0 +1,17 @@
+{
+  "method": "GET",
+  "source": "faers",
+  "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%22Injectafer%22&limit=1&skip=0&sort=receivedate%3Adesc",
+  "exchanges": [
+    {
+      "status": 503,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "Synthetic count outage."
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=c671342e-69a2-4ca5-abc2-8166ed4240d4",
+  "exchanges": [
+    {
+      "fetched": 1798059783,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 165,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 7,
+              "published_date": "Nov 30, 2026",
+              "title": "CLARINEX (DESLORATADINE) TABLET, FILM COATED [ORGANON LLC]",
+              "setid": "c671342e-69a2-4ca5-abc2-8166ed4240d4"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 22, 2026 08:34:31PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=c671342e-69a2-4ca5-abc2-8166ed4240d4",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

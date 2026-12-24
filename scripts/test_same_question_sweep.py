@@ -51,6 +51,30 @@ def drug(record, name_input, status='complete', offered=()):
                                   'id': record, 'source': 'mychem'}}}
 
 
+def disease(record, total=None, failed=None):
+    """A disease card in the shape `get disease` prints; failed names a source that ran out of time."""
+    result = {'returned_id': record} if total is None else {'page': {'total': total}}
+    sources = [{'source': 'ols', 'state': 'ok'}]
+    if failed:
+        sources.append({'source': failed, 'state': 'failed', 'reason': 'deadline-exceeded'})
+    return {'schema': 'biomcp.disease-card/8', 'status': 'partial' if failed else 'complete',
+            'query': {'id': record}, 'result': result, 'sources': sources}
+
+
+def offers(*records, mcp=False, failed=False):
+    """The reply to a name that is no disease's label: no result, and a next step for each disease."""
+    steps = [{'kind': 'disambiguate', 'name': 'disease', 'arguments': {'action': 'get', 'get': {'id': record}}}
+             if mcp else {'kind': 'disambiguate', 'args': ['get', 'disease', record, '--limit', '5']}
+             for record in records]
+    return {'schema': 'biomcp.disease-card/8', 'status': 'partial', 'query': {'id': 'x'}, 'next': steps,
+            'incomplete': [{'at': '/sources/0', 'source': 'ols'}],
+            'sources': [{'source': 'ols', 'state': 'failed' if failed else 'ok'}]}
+
+
+BRCA1 = [{**variant('CA003783', ids=['clinvar:17662'], status='partial'),
+          'sources': [{'source': 'myvariant', 'state': 'failed', 'reason': 'deadline-exceeded'}]},
+         variant('chr17:g.43124028CT[1]', ids=['rs80357914']),
+         variant('CA003783', ids=['rs80357914'])]
 ABSENT = {'schema': 'biomcp.variant-card/19', 'status': 'absent', 'result': {}}
 PARTIAL = {'schema': 'biomcp.drug-label-history/2', 'status': 'partial',
            'incomplete': [{'at': '/result/not_opened', 'source': 'drugsfda'}], 'result': {}}
@@ -61,7 +85,7 @@ USAGE = {'schema': 'biomcp.error/5', 'status': 'usage',
          'error': {'code': 'usage.retired', 'message': 'search diseases by name'}}
 
 # Each group, what its ways must agree on, its replies in way order, the sweep's verdict, and
-# optionally the ways the group lists as refused.
+# optionally the ways the group lists as refused and as absent.
 REFUSED_2 = {'2': 'get disease takes an ID'}
 GROUPS = {
     'gene.agree': ('record', [gene('HGNC:1097'), gene('HGNC:1097'), USAGE], 'agree', REFUSED_2),
@@ -129,6 +153,37 @@ GROUPS = {
     'drug.unreadable': ('record', ['thread panicked', drug('DPT0O3T46P', 'x')], 'disagree'),
     'drug.names-nothing': ('record', [{'status': 'complete', 'result': {'note': 'x'}},
                                       drug('DPT0O3T46P', 'x')], 'disagree'),
+    # A synonym is offered, not opened, on the command line or over MCP (1665).
+    'disease.offers': ('record', [disease('MONDO:1'), offers('MONDO:1'), offers('MONDO:2', 'MONDO:1', mcp=True)],
+                       'agree'),
+    'disease.offers-other': ('record', [disease('MONDO:1'), offers('MONDO:2')], 'disagree'),
+    'disease.offers-other-mcp': ('record', [disease('MONDO:1'), offers('MONDO:2', mcp=True)], 'disagree'),
+    'disease.opens-other': ('record', [disease('MONDO:1'), disease('MONDO:2')], 'disagree'),
+    'disease.offers-against-absent': ('record', [offers('MONDO:1'), ABSENT], 'disagree'),
+    # A total names no disease, so the offer is compared with the disease the total was asked for.
+    'disease.total-offers': ('total', [disease('MONDO:1', total=81), offers('MONDO:1')], 'agree'),
+    'disease.total-offers-other': ('total', [disease('MONDO:1', total=81), offers('MONDO:2')], 'disagree'),
+    # A way listed as absent must find nothing: it fails when it answers and when it is refused.
+    'disease.listed-absent': ('record', [disease('MONDO:1'), ABSENT], 'agree', {}, {'1': 'no such name'}),
+    'disease.listed-absent-offers': ('record', [disease('MONDO:1'), offers('MONDO:1')], 'disagree', {},
+                                     {'1': 'no such name'}),
+    'disease.listed-absent-refused': ('record', [disease('MONDO:1'), USAGE], 'disagree', {},
+                                      {'1': 'no such name'}),
+    'disease.listed-refusal-absent': ('record', [disease('MONDO:1'), ABSENT], 'disagree', {'1': 'takes an ID'}),
+    # BRCA1 185delAG: MyVariant.info ran out of time, so the first way lacks the rsID that links it to the
+    # second; the third agrees with both. The group is unsettled (1668) ...
+    'variant.source-failed': ('record', BRCA1, 'unsettled'),
+    'variant.source-answered': ('record', [{**BRCA1[0], 'sources': []}, *BRCA1[1:]], 'disagree'),
+    # ... but a way that agrees with none of the others is wrong, whatever source failed beside it.
+    'disease.source-failed': ('record', [disease('MONDO:1'), disease('MONDO:1'),
+                                         disease('MONDO:2', failed='mydisease')], 'disagree'),
+    'disease.source-failed-twice': ('record', [disease('MONDO:1'), disease('MONDO:1'),
+                                               disease('MONDO:2', failed='mydisease'),
+                                               disease('MONDO:2', failed='mydisease')], 'disagree'),
+    'disease.offer-source-failed': ('record', [disease('MONDO:1'), offers('MONDO:2', failed=True)], 'disagree'),
+    # Nor does a failed source hide a disagreement between two other ways.
+    'disease.source-failed-elsewhere': ('record', [disease('MONDO:1'), disease('MONDO:2'),
+                                                   disease('MONDO:1', failed='mydisease')], 'disagree'),
     'ae.counts': ('total', [counts(5, 3), counts(5, 3)], 'agree'),
     'ae.other-counts': ('total', [counts(5, 3), counts(6, 3)], 'disagree'),
 }
@@ -144,9 +199,9 @@ class SameQuestionSweep(unittest.TestCase):
                     lines.append('SQ ' + json.dumps({'g': name, 'i': index, 'args': ['get'], 'exit': 0,
                                                      'reply': reply}))
             log.write_text('\n'.join(lines) + '\n')
-            path.write_text(json.dumps({name: {'agree': rule, 'refused': refused[0] if refused else {},
+            path.write_text(json.dumps({name: {'agree': rule, **dict(zip(('refused', 'absent'), listed)),
                                                'ways': ways or [['get', str(n)] for n in range(len(replies))]}
-                                        for name, (rule, replies, _, *refused) in groups.items()}))
+                                        for name, (rule, replies, _, *listed) in groups.items()}))
             if known is not None:
                 (Path(folder) / 'same-question-known.json').write_text(json.dumps(known))
             return subprocess.run([sys.executable, str(ROOT / 'scripts/same_question_sweep.py'), *flags,
@@ -166,19 +221,22 @@ class SameQuestionSweep(unittest.TestCase):
         self.assertEqual(self.verdicts(result.stdout),
                          {name: verdict for name, (_, _, verdict, *_) in GROUPS.items()})
         failed = [name for name, (_, _, verdict, *_) in GROUPS.items() if verdict == 'disagree']
+        unsettled = sum(group[2] == 'unsettled' for group in GROUPS.values())
         self.assertEqual(result.stdout.splitlines()[-1],
                          f'same-question sweep: {len(failed)} of {len(GROUPS)} groups fail, '
-                         f'0 on the allow list, 1 unsettled: ' + ', '.join(failed))
+                         f'0 on the allow list, {unsettled} unsettled: ' + ', '.join(failed))
         self.assertIn('SQ-GROUP disagree trial.totals (total): #0 total 238; #1 total 238; #2 total 262',
                       result.stdout)
         self.assertIn('#2 usage usage.retired', result.stdout)
 
     def test_agreeing_groups_pass(self):
         groups = {name: group for name, group in GROUPS.items() if group[2] != 'disagree'}
+        unsettled = sum(group[2] == 'unsettled' for group in groups.values())
         result = self.judge(groups)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(result.stdout.splitlines()[-1],
-                         f'same-question sweep: 0 of {len(groups)} groups fail, 0 on the allow list, 1 unsettled')
+                         f'same-question sweep: 0 of {len(groups)} groups fail, 0 on the allow list, '
+                         f'{unsettled} unsettled')
 
     def test_a_known_disagreement_passes_until_its_ticket_fixes_it(self):
         groups = {name: GROUPS[name] for name in ('trial.totals', 'trial.same-totals')}
@@ -213,6 +271,15 @@ class SameQuestionSweep(unittest.TestCase):
         result = self.judge(groups, known=known, flags=['--pace', '{}', '--release'])
         self.assertEqual(self.verdicts(result.stdout), {name: 'unsettled-1411-unaccepted' for name in groups},
                          result.stderr)
+
+    def test_a_listed_group_whose_offers_now_agree_is_stale(self):
+        # An offer is a whole answer, so the entry must leave the list, unless a source failed.
+        known = {'disease.offers': {'ticket': '1669', 'why': 'offers a broader disease'}}
+        result = self.judge({'disease.offers': GROUPS['disease.offers']}, known=known)
+        self.assertEqual(self.verdicts(result.stdout), {'disease.offers': 'stale-1669'})
+        failed = ('record', [disease('MONDO:1'), offers('MONDO:1', failed=True)], '')
+        result = self.judge({'disease.offers': failed}, known=known)
+        self.assertEqual(self.verdicts(result.stdout), {'disease.offers': 'unsettled-1669'})
 
     def test_release_fails_every_listed_group_not_accepted_for_release(self):
         groups = {name: GROUPS[name] for name in ('trial.totals', 'ae.other-counts')}

@@ -1,0 +1,1048 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA074754%22%20OR%20%22ANDA074761%22%20OR%20%22ANDA074802%22%20OR%20%22ANDA075772%22%20OR%20%22ANDA075784%22%20OR%20%22ANDA076109%22%20OR%20%22ANDA076583%22%20OR%20%22ANDA078299%22%20OR%20%22ANDA078434%22%20OR%20%22ANDA078737%22%20OR%20%22ANDA201155%22%20OR%20%22ANDA203242%22%20OR%20%22ANDA203410%22%20OR%20%22ANDA204216%22%20OR%20%22ANDA205190%22%20OR%20%22ANDA205191%22%20OR%20%22ANDA209900%22%20OR%20%22ANDA210616%22%20OR%20%22ANDA211445%22%20OR%20%22ANDA212939%22%20OR%20%22ANDA214456%22%20OR%20%22ANDA215745%22%20OR%20%22ANDA215788%22%20OR%20%22ANDA216407%22%20OR%20%22ANDA216651%22%20OR%20%22ANDA216759%22%20OR%20%22ANDA217038%22%20OR%20%22ANDA217166%22%20OR%20%22ANDA217789%22%20OR%20%22ANDA218204%22%20OR%20%22ANDA221041%22%20OR%20%22NDA019700%22%20OR%20%22NDA021528%22%20OR%20%22NDA022382%22%20OR%20%22NDA022427%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1798059771,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 223,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-22",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 4
+            }
+          },
+          "results": [
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20210305",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "66664",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/021528Orig1s008ltr.pdf",
+                      "date": "20210309",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "66701",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/021528s008lbl.pdf",
+                      "date": "20210309",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160525",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "15695",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/021528s007lbl.pdf",
+                      "date": "20160601",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "20081201",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "5649",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2008/021528s005ltr.pdf",
+                      "date": "20081204",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20030530",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form",
+                  "application_docs": [
+                    {
+                      "id": "42201",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2003/21528_Acular.html",
+                      "date": "20031106",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "5648",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/21528ltr.pdf",
+                      "date": "20030608",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "15694",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2003/21528_acular_lbl.pdf",
+                      "date": "20030608",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA021528",
+              "sponsor_name": "ABBVIE",
+              "openfda": {
+                "application_number": [
+                  "NDA021528"
+                ],
+                "brand_name": [
+                  "ACULAR LS",
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Allergan, Inc.",
+                  "Pacific Pharma, Inc."
+                ],
+                "product_ndc": [
+                  "0023-9277",
+                  "60758-773"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860103",
+                  "860105"
+                ],
+                "spl_id": [
+                  "f32f9ea9-db8d-4b27-950c-36357ee01db5",
+                  "652831d4-3e5b-4e13-8366-671e894a5d4a"
+                ],
+                "spl_set_id": [
+                  "4fad0873-f79c-4f07-9fac-5060be6b38fe",
+                  "8432a1c5-15e5-4e3d-8e2d-49646e6b7eda"
+                ],
+                "package_ndc": [
+                  "0023-9277-05",
+                  "60758-773-05"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "ACULAR LS",
+                  "active_ingredients": [
+                    {
+                      "name": "KETOROLAC TROMETHAMINE",
+                      "strength": "0.4%"
+                    }
+                  ],
+                  "reference_standard": "No",
+                  "dosage_form": "SOLUTION/DROPS",
+                  "route": "OPHTHALMIC",
+                  "marketing_status": "Prescription",
+                  "te_code": "AT"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "18",
+                  "submission_status": "AP",
+                  "submission_status_date": "20180122",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "51405",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/022382s018lbl.pdf",
+                      "date": "20180122",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "51900",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/022382Orig1s018ltr.pdf",
+                      "date": "20180126",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "20140421",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "38637",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/022382s009lbl.pdf",
+                      "date": "20140422",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "29664",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/022382Orig1s009ltr.pdf",
+                      "date": "20140422",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "20130702",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "22",
+                  "submission_status": "AP",
+                  "submission_status_date": "20241121",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "80310",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/022382Orig1s022ltr.pdf",
+                      "date": "20241122",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "80391",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022382s022lbl.pdf",
+                      "date": "20241125",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "80392",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022382s022lbl.pdf#page=22",
+                      "date": "20241125",
+                      "type": "Medication Guide"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "12",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160509",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "38638",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/022382s012s013lbl.pdf",
+                      "date": "20160511",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "29665",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2016/022382Orig1s012,s013ltr.pdf",
+                      "date": "20160510",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20130729",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20100514",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form",
+                  "application_docs": [
+                    {
+                      "id": "38636",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/022382s000lbl.pdf",
+                      "date": "20100528",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "42502",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2010/022382_sprix_toc.html",
+                      "date": "20110503",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "24293",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2010/022382Orig1s000SumR.pdf",
+                      "date": "20110503",
+                      "type": "Summary Review"
+                    },
+                    {
+                      "id": "29663",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/022382s000ltr.pdf",
+                      "date": "20100521",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "15",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160610",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "21",
+                  "submission_status": "AP",
+                  "submission_status_date": "20210428",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "67275",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/022382Orig1s021ltr.pdf",
+                      "date": "20210430",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "67371",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/022382s021lbl.pdf",
+                      "date": "20210503",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "13",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160509",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "38639",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/022382s012s013lbl.pdf",
+                      "date": "20160511",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "7306",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2016/022382Orig1s012,s013ltr.pdf",
+                      "date": "20160510",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "11",
+                  "submission_status": "AP",
+                  "submission_status_date": "20150511",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                }
+              ],
+              "application_number": "NDA022382",
+              "sponsor_name": "COSETTE",
+              "openfda": {
+                "application_number": [
+                  "NDA022382"
+                ],
+                "brand_name": [
+                  "SPRIX"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Zyla Life Sciences US LLC"
+                ],
+                "product_ndc": [
+                  "69344-144"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "NASAL"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "1797855",
+                  "1797857"
+                ],
+                "spl_id": [
+                  "6ec8c9cf-7780-4bb1-8233-8a4e28ab43f0"
+                ],
+                "spl_set_id": [
+                  "97005a1c-167e-4676-bae7-e49b38c36f9e"
+                ],
+                "package_ndc": [
+                  "69344-144-63",
+                  "69344-144-53",
+                  "69344-144-43"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "SPRIX",
+                  "active_ingredients": [
+                    {
+                      "name": "KETOROLAC TROMETHAMINE",
+                      "strength": "15.75MG/SPRAY"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SPRAY, METERED",
+                  "route": "NASAL",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "20240524",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "78558",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022427Orig1s007lbl.pdf",
+                      "date": "20240805",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "78562",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/022427Orig1s007ltr.pdf",
+                      "date": "20240528",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "20141204",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "7382",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/022427Orig1s005ltr.pdf",
+                      "date": "20141205",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "17581",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2014/022427s005lbl.pdf",
+                      "date": "20141210",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20121115",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "17580",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/022427s003lbl.pdf",
+                      "date": "20121116",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "29723",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/022427Orig1s003ltr.pdf",
+                      "date": "20121116",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20100628",
+                  "review_priority": "UNKNOWN",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "29722",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/022427s001ltr.pdf",
+                      "date": "20100701",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20090722",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 5",
+                  "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+                  "application_docs": [
+                    {
+                      "id": "7380",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2009/022427s000ltr.pdf",
+                      "date": "20090730",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "17579",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2009/022427s000lbl.pdf",
+                      "date": "20090814",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "22019",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2009/022427_acuvail_toc.html",
+                      "date": "20100121",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "24304",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2009/022427s000_SumR.pdf",
+                      "date": "20100121",
+                      "type": "Summary Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "4",
+                  "submission_status": "AP",
+                  "submission_status_date": "20121116",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "38701",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/022427s004lbl.pdf",
+                      "date": "20121119",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "7381",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/022427Orig1s004ltr.pdf",
+                      "date": "20121119",
+                      "type": "Letter"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA022427",
+              "sponsor_name": "ABBVIE",
+              "openfda": {
+                "application_number": [
+                  "NDA022427"
+                ],
+                "brand_name": [
+                  "ACUVAIL"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Allergan, Inc."
+                ],
+                "product_ndc": [
+                  "0023-3507"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "858364",
+                  "858366"
+                ],
+                "spl_id": [
+                  "ee96bc53-04b7-4ea7-8fab-835ed3648561"
+                ],
+                "spl_set_id": [
+                  "3cea5803-a446-4d2c-9747-f3fb034332c8"
+                ],
+                "package_ndc": [
+                  "0023-3507-05",
+                  "0023-3507-30",
+                  "0023-3507-31"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "ACUVAIL",
+                  "active_ingredients": [
+                    {
+                      "name": "KETOROLAC TROMETHAMINE",
+                      "strength": "0.45%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION/DROPS",
+                  "route": "OPHTHALMIC",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "19",
+                  "submission_status": "AP",
+                  "submission_status_date": "20020208",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy",
+                  "application_docs": [
+                    {
+                      "id": "19107",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2002/19700s019ltr.pdf",
+                      "date": "20020208",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "20299",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/019700_S019_ACULAR.pdf",
+                      "date": "20090112",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "33876",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2002/19700s019lbl.pdf",
+                      "date": "20020208",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "33",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250918",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "83389",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/019700Orig1s033ltr.pdf",
+                      "date": "20250919",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "83402",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/019700s033lbl.pdf",
+                      "date": "20250919",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "17",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010412",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "23",
+                  "submission_status": "AP",
+                  "submission_status_date": "20050310",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "11640",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2005/19700S023,024lbl.pdf",
+                      "date": "20050311",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "19108",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/19700S023,024ltr.pdf",
+                      "date": "20050311",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19921109",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "6",
+                  "submission_status": "AP",
+                  "submission_status_date": "19960711",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "21",
+                  "submission_status": "AP",
+                  "submission_status_date": "20020415",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "13",
+                  "submission_status": "AP",
+                  "submission_status_date": "19980204",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "4",
+                  "submission_status": "AP",
+                  "submission_status_date": "19960918",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "11",
+                  "submission_status": "AP",
+                  "submission_status_date": "19970721",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "2",
+                  "submission_status": "AP",
+                  "submission_status_date": "19960329",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "28",
+                  "submission_status": "AP",
+                  "submission_status_date": "20120614",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "11641",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/019700s028lbl.pdf",
+                      "date": "20120618",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "1517",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/019700s028ltr.pdf",
+                      "date": "20120618",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "18",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010716",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)",
+                  "application_docs": [
+                    {
+                      "id": "11639",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2001/19700s18lbl.pdf",
+                      "date": "20030616",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "9",
+                  "submission_status": "AP",
+                  "submission_status_date": "19970430",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "24",
+                  "submission_status": "AP",
+                  "submission_status_date": "20050310",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "1516",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/19700S023,024ltr.pdf",
+                      "date": "20050311",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "33877",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2005/19700S023,024lbl.pdf",
+                      "date": "20050311",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "16",
+                  "submission_status": "AP",
+                  "submission_status_date": "20001002",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "19961231",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "22",
+                  "submission_status": "AP",
+                  "submission_status_date": "20020412",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "14",
+                  "submission_status": "AP",
+                  "submission_status_date": "20010427",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "5",
+                  "submission_status": "AP",
+                  "submission_status_date": "19960918",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "20",
+                  "submission_status": "AP",
+                  "submission_status_date": "20011204",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "12",
+                  "submission_status": "AP",
+                  "submission_status_date": "19980519",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "19960918",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "EFFICACY",
+                  "submission_class_code_description": "Efficacy"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "19940414",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                }
+              ],
+              "application_number": "NDA019700",
+              "sponsor_name": "ABBVIE",
+              "openfda": {
+                "application_number": [
+                  "NDA019700"
+                ],
+                "brand_name": [
+                  "ACULAR"
+                ],
+                "generic_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "manufacturer_name": [
+                  "Allergan, Inc."
+                ],
+                "product_ndc": [
+                  "0023-2181"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "OPHTHALMIC"
+                ],
+                "substance_name": [
+                  "KETOROLAC TROMETHAMINE"
+                ],
+                "rxcui": [
+                  "860107",
+                  "860109"
+                ],
+                "spl_id": [
+                  "644697a0-1927-43a6-ac5b-e955f98c8e6b"
+                ],
+                "spl_set_id": [
+                  "c94644d3-7b64-4f3d-a0c7-12c77466a0fc"
+                ],
+                "package_ndc": [
+                  "0023-2181-05"
+                ],
+                "unii": [
+                  "4EVE5946BQ"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "ACULAR",
+                  "active_ingredients": [
+                    {
+                      "name": "KETOROLAC TROMETHAMINE",
+                      "strength": "0.5%"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION/DROPS",
+                  "route": "OPHTHALMIC",
+                  "marketing_status": "Prescription",
+                  "te_code": "AT"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

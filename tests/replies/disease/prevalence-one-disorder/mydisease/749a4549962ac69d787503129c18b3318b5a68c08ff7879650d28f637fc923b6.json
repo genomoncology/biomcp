@@ -1,0 +1,58 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/MONDO%3A0700126?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "fetched": 1798102628,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "_id": "MONDO:0700126",
+          "_version": 1,
+          "mondo": {
+            "ancestors": [
+              "MONDO:0700064",
+              "MONDO:0700096",
+              "MONDO:0000001",
+              "MONDO:0020049",
+              "MONDO:7770009",
+              "MONDO:7770008",
+              "MONDO:0019040",
+              "MONDO:0700065",
+              "MONDO:0700124",
+              "MONDO:0008608"
+            ],
+            "children": [
+              "MONDO:0700030",
+              "MONDO:0700127"
+            ],
+            "definition": "A chromosomal disorder consisting of the presence of an extra chromosome 21. [MONDO:patterns/trisomy, PMID:29218069]",
+            "descendants": [
+              "MONDO:0700030",
+              "MONDO:0700127"
+            ],
+            "label": "trisomy 21",
+            "mondo": "MONDO:0700126",
+            "parents": [
+              "MONDO:0008608",
+              "MONDO:0700065"
+            ],
+            "xrefs": {
+              "medgen": [
+                "760825"
+              ],
+              "umls": [
+                "C3537167"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=5a12889a-52ce-4dc4-9240-22d126f071ac",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 7,
+              "published_date": "Jul 31, 2025",
+              "title": "FLECAINIDE ACETATE (FLECAINIDE ACETATE TABLET) TABLET [ANI PHARMACEUTICALS, INC.]",
+              "setid": "5a12889a-52ce-4dc4-9240-22d126f071ac"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 22, 2026 08:34:31PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=5a12889a-52ce-4dc4-9240-22d126f071ac",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

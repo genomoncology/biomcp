@@ -1,0 +1,22 @@
+feature: adverse-event-search
+story: A person who counts the reports for a brand is told how many give that brand as the product reported, when FDA's own drug names put it on more. A brand whose two numbers agree gets no extra sentence.
+replay: adverse-event/faers-brand-as-reported
+live_check: public
+verified: openFDA answered these requests on 2026-12-23 (FAERS data of 2026-10-28). Injectafer is in 4,740 reports by any of the three name fields and in 3,045 by medicinalproduct alone, Venofer in 9,808 and 8,210, and Depakine, a brand FDA's drug names do not carry, in 5,826 by both. Rows keep only report identity, version, seriousness and receipt date.
+steps:
+  - run: [search, adverse-event, Injectafer, --exact-term, --limit, '1']
+    mcp: [search, adverse-event, Injectafer, --exact-term, --limit, '1']
+    expect:
+      /status: complete
+      /page/total: 4740
+      /sources/0/notices/*/message: {includes: '3,045 of 4,740 say this name or a longer name.'}
+  - run: [search, adverse-event, Venofer, --exact-term, --limit, '1']
+    expect:
+      /status: complete
+      /page/total: 9808
+      /sources/0/notices/*/message: {includes: '8,210 of 9,808 say this name or a longer name.'}
+  - run: [search, adverse-event, Depakine, --exact-term, --limit, '1']
+    expect:
+      /status: complete
+      /page/total: 5826
+      /sources/0/notices: {count: 1}

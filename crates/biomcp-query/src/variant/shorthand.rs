@@ -19,20 +19,7 @@ pub(super) fn get<'a>(
     let Some(body) = body.take() else {
         return out;
     };
-    // An alias HGNC gives to several genes leaves one candidate request per gene, none chosen.
-    let several_genes = out.next.iter().any(|step| {
-        matches!(
-            step,
-            Step(
-                StepKind::Disambiguate,
-                Action::Run {
-                    request: Request::SearchVariant(_),
-                    ..
-                },
-                _
-            )
-        )
-    });
+    let several_genes = several_genes(&out.next);
     let mut actions = followups(cx, query, &body.items, body.build, &mut out);
     let mut resolution = if several_genes {
         VariantResolution::Candidates
@@ -46,6 +33,19 @@ pub(super) fn get<'a>(
             return exact;
         }
         resolution = VariantResolution::Candidates;
+    }
+    if resolution == VariantResolution::Candidates
+        && !several_genes
+        && body.excluded.is_none()
+        && out.status() == Status::Complete
+        && super::each::few(
+            query,
+            body.items.len(),
+            out.page.as_ref().map_or(0, |page| page.total),
+        )
+    {
+        out.next = actions;
+        return each(cx, query, body, deadline, out);
     }
     if resolution == VariantResolution::Unavailable {
         actions.push(Step::run(
@@ -89,6 +89,59 @@ pub(super) fn get<'a>(
         },
         &out.sources,
         body.build,
+    );
+    out
+}
+
+/// An alias HGNC gives to several genes leaves one candidate request per gene, none chosen.
+fn several_genes(steps: &[Step]) -> bool {
+    steps.iter().any(|step| {
+        matches!(
+            step,
+            Step(
+                StepKind::Disambiguate,
+                Action::Run {
+                    request: Request::SearchVariant(_),
+                    ..
+                },
+                _
+            )
+        )
+    })
+}
+
+/// The candidates, none chosen, with the asked sections of each.
+fn each<'a>(
+    cx: &Ctx<'a>,
+    query: &VariantGet,
+    body: biomcp_types::VariantPage,
+    deadline: &mut Deadline<'a>,
+    mut out: Outcome,
+) -> Outcome {
+    let build = body.build;
+    let mut rows = body.items;
+    // `next` already holds each candidate's request, with any problem making it had.
+    let exact = |row: &biomcp_types::VariantHeader| {
+        let mut said = Vec::new();
+        let (request, source) = super::identity::choice(row, build, &mut said)?;
+        match preserve(cx, query, request, source, &mut said).0 {
+            Request::GetVariant(exact) => Some(exact),
+            _ => None,
+        }
+    };
+    let incomplete = super::each::read(cx, query, &mut rows, exact, deadline, &mut out);
+    super::continuations::collect(cx.fetch, &rows, &mut out.next);
+    status::item(&mut out, true, false, incomplete);
+    out.body = super::reply(
+        query,
+        VariantCard {
+            source: Source::MyVariant,
+            resolution: VariantResolution::Candidates,
+            candidates: rows,
+            rejection: None,
+        },
+        &out.sources,
+        build,
     );
     out
 }

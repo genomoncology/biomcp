@@ -1,0 +1,151 @@
+{
+ "projection": "openFDA label name pages keep only effective_time, id, openfda, set_id, spl_product_data_elements, version, indications_and_usage of each label; every other reply is the original live reply. sha256 is of the original body as canonical JSON.",
+ "retrieved": "2026-12-23",
+ "keep": "all",
+ "originals": [
+  {
+   "file": "drugsfda/1329100b4d44d5762b6b8a52d7ce326130d9d5725dbcefff803e3571a114f547.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22NDA050782%22%20OR%20%22NDA050793%22%20OR%20%22NDA208083%22%20OR%20%22NDA215650%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "27a2674a4c0f36c1dbaab70f4a08ec5ec289a4f155edfc3ef85457d4d5e02ef7",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/699e4ccbabfb4cc09877f21f6a88f5ccc0fcb07aa17b9f1025880e3a04723357.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA064050%22%20OR%20%22ANDA064159%22%20OR%20%22ANDA064160%22%20OR%20%22ANDA065049%22%20OR%20%22ANDA065061%22%20OR%20%22ANDA065067%22%20OR%20%22ANDA065139%22%20OR%20%22ANDA065184%22%20OR%20%22ANDA065194%22%20OR%20%22ANDA065243%22%20OR%20%22ANDA065442%22%20OR%20%22ANDA090108%22%20OR%20%22ANDA090109%22%20OR%20%22ANDA090785%22%20OR%20%22ANDA207402%22%20OR%20%22ANDA208084%22%20OR%20%22ANDA208767%22%20OR%20%22ANDA209846%22%20OR%20%22ANDA210004%22%20OR%20%22ANDA210778%22%20OR%20%22ANDA211872%22%20OR%20%22ANDA212104%22%20OR%20%22ANDA212466%22%20OR%20%22ANDA212842%22%20OR%20%22ANDA214052%22%20OR%20%22ANDA214251%22%20OR%20%22ANDA214526%22%20OR%20%22ANDA214604%22%20OR%20%22ANDA214668%22%20OR%20%22ANDA215607%22%20OR%20%22ANDA216587%22%20OR%20%22ANDA216957%22%20OR%20%22ANDA218300%22%20OR%20%22ANDA218942%22%20OR%20%22NDA050162%22%20OR%20%22NDA050441%22%20OR%20%22NDA050600%22%20OR%20%22NDA050615%22%20OR%20%22NDA050680%22%20OR%20%22NDA050767%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "8223a55bec1644fa1fe52af6f8f2cbeb66b25bf2bd1c79b349d8ac0f8c43db9a",
+   "status": 200
+  },
+  {
+   "file": "drugsfda/ff36ca9aa5503a036ddbe68d32b0d0cbe60c0555ded971f2b4ac9df26c648b1c.json",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22ANDA074754%22%20OR%20%22ANDA074761%22%20OR%20%22ANDA074802%22%20OR%20%22ANDA075772%22%20OR%20%22ANDA075784%22%20OR%20%22ANDA076109%22%20OR%20%22ANDA076583%22%20OR%20%22ANDA078299%22%20OR%20%22ANDA078434%22%20OR%20%22ANDA078737%22%20OR%20%22ANDA201155%22%20OR%20%22ANDA203242%22%20OR%20%22ANDA203410%22%20OR%20%22ANDA204216%22%20OR%20%22ANDA205190%22%20OR%20%22ANDA205191%22%20OR%20%22ANDA209900%22%20OR%20%22ANDA210616%22%20OR%20%22ANDA211445%22%20OR%20%22ANDA212939%22%20OR%20%22ANDA214456%22%20OR%20%22ANDA215745%22%20OR%20%22ANDA215788%22%20OR%20%22ANDA216407%22%20OR%20%22ANDA216651%22%20OR%20%22ANDA216759%22%20OR%20%22ANDA217038%22%20OR%20%22ANDA217166%22%20OR%20%22ANDA217789%22%20OR%20%22ANDA218204%22%20OR%20%22ANDA221041%22%20OR%20%22NDA019700%22%20OR%20%22NDA021528%22%20OR%20%22NDA022382%22%20OR%20%22NDA022427%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+   "sha256": "7871f609366050f2c705dd22ba2f7a8b6a6d27053bc4a60307ade8aa41670701",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/05062ca4a8120c69899873b3ff6026e74830c49ca5054602b71c3a2a7e13592e.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22c94644d3-7b64-4f3d-a0c7-12c77466a0fc%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "253338e0fa30ee5327df22e83334fa5a05b6ddb1ce845d16cfadd4ec203bc48b",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/1861feb5c62afa926455a8f1523c9879924b7ca662ccb664de577444e23a97c7.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22clindamycin%22%20OR%20openfda.generic_name%3A%22clindamycin%22&limit=50&sort=effective_time%3Adesc&skip=150",
+   "sha256": "13d7d84132cb5796ad7de7370cc7cede7f6470b0e1136e9dca1237e6dff79349",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/1952fdbd818ca1b6e13ffec95a919bf45442543ffb7dea80541e394e67d8fc4b.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22ketorolac%22%20OR%20openfda.generic_name%3A%22ketorolac%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "27e0f9cb4efa69472d071b3aff05f59713d116da6d7a4fde8caedd176805f0b9",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/2b5562107385b7e89352ccdef737d4c5831b6c10c55a398b4b661cf94b432d4d.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22df9a2a41-b132-4f43-8940-b2d773b1369a%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "d34f4426de6f51ffe4f94b72fd755d7fe20434afef6b4820dab6860554eeddb4",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/3eabcbaee81ee24f669d68e63c81cc08535305c1b845c609283d03452cdefa91.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22c671342e-69a2-4ca5-abc2-8166ed4240d4%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "03e15834ee5e5962fddb709f84492ac814ad7906cf1f60f0f17f94f25046f675",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/5877fe4969a79f7641b13837e5c68a8b76152cde80a87a029ba7b700705eeffe.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=97005a1c-167e-4676-bae7-e49b38c36f9e",
+   "sha256": "dbe19ebe7db8acb82413d8b709f6033b3bd30a56df5fab4e651fcee347fb11a6",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/5d19b69d82dbda3b12f5ebaed1fd243bd5cd2cb68b37c0f27061636ef5895a2b.json",
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22ketorolac%22%20OR%20openfda.generic_name%3A%22ketorolac%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc",
+   "sha256": "f19537ff2364f25bcc6ed67a258524d95bb926397918453dbafcdb5fb9536d51",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/606d4be119b2489681c25b34c0ce85ce19f43ea8ee93bbabd1e0567642ebe916.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2297005a1c-167e-4676-bae7-e49b38c36f9e%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "0ae21130b079a497bfeed077452bf9b28362bef7d9f3d9f4c28df182d43359c7",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/60fc22ecfad028093729d57114f4e2a910b26baaa03b66faabe784029ccc33f2.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22clindamycin%22%20OR%20openfda.generic_name%3A%22clindamycin%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "4d9561e01104820d7a74deebc09346c1cd4143f10a9d2d0679fc3d88430cf0b4",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/77cfcf3f45286f577545ffe698038ef8c2a4bfdb5cbd5d6bae7021a2e11e4859.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22clindamycin%22%20OR%20openfda.generic_name%3A%22clindamycin%22&limit=50&sort=effective_time%3Adesc&skip=200",
+   "sha256": "17478eae590883fcd4bd5fc7ed928becb32f07ed799b7bc70a423e00db43f42a",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/87c643ccf2ca3e5675900337b1691c32e0b1f0ee2f6596ff456a64018772612e.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=df9a2a41-b132-4f43-8940-b2d773b1369a",
+   "sha256": "9f60c746884bd843bc00914c79faefae31b541630d165b74ecdd63f62cc2ab06",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/90a5d5335d133e68e07b2458c5e866203ddd0d7bba4e6d9cc4555e41d5e6f8db.json",
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22ketorolac%22%20OR%20openfda.generic_name%3A%22ketorolac%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "f7a10f6c52c0db08705fe2fd3ba070010bdde6fa71e8a3cfd90c7f4afeefc571",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/93fbe779f126eb186d824614552987fde8d0fde5dd23869d38bf3fc299b04644.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=c671342e-69a2-4ca5-abc2-8166ed4240d4",
+   "sha256": "be27d4e63bb682e21eef312d2758624867cecc145f274a7a259d8e8324db4b23",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/a6fdeaf6f8a453afa762d3919e9c8893d57b228ae24d05dafbbdd51065c30c51.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22ketorolac%22%20OR%20openfda.generic_name%3A%22ketorolac%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "4a8dbb8e839553b377c943ca907f22f127f49236a3e1a491f694efb1deb5e294",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/bf8fcbd565b5debdf4bbe16600f0e7c299ed9451b6b03fca14f5993cbe6102bf.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=8bf0000c-95f3-4a4d-830b-f5ac1539823d",
+   "sha256": "8123c88b80f5c9f9443b9cbcd19167e8485c350ca2874ad923085aace3eed2c4",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/c3c6398be4e98c90ad8f4514192770b6eaf060f6ce129a0d1ab72043868b288b.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22ketorolac%22%20OR%20openfda.generic_name%3A%22ketorolac%22&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "2eae01333cd959e03bace35011717a873efcfdfb70522b8ad6a6f4f62a696c14",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/cb7c092e79c71b0e99a2e706850a0ffe32d635a374231e82d0c8cfb8ec1e4785.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22clindamycin%22%20OR%20openfda.generic_name%3A%22clindamycin%22&limit=50&sort=effective_time%3Adesc&skip=50",
+   "sha256": "387e5b99a8020a2aa740bf95739f0f61cec31c4a83e53e6de704e0094e5db82a",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/e9921e64c594f5c3d877b3ddd2f81f1724ad3a07ac211620419984c205479ba3.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Clarinex%22%20OR%20openfda.generic_name%3A%22Clarinex%22&limit=50&sort=effective_time%3Adesc",
+   "sha256": "bcff6b59ace77dbe750df480186ca64c9f4898fa1a7e89241f3ee044bad850b9",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/f9d57fa9fa1586611d49c0ac7601ffbafeb032a7e314ff4a84eba21b9ea5d97a.json",
+   "url": "https://api.fda.gov/drug/label.json?search=%28openfda.brand_name%3A%22ketorolac%22%20OR%20openfda.generic_name%3A%22ketorolac%22%29%20AND%20_exists_%3Aboxed_warning&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "832da23f5a2415d0af1b8a28ffe0ed8d9143d01b7e15c00d5826ef0ab0272793",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/fdeedaac2faa4762aa095975cb080c87b4d04ee54a348f870479b4c6364245d8.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22clindamycin%22%20OR%20openfda.generic_name%3A%22clindamycin%22&limit=50&sort=effective_time%3Adesc&skip=100",
+   "sha256": "29ae5f40259c225a129607acf4cd3982a8eb62a426abc24c8575611b518a4792",
+   "status": 200
+  },
+  {
+   "file": "openfda-label/fed67b79883ee42585eb4bb4f67aebdd61f81e6e556bb084701c8080ff66987f.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%228bf0000c-95f3-4a4d-830b-f5ac1539823d%22&limit=1&sort=effective_time%3Adesc",
+   "sha256": "6a5e2ba317a3d3dfb5baa6687519ef514a6e092d135296a9542781e7ef29ae4a",
+   "status": 200
+  }
+ ]
+}

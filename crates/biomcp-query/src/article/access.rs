@@ -242,7 +242,7 @@ fn apply<'a>(
     Ok(Ok(found.value.iter().map(|a| a.pmid).collect()))
 }
 
-fn keep(
+pub(super) fn keep(
     store: &mut Store<'_>,
     id: &str,
     changed: &[biomcp_types::ArticleItem],

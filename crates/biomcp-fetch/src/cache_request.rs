@@ -355,13 +355,18 @@ impl Leg<'_> {
                 entry.body = filtered.into_owned();
                 // Text filtered on an unfinished lookup serves this read only.
                 if !self.license_unchecked() {
-                    cache.write(
+                    let saved = cache.write(
                         &prepared.cache_key(codec.cache_revision),
                         self.spec.source,
                         &prepared.url,
                         entry,
                         self.budget(),
-                    )?;
+                    );
+                    // The next read filters the stored text again, so a held store costs nothing.
+                    match saved {
+                        Err(crate::CacheError::Busy) => self.cache_result(saved),
+                        saved => saved?,
+                    }
                 }
             }
         }

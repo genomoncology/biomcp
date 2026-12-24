@@ -81,6 +81,34 @@
    "bytes": 80,
    "kept_whole": true,
    "retrieved": "2026-12-18"
+  },
+  {
+   "file": "openfda-label/09ccd2c65158ddafd4107148af18f4763f756341538954c2926ec1c4d458a2c3.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%221daf714b-704c-4bcc-b6e0-6f0eb2bfe66b%22&limit=1&sort=effective_time%3Adesc",
+   "status": 200,
+   "retrieved": "2026-12-23",
+   "sha256_canonical_json": "e7f26254814a5f50df0cdff6bef90907f189185f9edf280a46f99bf83e6850a3"
+  },
+  {
+   "file": "openfda-label/904911761fb4e851e90fbef77ad99e7dcf790f7444b9c546c17aaa9b92fe18d3.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b",
+   "status": 200,
+   "retrieved": "2026-12-23",
+   "sha256_canonical_json": "4a6914ae9e779faeb6d618fc5acf5980c56ff1890b36cf763070c461269a13d0"
+  },
+  {
+   "file": "openfda-label/1fc394b0d11795f9280deb93d7f626aa43c7ab7b90c1ae1d4692a9a2f3299e04.json",
+   "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%2259de2709-00b8-4f0a-867c-f0dfeb947192%22&limit=1&sort=effective_time%3Adesc",
+   "status": 200,
+   "retrieved": "2026-12-23",
+   "sha256_canonical_json": "6cc0b1412a1d1638b42fd56a59f02f0388fcf1691e2977ff5d106595d561a0c6"
+  },
+  {
+   "file": "openfda-label/7d7c43ceb4413801d75207378f22e1bd90df6edb403a6c4fd7a6b2e5c6501fe4.json",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=59de2709-00b8-4f0a-867c-f0dfeb947192",
+   "status": 200,
+   "retrieved": "2026-12-23",
+   "sha256_canonical_json": "9dd07439ef3170202655a09d72803ea206405243f8061bc684e08393ee2b05b2"
   }
  ]
 }

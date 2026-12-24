@@ -248,7 +248,8 @@ impl Leg<'_> {
             ).map(drop).map_err(db_error)
         });
         let timed_out = failure.limit == Some(Limit::Time);
-        if !timed_out || updated != Err(CacheError::Busy) {
+        // Unrecorded, the failure is still reported, and the claim ends on its own.
+        if updated != Err(CacheError::Busy) {
             updated?;
         }
         let reported = failure.report(self, failure_reason);

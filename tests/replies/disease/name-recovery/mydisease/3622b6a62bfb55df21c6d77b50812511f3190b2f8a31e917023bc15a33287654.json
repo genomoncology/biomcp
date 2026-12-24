@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mydisease",
+  "url": "https://mydisease.info/v1/disease/MONDO%3A0007739?fields=mondo%2Cdisease_ontology",
+  "exchanges": [
+    {
+      "fetched": 1798059755,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 290,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"MONDO:0007739","_version":1,"disease_ontology":{"_license":"https://github.com/DiseaseOntology/HumanDiseaseOntology/blob/master/DO_LICENSE.txt","ancestors":["DOID:331","DOID:7","DOID:4","DOID:863","DOID:1289"],"children":[],"def":"\"A neurodegenerative disease that has_material_basis_in autosomal dominant inheritance and is characterized by unwanted choreatic movements, behavioral and psychiatric disturbances and dementia and has_material_basis_in expansion of CAG triplet repeats (glutamine) resulting in neuron degeneration affecting muscle coordination, cognitive abilities.\" [url:http\\://en.wikipedia.org/wiki/Huntington_disease, url:http\\://www.orpha.net/consor/cgi-bin/Disease_Search.php?lng=EN&data_id=118&Disease_Disease_Search_diseaseGroup=huntington&Disease_Disease_Search_diseaseType=Pat&Disease(s)%20concerned=Huntington-disease&title=Huntington-disease&search=Disease_Search_Simple]","descendants":[],"doid":"DOID:12858","name":"Huntington's disease","parents":["DOID:1289"],"synonyms":{"exact":["HD","Huntington disease","Huntington's chorea"]},"xrefs":{"gard":"6677","icd10":"G10","icd9":"333.4","kegg":"05016","mesh":"D006816","mim":"143100","ncit":"C82342","snomedct_us_2025_09_01":"58756001","umls_cui":"C0020179"}},"mondo":{"ancestors":["MONDO:0002602","MONDO:0700096","MONDO:0000001","MONDO:7770009","MONDO:0005071","MONDO:0000167","MONDO:0005559","MONDO:7770008","MONDO:0100545","MONDO:0005395","MONDO:0024237","MONDO:7770006","MONDO:0003847"],"children":["MONDO:0016621","MONDO:0042980"],"curated_content_resource":{"https":["https://search.clinicalgenome.org/kb/conditions/MONDO:0007739"]},"definition":"Huntington disease (HD) is a rare neurodegenerative disorder of the central nervous system characterized by unwanted choreatic movements, behavioral and psychiatric disturbances and dementia. [Orphanet:399]","descendants":["MONDO:0016621","MONDO:0042980"],"disease_has_feature":{"hp":["HP:0000657"],"mondo":["MONDO:0001627"]},"has_material_basis_in_germline_mutation_in":{"http":["http://identifiers.org/hgnc/4851"]},"label":"Huntington disease","mondo":"MONDO:0007739","parents":["MONDO:0000167","MONDO:0005395"],"synonym":{"exact":["HD","Huntington chorea","Huntington disease","Huntington's chorea","Huntington's Disease","Huntington's disease"]},"xrefs":{"doid":["DOID:12858"],"gard":["0006677"],"icd10cm":["G10"],"icd10who":["G10"],"icd11":["foundation:2132180242"],"icd9":["333.4"],"meddra":["10070668"],"medgen":["5654"],"mesh":["D006816"],"nando":["1200012"],"ncit":["C82342"],"nord":["1256"],"omim":["143100"],"orphanet":["399"],"sctid":["58756001"],"umls":["C0020179"]}}}
+      }
+    }
+  ]
+}

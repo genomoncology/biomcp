@@ -7,16 +7,21 @@ use serde_json::{Value, json};
 type Check<T = ()> = Result<T, String>;
 /// Made up. No publisher issued it.
 const MADE_UP: &str = "made-up-4c1d9e7b20f84a6395d2c7e1b08f";
+/// Also made up, for the environment variable.
+const MADE_UP_VARIABLE: &str = "made-up-e52a7c0946bd4f18a3f6d90b7c21";
 
 struct Publisher {
     source: &'static str,
     config: &'static str,
+    variable: &'static str,
     hosts: &'static [&'static str],
     args: &'static [&'static str],
     status: u16,
     /// The publisher's reply; `{sent}` stands for the key it repeats.
     refusal: &'static str,
     local: &'static str,
+    /// The local text for a key from the environment.
+    environment: &'static str,
     hosted: &'static str,
     /// The source's reason when the same refusal answers a call that sent no key.
     keyless: &'static str,
@@ -25,6 +30,7 @@ struct Publisher {
 const PUBMED: Publisher = Publisher {
     source: "pubmed",
     config: "ncbi_api_key",
+    variable: "NCBI_API_KEY",
     hosts: &["eutils.ncbi.nlm.nih.gov"],
     args: &[
         "search",
@@ -39,6 +45,7 @@ const PUBMED: Publisher = Publisher {
     status: 400,
     refusal: r#"{"error":"API key invalid","api-key":"{sent}","type":"invalid","status":"unknown"}"#,
     local: "NCBI rejected your saved API key. Check it with `biomcp key check ncbi`, or delete it with `biomcp key remove ncbi`.",
+    environment: "NCBI rejected the API key in NCBI_API_KEY. Check it with `biomcp key check ncbi`, or correct or unset that variable.",
     hosted: "NCBI rejected your saved API key. Check or delete it in your account settings.",
     keyless: "rejected",
 };
@@ -52,17 +59,20 @@ const PUBLISHERS: &[Publisher] = &[
     Publisher {
         source: "openfda-label",
         config: "openfda_api_key",
+        variable: "OPENFDA_API_KEY",
         hosts: &["api.fda.gov", "dailymed.nlm.nih.gov", "mychem.info"],
         args: &["get", "drug", "imatinib", "label"],
         status: 403,
         refusal: r#"{"error":{"code":"API_KEY_INVALID","message":"An invalid api_key was supplied."}}"#,
         local: "openFDA rejected your saved API key. Check it with `biomcp key check openfda`, or delete it with `biomcp key remove openfda`.",
+        environment: "openFDA rejected the API key in OPENFDA_API_KEY. Check it with `biomcp key check openfda`, or correct or unset that variable.",
         hosted: "openFDA rejected your saved API key. Check or delete it in your account settings.",
         keyless: "rejected",
     },
     Publisher {
         source: "nci",
         config: "nci_api_key",
+        variable: "NCI_API_KEY",
         hosts: &["clinicaltrialsapi.cancer.gov"],
         args: &[
             "search",
@@ -77,8 +87,22 @@ const PUBLISHERS: &[Publisher] = &[
         status: 401,
         refusal: r#"{"message":"Forbidden"}"#,
         local: "NCI rejected your saved API key. Check it with `biomcp key check nci`, or delete it with `biomcp key remove nci`.",
+        environment: "NCI rejected the API key in NCI_API_KEY. Check it with `biomcp key check nci`, or correct or unset that variable.",
         hosted: "NCI rejected your saved API key. Check or delete it in your account settings.",
         keyless: "no-key",
+    },
+    Publisher {
+        source: "semantic-scholar",
+        config: "semantic_scholar_api_key",
+        variable: "S2_API_KEY",
+        hosts: &["api.semanticscholar.org"],
+        args: &["get", "author", "semantic-scholar:123"],
+        status: 403,
+        refusal: r#"{"message":"Forbidden"}"#,
+        local: "Semantic Scholar rejected your saved API key. Check it with `biomcp key check semantic-scholar`, or delete it with `biomcp key remove semantic-scholar`.",
+        environment: "Semantic Scholar rejected the API key in S2_API_KEY. Check it with `biomcp key check semantic-scholar`, or correct or unset that variable.",
+        hosted: "Semantic Scholar rejected your saved API key. Check or delete it in your account settings.",
+        keyless: "rejected",
     },
 ];
 
@@ -95,6 +119,10 @@ pub(super) fn trials() -> Vec<Trial> {
             };
             [
                 trial(name("local"), || local(publisher).map_err(Into::into)),
+                trial(name("environment"), || {
+                    environment(publisher).map_err(Into::into)
+                }),
+                trial(name("both"), || both(publisher).map_err(Into::into)),
                 trial(name("hosted"), || hosted(publisher).map_err(Into::into)),
             ]
         })
@@ -111,10 +139,21 @@ pub(super) fn trials() -> Vec<Trial> {
 }
 
 fn local(publisher: &'static Publisher) -> Check {
-    let reply = cli(publisher, true)?;
+    let reply = cli(publisher, MADE_UP, "")?;
     named(&reply, publisher, "rejected", Some(publisher.local))?;
-    let reply = cli(publisher, false)?;
+    let reply = cli(publisher, "", "")?;
     keyless(&reply, publisher)
+}
+
+fn environment(publisher: &'static Publisher) -> Check {
+    let reply = cli(publisher, "", MADE_UP_VARIABLE)?;
+    named(&reply, publisher, "rejected", Some(publisher.environment))
+}
+
+/// The settings win, so the text is about the saved key.
+fn both(publisher: &'static Publisher) -> Check {
+    let reply = cli(publisher, MADE_UP, MADE_UP_VARIABLE)?;
+    named(&reply, publisher, "rejected", Some(publisher.local))
 }
 
 fn hosted(publisher: &'static Publisher) -> Check {
@@ -125,7 +164,7 @@ fn hosted(publisher: &'static Publisher) -> Check {
         "x-biomcp-key-{}: {MADE_UP}\r\n",
         publisher.config.replace('_', "-")
     );
-    let mut server = hosted_server(config(""))?;
+    let mut server = hosted_server(config(""), None)?;
     named(
         &call(&server, publisher, &header)?,
         publisher,
@@ -136,9 +175,13 @@ fn hosted(publisher: &'static Publisher) -> Check {
     server.stop()?;
 
     // The caller saved nothing here: the refused key is the server's own.
-    let mut server = hosted_server(config(MADE_UP))?;
-    named(&call(&server, publisher, "")?, publisher, "rejected", None)?;
-    server.stop()
+    let variable = (publisher.variable, MADE_UP_VARIABLE);
+    for (saved, variable) in [(MADE_UP, None), ("", Some(variable))] {
+        let mut server = hosted_server(config(saved), variable)?;
+        named(&call(&server, publisher, "")?, publisher, "rejected", None)?;
+        server.stop()?;
+    }
+    Ok(())
 }
 
 /// A call that sent no key keeps its reply. Hosted NCI asks for a key before it asks the source.
@@ -157,7 +200,7 @@ fn other_refusal() -> Check {
         refusal: r#"{"error":"Invalid request","api-key":"{sent}","type":"client"}"#,
         ..PUBMED
     };
-    named(&cli(&OTHER, true)?, &OTHER, "bad-reply", None)
+    named(&cli(&OTHER, MADE_UP, "")?, &OTHER, "bad-reply", None)
 }
 
 /// Hosted callers share saved search pages. One caller's refused key is never named to another.
@@ -194,11 +237,8 @@ fn shared_page() -> Check {
     let env = Environment::new().map_err(|e| e.to_string())?;
     let ca = env.root().join("ca.pem");
     std::fs::write(&ca, &stub.certificate).map_err(|e| e.to_string())?;
-    let mut server = hosted_server(config_with(
-        &(format!("http://{}", stub.address), ca),
-        &PUBMED,
-        "",
-    ))?;
+    let config = config_with(&(format!("http://{}", stub.address), ca), &PUBMED, "");
+    let mut server = hosted_server(config, None)?;
     stub.retain(server.environment().shared_root());
     let search = |word: &str, more: &[&str], headers: &str| {
         let mut args = vec!["search", "article", word];
@@ -266,11 +306,10 @@ fn refusing(
         publisher.hosts,
         |_| "application/json",
         |request| {
-            let sent = if request.contains(MADE_UP) {
-                MADE_UP
-            } else {
-                ""
-            };
+            let sent = [MADE_UP, MADE_UP_VARIABLE]
+                .into_iter()
+                .find(|key| request.contains(key))
+                .unwrap_or_default();
             Ok(publisher.refusal.replace("{sent}", sent))
         },
         |_, bytes| bytes,
@@ -284,7 +323,6 @@ fn refusing(
     Ok((stub, (proxy, ca)))
 }
 
-/// An empty key counts as none.
 fn config_with(
     (proxy, ca): &(String, std::path::PathBuf),
     publisher: &Publisher,
@@ -293,39 +331,56 @@ fn config_with(
     json!({"proxy": proxy, "ca_bundle": ca, "keys": {publisher.config: key}})
 }
 
-fn cli(publisher: &'static Publisher, keyed: bool) -> Check<Value> {
+/// Run the command with these keys in the settings and the variable. An empty key counts as none.
+fn cli(publisher: &'static Publisher, saved: &str, variable: &str) -> Check<Value> {
     let env = Environment::new().map_err(|e| e.to_string())?;
-    let (_stub, config) = refusing(publisher, &env)?;
-    let key = if keyed { MADE_UP } else { "" };
-    env.config(&config_with(&config, publisher, key))
+    let (stub, config) = refusing(publisher, &env)?;
+    env.config(&config_with(&config, publisher, saved))
         .map_err(|e| e.to_string())?;
     let args: Vec<_> = publisher.args.iter().map(|arg| (*arg).into()).collect();
     let output = env
         .command(env!("CARGO_BIN_EXE_biomcp"), &args)
+        .env(publisher.variable, variable)
         .output()
         .map_err(|e| e.to_string())?;
     for stream in [&output.stdout, &output.stderr] {
-        if String::from_utf8_lossy(stream).contains(MADE_UP) {
+        let text = String::from_utf8_lossy(stream);
+        if [MADE_UP, MADE_UP_VARIABLE]
+            .iter()
+            .any(|key| text.contains(key))
+        {
             return Err("the key escaped in command output".into());
         }
+    }
+    let requests = stub.finish()?;
+    let sent =
+        |key: &str| !key.is_empty() && requests.iter().any(|(_, request)| request.contains(key));
+    if sent(saved) == saved.is_empty()
+        || sent(variable) != (saved.is_empty() && !variable.is_empty())
+    {
+        return Err("the publisher was sent the wrong key".into());
     }
     serde_json::from_slice(&output.stdout).map_err(|e| e.to_string())
 }
 
-fn hosted_server(config: Value) -> Check<Server> {
+/// Start a hosted server, with its own key in a variable when one is given.
+fn hosted_server(config: Value, variable: Option<(&str, &str)>) -> Check<Server> {
     Server::configured_globals(
         "127.0.0.1:0",
         Some(config),
         None,
-        None,
+        variable,
         None,
         &["--hosted".into()],
     )
 }
 
 fn call(server: &Server, publisher: &Publisher, headers: &str) -> Check<Value> {
-    let reply = request_keys::call(server, publisher.args, headers, false)?;
-    if reply.to_string().contains(MADE_UP) {
+    // Semantic Scholar answers hosted callers only for academic use.
+    let headers = format!("{headers}x-biomcp-use: academic\r\n");
+    let reply = request_keys::call(server, publisher.args, &headers, false)?;
+    let text = reply.to_string();
+    if text.contains(MADE_UP) || text.contains(MADE_UP_VARIABLE) {
         return Err("the key escaped in a hosted reply".into());
     }
     reply

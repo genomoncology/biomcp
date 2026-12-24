@@ -153,6 +153,8 @@ fn start_refresh(service: &Service) -> Result<Option<biomcp_fetch::ScheduledRefr
     let Ok(fetch) = &service.fetch else {
         return Ok(None);
     };
+    // A store that is held now is set up by the first question instead.
+    let _ = biomcp_query::store::prepare(fetch, HEALTH_BUDGET);
     let disabled = crate::command::hosted_use::disabled(Some(service.hosted_max_use), None);
     let fetch = fetch.restrict_sources(disabled);
     biomcp_fetch::ScheduledRefresh::start(&fetch, biomcp_query::sources::hosted_bundles(), interval)

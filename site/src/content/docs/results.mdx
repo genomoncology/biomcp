@@ -47,11 +47,11 @@ Error replies use a separate envelope with `status` `usage` (exit code 2), `expi
 
 ## Partial replies
 
-A `partial` reply has an answer with a gap. The gap is not always a source that failed. Here every source answered, but three FDA reference products carry the name minoxidil, so the label shown is one of several, and it has no boxed warning while other minoxidil labels do:
+A `partial` reply has an answer with a gap. The gap is not always a source that failed. Here the source answered, but the name minoxidil fits many labels. The label the name usually opens has no boxed warning, so BioMCP read the first one that has it, and other minoxidil labels have one too:
 
 <Example id="label-by-name" status="partial" />
 
-The `incomplete` list names each gap: its `source`, a `reason` or problem `code` when one is known, and `at`, a JSON pointer to the part of the reply that holds the detail. Here one entry points at the reason the label was shown and one at the empty `label`, and the `hint` and `next` commands say how to read a label that has the section. A source that failed, answered from a stale local copy or is still syncing also makes a reply `partial`, and its `incomplete` entry points at that source in `sources`.
+The `incomplete` list names each gap: its `source`, a `reason` or problem `code` when one is known, and `at`, a JSON pointer to the part of the reply that holds the detail. Here the entry points at the reason the label was shown, `hint` says which label was passed over, and the `next` commands read other labels that have the section. A source that failed, answered from a stale local copy or is still syncing also makes a reply `partial`, and its `incomplete` entry points at that source in `sources`.
 
 ## Failed replies
 

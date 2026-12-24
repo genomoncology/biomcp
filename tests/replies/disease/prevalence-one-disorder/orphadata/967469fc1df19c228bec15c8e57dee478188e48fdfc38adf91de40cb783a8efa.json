@@ -1,0 +1,65 @@
+{
+  "method": "GET",
+  "source": "orphadata",
+  "url": "https://api.orphadata.com/rd-epidemiology/orphacodes/558",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "__count": 1,
+            "__licence": {
+              "identifier": "CC-BY-4.0",
+              "link": "https://creativecommons.org/licenses/by/4.0",
+              "name": "Creative Commons Attribution 4.0 International"
+            },
+            "results": {
+              "DisorderGroup": "Disorder",
+              "ORPHAcode": 558,
+              "OrphanetURL": "https://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=en&Expert=558",
+              "Preferred term": "Synthetic disorder 558",
+              "Typology": "Disease",
+              "Date": "2026-12-14 08:15:36",
+              "Prevalence": [
+                {
+                  "PrevalenceClass": "1-9 / 100 000",
+                  "PrevalenceGeographic": "SYNTHETIC REGION A",
+                  "PrevalenceQualification": null,
+                  "PrevalenceType": "Point prevalence",
+                  "PrevalenceValidationStatus": "Validated",
+                  "Source": "90000001[PMID]",
+                  "ValMoy": "5.5"
+                },
+                {
+                  "PrevalenceClass": "1-5 / 10 000",
+                  "PrevalenceGeographic": "SYNTHETIC REGION B",
+                  "PrevalenceQualification": null,
+                  "PrevalenceType": "Annual incidence",
+                  "PrevalenceValidationStatus": "Validated",
+                  "Source": "90000002[PMID]",
+                  "ValMoy": "20.5"
+                }
+              ]
+            }
+          },
+          "datasetCategory": {
+            "lang": "en",
+            "name": "Epidemiology of rare diseases"
+          },
+          "parameters": {
+            "path": {
+              "ORPHAcode": 558
+            },
+            "query": {}
+          },
+          "uri": "https://api.orphadata.com/rd-epidemiology/orphacodes/558"
+        }
+      }
+    }
+  ]
+}

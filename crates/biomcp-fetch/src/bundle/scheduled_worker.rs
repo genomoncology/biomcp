@@ -8,6 +8,9 @@ use std::{
     time::{Duration, Instant},
 };
 
+/// Used when the asked wait does not fit the clock.
+const LONGEST_WAIT: Duration = Duration::from_secs(365 * 24 * 60 * 60);
+
 /// Owns the background work until the server shuts down.
 #[derive(Debug)]
 pub struct ScheduledRefresh {
@@ -24,6 +27,9 @@ impl ScheduledRefresh {
     ) -> io::Result<Self> {
         let (fetch, cancel) = fetch.cancellable().map_err(io::Error::other)?;
         let stop = cancel.clone();
+        // A server that keeps restarting must not keep downloading (1664).
+        let delay = fetch.config.hosted_bundle_start_delay_seconds.get();
+        let first = Instant::now() + Duration::from_secs(delay.into());
         let schedule: Vec<_> = bundles
             .filter(|bundle| {
                 let (spec, name, fresh) = bundle.declaration();
@@ -38,7 +44,7 @@ impl ScheduledRefresh {
                 }
                 periodic
             })
-            .map(|bundle| (Instant::now(), bundle))
+            .map(|bundle| (first, bundle))
             .collect();
         let worker = (!schedule.is_empty())
             .then(|| {
@@ -71,6 +77,13 @@ fn run(
     interval: Option<Duration>,
     mut schedule: Vec<(Instant, &'static dyn ScheduledBundle)>,
 ) {
+    if let Some(cache) = &fetch.cache
+        && cache
+            .remove_abandoned_parts(crate::cache::OPEN_WAIT)
+            .is_err()
+    {
+        log(json!({"event":"hosted_bundle_refresh","outcome":"failed","reason":"local-error"}));
+    }
     while !stop.is_cancelled() {
         let Some((due, bundle)) = schedule.iter_mut().min_by_key(|(due, _)| *due) else {
             break;
@@ -81,7 +94,9 @@ fn run(
             continue;
         }
         let (delay, result) = bundle.refresh_if_due(fetch, interval);
-        *due = Instant::now() + delay;
+        // A source can ask for a wait too long for the clock, which must not stop the others (1664).
+        let now = Instant::now();
+        *due = now.checked_add(delay).unwrap_or(now + LONGEST_WAIT);
         if !stop.is_cancelled() {
             let (spec, name, _) = bundle.declaration();
             report(spec.source, name, result);
