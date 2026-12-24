@@ -25,7 +25,7 @@ A question that 1.0.1 answers is still answered; only a wrong choice or a refusa
 
 ## Milestone: later
 
-Nothing here starts until Ian picks it.
+Nothing here starts until Ian picks it. On December 24, 2026 Ian said to finish 1.0.2 and then stop for now. 1.0.2 takes no new problems, except a failed release check or something in 1.0.2 itself that would mislead people.
 
 - [One answer to which drug a name means](initiatives/drug-names.md): try a local table of drug names before rewriting the live lookups.
 - [1.1](decisions/what-comes-in-1-1.md): datasets, documents, and saved work for hosted accounts. The [saved work design](planning/saved-work.md) covers both that and the part that shipped in 1.0.
