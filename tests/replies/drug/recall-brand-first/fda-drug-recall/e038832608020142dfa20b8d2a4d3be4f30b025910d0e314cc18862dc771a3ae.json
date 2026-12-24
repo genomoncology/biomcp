@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ranitidine%22%20OR%20openfda.brand_name%3A%22Ranitidine%22%20OR%20openfda.generic_name%3A%22Ranitidine%22%20OR%20product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%20OR%20product_description%3A%22zenetac%22%20OR%20openfda.brand_name%3A%22zenetac%22%20OR%20openfda.generic_name%3A%22zenetac%22%20OR%20product_description%3A%22NSC-757851%22%20OR%20openfda.brand_name%3A%22NSC-757851%22%20OR%20openfda.generic_name%3A%22NSC-757851%22%20OR%20product_description%3A%22Ranitidina%22%20OR%20openfda.brand_name%3A%22Ranitidina%22%20OR%20openfda.generic_name%3A%22Ranitidina%22%20OR%20product_description%3A%22Ranitidinum%22%20OR%20openfda.brand_name%3A%22Ranitidinum%22%20OR%20openfda.generic_name%3A%22Ranitidinum%22%20OR%20product_description%3A%22ranitidine%20HCl%22%20OR%20openfda.brand_name%3A%22ranitidine%20HCl%22%20OR%20openfda.generic_name%3A%22ranitidine%20HCl%22%20OR%20product_description%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ranitidine%20hydrochloride%22%29%20AND%20NOT%20%28product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%29&limit=10&skip=58&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068305,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 58,
+              "limit": 10,
+              "total": 100
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-1017-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Ranitidine tablets, USP 150 mg, 8 tablets. [NDC: Brand] NDC Good Sense:0113-0852-51; NDC Walgreens 0363-0852-51",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1025-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Maximum Strength Acid Reducer, Cool Mint Ranitidine tablets, USP 150 mg, 90 tablets per bottle. [Brand, NDC] NDC Equate: 49035-800-75; NDC Up & Up: 11673-950-75",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-1013-2020",
+              "event_id": "84127",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Perrigo Company PLC",
+              "product_description": "Regular Strength Acid Reducer, Ranitidine tablets, USP 75 mg, 60 tablets per bottle. [NDC: Brand] NDC Health Mart: 62011-0283-2; NDC Major: 0904-6715-52; NDC Meijer: 41250-252-72;  NDC Sunmark: 49348-136-12;",
+              "recall_initiation_date": "20191023",
+              "report_date": "20200325"
+            },
+            {
+              "recall_number": "D-0164-2020",
+              "event_id": "84081",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AVKARE Inc.",
+              "product_description": "AVKARE Ranitidine Hydrochloride Capsules 150 mg 500 Capsules Rx Only NDC 42291-735-50 UPC 342291735507 Manufactured for: AvKARE, Inc. Pulaski, TN 38478",
+              "recall_initiation_date": "20191017",
+              "report_date": "20191106"
+            },
+            {
+              "recall_number": "D-0165-2020",
+              "event_id": "84081",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AVKARE Inc.",
+              "product_description": "AVKARE Ranitidine Hydrochloride Capsules 300 mg 500 Capsules Rx Only NDC 42291-736-50 UPC 342291736504 Manufactured for: AvKARE, Inc. Pulaski, TN 38478",
+              "recall_initiation_date": "20191017",
+              "report_date": "20191106"
+            },
+            {
+              "recall_number": "D-0171-2020",
+              "event_id": "83908",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Ranitidine Tablets, USP 150 mg, a.) 65 count bottles (NDC 49035-404-61) b.) 130 count bottles (NDC 49035-404-13) c.) 220 count  bottles (NDC 49035-404-65)  (Walmart) OTC",
+              "recall_initiation_date": "20191001",
+              "report_date": "20191113"
+            },
+            {
+              "recall_number": "D-0175-2020",
+              "event_id": "83908",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Ranitidine Tablets 75 mg, a.) 30 count bottles (NDC 63868-482-30), 60 count bottles (NDC 63868-482-60) (CDMA) OTC",
+              "recall_initiation_date": "20191001",
+              "report_date": "20191113"
+            },
+            {
+              "recall_number": "D-0179-2020",
+              "event_id": "83908",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Ranitidine Tablets, USP 150 mg, 40 count bottles, NDC 11673-849-40 (Target) OTC.",
+              "recall_initiation_date": "20191001",
+              "report_date": "20191113"
+            },
+            {
+              "recall_number": "D-0174-2020",
+              "event_id": "83908",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Ranitidine Tablets, USP 75 mg 30 count bottles (NDC 30142-131-30) (Kroger)",
+              "recall_initiation_date": "20191001",
+              "report_date": "20191113"
+            },
+            {
+              "recall_number": "D-0178-2020",
+              "event_id": "83908",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Ranitidine Tablets, USP 75 mg, NDC 57896-715  (GeriCare) OTC.",
+              "recall_initiation_date": "20191001",
+              "report_date": "20191113"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

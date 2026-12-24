@@ -109,7 +109,8 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 142
+        "/page/total": 142,
+        "/sources/*/notices/*/message": {"includes": "64 of 142 say the typed name or a longer name."}
       }
     },
     {
@@ -128,7 +129,8 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 198
+        "/page/total": 198,
+        "/sources/*/notices/*/message": {"includes": "67 of 198 say the typed name or a longer name."}
       }
     },
     {
@@ -147,7 +149,8 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 319
+        "/page/total": 319,
+        "/sources/*/notices/*/message": {"includes": "114 of 319 say the typed name or a longer name."}
       }
     },
     {
@@ -166,7 +169,8 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 433
+        "/page/total": 433,
+        "/sources/*/notices/*/message": {"includes": "152 of 433 say the typed name or a longer name."}
       }
     },
     {
@@ -185,7 +189,8 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 512
+        "/page/total": 512,
+        "/sources/*/notices/*/message": {"includes": "230 of 512 say the typed name or a longer name."}
       }
     },
     {
@@ -204,7 +209,8 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 365
+        "/page/total": 365,
+        "/sources/*/notices/*/message": {"includes": "177 of 365 say the typed name or a longer name."}
       }
     },
     {
@@ -256,7 +262,8 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 31
+        "/page/total": 31,
+        "/sources/*/notices/*/message": {"includes": "13 of 31 say the typed name or a longer name."}
       }
     },
     {

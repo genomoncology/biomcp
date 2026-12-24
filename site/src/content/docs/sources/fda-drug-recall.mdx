@@ -11,7 +11,7 @@ reader: A BioMCP user checking one data source
 sidebar:
   label: fda-drug-recall
 kind: reference
-verified: 2026-12-21
+verified: 2026-12-24
 ---
 
 import Example from '../../../components/Example.astro';
@@ -42,6 +42,12 @@ Pick this source with `--source fda-drug-recall` on these commands:
 ## Limits
 
 The recall record preserves the FDA wording and scope.
+
+## Cautions
+
+### Order
+
+A drug name also searches the drug's other names, so a brand finds the recalls of its ingredient. In BioMCP 1.0.2 or later, recalls that mention the name you typed come first, in the product description or in the brand and generic names FDA adds. The rest follow, and each part is newest first. The reply says how many mention the name, such as `12 of 112 recalls mention "Zantac", alone or in a longer name, and come first, so newer ones may follow.` The latest recall of the drug may therefore be under another name, further down the list. A recall can mention a name without being for that product. If that number can't be read, the reply says so and the whole list is newest first. With `--exact-term`, or with no drug name, the list is newest first. A page after the first can need up to three replies from openFDA. If it cannot get them, it returns an error whose next step repeats the same call.
 
 ## Turn it off
 

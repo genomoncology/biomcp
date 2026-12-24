@@ -111,6 +111,7 @@ pub fn search(
         items,
         total,
         unread: Vec::new(),
+        reported: None,
         updated,
         metadata,
     })

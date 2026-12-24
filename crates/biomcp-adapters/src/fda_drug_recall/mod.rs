@@ -1,6 +1,7 @@
 //! Native FDA drug enforcement recall records.
 use biomcp_fetch::{Input, Read};
 mod map;
+mod named;
 mod raw;
 mod record;
 use crate::raw::Field;
@@ -8,6 +9,7 @@ use biodata::{DrugRecallNumber, Text};
 use biomcp_fetch::{Arg, BadReply, Freshness, Leg, RequestError, SourceSpec};
 use biomcp_types::{DrugRecallCard, DrugRecallHeader, DrugSearch, Problem, SearchName, Source};
 pub(crate) use map::date;
+pub use named::{first_page, later_page};
 pub use record::to_recalls;
 use std::time::Duration;
 /// Shared openFDA admission policy for recall and its exact enforcement lookup.
@@ -35,6 +37,14 @@ pub struct Page {
     pub refusals: crate::Refusal,
     /// Native records on the page, declined ones included; the next page starts after them.
     pub consumed: u32,
+    /// How many of the matched records carry the typed name, when the page puts those first.
+    pub named: Option<u64>,
+}
+/// One request's checked records before they are mapped.
+struct Rows {
+    results: Vec<raw::Record>,
+    total: u64,
+    updated: Option<biodata::PartialDate>,
 }
 fn literal(value: &Text) -> String {
     biomcp_types::openfda_phrase(value.as_str())
@@ -47,19 +57,24 @@ pub fn names_fit(q: &DrugSearch, names: &[SearchName]) -> bool {
     expression(q, &strs(names)).len() <= NAME_QUERY_MAX_BYTES
 }
 
+/// Any of the names in the product description or harmonized names.
+fn name_group(names: &[&str]) -> String {
+    let names: Vec<_> = names
+        .iter()
+        .map(|name| {
+            let name = biomcp_types::openfda_phrase(name);
+            format!("product_description:{name} OR openfda.brand_name:{name} OR openfda.generic_name:{name}")
+        })
+        .collect();
+    format!("({})", names.join(" OR "))
+}
+
 /// The native selector: each name in the product description or harmonized names, with the
 /// other filters. One name gives the typed name's own selector.
 fn expression(q: &DrugSearch, names: &[&str]) -> String {
     let mut terms = Vec::new();
     if !names.is_empty() {
-        let names: Vec<_> = names
-            .iter()
-            .map(|name| {
-                let name = biomcp_types::openfda_phrase(name);
-                format!("product_description:{name} OR openfda.brand_name:{name} OR openfda.generic_name:{name}")
-            })
-            .collect();
-        terms.push(format!("({})", names.join(" OR ")));
+        terms.push(name_group(names));
     }
     for (field, value) in [
         ("recalling_firm", q.firm()),
@@ -92,63 +107,83 @@ pub fn search_names(
     q: &DrugSearch,
     names: &[SearchName],
 ) -> Result<Page, RequestError> {
-    search_selector(leg, q, &expression(q, &strs(names)))
+    let selector = expression(q, &strs(names));
+    let found = rows(leg, &selector, q.limit(), Some(q.offset()))?;
+    Ok(page(leg, found, None))
 }
 
-fn search_selector(leg: &Leg<'_>, q: &DrugSearch, selector: &str) -> Result<Page, RequestError> {
+fn endpoint() -> biomcp_fetch::Endpoint {
+    SPEC.get("/drug/enforcement.json")
+        .fresh(Freshness::Days(1))
+        .bytes(2 * 1024 * 1024)
+        .json_absence()
+}
+
+/// Read one window of a selector's records, newest first. A count reads one record and no `skip`.
+fn rows(
+    leg: &Leg<'_>,
+    selector: &str,
+    limit: u32,
+    skip: Option<u32>,
+) -> Result<Rows, RequestError> {
     let mut args = Vec::new();
     if !selector.is_empty() {
         args.push(("search", Arg::Text(selector)));
     }
-    args.extend([
-        ("limit", Arg::Num(q.limit().into())),
-        ("skip", Arg::Num(q.offset().into())),
-        ("sort", Arg::Text("recall_initiation_date:desc")),
-    ]);
-    let endpoint = SPEC
-        .get("/drug/enforcement.json")
-        .fresh(Freshness::Days(1))
-        .bytes(2 * 1024 * 1024)
-        .json_absence();
-    let (reply, _) = crate::openfda::page(
+    args.push(("limit", Arg::Num(limit.into())));
+    if let Some(skip) = skip {
+        args.push(("skip", Arg::Num(skip.into())));
+    }
+    args.push(("sort", Arg::Text("recall_initiation_date:desc")));
+    let skip = skip.unwrap_or(0);
+    let reply = crate::openfda::page(
         Source::FdaDrugRecall,
         leg,
-        &endpoint,
+        &endpoint(),
         &args,
-        q.offset(),
-        q.limit(),
-        &|reply| counts(reply, q.offset(), q.limit(), false),
-    )
-    .map(|received| (received.value, received.meta))?;
+        skip,
+        limit,
+        &|reply| counts(reply, skip, limit, false),
+    )?
+    .value;
+    Ok(match reply {
+        raw::Response::Page { meta, results } => Rows {
+            results,
+            total: meta.results.total,
+            updated: meta.last_updated(),
+        },
+        raw::Response::Absent { .. } => Rows {
+            results: Vec::new(),
+            total: 0,
+            updated: None,
+        },
+    })
+}
+
+/// Map a page's records; an empty search says how current its dataset is.
+fn page(leg: &Leg<'_>, rows: Rows, named: Option<u64>) -> Page {
+    if rows.total == 0 && rows.updated.is_none() {
+        crate::openfda::date::ensure_empty(leg, &endpoint());
+    }
     let mut page = Page {
         items: Box::default(),
-        total: 0,
+        total: rows.total,
         problems: Vec::new(),
         refusals: crate::Refusal::None,
-        consumed: 0,
+        consumed: u32::try_from(rows.results.len()).unwrap_or(u32::MAX),
+        named,
     };
-    match reply {
-        raw::Response::Page { meta, results } => {
-            if meta.results.total == 0 && meta.last_updated().is_none() {
-                crate::openfda::date::ensure_empty(leg, &endpoint);
-            }
-            page.total = meta.results.total;
-            page.consumed = u32::try_from(results.len()).unwrap_or(u32::MAX);
-            page.items = results
-                .into_iter()
-                .filter_map(|row| {
-                    let row = map::mapped(row);
-                    crate::mapped::page_problems(&mut page.problems, row.problems);
-                    page.refusals.include(row.refusals);
-                    row.value.map(|card| card.header)
-                })
-                .collect();
-        }
-        raw::Response::Absent { .. } => {
-            crate::openfda::date::ensure_empty(leg, &endpoint);
-        }
-    }
-    Ok(page)
+    page.items = rows
+        .results
+        .into_iter()
+        .filter_map(|row| {
+            let row = map::mapped(row);
+            crate::mapped::page_problems(&mut page.problems, row.problems);
+            page.refusals.include(row.refusals);
+            row.value.map(|card| card.header)
+        })
+        .collect();
+    page
 }
 fn counts<T>(reply: &raw::Response<T>, skip: u32, limit: u32, exact: bool) -> Result<(), BadReply> {
     if let raw::Response::Page { meta, .. } = reply

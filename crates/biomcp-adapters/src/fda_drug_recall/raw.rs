@@ -3,7 +3,7 @@ pub(super) type Response<T> = crate::openfda::Envelope<T>;
 use crate::raw::Field;
 use serde::Deserialize;
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, PartialEq, Deserialize)]
 pub(super) struct Record {
     /// openFDA sends some records with an empty, `N/A` or malformed recall number, so the raw
     /// text is kept to name a declined record; map.rs checks it.

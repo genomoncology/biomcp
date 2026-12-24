@@ -186,5 +186,20 @@
   "big": 200,
   "items": "/result/items",
   "page": "/page"
+ },
+ {
+  "name": "recall-brand-first",
+  "args": [
+   "search",
+   "drug",
+   "Zantac",
+   "--source",
+   "fda-drug-recall"
+  ],
+  "replay": "drug/recall-brand-first",
+  "small": 10,
+  "big": 50,
+  "items": "/result/items",
+  "page": "/page"
  }
 ]

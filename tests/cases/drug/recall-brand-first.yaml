@@ -1,0 +1,87 @@
+feature: drug-recall
+story: A person who searches a brand's recalls sees the ones that carry the brand first, then those of its other names, and is told how many carry it. Following the pages gives every recall once in that order, and a page typed by hand shows the same rows. A name every recall carries gets no extra sentence.
+replay: drug/recall-brand-first
+live_check: public
+verified: openFDA answered these requests on 2026-12-23 (recall data of 2026-12-16), one at a time. Its whole ranitidine list holds 112 recalls, 12 of them found by Zantac alone; the expected order is those 12 and then the other 100, each in openFDA's own date order. Trulicity finds 3 of 3, Ozempic 1 of 60 and Zofran 0 of 24. Records keep only the fields BioMCP reads. The offset walk recall-brand-first types each page by hand.
+steps:
+  - run: [search, drug, Zantac, --source, fda-drug-recall]
+    mcp: [search, drug, Zantac, --source, fda-drug-recall]
+    expect:
+      /status: complete
+      /page/total: 112
+      /page/returned: 10
+      /result/items/*/recall_number: {equals: [
+          D-0534-2020, D-0540-2020, D-0542-2020, D-0544-2020, D-0535-2020, D-0536-2020,
+          D-0539-2020, D-0538-2020, D-0543-2020, D-0541-2020]}
+      /sources/0/notices/*/message: {includes: '12 of 112 recalls mention "Zantac", alone or in a longer name, and come first, so newer ones may follow. Each part is newest initiation date first.'}
+  - follow: page
+    expect:
+      /status: complete
+      /page/offset: 10
+      /page/total: 112
+      /result/items/*/recall_number: {equals: [
+          D-0545-2020, D-0537-2020, D-0017-2021, D-0016-2021, D-0825-2020, D-0826-2020,
+          D-0648-2020, D-0797-2020, D-0796-2020, D-0649-2020]}
+      /sources/0/notices/*/message: {includes: '12 of 112 recalls mention "Zantac", alone or in a longer name, and come first, so newer ones may follow. Each part is newest initiation date first.'}
+  - run: [search, drug, Zantac, --source, fda-drug-recall]
+    walk: {items: /result/items, max_pages: 12}
+    expect:
+      /page/total: 112
+      /result/items/*/recall_number: &zantac {equals: [
+          D-0534-2020, D-0540-2020, D-0542-2020, D-0544-2020, D-0535-2020, D-0536-2020,
+          D-0539-2020, D-0538-2020, D-0543-2020, D-0541-2020, D-0545-2020, D-0537-2020,
+          D-0017-2021, D-0016-2021, D-0825-2020, D-0826-2020, D-0648-2020, D-0797-2020,
+          D-0796-2020, D-0649-2020, D-0793-2020, D-0645-2020, D-0646-2020, D-0794-2020,
+          D-0795-2020, D-0643-2020, D-0642-2020, D-0639-2020, D-0644-2020, D-0640-2020,
+          D-0641-2020, D-0632-2020, D-0798-2020, D-0617-2020, D-0613-2020, D-0616-2020,
+          D-0612-2020, D-0615-2020, D-0614-2020, D-1003-2020, D-0524-2020, D-0525-2020,
+          D-1004-2020, D-0529-2020, D-0528-2020, D-0527-2020, D-0530-2020, D-0307-2020,
+          D-0526-2020, D-0308-2020, D-0631-2020, D-0309-2020, D-0311-2020, D-0310-2020,
+          D-0312-2020, D-0313-2020, D-1014-2020, D-1021-2020, D-1012-2020, D-1027-2020,
+          D-1018-2020, D-1016-2020, D-1024-2020, D-1020-2020, D-1028-2020, D-1019-2020,
+          D-1022-2020, D-1023-2020, D-1015-2020, D-1026-2020, D-1017-2020, D-1025-2020,
+          D-1013-2020, D-0164-2020, D-0165-2020, D-0171-2020, D-0175-2020, D-0179-2020,
+          D-0174-2020, D-0178-2020, D-0184-2020, D-0183-2020, D-0185-2020, D-0172-2020,
+          D-0169-2020, D-0176-2020, D-0168-2020, D-0182-2020, D-0181-2020, D-0170-2020,
+          D-0180-2020, D-0177-2020, D-0173-2020, D-0316-2020, D-0318-2020, D-0317-2020,
+          D-0319-2020, D-0315-2020, D-0314-2020, D-0127-2020, D-0128-2020, D-0129-2020,
+          D-0166-2020, D-0914-2018, D-0809-2016, D-0162-2016, D-0368-2015, D-875-2015,
+          D-1229-2014, D-884-2013, D-829-2013, D-1612-2012]}
+  - run: [search, drug, Zantac, --source, fda-drug-recall, --limit, '50']
+    walk: {items: /result/items, max_pages: 3}
+    expect:
+      /page/total: 112
+      /result/items/*/recall_number: *zantac
+  - run: [search, drug, Zantac, --source, fda-drug-recall, --offset, '10']
+    expect:
+      /status: complete
+      /page/total: 112
+      /result/items/*/recall_number: {equals: [
+          D-0545-2020, D-0537-2020, D-0017-2021, D-0016-2021, D-0825-2020, D-0826-2020,
+          D-0648-2020, D-0797-2020, D-0796-2020, D-0649-2020]}
+      /sources/0/notices/*/message: {includes: '12 of 112 recalls mention "Zantac", alone or in a longer name, and come first, so newer ones may follow. Each part is newest initiation date first.'}
+  - run: [search, drug, Trulicity, --source, fda-drug-recall]
+    expect:
+      /status: complete
+      /page/total: 3
+      /result/items/*/recall_number: {equals: [D-0884-2022, D-0883-2022, D-0773-2021]}
+      /sources/0/notices/*/message: {includes: Newest drug recall initiation date first.}
+  - run: [search, drug, Ozempic, --source, fda-drug-recall]
+    expect:
+      /status: complete
+      /page/total: 60
+      /result/items/0/recall_number: D-0617-2021
+      /result/items/1/recall_number: D-0140-2027
+      /sources/0/notices/*/message: {includes: '1 of 60 recalls mention "Ozempic", alone or in a longer name, and come first, so newer ones may follow. Each part is newest initiation date first.'}
+  - run: [search, drug, Ozempic, --source, fda-drug-recall]
+    walk: {items: /result/items, max_pages: 6}
+    expect:
+      /page/total: 60
+      /result/items: {count: 60}
+      /result/items/*/recall_number: {unique: true}
+  - run: [search, drug, Zofran, --source, fda-drug-recall]
+    expect:
+      /status: complete
+      /page/total: 24
+      /result/items/0/recall_number: D-0246-2026
+      /sources/0/notices/*/message: {includes: '0 of 24 recalls mention "Zofran". Newest drug recall initiation date first.'}

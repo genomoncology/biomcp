@@ -1,5 +1,5 @@
 {
-  "verified": "The declared 2026-10-28 openFDA serious:1 capture supplies the native report flag; the nightly run executes that public drug/event request.",
+  "verified": "The declared 2026-10-28 openFDA serious:1 capture supplies the native report flag; the nightly run executes that public drug/event request. Read again on 2026-12-23 so that both counts come from one dataset (1666).",
   "feature": "adverse-event-search",
   "live_check": "public",
   "story": "A caller selects reports with the native FAERS seriousness flag.",
@@ -21,7 +21,9 @@
         "/status": "complete",
         "/query/serious": "any",
         "/result/source_query": "(patient.drug.openfda.generic_name:\"pembrolizumab\" OR patient.drug.openfda.brand_name:\"pembrolizumab\" OR patient.drug.medicinalproduct:\"pembrolizumab\") AND serious:1",
-        "/result/items/0/id": "26940567",
+        "/page/total": 95557,
+        "/sources/*/notices/*/message": {"includes": "35,655 of 95,557 say this name or a longer name."},
+        "/result/items/0/id": "27325180",
         "/result/items/0/serious": {
           "equals": {
             "meaning": "serious",

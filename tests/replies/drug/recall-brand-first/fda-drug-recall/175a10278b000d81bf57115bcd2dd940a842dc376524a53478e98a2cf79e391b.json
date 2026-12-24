@@ -1,0 +1,52 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%29&limit=10&skip=10&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068294,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 10,
+              "limit": 10,
+              "total": 12
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0545-2020",
+              "event_id": "84122",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Sanofi-Aventis U.S. LLC",
+              "product_description": "Zantac 75 mg, Distributed by: Chattem, Inc., a Sanofi Company P.O. Box 2219, Chattanooga, TN 37409-0219.     NDC's  0597-0122-01\t  0597-0122-08  0597-0122-13\t  0597-0122-37\t  0597-0122-40\t  0597-0122-54\t  0597-0122-61\t  0597-0122-81\t  0597-0122-96",
+              "recall_initiation_date": "20191022",
+              "report_date": "20191211"
+            },
+            {
+              "recall_number": "D-0537-2020",
+              "event_id": "84122",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Sanofi-Aventis U.S. LLC",
+              "product_description": "Regular Strength Zantac 150 mg Distributed by: Chattem, Inc., a Sanofi Company P.O. Box 2219, Chattanooga, TN 37409-0219. NDC 05269-220-25.",
+              "recall_initiation_date": "20191022",
+              "report_date": "20191211"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

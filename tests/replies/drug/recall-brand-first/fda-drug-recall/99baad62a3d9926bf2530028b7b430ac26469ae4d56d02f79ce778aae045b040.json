@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ondansetron%22%20OR%20openfda.brand_name%3A%22Ondansetron%22%20OR%20openfda.generic_name%3A%22Ondansetron%22%20OR%20product_description%3A%22Zofran%22%20OR%20openfda.brand_name%3A%22Zofran%22%20OR%20openfda.generic_name%3A%22Zofran%22%20OR%20product_description%3A%22A04AA01%22%20OR%20openfda.brand_name%3A%22A04AA01%22%20OR%20openfda.generic_name%3A%22A04AA01%22%20OR%20product_description%3A%22Zuplenz%22%20OR%20openfda.brand_name%3A%22Zuplenz%22%20OR%20openfda.generic_name%3A%22Zuplenz%22%20OR%20product_description%3A%22EUR-1025%22%20OR%20openfda.brand_name%3A%22EUR-1025%22%20OR%20openfda.generic_name%3A%22EUR-1025%22%20OR%20product_description%3A%22GR-38032%22%20OR%20openfda.brand_name%3A%22GR-38032%22%20OR%20openfda.generic_name%3A%22GR-38032%22%20OR%20product_description%3A%22GR38032F%22%20OR%20openfda.brand_name%3A%22GR38032F%22%20OR%20openfda.generic_name%3A%22GR38032F%22%20OR%20product_description%3A%22GR-38032F%22%20OR%20openfda.brand_name%3A%22GR-38032F%22%20OR%20openfda.generic_name%3A%22GR-38032F%22%20OR%20product_description%3A%22NSC-757870%22%20OR%20openfda.brand_name%3A%22NSC-757870%22%20OR%20openfda.generic_name%3A%22NSC-757870%22%20OR%20product_description%3A%22Zofran%20odt%22%20OR%20openfda.brand_name%3A%22Zofran%20odt%22%20OR%20openfda.generic_name%3A%22Zofran%20odt%22%20OR%20product_description%3A%22ondansetron%20HCl%22%20OR%20openfda.brand_name%3A%22ondansetron%20HCl%22%20OR%20openfda.generic_name%3A%22ondansetron%20HCl%22%20OR%20product_description%3A%22GR-38032F%2FGR-38032%22%20OR%20openfda.brand_name%3A%22GR-38032F%2FGR-38032%22%20OR%20openfda.generic_name%3A%22GR-38032F%2FGR-38032%22%20OR%20product_description%3A%22Desmethylondansetron%22%20OR%20openfda.brand_name%3A%22Desmethylondansetron%22%20OR%20openfda.generic_name%3A%22Desmethylondansetron%22%20OR%20product_description%3A%22ondansetron%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ondansetron%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ondansetron%20hydrochloride%22%20OR%20product_description%3A%22ondansetron%20hydrochloride%20dihydrate%22%20OR%20openfda.brand_name%3A%22ondansetron%20hydrochloride%20dihydrate%22%20OR%20openfda.generic_name%3A%22ondansetron%20hydrochloride%20dihydrate%22%29%20AND%20NOT%20%28product_description%3A%22Zofran%22%20OR%20openfda.brand_name%3A%22Zofran%22%20OR%20openfda.generic_name%3A%22Zofran%22%29&limit=10&skip=10&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068346,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 10,
+              "limit": 10,
+              "total": 24
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-1386-2019",
+              "event_id": "82915",
+              "classification": "Class III",
+              "status": "Terminated",
+              "recalling_firm": "Fresenius Kabi USA, LLC",
+              "product_description": "Ondansetron Injection, USP, 40 mg / 20 mL, 20 mL vial, Rx Only, Fresenius Kabi USA, LLC, Lake Zurich, IL 60047, NDC 63323-374-20",
+              "recall_initiation_date": "20190522",
+              "report_date": "20190619"
+            },
+            {
+              "recall_number": "D-0793-2018",
+              "event_id": "79748",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Kroger Specialty Pharmacy, Inc.",
+              "product_description": "Ondansetron 8 mg tablet NDC 57237-0076-30 28 days supply",
+              "recall_initiation_date": "20180403",
+              "report_date": "20180516"
+            },
+            {
+              "recall_number": "D-0843-2017",
+              "event_id": "76561",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Advanced Pharma Inc.",
+              "product_description": "Ondansetron HCl all strengths, all dosage forms and all packaging, Rx  Only, Avella of Houston, Houston, TX 77054",
+              "recall_initiation_date": "20170222",
+              "report_date": "20170531"
+            },
+            {
+              "recall_number": "D-0164-2017",
+              "event_id": "75278",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Cadila Pharmaceuticals Limited",
+              "product_description": "Ondansetron HCI API, Bulk, Manufacturer: Cadila Pharmaceuticals, Ltd., Ankleshwar, Gujarat, India 393002",
+              "recall_initiation_date": "20160909",
+              "report_date": "20161207"
+            },
+            {
+              "recall_number": "D-1497-2016",
+              "event_id": "74497",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Teva North America",
+              "product_description": "Ondansetron Injection USP 40 mg/20 mL (2 mg/mL), Rx Only, Manufactured in Hungary for TEVA PHARMACEUTICALS USA, INC., North Wales, PA 19454  NDC # 0703-7226-01 (20 mL- Multi-dose Vial), NDC # 0703-72263-03 (10 Multi-dose Vials per carton)",
+              "recall_initiation_date": "20160617",
+              "report_date": "20160914"
+            },
+            {
+              "recall_number": "D-1334-2016",
+              "event_id": "73960",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Pharmakon Pharmaceuticals, Inc.",
+              "product_description": "Ondansetron 2mg/mL, 2 mL fill in a 3 mL syringe, Rx Only, Compounded by PHARMAKON Pharmaceuticals, Noblesville, IN 46060, NDC 45183-0957-69",
+              "recall_initiation_date": "20160420",
+              "report_date": "20160720"
+            },
+            {
+              "recall_number": "D-0841-2016",
+              "event_id": "73822",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Ondansetron Tablets USP, 4 mg, 30 count bottles, Rx only, Manufactured by: Dr. Reddy's Laboratories, Bachupally, India --- NDC 56111-153-30",
+              "recall_initiation_date": "20160330",
+              "report_date": "20160518"
+            },
+            {
+              "recall_number": "D-0624-2016",
+              "event_id": "72746",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Sentara Enterprises",
+              "product_description": "ONDANSETRON HCL 8MG, Packaged in 100ML Homepumps. Rx Only. SENTARA HOME HEALTH SENTARA RX, 535 Independence Pkwy ste.300, Chesapeake, VA 23320-5176.",
+              "recall_initiation_date": "20150918",
+              "report_date": "20160203"
+            },
+            {
+              "recall_number": "D-0594-2016",
+              "event_id": "72177",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Pharmakon Pharmaceuticals",
+              "product_description": "Ondansetron 2 mg/mL, injectable packed in syringes, Rx only, PHARMAKON Pharmaceuticals, Inc.",
+              "recall_initiation_date": "20150819",
+              "report_date": "20160203"
+            },
+            {
+              "recall_number": "D-825-2015",
+              "event_id": "70452",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Attix Pharmaceuticals",
+              "product_description": "Ondansetron HCl Dihydrate active pharmaceutical ingredient packaged in varying grams or kg in bags or drums, Attix Pharmaceuticals, 184 Front Street East, Unit 801, Toronto, Ontario M5A 4N3, Canada",
+              "recall_initiation_date": "20141114",
+              "report_date": "20150429"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

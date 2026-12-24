@@ -18,7 +18,7 @@ impl<T> OneOrMany<T> {
 
 // Retain malformed optional fields as mapping problems without rejecting
 // unrelated fields or keeping arbitrary provider data.
-#[derive(Debug, Deserialize)]
+#[derive(Debug, PartialEq, Deserialize)]
 #[serde(untagged)]
 pub(crate) enum Field<T> {
     Value(T),

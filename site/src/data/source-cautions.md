@@ -203,6 +203,8 @@ FAERS refuses a `--drug` value containing a standalone OR between names, regardl
 
 FAERS widens a drug name by default: it looks up the drug's other names through the drug-name resolver and searches them with the typed name in one native OR query. The reply carries one notice on FAERS that lists the names searched and each name left out with its reason. FAERS supplies the report total for that one query, never a sum of per-name counts, and the names found do not claim every report for the drug.
 
+FDA adds its own brand and generic names to a report's drugs, so a brand's total also holds reports whose own product names never say the brand. In BioMCP 1.0.2 or later, when the two numbers differ, a report search gives both, such as "3,045 of 4,740 say this name or a longer name." The first number counts the reports whose own drug names contain what you typed. Diovan therefore also counts Diovan HCT, which is a different product, and other spellings are not counted.
+
 Add `--exact-term` to search only the typed names. Caller source/component exclusions and name/query limits still apply. Failed name sources appear as skipped, including when a later source supplies names. If no source resolves a name after a lookup failure, FAERS searches that name as typed and returns a partial result with an incomplete entry.
 
 Returned pages carry `--name-snapshot` to keep their first page's names and evidence without repeating the lookup; keep the filters unchanged. Missing, expired or newly disallowed snapshots offer a restart. Reaction aggregates use the same names. MAUDE and VAERS search the text as typed: MAUDE has no drug field and VAERS takes fixed vaccine codes.
@@ -278,6 +280,12 @@ Search rows carry the same classification. One exact enforcement request per pag
 `--classification "Class I"` selects [device enforcement](https://open.fda.gov/apis/device/enforcement/) records first, because device recall records hold no class, then reads their recall records in one exact request. An enforcement record without a recall record still shows its own `reason_for_recall`, which both datasets publish. Under that filter a source notice says the total counts enforcement records, the firm phrase and initiation dates match the enforcement fields, and `--product-code` is refused because enforcement records carry no product code. A failed join keeps the rows and discloses a partial result.
 
 The MAUDE next step selects the recall's product code across manufacturers. Recall records and adverse-event reports remain separate source facts. Neither establishes product-specific harm or clinical suitability.
+
+# fda-drug-recall
+
+## Order
+
+A drug name also searches the drug's other names, so a brand finds the recalls of its ingredient. In BioMCP 1.0.2 or later, recalls that mention the name you typed come first, in the product description or in the brand and generic names FDA adds. The rest follow, and each part is newest first. The reply says how many mention the name, such as `12 of 112 recalls mention "Zantac", alone or in a longer name, and come first, so newer ones may follow.` The latest recall of the drug may therefore be under another name, further down the list. A recall can mention a name without being for that product. If that number can't be read, the reply says so and the whole list is newest first. With `--exact-term`, or with no drug name, the list is newest first. A page after the first can need up to three replies from openFDA. If it cannot get them, it returns an error whose next step repeats the same call.
 
 # fda-crl
 

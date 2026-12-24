@@ -57,7 +57,9 @@ fn expression() -> &'static str {
         patient.drug.openfda.brand_name:\"Synthetic \\\"A\\\\B\" OR \
         patient.drug.medicinalproduct:\"Synthetic \\\"A\\\\B\")"
 }
-/// The typed name alone, so the selector under test is the only request.
+/// The name as the product reported, which the search's second count asks for (1666).
+const AS_REPORTED: &str = r#"patient.drug.medicinalproduct:"Synthetic \"A\\B""#;
+/// The typed name alone, so the selector under test and its second count are the only requests.
 fn args() -> Vec<String> {
     [
         "search",
@@ -93,14 +95,21 @@ fn body(limit: u32, offset: u32) -> Value {
     json!({"meta":{"last_updated":"2024-09-01","results":{"skip":offset,"limit":limit,"total":20}},"results":rows})
 }
 fn setup(query: &str, limit: u32) -> Result<(Environment, Stub), String> {
-    let expected = format!(
-        "GET /drug/event.json?search={}&limit={limit}&skip=0&sort=receivedate%3Adesc HTTP/1.1",
-        encoded(query)
-    );
+    let line = |query: &str, limit: u32| {
+        format!(
+            "GET /drug/event.json?search={}&limit={limit}&skip=0&sort=receivedate%3Adesc HTTP/1.1",
+            encoded(query)
+        )
+    };
+    let expected = line(query, limit);
+    let count = line(&query.replace(expression(), AS_REPORTED), 1);
     let stub = Stub::for_sources(
         &["api.fda.gov"],
         |_| "application/json",
         move |request| {
+            if request.lines().next() == Some(count.as_str()) {
+                return Ok(body(1, 0).to_string());
+            }
             let offset = if request.lines().next() == Some(expected.as_str()) {
                 0
             } else if request.lines().next() == Some(expected.replace("skip=0", "skip=5").as_str())
@@ -248,7 +257,8 @@ fn selectors(flags: &[&str], suffix: &str) -> Check {
             return Err(format!("page lost {key}"));
         }
     }
-    if stub.finish()?.len() != 2 {
+    // Two pages and one second count, which the next page reuses.
+    if stub.finish()?.len() != 3 {
         return Err("warm filtered pages performed HTTP".into());
     }
     Ok(())

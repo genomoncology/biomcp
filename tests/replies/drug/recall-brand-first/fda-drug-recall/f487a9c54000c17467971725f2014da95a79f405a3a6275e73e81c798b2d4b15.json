@@ -1,0 +1,152 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ranitidine%22%20OR%20openfda.brand_name%3A%22Ranitidine%22%20OR%20openfda.generic_name%3A%22Ranitidine%22%20OR%20product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%20OR%20product_description%3A%22zenetac%22%20OR%20openfda.brand_name%3A%22zenetac%22%20OR%20openfda.generic_name%3A%22zenetac%22%20OR%20product_description%3A%22NSC-757851%22%20OR%20openfda.brand_name%3A%22NSC-757851%22%20OR%20openfda.generic_name%3A%22NSC-757851%22%20OR%20product_description%3A%22Ranitidina%22%20OR%20openfda.brand_name%3A%22Ranitidina%22%20OR%20openfda.generic_name%3A%22Ranitidina%22%20OR%20product_description%3A%22Ranitidinum%22%20OR%20openfda.brand_name%3A%22Ranitidinum%22%20OR%20openfda.generic_name%3A%22Ranitidinum%22%20OR%20product_description%3A%22ranitidine%20HCl%22%20OR%20openfda.brand_name%3A%22ranitidine%20HCl%22%20OR%20openfda.generic_name%3A%22ranitidine%20HCl%22%20OR%20product_description%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ranitidine%20hydrochloride%22%29%20AND%20NOT%20%28product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%29&limit=50&skip=88&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068320,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 88,
+              "limit": 50,
+              "total": 100
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0128-2020",
+              "event_id": "83875",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Sandoz, Inc",
+              "product_description": "Sandoz Ranitidine Hydrochloride Capsules 150mg 500 Capsules Rx Only Manufactured by Sandoz Inc. Princeton, NJ 08540 Product of India NDC 0781-2855-05",
+              "recall_initiation_date": "20190923",
+              "report_date": "20191016"
+            },
+            {
+              "recall_number": "D-0129-2020",
+              "event_id": "83875",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Sandoz, Inc",
+              "product_description": "Sandoz Ranitidine Hydrochloride Capsules 300mg 30 Capsules Rx Only Manufactured by Sandoz Inc. Princeton, NJ 08540 Product of India  NDC 0781-2865-31",
+              "recall_initiation_date": "20190923",
+              "report_date": "20191016"
+            },
+            {
+              "recall_number": "D-0166-2020",
+              "event_id": "83868",
+              "classification": "Class III",
+              "status": "Ongoing",
+              "recalling_firm": "AuroMedics Pharma LLC",
+              "product_description": "Ranitidine Tablets USP,150 mg,  8-count bottles,  Distributed by: Dolgencorp, LLC, 100 Mission Ridge, Goodlettsville, TN 37073 Made in India NDC 55910-092-79",
+              "recall_initiation_date": "20190923",
+              "report_date": "20191106"
+            },
+            {
+              "recall_number": "D-0914-2018",
+              "event_id": "79367",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Mckesson Packaging Services",
+              "product_description": "RANITIDINE Tablets, USP 150 mg UD 100 tablets (10x10), RX Only, Manufactured by: Amneal Pharmaceuticals, Hauppauge, NY 11788, NDC 63739-489-10",
+              "recall_initiation_date": "20180226",
+              "report_date": "20180314"
+            },
+            {
+              "recall_number": "D-0809-2016",
+              "event_id": "72819",
+              "classification": "Class III",
+              "status": "Terminated",
+              "recalling_firm": "Bio-pharm, Inc.",
+              "product_description": "Ranitidine Syrup (Ranitidine Oral Solution, USP), 15 mg/mL (75 mg/5 mL), 16 fl oz Bottle, Rx only, Mfd For: Heritage Pharmaceuticals Inc., Eatontown, NJ 07724, NDC 23155-291-51",
+              "recall_initiation_date": "20151217",
+              "report_date": "20160413"
+            },
+            {
+              "recall_number": "D-0162-2016",
+              "event_id": "72493",
+              "classification": "Class III",
+              "status": "Terminated",
+              "recalling_firm": "Vintage Pharmaceuticals LLC, DBA Qualitest Pharmaceuticals",
+              "product_description": "RANITIDINE SYRUP (RANITIDINE ORAL SOLUTION, USP) 15 mg/mL (75 mg/5 mL), 473 mL (16 fl oz), Rx only. Manufactured for:  QUALITEST PHARMACEUTICALS, HUNTSVILLE, AL 35811, NDC: 0603-9418-58.",
+              "recall_initiation_date": "20151021",
+              "report_date": "20151111"
+            },
+            {
+              "recall_number": "D-0368-2015",
+              "event_id": "70118",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Walgreens Infusion Services",
+              "product_description": "Ranitidine various strengths in syringes",
+              "recall_initiation_date": "20141226",
+              "report_date": "20150128"
+            },
+            {
+              "recall_number": "D-875-2015",
+              "event_id": "70452",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Attix Pharmaceuticals",
+              "product_description": "Ranitidine HCl active pharmaceutical ingredient packaged in varying grams or kg in bags or drums, Attix Pharmaceuticals, 184 Front Street East, Unit 801, Toronto, Ontario M5A 4N3, Canada",
+              "recall_initiation_date": "20141114",
+              "report_date": "20150429"
+            },
+            {
+              "recall_number": "D-1229-2014",
+              "event_id": "67776",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Glenmark Generics Inc., USA",
+              "product_description": "Ranitidine Tablets USP, 150 mg, 500-count bottles, Rx only, Manufactured by: Shasun Pharmaceuticals Limited, Unit-II R.S. No 32 33 & 34, Shasun Road, Periyakalapet, Puducherry, - 605 014, India; Manufactured for: Glenmark Generics Inc, USA, Mahwah, NJ 07430, UPC 3 68462 24805 8, NDC 68462-248-05.",
+              "recall_initiation_date": "20140318",
+              "report_date": "20140416"
+            },
+            {
+              "recall_number": "D-884-2013",
+              "event_id": "65885",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Ranitidine Hydrochloride Tablets, USP, 150 mg, OTC, a) Equate brand Maximum Strength Acid Reducer,  65 count bottle Dist. By:  Wal-Mart Stores, Inc., Bentonville, AR 72710, NDC 49035-404-61 b)Equaline brand maximum strength heartburn relief, , DISTRIBUTED BY SUPERVALU INC., EDEN PRAIRIE, MN 55344, NDC 41163-404-61, c)Wal-Zan brand 150, MAXIMUM STRENGTH, 24 count bottlle, DISTRIBUTED BY: WALGREEN CO., 200 WILMOT RD., DEERFIELD, IL 63015, NDC 0363-0404-34",
+              "recall_initiation_date": "20130802",
+              "report_date": "20130821"
+            },
+            {
+              "recall_number": "D-829-2013",
+              "event_id": "65338",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Actavis South Atlantic LLC",
+              "product_description": "Ranitidine Syrup (Ranitidine Oral Solution USP) 15 mg/mL, Rx Only.  Manufactured by VistaPharm, Inc., Birmingham, AL 35242.  Distributed by Actavis Mid Atlantic LLC 1877 Kawai Road, Lincolnton, NC  28092 USA",
+              "recall_initiation_date": "20130515",
+              "report_date": "20130807"
+            },
+            {
+              "recall_number": "D-1612-2012",
+              "event_id": "62443",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Franck's Lab Inc., d.b.a. Franck's Compounding Lab",
+              "product_description": "RANITIDINE 25MG/ML INJECTABLE\t200 ML  \t480 ML  \t800 ML  (3 DIFFERENT PRODUCTS)",
+              "recall_initiation_date": "20120521",
+              "report_date": "20120822"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

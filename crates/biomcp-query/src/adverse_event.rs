@@ -5,6 +5,7 @@ mod counts;
 mod get;
 mod names;
 mod oversize;
+mod reported;
 mod suspect;
 mod vaers;
 use crate::{Ctx, Outcome, status};
@@ -34,8 +35,10 @@ pub(crate) fn search_command(cx: &Ctx<'_>, query: &AdverseEventSearch) -> Outcom
         let typed = crate::drug::search_names::typed_search(query.clone());
         search(cx, &typed, query, deadline)
     };
+    let mut out = disclose(out, query);
+    reported::ask(cx, query, deadline, &mut out);
     command.finish(deadline.remaining());
-    disclose(out, query)
+    out
 }
 /// Name each typed openFDA value sent as other words (0841), and whether it was searched in an
 /// OR group: FAERS ORs the search text with every --drug, MAUDE ORs every --product-code (0976).
@@ -132,12 +135,13 @@ fn search<'a>(
         return counts::search(cx, query, navigation_query, deadline);
     }
     let source = query.source().source();
-    let (selector, report, reply, error) = match fetch_reports(cx, source, query, deadline) {
-        ReportFetch::Ready(ready) => *ready,
-        ReportFetch::Capped(report, cap) => {
-            return suspect::capped(navigation_query, report, cap);
-        }
-    };
+    let (selector, report, reply, error) =
+        match fetch_reports(cx, source, (query, navigation_query), deadline) {
+            ReportFetch::Ready(ready) => *ready,
+            ReportFetch::Capped(report, cap) => {
+                return suspect::capped(navigation_query, report, cap);
+            }
+        };
     let mut out = crate::status::finish(
         [crate::status::item_status(false, true, false)],
         crate::status::Parts {
@@ -166,6 +170,10 @@ fn search<'a>(
         out.include_refusals(page.refusals);
         out.problems.extend(page.problems);
         oversize::unread(&page.unread, &mut out);
+        if let Some(count) = page.reported {
+            let count = reported::Reported::Count(count);
+            reported::say(navigation_query, page.total, count, &mut out);
+        }
         out.page = Some(status::page_info(query.offset(), returned, page.total));
         crate::status::search(&mut out);
         if let ReplyData::AdverseEventPage {
@@ -200,7 +208,10 @@ enum ReportFetch {
 fn fetch_reports<'a>(
     cx: &Ctx<'a>,
     source: Source,
-    query: &biomcp_types::ResolvedSearch<AdverseEventSearch>,
+    (query, typed): (
+        &biomcp_types::ResolvedSearch<AdverseEventSearch>,
+        &AdverseEventSearch,
+    ),
     deadline: biomcp_fetch::Deadline<'a>,
 ) -> ReportFetch {
     let spec = if source == Source::Faers {
@@ -210,7 +221,7 @@ fn fetch_reports<'a>(
     };
     let leg = cx.fetch.leg(spec, deadline).fresh(cx.fresh);
     let (selector, reply) = if source == Source::Faers {
-        (faers::expression(query), faers::search(&leg, query))
+        (faers::expression(query), faers::search(&leg, query, typed))
     } else {
         (
             maude::expression(query),

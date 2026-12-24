@@ -18,7 +18,8 @@ pub(super) struct Saved<S> {
     unfinished: bool,
     /// Each stated name left out with its short reason, for the same notice.
     left_out: Vec<String>,
-    /// The discovery step chosen on the first page, for sources with more than one.
+    /// The discovery step chosen on the first page, for sources with more than one, or the order
+    /// a recall search's pages follow.
     pub(super) step: Option<S>,
     /// The provider refused the widened request, so the search kept the typed name alone.
     rejected: bool,

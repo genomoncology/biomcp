@@ -12,7 +12,7 @@ pub(in crate::drug::resolve) fn discover(
 ) -> (Outcome, Vec<(Rank, DrugHeader)>) {
     let deadline = lookup_deadline(cx);
     let mut query = search.clone();
-    let mut out = super::super::super::search(&within(cx, deadline.remaining()), &query);
+    let mut out = super::super::super::search_for_get(&within(cx, deadline.remaining()), &query);
     let mut candidates = Vec::new();
     let mut incomplete = false;
     let mut problems = Vec::new();
@@ -52,7 +52,7 @@ pub(in crate::drug::resolve) fn discover(
             break;
         };
         query = next_query;
-        let next = super::super::super::search(&within(cx, deadline.remaining()), &query);
+        let next = super::super::super::search_for_get(&within(cx, deadline.remaining()), &query);
         if next
             .sources
             .iter()

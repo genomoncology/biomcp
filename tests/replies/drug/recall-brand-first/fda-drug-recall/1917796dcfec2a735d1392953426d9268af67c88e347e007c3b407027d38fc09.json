@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Semaglutide%22%20OR%20openfda.brand_name%3A%22Semaglutide%22%20OR%20openfda.generic_name%3A%22Semaglutide%22%20OR%20product_description%3A%22NN9535%22%20OR%20openfda.brand_name%3A%22NN9535%22%20OR%20openfda.generic_name%3A%22NN9535%22%20OR%20product_description%3A%22Wegovy%22%20OR%20openfda.brand_name%3A%22Wegovy%22%20OR%20openfda.generic_name%3A%22Wegovy%22%20OR%20product_description%3A%22NN-9535%22%20OR%20openfda.brand_name%3A%22NN-9535%22%20OR%20openfda.generic_name%3A%22NN-9535%22%20OR%20product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%20OR%20product_description%3A%22Kayshild%22%20OR%20openfda.brand_name%3A%22Kayshild%22%20OR%20openfda.generic_name%3A%22Kayshild%22%20OR%20product_description%3A%22Rybelsus%22%20OR%20openfda.brand_name%3A%22Rybelsus%22%20OR%20openfda.generic_name%3A%22Rybelsus%22%20OR%20product_description%3A%22NNC0480%200389%22%20OR%20openfda.brand_name%3A%22NNC0480%200389%22%20OR%20openfda.generic_name%3A%22NNC0480%200389%22%29%20AND%20NOT%20%28product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%29&limit=10&skip=39&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068340,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 39,
+              "limit": 10,
+              "total": 59
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0606-2025",
+              "event_id": "97202",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Boothwyn Pharmacy LLC",
+              "product_description": "Semaglutide, 2.5 mg/mL injection, 2 mL., Boothwyn Pharmacy",
+              "recall_initiation_date": "20250709",
+              "report_date": "20250910"
+            },
+            {
+              "recall_number": "D-0609-2025",
+              "event_id": "97202",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Boothwyn Pharmacy LLC",
+              "product_description": "Semaglutide, 2.5 mg/mL injection, 4 mL, Boothwyn Pharmacy",
+              "recall_initiation_date": "20250709",
+              "report_date": "20250910"
+            },
+            {
+              "recall_number": "D-0480-2025",
+              "event_id": "96742",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Thrive Health and Wellness, LLC, dba Thrive Health Solutions (Colorado)",
+              "product_description": "Semaglutide, 5 mg/mL, pre-filled syringe, Thrive Health Solutions, 88 Inverness, Cir E, Suite A-204, Englewood, CO 80112",
+              "recall_initiation_date": "20250521",
+              "report_date": "20250702"
+            },
+            {
+              "recall_number": "D-0479-2025",
+              "event_id": "96742",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Thrive Health and Wellness, LLC, dba Thrive Health Solutions (Colorado)",
+              "product_description": "Semaglutide, 2.5 mg/mL, pre-filled syringe, Thrive Health Solutions, 88 Inverness, Cir E, Suite A-204, Englewood, CO 80112",
+              "recall_initiation_date": "20250521",
+              "report_date": "20250702"
+            },
+            {
+              "recall_number": "D-0481-2025",
+              "event_id": "96742",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Thrive Health and Wellness, LLC, dba Thrive Health Solutions (Colorado)",
+              "product_description": "Semaglutide/Cyanocobalamin Injectable, 5mg/1mg/mL, pre-filled syringe, Thrive Health Solutions, 88 Inverness, Cir E, Suite A-204, Englewood, CO 80112",
+              "recall_initiation_date": "20250521",
+              "report_date": "20250702"
+            },
+            {
+              "recall_number": "D-0393-2025",
+              "event_id": "96637",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Cardinal Health Inc.",
+              "product_description": "Wegovy (semaglutide) injection, 2.4 mg/0.75 mL, 4 Single-Dose Prefilled Pens per Carton, For Subcutaneous Use Only, Rx Only, Single-Dose Only, Novo Nordisk Inc., Plainsboro, NJ 08536, Manufactured by: Novo Nordisk A/S, DK-2880, Bagsvaerd, Denmark, NDC 0169-4524-14.",
+              "recall_initiation_date": "20250409",
+              "report_date": "20250507"
+            },
+            {
+              "recall_number": "D-0650-2024",
+              "event_id": "95190",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "Semaglutide, 2 mL (2.5mg/mL), Compounded RX Product, Multidose SC inj, glass vial,  ProRx, 267-565-7008, NDC 84139-225-01",
+              "recall_initiation_date": "20240822",
+              "report_date": "20240911"
+            },
+            {
+              "recall_number": "D-0654-2024",
+              "event_id": "95190",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "Semaglutide / Cyanocobalamin Injection:  2.5/0.5 mg/mL, 2 mL Multiple Dose Vial, Compounded Rx Product, ProRX 267-565-7008, NDC 84139-225-02",
+              "recall_initiation_date": "20240822",
+              "report_date": "20240911"
+            },
+            {
+              "recall_number": "D-0652-2024",
+              "event_id": "95190",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "SEMAGLUTIDE 5mg/2mL (2.5mg/mL), Rx Only 2 mL Multiple Dose Vial, Rx Only, Compounded Drug, Mfd by: ProRX Exton, PA19341, NDC 84139-225-01",
+              "recall_initiation_date": "20240822",
+              "report_date": "20240911"
+            },
+            {
+              "recall_number": "D-0653-2024",
+              "event_id": "95190",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "ProRx LLC",
+              "product_description": "SEMAGLUTIDE 10mg/4mL (2.5mg/mL), 4 mL Multiple Dose Vial, Rx Only, Compounded Drug, Mfd by: ProRX Exton, PA19341, NDC 84139-225-04",
+              "recall_initiation_date": "20240822",
+              "report_date": "20240911"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

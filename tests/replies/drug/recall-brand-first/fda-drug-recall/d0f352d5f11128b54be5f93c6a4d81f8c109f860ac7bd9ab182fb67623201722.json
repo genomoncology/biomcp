@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ranitidine%22%20OR%20openfda.brand_name%3A%22Ranitidine%22%20OR%20openfda.generic_name%3A%22Ranitidine%22%20OR%20product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%20OR%20product_description%3A%22zenetac%22%20OR%20openfda.brand_name%3A%22zenetac%22%20OR%20openfda.generic_name%3A%22zenetac%22%20OR%20product_description%3A%22NSC-757851%22%20OR%20openfda.brand_name%3A%22NSC-757851%22%20OR%20openfda.generic_name%3A%22NSC-757851%22%20OR%20product_description%3A%22Ranitidina%22%20OR%20openfda.brand_name%3A%22Ranitidina%22%20OR%20openfda.generic_name%3A%22Ranitidina%22%20OR%20product_description%3A%22Ranitidinum%22%20OR%20openfda.brand_name%3A%22Ranitidinum%22%20OR%20openfda.generic_name%3A%22Ranitidinum%22%20OR%20product_description%3A%22ranitidine%20HCl%22%20OR%20openfda.brand_name%3A%22ranitidine%20HCl%22%20OR%20openfda.generic_name%3A%22ranitidine%20HCl%22%20OR%20product_description%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ranitidine%20hydrochloride%22%29%20AND%20NOT%20%28product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%29&limit=10&skip=8&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068296,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 8,
+              "limit": 10,
+              "total": 100
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0793-2020",
+              "event_id": "84637",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "H J Harkins Company Inc dba Pharma Pac",
+              "product_description": "Ranitidine, 150 mg Tablets, a) 7 count, b) 14 count, c) 20 count, d) 30 count, e) 60 count; Rx, Only, H.J. Harkins Company, Inc. dba Pharma Pac  Grover Beach, CA 93433 NDC #s: 52959-0502-07, 52959-0502-14, 52959-0502-20, 52959-0502-30 and 52959-0502-60",
+              "recall_initiation_date": "20200106",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0645-2020",
+              "event_id": "84583",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AAA Pharmaceutical, Inc.",
+              "product_description": "Ranitidine 150 mg tablets, 24 count bottles, NDC 37808-196-01.",
+              "recall_initiation_date": "20191226",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0646-2020",
+              "event_id": "84583",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "AAA Pharmaceutical, Inc.",
+              "product_description": "Ranitidine 150 mg tablets, 130 count bottles, NDC 37808-196-04.",
+              "recall_initiation_date": "20191226",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0794-2020",
+              "event_id": "84657",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Denton Pharma, Inc.",
+              "product_description": "Ranitidine Tablets, USP 150 mg , a). 4 count bottle (NDC 70934-017-04), b). 20-count bottle (NDC 70934-017-20), c). 24-count bottle (NDC 70934-017-24) d). 30-count bottle (NDC 70934-017-30) e). 90-count bottle (NDC 70934-017-90), Rx Only, Repackaged by: Northwind Pharmaceuticals North Brenheim, NY 12131.",
+              "recall_initiation_date": "20191220",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0795-2020",
+              "event_id": "84657",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Denton Pharma, Inc.",
+              "product_description": "Ranitidine Tablets, USP 300 mg a). 15-count bottles (NDC 70934-287-15), b). 90-count bottles (NDC 70934-287-90), Rx Only, Repackaged by: Northwind Pharmaceuticals North Brenheim, NY 12131",
+              "recall_initiation_date": "20191220",
+              "report_date": "20200129"
+            },
+            {
+              "recall_number": "D-0643-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 300 mg Rx Only 250 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-249-20",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0642-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 300 mg Rx Only 100 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India   Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-249-01",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0639-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 150 mg Rx Only 60 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-248-60",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0644-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 150 mg Rx Only 500 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India   Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-248-05",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            },
+            {
+              "recall_number": "D-0640-2020",
+              "event_id": "84516",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Glenmark Pharmaceuticals Inc., USA",
+              "product_description": "Glenmark Ranitidine Tablets USP 150 mg Rx Only 100 Tablets Manufactured by: Glenmark Pharmaceuticals Ltd. Colvale-Bandez, Goa 403513, India Manufactured for: Glenmark Pharmaceuticals Inc., USA Mahwah, NJ   NDC 68462-248-01",
+              "recall_initiation_date": "20191217",
+              "report_date": "20200115"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@ reader: A BioMCP user checking one data source
 sidebar:
   label: faers
 kind: reference
-verified: 2026-12-21
+verified: 2026-12-24
 ---
 
 import Example from '../../../components/Example.astro';
@@ -50,6 +50,8 @@ A report count is not an incidence rate. Reports are unverified and can be dupli
 FAERS refuses a `--drug` value containing a standalone OR between names, regardless of case. Pass `--drug` once per name. Positional drug text is treated as text.
 
 FAERS widens a drug name by default: it looks up the drug's other names through the drug-name resolver and searches them with the typed name in one [native](/concepts/glossary/#native) OR query. The reply carries one notice on FAERS that lists the names searched and each name left out with its reason. FAERS supplies the report total for that one query, never a sum of per-name counts, and the names found do not claim every report for the drug.
+
+FDA adds its own brand and generic names to a report's drugs, so a brand's total also holds reports whose own product names never say the brand. In BioMCP 1.0.2 or later, when the two numbers differ, a report search gives both, such as "3,045 of 4,740 say this name or a longer name." The first number counts the reports whose own drug names contain what you typed. Diovan therefore also counts Diovan HCT, which is a different product, and other spellings are not counted.
 
 Add `--exact-term` to search only the typed names. Caller source/component exclusions and name/query limits still apply. Failed name sources appear as skipped, including when a later source supplies names. If no source resolves a name after a lookup failure, FAERS searches that name as typed and returns a partial result with an incomplete entry.
 

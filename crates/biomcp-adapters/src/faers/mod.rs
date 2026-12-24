@@ -46,7 +46,7 @@ mod raw;
 mod search;
 mod suspect;
 pub use counts::{CountPage, reactions};
-pub use search::{Page, SearchResult, expression, has_reports, search};
+pub use search::{Page, SearchResult, expression, has_reports, reported, search};
 pub use suspect::{CandidateCap, ReceiptWindow};
 
 pub mod detail;

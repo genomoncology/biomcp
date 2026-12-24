@@ -1,0 +1,42 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%29&limit=1&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068338,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0617-2021",
+              "event_id": "87537",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Novo Nordisk Inc",
+              "product_description": "OZEMPIC (semaglutide) injection, 2 mg/1.5 mL (1.34 mg/mL) Prefilled pen, 1 pen, Sample. Not for Resale, Rx only, Novo Nordisk Inc, Plainsboro, NJ 08536, Manufactured by: Novo Nordisk A/S, Bagsvaerd, Denmark,  NDC 0169-4132-90 (Pen), NDC 0169-4132-97 (Kit)",
+              "recall_initiation_date": "20210322",
+              "report_date": "20210421"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Ranitidine%22%20OR%20openfda.brand_name%3A%22Ranitidine%22%20OR%20openfda.generic_name%3A%22Ranitidine%22%20OR%20product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%20OR%20product_description%3A%22zenetac%22%20OR%20openfda.brand_name%3A%22zenetac%22%20OR%20openfda.generic_name%3A%22zenetac%22%20OR%20product_description%3A%22NSC-757851%22%20OR%20openfda.brand_name%3A%22NSC-757851%22%20OR%20openfda.generic_name%3A%22NSC-757851%22%20OR%20product_description%3A%22Ranitidina%22%20OR%20openfda.brand_name%3A%22Ranitidina%22%20OR%20openfda.generic_name%3A%22Ranitidina%22%20OR%20product_description%3A%22Ranitidinum%22%20OR%20openfda.brand_name%3A%22Ranitidinum%22%20OR%20openfda.generic_name%3A%22Ranitidinum%22%20OR%20product_description%3A%22ranitidine%20HCl%22%20OR%20openfda.brand_name%3A%22ranitidine%20HCl%22%20OR%20openfda.generic_name%3A%22ranitidine%20HCl%22%20OR%20product_description%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.brand_name%3A%22ranitidine%20hydrochloride%22%20OR%20openfda.generic_name%3A%22ranitidine%20hydrochloride%22%29%20AND%20NOT%20%28product_description%3A%22Zantac%22%20OR%20openfda.brand_name%3A%22Zantac%22%20OR%20openfda.generic_name%3A%22Zantac%22%29&limit=10&skip=78&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068308,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 78,
+              "limit": 10,
+              "total": 100
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0180-2020",
+              "event_id": "83908",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Dr. Reddy's Ranitidine Capsules, USP 300 mg, a.) 30 count bottles (NDC 55111-130-30) b.) 100 count bottles (NDC 55111-130-01)",
+              "recall_initiation_date": "20191001",
+              "report_date": "20191113"
+            },
+            {
+              "recall_number": "D-0177-2020",
+              "event_id": "83908",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Ranitidine Tablets, USP 150 mg, a.) 24 count bottles (NDC 71713-203-02), b.)95 count bottles (NDC 71713-203-05)  (Thirty Madison) OTC.",
+              "recall_initiation_date": "20191001",
+              "report_date": "20191113"
+            },
+            {
+              "recall_number": "D-0173-2020",
+              "event_id": "83908",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Dr. Reddy's Laboratories, Inc.",
+              "product_description": "Ranitidine Tablets, USP 75 mg, a.) 30 count bottles (NDC 69842-871-30) b.) 80 count bottles (NDC 69842-871-80)  c.)160 count bottles (NDC 69842-871-37) (CVS) OTC",
+              "recall_initiation_date": "20191001",
+              "report_date": "20191113"
+            },
+            {
+              "recall_number": "D-0316-2020",
+              "event_id": "83871",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Apotex Inc.",
+              "product_description": "Equate Maximum Strength Ranitidine Tablets, USP 150 mg Acid Reducer 130 Tablets Distributed by Wal-Mart Stores, Inc. Bentonville, AR 72716 a) Twin Pack NDC: 49035-100-07; b) Single Pack NDC: 49035-100-00",
+              "recall_initiation_date": "20190924",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0318-2020",
+              "event_id": "83871",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Apotex Inc.",
+              "product_description": "Equate Maximum Strength Ranitidine Tablets, USP 150 mg Acid Reducer Cool Mint Tablets Sugar Free 65 Tablets NDC: 49035-117-06 Distributed By: Wal-Mart Stores, Inc. Bentonville, AR 72716",
+              "recall_initiation_date": "20190924",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0317-2020",
+              "event_id": "83871",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Apotex Inc.",
+              "product_description": "Rite Aid Pharmacy Maximum Strength Ranitidine Tablets, USP 150 mg Cool Mint Acid Reducer 24 Tablets Sugar Free NDC 11822-6107-4 Distributed By: Rite Aid 30 Hunter Lane, Camp Hill, PA 17011",
+              "recall_initiation_date": "20190924",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0319-2020",
+              "event_id": "83871",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Apotex Inc.",
+              "product_description": "Rite Aid Pharmacy Maximum Strength Ranitidine Tablets, USP 150 mg-acid reducer Distributed By: Rite Aid 30 Hunter Lane Camp Hill, PA 17011 a) 50 tablets NDC 11822-6052-1; b) 65 tablets NDC 11822-6052-2; c) 95 tablets NDC 11822-4727-3; d) 24 tablets NDC 11822-6051-8",
+              "recall_initiation_date": "20190924",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0315-2020",
+              "event_id": "83871",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Apotex Inc.",
+              "product_description": "Walgreens Regular Strength Wal-Zan 75 Ranitidine Tablets, USP 75 mg/Acid Reducer 30 Tablets NDC 0363-1029-03 Distributed By: Walgreen Co., 200 Wilmot RD., Deerfield, IL 60015",
+              "recall_initiation_date": "20190924",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0314-2020",
+              "event_id": "83871",
+              "classification": "Class II",
+              "status": "Completed",
+              "recalling_firm": "Apotex Inc.",
+              "product_description": "Walgreens Maximum Strength Wal-Zan 150 Ranitidine Tablets, USP 150 mg/Acid Reducer Distributed By: Walgreen Co., 200 Wilmot RD., Deerfield, IL 60015 a) 200 Tablets NDC 0363-1030-07; b) 24 Tablets NDC 0363-1030-02; c) 95 Tablets NDC 0363-1030-09; d) 65 Tablets NDC 0363-1030-06",
+              "recall_initiation_date": "20190924",
+              "report_date": "20191120"
+            },
+            {
+              "recall_number": "D-0127-2020",
+              "event_id": "83875",
+              "classification": "Class II",
+              "status": "Terminated",
+              "recalling_firm": "Sandoz, Inc",
+              "product_description": "Sandoz Ranitidine Hydrochloride Capsules 150mg 60 Capsules Rx Only Manufactured by Sandoz Inc. Princeton, NJ  Product of India  NDC 0781-2855-60",
+              "recall_initiation_date": "20190923",
+              "report_date": "20191016"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

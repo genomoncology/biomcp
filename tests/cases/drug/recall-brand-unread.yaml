@@ -1,0 +1,31 @@
+feature: drug-recall
+story: When the recalls that carry the brand cannot be read, the search still gives its total newest first and says that number couldn't be read, never zero, and its next page keeps the same order. A later page that openFDA fails is an error that offers the same call again, because rows in another order could repeat or skip a recall.
+replay: drug/recall-brand-unread
+live_check: recorded public recall replies with an authored outage of the second request
+verified: The recall pages are openFDA's of 2026-12-23. The second request's 503 is authored, as are the three of the page typed by hand; the call it offers was run as printed against recall-brand-first and gave that page.
+steps:
+  - run: [search, drug, Zantac, --source, fda-drug-recall]
+    mcp: [search, drug, Zantac, --source, fda-drug-recall]
+    expect:
+      /status: complete
+      /page/total: 112
+      /result/items/*/recall_number: {equals: [
+          D-0017-2021, D-0016-2021, D-0825-2020, D-0826-2020, D-0648-2020, D-0797-2020,
+          D-0796-2020, D-0649-2020, D-0793-2020, D-0645-2020]}
+      /sources/0/notices/*/message: {includes: 'How many recalls mention "Zantac" couldn''t be read. Newest drug recall initiation date first.'}
+  - follow: page
+    expect:
+      /status: complete
+      /page/total: 112
+      /result/items/*/recall_number: {equals: [
+          D-0646-2020, D-0794-2020, D-0795-2020, D-0643-2020, D-0642-2020, D-0639-2020,
+          D-0644-2020, D-0640-2020, D-0641-2020, D-0632-2020]}
+      /sources/0/notices/*/message: {includes: 'How many recalls mention "Zantac" couldn''t be read. Newest drug recall initiation date first.'}
+  - run: [search, drug, Zantac, --source, fda-drug-recall, --offset, '10']
+    exit: 4
+    expect:
+      /status: failed
+      '': {omits: [page]}
+      /sources/0/reason: unavailable
+      /next/0/kind: restart
+      /next/0/args: {equals: [search, drug, Zantac, --offset, '10', --source, fda-drug-recall]}

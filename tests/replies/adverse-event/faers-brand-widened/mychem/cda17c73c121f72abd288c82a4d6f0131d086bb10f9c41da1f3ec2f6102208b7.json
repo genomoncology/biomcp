@@ -1,0 +1,85 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22Injectafer%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Injectafer%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1798061967,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 76,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "took": 2,
+          "total": 1,
+          "max_score": 6.4271784,
+          "hits": [
+            {
+              "_id": "CHEMBL2108597",
+              "_score": 6.4271784,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_chembl_id": "CHEMBL2108597",
+                "molecule_synonyms": [
+                  {
+                    "molecule_synonym": "Carboximaltosa ferrica",
+                    "syn_type": "INN_SPANISH",
+                    "synonyms": "CARBOXIMALTOSA FERRICA"
+                  },
+                  {
+                    "molecule_synonym": "Carboxymaltose ferrique",
+                    "syn_type": "INN_FRENCH",
+                    "synonyms": "CARBOXYMALTOSE FERRIQUE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "FDA",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "INN",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "JAN",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "OTHER",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Ferric carboxymaltose",
+                    "syn_type": "USAN",
+                    "synonyms": "FERRIC CARBOXYMALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "Injectafer",
+                    "syn_type": "TRADE_NAME",
+                    "synonyms": "INJECTAFER"
+                  },
+                  {
+                    "molecule_synonym": "Iron dextri-maltose",
+                    "syn_type": "OTHER",
+                    "synonyms": "IRON DEXTRI-MALTOSE"
+                  },
+                  {
+                    "molecule_synonym": "VIT-45",
+                    "syn_type": "RESEARCH_CODE",
+                    "synonyms": "VIT-45"
+                  }
+                ],
+                "pref_name": "FERRIC CARBOXYMALTOSE"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

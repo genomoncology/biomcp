@@ -1,0 +1,132 @@
+{
+  "method": "GET",
+  "source": "fda-drug-recall",
+  "url": "https://api.fda.gov/drug/enforcement.json?search=%28product_description%3A%22Semaglutide%22%20OR%20openfda.brand_name%3A%22Semaglutide%22%20OR%20openfda.generic_name%3A%22Semaglutide%22%20OR%20product_description%3A%22NN9535%22%20OR%20openfda.brand_name%3A%22NN9535%22%20OR%20openfda.generic_name%3A%22NN9535%22%20OR%20product_description%3A%22Wegovy%22%20OR%20openfda.brand_name%3A%22Wegovy%22%20OR%20openfda.generic_name%3A%22Wegovy%22%20OR%20product_description%3A%22NN-9535%22%20OR%20openfda.brand_name%3A%22NN-9535%22%20OR%20openfda.generic_name%3A%22NN-9535%22%20OR%20product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%20OR%20product_description%3A%22Kayshild%22%20OR%20openfda.brand_name%3A%22Kayshild%22%20OR%20openfda.generic_name%3A%22Kayshild%22%20OR%20product_description%3A%22Rybelsus%22%20OR%20openfda.brand_name%3A%22Rybelsus%22%20OR%20openfda.generic_name%3A%22Rybelsus%22%20OR%20product_description%3A%22NNC0480%200389%22%20OR%20openfda.brand_name%3A%22NNC0480%200389%22%20OR%20openfda.generic_name%3A%22NNC0480%200389%22%29%20AND%20NOT%20%28product_description%3A%22Ozempic%22%20OR%20openfda.brand_name%3A%22Ozempic%22%20OR%20openfda.generic_name%3A%22Ozempic%22%29&limit=10&skip=9&sort=recall_initiation_date%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798068337,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-16",
+            "results": {
+              "skip": 9,
+              "limit": 10,
+              "total": 59
+            }
+          },
+          "results": [
+            {
+              "recall_number": "D-0753-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 2.5mg (1mg/mL), Glycine 12.5 mg (5mg/mL), 2.5 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801Mojave Ct, Ste 102, Columbia, MO 65202. NDC 71170-711-02",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0749-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 6.75mg (4.5 mg/mL), 1.5 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202 NDC 71170-821-01",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0752-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 0.9mg (0.9 mg/mL), 1 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202. NDC 71170-810-01",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0757-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 20mg (5mg/mL), Glycine 20 mg (5mg/mL), 4 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202. NDC 71170-724-04.",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0756-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 10mg (5mg/mL), Glycine 10 mg (5mg/mL), 2 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202. NDC 71170-722-02",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0751-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 9mg (4.5 mg/mL), 2 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202. NDC 71170-822-02",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0750-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 4.5mg (0.9 mg/mL), 5 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202. NDC 71170-812-03",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0754-2026",
+              "event_id": "99505",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "Apollo Care, LLC",
+              "product_description": "SEMAGLUTIDE 5mg (1mg/mL), Glycine 25 mg (5mg/mL), 5 mL Sterile Multi-Dose Vial, Rx Only, For Subcutaneous Injection Only, APOLLO care, 3801 Mojave Ct, Ste 102, Columbia, MO 65202.NDC 71170-712-03",
+              "recall_initiation_date": "20260729",
+              "report_date": "20260819"
+            },
+            {
+              "recall_number": "D-0471-2026",
+              "event_id": "98646",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "PAYLESS COMPOUNDERS, LLC",
+              "product_description": "Semaglutide-Glycine-Cyanocobalamin Injectable, 2.5 mg, 5 mg, 1 MG/ML, 0.5 mL vials, Rx only, Northwest Compounders, Beaverton, OR",
+              "recall_initiation_date": "20260306",
+              "report_date": "20260422"
+            },
+            {
+              "recall_number": "D-0393-2026",
+              "event_id": "98496",
+              "classification": "Class II",
+              "status": "Ongoing",
+              "recalling_firm": "New Life Pharma LLC",
+              "product_description": "Semaglutide Inj., 2 mg x 5, Sterile Multi-Dose Vial, Rx only, Nomida, 25055 W Valley Pkwy, Suite 106, Olathe, KS 66061, NDC 84223-001-06",
+              "recall_initiation_date": "20260226",
+              "report_date": "20260311"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
