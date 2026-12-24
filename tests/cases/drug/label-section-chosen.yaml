@@ -1,0 +1,103 @@
+{
+  "feature": "drug-name-get",
+  "live_check": "public",
+  "story": "The section asked for helps choose the label, and changes nothing else. Ketorolac usually opens eye drops with no boxed warning, so the first label that has one is read. Clindamycin's usual label, the capsules, has a boxed warning and still opens. A label asked for by set ID never changes to another, even with no such section, and a name with one label sends no more requests than before.",
+  "verified": "tests/replies/drug/label-section-chosen/provenance.json records the live replies of 2026-12-23. That day 116 of openFDA's 145 ketorolac labels had a boxed_warning field; BioMCP 1.0.1 opened Acular, eye drops with none.",
+  "replay": "drug/label-section-chosen",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "ketorolac",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/hint": "116 of the 145 labels under this name carry a boxed_warning section (by route: ORAL 54, INTRAMUSCULAR/INTRAVENOUS 46, INTRAMUSCULAR 15, NASAL 1). The label usually opened, Acular (OPHTHALMIC, set c94644d3-7b64-4f3d-a0c7-12c77466a0fc), does not, so this is the first that does: Sprix (NASAL, set 97005a1c-167e-4676-bae7-e49b38c36f9e). next also reads 5 of the others.",
+        "/result/identity/id": "97005a1c-167e-4676-bae7-e49b38c36f9e",
+        "/result/identity/route": [
+          "NASAL"
+        ],
+        "/result/label/state": "data",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "eda4b884-527c-42d3-971b-4d1678e5adbf",
+          "label",
+          "--label-section",
+          "boxed_warning",
+          "--source",
+          "openfda-label"
+        ],
+        "/sources/0/notices/*/message": {
+          "includes": "Other labels under this name that carry a boxed_warning section include: Ketorolac Tromethamine (ORAL, set eda4b884-527c-42d3-971b-4d1678e5adbf); ketorolac tromethamine (ORAL, set 5a4192e8-d9e5-4f09-99f6-da5a648b1aac); KETROLAC TROMETHAMINE (INTRAMUSCULAR/INTRAVENOUS, set 7a7c8579-d423-4699-9435-69c4d127c654); Ketorolac Tromethamine (INTRAMUSCULAR/INTRAVENOUS, set 62591551-a644-4b2c-a0de-982e906fabc3); Ketorolac Tromethamine (ORAL, set 5734e81e-2471-1314-e063-6294a90ac9fe)."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "clindamycin",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/result/identity/id": "df9a2a41-b132-4f43-8940-b2d773b1369a",
+        "/result/identity/name": "Cleocin Hydrochloride",
+        "/result/identity/route": [
+          "ORAL"
+        ],
+        "/result/label/state": "data",
+        "/result": {
+          "omits": [
+            "hint"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "8bf0000c-95f3-4a4d-830b-f5ac1539823d",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ],
+      "expect": {
+        "/result/identity/id": "8bf0000c-95f3-4a4d-830b-f5ac1539823d",
+        "/result/label/state": "empty",
+        "": {
+          "omits": [
+            "next"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Clarinex",
+        "label",
+        "--label-section",
+        "contraindications"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name_resolution/total": 1,
+        "/result/label/state": "data",
+        "/result": {
+          "omits": [
+            "hint"
+          ]
+        }
+      }
+    }
+  ]
+}

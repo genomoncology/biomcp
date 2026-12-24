@@ -1,0 +1,2904 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22clindamycin%22%20OR%20openfda.generic_name%3A%22clindamycin%22&limit=50&sort=effective_time%3Adesc&skip=100",
+  "exchanges": [
+    {
+      "fetched": 1798059781,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 609,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-23",
+            "results": {
+              "skip": 100,
+              "limit": 50,
+              "total": 220
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20251225",
+              "id": "46c0b165-df31-d45e-e063-6394a90a909e",
+              "openfda": {
+                "application_number": [
+                  "ANDA065442"
+                ],
+                "brand_name": [
+                  "Clindamycin Hydrochloride"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Redpharm Drug"
+                ],
+                "product_ndc": [
+                  "67296-0940"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "284215"
+                ],
+                "spl_id": [
+                  "46c0b165-df31-d45e-e063-6394a90a909e"
+                ],
+                "spl_set_id": [
+                  "0a0fbeae-2bc2-2402-e063-6394a90a97a0"
+                ],
+                "package_ndc": [
+                  "67296-0940-2",
+                  "67296-0940-1",
+                  "67296-0940-3",
+                  "67296-0940-4"
+                ],
+                "original_packager_product_ndc": [
+                  "65862-186"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "0a0fbeae-2bc2-2402-e063-6394a90a97a0",
+              "spl_product_data_elements": [
+                "Clindamycin Hydrochloride Clindamycin Hydrochloride LACTOSE MONOHYDRATE STARCH, CORN TALC MAGNESIUM STEARATE FD&C BLUE NO. 1 TITANIUM DIOXIDE GELATIN, UNSPECIFIED SODIUM LAURYL SULFATE FERROSOFERRIC OXIDE SHELLAC CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN Light Blue Opaque C;40"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin hydrochloride capsules are indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin hydrochloride capsules are also indicated in the treatment of seri­ous infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING , before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastroin­testinal tract); infections of the female pelvis and geni­tal tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; seri­ous skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to deter­mine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride and other antibacterial drugs, clindamycin hydrochloride should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacte­ria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20251218",
+              "id": "4637f034-6779-2599-e063-6394a90a7290",
+              "openfda": {
+                "application_number": [
+                  "ANDA216957"
+                ],
+                "brand_name": [
+                  "Clindamycin Hydrochloride"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Redpharm Drug"
+                ],
+                "product_ndc": [
+                  "67296-2149"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "284215"
+                ],
+                "spl_id": [
+                  "4637f034-6779-2599-e063-6394a90a7290"
+                ],
+                "spl_set_id": [
+                  "3256c93b-f26c-aeb9-e063-6394a90ae9c2"
+                ],
+                "package_ndc": [
+                  "67296-2149-4",
+                  "67296-2149-3",
+                  "67296-2149-2",
+                  "67296-2149-1"
+                ],
+                "original_packager_product_ndc": [
+                  "68462-144"
+                ],
+                "upc": [
+                  "0368462142011"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "3256c93b-f26c-aeb9-e063-6394a90ae9c2",
+              "spl_product_data_elements": [
+                "Clindamycin Hydrochloride Clindamycin Hydrochloride FERROSOFERRIC OXIDE SILICON DIOXIDE STARCH, CORN FD&C BLUE NO. 1 GELATIN, UNSPECIFIED MAGNESIUM STEARATE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC TALC TITANIUM DIOXIDE CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN LACTOSE MONOHYDRATE light blue G;144"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING, before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra- abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride and other antibacterial drugs, clindamycin hydrochloride should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20251215",
+              "id": "afc7cc5c-76c8-4807-82c2-765f51bdacd3",
+              "openfda": {
+                "application_number": [
+                  "ANDA219612"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE TOPICAL"
+                ],
+                "manufacturer_name": [
+                  "Carnegie Pharmaceuticals, LLC"
+                ],
+                "product_ndc": [
+                  "80005-131"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309333"
+                ],
+                "spl_id": [
+                  "afc7cc5c-76c8-4807-82c2-765f51bdacd3"
+                ],
+                "spl_set_id": [
+                  "c8fe61f1-f3c5-4452-9980-a727461b9844"
+                ],
+                "package_ndc": [
+                  "80005-131-09",
+                  "80005-131-38"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "c8fe61f1-f3c5-4452-9980-a727461b9844",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate Clindamycin Phosphate Topical CLINDAMYCIN PHOSPHATE CLINDAMYCIN ISOPROPYL ALCOHOL PROPYLENE GLYCOL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin Phosphate Topical Solution is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20251212",
+              "id": "d4cce371-d34f-42f1-8cd4-0f154115db84",
+              "openfda": {
+                "application_number": [
+                  "NDA050615",
+                  "NDA050600"
+                ],
+                "brand_name": [
+                  "clindamycin phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Mylan Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "59762-3743",
+                  "59762-3728",
+                  "59762-3744"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "197519",
+                  "309333",
+                  "2676585"
+                ],
+                "spl_id": [
+                  "d4cce371-d34f-42f1-8cd4-0f154115db84"
+                ],
+                "spl_set_id": [
+                  "f7480256-8b32-419a-8983-e2c413040dba"
+                ],
+                "package_ndc": [
+                  "59762-3728-1",
+                  "59762-3728-2",
+                  "59762-3728-3",
+                  "59762-3744-1",
+                  "59762-3743-1",
+                  "59762-3743-2"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0359762372826"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "f7480256-8b32-419a-8983-e2c413040dba",
+              "spl_product_data_elements": [
+                "clindamycin phosphate clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN ISOPROPYL ALCOHOL PROPYLENE GLYCOL WATER clindamycin phosphate clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN CETOSTEARYL ALCOHOL GLYCERIN ISOSTEARYL ALCOHOL METHYLPARABEN SODIUM LAUROYL SARCOSINATE STEARIC ACID WATER clindamycin phosphate clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN ALLANTOIN CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) METHYLPARABEN POLYETHYLENE GLYCOL 400 PROPYLENE GLYCOL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "25",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin phosphate topical solution, clindamycin phosphate topical gel and clindamycin phosphate topical lotion are indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20251202",
+              "id": "61470c35-bf23-4873-ac7e-e98af53926be",
+              "openfda": {
+                "application_number": [
+                  "ANDA212466"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Alembic Pharmaceuticals Inc."
+                ],
+                "product_ndc": [
+                  "62332-623"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "2676585"
+                ],
+                "spl_id": [
+                  "61470c35-bf23-4873-ac7e-e98af53926be"
+                ],
+                "spl_set_id": [
+                  "96434354-a646-4869-92a2-4052d3f7a4aa"
+                ],
+                "package_ndc": [
+                  "62332-623-60",
+                  "62332-623-30"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0362332623303"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "96434354-a646-4869-92a2-4052d3f7a4aa",
+              "spl_product_data_elements": [
+                "CLINDAMYCIN PHOSPHATE CLINDAMYCIN PHOSPHATE CLINDAMYCIN PHOSPHATE CLINDAMYCIN ALLANTOIN CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) METHYLPARABEN POLYETHYLENE GLYCOL 400 PROPYLENE GLYCOL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin phosphate gel is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20251130",
+              "id": "5256413f-c2fa-4f07-8b0a-dc6d1de9539c",
+              "openfda": {
+                "application_number": [
+                  "ANDA065049"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Padagis Israel Pharmaceuticals Ltd"
+                ],
+                "product_ndc": [
+                  "45802-263"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309333"
+                ],
+                "spl_id": [
+                  "5256413f-c2fa-4f07-8b0a-dc6d1de9539c"
+                ],
+                "spl_set_id": [
+                  "e492d645-7d2e-4f8a-a43a-9999456e9f72"
+                ],
+                "package_ndc": [
+                  "45802-263-37",
+                  "45802-263-93"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "e492d645-7d2e-4f8a-a43a-9999456e9f72",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate Clindamycin Phosphate Clindamycin Phosphate Clindamycin Isopropyl Alcohol Propylene glycol Sodium Hydroxide Water"
+              ],
+              "version": "15",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin Phosphate Topical Solution USP, 1% is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20251125",
+              "id": "a7ecdce0-55e3-4bc0-8df6-f0116f216659",
+              "openfda": {
+                "application_number": [
+                  "ANDA214251"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-6072"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "2676585"
+                ],
+                "spl_id": [
+                  "a7ecdce0-55e3-4bc0-8df6-f0116f216659"
+                ],
+                "spl_set_id": [
+                  "c205b9e8-3f62-4176-be4e-bc4b5dbf3893"
+                ],
+                "package_ndc": [
+                  "50090-6072-0"
+                ],
+                "original_packager_product_ndc": [
+                  "16714-161"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "c205b9e8-3f62-4176-be4e-bc4b5dbf3893",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate Clindamycin Phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN ALLANTOIN CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) METHYLPARABEN PEG-8 PROPYLENE GLYCOL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin phosphate gel is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20251118",
+              "id": "228698e6-66da-4161-b24e-9fa26dda0ac6",
+              "openfda": {
+                "application_number": [
+                  "ANDA064050"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-2611"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309333"
+                ],
+                "spl_id": [
+                  "228698e6-66da-4161-b24e-9fa26dda0ac6"
+                ],
+                "spl_set_id": [
+                  "ba3f54e5-1ff5-4ffd-8ed2-f15439f423e9"
+                ],
+                "package_ndc": [
+                  "50090-2611-0"
+                ],
+                "original_packager_product_ndc": [
+                  "45802-562"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "ba3f54e5-1ff5-4ffd-8ed2-f15439f423e9",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate Clindamycin Phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN ISOPROPYL ALCOHOL PROPYLENE GLYCOL AQUA SODIUM HYDROXIDE"
+              ],
+              "version": "15",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin Phosphate Topical Solution USP, 1% is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20251031",
+              "id": "4279fa58-a34a-daf6-e063-6294a90afbbe",
+              "openfda": {
+                "application_number": [
+                  "ANDA065442"
+                ],
+                "brand_name": [
+                  "Clindamycin Hydrochloride"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "VERITYRX, LLC"
+                ],
+                "product_ndc": [
+                  "83939-0019"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "284215"
+                ],
+                "spl_id": [
+                  "4279fa58-a34a-daf6-e063-6294a90afbbe"
+                ],
+                "spl_set_id": [
+                  "427a0138-c2dd-cf0b-e063-6394a90af407"
+                ],
+                "package_ndc": [
+                  "83939-0019-1",
+                  "83939-0019-2",
+                  "83939-0019-3"
+                ],
+                "original_packager_product_ndc": [
+                  "65862-186"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "427a0138-c2dd-cf0b-e063-6394a90af407",
+              "spl_product_data_elements": [
+                "Clindamycin Hydrochloride Clindamycin Hydrochloride LACTOSE MONOHYDRATE STARCH, CORN TALC MAGNESIUM STEARATE FD&C BLUE NO. 1 TITANIUM DIOXIDE GELATIN, UNSPECIFIED SODIUM LAURYL SULFATE FERROSOFERRIC OXIDE SHELLAC CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN Light Blue Opaque C;40"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin hydrochloride capsules are indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin hydrochloride capsules are also indicated in the treatment of seri­ous infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING , before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastroin­testinal tract); infections of the female pelvis and geni­tal tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; seri­ous skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to deter­mine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride and other antibacterial drugs, clindamycin hydrochloride should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacte­ria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20251024",
+              "id": "111ffd76-ed44-4999-b1e1-42d17d1797ba",
+              "openfda": {
+                "application_number": [
+                  "ANDA214604"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2953"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "197519"
+                ],
+                "spl_id": [
+                  "111ffd76-ed44-4999-b1e1-42d17d1797ba"
+                ],
+                "spl_set_id": [
+                  "654477df-5cbb-491a-8aec-651598b76884"
+                ],
+                "package_ndc": [
+                  "71335-2953-1"
+                ],
+                "original_packager_product_ndc": [
+                  "45802-128"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "654477df-5cbb-491a-8aec-651598b76884",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN CETOSTEARYL ALCOHOL GLYCERIN GLYCERYL STEARATE SE ISOSTEARYL ALCOHOL METHYLPARABEN SODIUM LAUROYL SARCOSINATE STEARIC ACID WATER clindamycin-structure"
+              ],
+              "version": "100",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin phosphate topical lotion is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20251022",
+              "id": "110c76ed-44cb-4dd5-9213-bd92cc756440",
+              "openfda": {
+                "application_number": [
+                  "ANDA212433"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Bryant Ranch Prepack"
+                ],
+                "product_ndc": [
+                  "71335-2878"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "BENZOYL PEROXIDE"
+                ],
+                "rxcui": [
+                  "1540241"
+                ],
+                "spl_id": [
+                  "110c76ed-44cb-4dd5-9213-bd92cc756440"
+                ],
+                "spl_set_id": [
+                  "be216018-c30d-4184-9152-ae238e3edac4"
+                ],
+                "package_ndc": [
+                  "71335-2878-1"
+                ],
+                "original_packager_product_ndc": [
+                  "21922-022"
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "W9WZN9A0GM"
+                ]
+              },
+              "set_id": "be216018-c30d-4184-9152-ae238e3edac4",
+              "spl_product_data_elements": [
+                "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) CLINDAMYCIN PHOSPHATE CLINDAMYCIN BENZOYL PEROXIDE BENZOYL PEROXIDE EDETATE DISODIUM DIMETHICONE GLYCERIN SILICON DIOXIDE POLOXAMER 182 WATER SODIUM HYDROXIDE clinda-structure.jpg BPO.jpg lg lg"
+              ],
+              "version": "100",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Clindamycin Phosphate and Benzoyl Peroxide Gel, 1.2%/5% is a combination of clindamycin phosphate (a lincosamide antibacterial) and benzoyl peroxide indicated for the topical treatment of inflammatory acne vulgaris. ( 1.1 ) Limitation of Use: Clindamycin Phosphate and Benzoyl Peroxide Gel, 1.2%/5% has not been demonstrated to have any additional benefit when compared with benzoyl peroxide alone in the same vehicle when used for the treatment of non-inflammatory acne. ( 1.2 ) 1.1 Indication Clindamycin Phosphate and Benzoyl Peroxide Gel, 1.2%/5% is indicated for the topical treatment of inflammatory acne vulgaris in patients 12 years and older. 1.2 Limitations of Use Clindamycin Phosphate and Benzoyl Peroxide Gel, 1.2%/5% has not been demonstrated to have any additional benefit when compared with benzoyl peroxide alone in the same vehicle when used for the treatment of non-inflammatory acne."
+              ]
+            },
+            {
+              "effective_time": "20251007",
+              "id": "5380b58c-5986-48c9-9373-432f1342093c",
+              "openfda": {
+                "application_number": [
+                  "ANDA216957"
+                ],
+                "brand_name": [
+                  "Clindamycin Hydrochloride"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7669"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "284215"
+                ],
+                "spl_id": [
+                  "5380b58c-5986-48c9-9373-432f1342093c"
+                ],
+                "spl_set_id": [
+                  "09eea0ad-702f-4eea-bfb9-81effc76b22b"
+                ],
+                "package_ndc": [
+                  "50090-7669-0"
+                ],
+                "original_packager_product_ndc": [
+                  "68462-144"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "09eea0ad-702f-4eea-bfb9-81effc76b22b",
+              "spl_product_data_elements": [
+                "Clindamycin Hydrochloride Clindamycin Hydrochloride CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN FERROSOFERRIC OXIDE SAND ZEA MAYS (CORN) STARCH FD&C BLUE NO. 1 GELATIN LACTOSE MONOHYDRATE MAGNESIUM STEARATE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC TALC TITANIUM DIOXIDE light blue G;144"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING, before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra- abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride and other antibacterial drugs, clindamycin hydrochloride should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20251007",
+              "id": "b0f57ad3-75d5-41fc-80f0-249f973d5d93",
+              "openfda": {
+                "application_number": [
+                  "ANDA204087"
+                ],
+                "brand_name": [
+                  "Clindamycin and Benzoyl Peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Encube Ethicals, Inc."
+                ],
+                "product_ndc": [
+                  "21922-068"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "308694",
+                  "358917",
+                  "2676585"
+                ],
+                "spl_id": [
+                  "b0f57ad3-75d5-41fc-80f0-249f973d5d93"
+                ],
+                "spl_set_id": [
+                  "b7ba182e-4e36-4ea5-b9bb-5efa7e3f67d0"
+                ],
+                "package_ndc": [
+                  "21922-068-43",
+                  "21922-068-44",
+                  "21922-068-45",
+                  "21922-068-46",
+                  "21922-066-36",
+                  "21922-066-37",
+                  "21922-066-12",
+                  "21922-067-62",
+                  "21922-067-39",
+                  "21922-067-41",
+                  "21922-067-42"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "b7ba182e-4e36-4ea5-b9bb-5efa7e3f67d0",
+              "spl_product_data_elements": [
+                "Clindamycin and Benzoyl Peroxide Clindamycin and Benzoyl Peroxide Clindamycin Phosphate Clindamycin Phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN Clindamycin Phosphate Clindamycin Phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN Clindamycin Phosphate Clindamycin Phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN Benzoyl Peroxide Benzoyl Peroxide BENZOYL PEROXIDE BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C LIMONENE, (+)- DOCUSATE SODIUM PHOSPHORIC ACID PROPYLENE GLYCOL WATER SODIUM HYDROXIDE Benzoyl Peroxide Benzoyl Peroxide BENZOYL PEROXIDE BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C LIMONENE, (+)- DOCUSATE SODIUM PHOSPHORIC ACID PROPYLENE GLYCOL WATER SODIUM HYDROXIDE Benzoyl Peroxide Benzoyl Peroxide BENZOYL PEROXIDE BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C LIMONENE, (+)- DOCUSATE SODIUM PHOSPHORIC ACID PROPYLENE GLYCOL WATER SODIUM HYDROXIDE Benzoyl Peroxide Benzoyl Peroxide BENZOYL PEROXIDE BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C LIMONENE, (+)- DOCUSATE SODIUM PHOSPHORIC ACID PROPYLENE GLYCOL WATER SODIUM HYDROXIDE"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin and Benzoyl Peroxide Gel, 1%/5% is indicated for the topical treatment of acne vulgaris."
+              ]
+            },
+            {
+              "effective_time": "20250923",
+              "id": "4977679f-c38e-4a67-928f-c6c856133fb4",
+              "openfda": {
+                "application_number": [
+                  "ANDA065442"
+                ],
+                "brand_name": [
+                  "Clindamycin Hydrochloride"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "A-S Medication Solutions"
+                ],
+                "product_ndc": [
+                  "50090-7659"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "284215"
+                ],
+                "spl_id": [
+                  "4977679f-c38e-4a67-928f-c6c856133fb4"
+                ],
+                "spl_set_id": [
+                  "9fe68a5a-487b-4119-9ee7-603948d732e4"
+                ],
+                "package_ndc": [
+                  "50090-7659-0"
+                ],
+                "original_packager_product_ndc": [
+                  "65862-186"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "9fe68a5a-487b-4119-9ee7-603948d732e4",
+              "spl_product_data_elements": [
+                "Clindamycin Hydrochloride Clindamycin Hydrochloride CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN LACTOSE MONOHYDRATE STARCH, CORN TALC MAGNESIUM STEARATE BLUE 1 CI 77891 GELATIN SODIUM LAURYL SULFATE FERROSOFERRIC OXIDE SHELLAC Light Blue Opaque C;40"
+              ],
+              "version": "10",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin hydrochloride capsules are indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin hydrochloride capsules are also indicated in the treatment of seri­ous infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING , before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastroin­testinal tract); infections of the female pelvis and geni­tal tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; seri­ous skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to deter­mine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride and other antibacterial drugs, clindamycin hydrochloride should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacte­ria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20250912",
+              "id": "3e9fcb79-a752-3d33-e063-6394a90a48ea",
+              "openfda": {
+                "application_number": [
+                  "ANDA206958"
+                ],
+                "brand_name": [
+                  "Clindamycin Palmitate Hydrochloride"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PALMITATE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Chartwell RX, LLC"
+                ],
+                "product_ndc": [
+                  "62135-926"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PALMITATE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "562266"
+                ],
+                "spl_id": [
+                  "3e9fcb79-a752-3d33-e063-6394a90a48ea"
+                ],
+                "spl_set_id": [
+                  "5d120b48-8181-4f40-a0e5-1f5cd0450d4f"
+                ],
+                "package_ndc": [
+                  "62135-926-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0362135926014"
+                ],
+                "unii": [
+                  "VN9A8JM7M7"
+                ]
+              },
+              "set_id": "5d120b48-8181-4f40-a0e5-1f5cd0450d4f",
+              "spl_product_data_elements": [
+                "Clindamycin Palmitate Hydrochloride Clindamycin Palmitate Hydrochloride SILICON DIOXIDE SUCROSE DEXTRIN, CORN ETHYLPARABEN POLOXAMER 188 DIMETHICONE, UNSPECIFIED CLINDAMYCIN PALMITATE HYDROCHLORIDE CLINDAMYCIN white to off white"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin palmitate hydrochloride for oral solution is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING , before selecting clindamycin the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin palmitate hydrochloride for oral solution and other antibacterial drugs, clindamycin palmitate hydrochloride for oral solution should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20250905",
+              "id": "854a8cf5-cfcf-4189-af34-e111363266a1",
+              "openfda": {
+                "application_number": [
+                  "ANDA216943"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Tretinoin Gel 1.2%/0.025%"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND TRETINOIN GEL 1.2%/0.025%"
+                ],
+                "manufacturer_name": [
+                  "Encube Ethicals, Inc."
+                ],
+                "product_ndc": [
+                  "21922-050"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "TRETINOIN"
+                ],
+                "rxcui": [
+                  "882548"
+                ],
+                "spl_id": [
+                  "854a8cf5-cfcf-4189-af34-e111363266a1"
+                ],
+                "spl_set_id": [
+                  "1f772408-52a3-45b2-b053-8fc78948983c"
+                ],
+                "package_ndc": [
+                  "21922-050-05",
+                  "21922-050-07"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0321922050073",
+                  "0321922050059"
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "5688UTC01R"
+                ]
+              },
+              "set_id": "1f772408-52a3-45b2-b053-8fc78948983c",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Tretinoin Gel 1.2%/0.025% Clindamycin Phosphate and Tretinoin Gel 1.2%/0.025% ANHYDROUS CITRIC ACID CLINDAMYCIN PHOSPHATE CLINDAMYCIN TRETINOIN TRETINOIN BUTYLATED HYDROXYTOLUENE CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) EDETATE DISODIUM LAURETH-4 METHYLPARABEN PROPYLENE GLYCOL WATER TROMETHAMINE"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Clindamycin phosphate and tretinoin gel is indicated for the topical treatment of acne vulgaris in patients 12 years or older. Clindamycin phosphate and tretinoin gel is a lincosamide antibiotic and retinoid combination product indicated for the topical treatment of acne vulgaris in patients 12 years or older. (1)"
+              ]
+            },
+            {
+              "effective_time": "20250905",
+              "id": "3e0d9a3b-5c3d-e0b5-e063-6394a90a2980",
+              "openfda": {
+                "application_number": [
+                  "ANDA209846"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Chartwell RX, LLC"
+                ],
+                "product_ndc": [
+                  "62135-478"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309333"
+                ],
+                "spl_id": [
+                  "3e0d9a3b-5c3d-e0b5-e063-6394a90a2980"
+                ],
+                "spl_set_id": [
+                  "7740ed35-ff93-4c5e-8983-934ff7b86da7"
+                ],
+                "package_ndc": [
+                  "62135-478-30",
+                  "62135-478-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0362135478605"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "7740ed35-ff93-4c5e-8983-934ff7b86da7",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate Clindamycin Phosphate ISOPROPYL ALCOHOL PROPYLENE GLYCOL SODIUM HYDROXIDE WATER CLINDAMYCIN PHOSPHATE CLINDAMYCIN clear, colorless"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin Phosphate Topical Solution, 1% is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate. (See CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20250905",
+              "id": "0babc3d6-8dfa-4034-8811-24af75b21048",
+              "openfda": {
+                "application_number": [
+                  "ANDA209914"
+                ],
+                "brand_name": [
+                  "Clindamycin Phoaphate Topical Solution USP, 1%"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE TOPICAL SOLUTION USP, 1%"
+                ],
+                "manufacturer_name": [
+                  "Encube Ethicals, Inc."
+                ],
+                "product_ndc": [
+                  "21922-002"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309333"
+                ],
+                "spl_id": [
+                  "0babc3d6-8dfa-4034-8811-24af75b21048"
+                ],
+                "spl_set_id": [
+                  "b2dfb76b-db09-43e7-8366-6791449a4918"
+                ],
+                "package_ndc": [
+                  "21922-002-01",
+                  "21922-002-21"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0321922002218",
+                  "0321922002010"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "b2dfb76b-db09-43e7-8366-6791449a4918",
+              "spl_product_data_elements": [
+                "Clindamycin Phoaphate Topical Solution USP, 1% Clindamycin Phosphate Topical Solution USP, 1% CLINDAMYCIN PHOSPHATE CLINDAMYCIN ISOPROPYL ALCOHOL PROPYLENE GLYCOL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "8",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin phosphate topical solution USP, 1% is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20250829",
+              "id": "c3c0a548-d788-41fc-b2f8-99431a48cd05",
+              "openfda": {
+                "application_number": [
+                  "ANDA212433"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Encube Ethicals, Inc."
+                ],
+                "product_ndc": [
+                  "21922-022"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "BENZOYL PEROXIDE"
+                ],
+                "rxcui": [
+                  "1540241"
+                ],
+                "spl_id": [
+                  "c3c0a548-d788-41fc-b2f8-99431a48cd05"
+                ],
+                "spl_set_id": [
+                  "8ca01174-431e-449a-a85e-8c68d506776c"
+                ],
+                "package_ndc": [
+                  "21922-022-06"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "W9WZN9A0GM"
+                ]
+              },
+              "set_id": "8ca01174-431e-449a-a85e-8c68d506776c",
+              "spl_product_data_elements": [
+                "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C CLINDAMYCIN PHOSPHATE CLINDAMYCIN BENZOYL PEROXIDE BENZOYL PEROXIDE EDETATE DISODIUM DIMETHICONE GLYCERIN SILICON DIOXIDE POLOXAMER 182 WATER SODIUM HYDROXIDE"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Clindamycin Phosphate and Benzoyl Peroxide Gel, 1.2%/5% is a combination of clindamycin phosphate (a lincosamide antibacterial) and benzoyl peroxide indicated for the topical treatment of inflammatory acne vulgaris. ( 1.1 ) Limitation of Use: Clindamycin Phosphate and Benzoyl Peroxide Gel, 1.2%/5% has not been demonstrated to have any additional benefit when compared with benzoyl peroxide alone in the same vehicle when used for the treatment of non-inflammatory acne. ( 1.2 ) 1.1 Indication Clindamycin Phosphate and Benzoyl Peroxide Gel, 1.2%/5% is indicated for the topical treatment of inflammatory acne vulgaris in patients 12 years and older. 1.2 Limitations of Use Clindamycin Phosphate and Benzoyl Peroxide Gel, 1.2%/5% has not been demonstrated to have any additional benefit when compared with benzoyl peroxide alone in the same vehicle when used for the treatment of non-inflammatory acne."
+              ]
+            },
+            {
+              "effective_time": "20250815",
+              "id": "e1c50b8b-5ad3-4d84-a751-3fe7137646d4",
+              "openfda": {
+                "application_number": [
+                  "NDA050819"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Benzoyl Peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Oceanside Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "68682-133"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "BENZOYL PEROXIDE"
+                ],
+                "rxcui": [
+                  "1598470"
+                ],
+                "spl_id": [
+                  "e1c50b8b-5ad3-4d84-a751-3fe7137646d4"
+                ],
+                "spl_set_id": [
+                  "1d53ec2b-d33d-4245-99f1-e41b30303660"
+                ],
+                "package_ndc": [
+                  "68682-133-50"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0368682133509"
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "W9WZN9A0GM"
+                ]
+              },
+              "set_id": "1d53ec2b-d33d-4245-99f1-e41b30303660",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Benzoyl Peroxide Clindamycin Phosphate and Benzoyl Peroxide Clindamycin Phosphate Clindamycin Benzoyl Peroxide Benzoyl Peroxide CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Clindamycin Phosphate and Benzoyl Peroxide Gel, 1.2%/3.75% is indicated for the topical treatment of acne vulgaris in patients 12 years of age and older. Clindamycin Phosphate and Benzoyl Peroxide Gel is a combination of clindamycin phosphate (a lincosamide antibacterial) and benzoyl peroxide indicated for the topical treatment of acne vulgaris in patients 12 years of age and older. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250725",
+              "id": "3ac47ccd-220b-bf93-e063-6294a90a6b63",
+              "openfda": {
+                "application_number": [
+                  "ANDA207402"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "DIRECT RX"
+                ],
+                "product_ndc": [
+                  "72189-189"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "284215"
+                ],
+                "spl_id": [
+                  "3ac47ccd-220b-bf93-e063-6294a90a6b63"
+                ],
+                "spl_set_id": [
+                  "c3f35f80-e4ae-95f5-e053-2995a90a1b64"
+                ],
+                "package_ndc": [
+                  "72189-189-30",
+                  "72189-189-28",
+                  "72189-189-21",
+                  "72189-189-40"
+                ],
+                "original_packager_product_ndc": [
+                  "42571-252"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "c3f35f80-e4ae-95f5-e053-2995a90a1b64",
+              "spl_product_data_elements": [
+                "CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN MAGNESIUM STEARATE FD&C BLUE NO. 1 SHELLAC PROPYLENE GLYCOL FERROSOFERRIC OXIDE STARCH, CORN TITANIUM DIOXIDE AMMONIA POTASSIUM HYDROXIDE LACTOSE MONOHYDRATE TALC GELATIN M;42"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "Clindamycin is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING, before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride capsules USP and other antibacterial drugs, clindamycin hydrochloride capsules USP should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20250723",
+              "id": "bcf2f805-f7d5-45b4-b352-a1e114e00e48",
+              "openfda": {
+                "application_number": [
+                  "NDA050819"
+                ],
+                "brand_name": [
+                  "ONEXTON"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Bausch Health US, LLC"
+                ],
+                "product_ndc": [
+                  "0187-3050"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "BENZOYL PEROXIDE"
+                ],
+                "rxcui": [
+                  "1598470",
+                  "1598826"
+                ],
+                "spl_id": [
+                  "bcf2f805-f7d5-45b4-b352-a1e114e00e48"
+                ],
+                "spl_set_id": [
+                  "697e760a-c206-4565-8f4e-a8085e215827"
+                ],
+                "package_ndc": [
+                  "0187-3050-50",
+                  "0187-3050-35"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0301873050506"
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "W9WZN9A0GM"
+                ]
+              },
+              "set_id": "697e760a-c206-4565-8f4e-a8085e215827",
+              "spl_product_data_elements": [
+                "ONEXTON Clindamycin Phosphate and Benzoyl Peroxide WATER CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) PROPYLENE GLYCOL POTASSIUM HYDROXIDE CLINDAMYCIN PHOSPHATE CLINDAMYCIN BENZOYL PEROXIDE BENZOYL PEROXIDE"
+              ],
+              "version": "20",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE ONEXTON ® (clindamycin phosphate and benzoyl peroxide) Gel, 1.2%/3.75% is indicated for the topical treatment of acne vulgaris in patients 12 years of age and older. ONEXTON Gel is a combination of clindamycin phosphate (a lincosamide antibacterial) and benzoyl peroxide indicated for the topical treatment of acne vulgaris in patients 12 years of age and older. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250718",
+              "id": "3a3891bf-730e-d560-e063-6394a90a228b",
+              "openfda": {
+                "application_number": [
+                  "NDA050441"
+                ],
+                "brand_name": [
+                  "Cleocin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "ProPharma Distribution"
+                ],
+                "product_ndc": [
+                  "84549-775"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAMUSCULAR",
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "1737578",
+                  "1737579"
+                ],
+                "spl_id": [
+                  "3a3891bf-730e-d560-e063-6394a90a228b"
+                ],
+                "spl_set_id": [
+                  "38416189-844b-939f-e063-6394a90aa271"
+                ],
+                "package_ndc": [
+                  "84549-775-26"
+                ],
+                "original_packager_product_ndc": [
+                  "0009-0775"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "38416189-844b-939f-e063-6394a90aa271",
+              "spl_product_data_elements": [
+                "Cleocin Phosphate clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE CLEOCIN PHOSPHATE products are indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. CLEOCIN PHOSPHATE products are also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of antibiotic-associated pseudomembranous colitis, as described in the BOXED WARNING , before selecting clindamycin the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. Indicated surgical procedures should be performed in conjunction with antibiotic therapy. CLEOCIN PHOSPHATE is indicated in the treatment of serious infections caused by susceptible strains of the designated organisms in the conditions listed below: Lower respiratory tract infections including pneumonia, empyema, and lung abscess caused by anaerobes, Streptococcus pneumoniae, other streptococci (except E. faecalis ), and Staphylococcus aureus. Skin and skin structure infections caused by Streptococcus pyogenes, Staphylococcus aureus , and anaerobes. Gynecological infections including endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection caused by susceptible anaerobes. Intra-abdominal infections including peritonitis and intra-abdominal abscess caused by susceptible anaerobic organisms. Septicemia caused by Staphylococcus aureus , streptococci (except Enterococcus faecalis ), and susceptible anaerobes. Bone and joint infections including acute hematogenous osteomyelitis caused by Staphylococcus aureus and as adjunctive therapy in the surgical treatment of chronic bone and joint infections due to susceptible organisms. To reduce the development of drug-resistant bacteria and maintain the effectiveness of CLEOCIN PHOSPHATE and other antibacterial drugs, CLEOCIN PHOSPHATE should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20250709",
+              "id": "39808c73-3acd-095f-e063-6394a90a3ad3",
+              "openfda": {
+                "application_number": [
+                  "ANDA214526"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "NORTHSTAR RX LLC"
+                ],
+                "product_ndc": [
+                  "16714-246"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "spl_id": [
+                  "39808c73-3acd-095f-e063-6394a90a3ad3"
+                ],
+                "spl_set_id": [
+                  "f8c7339a-5180-4c6a-99bf-8a7e4d94f2d2"
+                ],
+                "package_ndc": [
+                  "16714-246-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "f8c7339a-5180-4c6a-99bf-8a7e4d94f2d2",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate Clindamycin Phosphate CETOSTEARYL ALCOHOL GLYCERIN GLYCERYL STEARATE SE ISOSTEARYL ALCOHOL METHYLPARABEN SODIUM LAUROYL SARCOSINATE STEARIC ACID WATER CLINDAMYCIN PHOSPHATE CLINDAMYCIN white to off-white"
+              ],
+              "version": "2",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin phosphate topical lotion is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20250707",
+              "id": "3962aa82-244e-60fb-e063-6294a90a5b12",
+              "openfda": {
+                "application_number": [
+                  "ANDA208776"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Benzoyl Peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN AND BENZOYL PEROXIDE GEL"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-1381"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "308694",
+                  "309333",
+                  "358917"
+                ],
+                "spl_id": [
+                  "3962aa82-244e-60fb-e063-6294a90a5b12"
+                ],
+                "spl_set_id": [
+                  "10e10bc2-4074-4268-916b-dd2f40fb7bb3"
+                ],
+                "package_ndc": [
+                  "51672-1381-6",
+                  "51672-1382-2"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "10e10bc2-4074-4268-916b-dd2f40fb7bb3",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Benzoyl Peroxide Clindamycin and Benzoyl Peroxide Gel clindamycin phosphate Clindamycin Phosphate POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER CLINDAMYCIN CLINDAMYCIN white to off-white benzoyl peroxide Benzoyl Peroxide CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER BENZOYL PEROXIDE BENZOYL PEROXIDE white to off-white"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin and Benzoyl Peroxide Gel, 1%/5% is indicated for the topical treatment of acne vulgaris."
+              ]
+            },
+            {
+              "effective_time": "20250707",
+              "id": "3962afa2-91b8-5444-e063-6394a90a3215",
+              "openfda": {
+                "application_number": [
+                  "ANDA208776"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Benzoyl Peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN AND BENZOYL PEROXIDE GEL"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-1381"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "308694",
+                  "309333",
+                  "358917"
+                ],
+                "spl_id": [
+                  "3962afa2-91b8-5444-e063-6394a90a3215"
+                ],
+                "spl_set_id": [
+                  "3b151c49-d44c-4a24-b7ff-329797a2cda3"
+                ],
+                "package_ndc": [
+                  "51672-1381-2",
+                  "51672-1382-1"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "3b151c49-d44c-4a24-b7ff-329797a2cda3",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Benzoyl Peroxide Clindamycin and Benzoyl Peroxide Gel clindamycin phosphate Clindamycin Phosphate POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER CLINDAMYCIN CLINDAMYCIN white to off-white benzoyl peroxide Benzoyl Peroxide CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER BENZOYL PEROXIDE BENZOYL PEROXIDE white to off-white"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin and Benzoyl Peroxide Gel, 1%/5% is indicated for the topical treatment of acne vulgaris."
+              ]
+            },
+            {
+              "effective_time": "20250707",
+              "id": "39629cc1-c664-52fb-e063-6294a90a69a6",
+              "openfda": {
+                "application_number": [
+                  "ANDA208776"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Benzoyl Peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN AND BENZOYL PEROXIDE GEL"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-1381"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "308694",
+                  "309333",
+                  "358917"
+                ],
+                "spl_id": [
+                  "39629cc1-c664-52fb-e063-6294a90a69a6"
+                ],
+                "spl_set_id": [
+                  "bde03712-b9c7-4953-af2e-d3270ba1a917"
+                ],
+                "package_ndc": [
+                  "51672-1381-5",
+                  "51672-1382-3"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "bde03712-b9c7-4953-af2e-d3270ba1a917",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Benzoyl Peroxide Clindamycin and Benzoyl Peroxide Gel clindamycin phosphate Clindamycin Phosphate POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER CLINDAMYCIN CLINDAMYCIN white to off-white benzoyl peroxide Benzoyl Peroxide CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER BENZOYL PEROXIDE BENZOYL PEROXIDE white to off-white"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin and Benzoyl Peroxide Gel, 1%/5% is indicated for the topical treatment of acne vulgaris."
+              ]
+            },
+            {
+              "effective_time": "20250703",
+              "id": "390b7e1e-a389-c3e6-e063-6394a90aa3aa",
+              "openfda": {
+                "application_number": [
+                  "ANDA206575"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Benzoyl Peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-1367"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "BENZOYL PEROXIDE"
+                ],
+                "spl_id": [
+                  "390b7e1e-a389-c3e6-e063-6394a90aa3aa"
+                ],
+                "spl_set_id": [
+                  "0a98fc1e-be75-4c22-a7a7-2e4f033b3701"
+                ],
+                "package_ndc": [
+                  "51672-1367-3"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "W9WZN9A0GM"
+                ]
+              },
+              "set_id": "0a98fc1e-be75-4c22-a7a7-2e4f033b3701",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Benzoyl Peroxide Clindamycin Phosphate and Benzoyl Peroxide CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) POLOXAMER 124 POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER CLINDAMYCIN PHOSPHATE CLINDAMYCIN BENZOYL PEROXIDE BENZOYL PEROXIDE White to off-white"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Clindamycin phosphate and benzoyl peroxide gel is indicated for the topical treatment of acne vulgaris in patients 12 years or older. Clindamycin phosphate and benzoyl peroxide gel is a combination of clindamycin phosphate (a lincosamide antibacterial) and benzoyl peroxide indicated for the topical treatment of acne vulgaris in patients 12 years or older. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250703",
+              "id": "390cbad0-ab49-6327-e063-6294a90a02be",
+              "openfda": {
+                "application_number": [
+                  "ANDA214526"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-1400"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "197519"
+                ],
+                "spl_id": [
+                  "390cbad0-ab49-6327-e063-6294a90a02be"
+                ],
+                "spl_set_id": [
+                  "20333796-e2b9-4e11-860b-1dc5ff038b03"
+                ],
+                "package_ndc": [
+                  "51672-1400-4"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "20333796-e2b9-4e11-860b-1dc5ff038b03",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate Clindamycin Phosphate CETOSTEARYL ALCOHOL GLYCERIN GLYCERYL STEARATE SE ISOSTEARYL ALCOHOL METHYLPARABEN SODIUM LAUROYL SARCOSINATE STEARIC ACID WATER CLINDAMYCIN PHOSPHATE CLINDAMYCIN white to off-white"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin phosphate topical lotion is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20250703",
+              "id": "390cc1f4-9d3b-90f1-e063-6294a90ad136",
+              "openfda": {
+                "application_number": [
+                  "ANDA208683"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Benzoyl Peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-1403"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "BENZOYL PEROXIDE"
+                ],
+                "spl_id": [
+                  "390cc1f4-9d3b-90f1-e063-6294a90ad136"
+                ],
+                "spl_set_id": [
+                  "449884c1-cf3b-4e2c-b8a0-82442ea8523a"
+                ],
+                "package_ndc": [
+                  "51672-1403-4"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "W9WZN9A0GM"
+                ]
+              },
+              "set_id": "449884c1-cf3b-4e2c-b8a0-82442ea8523a",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Benzoyl Peroxide Clindamycin Phosphate and Benzoyl Peroxide CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER CLINDAMYCIN PHOSPHATE CLINDAMYCIN BENZOYL PEROXIDE BENZOYL PEROXIDE white to off-white"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Clindamycin phosphate and benzoyl peroxide gel, 1.2%/3.75% is indicated for the topical treatment of acne vulgaris in patients 12 years of age and older. Clindamycin phosphate and benzoyl peroxide gel is a combination of clindamycin phosphate (a lincosamide antibacterial) and benzoyl peroxide indicated for the topical treatment of acne vulgaris in patients 12 years of age and older. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250703",
+              "id": "390b653c-5bee-bd2b-e063-6394a90a7c7f",
+              "openfda": {
+                "application_number": [
+                  "ANDA206218"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Benzoyl Peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Sun Pharmaceutical Industries, Inc."
+                ],
+                "product_ndc": [
+                  "51672-1366"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "BENZOYL PEROXIDE"
+                ],
+                "spl_id": [
+                  "390b653c-5bee-bd2b-e063-6394a90a7c7f"
+                ],
+                "spl_set_id": [
+                  "b39aaacb-f429-4cb4-b88b-341b8b8b217c"
+                ],
+                "package_ndc": [
+                  "51672-1366-6"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "W9WZN9A0GM"
+                ]
+              },
+              "set_id": "b39aaacb-f429-4cb4-b88b-341b8b8b217c",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Benzoyl Peroxide Clindamycin Phosphate and Benzoyl Peroxide CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) DIMETHICONE DISODIUM LAURYL SULFOSUCCINATE EDETATE DISODIUM GLYCERIN METHYLPARABEN POLOXAMER 182 WATER SILICON DIOXIDE SODIUM HYDROXIDE CLINDAMYCIN PHOSPHATE CLINDAMYCIN BENZOYL PEROXIDE BENZOYL PEROXIDE White to light yellow"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Clindamycin phosphate and benzoyl peroxide gel is a combination of clindamycin phosphate (a lincosamide antibacterial) and benzoyl peroxide indicated for the topical treatment of inflammatory acne vulgaris. ( 1.1 ) Limitation of Use: Clindamycin phosphate and benzoyl peroxide gel has not been demonstrated to have any additional benefit when compared with benzoyl peroxide alone in the same vehicle when used for the treatment of non-inflammatory acne. ( 1.2 ) 1.1 Indication Clindamycin phosphate and benzoyl peroxide gel, 1.2%/5% is indicated for the topical treatment of inflammatory acne vulgaris in patients 12 years and older. 1.2 Limitations of Use Clindamycin phosphate and benzoyl peroxide gel has not been demonstrated to have any additional benefit when compared with benzoyl peroxide alone in the same vehicle when used for the treatment of non-inflammatory acne."
+              ]
+            },
+            {
+              "effective_time": "20250531",
+              "id": "c05ce853-79e0-4091-81ab-fc6c82d57098",
+              "openfda": {
+                "application_number": [
+                  "ANDA202440"
+                ],
+                "brand_name": [
+                  "clindamycin and benzoyl peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Padagis Israel Pharmaceuticals Ltd"
+                ],
+                "product_ndc": [
+                  "45802-507"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "308694",
+                  "309333",
+                  "358917"
+                ],
+                "spl_id": [
+                  "c05ce853-79e0-4091-81ab-fc6c82d57098"
+                ],
+                "spl_set_id": [
+                  "1144d82f-085c-45a4-b32d-9b24c495d154"
+                ],
+                "package_ndc": [
+                  "45802-507-04"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "1144d82f-085c-45a4-b32d-9b24c495d154",
+              "spl_product_data_elements": [
+                "clindamycin and benzoyl peroxide clindamycin and benzoyl peroxide clindamycin phosphate clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN benzoyl peroxide benzoyl peroxide BENZOYL PEROXIDE BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) SODIUM HYDROXIDE WATER"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin and benzoyl peroxide topical gel, 1%/5% is indicated for the topical treatment of acne vulgaris."
+              ]
+            },
+            {
+              "effective_time": "20250531",
+              "id": "ad365554-b72b-4081-bc03-fae8d6837abe",
+              "openfda": {
+                "application_number": [
+                  "ANDA202440"
+                ],
+                "brand_name": [
+                  "clindamycin and benzoyl peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Padagis Israel Pharmaceuticals Ltd"
+                ],
+                "product_ndc": [
+                  "45802-510"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "358917"
+                ],
+                "spl_id": [
+                  "ad365554-b72b-4081-bc03-fae8d6837abe"
+                ],
+                "spl_set_id": [
+                  "6bf0f3e5-6ad7-4791-9483-0977b18ad77f"
+                ],
+                "package_ndc": [
+                  "45802-510-03",
+                  "45802-738-03",
+                  "45802-998-03"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "6bf0f3e5-6ad7-4791-9483-0977b18ad77f",
+              "spl_product_data_elements": [
+                "clindamycin and benzoyl peroxide clindamycin and benzoyl peroxide clindamycin phosphate clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN benzoyl peroxide benzoyl peroxide BENZOYL PEROXIDE BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) DOCUSATE SODIUM SODIUM HYDROXIDE WATER"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin and benzoyl peroxide topical gel, 1%/5% is indicated for the topical treatment of acne vulgaris."
+              ]
+            },
+            {
+              "effective_time": "20250531",
+              "id": "879dfaf6-bb9f-47d0-90d0-3f451361d6f6",
+              "openfda": {
+                "application_number": [
+                  "ANDA202440"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN AND BENZOYL PEROXIDE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Padagis Israel Pharmaceuticals Ltd"
+                ],
+                "product_ndc": [
+                  "45802-507"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "308694",
+                  "358917"
+                ],
+                "spl_id": [
+                  "879dfaf6-bb9f-47d0-90d0-3f451361d6f6"
+                ],
+                "spl_set_id": [
+                  "9cba4e83-64b0-43b6-a337-cd0fd4744d31"
+                ],
+                "package_ndc": [
+                  "45802-507-02"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "9cba4e83-64b0-43b6-a337-cd0fd4744d31",
+              "spl_product_data_elements": [
+                "CLINDAMYCIN AND BENZOYL PEROXIDE clindamycin and benzoyl peroxide CLINDAMYCIN PHOSPHATE clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN BENZOYL PEROXIDE benzoyl peroxide BENZOYL PEROXIDE BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) SODIUM HYDROXIDE WATER"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin and benzoyl peroxide topical gel, 1%/5% is indicated for the topical treatment of acne vulgaris."
+              ]
+            },
+            {
+              "effective_time": "20250531",
+              "id": "bdb0ad16-2e79-4fb3-94aa-d1dd99c9304d",
+              "openfda": {
+                "application_number": [
+                  "ANDA202440"
+                ],
+                "brand_name": [
+                  "clindamycin and benzoyl peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Padagis Israel Pharmaceuticals Ltd"
+                ],
+                "product_ndc": [
+                  "45802-509"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "308694",
+                  "358917"
+                ],
+                "spl_id": [
+                  "bdb0ad16-2e79-4fb3-94aa-d1dd99c9304d"
+                ],
+                "spl_set_id": [
+                  "f5e0ce64-605d-487c-a7b9-c00457925d94"
+                ],
+                "package_ndc": [
+                  "45802-509-01",
+                  "45802-737-01",
+                  "45802-997-01"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "f5e0ce64-605d-487c-a7b9-c00457925d94",
+              "spl_product_data_elements": [
+                "clindamycin and benzoyl peroxide clindamycin and benzoyl peroxide clindamycin phosphate clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN benzoyl peroxide benzoyl peroxide BENZOYL PEROXIDE BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) DOCUSATE SODIUM SODIUM HYDROXIDE WATER"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin and benzoyl peroxide topical gel, 1%/5% is indicated for the topical treatment of acne vulgaris."
+              ]
+            },
+            {
+              "effective_time": "20250425",
+              "id": "33a14d92-da84-996c-e063-6394a90ae3b8",
+              "openfda": {
+                "application_number": [
+                  "ANDA216957"
+                ],
+                "brand_name": [
+                  "Clindamycin Hydrochloride"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals,Inc."
+                ],
+                "product_ndc": [
+                  "68071-3582"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "197518"
+                ],
+                "spl_id": [
+                  "33a14d92-da84-996c-e063-6394a90ae3b8"
+                ],
+                "spl_set_id": [
+                  "12dea490-e179-f295-e063-6394a90af4aa"
+                ],
+                "package_ndc": [
+                  "68071-3582-3",
+                  "68071-3582-6",
+                  "68071-3582-4",
+                  "68071-3582-7",
+                  "68071-3582-1"
+                ],
+                "original_packager_product_ndc": [
+                  "68462-143"
+                ],
+                "upc": [
+                  "0368071358230"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "12dea490-e179-f295-e063-6394a90af4aa",
+              "spl_product_data_elements": [
+                "Clindamycin Hydrochloride Clindamycin Hydrochloride LACTOSE MONOHYDRATE MAGNESIUM STEARATE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC TALC TITANIUM DIOXIDE CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN FERROSOFERRIC OXIDE SILICON DIOXIDE STARCH, CORN FD&C BLUE NO. 1 GELATIN, UNSPECIFIED FERRIC OXIDE YELLOW light blue light green G;143"
+              ],
+              "version": "5",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING, before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra- abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride and other antibacterial drugs, clindamycin hydrochloride should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20250424",
+              "id": "dbaca08e-0bce-412b-b46f-2a92bc597d8e",
+              "openfda": {
+                "application_number": [
+                  "ANDA201821"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN PALMITATE HYDROCHLORIDE (Pediatric)"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PALMITATE HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Rising Pharma Holdings, Inc."
+                ],
+                "product_ndc": [
+                  "64980-511"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PALMITATE HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "562266"
+                ],
+                "spl_id": [
+                  "dbaca08e-0bce-412b-b46f-2a92bc597d8e"
+                ],
+                "spl_set_id": [
+                  "0800afad-e4cd-4f70-aaa1-a14547be4729"
+                ],
+                "package_ndc": [
+                  "64980-511-10"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "VN9A8JM7M7"
+                ]
+              },
+              "set_id": "0800afad-e4cd-4f70-aaa1-a14547be4729",
+              "spl_product_data_elements": [
+                "CLINDAMYCIN PALMITATE HYDROCHLORIDE (Pediatric) CLINDAMYCIN PALMITATE HYDROCHLORIDE CLINDAMYCIN PALMITATE HYDROCHLORIDE CLINDAMYCIN ETHYLPARABEN POLOXAMER 188 SUCROSE"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin palmitate hydrochloride for oral solution, USP (Pediatric) (clindamycin palmitate HCl) is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING , before selecting clindamycin the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of Clindamycin palmitate hydrochloride for oral solution (Pediatric) and other antibacterial drugs, clindamycin palmitate hydrochloride for oral solution (Pediatric) should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20250424",
+              "id": "338bc721-434d-cbc2-e063-6394a90abc47",
+              "openfda": {
+                "application_number": [
+                  "NDA216632"
+                ],
+                "brand_name": [
+                  "Cabtreo"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE/BENZOYL PEROXIDE/ADAPALENE"
+                ],
+                "manufacturer_name": [
+                  "Bausch Health US LLC"
+                ],
+                "product_ndc": [
+                  "0187-0006"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "BENZOYL PEROXIDE",
+                  "ADAPALENE"
+                ],
+                "rxcui": [
+                  "2668198",
+                  "2668204"
+                ],
+                "spl_id": [
+                  "338bc721-434d-cbc2-e063-6394a90abc47"
+                ],
+                "spl_set_id": [
+                  "9468da0f-9978-4c58-8135-0274c3415084"
+                ],
+                "package_ndc": [
+                  "0187-0006-10",
+                  "0187-0006-25",
+                  "0187-0006-35"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "W9WZN9A0GM",
+                  "1L4806J2QF"
+                ]
+              },
+              "set_id": "9468da0f-9978-4c58-8135-0274c3415084",
+              "spl_product_data_elements": [
+                "Cabtreo clindamycin phosphate/benzoyl peroxide/adapalene CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) POTASSIUM HYDROXIDE PROPYLENE GLYCOL WATER CLINDAMYCIN PHOSPHATE CLINDAMYCIN BENZOYL PEROXIDE BENZOYL PEROXIDE ADAPALENE ADAPALENE"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE CABTREO is indicated for the topical treatment of acne vulgaris in adult and pediatric patients 12 years of age and older. CABTREO is a combination of clindamycin phosphate (a lincosamide antibacterial), adapalene (a retinoid), and benzoyl peroxide indicated for the topical treatment of acne vulgaris in adult and pediatric patients 12 years of age and older. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20250303",
+              "id": "55359ba6-067b-4e97-8c13-ae3f8dbac818",
+              "openfda": {
+                "application_number": [
+                  "ANDA212466"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Alembic Pharmaceuticals Limited"
+                ],
+                "product_ndc": [
+                  "46708-623"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "2676585"
+                ],
+                "spl_id": [
+                  "55359ba6-067b-4e97-8c13-ae3f8dbac818"
+                ],
+                "spl_set_id": [
+                  "41ab7061-7c3a-4a4c-9c44-16851c97ad00"
+                ],
+                "package_ndc": [
+                  "46708-623-60",
+                  "46708-623-30"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0346708623302"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "41ab7061-7c3a-4a4c-9c44-16851c97ad00",
+              "spl_product_data_elements": [
+                "CLINDAMYCIN PHOSPHATE CLINDAMYCIN PHOSPHATE CLINDAMYCIN PHOSPHATE CLINDAMYCIN ALLANTOIN CARBOMER HOMOPOLYMER TYPE B (ALLYL PENTAERYTHRITOL CROSSLINKED) METHYLPARABEN POLYETHYLENE GLYCOL 400 PROPYLENE GLYCOL SODIUM HYDROXIDE WATER"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin phosphate gel is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20250211",
+              "id": "2de041be-1d37-ee95-e063-6294a90a2091",
+              "openfda": {
+                "application_number": [
+                  "ANDA216957"
+                ],
+                "brand_name": [
+                  "Clindamycin Hydrochloride"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Brisk Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "73614-204"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "197518"
+                ],
+                "spl_id": [
+                  "2de041be-1d37-ee95-e063-6294a90a2091"
+                ],
+                "spl_set_id": [
+                  "2de041be-1d36-ee95-e063-6294a90a2091"
+                ],
+                "package_ndc": [
+                  "73614-204-03"
+                ],
+                "original_packager_product_ndc": [
+                  "68462-143"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "2de041be-1d36-ee95-e063-6294a90a2091",
+              "spl_product_data_elements": [
+                "Clindamycin Hydrochloride Clindamycin Hydrochloride FERROSOFERRIC OXIDE SILICON DIOXIDE STARCH, CORN FD&C BLUE NO. 1 GELATIN, UNSPECIFIED FERRIC OXIDE YELLOW LACTOSE MONOHYDRATE MAGNESIUM STEARATE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC TALC TITANIUM DIOXIDE CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN light blue light green G;143"
+              ],
+              "version": "1",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING, before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra- abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride and other antibacterial drugs, clindamycin hydrochloride should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20250210",
+              "id": "2df8a89c-38e0-c63b-e063-6394a90aaa36",
+              "openfda": {
+                "brand_name": [
+                  "ClindaCare"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN, IBUPROFEN, CHLORHEXIDINE GLUCONATE"
+                ],
+                "manufacturer_name": [
+                  "Brisk Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "73614-922"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "rxcui": [
+                  "197518",
+                  "197807",
+                  "834127"
+                ],
+                "spl_id": [
+                  "2df8a89c-38e0-c63b-e063-6394a90aaa36"
+                ],
+                "spl_set_id": [
+                  "2df8a89c-38df-c63b-e063-6394a90aaa36"
+                ],
+                "package_ndc": [
+                  "73614-922-03",
+                  "73614-201-03",
+                  "73614-203-01",
+                  "73614-204-03"
+                ],
+                "is_original_packager": [
+                  true
+                ]
+              },
+              "set_id": "2df8a89c-38df-c63b-e063-6394a90aaa36",
+              "spl_product_data_elements": [
+                "ClindaCare Clindamycin, Ibuprofen, Chlorhexidine Gluconate Ibuprofen ibuprofen CROSCARMELLOSE SODIUM MAGNESIUM STEARATE STEARIC ACID POLYETHYLENE GLYCOL, UNSPECIFIED SODIUM STARCH GLYCOLATE TYPE A POTATO TALC STARCH, CORN IBUPROFEN IBUPROFEN SILICON DIOXIDE MICROCRYSTALLINE CELLULOSE TITANIUM DIOXIDE CAPLET BI8 Chlorhexidine Gluconate Oral Rinse Chlorhexidine Gluconate Oral Rinse ALCOHOL GLYCERIN WATER FD&C BLUE NO. 1 CHLORHEXIDINE GLUCONATE CHLORHEXIDINE SACCHARIN SODIUM PEG-40 SORBITAN DIISOSTEARATE Chlorhexidine Gluconate Oral Rinse Chlorhexidine Gluconate Oral Rinse ALCOHOL GLYCERIN WATER FD&C BLUE NO. 1 CHLORHEXIDINE GLUCONATE CHLORHEXIDINE SACCHARIN SODIUM PEG-40 SORBITAN DIISOSTEARATE Clindamycin Hydrochloride Clindamycin Hydrochloride CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN SILICON DIOXIDE STARCH, CORN LACTOSE MONOHYDRATE POTASSIUM HYDROXIDE MAGNESIUM STEARATE PROPYLENE GLYCOL SHELLAC TALC GELATIN, UNSPECIFIED FD&C BLUE NO. 1 FERRIC OXIDE YELLOW TITANIUM DIOXIDE FERROSOFERRIC OXIDE LIGHT GREEN G;143 LIGHT BLUE"
+              ],
+              "version": "1"
+            },
+            {
+              "effective_time": "20250130",
+              "id": "ab0a6fe2-5ee0-408c-9e1d-30ce29344d16",
+              "openfda": {
+                "application_number": [
+                  "NDA050793"
+                ],
+                "brand_name": [
+                  "Clindesse"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Padagis Israel Pharmaceuticals Ltd"
+                ],
+                "product_ndc": [
+                  "45802-042"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "VAGINAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309337",
+                  "602427"
+                ],
+                "spl_id": [
+                  "ab0a6fe2-5ee0-408c-9e1d-30ce29344d16"
+                ],
+                "spl_set_id": [
+                  "fe8bb204-f173-44fe-803b-b08f2ec5aa31"
+                ],
+                "package_ndc": [
+                  "45802-042-01",
+                  "45802-042-02"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "fe8bb204-f173-44fe-803b-b08f2ec5aa31",
+              "spl_product_data_elements": [
+                "Clindesse clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN EDETATE DISODIUM GLYCERYL ISOSTEARATE LECITHIN, SOYBEAN METHYLPARABEN MICROCRYSTALLINE WAX MINERAL OIL POLYGLYCERYL-3 OLEATE PROPYLPARABEN SILICON DIOXIDE SORBITOL WATER"
+              ],
+              "version": "12",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Clindesse is a lincosamide antibacterial indicated for the treatment of bacterial vaginosis in non-pregnant women ( 1.1 ) 1.1 Treatment of Bacterial Vaginosis Clindesse is indicated for the treatment of bacterial vaginosis (formerly referred to as Haemophilus vaginitis, Gardnerella vaginitis, nonspecific vaginitis, Corynebacterium vaginitis, or anaerobic vaginosis) in non-pregnant women."
+              ]
+            },
+            {
+              "effective_time": "20250102",
+              "id": "3d9aef28-a7ba-47ea-83f0-87f2f2530f7f",
+              "openfda": {
+                "application_number": [
+                  "ANDA211872"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Solaris Pharma Corporation"
+                ],
+                "product_ndc": [
+                  "73473-300"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "2676585"
+                ],
+                "spl_id": [
+                  "3d9aef28-a7ba-47ea-83f0-87f2f2530f7f"
+                ],
+                "spl_set_id": [
+                  "b46941a9-e75f-48f7-b426-03f307499713"
+                ],
+                "package_ndc": [
+                  "73473-300-60",
+                  "73473-300-30"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "b46941a9-e75f-48f7-b426-03f307499713",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate clindamycin phosphate CLINDAMYCIN PHOSPHATE CLINDAMYCIN"
+              ],
+              "version": "9",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin phosphate gel, 1% is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS )."
+              ]
+            },
+            {
+              "effective_time": "20250102",
+              "id": "b52c449c-1499-46c3-a10a-3e803c307af2",
+              "openfda": {
+                "application_number": [
+                  "ANDA212845"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Tretinoin"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND TRETINOIN"
+                ],
+                "manufacturer_name": [
+                  "Solaris Pharma Corporation"
+                ],
+                "product_ndc": [
+                  "73473-306"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "TRETINOIN"
+                ],
+                "rxcui": [
+                  "882548"
+                ],
+                "spl_id": [
+                  "b52c449c-1499-46c3-a10a-3e803c307af2"
+                ],
+                "spl_set_id": [
+                  "c3ad6c2d-d106-464d-8e27-67ae94793e88"
+                ],
+                "package_ndc": [
+                  "73473-306-30",
+                  "73473-306-60"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175607",
+                  "M0018962"
+                ],
+                "pharm_class_epc": [
+                  "Retinoid [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Retinoids [CS]"
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "5688UTC01R"
+                ]
+              },
+              "set_id": "c3ad6c2d-d106-464d-8e27-67ae94793e88",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Tretinoin clindamycin phosphate and tretinoin CLINDAMYCIN PHOSPHATE CLINDAMYCIN TRETINOIN TRETINOIN"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE Clindamycin phosphate and tretinoin gel is indicated for the topical treatment of acne vulgaris in patients 12 years and older. Clindamycin phosphate and tretinoin gel is a lincosamide antibiotic and retinoid combination product indicated for the topical treatment of acne vulgaris in patients 12 years and older. ( 1 )"
+              ]
+            },
+            {
+              "effective_time": "20241231",
+              "id": "2a99aae5-c901-7940-e063-6294a90a4146",
+              "openfda": {
+                "application_number": [
+                  "ANDA065061"
+                ],
+                "brand_name": [
+                  "Clindamycin HCL"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HCL"
+                ],
+                "manufacturer_name": [
+                  "Advanced Rx of Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "80425-0103"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "284215"
+                ],
+                "spl_id": [
+                  "2a99aae5-c901-7940-e063-6294a90a4146"
+                ],
+                "spl_set_id": [
+                  "b43dc396-17ef-a523-e053-2a95a90ac872"
+                ],
+                "package_ndc": [
+                  "80425-0103-1"
+                ],
+                "original_packager_product_ndc": [
+                  "63304-693"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "b43dc396-17ef-a523-e053-2a95a90ac872",
+              "spl_product_data_elements": [
+                "Clindamycin HCL Clindamycin HCL CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN RX693"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "Indications and Usage Section INDICATIONS AND USAGE Clindamycin hydrochloride capsules, USP are indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin hydrochloride capsules, USP are also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING, before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride capsules, USP and other antibacterial drugs, clindamycin hydrochloride capsules, USP should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20241231",
+              "id": "2a999573-1034-813a-e063-6294a90a49b1",
+              "openfda": {
+                "application_number": [
+                  "ANDA065442"
+                ],
+                "brand_name": [
+                  "Clindamycin HCL"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HCL"
+                ],
+                "manufacturer_name": [
+                  "Advanced Rx Pharmacy of Tennessee, LLC"
+                ],
+                "product_ndc": [
+                  "80425-0145"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "284215"
+                ],
+                "spl_id": [
+                  "2a999573-1034-813a-e063-6294a90a49b1"
+                ],
+                "spl_set_id": [
+                  "c46cac0a-0c36-02fa-e053-2995a90a772b"
+                ],
+                "package_ndc": [
+                  "80425-0145-1",
+                  "80425-0145-2",
+                  "80425-0145-3"
+                ],
+                "original_packager_product_ndc": [
+                  "65862-186"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "c46cac0a-0c36-02fa-e053-2995a90a772b",
+              "spl_product_data_elements": [
+                "Clindamycin HCL Clindamycin HCL CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN C;40"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "Indications and Usage Section INDICATIONS AND USAGE Clindamycin hydrochloride capsules are indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin hydrochloride capsules are also indicated in the treatment of seri­ous infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING, before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastroin­testinal tract); infections of the female pelvis and geni­tal tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; seri­ous skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to deter­mine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride and other antibacterial drugs, clindamycin hydrochloride should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacte­ria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20241226",
+              "id": "2a313eb4-4c20-16d2-e063-6394a90ab025",
+              "openfda": {
+                "application_number": [
+                  "ANDA216957"
+                ],
+                "brand_name": [
+                  "Clindamycin Hydrochloride"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "NuCare Pharmaceuticals, Inc."
+                ],
+                "product_ndc": [
+                  "68071-3681"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "197518"
+                ],
+                "spl_id": [
+                  "2a313eb4-4c20-16d2-e063-6394a90ab025"
+                ],
+                "spl_set_id": [
+                  "2178249b-a9fe-5015-e063-6294a90a9ff4"
+                ],
+                "package_ndc": [
+                  "68071-3681-6",
+                  "68071-3681-4"
+                ],
+                "original_packager_product_ndc": [
+                  "68462-143"
+                ],
+                "upc": [
+                  "0368071368161"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "2178249b-a9fe-5015-e063-6294a90a9ff4",
+              "spl_product_data_elements": [
+                "Clindamycin Hydrochloride Clindamycin Hydrochloride STARCH, CORN FD&C BLUE NO. 1 GELATIN, UNSPECIFIED FERRIC OXIDE YELLOW LACTOSE MONOHYDRATE MAGNESIUM STEARATE POTASSIUM HYDROXIDE PROPYLENE GLYCOL SHELLAC TALC TITANIUM DIOXIDE CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN FERROSOFERRIC OXIDE SILICON DIOXIDE light blue light green G;143"
+              ],
+              "version": "3",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING, before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra- abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride and other antibacterial drugs, clindamycin hydrochloride should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20241218",
+              "id": "5fd32756-e7e4-4d84-bc33-bf64234d4300",
+              "openfda": {
+                "application_number": [
+                  "ANDA207402"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "manufacturer_name": [
+                  "Quality Care Products, LLC"
+                ],
+                "product_ndc": [
+                  "55700-761"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN HYDROCHLORIDE"
+                ],
+                "rxcui": [
+                  "284215"
+                ],
+                "spl_id": [
+                  "5fd32756-e7e4-4d84-bc33-bf64234d4300"
+                ],
+                "spl_set_id": [
+                  "1d562ae9-5a9a-4fed-8cc7-3f30fb40f957"
+                ],
+                "package_ndc": [
+                  "55700-761-21",
+                  "55700-761-30",
+                  "55700-761-40"
+                ],
+                "original_packager_product_ndc": [
+                  "42571-252"
+                ],
+                "unii": [
+                  "T20OQ1YN1W"
+                ]
+              },
+              "set_id": "1d562ae9-5a9a-4fed-8cc7-3f30fb40f957",
+              "spl_product_data_elements": [
+                "CLINDAMYCIN HYDROCHLORIDE Clindamycin hydrochloride LACTOSE MONOHYDRATE MAGNESIUM STEARATE STARCH, CORN TALC FD&C BLUE NO. 1 TITANIUM DIOXIDE GELATIN SHELLAC PROPYLENE GLYCOL AMMONIA FERROSOFERRIC OXIDE POTASSIUM HYDROXIDE CLINDAMYCIN HYDROCHLORIDE CLINDAMYCIN Light blue capsule M;42"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "INDICATIONS AND USAGE Clindamycin is indicated in the treatment of serious infections caused by susceptible anaerobic bacteria. Clindamycin is also indicated in the treatment of serious infections due to susceptible strains of streptococci, pneumococci, and staphylococci. Its use should be reserved for penicillin-allergic patients or other patients for whom, in the judgment of the physician, a penicillin is inappropriate. Because of the risk of colitis, as described in the BOXED WARNING , before selecting clindamycin, the physician should consider the nature of the infection and the suitability of less toxic alternatives (e.g., erythromycin). Anaerobes: Serious respiratory tract infections such as empyema, anaerobic pneumonitis, and lung abscess; serious skin and soft tissue infections; septicemia; intra-abdominal infections such as peritonitis and intra-abdominal abscess (typically resulting from anaerobic organisms resident in the normal gastrointestinal tract); infections of the female pelvis and genital tract such as endometritis, nongonococcal tubo-ovarian abscess, pelvic cellulitis, and postsurgical vaginal cuff infection. Streptococci: Serious respiratory tract infections; serious skin and soft tissue infections. Staphylococci: Serious respiratory tract infections; serious skin and soft tissue infections. Pneumococci: Serious respiratory tract infections. Bacteriologic studies should be performed to determine the causative organisms and their susceptibility to clindamycin. To reduce the development of drug-resistant bacteria and maintain the effectiveness of clindamycin hydrochloride capsules USP and other antibacterial drugs, clindamycin hydrochloride capsules USP should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy."
+              ]
+            },
+            {
+              "effective_time": "20241126",
+              "id": "f53d71f1-24d4-4601-8aa5-d427ecb51e8a",
+              "openfda": {
+                "application_number": [
+                  "ANDA210794"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate and Benzoyl Peroxide"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE AND BENZOYL PEROXIDE"
+                ],
+                "manufacturer_name": [
+                  "Zydus Lifesciences Limited"
+                ],
+                "product_ndc": [
+                  "70771-1450"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE",
+                  "BENZOYL PEROXIDE"
+                ],
+                "rxcui": [
+                  "358917"
+                ],
+                "spl_id": [
+                  "f53d71f1-24d4-4601-8aa5-d427ecb51e8a"
+                ],
+                "spl_set_id": [
+                  "cc45f9bc-4639-4d95-b12d-01f6504592bb"
+                ],
+                "package_ndc": [
+                  "70771-1450-4"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8",
+                  "W9WZN9A0GM"
+                ]
+              },
+              "set_id": "cc45f9bc-4639-4d95-b12d-01f6504592bb",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate and Benzoyl Peroxide Clindamycin Phosphate and Benzoyl Peroxide CLINDAMYCIN PHOSPHATE CLINDAMYCIN BENZOYL PEROXIDE BENZOYL PEROXIDE CARBOMER HOMOPOLYMER TYPE C (ALLYL PENTAERYTHRITOL CROSSLINKED) DIMETHICONE DISODIUM LAURYL SULFOSUCCINATE EDETATE SODIUM GLYCERIN METHYLPARABEN POLOXAMER 182 WATER SILICON DIOXIDE SODIUM HYDROXIDE WHITE TO OFF-WHITE"
+              ],
+              "version": "4"
+            },
+            {
+              "effective_time": "20241111",
+              "id": "d63bb7d0-8fc2-4c01-8422-1dc9389b830f",
+              "openfda": {
+                "application_number": [
+                  "NDA050782"
+                ],
+                "brand_name": [
+                  "Clindamycin Phosphate"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Oceanside Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "68682-462"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309332"
+                ],
+                "spl_id": [
+                  "d63bb7d0-8fc2-4c01-8422-1dc9389b830f"
+                ],
+                "spl_set_id": [
+                  "7fd5e0a2-159b-4147-947e-944eeebc1783"
+                ],
+                "package_ndc": [
+                  "68682-462-75"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "set_id": "7fd5e0a2-159b-4147-947e-944eeebc1783",
+              "spl_product_data_elements": [
+                "Clindamycin Phosphate Clindamycin Phosphate CARBOMER HOMOPOLYMER TYPE A (ALLYL PENTAERYTHRITOL CROSSLINKED) METHYLPARABEN POLYETHYLENE GLYCOL 400 PROPYLENE GLYCOL WATER SODIUM HYDROXIDE CLINDAMYCIN PHOSPHATE CLINDAMYCIN"
+              ],
+              "version": "4",
+              "indications_and_usage": [
+                "CLINICAL STUDIES In one 12-week multicenter, randomized, evaluator-blind, vehicle-controlled, parallel comparison clinical trial in which patients used Clindamycin Phosphate Topical Gel, 1%, once daily or the vehicle gel once daily, in the treatment of acne vulgaris of mild to moderate severity, Clindamycin Phosphate Topical Gel applied once daily was more effective than the vehicle applied once daily. The mean percent reductions in lesion counts at the end of treatment in this study are shown in the following table: Lesions Clindamycin Phosphate Topical Gel QD N=162 Vehicle Gel QD N=82 Inflammatory 51% 40% P<0.05 Noninflammatory 25% 12% Total 38% 27% There was a trend in the investigator’s global assessment of the results, which favored Clindamycin Phosphate Topical Gel QD over the vehicle QD. In a contact sensitization study, four of the 200 subjects appeared to develop suggestive evidence of allergic contact sensitization to Clindamycin Phosphate Topical Gel. There was no signal for contact sensitization in the clinical trials under normal use conditions."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

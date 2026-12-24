@@ -1,4 +1,5 @@
 //! Source-owned disease facts without identity choice or cross-provider fallback.
+mod epidemiology;
 mod hpo;
 /// Source-native Monarch association pages.
 pub(crate) mod monarch;
@@ -6,6 +7,7 @@ pub(crate) mod monarch;
 pub(crate) mod mydisease;
 mod name_listing;
 mod name_search;
+mod named;
 mod obsolete;
 /// OLS source-owned identity and discovery outcomes.
 pub(crate) mod ols;
@@ -43,6 +45,7 @@ pub(crate) fn get(cx: &Ctx<'_>, query: &DiseaseGet) -> Outcome {
         (biomcp_types::DiseaseId::Concept(id), DiseaseSource::Orphadata) => {
             orphadata::get(cx, query, id)
         }
+        (biomcp_types::DiseaseId::Name(name), _) => named::get(cx, query, name),
         (biomcp_types::DiseaseId::SeerSite(id), biomcp_types::DiseaseSource::Seer) => {
             seer::get(cx, query, id)
         }

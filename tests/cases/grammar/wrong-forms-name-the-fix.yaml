@@ -2,10 +2,15 @@
   "feature": "query-validation",
   "live_check": "Recorded article body and local argument validation.",
   "replay": "article/fulltext/part-range",
-  "story": "Wrong forms agents typed in the baseline are refused with the argument at fault and the call that works: a section under another name, a label heading or source typed as a section, a record word in the section's place, words split from one value, text where the command takes none (said as text outside an option, not a refused value, 1081), a source typed as an option, and a section the default source lacks.",
+  "story": "Wrong forms agents typed in the baseline are refused with the argument at fault and the call that works: a section under another name, a label heading or source typed as a section, a record word in the section's place, words split from one value, text where the command takes none (said as text outside an option, not a refused value, 1081), a source typed as an option, and a section the named source lacks.",
   "steps": [
     {
-      "run": ["get", "article", "28944238", "text"],
+      "run": [
+        "get",
+        "article",
+        "28944238",
+        "text"
+      ],
       "expect": {
         "/status": "complete",
         "/result/content/data/part": 1
@@ -264,7 +269,9 @@
         "get",
         "disease",
         "OMIM:621585",
-        "genes"
+        "genes",
+        "--source",
+        "mydisease"
       ],
       "exit": 2,
       "is_error": true,

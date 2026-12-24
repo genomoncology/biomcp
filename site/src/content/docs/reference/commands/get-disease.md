@@ -10,7 +10,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get disease
 kind: reference
-verified: 2026-12-21
+verified: 2026-12-23
 ---
 
 Get disease details and source statistics. Sources: clingen, gencc, monarch, mydisease, ols, orphadata, seer.
@@ -40,7 +40,7 @@ biomcp get disease [OPTIONS] <id> [section]
 | `--source` | string | no |  | `ols`, `mydisease`, `monarch`, `seer`, `orphadata`, `clingen`, `gencc` | Default MyDisease. Gene validity uses both. Value form: string; try seer. |
 | `--source-title-prefix` | boolean | no |  |  | Match publisher titles starting with ID text. Gene validity only. Value form: boolean. |
 | `--submitter` | string | no |  |  | Exact GenCC submitter or ClinGen panel. Value form: string; try 'Other Expert Panel'. |
-| `id` (position 1) | string | yes |  |  | Disease CURIE, SEER site code or name, or exact curation name.<br />Form: get disease ID SECTION; not --id. |
+| `id` (position 1) | string | yes |  |  | Disease CURIE or exact MONDO name, SEER site code or name, or exact curation name.<br />Form: get disease ID SECTION; not --id. |
 | `section` (position 2) | string | no |  | `synonyms`, `xrefs`, `hierarchy`, `genes`, `phenotypes`, `incidence`, `survival`, `prevalence`, `gene-validity` | Omit for the card… (full rule with the sections).<br />Form: get disease ID SECTION; not --section. |
 
 ## Sections

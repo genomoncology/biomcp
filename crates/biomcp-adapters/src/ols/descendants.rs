@@ -1,5 +1,5 @@
 //! Checked MONDO is-a descendants used to select native curation rows.
-use super::{SPEC, raw};
+use super::{SPEC, exact_labels};
 use biodata::Curie;
 use biomcp_fetch::{Arg, BadReply, Freshness, Input, Leg, Read, Reply, RequestError, bad_reply};
 use biomcp_types::{DiseaseId, DiseaseOntology, NumericDiseaseId, Source};
@@ -48,90 +48,21 @@ pub fn descendants(leg: &Leg<'_>, id: &DiseaseId) -> Result<DescendantLookup, Re
             _ => return Ok(DescendantLookup::NoMondo),
         },
         DiseaseId::CurationName(name) => {
-            let (candidates, exact) = exact_labels(leg, name.as_str())?;
+            let candidates = exact_labels(leg, name.as_str())?;
             match candidates.as_slice() {
-                [id] if exact => id.clone(),
+                [one] if one.labelled => one.id.clone(),
                 [] | [_] => return Ok(DescendantLookup::NoMondo),
-                _ => return Ok(DescendantLookup::Ambiguous(candidates)),
+                _ => {
+                    return Ok(DescendantLookup::Ambiguous(
+                        candidates.into_iter().map(|disease| disease.id).collect(),
+                    ));
+                }
             }
         }
-        DiseaseId::SeerSite(_) => return Ok(DescendantLookup::NoMondo),
+        DiseaseId::SeerSite(_) | DiseaseId::Name(_) => return Ok(DescendantLookup::NoMondo),
     };
     let (ids, total) = pages(leg, root.as_str())?;
     Ok(DescendantLookup::Checked(Descendants { root, ids, total }))
-}
-
-fn exact_labels(leg: &Leg<'_>, label: &str) -> Result<(Vec<Curie>, bool), RequestError> {
-    let endpoint = SPEC.get("/api/search").fresh(Freshness::Days(1));
-    let mut candidates = Vec::new();
-    let mut seen = BTreeSet::new();
-    let mut total = None;
-    let mut exact = false;
-    let mut offset = 0;
-    loop {
-        let mut params = vec![
-            ("q", Arg::Text(label)),
-            ("ontology", Arg::Text("mondo")),
-            ("exact", Arg::Text("true")),
-            ("rows", Arg::Num(PAGE_SIZE)),
-        ];
-        if offset > 0 {
-            params.push(("start", Arg::Num(offset)));
-        }
-        let page = leg
-            .call(
-                &endpoint,
-                Input::Params(&params),
-                Read::<raw::Search>::json().check(&|reply| {
-                    let page = &reply.response;
-                    if u64::from(page.start) != offset
-                        || total.is_some_and(|total| total != page.total)
-                        || page.docs.len() as u64
-                            != page.total.saturating_sub(offset).min(PAGE_SIZE)
-                    {
-                        return Err(BadReply);
-                    }
-                    Ok(())
-                }),
-            )?
-            .value
-            .response;
-        total = Some(page.total);
-        offset += page.docs.len() as u64;
-        for hit in page.docs {
-            if let Some(id) = active_mondo(&hit)
-                && seen.insert(id.as_str().to_ascii_lowercase())
-            {
-                exact |= hit
-                    .label
-                    .as_ref()
-                    .and_then(crate::raw::Field::as_ref)
-                    .is_some_and(|value| value.as_str().eq_ignore_ascii_case(label));
-                candidates.push(id);
-            }
-        }
-        if offset >= page.total {
-            return Ok((candidates, exact));
-        }
-    }
-}
-
-fn active_mondo(hit: &raw::Hit) -> Option<Curie> {
-    if hit.ontology_name != "mondo"
-        || hit.is_obsolete.as_ref().and_then(crate::raw::Field::as_ref) == Some(&true)
-    {
-        return None;
-    }
-    hit.obo_id
-        .as_ref()
-        .and_then(crate::raw::Field::as_ref)
-        .filter(|id| {
-            matches!(
-                NumericDiseaseId::parse(id.as_str()),
-                Some(NumericDiseaseId::Mondo(_))
-            )
-        })
-        .cloned()
 }
 
 fn pages(leg: &Leg<'_>, root: &str) -> Result<(BTreeSet<String>, u64), RequestError> {

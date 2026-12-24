@@ -39,6 +39,7 @@ fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
         out.push_str(note);
         out.push_str("\n\n");
     }
+    opened(value, form, &mut out);
     if value.get("status").and_then(Value::as_str) == Some("absent")
         && !value
             .pointer("/result/population")
@@ -104,6 +105,29 @@ fn write(value: &Value, form: Form) -> io::Result<Vec<u8>> {
     }
     Ok(out.into_bytes())
 }
+/// Put first which disease a name opened, and why. The reply states it on the source that settled
+/// it, after a result that can run to pages (1665).
+fn opened(reply: &Value, form: Form, out: &mut String) {
+    let notices = reply
+        .pointer("/sources/0/notices")
+        .and_then(Value::as_array)
+        .filter(|_| schema_id(reply).starts_with("biomcp.disease-"));
+    let opened = |message: &&Value| {
+        message
+            .as_str()
+            .is_some_and(|text| text.starts_with("Opened "))
+    };
+    if let Some(message) = notices
+        .into_iter()
+        .flatten()
+        .filter_map(|notice| notice.get("message"))
+        .find(opened)
+    {
+        out.push_str(&form.block(&plain(message)));
+        out.push_str("\n\n");
+    }
+}
+
 fn schema_id(value: &Value) -> &str {
     value
         .get("schema")

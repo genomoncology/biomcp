@@ -1,0 +1,38 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 8,
+              "published_date": "Oct 29, 2026",
+              "title": "FAVLYXA (FLUOROURACIL) INJECTION, SOLUTION [AVYXA PHARMA, LLC]",
+              "setid": "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 22, 2026 08:34:31PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

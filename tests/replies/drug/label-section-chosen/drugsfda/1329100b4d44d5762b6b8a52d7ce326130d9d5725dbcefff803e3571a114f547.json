@@ -1,0 +1,764 @@
+{
+  "method": "GET",
+  "source": "drugsfda",
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28%22NDA050782%22%20OR%20%22NDA050793%22%20OR%20%22NDA208083%22%20OR%20%22NDA215650%22%29%20AND%20products.reference_drug%3A%22Yes%22&limit=50",
+  "exchanges": [
+    {
+      "fetched": 1798059783,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 174,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-22",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 4
+            }
+          },
+          "results": [
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20230306",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "73695",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/215650Orig1s003Corrected_ltr.pdf",
+                      "date": "20230420",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "73699",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215650s003lbl.pdf",
+                      "date": "20230307",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20211207",
+                  "review_priority": "PRIORITY",
+                  "submission_class_code": "TYPE 5",
+                  "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+                  "application_docs": [
+                    {
+                      "id": "69512",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215650s000lbl.pdf",
+                      "date": "20211207",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "69514",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/215650Orig1s000ltr.pdf",
+                      "date": "20211208",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "71182",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/215650Orig1s000TOC.html",
+                      "date": "20220601",
+                      "type": "Review"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA215650",
+              "sponsor_name": "ORGANON LLC",
+              "openfda": {
+                "application_number": [
+                  "NDA215650"
+                ],
+                "brand_name": [
+                  "XACIATO"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Organon LLC"
+                ],
+                "product_ndc": [
+                  "78206-189"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "VAGINAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "2587810",
+                  "2587815"
+                ],
+                "spl_id": [
+                  "1319a6c2-eed2-49b6-9ec8-85d44fae9b91"
+                ],
+                "spl_set_id": [
+                  "0423007f-28fa-4159-bf58-9174626d2347"
+                ],
+                "package_ndc": [
+                  "78206-189-01"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "XACIATO",
+                  "active_ingredients": [
+                    {
+                      "name": "CLINDAMYCIN PHOSPHATE",
+                      "strength": "EQ 2% BASE"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "GEL",
+                  "route": "VAGINAL",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20001127",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 3",
+                  "submission_class_code_description": "Type 3 - New Dosage Form",
+                  "application_docs": [
+                    {
+                      "id": "39325",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2001/50782lbl.pdf",
+                      "date": "20030502",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "22237",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2000/50-782_Clindagel.html",
+                      "date": "20040715",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "30529",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2000/50782LTR-LBL.PDF",
+                      "date": "20001127",
+                      "type": "Letter"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA050782",
+              "sponsor_name": "BAUSCH",
+              "openfda": {
+                "application_number": [
+                  "NDA050782"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Oceanside Pharmaceuticals"
+                ],
+                "product_ndc": [
+                  "68682-462"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309332"
+                ],
+                "spl_id": [
+                  "d63bb7d0-8fc2-4c01-8422-1dc9389b830f"
+                ],
+                "spl_set_id": [
+                  "7fd5e0a2-159b-4147-947e-944eeebc1783"
+                ],
+                "package_ndc": [
+                  "68682-462-75"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "CLINDAGEL",
+                  "active_ingredients": [
+                    {
+                      "name": "CLINDAMYCIN PHOSPHATE",
+                      "strength": "EQ 1% BASE"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "GEL",
+                  "route": "TOPICAL",
+                  "marketing_status": "Prescription",
+                  "te_code": "AB2"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "18",
+                  "submission_status": "AP",
+                  "submission_status_date": "20130409",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "22",
+                  "submission_status": "AP",
+                  "submission_status_date": "20170118",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "14",
+                  "submission_status": "AP",
+                  "submission_status_date": "20101215",
+                  "review_priority": "UNKNOWN",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "30565",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2010/050793s014ltr.pdf",
+                      "date": "20101221",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "39342",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2010/050793s014lbl.pdf",
+                      "date": "20101216",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "20",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160211",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20041130",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 5",
+                  "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+                  "application_docs": [
+                    {
+                      "id": "42741",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/050793s000_ClinesseTOC.html",
+                      "date": "20060926",
+                      "type": "Review"
+                    },
+                    {
+                      "id": "18264",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2004/050793lbl.pdf",
+                      "date": "20041203",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "30564",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2004/050793ltr.pdf",
+                      "date": "20041206",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "19",
+                  "submission_status": "AP",
+                  "submission_status_date": "20140922",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "33",
+                  "submission_status": "AP",
+                  "submission_status_date": "20250130",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "80992",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/050793s033lbl.pdf",
+                      "date": "20250205",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "81080",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/050793Orig1s033ltr.pdf",
+                      "date": "20250206",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "17",
+                  "submission_status": "AP",
+                  "submission_status_date": "20130116",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "31",
+                  "submission_status": "AP",
+                  "submission_status_date": "20231103",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "76379",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/050793Orig1s031ltr.pdf",
+                      "date": "20231106",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "76390",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/050793s031lbl.pdf",
+                      "date": "20231106",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "15",
+                  "submission_status": "AP",
+                  "submission_status_date": "20120215",
+                  "review_priority": "UNKNOWN",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "39343",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/050793s015lbl.pdf",
+                      "date": "20120217",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "8301",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2012/050793s015ltr.pdf",
+                      "date": "20120223",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "21",
+                  "submission_status": "AP",
+                  "submission_status_date": "20160301",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "MANUF (CMC)",
+                  "submission_class_code_description": "Manufacturing (CMC)"
+                }
+              ],
+              "application_number": "NDA050793",
+              "sponsor_name": "PADAGIS US",
+              "openfda": {
+                "application_number": [
+                  "NDA050793"
+                ],
+                "brand_name": [
+                  "CLINDESSE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Padagis Israel Pharmaceuticals Ltd"
+                ],
+                "product_ndc": [
+                  "45802-042"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "VAGINAL"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309337",
+                  "602427"
+                ],
+                "spl_id": [
+                  "ab0a6fe2-5ee0-408c-9e1d-30ce29344d16"
+                ],
+                "spl_set_id": [
+                  "fe8bb204-f173-44fe-803b-b08f2ec5aa31"
+                ],
+                "package_ndc": [
+                  "45802-042-01",
+                  "45802-042-02"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "CLINDESSE",
+                  "active_ingredients": [
+                    {
+                      "name": "CLINDAMYCIN PHOSPHATE",
+                      "strength": "EQ 2% BASE"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "CREAM",
+                  "route": "VAGINAL",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            },
+            {
+              "submissions": [
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "4",
+                  "submission_status": "AP",
+                  "submission_status_date": "20210218",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "66300",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/208083s004lbl.pdf",
+                      "date": "20210219",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "66308",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/208083Orig1s004ltr.pdf",
+                      "date": "20210222",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "ORIG",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20170420",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "TYPE 5",
+                  "submission_class_code_description": "Type 5 - New Formulation or New Manufacturer",
+                  "application_docs": [
+                    {
+                      "id": "48072",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/208083lbl.pdf",
+                      "date": "20170421",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "48080",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2017/208083Orig1s000ltr.pdf",
+                      "date": "20170421",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "48821",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2017/208083Orig1s000TOC.html",
+                      "date": "20170626",
+                      "type": "Review"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "12",
+                  "submission_status": "AP",
+                  "submission_status_date": "20261208",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "87961",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/208083Orig1s012ltr.pdf",
+                      "date": "20261210",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "88012",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/208083s012lbl.pdf",
+                      "date": "20261216",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "7",
+                  "submission_status": "AP",
+                  "submission_status_date": "20220901",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "71998",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/208083Orig1s006,s007,s008ltr.pdf",
+                      "date": "20220902",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "72005",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/208083s006s007s008lbl.pdf",
+                      "date": "20220902",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "3",
+                  "submission_status": "AP",
+                  "submission_status_date": "20190801",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "59552",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/208083s003lbl.pdf",
+                      "date": "20190802",
+                      "type": "Label"
+                    },
+                    {
+                      "id": "59567",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/208083Orig1s003ltr.pdf",
+                      "date": "20190802",
+                      "type": "Letter"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "1",
+                  "submission_status": "AP",
+                  "submission_status_date": "20171219",
+                  "submission_public_notes": "Please see <a href=\"https://www.fda.gov/STIC/\">www.fda.gov/STIC</a> for labeling requirements on susceptibility test interpretive criteria for systemic antibacterial and antifungal drugs.",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling"
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "8",
+                  "submission_status": "AP",
+                  "submission_status_date": "20220901",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "71999",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/208083Orig1s006,s007,s008ltr.pdf",
+                      "date": "20220902",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "72006",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/208083s006s007s008lbl.pdf",
+                      "date": "20220902",
+                      "type": "Label"
+                    }
+                  ]
+                },
+                {
+                  "submission_type": "SUPPL",
+                  "submission_number": "6",
+                  "submission_status": "AP",
+                  "submission_status_date": "20220901",
+                  "review_priority": "STANDARD",
+                  "submission_class_code": "LABELING",
+                  "submission_class_code_description": "Labeling",
+                  "application_docs": [
+                    {
+                      "id": "71997",
+                      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/208083Orig1s006,s007,s008ltr.pdf",
+                      "date": "20220902",
+                      "type": "Letter"
+                    },
+                    {
+                      "id": "72004",
+                      "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/208083s006s007s008lbl.pdf",
+                      "date": "20220902",
+                      "type": "Label"
+                    }
+                  ]
+                }
+              ],
+              "application_number": "NDA208083",
+              "sponsor_name": "BAXTER HLTHCARE CORP",
+              "openfda": {
+                "application_number": [
+                  "NDA208083"
+                ],
+                "brand_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "generic_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "manufacturer_name": [
+                  "Baxter Healthcare Company"
+                ],
+                "product_ndc": [
+                  "0338-9545",
+                  "0338-9549",
+                  "0338-9553"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "INTRAVENOUS"
+                ],
+                "substance_name": [
+                  "CLINDAMYCIN PHOSPHATE"
+                ],
+                "rxcui": [
+                  "309335",
+                  "309336",
+                  "309339"
+                ],
+                "spl_id": [
+                  "b0a47c5e-911b-4b12-a0d1-a4425f173eec"
+                ],
+                "spl_set_id": [
+                  "44fa506b-90ac-42de-831b-5f3f1a500fc0"
+                ],
+                "package_ndc": [
+                  "0338-9545-50",
+                  "0338-9545-24",
+                  "0338-9549-50",
+                  "0338-9549-24",
+                  "0338-9553-50",
+                  "0338-9553-24"
+                ],
+                "unii": [
+                  "EH6D7113I8"
+                ]
+              },
+              "products": [
+                {
+                  "product_number": "003",
+                  "reference_drug": "Yes",
+                  "brand_name": "CLINDAMYCIN PHOSPHATE IN 0.9% SODIUM CHLORIDE",
+                  "active_ingredients": [
+                    {
+                      "name": "CLINDAMYCIN PHOSPHATE",
+                      "strength": "EQ 900MG BASE/50ML (EQ 18MG BASE/ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "INTRAVENOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "001",
+                  "reference_drug": "Yes",
+                  "brand_name": "CLINDAMYCIN PHOSPHATE IN 0.9% SODIUM CHLORIDE",
+                  "active_ingredients": [
+                    {
+                      "name": "CLINDAMYCIN PHOSPHATE",
+                      "strength": "EQ 300MG BASE/50ML (EQ 6MG BASE/ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "INTRAVENOUS",
+                  "marketing_status": "Prescription"
+                },
+                {
+                  "product_number": "002",
+                  "reference_drug": "Yes",
+                  "brand_name": "CLINDAMYCIN PHOSPHATE IN 0.9% SODIUM CHLORIDE",
+                  "active_ingredients": [
+                    {
+                      "name": "CLINDAMYCIN PHOSPHATE",
+                      "strength": "EQ 600MG BASE/50ML (EQ 12MG BASE/ML)"
+                    }
+                  ],
+                  "reference_standard": "Yes",
+                  "dosage_form": "SOLUTION",
+                  "route": "INTRAVENOUS",
+                  "marketing_status": "Prescription"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

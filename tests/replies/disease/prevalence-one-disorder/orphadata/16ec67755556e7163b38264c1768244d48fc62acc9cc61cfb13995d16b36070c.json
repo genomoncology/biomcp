@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "orphadata",
+  "url": "https://api.orphadata.com/rd-epidemiology/orphacodes/807",
+  "exchanges": [
+    {
+      "status": 404,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "error": {
+            "code": 404,
+            "message": "message to define",
+            "type": "Query not found"
+          }
+        }
+      }
+    }
+  ]
+}

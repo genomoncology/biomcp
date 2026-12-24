@@ -1,0 +1,142 @@
+{
+  "feature": "disease-orphadata",
+  "live_check": "public",
+  "story": "A person who asks for a disease's prevalence gets Orphanet's estimates with no source to name and no file to download: with no stored copy, BioMCP reads the two pages Orphanet publishes for each record MONDO links the disease to. One reply reads three records at most, names the rest and offers each, and it names any it read that Orphanet has nothing for. The answer is the same by name and by number.",
+  "verified": "tests/replies/disease/prevalence-one-disorder/provenance.json records the live OLS and MyDisease replies of 2026-12-23. The Orphanet pages are made up in the shape of that day's, because real Orphadata replies do not belong in this repo; README.md there says what was kept. That day the two real cystic fibrosis pages were about 21 KB and 1 KB. MONDO linked cystic fibrosis to one Orphanet record, Marfan syndrome to two, and MONDO:0015912 to five; of its first three, Orphanet had pages for ORPHA:182050 only. BioMCP 1.0.1 refused the name and the number, and with the source named it downloaded two whole files and failed (1665).",
+  "replay": "disease/prevalence-one-disorder",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "disease",
+        "cystic fibrosis",
+        "prevalence"
+      ],
+      "mcp": [
+        "get",
+        "disease",
+        "cystic fibrosis",
+        "prevalence"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0009061",
+        "/query/source": "orphadata",
+        "/result/items/0/id": "Orphanet:586",
+        "/result/items/0/prevalence": {
+          "count": 3
+        },
+        "/result/items/0/prevalence/1/value": "12.5",
+        "/result/items/0/prevalence/1/geography": "SYNTHETIC REGION B",
+        "/result/items/0/onset": [
+          "Childhood",
+          "Adult"
+        ],
+        "/result/items/0/inheritance": [
+          "X-linked recessive"
+        ],
+        "/sources/0/notices/0/message": "Opened MONDO:0009061 (cystic fibrosis): it is the one MONDO disease labelled \"cystic fibrosis\", and no other MONDO disease has that name.",
+        "/result/items/0/label": "Synthetic disorder 586"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO:0009061",
+        "prevalence"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/source": "orphadata",
+        "/result/items/0/prevalence": {
+          "count": 3
+        },
+        "/sources/0/source": "mydisease"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "ORPHA:586",
+        "prevalence"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/source": "orphadata",
+        "/result/items/0/prevalence": {
+          "count": 3
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "Marfan syndrome",
+        "prevalence"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0007947",
+        "/result/items": {
+          "count": 2
+        },
+        "/result/items/0/id": "Orphanet:284963",
+        "/result/items/1/id": "Orphanet:558",
+        "/result/items/1/prevalence": {
+          "count": 2
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO:0015912",
+        "prevalence"
+      ],
+      "mcp": [
+        "get",
+        "disease",
+        "MONDO:0015912",
+        "prevalence"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/links": {
+          "count": 5
+        },
+        "/result/items": {
+          "count": 1
+        },
+        "/result/items/0/id": "Orphanet:182050",
+        "/incomplete/0/at": "/result/items",
+        "/incomplete/0/source": "orphadata",
+        "/sources/1/notices/*/message": {
+          "includes_all_of": [
+            "Orphanet has no prevalence, onset or inheritance for ORPHANET:807, ORPHANET:1984, so this reply has nothing from them.",
+            "MONDO links this disease to 5 Orphanet records. This reply reads the first 3, in the order links lists them, and not ORPHANET:850, ORPHANET:1019; next reads each."
+          ]
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "disease",
+            "Orphanet:850",
+            "prevalence"
+          ]
+        },
+        "/next/1/args": {
+          "includes_all_of": [
+            "get",
+            "disease",
+            "Orphanet:1019",
+            "prevalence"
+          ]
+        }
+      }
+    }
+  ]
+}

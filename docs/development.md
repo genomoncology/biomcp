@@ -118,6 +118,8 @@ Ian must explicitly approve pushing a release tag. After the tag push, the workf
 
 The two latest updates cannot form one transaction. GHCR updates first. If the GitHub update fails, the job fails and GHCR may already point to the candidate. Inspect the public GHCR latest digest, GitHub latest version and the failed run's candidate digest before retrying. Rerun only the failed promotion job from the same run. It rechecks every published stable version before updating either pointer. If a newer stable release now exists, recover through that newer release's checked promotion job. Never roll either pointer back blindly.
 
+After a release is published, set main to the next version before landing anything else, because the landing gate freezes the reply schemas of the version main names.
+
 Before publication, verify the existing repository and publisher settings:
 
 - Retain the existing `pypi` and `release-publication` environments in `genomoncology/biomcp`. Only `publish-pypi` uses `pypi`; other publication and promotion jobs use `release-publication`, with no reviewers and deployment rules that admit release tags.

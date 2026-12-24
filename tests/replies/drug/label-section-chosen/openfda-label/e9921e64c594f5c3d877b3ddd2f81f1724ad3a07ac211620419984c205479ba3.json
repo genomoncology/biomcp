@@ -1,0 +1,174 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22Clarinex%22%20OR%20openfda.generic_name%3A%22Clarinex%22&limit=50&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798059783,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 459,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-23",
+            "results": {
+              "skip": 0,
+              "limit": 50,
+              "total": 2
+            }
+          },
+          "results": [
+            {
+              "effective_time": "20260825",
+              "id": "7bd1072a-ff3b-4855-97cc-5eda6c51ee18",
+              "openfda": {
+                "application_number": [
+                  "NDA021165"
+                ],
+                "brand_name": [
+                  "Clarinex"
+                ],
+                "generic_name": [
+                  "DESLORATADINE"
+                ],
+                "manufacturer_name": [
+                  "Organon LLC"
+                ],
+                "product_ndc": [
+                  "78206-119",
+                  "78206-188"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DESLORATADINE"
+                ],
+                "rxcui": [
+                  "349420",
+                  "352086"
+                ],
+                "spl_id": [
+                  "7bd1072a-ff3b-4855-97cc-5eda6c51ee18"
+                ],
+                "spl_set_id": [
+                  "c671342e-69a2-4ca5-abc2-8166ed4240d4"
+                ],
+                "package_ndc": [
+                  "78206-119-01",
+                  "78206-188-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "upc": [
+                  "0378206188014",
+                  "0378206119018"
+                ],
+                "nui": [
+                  "N0000000190",
+                  "N0000175587"
+                ],
+                "pharm_class_moa": [
+                  "Histamine H1 Receptor Antagonists [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Histamine-1 Receptor Antagonist [EPC]"
+                ],
+                "unii": [
+                  "FVF865388R"
+                ]
+              },
+              "set_id": "c671342e-69a2-4ca5-abc2-8166ed4240d4",
+              "spl_product_data_elements": [
+                "Clarinex Desloratadine DESLORATADINE DESLORATADINE DIBASIC CALCIUM PHOSPHATE DIHYDRATE MICROCRYSTALLINE CELLULOSE STARCH, CORN TALC CARNAUBA WAX WHITE WAX LACTOSE MONOHYDRATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED FD&C Blue No. 2 ALUMINUM OXIDE LIGHT BLUE C5 Clarinex Desloratadine DESLORATADINE DESLORATADINE DIBASIC CALCIUM PHOSPHATE DIHYDRATE MICROCRYSTALLINE CELLULOSE STARCH, CORN TALC CARNAUBA WAX WHITE WAX LACTOSE MONOHYDRATE HYPROMELLOSE, UNSPECIFIED TITANIUM DIOXIDE POLYETHYLENE GLYCOL, UNSPECIFIED FD&C Blue No. 2 ALUMINUM OXIDE LIGHT BLUE SP"
+              ],
+              "version": "7",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE CLARINEX is a histamine-1 (H1) receptor antagonist indicated for: Seasonal Allergic Rhinitis: relief of nasal and non-nasal symptoms in patients 2 years of age and older. ( 1.1 ) Perennial Allergic Rhinitis: relief of nasal and non-nasal symptoms in patients 6 months of age and older. ( 1.2 ) Chronic Idiopathic Urticaria: symptomatic relief of pruritus, reduction in the number of hives, and size of hives in patients 6 months of age and older. ( 1.3 ) 1.1 Seasonal Allergic Rhinitis CLARINEX ® is indicated for the relief of the nasal and non-nasal symptoms of seasonal allergic rhinitis in patients 2 years of age and older. 1.2 Perennial Allergic Rhinitis CLARINEX is indicated for the relief of the nasal and non-nasal symptoms of perennial allergic rhinitis in patients 6 months of age and older. 1.3 Chronic Idiopathic Urticaria CLARINEX is indicated for the symptomatic relief of pruritus, reduction in the number of hives, and size of hives, in patients with chronic idiopathic urticaria 6 months of age and older."
+              ]
+            },
+            {
+              "effective_time": "20251112",
+              "id": "64c0d4d8-2434-45c4-801e-710026c5b07f",
+              "openfda": {
+                "application_number": [
+                  "NDA021313"
+                ],
+                "brand_name": [
+                  "CLARINEX-D 12 HOUR"
+                ],
+                "generic_name": [
+                  "DESLORATADINE AND PSEUDOEPHEDRINE SULFATE"
+                ],
+                "manufacturer_name": [
+                  "Organon LLC"
+                ],
+                "product_ndc": [
+                  "78206-120"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "ORAL"
+                ],
+                "substance_name": [
+                  "DESLORATADINE",
+                  "PSEUDOEPHEDRINE SULFATE"
+                ],
+                "rxcui": [
+                  "1112248",
+                  "1112250"
+                ],
+                "spl_id": [
+                  "64c0d4d8-2434-45c4-801e-710026c5b07f"
+                ],
+                "spl_set_id": [
+                  "1af66b7a-4ab8-40d8-abdd-22d3310228a8"
+                ],
+                "package_ndc": [
+                  "78206-120-01"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000000190",
+                  "N0000175587"
+                ],
+                "pharm_class_moa": [
+                  "Histamine H1 Receptor Antagonists [MoA]"
+                ],
+                "pharm_class_epc": [
+                  "Histamine-1 Receptor Antagonist [EPC]"
+                ],
+                "unii": [
+                  "FVF865388R",
+                  "Y9DL7QPE6B"
+                ]
+              },
+              "set_id": "1af66b7a-4ab8-40d8-abdd-22d3310228a8",
+              "spl_product_data_elements": [
+                "CLARINEX-D 12 HOUR desloratadine and pseudoephedrine sulfate desloratadine desloratadine pseudoephedrine sulfate pseudoephedrine hypromellose, unspecified microcrystalline cellulose povidone, unspecified silicon dioxide magnesium stearate starch, corn edetate disodium anhydrous citric acid stearic acid FD&C Blue No. 2 aluminum oxide D12"
+              ],
+              "version": "6",
+              "indications_and_usage": [
+                "1 INDICATIONS AND USAGE CLARINEX-D 12 HOUR is a combination product containing a histamine-1 (H1) receptor antagonist and an alpha adrenergic agonist indicated for: Relief of nasal and non-nasal symptoms of seasonal allergic rhinitis, including nasal congestion, in adults and adolescents 12 years of age and older. ( 1.1 ) 1.1 Seasonal Allergic Rhinitis CLARINEX-D ® 12 HOUR Extended Release Tablets is indicated for the relief of the nasal and non-nasal symptoms of seasonal allergic rhinitis, including nasal congestion, in adults and adolescents 12 years of age and older. CLARINEX-D 12 HOUR Extended Release Tablets should be administered when the antihistaminic properties of desloratadine and the nasal decongestant properties of pseudoephedrine are desired [see Clinical Pharmacology (12) ]."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,32 +1,24 @@
 feature: disease-ols
 live_check: public
-story: An exact disease read given a name offers ontology search with the same name.
+story: An exact disease read given the name of one MONDO disease reads that disease, and a search for the same name still lists it first.
 replay: disease/name-recovery
 config: {mcp_tool_mode: typed}
 steps:
   - run: [get, disease, Huntington disease]
-    exit: 2
-    is_error: true
-    expect:
-      /error/code: usage.retired
-      /next/0/kind: configure
-      /next/0/args: {includes_all_of: [search, disease, Huntington disease]}
-  - follow: configure
-    expect:
+    expect: &opened
       /status: complete
-      /result/items/0/concept/id: MONDO:0007739
-      /next/0/kind: disambiguate
-      /next/0/args: {includes: 'MONDO:0007739'}
+      /query/id: MONDO:0007739
+      /result/concept/id: MONDO:0007739
+      /sources/0/notices/0/message: 'Opened MONDO:0007739 (Huntington disease): it is the one MONDO disease labelled "Huntington disease", and no other MONDO disease has that name.'
   - mcp_call:
       name: disease
       arguments:
         action: get
         get: {id: Huntington disease}
-    is_error: true
-    expect:
-      /error/code: usage.retired
-      /next/0/kind: configure
-  - follow: configure
+    expect: *opened
+  - run: [search, disease, Huntington disease]
     expect:
       /status: complete
       /result/items/0/concept/id: MONDO:0007739
+      /next/0/kind: disambiguate
+      /next/0/args: {includes: 'MONDO:0007739'}

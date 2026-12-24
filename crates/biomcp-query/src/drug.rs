@@ -581,6 +581,7 @@ fn search_results(
 }
 
 pub(crate) mod label_bound;
+mod label_carriers;
 
 /// Refuse an internal native selection failure with source and field diagnostics.
 pub(super) fn rejected_input(source: DrugSource, field: &str, mut out: Outcome) -> Outcome {

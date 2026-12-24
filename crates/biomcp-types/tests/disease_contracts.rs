@@ -33,6 +33,7 @@ fn exact_identity_and_statistics_selectors_cannot_be_mixed() {
         "NCIT:C4872",
         "OncoTree:BRCA",
         "ICD10CM:C50.9",
+        "breast cancer",
     ] {
         assert_eq!(roundtrip::<DiseaseGet>(json!({"id":id})).unwrap()["id"], id);
     }
@@ -41,7 +42,8 @@ fn exact_identity_and_statistics_selectors_cannot_be_mixed() {
         json!({"id":"47","source":"seer","section":"survival","period":"5"}),
         json!({"id":"47","source":"seer","section":"survival","ontology":"mondo"}),
         json!({"id":"MONDO:0007254","ontology":"mondo"}),
-        json!({"id":"breast cancer"}),
+        json!({"id":"MONDO_0007254"}),
+        json!({"id":"breast cancer","source":"ols","ontology":"doid"}),
         json!({"id":"MONDO:0007254","section":"all"}),
         json!({"id":"MONDO:0007254","limit":5}),
     ] {

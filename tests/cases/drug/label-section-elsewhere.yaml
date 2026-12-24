@@ -1,8 +1,8 @@
 {
-  "verified": "tests/replies/drug/label-section-elsewhere/provenance.json records the live openFDA replies of 2026-12-08 (job j57622) and their body hashes; openFDA held 279 minoxidil labels, 26 with a boxed_warning field. The base commit 6c875b51a answered the same command complete with no boxed warning and no word of the other labels (job j57591). The Drugs@FDA reference-drug lookup the label rule adds was recorded live on 2026-12-08 (job j58425) and is listed in the same provenance file.",
+  "verified": "tests/replies/drug/label-section-elsewhere/provenance.json records the live openFDA, Drugs@FDA and DailyMed replies of 2026-12-23. That day openFDA held 288 minoxidil labels, 27 with a boxed_warning field, all oral tablets. BioMCP 1.0.1 opened Womens Rogaine Unscented, a skin product with no boxed warning, for the same command (1665). The reply measured 6,059 bytes, 1,762 of them the warning; the ceiling was 4,480 bytes when the reply held no label text.",
   "live_check": "public",
   "feature": "drug-name-get",
-  "story": "An agent asking whether minoxidil has a boxed warning is not told no: the name matches several FDA reference products, so the reply is partial and opens the first by application number, a topical Rogaine, which has no boxed warning; it says how many of the labels under the name carry one and offers the first of them as next reads, each asking for the same section. The label identity shows the route, so a topical label reads as topical.",
+  "story": "A person who asks for minoxidil's boxed warning reads one. The label the name usually opens, a topical Rogaine, has none, so BioMCP reads the first label in the usual order that has one, an oral tablet. The reply says so before the text: how many labels carry the section, by route, and which label the name usually opens. It stays partial, names other labels that carry the section, and next reads them.",
   "replay": "drug/label-section-elsewhere",
   "steps": [
     {
@@ -17,26 +17,44 @@
       "exit": 0,
       "expect": {
         "/status": "partial",
-        "/incomplete/0/at": "/result/identity/name_resolution/reason",
-        "/incomplete/1/at": "/result/label",
-        "/result/identity/id": "8bf0000c-95f3-4a4d-830b-f5ac1539823d",
-        "/result/identity/route": [
-          "TOPICAL"
+        "/incomplete": [
+          {
+            "at": "/result/identity/name_resolution/reason",
+            "source": "openfda-label"
+          }
         ],
-        "/result/identity/name_resolution/total": 279,
-        "/result/label/state": "empty",
-        "/result/hint": "Womens Rogaine Unscented's label (set 8bf0000c-95f3-4a4d-830b-f5ac1539823d, version 4) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; 26 of the 279 labels under this name carry a boxed_warning section; next reads the first 5 of them",
+        "/result/hint": "27 of the 288 labels under this name carry a boxed_warning section (by route: ORAL 27). The label usually opened, Womens Rogaine Unscented (TOPICAL, set 8bf0000c-95f3-4a4d-830b-f5ac1539823d), does not, so this is the first that does: Minoxidil (ORAL, set ab30461c-f8c8-409d-9e24-d58ed8a34873). next also reads 5 of the others.",
+        "/result/identity/id": "ab30461c-f8c8-409d-9e24-d58ed8a34873",
+        "/result/identity/route": [
+          "ORAL"
+        ],
+        "/result/identity/name_resolution/total": 288,
+        "/result/label/state": "data",
         "/next": {
           "count": 5
         },
-        "/next/0/args": {
-          "includes_all_of": [
-            "--label-section",
-            "boxed_warning"
-          ]
-        }
+        "/next/0/args": [
+          "get",
+          "drug",
+          "0354a7f5-5917-44dc-9963-411104008cb5",
+          "label",
+          "--label-section",
+          "boxed_warning",
+          "--source",
+          "openfda-label"
+        ],
+        "/result/label/data/heading": "boxed_warning",
+        "/result/label/data/text": "WARNINGS Minoxidil tablets contain the powerful antihypertensive agent, minoxidil, which may produce serious adverse effects. It can cause pericardial effusion, occasionally progressing to tamponade, and angina pectoris may be exacerbated. Minoxidil should be reserved for hypertensive patients who do not respond adequately to maximum therapeutic doses of a diuretic and two other antihypertensive agents. In experimental animals, minoxidil caused several kinds of myocardial lesions as well as other adverse cardiac effects (see Cardiac Lesions in Animals ). Minoxidil must be administered under close supervision, usually concomitantly with therapeutic doses of a beta-adrenergic blocking agent to prevent tachycardia and increased myocardial workload. It must also usually be given with a diuretic, frequently one acting in the ascending limb of the loop of Henle, to prevent serious fluid accumulation. Patients with malignant hypertension and those already receiving guanethidine (see WARNINGS ) should be hospitalized when minoxidil is first administered so that they can be monitored to avoid too rapid, or large orthostatic, decreases in blood pressure."
       },
-      "max_bytes": 4480
+      "max_bytes": 6200,
+      "mcp": [
+        "get",
+        "drug",
+        "minoxidil",
+        "label",
+        "--label-section",
+        "boxed_warning"
+      ]
     }
   ]
 }

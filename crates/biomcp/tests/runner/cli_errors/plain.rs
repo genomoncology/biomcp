@@ -11,6 +11,19 @@ const LINES: &[(&str, &[&str], i32, &str)] = &[
         2,
         "biomcp: usage.arguments: get gene needs a gene symbol or ID, for example: biomcp get gene BRAF. Try biomcp help get gene.",
     ),
+    // The next command is a search, and the get is what refused (1665).
+    (
+        "cell-line-name",
+        &["get", "cell-line", "HeLa"],
+        2,
+        "biomcp: usage.arguments: get cell-line needs an accession, such as CVCL_0030; search cell-line finds it by name. Try biomcp search cell-line HeLa.",
+    ),
+    (
+        "communication-name",
+        &["get", "drug", "warfarin", "--source", "fda-dsc"],
+        2,
+        "biomcp: usage.arguments: get drug --source fda-dsc needs a communication's UUID; search drug --source fda-dsc finds it by drug name. Try biomcp search drug warfarin --source fda-dsc.",
+    ),
     (
         "missing-source",
         &["get", "pgx"],

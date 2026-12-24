@@ -24,7 +24,7 @@ pub struct DiseaseGet {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schema", schemars(rename = "GetFields"))]
 pub(super) struct GetFields<I = Text> {
-    /// Disease CURIE, SEER site code or name, or exact curation name.
+    /// Disease CURIE or exact MONDO name, SEER site code or name, or exact curation name.
     #[cfg_attr(feature = "schema", schemars(extend("x-positional" = 0)))]
     pub(super) id: I,
     /// Default MyDisease. Gene validity uses both.
@@ -209,7 +209,7 @@ impl DiseaseGet {
     pub fn with_replacement_id(&self, id: biodata::Curie) -> Result<Self, QueryInvalid> {
         if !matches!(
             self.id(),
-            DiseaseId::Concept(_) | DiseaseId::CurationName(_)
+            DiseaseId::Concept(_) | DiseaseId::CurationName(_) | DiseaseId::Name(_)
         ) {
             return Err(QueryInvalid::new(&["id"]));
         }
@@ -217,6 +217,12 @@ impl DiseaseGet {
         q.record = Text::new(id.as_str()).map_err(|_| QueryInvalid::new(&["id"]))?;
         q.fields.id = DiseaseId::Concept(id);
         Ok(q)
+    }
+    /// The same page of the same section for the disease this query names.
+    pub fn named_as(&self, id: biodata::Curie) -> Result<Self, QueryInvalid> {
+        let offset = self.section_offset();
+        self.with_replacement_id(id)
+            .map(|query| query.at_section_offset(offset))
     }
     /// The same query with the classification in the publisher's spelling.
     pub fn with_classification(&self, classification: Text) -> Self {

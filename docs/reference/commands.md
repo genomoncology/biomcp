@@ -3248,7 +3248,7 @@ Usage: biomcp get disease [OPTIONS] <id> [section]
 
 Arguments:
   <id>
-          Disease CURIE, SEER site code or name, or exact curation name.
+          Disease CURIE or exact MONDO name, SEER site code or name, or exact curation name.
 
   [section]
           Omit for the card; help get disease
@@ -3332,7 +3332,7 @@ Paging: --limit and --offset; --section-limit and --section-offset are the same 
 - `--age-range`: Source age-range code. Value form: string; try 1.
 - `--classification`: Exact gene validity classification. Value form: string; try refuted.
 - `--dataset`: Requested dataset code. Value form: string; try 4.
-- `id`: Disease CURIE, SEER site code or name, or exact curation name.
+- `id`: Disease CURIE or exact MONDO name, SEER site code or name, or exact curation name.
 Form: get disease ID SECTION; not --id.
 - `--interval`: Survival interval code. Value form: string; try 5.
 - `--ontology`: OLS ontology. Defaults to the ID’s ontology or MONDO. Value form: string; try mondo.
@@ -3938,7 +3938,7 @@ Form: get variant INPUT SECTION...; not --section.
 - `--section-offset`: Source rows to skip independently of identity candidate paging. Value form: integer; example: --section-offset 0.
 - `--tumor-type`: Tumor
 Explicit tumor context for keyed OncoKB annotation. Value form: string; example: --tumor-type Melanoma.
-- `--candidate-limit`: The candidates' --limit when a section is named. Value form: string; example: --candidate-limit <candidate-limit> (syntax; replace the placeholder with your retained value).
+- `--candidate-limit`: The candidates' --limit when a section is named. Value form: string; example: --candidate-limit 1.
 - `--candidate-offset`: The candidates' --offset when a section is named. Value form: string; example: --candidate-offset <candidate-offset> (syntax; replace the placeholder with your retained value).
 
 Named source sections; omitted by default. Each calls its own source. all keeps bounded pages and source skips; it never enables a missing key.

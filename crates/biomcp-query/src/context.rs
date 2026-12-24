@@ -22,6 +22,23 @@ pub struct Ctx<'a> {
     /// Longest wait for each VariantValidator call of the transcript-fit check.
     pub fit_deadline: Duration,
 }
+impl<'a> Ctx<'a> {
+    /// The same context with what is left of a command's budget, for a command it runs.
+    pub(crate) fn within(&self, budget: Duration) -> Ctx<'a> {
+        Ctx {
+            fetch: self.fetch,
+            // Source credentials remain in the borrowed Fetch; no nested command contacts NCBI.
+            ncbi_email: None,
+            budget,
+            fresh: self.fresh,
+            drug_name_limit: self.drug_name_limit,
+            drug_name_lookup: self.drug_name_lookup,
+            label_bytes: self.label_bytes,
+            trial_batch_bytes: self.trial_batch_bytes,
+            fit_deadline: self.fit_deadline,
+        }
+    }
+}
 /// Default for [`Ctx::drug_name_limit`].
 pub const DRUG_NAME_LIMIT: usize = 30;
 /// Default for [`Ctx::drug_name_lookup`]: 8 of the default 20-second command budget, the PM

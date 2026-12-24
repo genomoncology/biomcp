@@ -87,15 +87,28 @@ fn get<'a>(
         ids.len()
     ));
     let steps = choices(query, &ids, &mut unbuilt);
+    let mut rows = found.rows.value;
     let mut out = card(
         query,
         VariantResolution::Candidates,
-        found.rows.value,
+        Vec::new(),
         vec![source],
     );
     status::append(&mut out.problems, found.rows.problems);
     out.problems.extend(unbuilt);
     out.next = steps;
+    let few = super::each::few(query, rows.len(), ids.len() as u64);
+    if few {
+        let exact = |row: &VariantHeader| candidate(query, variation(row)?, &mut Vec::new());
+        super::each::read(cx, query, &mut rows, exact, deadline, &mut out);
+        super::continuations::collect(cx.fetch, &rows, &mut out.next);
+    }
+    if let ReplyData::VariantCard {
+        body: Some(card), ..
+    } = &mut out.body
+    {
+        card.candidates = rows.into();
+    }
     status::item(&mut out, true, false, true);
     status::missing(
         &mut out,
@@ -379,7 +392,7 @@ fn candidate(
     )
 }
 
-fn rerun(
+pub(super) fn rerun(
     query: &VariantGet,
     id: VariantId,
     source: Source,

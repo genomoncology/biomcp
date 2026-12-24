@@ -1,7 +1,8 @@
 //! Resolve complete source names before the unchanged native-ID path.
+use super::header::{annotate, header_mut};
 use super::name_pages::{self, MychemNames};
 use crate::drug::aliases::name_evidence::recovery;
-use crate::drug::{cber, fork, label_choice, rejected_input, selected_as};
+use crate::drug::{cber, fork, label_choice, label_elsewhere, rejected_input, selected_as};
 use crate::{Ctx, Outcome, status};
 use biodata::{DrugId, Text};
 use biomcp_adapters::drugsfda::SALT_OR_ESTER_RANK;
@@ -193,14 +194,16 @@ fn resolve_named(
     let Some((_, selected)) = candidates.first() else {
         return vec![no_candidate(cx, query, product, discovery)];
     };
-    let (parts, skipped) = match recovered.map_or_else(
+    let wait = candidates.len() > 1 && label_elsewhere::asks(queries);
+    let (mut parts, skipped, wait) = match recovered.map_or_else(
         || {
             let read =
-                |id: &DrugId| selected_as(&within(cx, deadline.remaining()), queries, id, true);
+                |id: &DrugId| selected_as(&within(cx, deadline.remaining()), queries, id, !wait);
             let primary = read(&selected.id)?;
-            recover_mychem(query, &candidates, primary, read)
+            let (parts, skipped) = recover_mychem(query, &candidates, primary, read)?;
+            Ok::<_, biomcp_types::QueryInvalid>((parts, skipped, wait))
         },
-        |parts| Ok((parts, 0)),
+        |(parts, wait)| Ok((parts, 0, wait)),
     ) {
         Ok(read) => read,
         Err(_) => return vec![rejected_input(query.source(), "input", discovery)],
@@ -211,27 +214,60 @@ fn resolve_named(
         || candidates.get(skipped..).unwrap_or(&candidates),
         |choice| choice.distinct.as_slice(),
     );
+    let mut elsewhere =
+        label_elsewhere::open(cx, &deadline, queries, candidates, &mut parts, wait).into_iter();
+    let chosen = Chosen {
+        candidates,
+        discovery: &discovery,
+        choice: choice.as_ref(),
+        product,
+        skipped,
+        unsettled: *unsettled,
+    };
     parts
         .into_iter()
         .zip(queries)
-        .map(|(out, query)| {
-            let mut out = settled(
-                chosen_name(query, candidates, &discovery, out, choice.as_ref()),
-                *unsettled,
-            );
-            if skipped > 0 {
-                disclose_missing_candidates(&mut out, skipped);
-            }
-            if query.source() == DrugSource::Civic {
-                crate::drug::civic::matched_therapies(query, candidates, cx.fresh, &mut out);
-            }
-            disclose_name_source(cx, query, product, &mut out);
-            if query.source() == DrugSource::OpenfdaLabel {
-                crate::drug::label_elsewhere::settle(cx, &deadline, query, candidates, &mut out);
-            }
-            out
-        })
+        .map(|(out, query)| chosen.part(cx, query, elsewhere.next().flatten().as_ref(), out))
         .collect()
+}
+
+/// The records a name matched, in order, and what choosing among them found.
+struct Chosen<'a> {
+    candidates: &'a [(Rank, DrugHeader)],
+    discovery: &'a Outcome,
+    choice: Option<&'a name_pages::Choice>,
+    product: Option<CberProduct>,
+    skipped: usize,
+    unsettled: bool,
+}
+
+impl Chosen<'_> {
+    /// Say on one read how the name chose its record.
+    fn part(
+        &self,
+        cx: &Ctx<'_>,
+        query: &DrugGet,
+        elsewhere: Option<&label_elsewhere::Elsewhere>,
+        out: Outcome,
+    ) -> Outcome {
+        let ordered = elsewhere.map(|elsewhere| elsewhere.ordered(self.candidates));
+        let named = ordered.as_deref().unwrap_or(self.candidates);
+        let mut out = settled(
+            chosen_name(query, named, self.discovery, out, self.choice),
+            self.unsettled,
+        );
+        if self.skipped > 0 {
+            disclose_missing_candidates(&mut out, self.skipped);
+        }
+        if query.source() == DrugSource::Civic {
+            crate::drug::civic::matched_therapies(query, self.candidates, cx.fresh, &mut out);
+        }
+        disclose_name_source(cx, query, self.product, &mut out);
+        if query.source() == DrugSource::OpenfdaLabel {
+            label_elsewhere::settle(cx, query, self.candidates, elsewhere, &mut out);
+        }
+        out
+    }
 }
 
 fn no_candidate(
@@ -538,67 +574,8 @@ pub(super) fn unsettled_reason(out: &mut Outcome) {
     status::missing(out, at, Source::Mychem, None);
 }
 
-fn annotate(body: &mut ReplyData, resolution: DrugNameResolution) -> bool {
-    let Some(header) = header_mut(body) else {
-        return false;
-    };
-    header.name_resolution = Some(resolution);
-    true
-}
-
-/// The name resolution on a reply's drug header, when it has one.
-pub(in crate::drug) fn header_name_resolution(
-    out: &mut Outcome,
-) -> Option<&mut DrugNameResolution> {
-    header_mut(&mut out.body)?.name_resolution.as_mut()
-}
-
-pub(super) fn header_mut(body: &mut ReplyData) -> Option<&mut DrugHeader> {
-    Some(match body {
-        ReplyData::DrugCard {
-            body: Some(body), ..
-        } => &mut body.header,
-        ReplyData::DrugApprovals {
-            body: Some(body), ..
-        } => &mut body.identity,
-        ReplyData::DrugLabel {
-            body: Some(body), ..
-        } => &mut body.identity,
-        ReplyData::DrugRegulatory {
-            body: Some(body), ..
-        } => &mut body.identity,
-        ReplyData::DrugTargets {
-            body: Some(body), ..
-        } => &mut body.identity,
-        ReplyData::DrugIndications {
-            body: Some(body), ..
-        } => &mut body.identity,
-        ReplyData::DrugCivic {
-            body: Some(body), ..
-        } => &mut body.identity,
-        ReplyData::DrugInteractions {
-            body: Some(body), ..
-        } => &mut body.identity,
-        ReplyData::DrugXrefs {
-            body: Some(body), ..
-        } => &mut body.identity,
-        _ => return None,
-    })
-}
-
 pub(in crate::drug) fn within<'a>(cx: &Ctx<'a>, budget: std::time::Duration) -> Ctx<'a> {
-    Ctx {
-        fetch: cx.fetch,
-        // Drug source credentials remain in the borrowed Fetch; no drug source contacts NCBI.
-        ncbi_email: None,
-        budget,
-        fresh: cx.fresh,
-        drug_name_limit: cx.drug_name_limit,
-        drug_name_lookup: cx.drug_name_lookup,
-        label_bytes: cx.label_bytes,
-        trial_batch_bytes: cx.trial_batch_bytes,
-        fit_deadline: cx.fit_deadline,
-    }
+    cx.within(budget)
 }
 
 /// Track the time spent by nested source commands, which advance their own replay clocks.

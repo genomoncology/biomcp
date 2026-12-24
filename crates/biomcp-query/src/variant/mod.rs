@@ -12,6 +12,7 @@ mod continuations;
 use continuations::next;
 mod cosmic;
 mod direct;
+mod each;
 pub(crate) use direct::requirements as next_sources;
 mod hotspots;
 mod names;

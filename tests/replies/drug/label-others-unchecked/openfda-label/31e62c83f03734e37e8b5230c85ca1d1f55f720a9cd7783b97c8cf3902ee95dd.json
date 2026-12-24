@@ -1,0 +1,38 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=1a2a5e08-2697-4a00-94fe-de07148acbd9",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 11,
+              "published_date": "Nov 27, 2025",
+              "title": "FLECAINIDE ACETATE TABLET [A-S MEDICATION SOLUTIONS]",
+              "setid": "1a2a5e08-2697-4a00-94fe-de07148acbd9"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 22, 2026 08:34:31PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=1a2a5e08-2697-4a00-94fe-de07148acbd9",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

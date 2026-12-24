@@ -2,8 +2,9 @@
 //! and Entresto are several drugs in one product, so no one drug record is their record. The
 //! reply opens the first ingredient's record, names every component, offers each as a next
 //! read, and says partial.
+use super::header::header_mut;
 use super::name_pages::MychemNames;
-use super::named::{header_mut, unsettled_reason};
+use super::named::unsettled_reason;
 use super::products::{opened_drug, renamed_parts};
 use crate::{Ctx, Outcome};
 use biodata::Text;

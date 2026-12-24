@@ -1,8 +1,9 @@
-//! Features diagnostic-cdx and disease-orphadata: a live first read fetches a missing small list;
-//! an offline one never fetches.
+//! Features diagnostic-cdx and disease-orphadata: a live first read fetches a missing small list,
+//! or the pages for one disorder; an offline one never fetches.
 mod ema;
 mod gtr;
 mod limits;
+mod linked;
 mod parity;
 mod publisher;
 mod sync_deadline;
@@ -43,13 +44,15 @@ pub(super) fn trials() -> Vec<Trial> {
         super::transcript::trial("diagnostic-cdx/offline-first-read-never-fetches", || {
             offline().map_err(Into::into)
         }),
-        super::transcript::trial("disease-orphadata/first-read-fetches-the-files", || {
+        super::transcript::trial("disease-orphadata/first-read-reads-one-disorder", || {
             prevalence().map_err(Into::into)
         }),
     ];
     trials.extend(ema::trials());
     trials.extend(gtr::trials());
     trials.extend(limits::trials());
+    trials.push(linked::trial());
+    trials.push(linked::stored());
     trials.extend(parity::trials());
     trials.extend(publisher::trials());
     trials.extend(sync_deadline::trials());
@@ -297,34 +300,68 @@ fn offline() -> Check {
     Ok(())
 }
 
-/// Two first readers share the same complete pair of Orphadata files.
-fn prevalence() -> Check {
-    let (env, stub) = live(
-        "www.orphadata.com",
-        "disease/orphadata-synthetic/orphadata",
-        json!({}),
-    )?;
-    let get = words(&[
-        "get",
-        "disease",
-        "Orphanet:900001",
-        "prevalence",
-        "--source",
-        "orphadata",
-    ]);
-    let read = || invoke(&env, get.clone(), 0);
-    let (one, two) = std::thread::scope(|scope| {
-        let other = scope.spawn(read);
-        (read(), other.join())
+const ESTIMATES: &str = "/rd-epidemiology/orphacodes/900001";
+const HISTORY: &str = "/rd-natural_history/orphacodes/900001";
+
+/// One disorder as Orphanet's API gives it, invented for this check.
+fn disorder(facts: Value) -> String {
+    let mut results = json!({
+        "Date": "2026-12-14 08:15:36", "ORPHAcode": 900_001,
+        "Preferred term": "Synthetic disorder", "Typology": "Disease"
     });
+    if let (Some(results), Some(facts)) = (results.as_object_mut(), facts.as_object()) {
+        results.extend(facts.clone());
+    }
+    json!({"data": {
+        "__count": 1,
+        "__licence": {
+            "identifier": "CC-BY-4.0",
+            "link": "https://creativecommons.org/licenses/by/4.0",
+            "name": "Creative Commons Attribution 4.0 International"
+        },
+        "results": results
+    }})
+    .to_string()
+}
+
+/// With no stored copy, prevalence reads the two pages for the one disorder and never the whole
+/// files, which are at another address this stub refuses (1665).
+fn prevalence() -> Check {
+    let stub = Stub::for_sources(
+        &["api.orphadata.com"],
+        |_| "application/json",
+        |request| {
+            if request.contains(ESTIMATES) {
+                Ok(disorder(json!({"Prevalence": [
+                    {"PrevalenceType": "Point prevalence", "PrevalenceClass": "1-9 / 100 000",
+                     "PrevalenceGeographic": "Europe", "PrevalenceValidationStatus": "Validated"},
+                    {"PrevalenceType": "Prevalence at birth", "PrevalenceClass": "1-9 / 100 000",
+                     "ValMoy": "1.5", "PrevalenceGeographic": "Worldwide",
+                     "PrevalenceValidationStatus": "Validated"}
+                ]})))
+            } else if request.contains(HISTORY) {
+                Ok(disorder(json!({
+                    "AverageAgeOfOnset": ["Infancy"], "TypeOfInheritance": ["Autosomal recessive"]
+                })))
+            } else {
+                Err(format!("unexpected request: {request}"))
+            }
+        },
+    )?;
+    let (env, stub) = configured(stub, json!({}))?;
+    let get = words(&["get", "disease", "Orphanet:900001", "prevalence"]);
+    let reply = invoke(&env, get.clone(), 0)?;
+    let again = invoke(&env, get, 0)?;
     let requests = stub.finish()?;
-    for reply in [one?, two.map_err(|_| "second reader panicked")??] {
+    for reply in [reply, again] {
         if requests.len() != 2
             || reply.get("status") != Some(&json!("complete"))
+            || reply.pointer("/query/source") != Some(&json!("orphadata"))
             || reply.pointer("/result/items/0/prevalence/1/value") != Some(&json!("1.5"))
+            || reply.pointer("/result/items/0/onset/0") != Some(&json!("Infancy"))
         {
             return Err(format!(
-                "two first readers made {} requests: {reply}",
+                "a first prevalence read made {} requests: {reply}",
                 requests.len()
             ));
         }

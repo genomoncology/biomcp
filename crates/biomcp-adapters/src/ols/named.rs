@@ -9,7 +9,7 @@ const ROWS: u64 = 50;
 
 /// The typed name with single spaces and straight apostrophes, the spelling OLS's exact match
 /// reads: it finds no term for a curly apostrophe.
-fn typed_name(text: &str) -> String {
+pub(super) fn typed_name(text: &str) -> String {
     text.split_whitespace()
         .map(|word| word.replace(['\u{2019}', '\u{2018}', '\u{02BC}'], "'"))
         .collect::<Vec<_>>()

@@ -1,0 +1,143 @@
+{
+  "feature": "variant-identity",
+  "live_check": "public",
+  "story": "A person who asks what ClinVar says about MEFV M694V sees it for both DNA changes that make that protein change, side by side, and BioMCP chooses neither. Each other section works the same way, a candidate whose section cannot be read says so on its own row, and each candidate's own command stays in next. A name ClinVar files under three records, CFTR Y1092X, works the same way. When a reply holds only part of the candidates, or no section was asked for, they are listed as before.",
+  "verified": "tests/replies/variant/get-few-candidates/provenance.json records the live MyVariant, HGNC, ClinVar, ClinGen Allele Registry, gnomAD and ClinGen Evidence Repository replies of 2026-12-23. BioMCP 1.0.1 listed the two MEFV candidates and read the section for neither (1665).",
+  "replay": "variant/get-few-candidates",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "MEFV M694V",
+        "clinvar"
+      ],
+      "mcp": [
+        "get",
+        "variant",
+        "MEFV M694V",
+        "clinvar"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "candidates",
+        "/result/candidates": {
+          "count": 2
+        },
+        "/result/candidates/0/sections/clinvar/data/label": "NM_000243.3(MEFV):c.2080_2082delinsGTA (p.Met694Val)",
+        "/result/candidates/0/sections/clinvar/data/total": 3,
+        "/result/candidates/1/sections/clinvar/data/label": "NM_000243.3(MEFV):c.2080A>G (p.Met694Val)",
+        "/result/candidates/1/sections/clinvar/data/total": 76,
+        "/next/0/args": [
+          "get",
+          "variant",
+          "chr16:g.3243407T>C",
+          "clinvar",
+          "--build",
+          "GRCh38"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "MEFV M694V",
+        "population"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/resolution": "candidates",
+        "/incomplete": [
+          {
+            "at": "/result/candidates/0/sections/population",
+            "source": "gnomad",
+            "reason": "no-join-id"
+          }
+        ],
+        "/result/candidates/0/sections/population/reason": "no-join-id",
+        "/result/candidates/1/sections/population/state": "data"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "MEFV M694V",
+        "erepo"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "candidates",
+        "/result/candidates/0/sections/erepo/state": "empty",
+        "/result/candidates/1/sections/erepo/state": "empty"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "MEFV M694V",
+        "clinvar",
+        "--candidate-limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/resolution": "candidates",
+        "/page/total": 2,
+        "/result/candidates": {
+          "count": 1
+        },
+        "/result/candidates/0": {
+          "omits": [
+            "sections"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "MEFV M694V"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "candidates",
+        "/result/candidates": {
+          "count": 2
+        },
+        "/result/candidates/0": {
+          "omits": [
+            "sections"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "CFTR Y1092X",
+        "clinvar"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/resolution": "candidates",
+        "/result/candidates": {
+          "count": 3
+        },
+        "/next/0/args": [
+          "get",
+          "variant",
+          "clinvar:375475",
+          "clinvar"
+        ],
+        "/result/candidates/0/sections/clinvar/data/label": "NM_000492.4(CFTR):c.3276C>R (p.Tyr1092Ter)",
+        "/result/candidates/1/sections/clinvar/data/label": "NM_000492.4(CFTR):c.3276C>A (p.Tyr1092Ter)",
+        "/result/candidates/2/sections/clinvar/data/label": "NM_000492.4(CFTR):c.3276C>G (p.Tyr1092Ter)"
+      }
+    }
+  ]
+}

@@ -8,8 +8,6 @@ const EFUDEX: &str = "35de1c1c-bef5-46c5-b6f8-ea032147411c";
 const TOLAK: &str = "59de2709-00b8-4f0a-867c-f0dfeb947192";
 const FAVLYXA: &str = "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b";
 const GENERIC: &str = "6b34cbf2-66f9-48a4-b41f-deb84ba8e8c4";
-const CARRYING_NOTICE: &str = "Another FDA reference product under this name carries a boxed_warning section: FAVLYXA (INTRAVENOUS, set 1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b).";
-const MULTIPLE_CARRYING_NOTICE: &str = "Other FDA reference products under this name carry a boxed_warning section: TOLAK (TOPICAL, set 59de2709-00b8-4f0a-867c-f0dfeb947192); FAVLYXA (INTRAVENOUS, set 1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b).";
 const UNCHECKED_NOTICE: &str = "Could not check whether the other FDA reference products under this name carry a boxed_warning section.";
 const FAILED_HINT: &str = "Efudex's label (set 35de1c1c-bef5-46c5-b6f8-ea032147411c, version 20) has no boxed_warning section; sections lists the sections it has, and label_section (--label-section on the command line) reads one; could not check whether the 40 other labels under this name carry a boxed_warning section";
 
@@ -87,8 +85,8 @@ fn failed_check() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-/// Even when a generic label has a newer effective date than FAVLYXA, FAVLYXA's read command still
-/// comes first in `next`.
+/// Even when a generic label has a newer effective date than FAVLYXA, FAVLYXA still opens: the usual
+/// order puts an FDA reference product before a newer label (1665).
 fn reference_first() -> Result<(), Box<dyn std::error::Error>> {
     response_cases::checked_steps(
         "drug/label-product-section",
@@ -115,19 +113,17 @@ fn reference_first() -> Result<(), Box<dyn std::error::Error>> {
             "mcp": ARGS,
             "expect": {
                 "/status": "partial",
-                "/result/identity/id": EFUDEX,
-                "/sources/0/notices/*/message": {
-                    "includes": CARRYING_NOTICE
-                },
-                "/next/0/args/2": FAVLYXA
+                "/result/identity/id": FAVLYXA,
+                "/result/label/state": "data",
+                "/next/0/args/2": GENERIC
             }
         }]),
     )?;
     Ok(())
 }
 
-/// When several named FDA reference products carry the section, the notice names each with route
-/// and set ID in application-number order and puts all of them first in `next`.
+/// When several named FDA reference products carry the section, the first by application number
+/// opens and the others come first in `next` (1665).
 fn multiple_references() -> Result<(), Box<dyn std::error::Error>> {
     response_cases::checked_steps(
         "drug/label-product-section",
@@ -135,7 +131,8 @@ fn multiple_references() -> Result<(), Box<dyn std::error::Error>> {
             let url = recording
                 .get("url")
                 .and_then(Value::as_str)
-                .unwrap_or_default();
+                .unwrap_or_default()
+                .to_owned();
             if url.contains("_exists_%3Aboxed_warning")
                 && url.contains("fluorouracil")
                 && let Some(body) = recording.pointer_mut("/exchanges/0/body/value")
@@ -160,18 +157,22 @@ fn multiple_references() -> Result<(), Box<dyn std::error::Error>> {
                     *meta_total = json!(total);
                 }
             }
+            // The invented warning is on the label's own page too.
+            if url.contains("spl_set_id")
+                && url.contains(TOLAK)
+                && let Some(label) = recording.pointer_mut("/exchanges/0/body/value/results/0")
+            {
+                label["boxed_warning"] = json!(["Synthetic warning."]);
+            }
         },
         json!([{
             "run": ARGS,
             "mcp": ARGS,
             "expect": {
                 "/status": "partial",
-                "/result/identity/id": EFUDEX,
-                "/sources/0/notices/*/message": {
-                    "includes": MULTIPLE_CARRYING_NOTICE
-                },
-                "/next/0/args/2": TOLAK,
-                "/next/1/args/2": FAVLYXA
+                "/result/identity/id": TOLAK,
+                "/result/label/data/text": "Synthetic warning.",
+                "/next/0/args/2": FAVLYXA
             }
         }]),
     )?;

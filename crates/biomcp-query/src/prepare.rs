@@ -23,8 +23,7 @@ fn disease_unsupported(action: &Action) -> bool {
             request: Request::GetDisease(q),
             ..
         } => {
-            q.validity_sources().is_none()
-                && !get_supported(q.source(), q.section(), q.id().as_str())
+            q.validity_sources().is_none() && !get_supported(q.source(), q.section(), routed_id(q))
         }
         _ => false,
     }
@@ -34,6 +33,13 @@ fn search_supported(source: DiseaseSource) -> bool {
         source,
         DiseaseSource::Ols | DiseaseSource::Seer | DiseaseSource::Hpo
     )
+}
+/// The ID the source check reads. A name opens a MONDO disease, so any MONDO ID stands for it.
+fn routed_id(query: &biomcp_types::DiseaseGet) -> &str {
+    match query.id() {
+        biomcp_types::DiseaseId::Name(_) => "MONDO:0000001",
+        id => id.as_str(),
+    }
 }
 /// Whether this source serves the ID and section, so a refusal never offers a source that would come back
 /// not found. OLS holds only its own ontologies' IDs.
@@ -110,7 +116,7 @@ fn disease_sections(action: &Action) -> Option<UsageError> {
     }
     let values = DISEASE_SECTIONS
         .into_iter()
-        .filter(|section| get_supported(q.source(), Some(*section), q.id().as_str()))
+        .filter(|section| get_supported(q.source(), Some(*section), routed_id(q)))
         .map(|section| section.as_str().parse())
         .collect::<Result<Vec<biodata::Text>, _>>();
     let values = match values {
@@ -159,7 +165,7 @@ fn disease_sources(action: &Action) -> UsageError {
             DiseaseSource::ALL
                 .iter()
                 .copied()
-                .filter(|source| get_supported(*source, q.section(), q.id().as_str()))
+                .filter(|source| get_supported(*source, q.section(), routed_id(q)))
                 .collect(),
         ),
         _ => return UsageError::argument("--source".into()),

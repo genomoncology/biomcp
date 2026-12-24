@@ -78,6 +78,10 @@ pub fn sync(fetch: &Fetch) -> Result<crate::Mapped<SyncResult>, RequestError> {
 pub(crate) fn bundle_state(leg: &Leg<'_>) -> Result<biomcp_types::LocalBundleState, RequestError> {
     SET.state(leg)
 }
+/// Whether the epidemiology files are already stored locally.
+pub fn epidemiology_stored(leg: &Leg<'_>) -> Result<bool, RequestError> {
+    Ok(SET.state(leg)? != biomcp_types::LocalBundleState::Missing)
+}
 pub(super) fn read(
     leg: &Leg<'_>,
     find: Find<'_>,

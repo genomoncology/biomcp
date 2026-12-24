@@ -8,10 +8,10 @@ description: Find an old BioMCP command and see whether it was kept, renamed or
 goal: Find what happened to one 0.9 command or option in BioMCP 1.0.
 reader: A BioMCP 0.9 user moving scripts or agents to 1.0
 kind: reference
-verified: 2026-12-21
+verified: 2026-12-24
 ---
 
-This map lists 110 BioMCP 0.9 commands and their outcome in 1.0.1: 69 ported or renamed, 37 dropped, 4 deferred. [Upgrading from 0.9](/upgrade-from-0-9/) explains the main changes.
+This map lists 110 BioMCP 0.9 commands and their outcome in 1.0.2: 69 ported or renamed, 37 dropped, 4 deferred. [Upgrading from 0.9](/upgrade-from-0-9/) explains the main changes.
 
 Add `biomcp` before the commands in the table. Dropped commands have no equivalent. Deferred commands and options are unavailable in 1.0.
 

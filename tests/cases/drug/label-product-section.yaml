@@ -1,7 +1,7 @@
 {
   "feature": "drug-name-get",
-  "story": "When a generic drug name matches several FDA reference products and the shown label lacks the asked section, BioMCP checks the other named products, adds a notice naming any that carry the section with route and set ID, and puts their read commands first in next; when no product carries the section, it says so without inventing a notice or next step.",
-  "verified": "tests/replies/drug/label-product-section/provenance.json lists the live openFDA, Drugs@FDA and DailyMed replies of 2026-12-18 with the SHA-256 of each body. Fluorouracil opens Efudex (TOPICAL, no boxed_warning) while FAVLYXA (INTRAVENOUS, set 1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b) carries a boxed_warning; tazarotene opens Tazorac (CUTANEOUS) and none of its 17 labels carries a boxed_warning.",
+  "story": "When the label a generic drug name usually opens lacks the asked section and another FDA product under the name has it, BioMCP reads that product's label and says so first: fluorouracil opens the intravenous FAVLYXA for its boxed warning, not the topical Efudex. When no label under the name carries the section, the usual label stays open and the reply says none has it, without inventing a notice or next step.",
+  "verified": "tests/replies/drug/label-product-section/provenance.json lists the live openFDA, Drugs@FDA and DailyMed replies of 2026-12-18 with the SHA-256 of each body. Fluorouracil opens Efudex (TOPICAL, no boxed_warning) while FAVLYXA (INTRAVENOUS, set 1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b) carries a boxed_warning; tazarotene opens Tazorac (CUTANEOUS) and none of its 17 labels carries a boxed_warning. FAVLYXA's own page and DailyMed's record of it were added on 2026-12-23 (1665).",
   "live_check": "public",
   "replay": "drug/label-product-section",
   "steps": [
@@ -29,30 +29,23 @@
       "exit": 0,
       "expect": {
         "/status": "partial",
-        "/incomplete/0/at": "/result/identity/name_resolution/reason",
-        "/incomplete/1/at": "/result/label",
-        "/result/identity/id": "35de1c1c-bef5-46c5-b6f8-ea032147411c",
-        "/result/identity/name": "Efudex",
-        "/result/identity/route": [
-          "TOPICAL"
+        "/incomplete": [
+          {
+            "at": "/result/identity/name_resolution/reason",
+            "source": "openfda-label"
+          }
         ],
-        "/result/label/state": "empty",
-        "/sources/0/notices/*/message": {
-          "includes": "Another FDA reference product under this name carries a boxed_warning section: FAVLYXA (INTRAVENOUS, set 1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b)."
-        },
+        "/result/identity/id": "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b",
+        "/result/identity/name": "FAVLYXA",
+        "/result/identity/route": [
+          "INTRAVENOUS"
+        ],
+        "/result/label/state": "data",
+        "/result/hint": "23 of the 41 labels under this name carry a boxed_warning section (by route: INTRAVENOUS 23). The label usually opened, Efudex (TOPICAL, set 35de1c1c-bef5-46c5-b6f8-ea032147411c), does not, so this is the first that does: FAVLYXA (INTRAVENOUS, set 1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b). next also reads 5 of the others.",
         "/next": {
           "count": 5
         },
-        "/next/0/args": [
-          "get",
-          "drug",
-          "1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b",
-          "label",
-          "--label-section",
-          "boxed_warning",
-          "--source",
-          "openfda-label"
-        ]
+        "/next/0/args/2": "6b34cbf2-66f9-48a4-b41f-deb84ba8e8c4"
       }
     },
     {

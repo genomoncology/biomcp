@@ -42,6 +42,23 @@ pub fn canonical_disease_id(id: &str) -> String {
     }
 }
 
+/// An ontology ID in its OBO PURL spelling, such as MONDO_0005105, Orphanet_586 or
+/// HP_0001250, in its CURIE spelling; any other text unchanged. An ontology's local ID holds a
+/// digit, so a name such as breast_cancer stays a name.
+pub fn obo_curie(text: &str) -> String {
+    match text.split_once('_') {
+        Some((prefix, local))
+            if !prefix.is_empty()
+                && prefix.bytes().all(|b| b.is_ascii_alphabetic())
+                && local.bytes().any(|b| b.is_ascii_digit())
+                && local.bytes().all(|b| b.is_ascii_alphanumeric()) =>
+        {
+            format!("{prefix}:{local}")
+        }
+        _ => text.to_owned(),
+    }
+}
+
 fn canonical_prefix(prefix: &str) -> Option<&'static str> {
     ["MONDO", "DOID", "NCIT", "OMIM", "ORPHA", "Orphanet", "HP"]
         .into_iter()

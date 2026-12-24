@@ -1,0 +1,38 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=59de2709-00b8-4f0a-867c-f0dfeb947192",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": [
+            {
+              "spl_version": 6,
+              "published_date": "Sep 28, 2022",
+              "title": "TOLAK (FLUOROURACIL) CREAM [HILL DERMACEUTICALS, INC.]",
+              "setid": "59de2709-00b8-4f0a-867c-f0dfeb947192"
+            }
+          ],
+          "metadata": {
+            "db_published_date": "Dec 22, 2026 08:34:31PM EST",
+            "elements_per_page": 100,
+            "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=59de2709-00b8-4f0a-867c-f0dfeb947192",
+            "next_page_url": "null",
+            "total_elements": 1,
+            "total_pages": 1,
+            "current_page": 1,
+            "previous_page": "null",
+            "previous_page_url": "null",
+            "next_page": "null"
+          }
+        }
+      }
+    }
+  ]
+}

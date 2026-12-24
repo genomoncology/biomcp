@@ -1,0 +1,405 @@
+{
+  "method": "GET",
+  "source": "monarch",
+  "url": "https://api-v3.monarchinitiative.org/v3/api/entity/MONDO%3A0004670",
+  "exchanges": [
+    {
+      "fetched": 1798059753,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 162,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "id": "MONDO:0004670",
+          "category": "biolink:Disease",
+          "name": "lupus erythematosus",
+          "description": "An autoimmune, connective tissue chronic inflammatory disorder affecting the skin, joints, kidneys, lungs, heart, and the peripheral blood cells. It is more commonly seen in women than men. Variants include discoid and systemic lupus erythematosus.",
+          "xref": [
+            "DOID:8857",
+            "ICD10CM:L93",
+            "ICD10WHO:L93",
+            "ICD9:695.4",
+            "MEDGEN:98043",
+            "NCIT:C27153",
+            "SCTID:200936003",
+            "UMLS:C0409974",
+            "icd11.foundation:1443317238"
+          ],
+          "synonym": [
+            "lupus",
+            "lupus erythematosus"
+          ],
+          "exact_synonym": [
+            "lupus",
+            "lupus erythematosus"
+          ],
+          "broad_synonym": null,
+          "narrow_synonym": null,
+          "related_synonym": null,
+          "deprecated": null,
+          "in_taxon": null,
+          "in_taxon_label": null,
+          "iri": null,
+          "same_as": null,
+          "subsets": [
+            "otar"
+          ],
+          "file_source": "phenio_nodes",
+          "provided_by": "phenio_nodes",
+          "full_name": null,
+          "symbol": null,
+          "has_gene": null,
+          "type": null,
+          "has_attribute": null,
+          "has_biological_sex": null,
+          "synonyms": null,
+          "namespace": "MONDO",
+          "has_phenotype": null,
+          "has_phenotype_label": null,
+          "has_phenotype_count": 0,
+          "has_phenotype_closure": null,
+          "has_phenotype_closure_label": null,
+          "has_descendant": null,
+          "has_descendant_label": null,
+          "has_descendant_count": 28,
+          "uri": "http://purl.obolibrary.org/obo/MONDO_0004670",
+          "inheritance": null,
+          "causal_gene": [],
+          "causes_disease": null,
+          "node_relationships": [],
+          "mappings": [
+            {
+              "id": "icd11.foundation:1443317238",
+              "url": null
+            },
+            {
+              "id": "ICD10CM:L93",
+              "url": "https://www.icd10data.com/search?s=L93"
+            },
+            {
+              "id": "MEDGEN:98043",
+              "url": "http://identifiers.org/medgen/98043"
+            },
+            {
+              "id": "SCTID:200936003",
+              "url": "http://identifiers.org/snomedct/200936003"
+            },
+            {
+              "id": "UMLS:C0409974",
+              "url": "http://identifiers.org/umls/C0409974"
+            },
+            {
+              "id": "NCIT:C27153",
+              "url": "http://purl.obolibrary.org/obo/NCIT_C27153"
+            },
+            {
+              "id": "ICD10WHO:L93",
+              "url": "http://identifiers.org/icd/L93"
+            },
+            {
+              "id": "DOID:8857",
+              "url": "http://purl.obolibrary.org/obo/DOID_8857"
+            }
+          ],
+          "external_links": [
+            {
+              "id": "DOID:8857",
+              "url": "http://purl.obolibrary.org/obo/DOID_8857"
+            },
+            {
+              "id": "ICD10CM:L93",
+              "url": "https://www.icd10data.com/search?s=L93"
+            },
+            {
+              "id": "ICD10WHO:L93",
+              "url": "http://identifiers.org/icd/L93"
+            },
+            {
+              "id": "ICD9:695.4",
+              "url": null
+            },
+            {
+              "id": "MEDGEN:98043",
+              "url": "http://identifiers.org/medgen/98043"
+            },
+            {
+              "id": "NCIT:C27153",
+              "url": "http://purl.obolibrary.org/obo/NCIT_C27153"
+            },
+            {
+              "id": "SCTID:200936003",
+              "url": "http://identifiers.org/snomedct/200936003"
+            },
+            {
+              "id": "UMLS:C0409974",
+              "url": "http://identifiers.org/umls/C0409974"
+            },
+            {
+              "id": "icd11.foundation:1443317238",
+              "url": null
+            }
+          ],
+          "provided_by_link": {
+            "id": "phenio",
+            "url": "https://monarch-app.monarchinitiative.org/Sources/phenio/"
+          },
+          "association_counts": [
+            {
+              "label": "Treatments",
+              "count": 121,
+              "key": "drug_indications",
+              "category": "biolink:ChemicalOrDrugOrTreatmentToDiseaseOrPhenotypicFeatureAssociation",
+              "count_direct": 8,
+              "count_with_orthologs": null
+            },
+            {
+              "label": "Contraindicated Drugs",
+              "count": 17,
+              "key": "drug_contraindications",
+              "category": "biolink:ChemicalOrDrugOrTreatmentToDiseaseOrPhenotypicFeatureAssociation",
+              "count_direct": 4,
+              "count_with_orthologs": null
+            },
+            {
+              "label": "Disease to Phenotype",
+              "count": 1,
+              "key": "biolink:DiseaseToPhenotypicFeatureAssociation",
+              "category": "biolink:DiseaseToPhenotypicFeatureAssociation",
+              "count_direct": 0,
+              "count_with_orthologs": null
+            },
+            {
+              "label": "Gene to Phenotype",
+              "count": 213,
+              "key": "biolink:GeneToPhenotypicFeatureAssociation",
+              "category": "biolink:GeneToPhenotypicFeatureAssociation",
+              "count_direct": 0,
+              "count_with_orthologs": null
+            },
+            {
+              "label": "Causal Gene",
+              "count": 13,
+              "key": "biolink:CausalGeneToDiseaseAssociation",
+              "category": "biolink:CausalGeneToDiseaseAssociation",
+              "count_direct": 0,
+              "count_with_orthologs": null
+            },
+            {
+              "label": "Correlated Gene",
+              "count": 38,
+              "key": "biolink:CorrelatedGeneToDiseaseAssociation",
+              "category": "biolink:CorrelatedGeneToDiseaseAssociation",
+              "count_direct": 0,
+              "count_with_orthologs": null
+            },
+            {
+              "label": "Variant to Disease",
+              "count": 57,
+              "key": "biolink:VariantToDiseaseAssociation",
+              "category": "biolink:VariantToDiseaseAssociation",
+              "count_direct": 0,
+              "count_with_orthologs": null
+            },
+            {
+              "label": "Disease Model",
+              "count": 73,
+              "key": "biolink:GenotypeToDiseaseAssociation",
+              "category": "biolink:GenotypeToDiseaseAssociation",
+              "count_direct": 0,
+              "count_with_orthologs": null
+            }
+          ],
+          "cross_species_term_clique": null,
+          "node_hierarchy": {
+            "super_classes": [
+              {
+                "id": "MONDO:0005554",
+                "category": "biolink:Disease",
+                "name": "rheumatic disorder",
+                "description": null,
+                "xref": null,
+                "synonym": null,
+                "exact_synonym": null,
+                "broad_synonym": null,
+                "narrow_synonym": null,
+                "related_synonym": null,
+                "deprecated": null,
+                "in_taxon": null,
+                "in_taxon_label": null,
+                "iri": null,
+                "same_as": null,
+                "subsets": null,
+                "file_source": null,
+                "provided_by": null,
+                "full_name": null,
+                "symbol": null,
+                "has_gene": null,
+                "type": null,
+                "has_attribute": null,
+                "has_biological_sex": null,
+                "synonyms": null,
+                "namespace": null,
+                "has_phenotype": null,
+                "has_phenotype_label": null,
+                "has_phenotype_count": null,
+                "has_phenotype_closure": null,
+                "has_phenotype_closure_label": null,
+                "has_descendant": null,
+                "has_descendant_label": null,
+                "has_descendant_count": null
+              },
+              {
+                "id": "MONDO:0007179",
+                "category": "biolink:Disease",
+                "name": "autoimmune disease",
+                "description": null,
+                "xref": null,
+                "synonym": null,
+                "exact_synonym": null,
+                "broad_synonym": null,
+                "narrow_synonym": null,
+                "related_synonym": null,
+                "deprecated": null,
+                "in_taxon": null,
+                "in_taxon_label": null,
+                "iri": null,
+                "same_as": null,
+                "subsets": null,
+                "file_source": null,
+                "provided_by": null,
+                "full_name": null,
+                "symbol": null,
+                "has_gene": null,
+                "type": null,
+                "has_attribute": null,
+                "has_biological_sex": null,
+                "synonyms": null,
+                "namespace": null,
+                "has_phenotype": null,
+                "has_phenotype_label": null,
+                "has_phenotype_count": null,
+                "has_phenotype_closure": null,
+                "has_phenotype_closure_label": null,
+                "has_descendant": null,
+                "has_descendant_label": null,
+                "has_descendant_count": null
+              }
+            ],
+            "sub_classes": [
+              {
+                "id": "MONDO:0007915",
+                "category": "biolink:Disease",
+                "name": "systemic lupus erythematosus",
+                "description": null,
+                "xref": null,
+                "synonym": null,
+                "exact_synonym": null,
+                "broad_synonym": null,
+                "narrow_synonym": null,
+                "related_synonym": null,
+                "deprecated": null,
+                "in_taxon": null,
+                "in_taxon_label": null,
+                "iri": null,
+                "same_as": null,
+                "subsets": null,
+                "file_source": null,
+                "provided_by": null,
+                "full_name": null,
+                "symbol": null,
+                "has_gene": null,
+                "type": null,
+                "has_attribute": null,
+                "has_biological_sex": null,
+                "synonyms": null,
+                "namespace": null,
+                "has_phenotype": null,
+                "has_phenotype_label": null,
+                "has_phenotype_count": null,
+                "has_phenotype_closure": null,
+                "has_phenotype_closure_label": null,
+                "has_descendant": null,
+                "has_descendant_label": null,
+                "has_descendant_count": null
+              },
+              {
+                "id": "MONDO:0016474",
+                "category": "biolink:Disease",
+                "name": "drug-induced lupus erythematosus",
+                "description": null,
+                "xref": null,
+                "synonym": null,
+                "exact_synonym": null,
+                "broad_synonym": null,
+                "narrow_synonym": null,
+                "related_synonym": null,
+                "deprecated": null,
+                "in_taxon": null,
+                "in_taxon_label": null,
+                "iri": null,
+                "same_as": null,
+                "subsets": null,
+                "file_source": null,
+                "provided_by": null,
+                "full_name": null,
+                "symbol": null,
+                "has_gene": null,
+                "type": null,
+                "has_attribute": null,
+                "has_biological_sex": null,
+                "synonyms": null,
+                "namespace": null,
+                "has_phenotype": null,
+                "has_phenotype_label": null,
+                "has_phenotype_count": null,
+                "has_phenotype_closure": null,
+                "has_phenotype_closure_label": null,
+                "has_descendant": null,
+                "has_descendant_label": null,
+                "has_descendant_count": null
+              },
+              {
+                "id": "MONDO:0005282",
+                "category": "biolink:Disease",
+                "name": "cutaneous lupus erythematosus",
+                "description": null,
+                "xref": null,
+                "synonym": null,
+                "exact_synonym": null,
+                "broad_synonym": null,
+                "narrow_synonym": null,
+                "related_synonym": null,
+                "deprecated": null,
+                "in_taxon": null,
+                "in_taxon_label": null,
+                "iri": null,
+                "same_as": null,
+                "subsets": null,
+                "file_source": null,
+                "provided_by": null,
+                "full_name": null,
+                "symbol": null,
+                "has_gene": null,
+                "type": null,
+                "has_attribute": null,
+                "has_biological_sex": null,
+                "synonyms": null,
+                "namespace": null,
+                "has_phenotype": null,
+                "has_phenotype_label": null,
+                "has_phenotype_count": null,
+                "has_phenotype_closure": null,
+                "has_phenotype_closure_label": null,
+                "has_descendant": null,
+                "has_descendant_label": null,
+                "has_descendant_count": null
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

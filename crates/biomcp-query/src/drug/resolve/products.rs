@@ -2,8 +2,9 @@
 //! one ingredient opens that ingredient's record (1405); a biologic's FDA name for one maker's
 //! product opens its molecule's record; a development code typed without its hyphen opens the
 //! record the hyphenated code opens (1420 review).
+use super::header::header_mut;
 use super::name_pages;
-use super::named::{Rank, header_mut, resolve_parts_from, unsettled_reason};
+use super::named::{Rank, resolve_parts_from, unsettled_reason};
 use crate::{Ctx, Outcome};
 use biodata::Text;
 use biomcp_types::{

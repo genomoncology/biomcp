@@ -46,11 +46,11 @@ The filter prints the label's revision date, the length of the heading's text an
 
 No route, indication or product preference enters the rule. When several reference products, or several labels with the same date, are left, the reply is `partial`: it shows the first by application number or set ID as one of several, and `name_resolution.alternatives` reads the others. The reply's `name_resolution.ranking` states the rule, and `name_resolution.reason` says how many labels matched at each step. `route` lists the routes openFDA states for the label, such as `TOPICAL` or `ORAL`.
 
-When the label shown lacks the heading you asked for, the reply is also `partial`. Its `hint` says how many of the other labels under the name carry that heading, and `next` reads the first of them:
+With BioMCP 1.0.2 or later, the heading you ask for counts too. When the label this rule picks lacks it and other labels under the name have it, BioMCP reads the first one that has it, in the same order. The reply is `partial`, its `hint` says how many labels have the heading, by route, and which label the rule would have picked, and `next` reads others that have it:
 
 <Example id="label-by-name" status="partial" />
 
-All 279 labels carry minoxidil as their own name, and three of them are FDA reference products, so the reply shows the first by application number and says it is one of several. That label's route is `TOPICAL`, and it has no `boxed_warning` section; 26 of the 279 labels under the name have one. The two `incomplete` entries point at the reason and at the empty `label`. Run a `next` command to read a label that has the section, or pick a label from `name_resolution.alternatives`.
+All 288 labels carry minoxidil as their own name, and the rule would have opened Womens Rogaine Unscented, a `TOPICAL` product whose label has no `boxed_warning` section. 27 of the 288 have one, all of them `ORAL`, so the reply reads the first of those and says so in `hint`. The `incomplete` entry points at the reason. Run a `next` command to read another label that has the section, or pick a label from `name_resolution.alternatives`.
 
 When no label carries a brand name whole, BioMCP reads the labels whose brand begins with it, or the label of the ingredient Drugs@FDA lists for the brand, and applies the same rule to them. The reason says so. The reply is `partial`, and its `incomplete` entry points at that reason, because the label read carries a longer brand than the one you typed. Here two reference products begin with Wellbutrin, and the first by application number is shown:
 

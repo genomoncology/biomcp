@@ -21,12 +21,7 @@ pub fn epidemiology(
     leg: &Leg<'_>,
     ids: &[Curie],
 ) -> Result<(crate::Mapped<Vec<OrphanetEpidemiologyItem>>, Option<i64>), RequestError> {
-    let mut codes: Vec<&str> = Vec::new();
-    for code in ids.iter().filter_map(|id| orpha_code(id.as_str())) {
-        if !codes.contains(&code) {
-            codes.push(code);
-        }
-    }
+    let codes = codes(ids);
     let mut mapped = crate::Mapped {
         value: Vec::new(),
         problems: Vec::new(),
@@ -44,18 +39,41 @@ pub fn epidemiology(
             .filter(|r| r.value.code.as_deref() == Some(code))
             .collect();
         if !rows.is_empty() {
-            let id: Curie = Native::key(code)
-                .parse()
-                .map_err(|_| RequestError::Input(InputError::Serialization))?;
-            mapped.value.push(item(id, &rows, &mut mapped.problems));
+            let part = |name: &str| rows.iter().find(|r| &*r.part == name).map(|r| &r.value);
+            mapped.value.push(item(
+                stored_id(code)?,
+                part(PREVALENCE),
+                part(AGES),
+                &mut mapped.problems,
+            ));
         }
     }
     Ok((mapped, info.retrieved_at))
 }
 
-fn item(
+/// Each Orphanet code once, in request order.
+fn codes(ids: &[Curie]) -> Vec<&str> {
+    let mut codes: Vec<&str> = Vec::new();
+    for code in ids.iter().filter_map(|id| orpha_code(id.as_str())) {
+        if !codes.contains(&code) {
+            codes.push(code);
+        }
+    }
+    codes
+}
+
+/// The code in MONDO's Orphanet cross-reference spelling.
+pub(super) fn stored_id(code: &str) -> Result<Curie, RequestError> {
+    Native::key(code)
+        .parse()
+        .map_err(|_| RequestError::Input(InputError::Serialization))
+}
+
+/// One disorder's record from its estimates and its onset and inheritance.
+pub(super) fn item(
     id: Curie,
-    rows: &[&SetRow<Native>],
+    prevalence: Option<&Native>,
+    ages: Option<&Native>,
     problems: &mut Vec<biomcp_types::Problem>,
 ) -> OrphanetEpidemiologyItem {
     let mut cx = Problems {
@@ -63,9 +81,6 @@ fn item(
         record: crate::mapped::record(&id),
         list: Vec::new(),
     };
-    let part = |name: &str| rows.iter().find(|r| &*r.part == name).map(|r| &r.value);
-    let prevalence = part(PREVALENCE);
-    let ages = part(AGES);
     let first = prevalence.or(ages);
     let exports = OrphadataExportAttributions {
         prevalence: prevalence.map(|row| file_attribution(Some(row), &mut cx)),

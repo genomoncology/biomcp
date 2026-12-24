@@ -1,5 +1,5 @@
 feature: disease-mydisease
-live_check: local validation, recorded MyDisease replies and synthetic Orphadata XML
+live_check: local validation, recorded MyDisease and Monarch replies and synthetic Orphadata XML
 story: Disease get names the source and section requirements and offers a checked correction.
 replay: disease/orphanet-id
 steps:
@@ -32,11 +32,9 @@ steps:
       /error/message: Add xrefs or prevalence to use --source orphadata.
       /error/valid_values: [xrefs, prevalence]
       /next/0/args: [help, get, disease]
+  # Only Monarch has genes, so nobody has to name it (1665).
   - run: [get, disease, "MONDO:0019391", genes]
-    exit: 2
-    is_error: true
     expect:
-      /error/option: --source
-      /error/message: Add --source monarch to read the genes section.
-      /error/valid_values: [monarch]
-      /next/0/args: [get, disease, "MONDO:0019391", genes, --limit, "5", --source, monarch]
+      /status: complete
+      /query/source: monarch
+      /result/items/0/association/subject/label: FANCE

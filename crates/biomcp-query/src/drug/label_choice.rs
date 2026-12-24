@@ -7,7 +7,7 @@ use biodata::{DrugId, Text};
 use biomcp_adapters::openfda_label::{self as source, Record};
 use biomcp_adapters::{drugsfda, purple_book};
 use biomcp_fetch::{Deadline, Leg, RequestError};
-use biomcp_types::{DrugGet, DrugHeader, DrugNameMatch, DrugSource, Source, SourceNotice, Status};
+use biomcp_types::{DrugGet, DrugHeader, DrugNameMatch, DrugSource, Source, SourceNotice};
 use std::cmp::Reverse;
 
 pub(super) use super::label_reason::reason;
@@ -345,40 +345,16 @@ fn designated(
     Ok(found)
 }
 
-/// Mark the reply partial when the labels left belong to several applications, when labels
-/// of one application tie on every step, when the reference step could not be read, or when
-/// only repackaged copies of one application were found; the reason or a notice says which.
-pub(super) fn settle(candidates: &[(Rank, DrugHeader)], out: &mut Outcome) {
-    let unchecked = candidates
-        .first()
-        .is_some_and(|((_, reference, ..), _)| *reference == UNCHECKED);
-    let unsettled = analyse(candidates).is_some_and(|a| a.products.len() > 1 || a.newest > 1);
-    // Copies alone after the recovery: no original packager's label was confirmed or read.
-    let copies = repackaged_application(candidates).is_some();
-    if !unsettled && !unchecked && !copies {
-        return;
-    }
-    if out.status() == Status::Complete {
-        status::item(out, true, false, true);
-    }
-    // A lone copy has no reason to state, so its gap is the choice itself.
-    let at = if candidates.len() == 1 {
-        biodata::text!("/result/identity/name_resolution")
-    } else {
-        biodata::text!("/result/identity/name_resolution/reason")
-    };
-    status::missing(out, at, Source::OpenfdaLabel, None);
-}
-
 /// Apply the reference step, then recover a holder's label for a brand found only on
-/// repackaged copies; returns the recovered label's reads.
+/// repackaged copies; returns the recovered label's reads and whether they left out DailyMed's
+/// currency check.
 pub(super) fn choose(
     cx: &Ctx<'_>,
     deadline: &Deadline<'_>,
     queries: &[DrugGet],
     candidates: &mut Vec<(Rank, DrugHeader)>,
     discovery: &mut Outcome,
-) -> Option<Vec<Outcome>> {
+) -> Option<(Vec<Outcome>, bool)> {
     references(cx, deadline, candidates, discovery);
     recover(cx, deadline, queries, candidates, discovery)
 }
@@ -393,7 +369,7 @@ fn recover(
     queries: &[DrugGet],
     candidates: &mut Vec<(Rank, DrugHeader)>,
     discovery: &mut Outcome,
-) -> Option<Vec<Outcome>> {
+) -> Option<(Vec<Outcome>, bool)> {
     let application = repackaged_application(candidates).cloned()?;
     let (effective, reference) = candidates
         .first()
@@ -435,7 +411,7 @@ fn recover(
     if alone {
         references(cx, deadline, candidates, discovery);
     }
-    Some(read)
+    Some((read, listed && super::label_elsewhere::asks(queries)))
 }
 
 /// Read the first original packager's label the application search found, when the read agrees
@@ -451,7 +427,13 @@ fn read_holder(
     found.holders.sort_by(|a, b| a.0.cmp(&b.0));
     let (_, holder) = found.holders.first()?;
     let read = crate::next::checked(
-        super::selected_as(&within(cx, deadline.remaining()), queries, &holder.id, true),
+        super::selected_as(
+            &within(cx, deadline.remaining()),
+            queries,
+            &holder.id,
+            // Left to the label that opens when the section asked for can choose another.
+            !super::label_elsewhere::asks(queries),
+        ),
         DrugSource::OpenfdaLabel.source(),
         &mut discovery.problems,
     )?;
@@ -571,7 +553,7 @@ pub(super) fn disclose(discovery: &mut Outcome, message: String) {
     }
 }
 
-fn repackaged_application(candidates: &[(Rank, DrugHeader)]) -> Option<&Text> {
+pub(super) fn repackaged_application(candidates: &[(Rank, DrugHeader)]) -> Option<&Text> {
     let [application] = candidates.first()?.1.application_numbers.as_ref() else {
         return None;
     };

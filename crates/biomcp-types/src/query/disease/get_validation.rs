@@ -1,5 +1,5 @@
 //! Validate disease selectors before admission.
-use super::numeric_id::{NumericDiseaseId, canonical_disease_id as canonical};
+use super::numeric_id::{NumericDiseaseId, canonical_disease_id as canonical, obo_curie};
 use super::{
     DiseaseGet, DiseaseId, DiseaseOntology, DiseaseSection, DiseaseSource, default_limit,
     get::GetFields, get_source,
@@ -28,11 +28,9 @@ impl TryFrom<GetFields> for DiseaseGet {
                 "submitter",
             ]));
         }
-        let orpha = orpha_id(v.id.as_str());
-        if orpha && v.section == Some(DiseaseSection::Prevalence) {
-            v.source.get_or_insert(DiseaseSource::Orphadata);
-        } else if !(validity || orpha && v.section.is_none()) {
-            v.source.get_or_insert_with(get_source);
+        if !(validity || orpha_id(v.id.as_str()) && v.section.is_none()) {
+            v.source
+                .get_or_insert_with(|| only_source(v.section).unwrap_or_else(get_source));
         }
         let source = v.source.unwrap_or_else(get_source);
         let id = get_id(&v, source, statistic, validity)?;
@@ -44,7 +42,10 @@ impl TryFrom<GetFields> for DiseaseGet {
         }
         if source == DiseaseSource::Orphadata
             && v.section != Some(DiseaseSection::Xrefs)
-            && !matches!(&id, DiseaseId::Concept(id) if orphadata_id(id.as_str()))
+            && !match &id {
+                DiseaseId::Concept(id) => orphadata_id(id.as_str()),
+                id => matches!(id, DiseaseId::Name(_)),
+            }
         {
             return Err(QueryInvalid::new(&["source", "id"])
                 .with_message(crate::ErrorMessage::DiseasePrevalenceSource));
@@ -81,6 +82,17 @@ impl TryFrom<GetFields> for DiseaseGet {
             },
         })
     }
+}
+
+/// The source of a section that only one source has.
+fn only_source(section: Option<DiseaseSection>) -> Option<DiseaseSource> {
+    let [only] = section?.sources() else {
+        return None;
+    };
+    DiseaseSource::ALL
+        .iter()
+        .copied()
+        .find(|source| source.source() == *only)
 }
 
 fn validate_selectors(v: &GetFields, source: DiseaseSource) -> Result<(), QueryInvalid> {
@@ -133,7 +145,7 @@ pub(super) fn orpha_id(id: &str) -> bool {
     )
 }
 
-/// Bind the record to a SEER site or an ontology concept, naming the real fault.
+/// Bind the record to a SEER site, an ontology concept or a name, naming the real fault.
 fn get_id(
     v: &GetFields<Text>,
     source: DiseaseSource,
@@ -165,10 +177,20 @@ fn get_id(
             return Err(QueryInvalid::new(&["source", "id", "section"])
                 .with_message(crate::ErrorMessage::DiseaseStatistic));
         }
-        DiseaseId::Concept(
-            canonical(v.id.as_str())
-                .parse()
-                .map_err(|_| QueryInvalid::new(&["source", "id", "section"]))?,
-        )
+        match canonical(v.id.as_str()).parse() {
+            Ok(id) => DiseaseId::Concept(id),
+            // A name opens a MONDO disease, so it goes with no other ontology. An ID in another
+            // spelling, such as MONDO_0005105, is refused here and read again as its CURIE.
+            Err(_)
+                if !v.id.as_str().trim().is_empty()
+                    && obo_curie(v.id.as_str().trim())
+                        .parse::<biodata::Curie>()
+                        .is_err()
+                    && matches!(v.ontology, None | Some(DiseaseOntology::Mondo)) =>
+            {
+                DiseaseId::Name(v.id.clone())
+            }
+            Err(_) => return Err(QueryInvalid::new(&["source", "id", "section"])),
+        }
     })
 }

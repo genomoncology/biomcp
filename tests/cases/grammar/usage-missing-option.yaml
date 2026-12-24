@@ -33,11 +33,9 @@
     {
       "run": [
         "get",
-        "disease",
-        "MONDO:0013267",
-        "genes",
-        "--section-limit",
-        "5"
+        "diagnostic",
+        "P170019",
+        "supplements"
       ],
       "offline": true,
       "exit": 2,
@@ -47,17 +45,16 @@
         "/next/0/kind": "configure",
         "/next/0/args": [
           "get",
-          "disease",
-          "MONDO:0013267",
-          "genes",
-          "--limit",
-          "5",
+          "diagnostic",
+          "P170019",
+          "supplements",
           "--source",
-          "monarch"
+          "fda-pma"
         ],
         "/next": {
           "count": 1
-        }
+        },
+        "/error/option": "--source"
       }
     }
   ]

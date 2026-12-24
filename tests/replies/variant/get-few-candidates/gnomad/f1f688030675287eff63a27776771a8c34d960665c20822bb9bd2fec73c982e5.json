@@ -1,0 +1,3071 @@
+{
+  "method": "POST",
+  "source": "gnomad",
+  "url": "https://gnomad.broadinstitute.org/api",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "8cdbe28ffd1c4a668f06f4e283d9a76a3c53828dc85dd03ad4a8c4c89fcdb884"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798061357,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 509,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "variant": {
+              "variant_id": "16-3243407-T-C",
+              "exome": {
+                "ac": 265,
+                "an": 1461882,
+                "homozygote_count": 3,
+                "hemizygote_count": 0,
+                "filters": [],
+                "populations": [
+                  {
+                    "id": "remaining",
+                    "ac": 56,
+                    "an": 60396,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "remaining_XX",
+                    "ac": 26,
+                    "an": 31800,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "remaining_XY",
+                    "ac": 30,
+                    "an": 28596,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "amr",
+                    "ac": 11,
+                    "an": 44724,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "amr_XX",
+                    "ac": 5,
+                    "an": 25690,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "amr_XY",
+                    "ac": 6,
+                    "an": 19034,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "fin",
+                    "ac": 0,
+                    "an": 53408,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "fin_XX",
+                    "ac": 0,
+                    "an": 27644,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "fin_XY",
+                    "ac": 0,
+                    "an": 25764,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "mid",
+                    "ac": 28,
+                    "an": 5768,
+                    "homozygote_count": 2,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "mid_XX",
+                    "ac": 12,
+                    "an": 2506,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "mid_XY",
+                    "ac": 16,
+                    "an": 3262,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "nfe",
+                    "ac": 167,
+                    "an": 1112012,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "nfe_XX",
+                    "ac": 80,
+                    "an": 572288,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "nfe_XY",
+                    "ac": 87,
+                    "an": 539724,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "sas",
+                    "ac": 1,
+                    "an": 86258,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "sas_XX",
+                    "ac": 0,
+                    "an": 22040,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "sas_XY",
+                    "ac": 1,
+                    "an": 64218,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "asj",
+                    "ac": 1,
+                    "an": 26136,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "asj_XX",
+                    "ac": 0,
+                    "an": 12636,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "asj_XY",
+                    "ac": 1,
+                    "an": 13500,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "eas",
+                    "ac": 0,
+                    "an": 39700,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "eas_XX",
+                    "ac": 0,
+                    "an": 20712,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "eas_XY",
+                    "ac": 0,
+                    "an": 18988,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "afr",
+                    "ac": 1,
+                    "an": 33480,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "afr_XX",
+                    "ac": 0,
+                    "an": 19326,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "afr_XY",
+                    "ac": 1,
+                    "an": 14154,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "XX",
+                    "ac": 123,
+                    "an": 734642,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "XY",
+                    "ac": 142,
+                    "an": 727240,
+                    "homozygote_count": 2,
+                    "hemizygote_count": 0
+                  }
+                ]
+              },
+              "genome": {
+                "ac": 20,
+                "an": 152272,
+                "homozygote_count": 0,
+                "hemizygote_count": 0,
+                "filters": [],
+                "populations": [
+                  {
+                    "id": "remaining",
+                    "ac": 2,
+                    "an": 2116,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "remaining_XX",
+                    "ac": 0,
+                    "an": 1050,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "remaining_XY",
+                    "ac": 2,
+                    "an": 1066,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "amr",
+                    "ac": 3,
+                    "an": 15302,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "amr_XX",
+                    "ac": 1,
+                    "an": 6796,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "amr_XY",
+                    "ac": 2,
+                    "an": 8506,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "fin",
+                    "ac": 0,
+                    "an": 10616,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "fin_XX",
+                    "ac": 0,
+                    "an": 2574,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "fin_XY",
+                    "ac": 0,
+                    "an": 8042,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "ami",
+                    "ac": 0,
+                    "an": 912,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "ami_XX",
+                    "ac": 0,
+                    "an": 470,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "ami_XY",
+                    "ac": 0,
+                    "an": 442,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "eas",
+                    "ac": 0,
+                    "an": 5184,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "eas_XX",
+                    "ac": 0,
+                    "an": 2268,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "eas_XY",
+                    "ac": 0,
+                    "an": 2916,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "mid",
+                    "ac": 0,
+                    "an": 294,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "mid_XX",
+                    "ac": 0,
+                    "an": 144,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "mid_XY",
+                    "ac": 0,
+                    "an": 150,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "sas",
+                    "ac": 0,
+                    "an": 4824,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "sas_XX",
+                    "ac": 0,
+                    "an": 1154,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "sas_XY",
+                    "ac": 0,
+                    "an": 3670,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "asj",
+                    "ac": 0,
+                    "an": 3472,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "asj_XX",
+                    "ac": 0,
+                    "an": 1868,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "asj_XY",
+                    "ac": 0,
+                    "an": 1604,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "afr",
+                    "ac": 3,
+                    "an": 41550,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "afr_XX",
+                    "ac": 1,
+                    "an": 22164,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "afr_XY",
+                    "ac": 2,
+                    "an": 19386,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "nfe",
+                    "ac": 12,
+                    "an": 68002,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "nfe_XX",
+                    "ac": 5,
+                    "an": 39342,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "nfe_XY",
+                    "ac": 7,
+                    "an": 28660,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "XX",
+                    "ac": 7,
+                    "an": 77830,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "XY",
+                    "ac": 13,
+                    "an": 74442,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:japanese",
+                    "ac": 0,
+                    "an": 56,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:japanese_XX",
+                    "ac": 0,
+                    "an": 16,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:japanese_XY",
+                    "ac": 0,
+                    "an": 40,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:adygei",
+                    "ac": 0,
+                    "an": 34,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:adygei_XX",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:adygei_XY",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:orcadian",
+                    "ac": 0,
+                    "an": 28,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:orcadian_XX",
+                    "ac": 0,
+                    "an": 16,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:orcadian_XY",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bantusouthafrica",
+                    "ac": 0,
+                    "an": 16,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bantusouthafrica_XX",
+                    "ac": 0,
+                    "an": 0,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bantusouthafrica_XY",
+                    "ac": 0,
+                    "an": 16,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:yakut",
+                    "ac": 0,
+                    "an": 50,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:yakut_XX",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:yakut_XY",
+                    "ac": 0,
+                    "an": 36,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:han",
+                    "ac": 0,
+                    "an": 66,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:han_XX",
+                    "ac": 0,
+                    "an": 36,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:han_XY",
+                    "ac": 0,
+                    "an": 30,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:uygur",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:uygur_XX",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:uygur_XY",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:balochi",
+                    "ac": 0,
+                    "an": 46,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:balochi_XX",
+                    "ac": 0,
+                    "an": 0,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:balochi_XY",
+                    "ac": 0,
+                    "an": 46,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bedouin",
+                    "ac": 0,
+                    "an": 84,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bedouin_XX",
+                    "ac": 0,
+                    "an": 34,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bedouin_XY",
+                    "ac": 0,
+                    "an": 50,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:russian",
+                    "ac": 0,
+                    "an": 50,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:russian_XX",
+                    "ac": 0,
+                    "an": 18,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:russian_XY",
+                    "ac": 0,
+                    "an": 32,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:daur",
+                    "ac": 0,
+                    "an": 18,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:daur_XX",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:daur_XY",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:pima",
+                    "ac": 0,
+                    "an": 22,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:pima_XX",
+                    "ac": 0,
+                    "an": 10,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:pima_XY",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:hezhen",
+                    "ac": 0,
+                    "an": 16,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:hezhen_XX",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:hezhen_XY",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:biaka",
+                    "ac": 0,
+                    "an": 44,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:biaka_XX",
+                    "ac": 0,
+                    "an": 0,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:biaka_XY",
+                    "ac": 0,
+                    "an": 44,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:miao",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:miao_XX",
+                    "ac": 0,
+                    "an": 6,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:miao_XY",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:sindhi",
+                    "ac": 0,
+                    "an": 44,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:sindhi_XX",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:sindhi_XY",
+                    "ac": 0,
+                    "an": 36,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:northernhan",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:northernhan_XX",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:northernhan_XY",
+                    "ac": 0,
+                    "an": 16,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:oroqen",
+                    "ac": 0,
+                    "an": 16,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:oroqen_XX",
+                    "ac": 0,
+                    "an": 6,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:oroqen_XY",
+                    "ac": 0,
+                    "an": 10,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:san",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:san_XX",
+                    "ac": 0,
+                    "an": 0,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:san_XY",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:tu",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:tu_XX",
+                    "ac": 0,
+                    "an": 6,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:tu_XY",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:tuscan",
+                    "ac": 0,
+                    "an": 16,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:tuscan_XX",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:tuscan_XY",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mbuti",
+                    "ac": 0,
+                    "an": 24,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mbuti_XX",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mbuti_XY",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:palestinian",
+                    "ac": 0,
+                    "an": 76,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:palestinian_XX",
+                    "ac": 0,
+                    "an": 50,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:palestinian_XY",
+                    "ac": 0,
+                    "an": 26,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:tujia",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:tujia_XX",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:tujia_XY",
+                    "ac": 0,
+                    "an": 18,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:druze",
+                    "ac": 0,
+                    "an": 70,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:druze_XX",
+                    "ac": 0,
+                    "an": 48,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:druze_XY",
+                    "ac": 0,
+                    "an": 22,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:pathan",
+                    "ac": 0,
+                    "an": 48,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:pathan_XX",
+                    "ac": 0,
+                    "an": 10,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:pathan_XY",
+                    "ac": 0,
+                    "an": 38,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:basque",
+                    "ac": 0,
+                    "an": 44,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:basque_XX",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:basque_XY",
+                    "ac": 0,
+                    "an": 30,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:makrani",
+                    "ac": 0,
+                    "an": 44,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:makrani_XX",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:makrani_XY",
+                    "ac": 0,
+                    "an": 36,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:burusho",
+                    "ac": 0,
+                    "an": 48,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:burusho_XX",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:burusho_XY",
+                    "ac": 0,
+                    "an": 40,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mongolian",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mongolian_XX",
+                    "ac": 0,
+                    "an": 6,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mongolian_XY",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bougainville",
+                    "ac": 0,
+                    "an": 22,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bougainville_XX",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bougainville_XY",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:papuansepik",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:papuansepik_XX",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:papuansepik_XY",
+                    "ac": 0,
+                    "an": 0,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:yi",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:yi_XX",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:yi_XY",
+                    "ac": 0,
+                    "an": 18,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:naxi",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:naxi_XX",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:naxi_XY",
+                    "ac": 0,
+                    "an": 10,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:lahu",
+                    "ac": 0,
+                    "an": 10,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:lahu_XX",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:lahu_XY",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:sardinian",
+                    "ac": 1,
+                    "an": 54,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:sardinian_XX",
+                    "ac": 0,
+                    "an": 24,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:sardinian_XY",
+                    "ac": 1,
+                    "an": 30,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:karitiana",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:karitiana_XX",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:karitiana_XY",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mozabite",
+                    "ac": 0,
+                    "an": 50,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mozabite_XX",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mozabite_XY",
+                    "ac": 0,
+                    "an": 36,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:yoruba",
+                    "ac": 0,
+                    "an": 42,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:yoruba_XX",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:yoruba_XY",
+                    "ac": 0,
+                    "an": 22,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:dai",
+                    "ac": 0,
+                    "an": 18,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:dai_XX",
+                    "ac": 0,
+                    "an": 6,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:dai_XY",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bergamoitalian",
+                    "ac": 0,
+                    "an": 22,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bergamoitalian_XX",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bergamoitalian_XY",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:cambodian",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:cambodian_XX",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:cambodian_XY",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:french",
+                    "ac": 0,
+                    "an": 54,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:french_XX",
+                    "ac": 0,
+                    "an": 32,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:french_XY",
+                    "ac": 0,
+                    "an": 22,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mandenka",
+                    "ac": 0,
+                    "an": 40,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mandenka_XX",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:mandenka_XY",
+                    "ac": 0,
+                    "an": 26,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:surui",
+                    "ac": 0,
+                    "an": 14,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:surui_XX",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:surui_XY",
+                    "ac": 0,
+                    "an": 6,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:brahui",
+                    "ac": 0,
+                    "an": 46,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:brahui_XX",
+                    "ac": 0,
+                    "an": 0,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:brahui_XY",
+                    "ac": 0,
+                    "an": 46,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:hazara",
+                    "ac": 0,
+                    "an": 32,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:hazara_XX",
+                    "ac": 0,
+                    "an": 0,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:hazara_XY",
+                    "ac": 0,
+                    "an": 32,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:kalash",
+                    "ac": 0,
+                    "an": 42,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:kalash_XX",
+                    "ac": 0,
+                    "an": 8,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:kalash_XY",
+                    "ac": 0,
+                    "an": 34,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:papuanhighlands",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:papuanhighlands_XX",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:papuanhighlands_XY",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:xibo",
+                    "ac": 0,
+                    "an": 18,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:xibo_XX",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:xibo_XY",
+                    "ac": 0,
+                    "an": 16,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:colombian",
+                    "ac": 0,
+                    "an": 6,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:colombian_XX",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:colombian_XY",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bantukenya",
+                    "ac": 0,
+                    "an": 20,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bantukenya_XX",
+                    "ac": 0,
+                    "an": 2,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:bantukenya_XY",
+                    "ac": 0,
+                    "an": 18,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:she",
+                    "ac": 0,
+                    "an": 18,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:she_XX",
+                    "ac": 0,
+                    "an": 6,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:she_XY",
+                    "ac": 0,
+                    "an": 12,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:maya",
+                    "ac": 0,
+                    "an": 38,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:maya_XX",
+                    "ac": 0,
+                    "an": 34,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:maya_XY",
+                    "ac": 0,
+                    "an": 4,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:XX",
+                    "ac": 0,
+                    "an": 588,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "hgdp:XY",
+                    "ac": 1,
+                    "an": 1122,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:esn",
+                    "ac": 0,
+                    "an": 206,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:esn_XX",
+                    "ac": 0,
+                    "an": 94,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:esn_XY",
+                    "ac": 0,
+                    "an": 112,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:pur",
+                    "ac": 0,
+                    "an": 198,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:pur_XX",
+                    "ac": 0,
+                    "an": 94,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:pur_XY",
+                    "ac": 0,
+                    "an": 104,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:pjl",
+                    "ac": 0,
+                    "an": 192,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:pjl_XX",
+                    "ac": 0,
+                    "an": 92,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:pjl_XY",
+                    "ac": 0,
+                    "an": 100,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:clm",
+                    "ac": 0,
+                    "an": 188,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:clm_XX",
+                    "ac": 0,
+                    "an": 102,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:clm_XY",
+                    "ac": 0,
+                    "an": 86,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:jpt",
+                    "ac": 0,
+                    "an": 204,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:jpt_XX",
+                    "ac": 0,
+                    "an": 92,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:jpt_XY",
+                    "ac": 0,
+                    "an": 112,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:chb",
+                    "ac": 0,
+                    "an": 204,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:chb_XX",
+                    "ac": 0,
+                    "an": 114,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:chb_XY",
+                    "ac": 0,
+                    "an": 90,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:stu",
+                    "ac": 0,
+                    "an": 196,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:stu_XX",
+                    "ac": 0,
+                    "an": 84,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:stu_XY",
+                    "ac": 0,
+                    "an": 112,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:itu",
+                    "ac": 0,
+                    "an": 204,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:itu_XX",
+                    "ac": 0,
+                    "an": 84,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:itu_XY",
+                    "ac": 0,
+                    "an": 120,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:tsi",
+                    "ac": 0,
+                    "an": 206,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:tsi_XX",
+                    "ac": 0,
+                    "an": 100,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:tsi_XY",
+                    "ac": 0,
+                    "an": 106,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:mxl",
+                    "ac": 0,
+                    "an": 124,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:mxl_XX",
+                    "ac": 0,
+                    "an": 60,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:mxl_XY",
+                    "ac": 0,
+                    "an": 64,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:ceu",
+                    "ac": 0,
+                    "an": 238,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:ceu_XX",
+                    "ac": 0,
+                    "an": 118,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:ceu_XY",
+                    "ac": 0,
+                    "an": 120,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:msl",
+                    "ac": 0,
+                    "an": 160,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:msl_XX",
+                    "ac": 0,
+                    "an": 80,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:msl_XY",
+                    "ac": 0,
+                    "an": 80,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:beb",
+                    "ac": 0,
+                    "an": 198,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:beb_XX",
+                    "ac": 0,
+                    "an": 102,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:beb_XY",
+                    "ac": 0,
+                    "an": 96,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:yri",
+                    "ac": 0,
+                    "an": 232,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:yri_XX",
+                    "ac": 0,
+                    "an": 114,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:yri_XY",
+                    "ac": 0,
+                    "an": 118,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:fin",
+                    "ac": 0,
+                    "an": 196,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:fin_XX",
+                    "ac": 0,
+                    "an": 120,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:fin_XY",
+                    "ac": 0,
+                    "an": 76,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:khv",
+                    "ac": 0,
+                    "an": 202,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:khv_XX",
+                    "ac": 0,
+                    "an": 108,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:khv_XY",
+                    "ac": 0,
+                    "an": 94,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:cdx",
+                    "ac": 0,
+                    "an": 176,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:cdx_XX",
+                    "ac": 0,
+                    "an": 92,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:cdx_XY",
+                    "ac": 0,
+                    "an": 84,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:lwk",
+                    "ac": 0,
+                    "an": 172,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:lwk_XX",
+                    "ac": 0,
+                    "an": 92,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:lwk_XY",
+                    "ac": 0,
+                    "an": 80,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:acb",
+                    "ac": 0,
+                    "an": 184,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:acb_XX",
+                    "ac": 0,
+                    "an": 94,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:acb_XY",
+                    "ac": 0,
+                    "an": 90,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:asw",
+                    "ac": 0,
+                    "an": 102,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:asw_XX",
+                    "ac": 0,
+                    "an": 56,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:asw_XY",
+                    "ac": 0,
+                    "an": 46,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:ibs",
+                    "ac": 0,
+                    "an": 208,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:ibs_XX",
+                    "ac": 0,
+                    "an": 104,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:ibs_XY",
+                    "ac": 0,
+                    "an": 104,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:gbr",
+                    "ac": 0,
+                    "an": 174,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:gbr_XX",
+                    "ac": 0,
+                    "an": 84,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:gbr_XY",
+                    "ac": 0,
+                    "an": 90,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:pel",
+                    "ac": 1,
+                    "an": 170,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:pel_XX",
+                    "ac": 1,
+                    "an": 86,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:pel_XY",
+                    "ac": 0,
+                    "an": 84,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:gih",
+                    "ac": 0,
+                    "an": 200,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:gih_XX",
+                    "ac": 0,
+                    "an": 92,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:gih_XY",
+                    "ac": 0,
+                    "an": 108,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:chs",
+                    "ac": 0,
+                    "an": 204,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:chs_XX",
+                    "ac": 0,
+                    "an": 102,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:chs_XY",
+                    "ac": 0,
+                    "an": 102,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:gwd",
+                    "ac": 0,
+                    "an": 230,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:gwd_XX",
+                    "ac": 0,
+                    "an": 116,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:gwd_XY",
+                    "ac": 0,
+                    "an": 114,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:XX",
+                    "ac": 1,
+                    "an": 2476,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "1kg:XY",
+                    "ac": 0,
+                    "an": 2492,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  }
+                ]
+              },
+              "joint": {
+                "ac": 285,
+                "an": 1614154,
+                "homozygote_count": 3,
+                "hemizygote_count": 0,
+                "filters": [],
+                "populations": [
+                  {
+                    "id": "remaining",
+                    "ac": 58,
+                    "an": 62512,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "remaining_XX",
+                    "ac": 26,
+                    "an": 32850,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "remaining_XY",
+                    "ac": 32,
+                    "an": 29662,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "amr",
+                    "ac": 14,
+                    "an": 60026,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "amr_XX",
+                    "ac": 6,
+                    "an": 32486,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "amr_XY",
+                    "ac": 8,
+                    "an": 27540,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "fin",
+                    "ac": 0,
+                    "an": 64024,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "fin_XX",
+                    "ac": 0,
+                    "an": 30218,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "fin_XY",
+                    "ac": 0,
+                    "an": 33806,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "ami",
+                    "ac": 0,
+                    "an": 912,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "ami_XX",
+                    "ac": 0,
+                    "an": 470,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "ami_XY",
+                    "ac": 0,
+                    "an": 442,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "eas",
+                    "ac": 0,
+                    "an": 44884,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "eas_XX",
+                    "ac": 0,
+                    "an": 22980,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "eas_XY",
+                    "ac": 0,
+                    "an": 21904,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "mid",
+                    "ac": 28,
+                    "an": 6062,
+                    "homozygote_count": 2,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "mid_XX",
+                    "ac": 12,
+                    "an": 2650,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "mid_XY",
+                    "ac": 16,
+                    "an": 3412,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "sas",
+                    "ac": 1,
+                    "an": 91082,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "sas_XX",
+                    "ac": 0,
+                    "an": 23194,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "sas_XY",
+                    "ac": 1,
+                    "an": 67888,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "asj",
+                    "ac": 1,
+                    "an": 29608,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "asj_XX",
+                    "ac": 0,
+                    "an": 14504,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "asj_XY",
+                    "ac": 1,
+                    "an": 15104,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "afr",
+                    "ac": 4,
+                    "an": 75030,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "afr_XX",
+                    "ac": 1,
+                    "an": 41490,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "afr_XY",
+                    "ac": 3,
+                    "an": 33540,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "nfe",
+                    "ac": 179,
+                    "an": 1180014,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "nfe_XX",
+                    "ac": 85,
+                    "an": 611630,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "nfe_XY",
+                    "ac": 94,
+                    "an": 568384,
+                    "homozygote_count": 0,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "",
+                    "ac": 285,
+                    "an": 1614154,
+                    "homozygote_count": 3,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "XX",
+                    "ac": 130,
+                    "an": 812472,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "XY",
+                    "ac": 155,
+                    "an": 801682,
+                    "homozygote_count": 2,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "XX",
+                    "ac": 130,
+                    "an": 812472,
+                    "homozygote_count": 1,
+                    "hemizygote_count": 0
+                  },
+                  {
+                    "id": "XY",
+                    "ac": 155,
+                    "an": 801682,
+                    "homozygote_count": 2,
+                    "hemizygote_count": 0
+                  }
+                ]
+              },
+              "va": {
+                "exome": [
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 26,
+                    "locusAlleleCount": 31800,
+                    "cohort": {
+                      "id": "remaining_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 30,
+                    "locusAlleleCount": 28596,
+                    "cohort": {
+                      "id": "remaining_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 56,
+                    "locusAlleleCount": 60396,
+                    "cohort": {
+                      "id": "remaining"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 5,
+                    "locusAlleleCount": 25690,
+                    "cohort": {
+                      "id": "amr_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 6,
+                    "locusAlleleCount": 19034,
+                    "cohort": {
+                      "id": "amr_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 11,
+                    "locusAlleleCount": 44724,
+                    "cohort": {
+                      "id": "amr"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 27644,
+                    "cohort": {
+                      "id": "fin_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 25764,
+                    "cohort": {
+                      "id": "fin_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 53408,
+                    "cohort": {
+                      "id": "fin"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 12,
+                    "locusAlleleCount": 2506,
+                    "cohort": {
+                      "id": "mid_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 16,
+                    "locusAlleleCount": 3262,
+                    "cohort": {
+                      "id": "mid_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 28,
+                    "locusAlleleCount": 5768,
+                    "cohort": {
+                      "id": "mid"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 80,
+                    "locusAlleleCount": 572288,
+                    "cohort": {
+                      "id": "nfe_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 87,
+                    "locusAlleleCount": 539724,
+                    "cohort": {
+                      "id": "nfe_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 167,
+                    "locusAlleleCount": 1112012,
+                    "cohort": {
+                      "id": "nfe"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 22040,
+                    "cohort": {
+                      "id": "sas_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 1,
+                    "locusAlleleCount": 64218,
+                    "cohort": {
+                      "id": "sas_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 1,
+                    "locusAlleleCount": 86258,
+                    "cohort": {
+                      "id": "sas"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 12636,
+                    "cohort": {
+                      "id": "asj_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 1,
+                    "locusAlleleCount": 13500,
+                    "cohort": {
+                      "id": "asj_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 1,
+                    "locusAlleleCount": 26136,
+                    "cohort": {
+                      "id": "asj"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 20712,
+                    "cohort": {
+                      "id": "eas_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 18988,
+                    "cohort": {
+                      "id": "eas_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 39700,
+                    "cohort": {
+                      "id": "eas"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 19326,
+                    "cohort": {
+                      "id": "afr_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 1,
+                    "locusAlleleCount": 14154,
+                    "cohort": {
+                      "id": "afr_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 1,
+                    "locusAlleleCount": 33480,
+                    "cohort": {
+                      "id": "afr"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 123,
+                    "locusAlleleCount": 734642,
+                    "cohort": {
+                      "id": "XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 142,
+                    "locusAlleleCount": 727240,
+                    "cohort": {
+                      "id": "XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 265,
+                    "locusAlleleCount": 1461882,
+                    "cohort": {
+                      "id": "ALL"
+                    }
+                  }
+                ],
+                "genome": [
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 1050,
+                    "cohort": {
+                      "id": "remaining_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 2,
+                    "locusAlleleCount": 1066,
+                    "cohort": {
+                      "id": "remaining_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 2,
+                    "locusAlleleCount": 2116,
+                    "cohort": {
+                      "id": "remaining"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 1,
+                    "locusAlleleCount": 6796,
+                    "cohort": {
+                      "id": "amr_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 2,
+                    "locusAlleleCount": 8506,
+                    "cohort": {
+                      "id": "amr_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 3,
+                    "locusAlleleCount": 15302,
+                    "cohort": {
+                      "id": "amr"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 2574,
+                    "cohort": {
+                      "id": "fin_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 8042,
+                    "cohort": {
+                      "id": "fin_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 10616,
+                    "cohort": {
+                      "id": "fin"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 470,
+                    "cohort": {
+                      "id": "ami_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 442,
+                    "cohort": {
+                      "id": "ami_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 912,
+                    "cohort": {
+                      "id": "ami"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 2268,
+                    "cohort": {
+                      "id": "eas_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 2916,
+                    "cohort": {
+                      "id": "eas_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 5184,
+                    "cohort": {
+                      "id": "eas"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 144,
+                    "cohort": {
+                      "id": "mid_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 150,
+                    "cohort": {
+                      "id": "mid_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 294,
+                    "cohort": {
+                      "id": "mid"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 1154,
+                    "cohort": {
+                      "id": "sas_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 3670,
+                    "cohort": {
+                      "id": "sas_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 4824,
+                    "cohort": {
+                      "id": "sas"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 1868,
+                    "cohort": {
+                      "id": "asj_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 1604,
+                    "cohort": {
+                      "id": "asj_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 0,
+                    "locusAlleleCount": 3472,
+                    "cohort": {
+                      "id": "asj"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 1,
+                    "locusAlleleCount": 22164,
+                    "cohort": {
+                      "id": "afr_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 2,
+                    "locusAlleleCount": 19386,
+                    "cohort": {
+                      "id": "afr_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 3,
+                    "locusAlleleCount": 41550,
+                    "cohort": {
+                      "id": "afr"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 5,
+                    "locusAlleleCount": 39342,
+                    "cohort": {
+                      "id": "nfe_XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 7,
+                    "locusAlleleCount": 28660,
+                    "cohort": {
+                      "id": "nfe_XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 12,
+                    "locusAlleleCount": 68002,
+                    "cohort": {
+                      "id": "nfe"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 7,
+                    "locusAlleleCount": 77830,
+                    "cohort": {
+                      "id": "XX"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 13,
+                    "locusAlleleCount": 74442,
+                    "cohort": {
+                      "id": "XY"
+                    }
+                  },
+                  {
+                    "derivedFrom": {
+                      "version": "4.1.0"
+                    },
+                    "focusAlleleCount": 20,
+                    "locusAlleleCount": 152272,
+                    "cohort": {
+                      "id": "ALL"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

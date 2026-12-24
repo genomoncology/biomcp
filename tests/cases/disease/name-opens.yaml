@@ -1,0 +1,207 @@
+{
+  "feature": "disease-ols",
+  "live_check": "public",
+  "story": "A person who types a disease's name gets that disease when one MONDO disease has the name, and the reply says which it opened. A name two diseases have, such as lupus, or one a disease has only as another name, such as SLE, opens neither: the reply lists each disease with a command that keeps the section asked for, and each command runs as printed. A name MONDO lacks is absent and offers the search.",
+  "verified": "tests/replies/disease/name-opens/provenance.json records the live OLS, MyDisease and Monarch replies of 2026-12-23. BioMCP 1.0.1 refused every one of these names as an old spelling (1665).",
+  "replay": "disease/name-opens",
+  "config": {
+    "mcp_tool_mode": "typed",
+    "mcp_typed_output_schema": true
+  },
+  "steps": [
+    {
+      "run": [
+        "get",
+        "disease",
+        "cystic fibrosis"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0009061",
+        "/result/concept/id": "MONDO:0009061",
+        "/sources/0/source": "ols",
+        "/sources/0/notices/0/message": "Opened MONDO:0009061 (cystic fibrosis): it is the one MONDO disease labelled \"cystic fibrosis\", and no other MONDO disease has that name."
+      }
+    },
+    {
+      "mcp_call": {
+        "name": "disease",
+        "arguments": {
+          "action": "get",
+          "get": {
+            "id": "cystic fibrosis"
+          }
+        }
+      },
+      "expect": {
+        "/status": "complete",
+        "/result/concept/id": "MONDO:0009061",
+        "/sources/0/notices/0/message": "Opened MONDO:0009061 (cystic fibrosis): it is the one MONDO disease labelled \"cystic fibrosis\", and no other MONDO disease has that name."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "cystic fibrosis",
+        "--format",
+        "md"
+      ],
+      "expect": {
+        "": {
+          "includes": "Opened MONDO:0009061 (cystic fibrosis)"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "cystic fibrosis",
+        "genes"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/source": "monarch",
+        "/query/section": "genes",
+        "/sources/0/source": "ols",
+        "/result/items/0/association/subject/label": "TGFB1"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "lupus",
+        "phenotypes"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/incomplete/0/at": "/sources/0",
+        "/sources/0/notices/0/message": "\"lupus\" is a name of 2 MONDO diseases: MONDO:0007915 (systemic lupus erythematosus); MONDO:0004670 (lupus erythematosus). BioMCP does not choose between them; next reads each.",
+        "/next": {
+          "count": 2
+        },
+        "/next/0/args": [
+          "get",
+          "disease",
+          "MONDO:0007915",
+          "phenotypes",
+          "--limit",
+          "1",
+          "--source",
+          "monarch"
+        ],
+        "/next/1/args": [
+          "get",
+          "disease",
+          "MONDO:0004670",
+          "phenotypes",
+          "--limit",
+          "1",
+          "--source",
+          "monarch"
+        ],
+        "": {
+          "omits": [
+            "result"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO:0007915",
+        "phenotypes",
+        "--limit",
+        "1",
+        "--source",
+        "monarch"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0007915",
+        "/page/total": 247
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO:0004670",
+        "phenotypes",
+        "--limit",
+        "1",
+        "--source",
+        "monarch"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/id": "MONDO:0004670",
+        "/page/total": 343
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "MONDO:0007915",
+        "phenotypes"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/source": "monarch"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "SLE",
+        "phenotypes"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/0/message": "No MONDO disease has the label \"SLE\". One gives it as another name: MONDO:0007915 (systemic lupus erythematosus). BioMCP did not choose it; next reads it.",
+        "/next": {
+          "count": 1
+        },
+        "/next/0/args": [
+          "get",
+          "disease",
+          "MONDO:0007915",
+          "phenotypes",
+          "--limit",
+          "1",
+          "--source",
+          "monarch"
+        ],
+        "": {
+          "omits": [
+            "result"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "disease",
+        "zorbax disease",
+        "prevalence"
+      ],
+      "exit": 1,
+      "expect": {
+        "/status": "absent",
+        "/sources/0/notices/0/message": "No MONDO disease is named \"zorbax disease\". Search disease finds names that contain it.",
+        "/next/0/args": [
+          "search",
+          "disease",
+          "zorbax disease"
+        ]
+      }
+    }
+  ]
+}

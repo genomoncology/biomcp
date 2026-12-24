@@ -1,6 +1,6 @@
 feature: cell-line-identity
 live_check: public
-story: An exact cell-line read given a name offers a search that returns accessions.
+story: An exact cell-line read given a name says it needs an accession, and offers a search that returns one.
 replay: cell-line/name-recovery
 config: {mcp_tool_mode: typed}
 steps:
@@ -8,7 +8,9 @@ steps:
     exit: 2
     is_error: true
     expect:
+      /error/message: get cell-line needs an accession, such as CVCL_0030; search cell-line finds it by name
       /next/0/kind: configure
+      /next/0/args: [search, cell-line, HeLa]
   - follow: configure
     expect: &found
       /status: complete
@@ -21,6 +23,10 @@ steps:
         get: {id: HeLa}
     is_error: true
     expect:
+      /error/message: cell_line (action get) needs an accession, such as CVCL_0030; cell_line (action search) finds it by name
       /next/0/kind: configure
+      /next/0/name: cell_line
+      /next/0/arguments/action: search
+      /next/0/arguments/search/query: HeLa
   - follow: configure
     expect: *found

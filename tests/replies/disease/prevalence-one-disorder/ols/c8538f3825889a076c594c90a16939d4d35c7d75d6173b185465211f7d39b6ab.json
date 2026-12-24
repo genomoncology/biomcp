@@ -1,0 +1,114 @@
+{
+  "method": "GET",
+  "source": "ols",
+  "url": "https://www.ebi.ac.uk/ols4/api/search?q=cystic%20fibrosis&ontology=mondo&exact=true&rows=50",
+  "exchanges": [
+    {
+      "fetched": 1798059742,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "delay_ms": 750,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "response": {
+            "docs": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/MONDO_0009061",
+                "ontology_name": "mondo",
+                "related_synonyms": [
+                  "fibrocystic disease of the pancreas"
+                ],
+                "ontology_prefix": "MONDO",
+                "short_form": "MONDO_0009061",
+                "description": [
+                  "Diagnosis of CF requires **one clinical indicator** (positive newborn screen, symptoms consistent with CF, or family history) **plus one functional/genetic indicator**:\n1. Sweat chloride concentration ≥60 mmol/L, or\n2. Identification of two CF-causing CFTR pathogenic variants, or\n3. Abnormal nasal potential difference measurement\n\nSee also CFTR-related disorders (MONDO:7770004), which involve CFTR dysfunction limited to a single organ system and do not meet CF diagnostic criteria.",
+                  "Autosomal recessive disorder caused by pathogenic variants in the CFTR gene (cystic fibrosis transmembrane conductance regulator), which encodes a chloride and bicarbonate channel expressed in epithelial cells, and follow the diagnosis criteria. Diagnosis requires evidence of CFTR dysfunction, defined as a sweat chloride concentration of 60 mmol/L or greater, or identification of two CF-causing CFTR pathogenic variants, or an abnormal nasal potential difference measurement. CF is a progressive, multi-organ disease characterized by chronic obstructive lung disease with recurrent infections, exocrine pancreatic insufficiency, intestinal obstruction (including meconium ileus in neonates), male infertility due to obstructive azoospermia, hepatobiliary complications, and elevated sweat chloride concentrations."
+                ],
+                "label": "cystic fibrosis",
+                "obo_id": "MONDO:0009061",
+                "type": "class",
+                "exact_synonyms": [
+                  "cystic fibrosis lung disease, modifier of",
+                  "pseudomonas aeruginosa, susceptibility to chronic infection by, in cystic fibrosis",
+                  "CF",
+                  "cystic fibrosis",
+                  "mucoviscidosis"
+                ]
+              }
+            ],
+            "numFound": 1,
+            "start": 0
+          },
+          "responseHeader": {
+            "QTime": 0,
+            "status": 0
+          },
+          "facet_counts": {
+            "facet_fields": {
+              "ontologyPreferredPrefix": [
+                "MONDO",
+                "1"
+              ],
+              "isDefiningOntology": [
+                "true",
+                "1"
+              ],
+              "ontologyId": [
+                "medgen",
+                "2",
+                "clo",
+                "1",
+                "doid",
+                "1",
+                "genepio",
+                "1",
+                "efo",
+                "1",
+                "ordo",
+                "1",
+                "pride",
+                "1",
+                "coho",
+                "1",
+                "gexo",
+                "1",
+                "reto",
+                "1",
+                "bao",
+                "1",
+                "ncit",
+                "1",
+                "mesh",
+                "1",
+                "snomed",
+                "1",
+                "mondo",
+                "1",
+                "cco",
+                "1",
+                "rexo",
+                "1",
+                "omit",
+                "1"
+              ],
+              "ontologyIri": [
+                "http://purl.obolibrary.org/obo/mondo/mondo-international.owl",
+                "1"
+              ],
+              "isObsolete": [
+                "false",
+                "1"
+              ],
+              "type": [
+                "class",
+                "1"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
