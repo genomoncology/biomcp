@@ -121,7 +121,7 @@
   ["search", "variant", "--gene", "BRCA1", "--source", "clinvar", "--limit", "3"],
   ["search", "variant", "--gene", "brca1", "--source", "clinvar", "--limit", "3"]
  ]},
- "disease.get.melanoma": {"agree": "record", "refused": {"2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease", "5": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.melanoma": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0005105"],
   ["get", "disease", "mondo:0005105"],
   ["get", "disease", "melanoma"],
@@ -129,19 +129,19 @@
   ["get", "disease", "MONDO_0005105"],
   {"mcp": {"name": "disease", "arguments": {"action": "get", "get": {"id": "melanoma"}}}}
  ]},
- "disease.get.nsclc": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.nsclc": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0005233"],
   ["get", "disease", "non-small cell lung carcinoma"],
   ["get", "disease", "NSCLC"],
   ["get", "disease", "non-small cell lung cancer"]
  ]},
- "disease.get.cml": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.cml": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0011996"],
   ["get", "disease", "chronic myelogenous leukemia"],
   ["get", "disease", "CML"],
   ["get", "disease", "chronic myeloid leukemia"]
  ]},
- "disease.get.cf": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.cf": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0009061"],
   ["get", "disease", "cystic fibrosis"],
   ["get", "disease", "DOID:1485"],
@@ -151,7 +151,7 @@
   ["get", "disease", "Orphanet_586"],
   ["get", "disease", "doid:1485"]
  ]},
- "disease.genes": {"agree": "total", "refused": {"1": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.genes": {"agree": "total", "ways": [
   ["get", "disease", "MONDO:0007254", "genes", "--source", "monarch"],
   ["get", "disease", "breast cancer", "genes", "--source", "monarch"]
  ]},
@@ -160,7 +160,7 @@
   ["search", "disease", "Breast Cancer", "--limit", "5"],
   ["search", "disease", "breast  cancer", "--limit", "5"]
  ]},
- "disease.prevalence.cf": {"agree": "total", "refused": {"1": "prevalence for a MONDO ID needs --source orphadata", "2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.prevalence.cf": {"agree": "both", "ways": [
   ["get", "disease", "ORPHA:586", "prevalence"],
   ["get", "disease", "MONDO:0009061", "prevalence"],
   ["get", "disease", "cystic fibrosis", "prevalence"]
@@ -763,7 +763,7 @@
   ["get", "variant", "p16 A148T"],
   ["get", "variant", "CDKN2A A148T"]
  ]},
- "disease.get.als": {"agree": "record", "refused": {"3": "get disease has no route for MeSH IDs", "4": "an NCIt ID needs --source ols", "5": "get disease has no route for this ID prefix", "6": "get disease has no route for this ID prefix", "7": "get disease has no route for this ID prefix", "8": "get disease takes an ID; a disease name goes through search disease", "9": "get disease takes an ID; a disease name goes through search disease", "10": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.als": {"agree": "record", "refused": {"3": "get disease has no route for MeSH IDs", "4": "an NCIt ID needs --source ols", "5": "get disease has no route for this ID prefix", "6": "get disease has no route for this ID prefix", "7": "get disease has no route for this ID prefix"}, "ways": [
   ["get", "disease", "MONDO:0004976"],
   ["get", "disease", "DOID:332"],
   ["get", "disease", "Orphanet:803"],
@@ -776,66 +776,69 @@
   ["get", "disease", "ALS"],
   {"mcp": {"name": "disease", "arguments": {"action": "get", "get": {"id": "ALS"}}}}
  ]},
- "disease.get.crohn": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease", "4": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.crohn": {"agree": "record", "absent": {"3": "MONDO lists no name spelled without the apostrophe, so the reply offers a search"}, "ways": [
   ["get", "disease", "MONDO:0005011"],
   ["get", "disease", "Crohn disease"],
   ["get", "disease", "Crohn's disease"],
   ["get", "disease", "Crohns disease"],
   {"mcp": {"name": "disease", "arguments": {"action": "get", "get": {"id": "Crohn's disease"}}}}
  ]},
- "disease.get.hodgkin": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.hodgkin": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0004952"],
   ["get", "disease", "Hodgkin lymphoma"],
   ["get", "disease", "Hodgkin's lymphoma"]
  ]},
- "disease.get.aml": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.aml": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0018874"],
   ["get", "disease", "acute myeloid leukaemia"],
   ["get", "disease", "acute myeloid leukemia"],
   ["get", "disease", "AML"]
  ]},
- "disease.get.gbm": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.gbm": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0018177"],
   ["get", "disease", "glioblastoma"],
   ["get", "disease", "glioblastoma multiforme"],
   ["get", "disease", "GBM"]
  ]},
- "disease.get.t2d": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.t2d": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0005148"],
   ["get", "disease", "type 2 diabetes mellitus"],
   ["get", "disease", "type 2 diabetes"],
   ["get", "disease", "T2D"]
  ]},
- "disease.get.mi": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease", "3": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.mi": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0005068"],
   ["get", "disease", "myocardial infarction"],
   ["get", "disease", "heart attack"],
   {"mcp": {"name": "disease", "arguments": {"action": "get", "get": {"id": "heart attack"}}}}
  ]},
- "disease.get.lynch": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.lynch": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0005835"],
-  ["get", "disease", "Lynch syndrome"],
+  ["get", "disease", "Lynch syndrome"]
+ ]},
+ "disease.get.hnpcc": {"agree": "record", "ways": [
+  ["get", "disease", "MONDO:0018630"],
   ["get", "disease", "HNPCC"]
  ]},
- "disease.get.dmd": {"agree": "record", "refused": {"2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.dmd": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0010679"],
   ["get", "disease", "OMIM:310200"],
   ["get", "disease", "Duchenne muscular dystrophy"]
  ]},
- "disease.get.down": {"agree": "record", "refused": {"1": "get disease takes an ID; a disease name goes through search disease", "2": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.get.down": {"agree": "record", "ways": [
   ["get", "disease", "MONDO:0008608"],
   ["get", "disease", "Down syndrome"],
   ["get", "disease", "trisomy 21"]
  ]},
- "disease.genes.als": {"agree": "total", "refused": {"0": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.genes.als": {"agree": "total", "ways": [
   ["get", "disease", "ALS", "genes", "--section-limit", "5", "--source", "monarch"],
   ["get", "disease", "MONDO:0004976", "genes", "--section-limit", "5", "--source", "monarch"]
  ]},
- "disease.phenotypes.crohn": {"agree": "total", "refused": {"0": "get disease takes an ID; a disease name goes through search disease"}, "ways": [
+ "disease.phenotypes.crohn": {"agree": "total", "ways": [
   ["get", "disease", "Crohn's disease", "phenotypes", "--section-limit", "5", "--source", "monarch"],
   ["get", "disease", "MONDO:0005011", "phenotypes", "--section-limit", "5", "--source", "monarch"]
  ]},
- "disease.prevalence.dmd": {"agree": "total", "refused": {"0": "get disease takes an ID; a disease name goes through search disease", "1": "prevalence for a MONDO ID needs --source orphadata"}, "ways": [
+ "disease.prevalence.dmd": {"agree": "both", "ways": [
   ["get", "disease", "Duchenne muscular dystrophy", "prevalence"],
   ["get", "disease", "MONDO:0010679", "prevalence"],
   ["get", "disease", "ORPHA:98896", "prevalence"]

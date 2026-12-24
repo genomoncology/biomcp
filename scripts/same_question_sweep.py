@@ -17,18 +17,24 @@ compared by them in a record group, since it still says which record it opened; 
 compared (1415 review: Humira opened a biosimilar under a partial reply). Such a reply also
 offers its name lookup's alternatives: another way agrees with it when that way's record is one
 it opened or offers, and two such replies agree only when each one's opened record is among the
-other's, so one shared alternative hides no disagreement (1422). A record is the same in
+other's, so one shared alternative hides no disagreement (1422). A partial reply that opens
+nothing and offers records in its own next steps, as a disease's synonym does (1665), must offer
+the record another way opened, or the one another way's total is for. A record is the same in
 two replies when they share any of its IDs other than an rsID, which names a position shared by
 several alleles (KRAS G12V and G12D share rs121913529); a record known only by rsIDs is matched
 by them. A failed reply, or a partial one that names no record, states why the question was not
 settled, so it is listed but not compared. A `usage` reply fails its group unless the group lists
-that way under "refused" with the reason the command refuses it; a listed way that answers fails
-too, until it leaves the list. The group disagrees when two settled ways give different totals or
+that way under "refused" with the reason the command refuses it, and a way that should find
+nothing is listed under "absent" with its reason; a listed way that answers fails too, until it
+leaves the list. The group disagrees when two settled ways give different totals or
 different records; a reply that offers candidates instead of one record agrees with any way it
 shares a record with. A way with no readable reply, or a complete reply that names no record the
-sweep can read, also fails its group. The last line names the disagreeing groups, and the exit is
-1 when any group disagrees. A group on the allow list that agrees is stale, and fails, only when
-every way settled; a way that failed, was rate-limited or timed out leaves it unsettled.
+sweep can read, also fails its group. When ways differ only from one whose reply says that a
+source failed or ran out of time, and agreement with other ways still links them all, the group is
+unsettled, not failed; a way that agrees with none of the others opened another record, and fails
+(1668). The last line names the disagreeing groups, and the exit is 1 when any group disagrees. A
+group on the allow list that agrees is stale, and fails, only when every way settled; a way that
+failed, was rate-limited or timed out leaves it unsettled.
 
 Several ways run at once, each its own process, and the product paces each source only within
 one process, so a provider that limits requests per address sees their sum. PACE names, for each
@@ -85,6 +91,8 @@ ENTITIES = ('adverse-event', 'article', 'cell-line', 'diagnostic', 'disease', 'd
             'pathway', 'phenotype', 'protein', 'study', 'trial', 'variant')
 # What a group's ways must agree on.
 RULES = ('record', 'total', 'both')
+# The ways a group expects no answer from, each with its reason: refused, or finding nothing.
+LISTS = ('refused', 'absent')
 # The allow list of known disagreements, beside the sweep file.
 KNOWN = 'same-question-known.json'
 
@@ -245,8 +253,8 @@ def report(sweep, groups, known, release=False):
         if len(replies) != len(group['ways']):
             verdict, shown_ways, whole = 'disagree', f'{len(replies)} of {len(group["ways"])} ways replied', False
         else:
-            refused = {int(index) for index in group.get('refused', {})}
-            verdict, shown_ways, whole = judge(name, group['agree'], replies, refused)
+            refused, absent = ({int(index) for index in group.get(key, {})} for key in LISTS)
+            verdict, shown_ways, whole = judge(name, group['agree'], replies, refused, absent)
         if name in known and verdict == 'agree' and not whole:
             verdict = 'unsettled'
         unsettled += verdict == 'unsettled'
@@ -281,9 +289,10 @@ def load(path, prefixes):
         syncs = group.get('sync', [])
         if not (isinstance(syncs, list) and all(isinstance(bundle, str) and bundle for bundle in syncs)):
             raise SystemExit(f'{path}: {name} sync needs a list of catalog names')
-        for index, why in group.get('refused', {}).items():
-            if not index.isdigit() or int(index) >= len(group['ways']) or not why:
-                raise SystemExit(f'{path}: {name} refused {index} needs a way index and a reason')
+        for key in LISTS:
+            for index, why in group.get(key, {}).items():
+                if not index.isdigit() or int(index) >= len(group['ways']) or not why:
+                    raise SystemExit(f'{path}: {name} {key} {index} needs a way index and a reason')
     known_path = os.path.join(os.path.dirname(path), KNOWN)
     known = json.load(open(known_path)) if os.path.exists(known_path) else {}
     for name, entry in known.items():

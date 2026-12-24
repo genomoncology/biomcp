@@ -99,6 +99,30 @@ def offered(result):
     return tuple(found)
 
 
+def next_records(reply):
+    """The records a reply that opened none offers in its own next steps, each by the ID its get
+    names, on the command line or over MCP. A name with several owners, or one that is only a
+    synonym, is answered this way (1665)."""
+    found = []
+    for step in () if reply.get('result') else reply.get('next') or ():
+        if not isinstance(step, dict) or step.get('kind') != 'disambiguate':
+            continue
+        args = step.get('args')
+        if isinstance(args, list) and len(args) > 2 and args[0] == 'get':
+            found.append(str(args[2]))
+        elif isinstance(step.get('arguments'), dict) and step['arguments'].get('action') == 'get':
+            asked = (step['arguments'].get('get') or {}).get('id')
+            found.extend(str(one) for one in (asked if isinstance(asked, list) else [asked]) if one)
+    return tuple(frozenset([record]) for record in found)
+
+
+def source_failed(reply):
+    """Whether the reply itself says that a source failed or ran out of time."""
+    reply = envelope(reply)
+    return isinstance(reply, dict) and any(isinstance(row, dict) and row.get('state') == 'failed'
+                                           for row in reply.get('sources') or ())
+
+
 def fetched(reply):
     """Whether a reply is an MCP fetch result, which carries no status."""
     return (isinstance(reply, dict) and 'status' not in reply and isinstance(reply.get('title'), str)
@@ -118,9 +142,10 @@ def settles(reply):
 
 
 def answer(reply, rule):
-    """How one reply settles its question by the group's rule: ('total', n) or ('records',
-    records, candidates), both for the rule "both", or ('unsettled', reason). A reply the
-    sweep cannot read by the rule is ('broken', reason)."""
+    """How one reply settles its question by the group's rule: ('total', n, asked ID) or
+    ('records', records, candidates), both for the rule "both", ('offers', records) when it opens
+    none and offers some, or ('unsettled', reason). A reply the sweep cannot read by the rule is
+    ('broken', reason)."""
     if fetched(reply):
         # An MCP fetch result echoes the asked ID, so its title names the record.
         return ('records', (frozenset([reply['title']]),), False)
@@ -137,6 +162,8 @@ def answer(reply, rule):
         records, _ = record_ids(reply.get('result'))
         if records:
             return ('records', records, True, offered(reply.get('result')))
+    if status == 'partial' and next_records(reply):
+        return ('offers', next_records(reply))
     if status not in SETTLED:
         error = reply.get('error') if isinstance(reply.get('error'), dict) else {}
         missing = [row.get('reason') or row.get('source') for row in reply.get('incomplete') or ()
@@ -150,7 +177,7 @@ def answer(reply, rule):
         total = counted(result) if total is None else total
         if total in (None, ()):
             return ('broken', 'complete, but states no total the sweep can read')
-        found.append(('total', total))
+        found.append(('total', total, str((reply.get('query') or {}).get('id', ''))))
     if rule in ('record', 'both'):
         records, candidates = record_ids(result)
         if not records:
@@ -168,6 +195,8 @@ def shown(found):
         if isinstance(found[1], tuple):
             return 'counts ' + ','.join(f'{term}={count}' for term, count in found[1])
         return f'total {found[1]}'
+    if found[0] == 'offers':
+        return 'offers ' + ','.join(sorted(min(record) for record in found[1]))
     if found[0] == 'records':
         return ('candidates ' if found[2] else '') + ','.join(sorted(min(record) for record in found[1]))
     return found[1]
@@ -197,8 +226,17 @@ def matches(record, others):
 def agree(first, second):
     """Totals agree when equal. Records agree when each names the same records, a record being
     the same when the two share any ID; candidates agree with any way they share a record with,
-    and a partial reply's offered records count only for the other way's opened record. Absent
-    agrees only with absent."""
+    and a partial reply's offered records count only for the other way's opened record. A reply
+    that only offers records agrees with a way that opened one of them, or whose total is for one
+    of them, and with another that offers one of them. Absent agrees only with absent."""
+    if second[0] == 'offers':
+        first, second = second, first
+    if first[0] == 'offers':
+        if second[0] == 'both':
+            second = second[2]
+        if second[0] == 'total':
+            return frozenset([second[2]]) in first[1]
+        return second[0] in ('records', 'offers') and any(matches(record, second[1]) for record in first[1])
     if first[0] != second[0]:
         return False
     if first[0] == 'absent':
@@ -256,22 +294,40 @@ def linked(answers):
     return [(index, widen(found)) for index, found in answers]
 
 
-def judge(name, rule, replies, refused=()):
+def judge(name, rule, replies, refused=(), absent=()):
     """One group's verdict and the line that shows each way's answer. A way the group lists as
-    refused must still be refused; any other refusal fails the group."""
-    answers = []
+    refused must still be refused, and one it lists as absent must still find nothing; any other
+    refusal fails the group. Ways that differ only from one whose reply says a source failed leave
+    the group unsettled, when agreement with other ways still links them all."""
+    answers, listed = [], {**dict.fromkeys(refused, 'refused'), **dict.fromkeys(absent, 'absent')}
     for index, reply in replies:
         found = answer(reply, rule)
-        if found[0] == 'refused' and index not in refused:
+        expected = listed.get(index)
+        if found[0] == 'refused' and expected != 'refused':
             found = ('broken', found[1] + ' (refused; the group lists no reason)')
-        elif found[0] not in ('refused', 'broken') and index in refused:
-            found = ('broken', shown(found) + ' (answered; the group lists it as refused)')
+        elif expected == 'absent' and found[0] == 'absent':
+            found = ('listed', 'absent')
+        elif expected and found[0] not in ('refused', 'broken') and (expected, found[0]) != ('absent', 'unsettled'):
+            found = ('broken', f'{shown(found)} (answered; the group lists it as {expected})')
         answers.append((index, found))
     answers = linked(answers)
-    settled = [found for _, found in answers if found[0] in ('total', 'records', 'both', 'absent')]
-    broken = any(found[0] == 'broken' for _, found in answers)
-    differ = broken or any(not agree(first, second) for first in settled for second in settled)
-    verdict = 'disagree' if differ else 'agree' if settled else 'unsettled'
-    # Every way settled when each answered complete or absent, or is a refusal the group lists.
-    whole = all(index in refused or settles(reply) for index, reply in replies)
+    failed = {index for index, reply in replies if source_failed(reply)}
+    settled = [(index, found) for index, found in answers
+               if found[0] in ('total', 'records', 'both', 'offers', 'absent')]
+    differing = [{one, other} for one, first in settled for other, second in settled if not agree(first, second)]
+    # The ways reached from the first by steps of agreement. A way outside them shares no record with
+    # them, so it opened another one, and a failed source does not excuse that.
+    reached = {index for index, _ in settled[:1]}
+    for _ in settled:
+        reached |= {other for other, second in settled for one, first in settled
+                    if one in reached and agree(first, second)}
+    if (any(found[0] == 'broken' for _, found in answers) or len(reached) < len(settled)
+            or any(not pair & failed for pair in differing)):
+        verdict = 'disagree'
+    else:
+        verdict = 'agree' if settled and not differing else 'unsettled'
+    # Every way settled when each answered complete or absent, offered its records with no source
+    # failing, or did what the group lists for it.
+    whole = all(found[0] in ('refused', 'listed') or settles(reply) or found[0] == 'offers' and index not in failed
+                for (index, reply), (_, found) in zip(replies, answers))
     return verdict, '; '.join(f'#{index} {shown(found)}' for index, found in answers), whole
