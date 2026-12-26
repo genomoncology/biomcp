@@ -6,38 +6,50 @@ use biomcp_fetch::Leg;
 use biomcp_types::Paged;
 use biomcp_types::{
     PgxDiscovery, PgxHeader, PgxPage, PgxSearch, PgxSearchHeader, PgxSource, PgxTotalKind,
-    ReplyBody, Request, Source, Status,
+    ReplyBody, Request, Source, SourceState, Status,
 };
 
 /// A typed gene is looked up in HGNC before CPIC is asked, by the one rule every gene-taking
 /// command shares (1427): HER2 is searched as ERBB2 and the reply says so; an alias of several
 /// genes, or a failed lookup, leaves the answer `partial`.
 pub(crate) fn search(cx: &Ctx<'_>, query: &PgxSearch) -> Outcome {
-    let Some(typed) = query.gene() else {
-        return search_named(cx, query);
+    let command = cx.fetch.command_deadline(cx.budget);
+    let deadline = command.deadline();
+    let out = match query.gene() {
+        Some(typed) => search_gene(cx, deadline, query, typed),
+        None => search_named(cx, deadline, query),
     };
-    crate::gene::run_named(
+    command.finish(deadline.remaining());
+    out
+}
+
+/// Search one gene's pairs, which only CPIC lists: a ClinPGx search takes no gene.
+fn search_gene<'a>(
+    cx: &Ctx<'a>,
+    deadline: biomcp_fetch::Deadline<'a>,
+    query: &PgxSearch,
+    typed: &biodata::GeneSymbol,
+) -> Outcome {
+    let request = Request::SearchPgx(query.clone());
+    let keep = |out: &mut Outcome, names| {
+        super::listed(cx, deadline, &request, out, names, |leg, names| {
+            cpic::pair_genes_listed(leg, names, query.cpic_level())
+        })
+    };
+    crate::gene::run_listed(
         cx,
         typed,
         biodata::text!("/query/gene"),
+        // Only a current, whole reply says that CPIC lists no pair under this symbol (1677).
         |out| {
-            crate::gene::found(out)
-                && match &out.body {
-                    biomcp_types::ReplyData::PgxPage {
-                        body: Some(body), ..
-                    } => body.page.total > 0,
-                    biomcp_types::ReplyData::PgxDiscovery {
-                        body:
-                            Some(
-                                PgxDiscovery::Pairs { page, .. }
-                                | PgxDiscovery::Clinical { page, .. },
-                            ),
-                        ..
-                    } => page.total > 0,
-                    _ => true,
-                }
+            out.status() != Status::Complete
+                || !matches!(
+                    &out.body,
+                    biomcp_types::ReplyData::PgxPage { body: Some(body), .. }
+                        if body.page.total == 0
+                )
         },
-        |symbol| search_named(cx, &query.with_gene(symbol.clone())),
+        |symbol| search_named(cx, deadline, &query.with_gene(symbol.clone())),
         |gene| {
             crate::next::Step::run(
                 biomcp_types::StepKind::Disambiguate,
@@ -46,12 +58,19 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &PgxSearch) -> Outcome {
                 cx.fresh,
             )
         },
+        Some(crate::gene::Listing {
+            deadline,
+            keep: &keep,
+            retry: super::retry(&request),
+        }),
     )
 }
 
-fn search_named(cx: &Ctx<'_>, query: &PgxSearch) -> Outcome {
-    let command = cx.fetch.command_deadline(cx.budget);
-    let deadline = command.deadline();
+fn search_named<'a>(
+    cx: &Ctx<'a>,
+    deadline: biomcp_fetch::Deadline<'a>,
+    query: &PgxSearch,
+) -> Outcome {
     let source = query.source();
     let spec = match source {
         PgxSource::Cpic => &cpic::SPEC,
@@ -64,14 +83,14 @@ fn search_named(cx: &Ctx<'_>, query: &PgxSearch) -> Outcome {
         PgxSource::Clinpgx => clinical(cx, deadline, leg, query),
     };
     out.next = next::steps_with(&Request::SearchPgx(query.clone()), &mut out, Some(consumed));
-    command.finish(deadline.remaining());
     out
 }
 
 /// CPIC lists each drug under one name, so a brand, salt form or abbreviation such as Plavix,
 /// Coumadin or 5-FU finds no pair. When the typed name finds none, CPIC's drug list is asked for
 /// all the drug's other names at once, and the reply names the one CPIC lists; when none is
-/// listed, the reply lists the names tried.
+/// listed, the reply lists the names tried. The total decides, so a later page asked for by the
+/// brand finds the same pairs, and a page past the end of a listed name stays empty (1677).
 fn other_names<'a>(
     cx: &Ctx<'a>,
     deadline: biomcp_fetch::Deadline<'a>,
@@ -81,9 +100,15 @@ fn other_names<'a>(
     let Some(drug) = query.drug() else {
         return (out, consumed);
     };
-    if !empty || query.offset() != 0 {
+    if !empty {
         return (out, consumed);
     }
+    // A saved copy that could not be refreshed leaves open what CPIC lists under the typed name.
+    let stale = out
+        .sources
+        .first()
+        .filter(|row| row.state == SourceState::Stale)
+        .map(|row| row.status());
     let leg = cx.fetch.leg(&cpic::SPEC, deadline).fresh(cx.fresh);
     let mut widened = names::widen(cx, deadline, drug, Some(&leg));
     let lookups = std::mem::take(&mut widened.lookups.sources);
@@ -95,7 +120,12 @@ fn other_names<'a>(
         let (mut found, found_consumed, none) = pairs(leg, &query.with_drug(&name));
         let answered = found.status() != Status::Failed;
         if let Some(source) = found.sources.first_mut().filter(|_| answered) {
-            source.guide(if none {
+            source.guide(if stale.is_some() {
+                format!(
+                    "CPIC lists this drug as \"{name}\", one of the other names of \"{drug}\"; what \
+                     it lists under \"{drug}\" now could not be read."
+                )
+            } else if none {
                 format!(
                     "CPIC lists no pair under \"{drug}\"; it lists this drug as \"{name}\", \
                      one of the drug's other names, and holds no pair for it."
@@ -107,6 +137,14 @@ fn other_names<'a>(
                 )
             });
         }
+        if let Some(stale) = stale
+            && answered
+        {
+            if let Some(source) = found.sources.first_mut() {
+                source.set_status(stale);
+            }
+            status::item(&mut found, true, false, false);
+        }
         found.sources.splice(0..0, lookups);
         status::append(&mut found.problems, std::mem::take(&mut out.problems));
         return (found, found_consumed);
@@ -116,7 +154,12 @@ fn other_names<'a>(
         status::retain_source_state(row, &read);
     }
     out.sources.extend(lookups);
-    widened.none_found(&mut out, 0, Source::Cpic, drug, "CPIC lists no pair");
+    let missed = if stale.is_some() {
+        "CPIC could not be read again, and its saved copy lists no pair"
+    } else {
+        "CPIC lists no pair"
+    };
+    widened.none_found(&mut out, 0, Source::Cpic, drug, missed);
     (out, consumed)
 }
 

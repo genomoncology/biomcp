@@ -1,121 +1,49 @@
-{
-  "feature": "disease-ols",
-  "live_check": "Recorded public OLS hits and response-only controls. No live requests. The bodies predate the name-field query of 1439 and keep one row OLS matched by its description (MONDO:0014633); only their request addresses changed, and the second SLC6A1 page's reply, now read from the first row, joins the full listing's first two rows to that page's rows.",
-  "story": "OLS disease search keeps imported gene and cross-species terms in source order and pages by source rows.",
-  "replay": "disease/ols-source-rows",
-  "steps": [
-    {
-      "run": [
-        "search",
-        "disease",
-        "SLC6A1",
-        "--limit",
-        "12"
-      ],
-      "expect": {
-        "/status": "complete",
-        "/page": {
-          "equals": {
-            "offset": 0,
-            "returned": 4,
-            "total": 4
-          }
-        },
-        "/result/items/0/concept/id": "HGNC:11042",
-        "/result/items/1/concept/id": "MONDO:0014633",
-        "/result/items/2/concept/id": "HGNC:27960",
-        "/result/items/3/concept/id": "HGNC:31399",
-        "/next": {
-          "count": 1
-        },
-        "/next/0/args/2": "MONDO:0014633"
-      }
-    },
-    {
-      "run": [
-        "search",
-        "disease",
-        "SLC6A1",
-        "--limit",
-        "2"
-      ],
-      "expect": {
-        "/page": {
-          "equals": {
-            "offset": 0,
-            "returned": 2,
-            "total": 4
-          }
-        },
-        "/status": "complete",
-        "/next/1/kind": "page",
-        "/next/1/args": {
-          "includes_all_of": [
-            "--offset",
-            "2"
-          ]
-        },
-        "/result/items/1/concept/id": "MONDO:0014633"
-      }
-    },
-    {
-      "run": [
-        "search",
-        "disease",
-        "SLC6A1",
-        "--limit",
-        "2",
-        "--offset",
-        "2"
-      ],
-      "expect": {
-        "/status": "partial",
-        "/page": {
-          "equals": {
-            "offset": 2,
-            "returned": 2,
-            "total": 4
-          }
-        },
-        "/result/items/0/concept/id": "HGNC:27960",
-        "/result/items/1/concept": {
-          "omits": [
-            "id"
-          ]
-        },
-        "/result/items/1/concept/label": "SLC6A17",
-        "/sources/0/notices/0/message": "OLS returned 1 row without a usable identifier on this page.",
-        "": {
-          "omits": [
-            "next"
-          ]
-        }
-      }
-    },
-    {
-      "run": [
-        "search",
-        "disease",
-        "STXBP1",
-        "--limit",
-        "12"
-      ],
-      "expect": {
-        "/status": "complete",
-        "/page": {
-          "equals": {
-            "offset": 0,
-            "returned": 4,
-            "total": 4
-          }
-        },
-        "/result/items/0/concept/id": "HGNC:11444",
-        "/result/items/1/concept/id": "NCBIGene:102120803",
-        "/result/items/2/concept/id": "MONDO:1012925",
-        "/result/items/3/concept/id": "MONDO:0012812",
-        "/result/items/2/concept/label": "encephalopathy, STXBP1-related, crab-eating macaque",
-        "/sources/0/notices/0/message": "MONDO results can include non-human terms. The source labels retain any stated species."
-      }
-    }
-  ]
-}
+feature: disease-ols
+live_check: public
+story: OLS lists each ontology's own terms and counts only those terms, including native non-human diseases.
+replay: disease/ols-source-rows
+steps:
+  - run: [search, disease, fever]
+    expect:
+      /status: complete
+      /result/items/*/concept/id: ["MONDO:0001195", "MONDO:0005991", "MONDO:0020501", "MONDO:0005708", "MONDO:0020502"]
+      /page/total: 125
+      /result/items/0/concept/id: MONDO:0001195
+      /next/0/args/2: MONDO:0001195
+  - run: [search, disease, malignant hyperthermia, --ontology, mondo]
+    expect:
+      /status: complete
+      /result/items/*/concept/id: ["MONDO:0018493", "MONDO:0007783", "MONDO:0011163", "MONDO:0009012", "MONDO:0007939"]
+      /page/total: 22
+      /result/items/0/ontology: mondo
+  - run: [search, disease, seizure, --ontology, doid]
+    expect:
+      /status: complete
+      /result/items/*/concept/id: ["DOID:0111294", "DOID:0111296", "DOID:0111301", "DOID:0111302", "DOID:0111293"]
+      /page/total: 88
+      /result/items/0/concept/id: DOID:0111294
+  - run: [search, disease, SLC6A1]
+    expect:
+      /status: complete
+      /page/total: 2
+      /result/items/*/concept/id: ["NCIT:C207961", "NCIT:C207964"]
+      /result/items/*/ontology: [ncit, ncit]
+  - run: [search, disease, melanoma, --ontology, ncit]
+    expect:
+      /status: complete
+      /result/items/*/concept/id: ["NCIT:C3224", "NCIT:C103113", "NCIT:C91477", "NCIT:C8423", "NCIT:C204843"]
+      /result/items/0/concept/id: NCIT:C3224
+      /page/total: 1048
+  - run: [search, disease, STXBP1, --limit, '12']
+    expect:
+      /status: complete
+      /result/items/*/concept/id: ["MONDO:1012925", "MONDO:0012812"]
+      /page/total: 2
+      /result/items/0/concept/id: MONDO:1012925
+      /result/items/0/concept/label: encephalopathy, STXBP1-related, crab-eating macaque
+      /sources/0/notices/0/message: MONDO results can include non-human terms. The source labels retain any stated species.
+  - run: [get, disease, fever]
+    exit: 1
+    expect:
+      /status: absent
+      /next/0/args: [search, disease, fever, --limit, '10']

@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "48428303912f062af14a942e762fe4578bcb2c21193d0f2aea99dc2bd8fe812d"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798299378,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 202,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["36466920"],"36466920":{"uid":"36466920","pubdate":"2022","epubdate":"2022 Nov 15","source":"Front Immunol","authors":[{"name":"Zhang Y","authtype":"Author","clusterid":""},{"name":"Li Y","authtype":"Author","clusterid":""},{"name":"Sun N","authtype":"Author","clusterid":""},{"name":"Tang H","authtype":"Author","clusterid":""},{"name":"Ye J","authtype":"Author","clusterid":""},{"name":"Liu Y","authtype":"Author","clusterid":""},{"name":"He Q","authtype":"Author","clusterid":""},{"name":"Fu Y","authtype":"Author","clusterid":""},{"name":"Zhu H","authtype":"Author","clusterid":""},{"name":"Jiang C","authtype":"Author","clusterid":""},{"name":"Xu J","authtype":"Author","clusterid":""}],"lastauthor":"Xu J","title":"NETosis is critical in patients with severe community-acquired pneumonia.","sorttitle":"netosis is critical in patients with severe community acquired pneumonia","volume":"13","issue":"","pages":"1051140","lang":["eng"],"nlmuniqueid":"101560960","issn":"","essn":"1664-3224","pubtype":["Journal Article","Research Support, Non-U.S. Gov't"],"recordstatus":"PubMed - indexed for MEDLINE","pubstatus":"258","articleids":[{"idtype":"pubmed","idtypen":1,"value":"36466920"},{"idtype":"pmc","idtypen":8,"value":"PMC9709478"},{"idtype":"pmcid","idtypen":5,"value":"pmc-id: PMC9709478;"},{"idtype":"doi","idtypen":3,"value":"10.3389/fimmu.2022.1051140"}],"history":[{"pubstatus":"received","date":"2022/09/22 00:00"},{"pubstatus":"accepted","date":"2022/10/24 00:00"},{"pubstatus":"entrez","date":"2022/12/05 04:14"},{"pubstatus":"pubmed","date":"2022/12/06 06:00"},{"pubstatus":"medline","date":"2022/12/07 06:00"},{"pubstatus":"pmc-release","date":"2022/01/01 00:00"}],"references":[],"attributes":["Has Abstract"],"pmcrefcount":56,"fulljournalname":"Frontiers in immunology","elocationid":"doi: 10.3389/fimmu.2022.1051140","doctype":"citation","srccontriblist":[],"booktitle":"","medium":"","edition":"","publisherlocation":"","publishername":"","srcdate":"","reportnumber":"","availablefromurl":"","locationlabel":"","doccontriblist":[],"docdate":"","bookname":"","chapter":"","sortpubdate":"2022/11/15 00:00","sortfirstauthor":"Zhang Y","vernaculartitle":""}}}
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3AcHER1%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1798299300,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 1,
+        "next": null
+      },
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "results": [
+            {
+              "entryType": "UniProtKB reviewed (Swiss-Prot)",
+              "primaryAccession": "P00530",
+              "uniProtkbId": "P00530_SYNTHETIC",
+              "organism": {
+                "taxonId": 9606
+              },
+              "proteinDescription": {
+                "recommendedName": {
+                  "fullName": {
+                    "value": "Synthetic protein fixture"
+                  }
+                }
+              },
+              "genes": [
+                {
+                  "geneName": {
+                    "value": "EGFR"
+                  },
+                  "synonyms": [
+                    {
+                      "value": "cHER1"
+                    }
+                  ]
+                }
+              ],
+              "sequence": {
+                "length": 100
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

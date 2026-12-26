@@ -1,0 +1,40 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle%2CEligibilityCriteria%2CBriefSummary%2CDetailedDescription%2CKeyword&filter.advanced=AREA%5BEligibilityCriteria%5D%22melanoma%22&filter.geo=distance%2842.3601%2C-71.0589%2C50mi%29&pageSize=10&query.cond=%28melanoma%29&query.term=V600E%20AND%20BRAF",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 1,
+          "studies": [
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT03000001",
+                  "briefTitle": "Synthetic trial"
+                },
+                "statusModule": {
+                  "overallStatus": "COMPLETED"
+                },
+                "conditionsModule": {
+                  "conditions": [
+                    "melanoma",
+                    "lung cancer"
+                  ]
+                }
+              },
+              "hasResults": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

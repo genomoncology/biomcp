@@ -115,6 +115,16 @@ fn reviewed_absence(entry: &Site) -> bool {
             .any(|(path, site)| *path == entry.path && *site == entry.site)
 }
 const REVIEWED_ABSENCES: &[(&str, &str)] = &[
+    // 1672: an ID that is not an HP ID gets the ordinary refusal that names the accepted sources.
+    (
+        "crates/biomcp-query/src/prepare.rs",
+        "disease_sources: GetDisease ( q ) , . . } = action & & let Ok ( id ) = q . id ( ) . as_str ( ) .",
+    ),
+    // 1676: the registry failure is the source error and the failed status before this branch.
+    (
+        "crates/biomcp-query/src/trial.rs",
+        "search: ( ) , result . is_err ( ) , missing ) ; if let Ok ( matches ) = result { match matches { Matches : : Rows",
+    ),
     // 1493: a workbook sheet whose name is empty keeps its rows without a BioData sheet record;
     // the supplement overview reports it as a problem. Before, the overview left it out.
     (

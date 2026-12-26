@@ -1,6 +1,6 @@
 //! CPIC's ClinPGx accession for one drug name, so a ClinPGx drug search uses a source join ID,
 //! and the CPIC drug any of a drug's names finds, so a brand or synonym finds its pairs.
-use super::{SPEC, case_insensitive, regex_literal};
+use super::{SPEC, case_insensitive, case_insensitive_any};
 use biodata::ClinPgxAccession;
 use biomcp_fetch::{Arg, BadReply, Freshness, Input, Leg, Read, Reply, RequestError};
 use serde::Deserialize;
@@ -60,8 +60,7 @@ pub fn drugs_named(leg: &Leg<'_>, names: &[&str]) -> Result<Vec<CpicDrug>, Reque
     if names.is_empty() {
         return Ok(Vec::new());
     }
-    let alternatives: Vec<_> = names.iter().map(|name| regex_literal(name)).collect();
-    let filter = format!("imatch.^({})$", alternatives.join("|"));
+    let filter = case_insensitive_any(names.iter().copied());
     let endpoint = SPEC.get("/drug").fresh(Freshness::Days(1));
     let rows = leg
         .call(

@@ -27,7 +27,7 @@ pub(crate) fn search(cx: &Ctx<'_>, q: &ProteinSearch) -> Outcome {
     let Some(typed) = q.gene() else {
         return search_named(cx, q);
     };
-    crate::gene::run_named(
+    let mut out = crate::gene::run_named_for(
         cx,
         typed,
         biodata::text!("/query/gene"),
@@ -41,7 +41,25 @@ pub(crate) fn search(cx: &Ctx<'_>, q: &ProteinSearch) -> Outcome {
                 cx.fresh,
             )
         },
-    )
+        crate::gene::NameUse::ProteinSearch,
+    );
+    // Even a symbol with no HGNC aliases may match another gene in UniProt.
+    // A single primary match already shows the searched symbol in query and row.
+    if let ReplyData::ProteinPage {
+        body: Some(page), ..
+    } = &out.body
+        && (out.page.as_ref().is_some_and(|p| p.total > 1)
+            || page.items.iter().any(|row| {
+                row.gene_names
+                    .first()
+                    .is_none_or(|name| name.as_str() != typed.as_str())
+            }))
+        && let Some(source) = out.sources.first_mut()
+        && source.notices.is_empty()
+    {
+        source.guide(crate::gene::protein_note(typed));
+    }
+    out
 }
 
 /// Walk the retained collection; an invalid pool never silently refetches.

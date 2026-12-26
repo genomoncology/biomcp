@@ -272,10 +272,17 @@ pub(super) fn registered_case(
         ));
     }
     if unread {
-        message.push_str(
-            " The broader condition search that shows the spellings trials register failed, so \
-             a letter case only trials use may be missing.",
-        );
+        // A site count names the input it could not finish; the list keeps its wording.
+        let input = if query.site_count() {
+            let typed: Vec<_> = typed.iter().map(|t| format!("{:?}", t.as_str())).collect();
+            format!(" for {}", typed.join(", "))
+        } else {
+            String::new()
+        };
+        message.push_str(&format!(
+            " The broader condition search that shows the spellings trials register failed{input}, \
+             so a letter case only trials use may be missing."
+        ));
     }
     Registered {
         notice: (!added.is_empty() || unread || capped).then(|| guidance(message)),
@@ -289,10 +296,10 @@ const CASE: &str = "--exact-condition matches the registered condition in its le
 /// An exact search that found nothing says why, so its zero is never silent (1416).
 pub(super) fn empty_exact(
     query: &TrialSearch,
-    page: &biomcp_adapters::ctgov::SearchPage,
+    total: Option<u64>,
     source: &mut biomcp_types::SourceOutcome,
 ) {
-    if query.exact_condition() && query.next_page().is_none() && page.total == Some(0) {
+    if query.exact_condition() && query.next_page().is_none() && total == Some(0) {
         source.guide(format!(
             "{CASE} No trial registers the condition in the typed letter case or in another \
              that trials found by the broader condition search register. Search without \

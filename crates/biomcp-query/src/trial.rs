@@ -14,11 +14,10 @@ mod site_count;
 mod variant_spellings;
 use crate::{Action, Ctx, Outcome, status};
 
-use biomcp_adapters::{ctgov, hgnc};
-use biomcp_types::GeneResolution;
-use biomcp_types::ResolvedSearch;
+use biomcp_adapters::ctgov;
 use biomcp_types::{
-    ReplyData, Request, Source, SourceState, Status, StepKind, TrialPage, TrialSearch,
+    GeneResolution, ReplyData, Request, ResolvedSearch, Source, SourceState, Status, StepKind,
+    TrialPage, TrialSearch,
 };
 /// Every trial search source, in help order.
 pub const SOURCES: [biomcp_types::TrialSource; 2] = [
@@ -82,21 +81,12 @@ fn search<'a>(
     let conditions = condition
         .as_ref()
         .map_or(query.condition(), std::slice::from_ref);
-    if query.site_count() {
-        let (q, gene) = (&widened.query, gene.as_deref());
-        let mut source =
-            site_count::count(leg, q, gene, conditions, earlier, deadline, &mut outcome);
-        source.notices.extend(widened.notices);
-        outcome.sources.push(source);
-        return outcome;
-    }
     let changed = !expanded.inputs.is_empty() || !widened.notices.is_empty();
     let call = (gene.as_deref(), conditions, changed);
     let sent = send(&leg, &expanded.typed, &widened.query, call);
-    let (result, mut search_notices) = (sent.result, sent.notices);
-    let (searched, typed_only) = (&sent.searched, sent.typed_only);
+    let (result, mut search_notices, searched) = (sent.result, sent.notices, &sent.searched);
     let rejected = request_rejected(result.as_ref().err());
-    let generic_rejected = search_notices.is_empty() && rejected;
+    let generic_rejected = search_notices.is_empty() && rejected && !query.site_count();
     let version = version_and_sponsor_notice(
         &leg,
         searched,
@@ -105,33 +95,41 @@ fn search<'a>(
         &result,
         &mut search_notices,
     );
-    let error = result
-        .as_ref()
-        .err()
-        .or(version.as_ref().err())
-        .copied()
-        .or_else(|| result.as_ref().ok().and_then(|page| page.side_error()));
+    let unversioned = version.as_ref().err().copied();
+    let error = match &result {
+        Ok(Matches::Rows(page)) => unversioned.or(page.side_error()),
+        Ok(Matches::Sites(found)) => found.unread.or(unversioned),
+        Err(error) => Some(*error),
+    };
     *deadline = deadline.after_stage(started.saturating_sub(leg.remaining()));
     let mut source = status::source(Source::ClinicalTrialsGov, leg.finish(), error);
     source.notices.extend(search_notices);
     source.notices.extend(widened.notices);
-    if typed_only {
+    if sent.typed_only {
         retract(&expanded.inputs, &mut source, &mut outcome);
     }
-    {
-        let stale = source.state == SourceState::Stale;
-        let missing = version.is_err() || error.is_some() || stale || sent.unread;
-        let (found, identity_failed, unavailable) = item_state(earlier, result.is_ok(), missing);
-        crate::status::item(&mut outcome, found, identity_failed, unavailable);
-    };
-    if let Ok(page) = result {
-        if page.condition_word_mismatch {
-            condition::word_notice(query, &page, cx.fresh, &mut source, &mut outcome);
+    let missing = earlier || error.is_some() || source.state == SourceState::Stale || sent.unread;
+    status::item(&mut outcome, result.is_ok(), result.is_err(), missing);
+    if let Ok(matches) = result {
+        match matches {
+            Matches::Rows(page) => {
+                if page.condition_word_mismatch {
+                    condition::word_notice(query, &page, cx.fresh, &mut source, &mut outcome);
+                }
+                page_notices(searched, gene.as_deref(), &page, &mut source);
+                // The registry's token belongs to the request that was sent.
+                let repeat = sent.next.as_ref().unwrap_or(query);
+                apply_page(query, repeat, cx.fresh, gene.as_deref(), &mut outcome, page);
+            }
+            Matches::Sites(found) => {
+                let matched = found.counts.trials_matched;
+                condition::empty_exact(searched, Some(matched), &mut source);
+                site_count::apply(found, &mut source, &mut outcome);
+            }
         }
-        page_notices(searched, gene.as_deref(), &page, &mut source);
-        // The registry's token belongs to the request that was sent, so the next page repeats it.
-        let repeat = sent.next.as_ref().unwrap_or(query);
-        apply_page(query, repeat, cx.fresh, gene.as_deref(), &mut outcome, page);
+        source
+            .notices
+            .extend(ctgov::text_search_notice(searched, gene.as_deref()));
     }
     if rejected && query.next_page().is_some() {
         continuation::rejected(query, &mut outcome);
@@ -139,15 +137,22 @@ fn search<'a>(
         outcome.body = ReplyData::Usage(biomcp_types::UsageError::TextPositionError("query"));
     }
     outcome.local = finish_version(&mut outcome, version, error);
-    condition::text_notice(query, &mut source);
+    if !query.site_count() {
+        condition::text_notice(query, &mut source);
+    }
     outcome.sources.push(source);
     // A drug-name lookup that did not finish may have left records out (1420).
     crate::drug::search_names::unfinished_lookup(&mut outcome, expanded.failed);
     outcome
 }
+enum Matches {
+    Rows(ctgov::SearchPage),
+    Sites(ctgov::SiteCounts),
+}
+
 /// What `send` sent and what came back.
 struct Sent {
-    result: Result<ctgov::SearchPage, biomcp_fetch::RequestError>,
+    result: Result<Matches, biomcp_fetch::RequestError>,
     notices: Vec<biomcp_types::SourceNotice>,
     /// The registry refused the widened names, so the typed search was sent.
     typed_only: bool,
@@ -171,14 +176,23 @@ fn send(
     let spell = |q: &ResolvedSearch<TrialSearch>| {
         (registered.spellings.clone()).and_then(|spellings| q.with_exact_spellings(spellings))
     };
+    let request = |search: &ResolvedSearch<TrialSearch>| {
+        if search.site_count() {
+            let (result, notices) = ctgov::site_count(leg, search, gene, conditions);
+            (result.map(Matches::Sites), notices)
+        } else {
+            let (result, notices) = ctgov::search_query(leg, search, gene, conditions);
+            (result.map(Matches::Rows), notices)
+        }
+    };
     let mut respelled = spell(widened);
     let first = respelled.as_ref().unwrap_or(widened);
-    let (mut result, mut notices) = ctgov::search_query(leg, first, gene, conditions);
+    let (mut result, mut notices) = request(first);
     let typed_only = changed && crate::drug::search_names::rejected(result.as_ref().err());
     if typed_only {
         respelled = spell(typed);
         let typed = respelled.as_ref().unwrap_or(typed);
-        (result, notices) = ctgov::search_query(leg, typed, gene, conditions);
+        (result, notices) = request(typed);
     }
     if result.is_ok() {
         notices.extend(registered.notice);
@@ -204,21 +218,20 @@ fn version_and_sponsor_notice(
     searched: &biomcp_types::ResolvedSearch<TrialSearch>,
     gene: Option<&str>,
     conditions: &[biodata::Text],
-    result: &Result<ctgov::SearchPage, biomcp_fetch::RequestError>,
+    result: &Result<Matches, biomcp_fetch::RequestError>,
     search_notices: &mut Vec<biomcp_types::SourceNotice>,
 ) -> Result<
     biomcp_adapters::Mapped<Option<biomcp_types::SourceTimestamp>>,
     biomcp_fetch::RequestError,
 > {
-    match result {
-        Ok(page) => ctgov::version(leg).inspect(|_| {
-            if search_notices.is_empty() {
-                let notice = ctgov::sponsor_notice(leg, searched, gene, conditions, page);
-                search_notices.extend(notice);
-            }
-        }),
-        Err(error) => Err(*error),
+    let matches = result.as_ref().map_err(|error| *error)?;
+    let version = ctgov::version(leg)?;
+    if let Matches::Rows(page) = matches
+        && search_notices.is_empty()
+    {
+        search_notices.extend(ctgov::sponsor_notice(leg, searched, gene, conditions, page));
     }
+    Ok(version)
 }
 
 fn finish_version(
@@ -234,7 +247,9 @@ fn finish_version(
             apply_version(outcome, version);
             error.and_then(status::local)
         }
-        Err(version_error) => status::local(version_error),
+        Err(version_error) => {
+            status::local(version_error).or_else(|| error.and_then(status::local))
+        }
     }
 }
 fn apply_version(
@@ -256,10 +271,6 @@ fn earlier(outcome: &Outcome) -> bool {
         .sources
         .iter()
         .any(|source| source.state != SourceState::Ok)
-}
-/// The found, identity-failed and unavailable states, counting earlier source outcomes.
-fn item_state(earlier: bool, answered: bool, missing: bool) -> (bool, bool, bool) {
-    (answered, !answered, answered && (missing || earlier))
 }
 /// Say the registry searched only the typed terms after refusing the widened request.
 fn retract(
@@ -298,11 +309,8 @@ fn page_notices(
     source.count = page.total;
     source.retrieved_count = Some(page.items.len() as u32);
     variant_spellings::codon_notice(query, &page.codon_only, page.codon_error.is_some(), source);
-    condition::empty_exact(query, page, source);
+    condition::empty_exact(query, page.total, source);
     empty_acronym_notice(query, page, source);
-    source
-        .notices
-        .extend(ctgov::text_search_notice(query, gene));
 }
 fn empty_acronym_notice(
     query: &TrialSearch,
@@ -455,31 +463,19 @@ fn gene<'a>(
     let Some(input) = query.gene() else {
         return Some(None);
     };
-    let leg = cx.fetch.leg(&hgnc::SPEC, *deadline).fresh(cx.fresh);
-    let started = leg.remaining();
-    let result = crate::gene::resolve(&leg, input);
-    *deadline = deadline.after_stage(started.saturating_sub(leg.remaining()));
-    let error = result.as_ref().err().copied();
-    outcome
-        .sources
-        .push(status::source(Source::Hgnc, leg.finish(), error));
-    match result {
-        Ok(mapped) => {
-            outcome.problems.extend(mapped.problems);
-            match mapped.value {
-                GeneResolution::Resolved { gene, .. } => Some(Some(gene.symbol.to_string())),
-                resolution => {
-                    crate::status::item(outcome, true, false, true);
-                    if let ReplyData::TrialPage {
-                        body: Some(body), ..
-                    } = &mut outcome.body
-                    {
-                        body.gene_resolution = Some(resolution);
-                    }
-                    None
-                }
+    match crate::gene::get::search_identity(cx, input, deadline, outcome) {
+        Ok(Some(GeneResolution::Resolved { gene, .. })) => Some(Some(gene.symbol.to_string())),
+        Ok(Some(resolution)) => {
+            crate::status::item(outcome, true, false, true);
+            if let ReplyData::TrialPage {
+                body: Some(body), ..
+            } = &mut outcome.body
+            {
+                body.gene_resolution = Some(resolution);
             }
+            None
         }
+        Ok(None) => None,
         Err(error) => {
             outcome.local = status::local(error);
             None

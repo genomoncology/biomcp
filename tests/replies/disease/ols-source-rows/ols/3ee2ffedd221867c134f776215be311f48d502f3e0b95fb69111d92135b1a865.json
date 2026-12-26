@@ -1,0 +1,53 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=seizure&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "fetched": 1798288100,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 555,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C2962",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C2962",
+        "label": "Seizure",
+        "obo_id": "NCIT:C2962"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C146700",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C146700",
+        "label": "Seizure, CTCAE 5.0",
+        "obo_id": "NCIT:C146700"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C220682",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C220682",
+        "label": "Seizure, CTCAE 6.0",
+        "obo_id": "NCIT:C220682"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C55578",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C55578",
+        "label": "Seizure, CTCAE 3.0",
+        "obo_id": "NCIT:C55578"
+       }
+      ],
+      "numFound": 4,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

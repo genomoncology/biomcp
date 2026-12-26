@@ -1,6 +1,7 @@
 //! Feature cpic-pgx: synthetic native retrieval through the actual CLI and MCP.
 use super::required_contract;
 
+mod older_symbols;
 mod rows;
 use super::{configuration::invoke, launch::Environment, network_stub::Stub};
 use crate::runner::transcript::trial as transcript_trial;
@@ -19,6 +20,17 @@ pub(super) fn trials() -> Vec<Trial> {
     ]
     .into_iter()
     .map(|(name, mode)| transcript_trial(name, move || scenario(mode).map_err(Into::into)))
+    .chain([
+        transcript_trial("cpic-pgx/older-symbols/card-one-deadline", || {
+            older_symbols::one_deadline("get").map_err(Into::into)
+        }),
+        transcript_trial("cpic-pgx/older-symbols/pairs-one-deadline", || {
+            older_symbols::one_deadline("search").map_err(Into::into)
+        }),
+        transcript_trial("clinpgx-annotations/older-symbols-unread", || {
+            older_symbols::clinpgx_unread().map_err(Into::into)
+        }),
+    ])
     .collect()
 }
 fn environment(stub: &Stub) -> Result<Environment, String> {

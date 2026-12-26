@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=genesymbol%2Cpairid&genesymbol=imatch.%5E%28MRXS1%7CPRTS%7CMRX76%7CMRX54%7CMRX43%7CMRX36%7CMRX29%7CMRX32%7CMRX33%7CMRX38%7CMRX87%29%24&order=pairid.asc&limit=1000&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1798294619,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "*/0",
+      "delay_ms": 108,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": []
+      }
+    }
+  ]
+}

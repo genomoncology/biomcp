@@ -193,7 +193,7 @@ pub(super) fn finish<S>(query: &DrugSearch, saved: Saved<S>, searched: &str, out
                 .into()
             },
         });
-        if saved.unfinished && !timed_out {
+        if saved.unfinished {
             search_names::unfinished(out, source, index, notice);
         }
     }
@@ -207,9 +207,7 @@ pub(super) fn finish<S>(query: &DrugSearch, saved: Saved<S>, searched: &str, out
     out.problems.extend(saved.problems);
 }
 
-/// The label search itself answered; optional name lookup deadlines are notices only. A lookup
-/// that gave names before time ran out searched more than the typed name, so it is not this
-/// case: its search says partial with the reason (1436).
+/// Use the typed-only timeout message only when no lookup supplied other names.
 fn label_lookup_timed_out<S>(query: &DrugSearch, saved: &Saved<S>, out: &Outcome) -> bool {
     use biomcp_types::{DrugSource, Reason, Status};
     query.source() == DrugSource::OpenfdaLabel

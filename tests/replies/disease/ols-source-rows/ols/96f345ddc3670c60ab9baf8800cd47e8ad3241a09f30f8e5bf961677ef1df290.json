@@ -1,0 +1,60 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=malignant%20hyperthermia&rows=5&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "fetched": 1798288096,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 172,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0007783",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0007783",
+        "label": "malignant hyperthermia, susceptibility to, 1",
+        "obo_id": "MONDO:0007783"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0011163",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0011163",
+        "label": "malignant hyperthermia, susceptibility to, 5",
+        "obo_id": "MONDO:0011163"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0009012",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0009012",
+        "label": "multiple pterygium-malignant hyperthermia syndrome",
+        "obo_id": "MONDO:0009012"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0007939",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0007939",
+        "label": "malignant hyperthermia, susceptibility to, 2",
+        "obo_id": "MONDO:0007939"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0007940",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0007940",
+        "label": "malignant hyperthermia, susceptibility to, 3",
+        "obo_id": "MONDO:0007940"
+       }
+      ],
+      "numFound": 22,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

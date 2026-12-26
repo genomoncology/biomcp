@@ -1,0 +1,13 @@
+feature: drug-name-search
+story: A completed Drugs@FDA search retains its zero alongside the Purple Book coverage warning.
+live_check: Recorded Drugs@FDA miss for Yescarta and bundled Purple Book.
+replay: drug/ema-retry
+steps:
+  - run: [search, drug, Yescarta, --source, drugsfda, --exact-term]
+    expect:
+      /status: partial
+      /result/total: 0
+      /page/total: 0
+      /sources/0/state: ok
+      /sources/1/source: purple-book
+      /sources/1/state: ok

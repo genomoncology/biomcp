@@ -1,0 +1,108 @@
+feature: gene-identity
+story: >-
+  HGNC does not list the typed name, and UniProt's exact names leave it open: one of its genes is
+  not in HGNC, a gene has no symbol, a record cannot be read, or the list goes on. An HGNC row that
+  cannot be read leaves a name open too. The reply offers the genes it could match, says what is
+  missing and is partial. It chooses no gene, and it never drops the leading c to open another one.
+live_check: synthetic
+verified: The names and the UniProt pages are made up. The HGNC rows are real rows from 2026-12-26, except OTHERG, which is made up.
+replay: same-question/gene-name-unsettled
+steps:
+  # Two records list the name. HGNC has only one of the two genes.
+  - run: [get, gene, cBRCA1]
+    expect:
+      /status: partial
+      /result/items/0/answer/resolution: ambiguous
+      /result/items/0/answer/candidates/*/symbol: [EGFR]
+      /sources/0/notices/0/message: "HGNC does not list cBRCA1; UniProt lists it as a gene-name synonym of EGFR, but whether another gene carries it is not settled, so none is chosen; ask again with that symbol."
+      /sources/1/source: uniprot
+      /sources/1/notices/0/message: "UniProt record Q9H999 gives the name cBRCA1 to OLDXYZ, which HGNC does not list as an approved symbol."
+      /next/0/args: [get, gene, 'HGNC:3236']
+      /incomplete/*/source: [uniprot]
+  - run: [get, protein, cBRCA1]
+    expect:
+      /status: partial
+      /result/items/0: {omits: [header]}
+      /result/items/0/candidates/*/protein/accession: [P00533]
+  - run: [search, protein, --gene, cBRCA1]
+    expect:
+      /status: partial
+      /page/total: 2
+      /next/2/args: [search, protein, --gene, EGFR]
+      /incomplete/*/at: {includes: /query/gene}
+  - run: [search, article, --gene, cBRCA1]
+    expect: {/status: partial, /next/0/kind: disambiguate}
+  - run: [search, trial, --gene, cBRCA1]
+    expect:
+      /status: partial
+      /result/gene_resolution/candidates/*/symbol: [EGFR]
+  # The only record's gene is not in HGNC.
+  - run: [get, gene, cBRCA2]
+    expect:
+      /status: partial
+      /result/items/0/answer/resolution: not-found
+      /sources/1/notices/0/message: "UniProt record Q9H999 gives the name cBRCA2 to OLDXYZ, which HGNC does not list as an approved symbol."
+      /incomplete/0/source: uniprot
+  - run: [search, article, --gene, cBRCA2]
+    expect: {/status: partial, /incomplete/*/at: {includes: /query/gene}}
+  # The gene that carries the name has no symbol.
+  - run: [get, gene, cTP53]
+    expect:
+      /status: partial
+      /result/items/0/answer/resolution: not-found
+      /sources/1/notices/0/message: "UniProt record Q9H998 lists cTP53 for a gene it gives no symbol, so that gene could not be matched in HGNC."
+  # The record's synonyms cannot be read.
+  - run: [get, gene, cBRAF]
+    expect:
+      /status: partial
+      /result/items/0/answer/resolution: not-found
+      /sources/1/source: uniprot
+      /sources/1/state: failed
+      /problems/0/record: P00533
+      /problems/0/field: genes.synonyms
+  - run: [search, article, --gene, cBRAF]
+    expect: {/status: partial, /sources/1/source: uniprot, /sources/1/state: failed}
+  # The sixth record names another gene.
+  - run: [get, gene, cKRAS]
+    expect:
+      /status: partial
+      /result/items/0/answer/candidates/*/symbol: [EGFR, MET]
+      /sources/1/state: ok
+  - run: [search, trial, --gene, cKRAS, --limit, '1']
+    expect:
+      /status: partial
+      /result/gene_resolution/candidates/*/symbol: [EGFR, MET]
+  # The sixth record cannot be read.
+  - run: [search, trial, --gene, cNRAS, --limit, '1']
+    expect:
+      /status: partial
+      /result/gene_resolution/candidates/*/symbol: [EGFR]
+      /sources/1/source: uniprot
+      /sources/1/state: failed
+  - run: [get, gene, cNRAS]
+    expect:
+      /status: partial
+      /result/items/0/answer/candidates/*/symbol: [EGFR]
+  # The five records match the total, but the page still links to a next one.
+  - run: [search, trial, --gene, cHRAS, --limit, '1']
+    expect:
+      /status: partial
+      /result/gene_resolution/resolution: ambiguous
+      /result/gene_resolution/candidates/*/symbol: [EGFR]
+      /sources/1/source: uniprot
+      /sources/1/state: failed
+  # HGNC lists the name for another gene, in a row whose HGNC ID cannot be read.
+  - run: [search, article, --gene, cHER1]
+    expect:
+      /status: partial
+      /sources/*/source: [hgnc]
+      /sources/0/notices/0/message: "An HGNC row for cHER1 could not be read, so no gene is chosen."
+      /incomplete/*/at: {includes: /query/gene}
+      /incomplete/*/source: {includes: hgnc}
+      /problems/0/field: hgnc_id
+  - run: [get, gene, cHER1]
+    expect:
+      /status: partial
+      /result/items/0/answer/resolution: not-found
+      /sources/*/source: [hgnc]
+      /incomplete/0/source: hgnc

@@ -2,7 +2,7 @@
   "feature": "gene-identity",
   "story": "A clinician asks for HER1, a name HGNC does not list, while UniProt is down, so whether HER1 is another name of a gene cannot be checked. By the one gene rule a lookup that failed leaves the answer partial: get gene does not call HER1 absent, and variant search does not call ClinVar's zero for HER1 as typed complete.",
   "live_check": "public",
-  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json (pm job j58963); the UniProt gene-name search for HER1 is set to fail with 503 by hand. Before the 1421 review, get gene HER1 was absent and variant search for HER1 complete with 0 records.",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json (pm job j58963); the UniProt gene-name search for HER1 is set to fail with 503 by hand. Before the 1421 review, get gene HER1 was absent and variant search for HER1 complete with 0 records. The same 503 for CISK must prevent a guess of ISK, an alias of KCNE1.",
   "replay": "same-question/gene-name-unread",
   "steps": [
     {
@@ -33,6 +33,53 @@
         "/incomplete/*/at": {
           "includes": "/query/gene"
         }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "CISK"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/resolution": "not-found",
+        "/sources/1/source": "uniprot"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "CISK"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/status": "partial"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "--gene",
+        "HER1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/1/source": "uniprot"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--gene",
+        "HER1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/1/source": "uniprot"
       }
     }
   ]

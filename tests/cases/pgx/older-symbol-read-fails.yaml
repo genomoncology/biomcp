@@ -1,0 +1,24 @@
+feature: cpic-pgx
+story: A failed read of a gene's previous symbols is not an answer that CPIC lists nothing. The reply is partial or failed, names CPIC and offers the same question again.
+live_check: Synthetic CPIC failures over replies recorded on 2026-12-26.
+replay: pgx/older-symbol-read-fails
+steps:
+  - run: [search, pgx, --gene, ARX, --source, cpic]
+    expect:
+      /status: partial
+      /sources/1/source: cpic
+      /sources/1/state: failed
+      /sources/1/notices/*/message:
+        includes: "CPIC could not be read for the gene's previous HGNC symbols (MRXS1, PRTS, MRX76, MRX54, MRX43, MRX36, MRX29, MRX32, MRX33, MRX38, MRX87), so it may list the gene under one of them."
+      /next/0/args: [search, pgx, --gene, ARX, --source, cpic, --fresh]
+  - run: [get, pgx, --gene, GBA1, --source, cpic]
+    expect:
+      /status: partial
+      /sources/1/state: failed
+      /next/0/args: [get, pgx, --gene, GBA1, --source, cpic, --fresh]
+  - run: [search, pgx, --gene, GBA1, --source, cpic]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/1/source: cpic
+      /sources/1/state: failed

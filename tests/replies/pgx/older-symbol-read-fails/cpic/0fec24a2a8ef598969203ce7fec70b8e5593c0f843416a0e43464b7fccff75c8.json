@@ -1,0 +1,40 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/gene?select=symbol&symbol=imatch.%5E%28GBA%29%24&order=symbol.asc&limit=1000&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1798294569,
+      "status": 500,
+      "content_type": "text/html",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "BioMCP synthetic upstream failure."
+      }
+    },
+    {
+      "fetched": 1798294569,
+      "status": 500,
+      "content_type": "text/html",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "BioMCP synthetic upstream failure."
+      }
+    },
+    {
+      "fetched": 1798294569,
+      "status": 500,
+      "content_type": "text/html",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "BioMCP synthetic upstream failure."
+      }
+    }
+  ]
+}

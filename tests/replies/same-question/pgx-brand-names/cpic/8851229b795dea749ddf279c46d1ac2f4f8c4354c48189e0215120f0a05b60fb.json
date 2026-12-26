@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=%2A&drugname=imatch.%5Eclopidogrel%24&order=pairid.asc&limit=1&offset=1",
+  "exchanges": [
+    {
+      "fetched": 1798294455,
+      "status": 206,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "1-1/2",
+      "delay_ms": 88,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"pairid":110318,"drugid":"RxNorm:32968","drugname":"clopidogrel","genesymbol":"CES1","guidelinename":null,"guidelineurl":null,"cpiclevel":"C","clinpgxlevel":"2B","pgxtesting":null,"pmids":null,"usedforrecommendation":"n/a","provisional":true}]
+      }
+    }
+  ]
+}

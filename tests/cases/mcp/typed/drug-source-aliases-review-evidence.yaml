@@ -10,9 +10,10 @@
         "/sources/0/state": "ok",
         "/sources/3/source": "chembl",
         "/sources/3/state": "failed",
-        "/page/total": 0,
-        "/page/returned": 0,
-        "": {"omits": ["next"]}
+        "/status": "partial",
+        "/result": {"omits": ["total"]},
+        "/result/items": [],
+        "": {"omits": ["next", "page"]}
       },
       "mcp_call": {
         "name": "drug",

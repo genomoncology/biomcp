@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=%2A&drugname=imatch.%5Ewarfarin%24&order=pairid.asc&limit=5&offset=5",
+  "exchanges": [
+    {
+      "fetched": 1798294442,
+      "status": 206,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "5-6/7",
+      "delay_ms": 126,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"pairid":110553,"drugid":"RxNorm:11289","drugname":"warfarin","genesymbol":"PROC","guidelinename":null,"guidelineurl":null,"cpiclevel":"D","clinpgxlevel":null,"pgxtesting":"Actionable PGx","pmids":null,"usedforrecommendation":"n/a","provisional":true}, 
+ {"pairid":110554,"drugid":"RxNorm:11289","drugname":"warfarin","genesymbol":"PROS1","guidelinename":null,"guidelineurl":null,"cpiclevel":"D","clinpgxlevel":null,"pgxtesting":"Actionable PGx","pmids":null,"usedforrecommendation":"n/a","provisional":true}]
+      }
+    }
+  ]
+}

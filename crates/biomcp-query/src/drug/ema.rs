@@ -138,7 +138,9 @@ fn search_source<'a>(
         let result = ema::search_indication(&leg, indication.unwrap_or_default());
         return Some((leg, result, None));
     };
-    if query.name_snapshot().is_none() && query.widens_drug_names() {
+    // A grouped word search may miss a joined spelling. Keep the same
+    // local identity check for a literal retry and its subsequent pages.
+    if query.name_snapshot().is_none() && (query.widens_drug_names() || query.exact_term()) {
         let leg = cx.fetch.leg(&ema::SPEC, *deadline).fresh(cx.fresh);
         match ema::search_exact_name(&leg, &super::search_names::as_typed(name), indication) {
             Ok(Some(matches)) => return Some((leg, Ok(matches), None)),

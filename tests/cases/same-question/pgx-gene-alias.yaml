@@ -1,8 +1,8 @@
 {
   "feature": "cpic-pgx",
-  "story": "A pharmacist asks CPIC for the pairs of OATP1B1, the transporter CPIC lists as SLCO1B1, and for HER2, MLL2 and GBA. By the one gene rule, OATP1B1 is searched as SLCO1B1 and says so; HER2 is searched as ERBB2; MLL2, a name of two genes, is partial and offers each; GBA, which HGNC now calls GBA1 but CPIC still lists as GBA, keeps its pair and the reply says which name answered, and GBA1, the approved symbol, finds the same pair under GBA. get pgx reads P450-DB1 as CYP2D6.",
+  "story": "A pharmacist asks CPIC for the pairs of OATP1B1, the transporter CPIC lists as SLCO1B1, and for HER2, MLL2 and GBA. By the one gene rule, OATP1B1 is searched as SLCO1B1 and says so; HER2 is searched as ERBB2; MLL2, a name of two genes, is partial and offers each; GBA, which HGNC now calls GBA1 but CPIC still lists as GBA, keeps its pair and the reply says which name answered, and GBA1, the approved symbol, finds the same pair under GBA. get pgx reads P450-DB1 as CYP2D6. CPIC's gene card for GBA opens under either name. ARX has 11 previous symbols, and CPIC is asked for all of them in one request (1677).",
   "live_check": "public",
-  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/fill_replays.py; HGNC rows trimmed to the genes the case names. Before 1427, search pgx --gene OATP1B1 was complete with 0 pairs (SLCO1B1 has pairs) and MLL2 was complete with 0.",
+  "verified": "Recorded live from the public sources on 2026-12-09 with scripts/fill_replays.py; HGNC rows trimmed to the genes the case names. Before 1427, search pgx --gene OATP1B1 was complete with 0 pairs (SLCO1B1 has pairs) and MLL2 was complete with 0. The CPIC cards for GBA and GBA1, the ARX search and the one-request checks were recorded live on 2026-12-26; 1.0.2 said that CPIC has no gene record for GBA1.",
   "replay": "same-question/pgx-gene-alias",
   "steps": [
     {
@@ -142,6 +142,89 @@
         "/sources/0/notices/0/message": "MLL2 names 2 HGNC genes: KMT2D, KMT2B; ask again with one of them.",
         "/next/0/kind": "disambiguate",
         "/next/1/kind": "disambiguate"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pgx",
+        "--gene",
+        "GBA",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/0/message": "GBA is a previous HGNC symbol of GBA1; the source lists nothing under GBA1 and lists the gene as GBA, so this answer is for GBA.",
+        "/result/identity/symbol": "GBA",
+        "/result/identity/hgncid": "HGNC:4177"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pgx",
+        "--gene",
+        "GBA1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/0/message": "GBA is a previous HGNC symbol of GBA1; the source lists nothing under GBA1 and lists the gene as GBA, so this answer is for GBA.",
+        "/result/identity/symbol": "GBA",
+        "/result/identity/hgncid": "HGNC:4177"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "GBA",
+        "--offset",
+        "1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 1,
+        "/result/items": {
+          "equals": []
+        },
+        "/sources/0/notices/0/message": "GBA is a previous HGNC symbol of GBA1; the source lists nothing under GBA1 and lists the gene as GBA, so this answer is for GBA."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "ARX",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/header/gene": "ARX",
+        "/result/page/total": 0,
+        "/sources/1/state": "ok",
+        "/sources/1/notices/0/message": "CPIC's pair view excludes pairs that CPIC has removed."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pgx",
+        "--gene",
+        "ARX",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/1/notices/0/message": "CPIC has no gene record for ARX."
       }
     }
   ]

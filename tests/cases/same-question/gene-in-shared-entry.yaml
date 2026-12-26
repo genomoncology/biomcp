@@ -1,0 +1,27 @@
+feature: gene-identity
+story: >-
+  One UniProt entry can hold several genes that make the same protein. A synonym belongs to the
+  gene that lists it, so H2ABBD opens H2AB3 and not H2AB2, the entry's first gene, and article and
+  trial searches ask for H4C15 and CCL4L2 instead of their entries' first genes.
+live_check: public
+verified: >-
+  Recorded live from the public sources on 2026-12-26. The UniProt entries P0C5Z0, P62805 and Q8NHW4
+  list the names under the genes stated here. HGNC rows trimmed to those genes and their entries' first genes.
+replay: same-question/gene-in-shared-entry
+steps:
+  - run: [get, gene, H2ABBD]
+    expect:
+      /status: complete
+      /result/items/0/answer/gene/symbol: H2AB3
+      /sources/0/notices/0/message: "HGNC does not list H2ABBD; UniProt lists it as a gene-name synonym of H2AB3, so this answer is for H2AB3."
+  - run: [get, gene, H4FO]
+    expect: {/status: complete, /result/items/0/answer/gene/symbol: H4C15}
+  - run: [get, gene, SCYA4L2]
+    expect: {/status: complete, /result/items/0/answer/gene/symbol: CCL4L2}
+  - run: [search, article, --gene, H4FO, --limit, '1']
+    expect: {/status: complete, /sources/2/term: H4C15}
+  - run: [search, trial, --gene, SCYA4L2, --limit, '1']
+    expect:
+      /status: complete
+      /page/total: 0
+      /sources/0/notices/0/message: "HGNC does not list SCYA4L2; UniProt lists it as a gene-name synonym of CCL4L2, so this answer is for CCL4L2."

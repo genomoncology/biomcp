@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3AMST1%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1798293746,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 2,
+        "next": null
+      },
+      "delay_ms": 489,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"Q13043","uniProtkbId":"STK4_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Serine/threonine-protein kinase 4"},"ecNumbers":[{"evidences":[{"evidenceCode":"ECO:0000269","source":"PubMed","id":"18328708"},{"evidenceCode":"ECO:0000269","source":"PubMed","id":"30901564"}],"value":"2.7.11.1"}]},"alternativeNames":[{"fullName":{"value":"Mammalian STE20-like protein kinase 1"},"shortNames":[{"value":"MST-1"}]},{"fullName":{"value":"STE20-like kinase MST1"}},{"fullName":{"value":"Serine/threonine-protein kinase Krs-2"}}],"contains":[{"recommendedName":{"fullName":{"value":"Serine/threonine-protein kinase 4 37kDa subunit"},"shortNames":[{"value":"MST1/N"}]}},{"recommendedName":{"fullName":{"value":"Serine/threonine-protein kinase 4 18kDa subunit"},"shortNames":[{"value":"MST1/C"}]}}]},"genes":[{"geneName":{"evidences":[{"evidenceCode":"ECO:0000312","source":"HGNC","id":"HGNC:11408"}],"value":"STK4"},"synonyms":[{"evidences":[{"evidenceCode":"ECO:0000303","source":"PubMed","id":"8816758"}],"value":"KRS2"},{"evidences":[{"evidenceCode":"ECO:0000303","source":"PubMed","id":"8702870"}],"value":"MST1"}]}],"sequence":{"length":487},"extraAttributes":{"uniParcId":"UPI00001360FF"}},
+{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"P26927","uniProtkbId":"HGFL_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Hepatocyte growth factor-like protein"}},"alternativeNames":[{"fullName":{"value":"Macrophage stimulatory protein"}},{"fullName":{"value":"Macrophage-stimulating protein"},"shortNames":[{"value":"MSP"}]}],"contains":[{"recommendedName":{"fullName":{"value":"Hepatocyte growth factor-like protein alpha chain"}}},{"recommendedName":{"fullName":{"value":"Hepatocyte growth factor-like protein beta chain"}}}],"flag":"Precursor"},"genes":[{"geneName":{"value":"MST1"},"synonyms":[{"value":"D3F15S2"},{"value":"DNF15S2"},{"value":"HGFL"}]}],"sequence":{"length":711},"extraAttributes":{"uniParcId":"UPI000004E6AD"}}]}
+      }
+    }
+  ]
+}

@@ -1,12 +1,11 @@
 //! One rule for every command that takes a gene name (1421): look the name up in HGNC first,
 //! as `get gene` does, then search the approved symbol, offer every candidate of an ambiguous
-//! alias, or say the lookup failed, in the same words everywhere. A name HGNC does not list at
-//! all, such as HER1, is tried first in one other spelling (cMYC as MYC, MST-1 as MST1), then
-//! against UniProt's human gene-name synonyms (PM, 2026-12-08).
+//! alias, or say the lookup failed. Exact reviewed human UniProt names take priority over
+//! spelling changes, which remain available only to commands that already supported them.
 use biodata::{Gene, GeneMatch, GeneSymbol, MatchKind};
 use biomcp_adapters::{hgnc, uniprot};
-use biomcp_fetch::{Deadline, Find, KeyKind, Leg, RequestError};
-use biomcp_types::{Source, SourceOutcome};
+use biomcp_fetch::{CommandDeadline, Deadline, Find, KeyKind, Leg, RequestError};
+use biomcp_types::{Source, SourceOutcome, SourceState};
 
 use crate::{Ctx, Outcome, status};
 
@@ -28,8 +27,13 @@ pub(crate) enum GeneName {
 pub(crate) struct NamedGene {
     pub(crate) name: GeneName,
     pub(crate) source: Option<SourceOutcome>,
-    /// UniProt's row, when HGNC listed nothing and its gene-name synonyms were read.
+    /// UniProt's row, when HGNC listed nothing and its gene-name synonyms were asked for.
     pub(crate) synonyms: Option<SourceOutcome>,
+    /// What kept UniProt's exact names from settling the name, even where one gene is searched.
+    pub(crate) gap: Option<Gap>,
+    /// Says that a switched-off UniProt was never asked, on HGNC's row: a skipped source's row
+    /// carries no notice.
+    pub(crate) unchecked: Option<String>,
 }
 
 impl NamedGene {
@@ -46,26 +50,29 @@ impl NamedGene {
     /// lookup's row makes the reply `partial` where the reply is settled.
     pub(crate) fn settle(self, out: &mut Outcome, at: biodata::Text) {
         let several = matches!(self.name, GeneName::Several(_));
-        let failed = matches!(self.name, GeneName::Failed);
+        let open = matches!(self.name, GeneName::Failed) || self.gap.is_some();
         if let Some(source) = self.synonyms {
             out.sources.insert(0, source);
         }
-        if let Some(source) = self.source {
+        if let Some(mut source) = self.source {
+            if let Some(unchecked) = self.unchecked {
+                source.guide(unchecked);
+            }
             out.sources.insert(0, source);
         }
         // A name searched as typed without knowing what it means is never settled either.
-        let unsettled = failed
-            && matches!(
-                out.status(),
-                biomcp_types::Status::Complete | biomcp_types::Status::Absent
-            );
-        if !several && !unsettled {
-            return;
-        }
-        if unsettled || out.status() == biomcp_types::Status::Complete {
+        let unsettled = match out.status() {
+            biomcp_types::Status::Complete => several || open,
+            biomcp_types::Status::Absent => open,
+            _ => false,
+        };
+        if unsettled {
             status::item(out, true, false, true);
         }
-        status::missing(out, at, Source::Hgnc, None);
+        if several || unsettled || self.gap.is_some() {
+            let (source, reason) = self.gap.unwrap_or((Source::Hgnc, None));
+            status::missing(out, at, source, reason);
+        }
     }
 }
 
@@ -85,18 +92,81 @@ pub(crate) fn run_named(
     run: impl Fn(&GeneSymbol) -> Outcome,
     offer: impl Fn(&GeneSymbol) -> crate::next::Step,
 ) -> Outcome {
-    let command = cx.fetch.command_deadline(cx.budget);
-    let mut deadline = command.deadline();
+    run_by_rule(cx, typed, at, found, run, offer, (NameUse::Gene, None))
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum NameUse {
+    Gene,
+    ProteinSearch,
+    ExactOnly,
+}
+
+/// [`run_named`] for a command whose reply says what the name was used for.
+pub(crate) fn run_named_for(
+    cx: &Ctx<'_>,
+    typed: &GeneSymbol,
+    at: biodata::Text,
+    found: impl Fn(&Outcome) -> bool,
+    run: impl Fn(&GeneSymbol) -> Outcome,
+    offer: impl Fn(&GeneSymbol) -> crate::next::Step,
+    usage: NameUse,
+) -> Outcome {
+    run_by_rule(cx, typed, at, found, run, offer, (usage, None))
+}
+
+/// A source that can say in one request which previous symbols it lists (1677).
+pub(crate) struct Listing<'a, 'f> {
+    /// The command's one deadline: the HGNC reads take what the source's reads leave of it.
+    pub(crate) deadline: Deadline<'a>,
+    /// Keep the symbols the source lists, in the order given, and settle the approved symbol's
+    /// reply when the source could not say.
+    pub(crate) keep: &'f dyn Fn(&mut Outcome, Vec<GeneSymbol>) -> Vec<GeneSymbol>,
+    /// The same question again, offered when HGNC could not check the previous symbols.
+    pub(crate) retry: crate::next::Step,
+}
+
+/// [`run_named`] with the source's own listing of previous symbols, when it has one.
+pub(crate) fn run_listed<'a>(
+    cx: &Ctx<'a>,
+    typed: &GeneSymbol,
+    at: biodata::Text,
+    found: impl Fn(&Outcome) -> bool,
+    run: impl Fn(&GeneSymbol) -> Outcome,
+    offer: impl Fn(&GeneSymbol) -> crate::next::Step,
+    listing: Option<Listing<'a, '_>>,
+) -> Outcome {
+    run_by_rule(cx, typed, at, found, run, offer, (NameUse::Gene, listing))
+}
+
+fn run_by_rule<'a>(
+    cx: &Ctx<'a>,
+    typed: &GeneSymbol,
+    at: biodata::Text,
+    found: impl Fn(&Outcome) -> bool,
+    run: impl Fn(&GeneSymbol) -> Outcome,
+    offer: impl Fn(&GeneSymbol) -> crate::next::Step,
+    (usage, listing): (NameUse, Option<Listing<'a, '_>>),
+) -> Outcome {
+    let within = listing.as_ref().map(|listing| listing.deadline);
+    let (command, mut deadline) = opened(cx, within);
     let mut problems = Vec::new();
-    let mut named = gene_name(cx, typed, &mut deadline, &mut problems);
-    command.finish(deadline.remaining());
+    let mut named = lookup(cx, typed, &mut deadline, &mut problems, usage);
+    if let Some(command) = command {
+        command.finish(deadline.remaining());
+    }
     let mut out = run(named.symbol(typed));
     if let GeneName::One(gene) = &named.name
         && !found(&out)
     {
-        let (names, read) = previous_symbols(cx, gene, typed);
+        let (mut names, read) = previous_symbols(cx, gene, typed, within);
         if let (Some(row), Some(read)) = (named.source.as_mut(), read.as_ref()) {
             status::retain_source_state(row, read);
+        }
+        // A previous symbol HGNC could not check may be the one the source lists.
+        let mut unread = matches!(&read, Some(row) if row.state == SourceState::Failed);
+        if let Some(listing) = &listing {
+            names = (listing.keep)(&mut out, names);
         }
         for name in names {
             let again = run(&name);
@@ -107,14 +177,36 @@ pub(crate) fn run_named(
                 source.notices.retain(|notice| {
                     !matches!(notice, biomcp_types::SourceNotice::RequestGuidance { .. })
                 });
-                source.guide(format!(
-                    "{name} is a previous HGNC symbol of {}; the source lists nothing under {} \
-                     and lists the gene as {name}, so this answer is for {name}.",
-                    gene.symbol, gene.symbol
-                ));
+                if usage == NameUse::ProteinSearch {
+                    source.guide(format!(
+                        "{name} is a previous HGNC symbol of {}. {}",
+                        gene.symbol,
+                        protein_note(&name)
+                    ));
+                } else {
+                    source.guide(format!(
+                        "{name} is a previous HGNC symbol of {}; the source lists nothing under {} \
+                         and lists the gene as {name}, so this answer is for {name}.",
+                        gene.symbol, gene.symbol
+                    ));
+                }
             }
             out = again;
+            unread = false;
             break;
+        }
+        if let Some(listing) = listing.filter(|_| unread) {
+            if let Some(source) = named.source.as_mut() {
+                source.guide(format!(
+                    "HGNC could not be read to check the previous symbols of {}, so the source \
+                     may list the gene under one of them.",
+                    gene.symbol
+                ));
+            }
+            if out.status() == biomcp_types::Status::Complete {
+                out.next.push(listing.retry);
+            }
+            named.name = GeneName::Failed;
         }
     }
     status::append(&mut out.problems, problems);
@@ -133,12 +225,26 @@ pub(crate) fn run_named(
     out
 }
 
+/// The deadline a stage runs under: the command's own, or a new one to finish with the stage.
+fn opened<'a>(
+    cx: &Ctx<'a>,
+    within: Option<Deadline<'a>>,
+) -> (Option<CommandDeadline<'a>>, Deadline<'a>) {
+    if let Some(deadline) = within {
+        return (None, deadline);
+    }
+    let command = cx.fetch.command_deadline(cx.budget);
+    let deadline = command.deadline();
+    (Some(command), deadline)
+}
+
 /// The gene's previous HGNC symbols that HGNC names this gene alone by, the typed one first,
 /// and the HGNC row of the reads that checked them when any were read.
-fn previous_symbols(
-    cx: &Ctx<'_>,
+fn previous_symbols<'a>(
+    cx: &Ctx<'a>,
     gene: &Gene,
     typed: &GeneSymbol,
+    within: Option<Deadline<'a>>,
 ) -> (Vec<GeneSymbol>, Option<SourceOutcome>) {
     let mut names: Vec<&GeneSymbol> = gene
         .previous_symbols
@@ -149,11 +255,8 @@ fn previous_symbols(
     if names.is_empty() || cx.fetch.disabled(Source::Hgnc) {
         return (Vec::new(), None);
     }
-    let command = cx.fetch.command_deadline(cx.budget);
-    let leg = cx
-        .fetch
-        .leg(&hgnc::SPEC, command.deadline())
-        .fresh(cx.fresh);
+    let (command, deadline) = opened(cx, within);
+    let leg = cx.fetch.leg(&hgnc::SPEC, deadline).fresh(cx.fresh);
     let mut kept = Vec::new();
     let mut error = None;
     for name in names {
@@ -174,7 +277,9 @@ fn previous_symbols(
     }
     let remaining = leg.remaining();
     let read = status::source(Source::Hgnc, leg.finish(), error);
-    command.finish(remaining);
+    if let Some(command) = command {
+        command.finish(remaining);
+    }
     (kept, Some(read))
 }
 
@@ -191,96 +296,176 @@ pub(crate) fn gene_name<'a>(
     deadline: &mut Deadline<'a>,
     problems: &mut Vec<biomcp_types::Problem>,
 ) -> NamedGene {
+    lookup(cx, typed, deadline, problems, NameUse::Gene)
+}
+
+pub(crate) fn protein_note(symbol: &GeneSymbol) -> String {
+    format!(
+        "UniProt was searched for {symbol}. Results can include genes that list {symbol} as a synonym."
+    )
+}
+
+fn lookup<'a>(
+    cx: &Ctx<'a>,
+    typed: &GeneSymbol,
+    deadline: &mut Deadline<'a>,
+    problems: &mut Vec<biomcp_types::Problem>,
+    usage: NameUse,
+) -> NamedGene {
     if cx.fetch.disabled(Source::Hgnc) {
         return NamedGene {
             name: GeneName::Skipped,
             source: None,
             synonyms: None,
+            gap: None,
+            unchecked: None,
         };
     }
     let leg = cx.fetch.leg(&hgnc::SPEC, *deadline).fresh(cx.fresh);
     let started = leg.remaining();
     let text = typed.as_str();
-    let mut named = super::named_genes(&leg, text).map(|named| {
-        status::append(problems, named.problems);
-        named.value
-    });
-    let respelling = respell(&leg, text, &mut named);
-    let also = also(&leg, text, &mut named);
+    let (mut named, missing) = match super::lookup_name(&leg, text) {
+        Ok((named, missing)) => {
+            status::append(problems, named.problems);
+            (Ok(named.value), missing)
+        }
+        Err(error) => (Err(error), false),
+    };
     let mut synonyms = None;
-    if matches!(&named, Ok(genes) if genes.is_empty()) && !cx.fetch.disabled(Source::UniProt) {
-        let names = cx.fetch.leg(&uniprot::SPEC, *deadline).fresh(cx.fresh);
-        let found = uniprot_synonyms(&leg, &names, text);
-        let error = found.as_ref().err().copied();
-        synonyms = Some((
-            status::source(Source::UniProt, names.finish(), error),
-            found,
-        ));
-    }
+    let (mut note, mut gap, mut open, mut unchecked) = (None, None, false, None);
+    let mut error = named.as_ref().err().copied();
     *deadline = deadline.after_stage(started.saturating_sub(leg.remaining()));
-    let error: Option<RequestError> = named.as_ref().err().copied();
-    let mut source = status::source(Source::Hgnc, leg.finish(), error);
-    let mut by_uniprot = false;
-    let synonyms = synonyms.map(|(row, found)| {
-        match found {
-            Ok(genes) => {
-                by_uniprot = !genes.is_empty();
-                named = Ok(genes);
+    if missing {
+        let names = cx.fetch.leg(&uniprot::SPEC, *deadline).fresh(cx.fresh);
+        let started = names.remaining();
+        let found = fallback(&leg, &names, text, usage);
+        *deadline = deadline.after_stage(started.saturating_sub(names.remaining()));
+        gap = found.gap();
+        open = found.open;
+        let read_error = match found.error {
+            Some((Source::UniProt, failure)) => Some(failure),
+            Some((_, failure)) => {
+                error = Some(failure);
+                None
             }
-            Err(_) => named = Err(biomcp_fetch::bad_reply(Source::UniProt, None)),
+            None => None,
+        };
+        let mut row = status::source(Source::UniProt, names.finish(), read_error);
+        for unsettled in found.unsettled {
+            row.guide(unsettled);
         }
-        row
-    });
-    let genes = named.as_ref().map(Vec::as_slice).unwrap_or_default();
-    let name = match genes {
-        _ if named.is_err() => {
+        synonyms = Some(row);
+        status::append(problems, found.problems);
+        note = found.note;
+        unchecked = found.unchecked;
+        named = Ok(found.genes);
+    }
+    let also = also(&leg, text, &mut named, usage);
+    error = error.or(named.as_ref().err().copied());
+    let mut source = status::source(Source::Hgnc, leg.finish(), error);
+    let name = describe(
+        typed,
+        named.as_deref(),
+        also.as_deref(),
+        note,
+        usage,
+        open,
+        &mut source,
+    );
+    let name = match name {
+        GeneName::Unknown if gap.is_some() => GeneName::Failed,
+        // An unsettled name offers even its only gene; none is searched as a guess.
+        GeneName::One(gene) if open => GeneName::Several(vec![gene.symbol]),
+        name => name,
+    };
+    if usage == NameUse::ProteinSearch && !matches!(name, GeneName::One(_)) {
+        source.guide(protein_note(typed));
+    }
+    NamedGene {
+        name,
+        source: Some(source),
+        synonyms,
+        gap,
+        unchecked,
+    }
+}
+
+fn describe(
+    typed: &GeneSymbol,
+    named: Result<&[(Gene, GeneMatch)], &RequestError>,
+    also: Option<&[(Gene, GeneMatch)]>,
+    note: Option<String>,
+    usage: NameUse,
+    open: bool,
+    source: &mut SourceOutcome,
+) -> GeneName {
+    let text = typed.as_str();
+    let genes = match named {
+        Ok(genes) => genes,
+        Err(_) => {
             source.guide(format!(
-                "HGNC or UniProt could not be read to check whether {text} is another name of a \
-                 gene; this answer is for {text} as typed."
+                "HGNC could not be read to check whether {text} is another name of a gene; this \
+                 answer is for {text} as typed."
             ));
-            GeneName::Failed
+            return GeneName::Failed;
         }
-        [] => {
+    };
+    match (genes, note) {
+        ([], Some(note)) => {
+            source.guide(format!("{note} This answer is for {text} as typed."));
+            GeneName::Unknown
+        }
+        ([], None) => {
             source.guide(format!(
                 "HGNC names no current gene {text}; this answer is for {text} as typed."
             ));
             GeneName::Unknown
         }
-        _ if by_uniprot || respelling.is_some() => {
-            source.guide(respelling.unwrap_or_else(|| synonym_note(text, genes)));
+        ([(gene, matched)], note) if usage == NameUse::ProteinSearch && !open => {
+            let mut facts: Vec<String> = note.into_iter().collect();
+            if facts.is_empty() && text != gene.symbol.as_str() {
+                facts.push(super::resolve::name_fact(text, gene, matched));
+            }
+            facts.extend(also.and_then(|others| super::resolve::also_fact(gene, others)));
+            if !facts.is_empty() {
+                facts.push(protein_note(&gene.symbol));
+                source.guide(facts.join(". "));
+            }
             one_or_several(genes)
         }
-        [(gene, _)] => {
+        (_, Some(note)) => {
+            source.guide(note);
+            one_or_several(genes)
+        }
+        ([(gene, _)], None) => {
             let note = super::named_note(text, genes);
-            let also = also.and_then(|others| super::also_note(gene, &others, false));
+            let also = also.and_then(|others| super::also_note(gene, others, false));
             for note in note.into_iter().chain(also) {
                 source.guide(note);
             }
             one_or_several(genes)
         }
-        _ => {
+        (_, None) => {
             source.guide(several_note(text, genes));
             one_or_several(genes)
         }
-    };
-    NamedGene {
-        name,
-        source: Some(source),
-        synonyms,
     }
 }
 
 /// The other genes a typed approved symbol is also an alias or previous symbol of (1430); a
-/// failed read leaves the name unsettled, as any failed HGNC read does.
+/// failed read leaves the name unsettled, as any failed HGNC read does. A protein search shows
+/// those genes' proteins too, so it names them however the symbol was reached.
 fn also(
     leg: &Leg<'_>,
     text: &str,
     named: &mut Result<Vec<(Gene, GeneMatch)>, RequestError>,
+    usage: NameUse,
 ) -> Option<Vec<(Gene, GeneMatch)>> {
     let gene = match named.as_deref() {
         Ok([(gene, matched)])
-            if matched.kind == MatchKind::Symbol
-                && text.eq_ignore_ascii_case(gene.symbol.as_str()) =>
+            if usage == NameUse::ProteinSearch
+                || matched.kind == MatchKind::Symbol
+                    && text.eq_ignore_ascii_case(gene.symbol.as_str()) =>
         {
             gene
         }
@@ -295,28 +480,108 @@ fn also(
     }
 }
 
-/// Read the name in its one other spelling when HGNC named nothing for it as typed, and return
-/// the note that says which spelling matched.
-fn respell(
-    leg: &Leg<'_>,
-    text: &str,
-    named: &mut Result<Vec<(Gene, GeneMatch)>, RequestError>,
-) -> Option<String> {
-    if !matches!(named, Ok(genes) if genes.is_empty()) {
-        return None;
-    }
-    match respelled(leg, text) {
-        Ok(Some((form, genes))) => {
-            let note = respelled_note(text, &form, &genes);
-            *named = Ok(genes);
-            Some(note)
+/// The source that left a name unsettled, and why when it failed.
+pub(crate) type Gap = (Source, Option<biomcp_types::Reason>);
+
+/// What UniProt's exact gene names, or another spelling, say of a name HGNC does not list.
+#[derive(Default)]
+pub(crate) struct Unlisted {
+    /// The genes to offer. One is the answer unless the name is `open`.
+    pub(crate) genes: Vec<(Gene, GeneMatch)>,
+    /// Another gene may carry the name, so no gene is chosen, however few are offered.
+    pub(crate) open: bool,
+    /// What the reply says of the name on HGNC's row.
+    pub(crate) note: Option<String>,
+    /// What UniProt's exact names did not settle, for its own row.
+    pub(crate) unsettled: Vec<String>,
+    /// Says that UniProt is switched off, for HGNC's row.
+    pub(crate) unchecked: Option<String>,
+    pub(crate) error: Option<(Source, RequestError)>,
+    pub(crate) problems: Vec<biomcp_types::Problem>,
+}
+
+impl Unlisted {
+    /// The gap that leaves the reply `partial` when the name is not settled.
+    pub(crate) fn gap(&self) -> Option<Gap> {
+        if self.unsettled.is_empty() && self.unchecked.is_none() {
+            return None;
         }
-        Ok(None) => None,
-        Err(error) => {
-            *named = Err(error);
-            None
+        Some(
+            self.error
+                .map_or((Source::UniProt, None), |(source, error)| {
+                    (source, status::reason(error))
+                }),
+        )
+    }
+
+    fn leave_open(&mut self, why: String) {
+        self.open = true;
+        self.unsettled.push(why);
+    }
+}
+
+/// Read a name HGNC does not list through UniProt's exact names, then in another spelling. Only
+/// a current, whole and readable read that finds nothing, or a source the caller switched off,
+/// lets another spelling be tried (1675).
+pub(crate) fn fallback(hgnc: &Leg<'_>, uniprot: &Leg<'_>, text: &str, usage: NameUse) -> Unlisted {
+    let mut out = Unlisted::default();
+    // Free text is no gene name UniProt could hold, unless another spelling of it is one.
+    if text.parse::<GeneSymbol>().is_err()
+        && (usage == NameUse::ExactOnly || matches!(respelled(hgnc, text), Ok(None)))
+    {
+        return out;
+    }
+    if uniprot.disabled_source(Source::UniProt) {
+        out.unchecked = Some(format!(
+            "UniProt's exact gene names were not checked for {text} because the source is \
+             switched off."
+        ));
+        out.error = Some((
+            Source::UniProt,
+            biomcp_fetch::SourceError::disabled(Source::UniProt).into(),
+        ));
+    } else {
+        exact_names(hgnc, uniprot, text, &mut out);
+    }
+    if !out.genes.is_empty() {
+        out.note = Some(match (usage, out.genes.as_slice()) {
+            _ if out.open => open_note(text, &out.genes),
+            (NameUse::ProteinSearch, [(gene, _)]) => format!(
+                "UniProt lists {text} as a gene-name synonym of {}",
+                gene.symbol
+            ),
+            _ => synonym_note(text, &out.genes),
+        });
+        return out;
+    }
+    if !out.open && usage != NameUse::ExactOnly {
+        match respelled(hgnc, text) {
+            Ok(Some((form, genes))) => {
+                out.note = Some(match (usage, genes.as_slice()) {
+                    (NameUse::ProteinSearch, [(gene, _)]) => format!(
+                        "HGNC does not list {text}. Spelled {form}, it names {}",
+                        gene.symbol
+                    ),
+                    _ => respelled_note(text, &form, &genes),
+                });
+                out.genes = genes;
+                return out;
+            }
+            Ok(None) => {}
+            Err(error) => {
+                out.leave_open(format!(
+                    "HGNC could not be read for another spelling of {text}."
+                ));
+                out.error = Some((Source::Hgnc, error));
+            }
         }
     }
+    if out.gap().is_some() {
+        out.note = Some(format!(
+            "HGNC does not list {text}, and whether it is another name of a gene is not settled."
+        ));
+    }
+    out
 }
 
 /// A name's other spelling and the genes HGNC names for it.
@@ -357,7 +622,7 @@ pub(crate) fn respelled(hgnc_leg: &Leg<'_>, text: &str) -> Result<Option<Respell
 }
 
 /// Say which spelling of a name HGNC matched, and for which gene or genes.
-pub(crate) fn respelled_note(text: &str, form: &str, genes: &[(Gene, GeneMatch)]) -> String {
+fn respelled_note(text: &str, form: &str, genes: &[(Gene, GeneMatch)]) -> String {
     let symbols: Vec<&str> = genes.iter().map(|(gene, _)| gene.symbol.as_str()).collect();
     match symbols.as_slice() {
         [symbol] => format!(
@@ -373,45 +638,91 @@ pub(crate) fn respelled_note(text: &str, form: &str, genes: &[(Gene, GeneMatch)]
     }
 }
 
-/// The current HGNC genes whose reviewed human UniProt entries list the text among their gene
-/// names, synonyms included, for a name HGNC itself does not list (PM, 2026-12-08: HER1).
-pub(crate) fn uniprot_synonyms(
-    hgnc_leg: &Leg<'_>,
-    uniprot_leg: &Leg<'_>,
-    text: &str,
-) -> Result<Vec<(Gene, GeneMatch)>, RequestError> {
-    let Ok(symbol) = text.parse::<GeneSymbol>() else {
-        return Ok(Vec::new());
-    };
-    let entries = uniprot::gene_name_entries(uniprot_leg, &symbol)?;
-    let mut genes: Vec<(Gene, GeneMatch)> = Vec::new();
-    for entry in entries.value {
-        let names = &entry.gene_names;
-        if !names
-            .iter()
-            .any(|name| name.as_str().eq_ignore_ascii_case(text))
-        {
-            continue;
-        }
-        let Some(primary) = names.first() else {
+/// The current HGNC genes that UniProt's reviewed human entries give the name to, synonyms
+/// included, for a name HGNC itself does not list (PM, 2026-12-08: HER1). An entry can hold
+/// several genes; only the one that carries the name counts, by its own symbol (1675).
+fn exact_names(hgnc_leg: &Leg<'_>, uniprot_leg: &Leg<'_>, text: &str, out: &mut Unlisted) {
+    let read = uniprot::gene_name(uniprot_leg, text);
+    out.problems = read.problems;
+    if let Some(error) = read.gap {
+        out.leave_open(format!(
+            "UniProt's gene names could not be read in full to check {text}."
+        ));
+        out.error = Some((Source::UniProt, error));
+    }
+    for found in read.genes {
+        let Some(primary) = found.symbol else {
+            out.leave_open(format!(
+                "UniProt record {} lists {text} for a gene it gives no symbol, so that gene \
+                 could not be matched in HGNC.",
+                found.record
+            ));
             continue;
         };
-        let rows = hgnc::lookup(hgnc_leg, Find::Exact(KeyKind::Symbol, primary.as_str()))?;
-        for gene in rows.value {
-            if gene.symbol.as_str() == primary.as_str()
-                && !genes.iter().any(|(seen, _)| seen.hgnc_id == gene.hgnc_id)
-            {
-                // HGNC lists no such alias, and biodata has no UniProt-synonym kind: the match is
-                // what HGNC matched, the symbol UniProt gave; the notice says where it came from.
-                genes.push((gene, GeneMatch::new(MatchKind::Symbol, primary.clone())));
+        let rows = match hgnc::lookup(hgnc_leg, Find::Exact(KeyKind::Symbol, primary.as_str())) {
+            Ok(rows) => rows,
+            Err(error) => {
+                out.genes.clear();
+                out.leave_open(format!(
+                    "HGNC could not be read to match {primary}, a gene UniProt gives the name \
+                     {text}."
+                ));
+                out.error = Some((Source::Hgnc, error));
+                return;
             }
+        };
+        let gene = rows
+            .value
+            .into_iter()
+            .find(|gene| gene.symbol.as_str().eq_ignore_ascii_case(primary.as_str()));
+        match gene {
+            None => out.leave_open(format!(
+                "UniProt record {} gives the name {text} to {primary}, which HGNC does not list \
+                 as an approved symbol.",
+                found.record
+            )),
+            Some(gene)
+                if out
+                    .genes
+                    .iter()
+                    .any(|(seen, _)| seen.hgnc_id == gene.hgnc_id) => {}
+            // HGNC lists no such alias, and biodata has no UniProt-synonym kind: the match is
+            // what HGNC matched, the symbol UniProt gave; the notice says where it came from.
+            Some(gene) => out
+                .genes
+                .push((gene, GeneMatch::new(MatchKind::Symbol, primary))),
         }
     }
-    Ok(genes)
+    if read.stale {
+        // An old copy can still show a gene that carries the name, never that none does.
+        let why = format!(
+            "UniProt's gene names for {text} come from an older copy that could not be refreshed."
+        );
+        if out.genes.is_empty() {
+            out.leave_open(why);
+        } else {
+            out.unsettled.push(why);
+        }
+    }
+}
+
+/// Offer the genes of a name that another gene may also carry.
+fn open_note(text: &str, genes: &[(Gene, GeneMatch)]) -> String {
+    let symbols: Vec<&str> = genes.iter().map(|(gene, _)| gene.symbol.as_str()).collect();
+    format!(
+        "HGNC does not list {text}; UniProt lists it as a gene-name synonym of {}, but whether \
+         another gene carries it is not settled, so none is chosen; ask again with {}.",
+        symbols.join(", "),
+        if symbols.len() == 1 {
+            "that symbol"
+        } else {
+            "one of them"
+        }
+    )
 }
 
 /// Say that a name came from UniProt's gene-name synonyms, not from HGNC.
-pub(crate) fn synonym_note(text: &str, genes: &[(Gene, GeneMatch)]) -> String {
+fn synonym_note(text: &str, genes: &[(Gene, GeneMatch)]) -> String {
     let symbols: Vec<&str> = genes.iter().map(|(gene, _)| gene.symbol.as_str()).collect();
     match symbols.as_slice() {
         [symbol] => format!(

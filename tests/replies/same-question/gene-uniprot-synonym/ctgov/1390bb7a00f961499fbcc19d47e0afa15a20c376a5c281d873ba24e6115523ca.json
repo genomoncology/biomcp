@@ -1,0 +1,75 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle%2CEligibilityCriteria%2CBriefSummary%2CDetailedDescription%2CKeyword&pageSize=1&query.term=EGFR",
+  "exchanges": [
+    {
+      "fetched": 1798293776,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 136,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 8211,
+          "studies": [
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT05045404",
+                  "briefTitle": "Poziotinib and Ramucirumab for the Treatment of EGFR Exon 20 Mutant Stage IV Non-small Cell Lung Cancer",
+                  "officialTitle": "A Phase II Study of Poziotinib and Ramucirumab in EGFR Exon 20 Mutant Advanced Non-small Cell Lung Cancer (NSCLC)"
+                },
+                "statusModule": {
+                  "overallStatus": "WITHDRAWN",
+                  "whyStopped": "Study closed due to funding, 0 patient accrual.",
+                  "startDateStruct": {
+                    "date": "2021-06-16",
+                    "type": "ACTUAL"
+                  },
+                  "primaryCompletionDateStruct": {
+                    "date": "2023-02-02",
+                    "type": "ACTUAL"
+                  },
+                  "lastUpdatePostDateStruct": {
+                    "date": "2023-09-13"
+                  }
+                },
+                "sponsorCollaboratorsModule": {
+                  "leadSponsor": {
+                    "name": "M.D. Anderson Cancer Center"
+                  }
+                },
+                "conditionsModule": {
+                  "conditions": [
+                    "Metastatic Lung Non-Small Cell Carcinoma",
+                    "Stage IV Lung Cancer AJCC v8",
+                    "Stage IVA Lung Cancer AJCC v8",
+                    "Stage IVB Lung Cancer AJCC v8"
+                  ]
+                },
+                "designModule": {
+                  "phases": [
+                    "PHASE2"
+                  ]
+                },
+                "armsInterventionsModule": {
+                  "interventions": [
+                    {
+                      "name": "Poziotinib Hydrochloride"
+                    },
+                    {
+                      "name": "1429757-68-5, HM781-36B, NOV-1201 Hydrochloride, NOV120101 Hydrochloride, Poziotinib HCl, POZIOTINIB HYDROCHLORIDE"
+                    }
+                  ]
+                }
+              },
+              "hasResults": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

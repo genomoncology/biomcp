@@ -82,7 +82,7 @@ impl Calls {
             }
         };
         if scope.as_ref().map(Cancellation::remaining) == Some(Duration::ZERO) {
-            return protocol::timeout(id);
+            return protocol::timeout(id, budget);
         }
         let globals = service.globals.clone();
         let root = service.root.clone();
@@ -248,17 +248,25 @@ fn wait(
             .unwrap_or_else(|_| Err(std::io::ErrorKind::Other.into()));
         return reply.unwrap_or_else(|_| protocol::error(id, -32603, "Internal error"));
     };
+    // Wake at the source deadline to close outstanding sockets. Only the waiter
+    // allows time for the command to assemble and send its final outcome.
+    const REPLY_WAIT: Duration = Duration::from_secs(1);
     loop {
-        let remaining = scope.remaining();
+        let mut remaining = scope.remaining();
         if remaining.is_zero() {
-            scope.cancel();
-            return protocol::timeout(id);
+            scope.stop_sources();
+            remaining = scope.reply_remaining(REPLY_WAIT);
+            if remaining.is_zero() {
+                return protocol::timeout(id, scope.budget());
+            }
         }
         match receiver.recv_timeout(remaining.min(super::ACCEPT_POLL)) {
             Ok(reply) => {
                 if scope.remaining().is_zero() {
-                    scope.cancel();
-                    return protocol::timeout(id);
+                    scope.stop_sources();
+                }
+                if scope.reply_remaining(REPLY_WAIT).is_zero() {
+                    return protocol::timeout(id, scope.budget());
                 }
                 return reply.unwrap_or_else(|_| protocol::error(id, -32603, "Internal error"));
             }

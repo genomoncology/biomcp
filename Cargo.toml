@@ -3,7 +3,7 @@ members = ["crates/biomcp-test-support", "crates/biomcp-types", "crates/biomcp-a
 resolver = "3"
 
 [workspace.package]
-version = "1.0.2"
+version = "1.0.3"
 edition = "2024"
 rust-version = "1.95.0"
 license = "MIT"
@@ -35,14 +35,14 @@ debug = false
 
 [workspace.dependencies]
 lopdf = { version = "=0.47.0", default-features = false }
-biomcp-test-support = { version = "=1.0.2", path = "crates/biomcp-test-support" }
+biomcp-test-support = { version = "=1.0.3", path = "crates/biomcp-test-support" }
 # Pin BioData at an exact commit; it is 1.0.0-dev until its first release.
 biodata = { version = "=1.0.0-dev.1", git = "https://github.com/genomoncology/biodata", rev = "537a0cf4086045ff7fbd2a81a5c72e356e56d6ff", features = ["schema"] }
-biomcp-adapters = { version = "=1.0.2", path = "crates/biomcp-adapters", default-features = false }
-biomcp-decode = { version = "=1.0.2", path = "crates/biomcp-decode" }
-biomcp-fetch = { version = "=1.0.2", path = "crates/biomcp-fetch" }
-biomcp-query = { version = "=1.0.2", path = "crates/biomcp-query" }
-biomcp-types = { version = "=1.0.2", path = "crates/biomcp-types" }
+biomcp-adapters = { version = "=1.0.3", path = "crates/biomcp-adapters", default-features = false }
+biomcp-decode = { version = "=1.0.3", path = "crates/biomcp-decode" }
+biomcp-fetch = { version = "=1.0.3", path = "crates/biomcp-fetch" }
+biomcp-query = { version = "=1.0.3", path = "crates/biomcp-query" }
+biomcp-types = { version = "=1.0.3", path = "crates/biomcp-types" }
 caseless = "=0.2.2"
 shlex = "=2.0.1"
 url = "2.5.8"

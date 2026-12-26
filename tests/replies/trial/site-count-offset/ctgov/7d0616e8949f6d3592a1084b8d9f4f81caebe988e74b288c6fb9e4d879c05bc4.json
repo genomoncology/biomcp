@@ -1,0 +1,64 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CLocationFacility%2CLocationCity%2CLocationCountry&pageSize=1000&query.locn=North%20Hospital",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 3,
+          "studies": [
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT03000001"
+                },
+                "contactsLocationsModule": {
+                  "locations": [
+                    {
+                      "facility": "Example Hospital"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT03000002"
+                },
+                "contactsLocationsModule": {
+                  "locations": [
+                    {
+                      "facility": "Example Hospital"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT03000003"
+                },
+                "contactsLocationsModule": {
+                  "locations": [
+                    {
+                      "facility": "Example Hospital"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

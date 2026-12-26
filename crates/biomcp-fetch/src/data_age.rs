@@ -16,6 +16,8 @@ pub struct ReplyMetadata {
     pub content_range: Option<crate::ContentRange>,
     /// Bounded native count and next link, only on UniProt search replies.
     pub pagination: Option<crate::Pagination>,
+    /// Whether this is an expired copy that could not be refreshed.
+    pub stale: bool,
 }
 
 /// How the newest record date inside a retrieved bundle copy is described.

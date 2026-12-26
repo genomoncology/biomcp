@@ -1,7 +1,7 @@
 use super::{SPEC, map, raw};
 use crate::Mapped;
 use crate::raw::Field;
-use biodata::{Curie, Error};
+use biodata::Error;
 use biomcp_fetch::{Arg, BadReply, Freshness, Leg, RequestError};
 use biomcp_fetch::{Input, Read};
 use biomcp_types::{DiseaseHeader, DiseaseOntology, DiseaseSearch};
@@ -65,6 +65,7 @@ pub fn search(
     let page = leg.call(
         &endpoint,
         Input::Params(&[
+            ("local", Arg::Text("true")),
             ("q", Arg::Text(text)),
             ("rows", Arg::Num(u64::from(rows))),
             ("start", Arg::Num(u64::from(start))),
@@ -143,15 +144,28 @@ pub(super) fn header(
                 .as_ref()
                 .and_then(Field::as_ref)
                 .ok_or(Error::CurieInvalid)?;
-            search_iri_id(iri.as_str())
+            map::iri_id(iri.as_str())
         })
         .or_else(|_| {
             let short_form = hit
                 .short_form
                 .and_then(Field::value)
                 .ok_or(Error::CurieInvalid)?;
-            search_short_form_id(short_form.as_str(), ontology)
+            short_form
+                .as_str()
+                .parse()
+                .or_else(|_| map::short_form_id(short_form.as_str()))
         });
+    // A foreign ID contradicts local=true. Reject the reply as a whole so the
+    // publisher's total and offsets can never describe a filtered page.
+    let foreign = match &id {
+        Ok(id) => DiseaseOntology::of(id.as_str()) != Some(ontology),
+        // Imported records can have only a bare number and an external IRI.
+        Err(_) => hit.iri.as_ref().and_then(Field::as_ref).is_some(),
+    };
+    if foreign {
+        return Err(biomcp_fetch::bad_reply(biomcp_types::Source::Ols, None));
+    }
     let id = problems.optional("obo_id", Some(id));
     problems.record = id.as_ref().and_then(crate::mapped::record);
     let iri = problems.field("iri", hit.iri);
@@ -171,37 +185,4 @@ pub(super) fn header(
         record
     };
     Ok(DiseaseHeader::from_record(disease, ontology))
-}
-
-// OLS may return imported gene terms with only a local number in its ID fields.
-fn search_iri_id(iri: &str) -> Result<Curie, Error> {
-    let Some(path) = iri
-        .strip_prefix("http://identifiers.org/")
-        .or_else(|| iri.strip_prefix("https://identifiers.org/"))
-    else {
-        return map::iri_id(iri);
-    };
-    let Some((namespace, local)) = path.split_once('/') else {
-        return path.parse();
-    };
-    let authority = match namespace {
-        "hgnc" => "HGNC",
-        "ncbigene" => "NCBIGene",
-        _ => return Err(Error::CurieInvalid),
-    };
-    if local.is_empty() || !local.bytes().all(|byte| byte.is_ascii_digit()) {
-        return Err(Error::CurieInvalid);
-    }
-    format!("{authority}:{local}").parse()
-}
-
-fn search_short_form_id(value: &str, ontology: DiseaseOntology) -> Result<Curie, Error> {
-    value.parse().or_else(|_| {
-        let id = map::short_form_id(value)?;
-        if DiseaseOntology::of(id.as_str()) == Some(ontology) {
-            Ok(id)
-        } else {
-            Err(Error::CurieInvalid)
-        }
-    })
 }

@@ -1,0 +1,60 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=melanoma&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "fetched": 1798288102,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 597,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C3224",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C3224",
+        "label": "Melanoma",
+        "obo_id": "NCIT:C3224"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0005105",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0005105",
+        "label": "melanoma",
+        "obo_id": "MONDO:0005105"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_1909",
+        "ontology_name": "doid",
+        "short_form": "DOID_1909",
+        "label": "melanoma",
+        "obo_id": "DOID:1909"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C103113",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C103113",
+        "label": "NCI CTEP SDC Melanoma Sub-Category Terminology",
+        "obo_id": "NCIT:C103113"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C91477",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C91477",
+        "label": "Melanoma Pathway",
+        "obo_id": "NCIT:C91477"
+       }
+      ],
+      "numFound": 5,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

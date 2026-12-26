@@ -36,6 +36,20 @@ pub(in crate::drug) fn get_with_name_state(cx: &Ctx<'_>, query: &DrugGet) -> (Ou
 /// label headings of one name share one record read. A name that resolves to no record
 /// answers with one outcome for all.
 pub(in crate::drug) fn get_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
+    // Only recall gets discover a name through a widening search. These parts
+    // are retries under a source-stated alias, already resolved by the caller.
+    if queries
+        .first()
+        .is_some_and(|query| query.source() == DrugSource::FdaDrugRecall)
+    {
+        return resolve_named(
+            cx,
+            queries,
+            &mut false,
+            Discovery::Exact,
+            &mut NameRead::default(),
+        );
+    }
     resolve_parts(cx, queries, &mut false)
 }
 
@@ -66,7 +80,12 @@ pub(super) fn resolve_parts_from(
     products: bool,
 ) -> (Vec<Outcome>, Line) {
     let mut read = NameRead::default();
-    let outs = resolve_named(cx, queries, unsettled, products, &mut read);
+    let mode = if products {
+        Discovery::Normal
+    } else {
+        Discovery::Direct
+    };
+    let outs = resolve_named(cx, queries, unsettled, mode, &mut read);
     let NameRead {
         products_only,
         stated,
@@ -150,11 +169,17 @@ impl NameRead {
     }
 }
 
+enum Discovery {
+    Normal,
+    Direct,
+    Exact,
+}
+
 fn resolve_named(
     cx: &Ctx<'_>,
     queries: &[DrugGet],
     unsettled: &mut bool,
-    products: bool,
+    mode: Discovery,
     read: &mut NameRead,
 ) -> Vec<Outcome> {
     let Some(query) = queries.first() else {
@@ -165,12 +190,18 @@ fn resolve_named(
     let Ok(search) = DrugSearch::named(query.input().clone(), query.source(), 50) else {
         return vec![input_usage()];
     };
+    let search = match mode {
+        Discovery::Exact => search.with_exact_name(query.input().clone()),
+        Discovery::Normal | Discovery::Direct => search,
+    };
     let (mut discovery, mut candidates, mychem) =
         discover(cx, (query, queries), &search, product, unsettled);
     if let Some(names) = &mychem {
         *read = NameRead::of(names, query.input().as_str());
     }
-    let names = mychem.as_ref().filter(|_| products);
+    let names = mychem
+        .as_ref()
+        .filter(|_| matches!(mode, Discovery::Normal));
     if let Some(outs) =
         super::products::as_ingredient_parts(cx, queries, names, &candidates, unsettled)
     {

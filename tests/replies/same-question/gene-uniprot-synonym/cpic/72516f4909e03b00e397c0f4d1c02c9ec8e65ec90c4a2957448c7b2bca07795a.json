@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/gene?select=symbol&symbol=imatch.%5E%28ERBB%29%24&order=symbol.asc&limit=1000&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1798306175,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "*/0",
+      "delay_ms": 94,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=STXBP1&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "fetched": 1798288104,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 446,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C191376",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C191376",
+        "label": "STXBP1 Gene",
+        "obo_id": "NCIT:C191376"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C191379",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C191379",
+        "label": "Syntaxin-Binding Protein 1",
+        "obo_id": "NCIT:C191379"
+       }
+      ],
+      "numFound": 2,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

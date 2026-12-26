@@ -140,8 +140,18 @@ pub(super) fn capacity(
     json!({"jsonrpc":"2.0", "id":id, "error":{"code":-31000,"message":message,
         "data":{"retry_after_seconds":retry}}})
 }
-pub(super) fn timeout(id: Value) -> Value {
-    json!({"jsonrpc":"2.0", "id":id, "error":{"code":-32000,"message":"Tool deadline exceeded",
+pub(super) fn timeout(id: Value, budget: std::time::Duration) -> Value {
+    let seconds = budget.as_secs_f64();
+    let unit = if budget == std::time::Duration::from_secs(1) {
+        "second"
+    } else {
+        "seconds"
+    };
+    let message = format!(
+        "Tool deadline exceeded. This call had {seconds} {unit}. \
+         Retrying may succeed if the server can reuse source replies it already cached."
+    );
+    json!({"jsonrpc":"2.0", "id":id, "error":{"code":-32000,"message":message,
         "data":{"reason":biomcp_types::Reason::DeadlineExceeded}}})
 }
 

@@ -1,0 +1,33 @@
+feature: trial-search
+story: A page the registry refuses or fails after the first one leaves a partial count of the trials read, never the count of another search. Only a refused first page is searched again as typed.
+live_check: Synthetic two-page matches whose second page answers 400, 414 or 403, and one refused first page. The typed search answers zero wherever it must not be sent.
+replay: trial/site-count-refused
+steps:
+  - run: [--format, json, search, trial, --condition, asthma, --variant, fusion]
+    expect:
+      /status: complete
+      /page/total: 3
+  - run: [--format, json, search, trial, --condition, asthma, --variant, fusion, --site-count]
+    expect: &partial
+      /status: partial
+      /result/site_counts/trials_matched: 3
+      /result/site_counts/trials_read: 2
+      /result/site_counts/facilities/0/trials: 2
+      /sources/0/state: failed
+      /sources/0/notices/*/message: {includes: ClinicalTrials.gov did not return every page of this search. The site counts cover 2 of 3 matched trials.}
+      /incomplete/*/source: {includes: ctgov}
+  - run: [--format, json, search, trial, --condition, eczema, --variant, fusion, --site-count]
+    expect: *partial
+  - run: [--format, json, search, trial, --condition, psoriasis, --variant, fusion, --site-count]
+    expect: *partial
+  - run: [--format, json, search, trial, --condition, gout, --variant, fusion, --site-count]
+    exit: 4
+    is_error: true
+    expect:
+      /status: failed
+      /sources/0/reason: bad-reply
+      '': {omits: [result]}
+  - run: [--format, json, search, trial, --condition, lupus, --variant, fusion, --site-count]
+    expect:
+      /status: complete
+      /result/site_counts/trials_matched: 1

@@ -72,23 +72,36 @@ fn sequence(
         record
     })
 }
-fn gene_names(raw: Option<Field<Vec<Field<raw::Gene>>>>, p: &mut Problems) -> Box<[Text]> {
-    let mut names = Vec::new();
+/// One gene of an entry and the names UniProt gives that gene alone. An entry can hold several
+/// genes that code for the same protein, such as H2AB2 and H2AB3.
+pub(in crate::uniprot) struct Gene {
+    /// The symbol UniProt gives the gene, when it gives one.
+    pub symbol: Option<Text>,
+    /// The gene's synonyms, ordered locus names and ORF names.
+    pub others: Vec<Text>,
+}
+pub(in crate::uniprot) fn genes(
+    raw: Option<Field<Vec<Field<raw::Gene>>>>,
+    p: &mut Problems,
+) -> Vec<Gene> {
+    let mut genes = Vec::new();
     for gene in p.fields("genes", raw) {
-        if let Some(value) = p.field("genes.geneName", gene.gene_name) {
-            names.extend(p.source_field("genes.geneName", value.value));
-        }
+        let symbol = p
+            .field("genes.geneName", gene.gene_name)
+            .and_then(|value| p.required_source_field("genes.geneName", value.value));
+        let mut others = Vec::new();
         for (field, values) in [
             ("genes.synonyms", gene.synonyms),
             ("genes.orderedLocusNames", gene.ordered_locus_names),
             ("genes.orfNames", gene.orf_names),
         ] {
             for value in p.fields(field, values) {
-                names.extend(p.source_field(field, value.value));
+                others.extend(p.required_source_field(field, value.value));
             }
         }
+        genes.push(Gene { symbol, others });
     }
-    names.into()
+    genes
 }
 pub(in crate::uniprot) fn entry(raw: raw::Entry, id: &UniProtIsoform) -> Mapped<Option<Entry>> {
     let mut p = Problems {
@@ -127,7 +140,10 @@ pub(in crate::uniprot) fn entry(raw: raw::Entry, id: &UniProtIsoform) -> Mapped<
     let sequence = sequence(seq, id, length, &audit, &mut p);
     let name = description(raw.protein_description, &mut p);
     let entry_id = p.source_field("uniProtkbId", raw.uni_protkb_id);
-    let gene_names = gene_names(raw.genes, &mut p);
+    let gene_names = genes(raw.genes, &mut p)
+        .into_iter()
+        .flat_map(|gene| gene.symbol.into_iter().chain(gene.others))
+        .collect();
     let url = crate::mapped::text(&format!("https://www.uniprot.org/uniprotkb/{id}/entry"));
     let value = p.optional("url", Some(url)).map(|url| Entry {
         header: {

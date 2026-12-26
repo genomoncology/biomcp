@@ -1,0 +1,161 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://api.fda.gov/drug/label.json?search=openfda.spl_set_id%3A%22922d4d25-c530-11e1-9b21-0800200c9a66%22&limit=1&sort=effective_time%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798291727,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-25",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "set_id": "922d4d25-c530-11e1-9b21-0800200c9a66",
+              "id": "aa387108-3f36-49af-bbcb-df681d4b9e51",
+              "effective_time": "20250701",
+              "version": "21",
+              "openfda": {
+                "application_number": [
+                  "NDA203567"
+                ],
+                "brand_name": [
+                  "JUBLIA"
+                ],
+                "generic_name": [
+                  "EFINACONAZOLE"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "EFINACONAZOLE"
+                ],
+                "rxcui": [
+                  "1539757",
+                  "1539762"
+                ],
+                "spl_id": [
+                  "aa387108-3f36-49af-bbcb-df681d4b9e51"
+                ],
+                "spl_set_id": [
+                  "922d4d25-c530-11e1-9b21-0800200c9a66"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175487",
+                  "M0002083"
+                ],
+                "pharm_class_epc": [
+                  "Azole Antifungal [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Azoles [CS]"
+                ],
+                "unii": [
+                  "J82SB7FXWB"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fetched": 1798291728,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "meta": {
+            "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+            "terms": "https://open.fda.gov/terms/",
+            "license": "https://open.fda.gov/license/",
+            "last_updated": "2026-12-25",
+            "results": {
+              "skip": 0,
+              "limit": 1,
+              "total": 1
+            }
+          },
+          "results": [
+            {
+              "set_id": "922d4d25-c530-11e1-9b21-0800200c9a66",
+              "id": "aa387108-3f36-49af-bbcb-df681d4b9e51",
+              "effective_time": "20250701",
+              "version": "21",
+              "openfda": {
+                "application_number": [
+                  "NDA203567"
+                ],
+                "brand_name": [
+                  "JUBLIA"
+                ],
+                "generic_name": [
+                  "EFINACONAZOLE"
+                ],
+                "product_type": [
+                  "HUMAN PRESCRIPTION DRUG"
+                ],
+                "route": [
+                  "TOPICAL"
+                ],
+                "substance_name": [
+                  "EFINACONAZOLE"
+                ],
+                "rxcui": [
+                  "1539757",
+                  "1539762"
+                ],
+                "spl_id": [
+                  "aa387108-3f36-49af-bbcb-df681d4b9e51"
+                ],
+                "spl_set_id": [
+                  "922d4d25-c530-11e1-9b21-0800200c9a66"
+                ],
+                "is_original_packager": [
+                  true
+                ],
+                "nui": [
+                  "N0000175487",
+                  "M0002083"
+                ],
+                "pharm_class_epc": [
+                  "Azole Antifungal [EPC]"
+                ],
+                "pharm_class_cs": [
+                  "Azoles [CS]"
+                ],
+                "unii": [
+                  "J82SB7FXWB"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -37,6 +37,8 @@ Useful filters: `--condition`, `--gene`, `--variant`, `--intervention`, `--statu
 
 `count` is ClinicalTrials.gov's own total for those filters. Pages hold up to 100 rows with `--limit 100`; the reply's `next` command carries the registry's page token. Run it unchanged to keep the same filters. If the registry refuses the token, [start the search again](/troubleshooting/usage-errors/#usagearguments-expected-a-supported-command-with-checked-arguments).
 
+To see which facilities appear in the most matched trials, add `--site-count` to the same ClinicalTrials.gov search. BioMCP uses the same filters and registered condition spellings, reads every page and counts each facility once per trial. Here `--limit` sets how many facilities to show. Compare `result.site_counts.trials_matched` with the list’s `page.total`. If a drug name or condition spelling lookup cannot finish, the count keeps the matches it found and shows `partial`. It does the same when ClinicalTrials.gov fails on a later page: `trials_read` is then the number of trials the facilities were counted from. Check the source notices for the affected name.
+
 ## 3. Read one trial
 
 <Example id="trial-get" />

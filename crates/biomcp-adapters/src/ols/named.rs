@@ -104,6 +104,7 @@ fn exact(
     let page = leg.call(
         &endpoint,
         Input::Params(&[
+            ("local", Arg::Text("true")),
             ("q", Arg::Text(name)),
             ("exact", Arg::Text("true")),
             ("rows", Arg::Num(ROWS)),

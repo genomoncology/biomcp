@@ -12,7 +12,7 @@ steps:
     is_error: true
     expect:
       /error/code: usage.arguments
-  - run: [search, drug, Example archive medicine, --source, fda-safety-signals]
+  - run: [search, drug, ocrelizumab, --source, fda-safety-signals]
     expect:
       /status: partial
       /result/unread_quarter_ids:

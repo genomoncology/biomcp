@@ -94,10 +94,12 @@ fn success_steps(
         (
             Request::SearchPgx(q),
             ReplyData::PgxDiscovery {
-                body: Some(body), ..
+                query: asked,
+                body: Some(body),
             },
         ) => match body {
-            PgxDiscovery::Pairs { page, .. } => search_page(q, page, native_consumed, next),
+            // The next page asks for the name CPIC was asked for: a brand has no pairs (1677).
+            PgxDiscovery::Pairs { page, .. } => search_page(asked, page, native_consumed, next),
             PgxDiscovery::Clinical { page, items, .. } => {
                 search_page(q, page, native_consumed, next);
                 annotation_details(items, next, &mut out.problems);

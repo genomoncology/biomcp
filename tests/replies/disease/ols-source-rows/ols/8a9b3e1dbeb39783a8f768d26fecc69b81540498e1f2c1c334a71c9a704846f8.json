@@ -1,0 +1,46 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=malignant%20hyperthermia&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "fetched": 1798288095,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 420,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_8545",
+        "ontology_name": "doid",
+        "short_form": "DOID_8545",
+        "label": "malignant hyperthermia",
+        "obo_id": "DOID:8545"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0018493",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0018493",
+        "label": "malignant hyperthermia of anesthesia",
+        "obo_id": "MONDO:0018493"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C84869",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C84869",
+        "label": "Malignant Hyperthermia Syndrome",
+        "obo_id": "NCIT:C84869"
+       }
+      ],
+      "numFound": 3,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

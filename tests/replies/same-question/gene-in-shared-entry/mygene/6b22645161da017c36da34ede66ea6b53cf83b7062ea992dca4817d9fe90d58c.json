@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "49437029b0c7f8d989061ceb49121fdb9a36454f918a50e3fc854e28e983c58c"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798299342,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 274,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"554313","HGNC":"29607","_id":"554313","_version":3,"entrezgene":"554313","genomic_pos":{"chr":"1","end":149861159,"ensemblgene":"ENSG00000270276","start":149854045,"strand":-1},"genomic_pos_hg19":[{"chr":"1","end":149811339,"start":149804221,"strand":1},{"chr":"1","end":149832714,"start":149825607,"strand":-1},{"chr":"12","end":14924065,"start":14920933,"strand":-1},{"chr":"6","end":26022278,"start":26021907,"strand":1},{"chr":"6","end":26027480,"start":26027124,"strand":-1},{"chr":"6","end":26104518,"start":26104104,"strand":1},{"chr":"6","end":26189304,"start":26188938,"strand":-1},{"chr":"6","end":26206266,"start":26204858,"strand":1},{"chr":"6","end":26240976,"start":26240561,"strand":1},{"chr":"6","end":26285762,"start":26281283,"strand":-1},{"chr":"6","end":27108418,"start":27107076,"strand":1},{"chr":"6","end":27792257,"start":27791884,"strand":1},{"chr":"6","end":27799305,"start":27798952,"strand":-1},{"chr":"6","end":27841289,"start":27840926,"strand":-1},{"chr":"HG1287_PATCH","end":150519467,"start":150519072,"strand":1},{"chr":"HG1287_PATCH","end":150547574,"start":150547179,"strand":-1}],"summary":"Histones are basic nuclear proteins that are responsible for the nucleosome structure of the chromosomal fiber in eukaryotes. This structure consists of approximately 146 bp of DNA wrapped around a nucleosome, an octamer composed of pairs of each of the four core histones (H2A, H2B, H3, and H4). The chromatin fiber is further compacted through the interaction of a linker histone, H1, with the DNA between the nucleosomes to form higher order chromatin structures. This gene encodes a replication-dependent histone that is a member of the histone H4 family. Some transcripts from this gene lack polyA tails; instead, they contain a palindromic termination element. This gene is found in a histone cluster on chromosome 1. This gene is one of four histone genes in the cluster that are duplicated; this record represents the telomeric copy. [provided by RefSeq, May 2020]."}]
+      }
+    }
+  ]
+}

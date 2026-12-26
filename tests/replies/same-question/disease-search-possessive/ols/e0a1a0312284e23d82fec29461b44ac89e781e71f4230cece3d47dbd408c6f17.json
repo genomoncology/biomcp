@@ -1,0 +1,39 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=Graves%27%20disease&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "fetched": 1798288076,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 134,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_12361",
+        "ontology_name": "doid",
+        "short_form": "DOID_12361",
+        "label": "Graves' disease",
+        "obo_id": "DOID:12361"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C3071",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C3071",
+        "label": "Graves Disease",
+        "obo_id": "NCIT:C3071"
+       }
+      ],
+      "numFound": 2,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

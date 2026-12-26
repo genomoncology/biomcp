@@ -1,0 +1,158 @@
+{
+  "feature": "gene-identity",
+  "story": "A reviewed human gene synonym takes priority over dropping C. CAPC offers both genes. An HGNC match needs no UniProt lookup.",
+  "live_check": "public",
+  "verified": "Reviewed human UniProt gene_exact pages recorded on 2026-12-26 identify Q96BR1, Q53GL0, Q13363 and both Q9NTJ3 and Q2I0M4. HGNC includes the genes reached by the old spelling rule. Protein detail and HGNC records trimmed to relevant data.",
+  "replay": "same-question/gene-uniprot-synonym",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "gene",
+        "CISK"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "SGK3",
+        "/sources/1/source": "uniprot",
+        "/sources/0/notices/0/message": "HGNC does not list CISK; UniProt lists it as a gene-name synonym of SGK3, so this answer is for SGK3."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "CKIP1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "PLEKHO1",
+        "/sources/1/source": "uniprot",
+        "/sources/0/notices/0/message": "HGNC does not list CKIP1; UniProt lists it as a gene-name synonym of PLEKHO1, so this answer is for PLEKHO1."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "CTBP"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "CTBP1",
+        "/sources/1/source": "uniprot",
+        "/sources/0/notices/0/message": "HGNC does not list CTBP; UniProt lists it as a gene-name synonym of CTBP1, so this answer is for CTBP1."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "CAPC"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/resolution": "ambiguous",
+        "/result/items/0/answer/candidates/*/symbol": [
+          "SMC4",
+          "LRRC26"
+        ],
+        "/next/0/kind": "disambiguate",
+        "/next/1/kind": "disambiguate"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "protein",
+        "CISK"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/header/protein/accession": "Q96BR1"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "variant",
+        "--gene",
+        "CISK",
+        "--source",
+        "clinvar",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/source_query": "SGK3[GENE]",
+        "/page/total": 84
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "ERK2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "MAPK1",
+        "/sources/1/source": "mygene"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "p53"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "TP53",
+        "/sources/1/source": "mygene"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "HER2"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/symbol": "ERBB2",
+        "/sources/1/source": "mygene"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "--gene",
+        "CAPC"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/next/0/kind": "disambiguate",
+        "/next/1/kind": "disambiguate"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--gene",
+        "CAPC"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/gene_resolution/resolution": "ambiguous",
+        "/result/gene_resolution/candidates/*/symbol": [
+          "SMC4",
+          "LRRC26"
+        ]
+      }
+    }
+  ]
+}

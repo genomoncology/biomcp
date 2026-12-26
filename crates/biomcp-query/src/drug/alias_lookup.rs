@@ -3,13 +3,18 @@ use super::name_evidence::Evidence;
 use crate::drug::resolve::{lookup_deadline, within};
 use crate::{Ctx, Outcome, status};
 use biodata::{DrugId, Text};
-use biomcp_types::{DrugCard, DrugGet, DrugSource, Reason, ReplyData, SourceState, SourceStatus};
+use biomcp_adapters::ema;
+use biomcp_types::{
+    DrugCard, DrugGet, DrugSource, Reason, ReplyData, SourceNotice, SourceState, SourceStatus,
+};
 
 /// One other source's record for a name, with the names it states.
 pub(super) struct Stated {
     pub(super) source: DrugSource,
     pub(super) id: DrugId,
     names: Vec<Text>,
+    /// Preferred and official names, even when the typed term displaced them.
+    own: Vec<String>,
     /// The source holds more than one record for the name.
     pub(super) ambiguous: bool,
 }
@@ -18,6 +23,7 @@ impl Stated {
         Self {
             source,
             id,
+            own: names.first().map(Text::to_string).into_iter().collect(),
             names,
             ambiguous,
         }
@@ -38,6 +44,13 @@ impl Stated {
             source: card.header.source(),
             id: card.header.id.clone(),
             names: names(card).into_iter().cloned().collect(),
+            own: card
+                .header
+                .name
+                .iter()
+                .chain(card.official_names.iter())
+                .map(Text::to_string)
+                .collect(),
             ambiguous: card
                 .header
                 .name_resolution
@@ -68,11 +81,13 @@ pub(super) fn with_aliases<T>(
     cx: &Ctx<'_>,
     input: &Text,
     selected: DrugSource,
+    retry: Retry<'_>,
     mut attempt: impl FnMut(&Stated, &Text, &mut Evidence) -> Option<T>,
 ) -> (Option<T>, Option<Stated>, Evidence) {
     let deadline = lookup_deadline(cx);
     let mut evidence = Evidence::default();
     let mut alternatives = None;
+    let mut ema_names = None;
     let mut tried = std::collections::BTreeSet::from([input.as_str().to_lowercase()]);
     for source in [
         DrugSource::Mychem,
@@ -106,12 +121,26 @@ pub(super) fn with_aliases<T>(
         evidence.veterinary |= exact && stated.veterinary();
         if exact {
             for name in &stated.names {
-                if !tried.insert(name.as_str().to_lowercase()) {
+                // A later record may state a short synonym as its own preferred name.
+                let key = name.as_str().to_lowercase();
+                if tried.contains(&key) || !retry.eligible(selected, &stated, name) {
                     continue;
                 }
+                tried.insert(key);
                 if deadline.remaining().is_zero() {
                     evidence.deadline(selected.source());
                     break;
+                }
+                if selected == DrugSource::Ema {
+                    let leg = cx.fetch.leg(&ema::SPEC, deadline).fresh(cx.fresh);
+                    let words = matches!(retry, Retry::Exact(_));
+                    // On a read error the ordinary retry reports the failure.
+                    if matches!(
+                        ema::alias_may_match(&leg, name.as_str(), words, &mut ema_names),
+                        Ok(false)
+                    ) {
+                        continue;
+                    }
                 }
                 if let Some(found) = attempt(&stated, name, &mut evidence) {
                     return (Some(found), None, evidence);
@@ -209,18 +238,21 @@ fn chembl(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -> Option<Stated>
     evidence.problems.extend(copy.problems);
     evidence.local = evidence.local.or(copy.error.and_then(status::local));
     let molecules = copy.molecules?;
-    let molecule = molecules.first()?;
+    let ambiguous = molecules.len() > 1;
+    let (record, names, mut own, official) = molecules.into_iter().next()?.into_parts();
+    own.extend(official);
     // The record's ID becomes the follow-up command's input.
     let id = crate::next::checked(
-        molecule.id().parse::<DrugId>(),
+        record.parse::<DrugId>(),
         DrugSource::Chembl.source(),
         &mut evidence.problems,
     )?;
     Some(Stated {
         source: DrugSource::Chembl,
         id,
-        names: molecule.names().to_vec(),
-        ambiguous: molecules.len() > 1,
+        names,
+        own,
+        ambiguous,
     })
 }
 
@@ -240,4 +272,45 @@ pub(super) fn usable(out: &Outcome, source: DrugSource) -> bool {
             .sources
             .iter()
             .any(|s| s.source == source.source() && s.state == SourceState::Ok)
+}
+
+// The structured notice records the actual group, including the typed name alone
+// when the provider refused a wider request.
+pub(super) fn searched_group(out: &Outcome, source: DrugSource) -> Option<&SourceNotice> {
+    out.sources
+        .iter()
+        .filter(|row| row.source == source.source())
+        .flat_map(|row| &row.notices)
+        .find(|notice| matches!(notice, SourceNotice::DrugNameSearch { .. }))
+}
+
+/// A group only rules out an alias when the individual search uses the same selector.
+#[derive(Clone, Copy)]
+pub(super) enum Retry<'a> {
+    Plain,
+    Exact(Option<&'a SourceNotice>),
+}
+
+impl Retry<'_> {
+    fn eligible(self, source: DrugSource, stated: &Stated, name: &Text) -> bool {
+        let Self::Exact(group) = self else {
+            return true;
+        };
+        if !crate::drug::name_fit::retry_alias(name, stated.names(), &stated.own) {
+            return false;
+        }
+        // EMA can match joined spellings missed by its word index. A label
+        // application number has a dedicated native selector outside groups.
+        if source == DrugSource::Ema
+            || (source == DrugSource::OpenfdaLabel
+                && name
+                    .as_str()
+                    .parse::<DrugId>()
+                    .is_ok_and(|id| DrugSource::Drugsfda.accepts(&id)))
+        {
+            return true;
+        }
+        !matches!(group, Some(SourceNotice::DrugNameSearch { names, .. })
+            if names.iter().any(|sent| sent.as_str().eq_ignore_ascii_case(name.as_str())))
+    }
 }

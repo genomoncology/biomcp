@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3ACKIP1%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1798293742,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 1,
+        "next": null
+      },
+      "delay_ms": 432,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"Q53GL0","uniProtkbId":"PKHO1_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Pleckstrin homology domain-containing family O member 1"},"shortNames":[{"value":"PH domain-containing family O member 1"}]},"alternativeNames":[{"fullName":{"value":"C-Jun-binding protein"},"shortNames":[{"value":"JBP"}]},{"fullName":{"value":"Casein kinase 2-interacting protein 1"},"shortNames":[{"value":"CK2-interacting protein 1"},{"value":"CKIP-1"}]},{"fullName":{"value":"Osteoclast maturation-associated gene 120 protein"}}]},"genes":[{"geneName":{"value":"PLEKHO1"},"synonyms":[{"value":"CKIP1"},{"value":"OC120"}],"orfNames":[{"value":"HQ0024c"}]}],"sequence":{"length":409},"extraAttributes":{"uniParcId":"UPI000006DFAC"}}]}
+      }
+    }
+  ]
+}

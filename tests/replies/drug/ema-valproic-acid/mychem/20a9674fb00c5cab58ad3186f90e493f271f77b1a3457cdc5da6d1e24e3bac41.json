@@ -1,0 +1,164 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/chem/NIJJYAXOARWZEE-UHFFFAOYSA-N?fields=drugbank.id%2Cdrugbank.name%2Cchembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_type%2Cgtopdb.ligand_id%2Cgtopdb.name%2Cgtopdb.type%2Cunii.unii%2Cunii.display_name%2Cunii.ingredient_type%2Cndc.product_id%2Cndc.productndc%2Cndc.producttypename%2Cndc.nonproprietaryname%2Cndc.proprietaryname%2Cdrugbank.synonyms%2Cchembl.atc_classifications%2Cchembl.molecule_hierarchy%2Cchembl.molecule_synonyms%2Cdrugcentral.id%2Cdrugcentral.synonyms%2Cdrugcentral.xrefs%2Cgtopdb.synonyms%2Cgtopdb.chembl_id%2Cgtopdb.xrefs%2Cunii.rxcui%2Cunii.ncit%2Cndc.applicationnumber%2Cndc.dosageformname%2Cndc.package%2Copenfda.generic_name%2Copenfda.brand_name%2Copenfda.spl_set_id%2Copenfda.application_number",
+  "exchanges": [
+    {
+      "fetched": 1798287759,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 162,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "_id": "NIJJYAXOARWZEE-UHFFFAOYSA-N",
+          "_version": 1,
+          "chembl": {
+            "_license": "http://bit.ly/2KAUCAm",
+            "atc_classifications": "N03AG01",
+            "molecule_chembl_id": "CHEMBL109",
+            "molecule_hierarchy": {
+              "active_chembl_id": "CHEMBL109",
+              "molecule_chembl_id": "CHEMBL109",
+              "parent_chembl_id": "CHEMBL109"
+            },
+            "molecule_synonyms": [
+              {
+                "molecule_synonym": "Acide valproique",
+                "syn_type": "INN_FRENCH",
+                "synonyms": "ACIDE VALPROIQUE"
+              },
+              {
+                "molecule_synonym": "Acido valproico",
+                "syn_type": "INN_SPANISH",
+                "synonyms": "ACIDO VALPROICO"
+              },
+              {
+                "molecule_synonym": "Convulex",
+                "syn_type": "TRADE_NAME",
+                "synonyms": "CONVULEX"
+              },
+              {
+                "molecule_synonym": "Depakene",
+                "syn_type": "TRADE_NAME",
+                "synonyms": "DEPAKENE"
+              },
+              {
+                "molecule_synonym": "Depakote",
+                "syn_type": "TRADE_NAME",
+                "synonyms": "DEPAKOTE"
+              },
+              {
+                "molecule_synonym": "NSC-93819",
+                "syn_type": "RESEARCH_CODE",
+                "synonyms": "NSC-93819"
+              },
+              {
+                "molecule_synonym": "Pentanoic acid, 2-propyl",
+                "syn_type": "OTHER",
+                "synonyms": "PENTANOIC ACID, 2-PROPYL"
+              },
+              {
+                "molecule_synonym": "Stavzor",
+                "syn_type": "TRADE_NAME",
+                "synonyms": "STAVZOR"
+              },
+              {
+                "molecule_synonym": "Valproate",
+                "syn_type": "OTHER",
+                "synonyms": "VALPROATE"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "ATC",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "BAN",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "BNF",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "FDA",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "INN",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "MERCK_INDEX",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "OTHER",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "TRADE_NAME",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "USAN",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid",
+                "syn_type": "USP",
+                "synonyms": "VALPROIC ACID"
+              },
+              {
+                "molecule_synonym": "Valproic acid extended release",
+                "syn_type": "OTHER",
+                "synonyms": "VALPROIC ACID EXTENDED RELEASE"
+              }
+            ],
+            "molecule_type": "Small molecule",
+            "pref_name": "VALPROIC ACID"
+          },
+          "drugcentral": {
+            "_license": "http://bit.ly/2SeEhUy",
+            "id": "2803",
+            "synonyms": [
+              "divalproex disodium",
+              "valproic acid",
+              "2-Propylpentanoic acid",
+              "dipropylacetic acid",
+              "epival",
+              "divalproex sodium",
+              "depakote",
+              "valdisoval",
+              "valproate semisodium",
+              "valproate sodium",
+              "sodium valproate",
+              "divalproex",
+              "propylisopropylacetic acid",
+              "magnesium valproate",
+              "valproate calcium"
+            ]
+          },
+          "unii": {
+            "_license": "http://bit.ly/2Pg8Oo9",
+            "display_name": "VALPROIC ACID",
+            "ingredient_type": "INGREDIENT SUBSTANCE",
+            "ncit": "C29536",
+            "rxcui": "11118",
+            "unii": "614OI1Z5WI"
+          }
+        }
+      }
+    }
+  ]
+}

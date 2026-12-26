@@ -11,7 +11,7 @@ reader: A BioMCP user checking one data source
 sidebar:
   label: ols
 kind: reference
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 import Example from '../../../components/Example.astro';
@@ -42,7 +42,7 @@ Pick this source with `--source ols` on these commands:
 
 ## Limits
 
-Searches cover MONDO, DOID and NCIt. A term missing from these ontologies can exist elsewhere.
+Searches cover MONDO, DOID and NCIt. The results and total exclude terms an ontology imports from another source, such as genes or symptoms. If the selected ontology has no matches, the reply can still show exact matches from the others. Each row names its own ontology. A term missing from these ontologies can exist elsewhere.
 
 ## Cautions
 

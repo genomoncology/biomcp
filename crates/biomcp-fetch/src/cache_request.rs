@@ -12,6 +12,8 @@ type CachedReply<T> = (
     Option<i64>,
     Option<crate::ContentRange>,
     Option<crate::Pagination>,
+    // An expired copy, served because its refresh failed or the run is offline.
+    bool,
 );
 
 const NEGATIVE_SECONDS: u64 = 600;
@@ -71,28 +73,13 @@ impl Leg<'_> {
             };
         }
         let Some((cache, seconds)) = self.fetch.cache.as_ref().zip(endpoint.fresh.seconds()) else {
-            return live().map(|decoded| {
-                let crate::request::Decoded {
-                    reply,
-                    fetched,
-                    content_range: range,
-                    pagination,
-                    ..
-                } = decoded;
-                (
-                    reply,
-                    self.fetched_origin(),
-                    fetched,
-                    range.as_deref().and_then(crate::ContentRange::parse),
-                    pagination,
-                )
-            });
+            return live().map(|decoded| self.uncached(decoded));
         };
         let mut stale = None;
         if matches!(self.fetch.mode, Mode::Live { .. } | Mode::Replay { .. }) && !self.fresh {
             match self.checked_cached(cache, prepared, codec)? {
                 Some(Checked::Positive(reply, true, fetched, range, pagination)) => {
-                    return Ok((reply, CopyOrigin::Cache, fetched, range, pagination));
+                    return Ok((reply, CopyOrigin::Cache, fetched, range, pagination, false));
                 }
                 Some(Checked::Positive(reply, false, fetched, range, pagination)) => {
                     stale = Some((reply, fetched, range, pagination))
@@ -131,13 +118,25 @@ impl Leg<'_> {
                         .unwrap_or_else(std::sync::PoisonError::into_inner);
                     report.stale = true;
                     report.failures.push(error);
-                    Ok((reply, CopyOrigin::Cache, fetched, range, pagination))
+                    Ok((reply, CopyOrigin::Cache, fetched, range, pagination, true))
                 } else {
                     Err(error.into())
                 }
             }
             Err(error) => Err(error),
         }
+    }
+
+    fn uncached<T>(&self, decoded: crate::request::Decoded<T>) -> CachedReply<T> {
+        let range = decoded.content_range.as_deref();
+        (
+            decoded.reply,
+            self.fetched_origin(),
+            decoded.fetched,
+            range.and_then(crate::ContentRange::parse),
+            decoded.pagination,
+            false,
+        )
     }
 
     fn admit_live<T: Reply>(
@@ -169,6 +168,7 @@ impl Leg<'_> {
                 None,
                 range.as_deref().and_then(crate::ContentRange::parse),
                 pagination,
+                false,
             ));
         };
         entry.fetched_at = acquired;
@@ -192,6 +192,7 @@ impl Leg<'_> {
                 .as_deref()
                 .and_then(crate::ContentRange::parse),
             entry.pagination,
+            false,
         ))
     }
 
@@ -215,7 +216,7 @@ impl Leg<'_> {
                             .unwrap_or_else(std::sync::PoisonError::into_inner)
                             .stale = true;
                     }
-                    return Ok((reply, CopyOrigin::Cache, fetched, range, pagination));
+                    return Ok((reply, CopyOrigin::Cache, fetched, range, pagination, !fresh));
                 }
                 Some(Checked::Absent { fresh: true }) => {
                     return Err(self.failure(Reason::NotFound, Some(404)).into());

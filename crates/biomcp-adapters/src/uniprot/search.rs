@@ -19,8 +19,8 @@ pub struct SearchPage {
     pub cursor: Option<Text>,
 }
 #[derive(Debug, Deserialize)]
-struct Rows {
-    results: Vec<crate::raw::Field<entry::raw::Entry>>,
+pub(super) struct Rows {
+    pub(super) results: Vec<crate::raw::Field<entry::raw::Entry>>,
 }
 impl Reply for Rows {
     fn check(&self) -> Result<(), BadReply> {
@@ -76,23 +76,6 @@ pub fn gene_candidates(
     })
 }
 
-/// Reviewed human entries whose gene names, synonyms included, hold the exact text, first page
-/// only, for a gene name HGNC does not list (1421).
-pub fn gene_name_entries(
-    leg: &Leg<'_>,
-    symbol: &GeneSymbol,
-) -> Result<Mapped<Vec<ProteinHeader>>, RequestError> {
-    let mapped = search_page(leg, &gene_selector(symbol), None)?;
-    if mapped.refusals == crate::Refusal::Refused {
-        return Err(biomcp_fetch::bad_reply(Source::UniProt, Some(200)));
-    }
-    Ok(Mapped {
-        value: mapped.value.items,
-        refusals: mapped.refusals,
-        problems: mapped.problems,
-    })
-}
-
 /// The reviewed human accession UniProt gives an entry name, such as P00533 for EGFR_HUMAN.
 pub fn entry_name(leg: &Leg<'_>, name: &str) -> Result<Mapped<Vec<UniProtAcc>>, RequestError> {
     let mapped = search_page(leg, &format!("id:{name}"), None)?;
@@ -112,7 +95,7 @@ pub fn entry_name(leg: &Leg<'_>, name: &str) -> Result<Mapped<Vec<UniProtAcc>>, 
     })
 }
 
-fn gene_selector(symbol: &GeneSymbol) -> String {
+pub(super) fn gene_selector(symbol: &GeneSymbol) -> String {
     format!("gene_exact:{symbol}")
 }
 
@@ -121,6 +104,32 @@ fn search_page(
     literal: &str,
     cursor: Option<&Text>,
 ) -> Result<Mapped<SearchPage>, RequestError> {
+    let page = page(leg, literal, cursor)?;
+    let mapped = headers(page.rows);
+    Ok(Mapped {
+        refusals: mapped.refusals,
+        value: SearchPage {
+            items: mapped.value,
+            total: page.total,
+            cursor: page.cursor,
+        },
+        problems: mapped.problems,
+    })
+}
+
+/// One native page before its rows are mapped.
+pub(super) struct Page {
+    pub(super) rows: Rows,
+    pub(super) total: u64,
+    pub(super) cursor: Option<Text>,
+    pub(super) stale: bool,
+}
+
+pub(super) fn page(
+    leg: &Leg<'_>,
+    literal: &str,
+    cursor: Option<&Text>,
+) -> Result<Page, RequestError> {
     let query = format!(
         "({literal}) AND (organism_id:{}) AND (reviewed:true)",
         super::HUMAN
@@ -139,13 +148,14 @@ fn search_page(
         .identity_encoding()
         .stall_retry(super::STALL_LIMIT)
         .fresh(Freshness::Days(1));
-    let (raw, meta) = leg
+    let (rows, meta) = leg
         .call(&ep, Input::Params(&args), Read::<Rows>::json())
         .map(|received| (received.value, received.meta))?;
+    let stale = meta.stale;
     let page = meta
         .pagination
         .ok_or_else(|| biomcp_fetch::bad_reply(Source::UniProt, Some(200)))?;
-    let returned = raw.results.len() as u64;
+    let returned = rows.results.len() as u64;
     if returned > page.total
         || returned == 0 && page.total > 0
         || cursor.is_none() && returned < page.total && page.next.is_none()
@@ -164,15 +174,11 @@ fn search_page(
                 })
         })
         .transpose()?;
-    let mapped = headers(raw);
-    Ok(Mapped {
-        refusals: mapped.refusals,
-        value: SearchPage {
-            items: mapped.value,
-            total: page.total,
-            cursor,
-        },
-        problems: mapped.problems,
+    Ok(Page {
+        rows,
+        total: page.total,
+        cursor,
+        stale,
     })
 }
 

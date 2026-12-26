@@ -1,0 +1,25 @@
+{
+  "method": "GET",
+  "source": "hpo",
+  "url": "https://ontology.jax.org/api/hp/terms/HP%3A0002047",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "id": "HP:0002047",
+          "name": "Synthetic term",
+          "definition": "Synthetic definition",
+          "comment": "Synthetic comment",
+          "publicationReferences": [],
+          "synonyms": [],
+          "xrefs": []
+        }
+      }
+    }
+  ]
+}

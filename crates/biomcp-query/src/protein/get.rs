@@ -38,25 +38,20 @@ pub(crate) fn get(cx: &Ctx<'_>, q: &ProteinGet) -> Outcome {
     for input in q.input() {
         let legs = (&hgnc_leg, &leg);
         protein.several = false;
+        protein.synonym_failed = false;
+        protein.gap = None;
         let mut found = read_input(legs, q, input, &mut out, &mut protein, &mut hgnc_error);
         hgnc_asked |= found.2;
-        if protein.several && found.0.status == Status::Complete {
-            // A name of several genes offers each gene's protein; none is the answer (1421).
-            found.0.status = crate::status::item_status(true, false, true);
-            status::missing(
-                &mut out,
-                biodata::Text::new(&format!("/result/items/{}/candidates", items.len()))
-                    .unwrap_or_else(|_| biodata::text!("/result/items")),
-                Source::Hgnc,
-                None,
-            );
-        }
+        leave_open(&mut out, &mut found.0, &protein, items.len());
         unread.extend(found.1);
         items.push(found.0);
     }
     if hgnc_asked {
-        out.sources
-            .push(status::source(Source::Hgnc, hgnc_leg.finish(), hgnc_error));
+        let mut source = status::source(Source::Hgnc, hgnc_leg.finish(), hgnc_error);
+        for unchecked in std::mem::take(&mut protein.unchecked) {
+            source.guide(unchecked);
+        }
+        out.sources.push(source);
     }
     if protein.asked {
         let mut source = status::source(Source::UniProt, leg.finish(), protein.error);
@@ -92,6 +87,29 @@ pub(crate) fn get(cx: &Ctx<'_>, q: &ProteinGet) -> Outcome {
     out.body = card(q, items);
     command.finish(deadline.remaining());
     out
+}
+
+/// A name of several genes offers each gene's protein; none is the answer (1421). A name that
+/// UniProt's exact names did not settle is no miss either (1675).
+fn leave_open(out: &mut Outcome, item: &mut ProteinCardItem, protein: &ProteinReads, at: usize) {
+    let open = match item.status {
+        Status::Complete => protein.several || protein.gap.is_some(),
+        Status::Absent => protein.gap.is_some(),
+        _ => false,
+    };
+    if !open {
+        return;
+    }
+    item.status = crate::status::item_status(true, false, true);
+    let field = if protein.several { "/candidates" } else { "" };
+    let (source, reason) = protein.gap.unwrap_or((Source::Hgnc, None));
+    status::missing(
+        out,
+        biodata::Text::new(&format!("/result/items/{at}{field}"))
+            .unwrap_or_else(|_| biodata::text!("/result/items")),
+        source,
+        reason,
+    );
 }
 
 /// A gene symbol shaped like an accession, such as P2RY12, reads as its gene when UniProt holds
@@ -156,6 +174,15 @@ fn read(
             unread = hydrate(leg, ids, q, &mut item, out, protein);
         }
         Err((source, e)) => {
+            if protein.synonym_failed {
+                item.status = status::item_status(true, false, true);
+                status::missing(
+                    out,
+                    biodata::text!("/query/input"),
+                    source,
+                    status::reason(e),
+                );
+            }
             if source == Source::UniProt {
                 protein.error = Some(e);
             } else {
@@ -196,8 +223,13 @@ fn empty_item(input: ProteinInput) -> ProteinCardItem {
 #[derive(Default)]
 struct ProteinReads {
     asked: bool,
-    /// The last gene name read names several HGNC genes.
+    synonym_failed: bool,
+    /// The last gene name read names several HGNC genes, or may name one that is not listed.
     several: bool,
+    /// What left the last gene name unsettled.
+    gap: Option<crate::gene::Gap>,
+    /// Names a switched-off UniProt was never asked about, for HGNC's row.
+    unchecked: Vec<String>,
     error: Option<RequestError>,
     notices: Vec<SourceNotice>,
     scope: Option<ErrorMessage>,
@@ -280,28 +312,32 @@ fn genes(
     protein: &mut ProteinReads,
 ) -> Result<Vec<biodata::Gene>, (Source, RequestError)> {
     let text = symbol.as_str();
-    let named = crate::gene::named_genes(hgnc_leg, text).map_err(|e| (Source::Hgnc, e))?;
+    let (named, missing) =
+        crate::gene::lookup_name(hgnc_leg, text).map_err(|e| (Source::Hgnc, e))?;
     status::append(&mut out.problems, named.problems);
     let mut genes = named.value;
-    if genes.is_empty()
-        && let Some((form, found)) =
-            crate::gene::respelled(hgnc_leg, text).map_err(|e| (Source::Hgnc, e))?
-    {
-        protein.notice(crate::gene::respelled_note(text, &form, &found));
-        protein.several = found.len() > 1;
-        return Ok(found.into_iter().map(|(gene, _)| gene).collect());
-    }
-    if genes.is_empty() && UniProtIsoform::new(text.to_ascii_uppercase()).is_none() {
+    if missing && UniProtIsoform::new(text.to_ascii_uppercase()).is_none() {
         protein.asked = true;
-        genes =
-            crate::gene::uniprot_synonyms(hgnc_leg, leg, text).map_err(|e| (Source::UniProt, e))?;
-        if !genes.is_empty() {
-            protein.notice(crate::gene::synonym_note(text, &genes));
+        let found = crate::gene::fallback(hgnc_leg, leg, text, crate::gene::NameUse::Gene);
+        protein.gap = found.gap();
+        status::append(&mut out.problems, found.problems);
+        for note in found.note.into_iter().chain(found.unsettled) {
+            protein.notice(note);
         }
+        protein.unchecked.extend(found.unchecked);
+        if let Some((source, error)) = found.error {
+            if found.genes.is_empty() {
+                protein.synonym_failed = true;
+                return Err((source, error));
+            }
+            protein.error = Some(error);
+        }
+        protein.several = found.open;
+        genes = found.genes;
     } else if let Some(note) = crate::gene::named_note(text, &genes) {
         protein.notice(note);
     }
-    protein.several = genes.len() > 1;
+    protein.several = genes.len() > 1 || protein.several && !genes.is_empty();
     Ok(genes.into_iter().map(|(gene, _)| gene).collect())
 }
 /// Return the accessions whose entries failed; their other sources can still answer.
@@ -313,7 +349,7 @@ fn hydrate(
     out: &mut Outcome,
     protein: &mut ProteinReads,
 ) -> Vec<UniProtIsoform> {
-    let ambiguous = ids.len() > 1;
+    let ambiguous = ids.len() > 1 || protein.several;
     let mut missed = Vec::new();
     item.status = crate::status::item_status(false, false, false);
     let mut failed = false;

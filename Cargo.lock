@@ -193,7 +193,7 @@ dependencies = [
 
 [[package]]
 name = "biodata-convert-example"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "biodata",
  "biomcp-adapters",
@@ -203,7 +203,7 @@ dependencies = [
 
 [[package]]
 name = "biomcp"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "base64 0.23.1",
  "biodata",
@@ -238,7 +238,7 @@ dependencies = [
 
 [[package]]
 name = "biomcp-adapters"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "biodata",
  "biomcp-decode",
@@ -263,7 +263,7 @@ dependencies = [
 
 [[package]]
 name = "biomcp-decode"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "idna_adapter",
  "quick-xml",
@@ -274,7 +274,7 @@ dependencies = [
 
 [[package]]
 name = "biomcp-fetch"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "base64 0.23.1",
  "biomcp-decode",
@@ -306,7 +306,7 @@ dependencies = [
 
 [[package]]
 name = "biomcp-query"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "biodata",
  "biomcp-adapters",
@@ -323,7 +323,7 @@ dependencies = [
 
 [[package]]
 name = "biomcp-test-support"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "biomcp-fetch",
  "biomcp-types",
@@ -343,7 +343,7 @@ dependencies = [
 
 [[package]]
 name = "biomcp-types"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "biodata",
  "biomcp-test-support",

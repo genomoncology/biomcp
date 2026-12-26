@@ -1,10 +1,14 @@
 //! Feature source-data-age: retained source dates survive paging and hosted restrictions.
+#[path = "source_age/cpic.rs"]
+mod cpic;
 #[path = "source_age/disease_validity.rs"]
 mod disease_validity;
 #[path = "source_age/empty_openfda.rs"]
 mod empty_openfda;
 #[path = "source_age/fda_record_age.rs"]
 mod fda_record_age;
+#[path = "source_age/gene_names.rs"]
+mod gene_names;
 #[path = "source_age/name_recovery.rs"]
 mod name_recovery;
 #[path = "source_age/named_calls.rs"]
@@ -97,8 +101,10 @@ pub(super) fn trials() -> Vec<libtest_mimic::Trial> {
             names::market().map_err(Into::into)
         }),
     ];
+    list.extend(cpic::trials());
     list.extend(empty_openfda::trials());
     list.extend(fda_record_age::trials());
+    list.extend(gene_names::trials());
     list
 }
 fn restored() -> Check {

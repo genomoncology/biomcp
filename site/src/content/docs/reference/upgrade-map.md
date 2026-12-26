@@ -11,7 +11,7 @@ kind: reference
 verified: 2026-12-24
 ---
 
-This map lists 110 BioMCP 0.9 commands and their outcome in 1.0.2: 69 ported or renamed, 37 dropped, 4 deferred. [Upgrading from 0.9](/upgrade-from-0-9/) explains the main changes.
+This map lists 110 BioMCP 0.9 commands and their outcome in 1.0.3: 69 ported or renamed, 37 dropped, 4 deferred. [Upgrading from 0.9](/upgrade-from-0-9/) explains the main changes.
 
 Add `biomcp` before the commands in the table. Dropped commands have no equivalent. Deferred commands and options are unavailable in 1.0.
 

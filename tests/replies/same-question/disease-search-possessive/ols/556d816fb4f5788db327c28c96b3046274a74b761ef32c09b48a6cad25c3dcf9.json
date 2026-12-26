@@ -1,0 +1,60 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=Parkinson%20disease&rows=5&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "fetched": 1798288089,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 318,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0005180",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0005180",
+        "label": "Parkinson disease",
+        "obo_id": "MONDO:0005180"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0010820",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0010820",
+        "label": "autosomal recessive juvenile Parkinson disease 2",
+        "obo_id": "MONDO:0010820"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0008199",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0008199",
+        "label": "late-onset Parkinson disease",
+        "obo_id": "MONDO:0008199"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0011764",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0011764",
+        "label": "autosomal dominant Parkinson disease 8",
+        "obo_id": "MONDO:0011764"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0011613",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0011613",
+        "label": "autosomal recessive early-onset Parkinson disease 6",
+        "obo_id": "MONDO:0011613"
+       }
+      ],
+      "numFound": 50,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

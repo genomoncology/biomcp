@@ -20,7 +20,7 @@ Start with a disease name, find its MONDO identifier, then read what each source
 
 ## 1. Resolve a disease name
 
-`search disease` sends your words to OLS and returns ontology terms. MONDO is the default ontology; `--ontology doid` or `--ontology ncit` picks another.
+`search disease` sends your words to OLS and returns ontology terms. MONDO is the default ontology. Use `--ontology doid` or `--ontology ncit` to pick another. Each row belongs to the ontology it names. For example, `search disease fever` lists diseases such as spotted fever. To look up fever itself as a symptom, use `search phenotype fever`.
 
 <Example id="disease-search" />
 

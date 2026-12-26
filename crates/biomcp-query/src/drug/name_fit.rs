@@ -23,7 +23,7 @@ pub(crate) fn openfda(name: &str) -> Option<&'static str> {
         Some("non-ascii")
     } else if name.contains(['&', '<', '>']) {
         Some("markup")
-    } else if lowered.contains(" component of ") {
+    } else if component(&lowered) {
         Some("component of another product")
     } else if name.contains(['(', ')', '[', ']']) {
         Some("bracketed")
@@ -32,6 +32,19 @@ pub(crate) fn openfda(name: &str) -> Option<&'static str> {
     } else {
         None
     }
+}
+
+fn component(lowered: &str) -> bool {
+    lowered.contains(" component of ")
+}
+
+/// An exact retry can carry a spelling the group could not, but a name with another
+/// meaning still cannot stand for this drug. Judge short names against the stating record.
+pub(super) fn retry_alias(name: &Text, names: &[Text], own: &[String]) -> bool {
+    let stated = names.iter().map(lowered).collect();
+    !component(&lowered(name))
+        && unusable(name.as_str()).is_none()
+        && other_meaning(name, (own, &[]), &stated, Corpus::Openfda).is_none()
 }
 
 /// Labels a source states only in the context of one paper or patent name no drug on their own

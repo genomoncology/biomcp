@@ -28,8 +28,8 @@ pub(super) fn check() -> Result<(), Box<dyn std::error::Error>> {
     let fresh_label = label_source_row(&fresh)?;
     assert_eq!(
         fresh.status(),
-        Status::Complete,
-        "fresh labels should answer completely"
+        Status::Partial,
+        "a name lookup that ran out of time leaves the fresh labels partial (1673)"
     );
     assert_eq!(
         fresh_label.state,
@@ -86,7 +86,7 @@ pub(super) fn check() -> Result<(), Box<dyn std::error::Error>> {
     assert_ne!(
         name_notice(stale_label),
         Some(TIMEOUT_NOTICE),
-        "stale labels must not take the complete-answer path"
+        "stale labels must not take the path of a current answer"
     );
     Ok(())
 }

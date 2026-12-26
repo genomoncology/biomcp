@@ -1,0 +1,39 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=fever&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "fetched": 1798288108,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 419,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C3038",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C3038",
+        "label": "Fever",
+        "obo_id": "NCIT:C3038"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C143485",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C143485",
+        "label": "Fever, CTCAE",
+        "obo_id": "NCIT:C143485"
+       }
+      ],
+      "numFound": 2,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

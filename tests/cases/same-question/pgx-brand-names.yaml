@@ -1,8 +1,8 @@
 {
   "feature": "cpic-pgx",
-  "story": "A brand finds the same CPIC pairs as the generic: Plavix gives clopidogrel's two pairs, and Coumadin and Jantoven give warfarin's seven. get drug already opens one record for each of these names; pgx search takes its names from that record. The ClinPGx route is checked live by the same-question sweep, since ClinPGx replies may not be stored.",
+  "story": "A brand finds the same CPIC pairs as the generic: Plavix gives clopidogrel's two pairs, and Coumadin and Jantoven give warfarin's seven. get drug already opens one record for each of these names; pgx search takes its names from that record. The ClinPGx route is checked live by the same-question sweep, since ClinPGx replies may not be stored. Every later page of a brand's pairs, reached by the first page's next step or typed with an offset, holds the rows that the first page counted (1677).",
   "live_check": "public",
-  "verified": "Replies recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record (pm job j57807; re-recorded in pm job j57939 after names were HTML-decoded). On main (0fe3f7f80, pm job j57663) the generics gave these totals while Plavix, Coumadin and Jantoven gave a complete zero on CPIC and Plavix, Coumadin and paracetamol gave absent on ClinPGx; the case failed at step 2 there (pm job j57680).",
+  "verified": "Replies recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record (pm job j57807; re-recorded in pm job j57939 after names were HTML-decoded). On main (0fe3f7f80, pm job j57663) the generics gave these totals while Plavix, Coumadin and Jantoven gave a complete zero on CPIC and Plavix, Coumadin and paracetamol gave absent on ClinPGx; the case failed at step 2 there (pm job j57680). The page steps were recorded live on 2026-12-26; 1.0.2 answered each brand page past the first with a complete zero.",
   "replay": "same-question/pgx-brand-names",
   "steps": [
     {
@@ -80,6 +80,16 @@
           110150,
           110551,
           110552
+        ],
+        "/next/0/args": [
+          "search",
+          "pgx",
+          "--drug",
+          "warfarin",
+          "--offset",
+          "5",
+          "--source",
+          "cpic"
         ]
       }
     },
@@ -101,6 +111,141 @@
           110150,
           110551,
           110552
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "warfarin",
+        "--offset",
+        "5",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 7,
+        "/result/items/*/pairid/id": [
+          110553,
+          110554
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "Coumadin",
+        "--offset",
+        "5",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/drug": "warfarin",
+        "/result/page/total": 7,
+        "/result/items/*/pairid/id": [
+          110553,
+          110554
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "Coumadin",
+        "--offset",
+        "7",
+        "--source",
+        "cpic",
+        "--format",
+        "md"
+      ],
+      "expect": {
+        "": {
+          "includes": "### Items\n\nNone\n\n### Header\n\n**drug:** warfarin\n\n**source:** cpic\n\n### Page\n\n**offset:** 7\n\n**returned:** 0\n\n**total:** 7\n"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "warfarin",
+        "--offset",
+        "7",
+        "--source",
+        "cpic",
+        "--format",
+        "md"
+      ],
+      "expect": {
+        "": {
+          "includes": "### Items\n\nNone\n\n### Header\n\n**drug:** warfarin\n\n**source:** cpic\n\n### Page\n\n**offset:** 7\n\n**returned:** 0\n\n**total:** 7\n"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "Coumadin",
+        "--cpic-level",
+        "A",
+        "--limit",
+        "1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 3,
+        "/result/items/*/pairid/id": [
+          110148
+        ],
+        "/next/0/args": [
+          "search",
+          "pgx",
+          "--cpic-level",
+          "A",
+          "--drug",
+          "warfarin",
+          "--limit",
+          "1",
+          "--offset",
+          "1",
+          "--source",
+          "cpic"
+        ]
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--drug",
+        "Plavix",
+        "--limit",
+        "1",
+        "--offset",
+        "1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/page/total": 2,
+        "/result/items/*/pairid/id": [
+          110318
         ]
       }
     }

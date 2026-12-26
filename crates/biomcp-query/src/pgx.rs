@@ -20,12 +20,24 @@ pub(crate) use search::search;
 /// Read one explicit card or section with the same source policy on every path. The gene is
 /// looked up in HGNC first, by the one rule every gene-taking command shares (1427).
 pub(crate) fn get(cx: &Ctx<'_>, query: &PgxGet) -> Outcome {
-    crate::gene::run_named(
+    let command = cx.fetch.command_deadline(cx.budget);
+    let deadline = command.deadline();
+    let request = Request::GetPgx(query.clone());
+    let keep =
+        |out: &mut Outcome, names| listed(cx, deadline, &request, out, names, cpic::genes_listed);
+    let out = crate::gene::run_listed(
         cx,
         query.gene(),
         biodata::text!("/query/gene"),
-        crate::gene::found,
-        |symbol| get_named(cx, &query.with_gene(symbol.clone())),
+        |out| match query.source() {
+            // Only a current, whole reply says that CPIC has no record under this symbol (1677).
+            PgxSource::Cpic => {
+                out.status() != biomcp_types::Status::Complete
+                    || !matches!(&out.body, ReplyData::PgxCard { body: None, .. })
+            }
+            PgxSource::Clinpgx => crate::gene::found(out),
+        },
+        |symbol| get_named(cx, deadline, &query.with_gene(symbol.clone())),
         |gene| {
             crate::next::Step::run(
                 biomcp_types::StepKind::Disambiguate,
@@ -34,15 +46,72 @@ pub(crate) fn get(cx: &Ctx<'_>, query: &PgxGet) -> Outcome {
                 cx.fresh,
             )
         },
+        (query.source() == PgxSource::Cpic).then(|| crate::gene::Listing {
+            deadline,
+            keep: &keep,
+            retry: retry(&request),
+        }),
+    );
+    command.finish(deadline.remaining());
+    out
+}
+
+/// The same question again, for a reply whose previous symbols HGNC could not check.
+fn retry(request: &Request) -> crate::next::Step {
+    crate::next::Step::run(
+        biomcp_types::StepKind::Fresh,
+        &[Source::Hgnc, Source::Cpic],
+        request.clone(),
+        true,
     )
 }
 
-fn get_named(cx: &Ctx<'_>, query: &PgxGet) -> Outcome {
+/// The previous symbols CPIC lists, asked for in one request (1677). When CPIC can't say, the
+/// approved symbol's reply names the read that failed, so its zero is not taken for the answer.
+fn listed(
+    cx: &Ctx<'_>,
+    deadline: biomcp_fetch::Deadline<'_>,
+    request: &Request,
+    out: &mut Outcome,
+    names: Vec<biodata::GeneSymbol>,
+    ask: impl Fn(&Leg<'_>, &[biodata::GeneSymbol]) -> Result<Vec<biodata::GeneSymbol>, RequestError>,
+) -> Vec<biodata::GeneSymbol> {
+    if names.is_empty() {
+        return names;
+    }
+    let leg = cx.fetch.leg(&cpic::SPEC, deadline).fresh(cx.fresh);
+    let reply = ask(&leg, &names);
+    let read = status::source(Source::Cpic, leg.finish(), reply.as_ref().err().copied());
+    if let Some(row) = out.sources.iter_mut().find(|s| s.source == Source::Cpic) {
+        status::retain_source_state(row, &read);
+        if reply.is_err() {
+            let names: Vec<_> = names.iter().map(biodata::GeneSymbol::as_str).collect();
+            row.guide(format!(
+                "CPIC could not be read for the gene's previous HGNC symbols ({}), so it may \
+                 list the gene under one of them.",
+                names.join(", ")
+            ));
+        }
+    }
+    status::item(out, true, false, false);
+    if out.status() == biomcp_types::Status::Partial {
+        out.next = next::steps(request, out);
+    }
+    let found = reply.unwrap_or_default();
+    names
+        .into_iter()
+        .filter(|name| {
+            found
+                .iter()
+                .any(|symbol| symbol.as_str().eq_ignore_ascii_case(name.as_str()))
+        })
+        .collect()
+}
+
+fn get_named<'a>(cx: &Ctx<'a>, deadline: biomcp_fetch::Deadline<'a>, query: &PgxGet) -> Outcome {
     if query.source() == PgxSource::Clinpgx {
         return annotations::get(cx, query);
     }
-    let command = cx.fetch.command_deadline(cx.budget);
-    let deadline = command.deadline();
     let leg = cx.fetch.leg(&cpic::SPEC, deadline).fresh(cx.fresh);
     let mut problems = Vec::new();
     let mut consumed = 0;
@@ -60,6 +129,18 @@ fn get_named(cx: &Ctx<'_>, query: &PgxGet) -> Outcome {
     if let Some(message) = empty_reason
         && let Some(source) = out.sources.iter_mut().find(|s| s.source == Source::Cpic)
     {
+        // A saved copy that could not be refreshed doesn't say what CPIC lists now (1677).
+        let message = match (source.state, query.section()) {
+            (SourceState::Stale, None) => format!(
+                "CPIC could not be read again and the saved copy is not current, so whether CPIC \
+                 has a gene record for {} is open.",
+                query.gene()
+            ),
+            (SourceState::Stale, Some(_)) => {
+                format!("From a saved copy that could not be refreshed: {message}")
+            }
+            _ => message,
+        };
         source
             .notices
             .push(biomcp_types::SourceNotice::RequestGuidance {
@@ -71,7 +152,6 @@ fn get_named(cx: &Ctx<'_>, query: &PgxGet) -> Outcome {
     out.include_refusals(refusals);
     status::append(&mut out.problems, problems);
     out.next = next::steps_with(&Request::GetPgx(query.clone()), &mut out, Some(consumed));
-    command.finish(deadline.remaining());
     out
 }
 fn read(

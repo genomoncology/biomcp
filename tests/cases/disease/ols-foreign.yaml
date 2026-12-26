@@ -1,0 +1,16 @@
+feature: disease-ols
+story: A foreign row contradicting the local search request fails the source instead of changing its page or offering an unusable command.
+live_check: Response-only controls. The listing substitutes the HP row from get fever and the exact reply substitutes the imported gene row from the original SLC6A1 recording.
+replay: disease/ols-foreign
+steps:
+  - run: [search, disease, fever]
+    exit: 4
+    is_error: true
+    expect: &rejected
+      /status: failed
+      /sources/0/reason: bad-reply
+      "": {omits: [page, next]}
+  - run: [search, disease, SLC6A1]
+    exit: 4
+    is_error: true
+    expect: *rejected

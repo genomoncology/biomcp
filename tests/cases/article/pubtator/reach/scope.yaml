@@ -8,10 +8,12 @@ steps:
     exit: 1
     expect: &missing_gene
       /status: absent
-      /sources/1/source: pubtator
-      /sources/1/state: skipped
-      /sources/1/reason: out-of-scope
-      /sources/1/notices/0/message: PubTator gene searches require a gene with a checked NCBI Gene ID.
+      /sources/1/source: uniprot
+      /sources/1/state: ok
+      /sources/2/source: pubtator
+      /sources/2/state: skipped
+      /sources/2/reason: out-of-scope
+      /sources/2/notices/0/message: PubTator gene searches require a gene with a checked NCBI Gene ID.
   - mcp_call:
       name: article
       arguments:

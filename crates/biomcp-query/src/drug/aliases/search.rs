@@ -1,6 +1,6 @@
 //! Cross-source aliases for an empty drug search and ChEMBL's native synonym fallback.
 use super::{
-    alias_lookup::{usable, with_aliases},
+    alias_lookup::{Retry, Stated, searched_group, usable, with_aliases},
     name_evidence::{Evidence, recovery},
     named_get::{hint, notice, offer_label_applications},
 };
@@ -10,7 +10,9 @@ use crate::drug::{
 };
 use crate::{Ctx, Outcome, status};
 use biodata::Text;
-use biomcp_types::{DrugGet, DrugNameSelector, DrugSearch, DrugSource, Reason, Request};
+use biomcp_types::{
+    DrugGet, DrugNameSelector, DrugSearch, DrugSource, Reason, Request, SourceNotice,
+};
 
 pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
     let deadline = lookup_deadline(cx);
@@ -24,26 +26,40 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         }
         return out;
     };
-    // Coverage guidance does not substitute a different name into the search.
-    if cber::search_miss(cx, query, input, &mut out) {
+    if !can_retry(cx, query, input, &mut out) {
         return out;
     }
-    if query.exact_term() || query.source() == DrugSource::FdaCrl {
-        if query.source() == DrugSource::Drugsfda {
-            crate::drug::crl::drugsfda_miss_pivot(cx, Some(input), query.applicant(), &mut out);
-        }
-        return out;
-    }
+    let group = searched_group(&out, query.source());
+    let retry = if query.source().searches_name_groups() {
+        Retry::Exact(group)
+    } else {
+        Retry::Plain
+    };
+    let mut empty_scope = None;
     let mut unanswered = Vec::new();
     let (found, stated, mut evidence) = with_aliases(
         &within(cx, deadline.remaining()),
         input,
         query.source(),
+        retry,
         |stated, name, _| {
             if query.explicit_name_selector() {
                 return None;
             }
-            let retry = query.with_name(name.clone());
+            if query.source() == DrugSource::OpenfdaLabel
+                && *empty_scope.get_or_insert_with(|| {
+                    crate::drug::openfda_label::empty_scope(
+                        &within(cx, deadline.remaining()),
+                        query,
+                    )
+                })
+            {
+                return None;
+            }
+            let retry = match retry {
+                Retry::Exact(_) => query.with_exact_name(name.clone()),
+                Retry::Plain => query.with_name(name.clone()),
+            };
             let (mut found, _) = search_spelling(&within(cx, deadline.remaining()), &retry);
             // A retry the selected source did not answer leaves the typed search's own answer
             // standing; it is named in a notice, never returned in its place (1450).
@@ -54,19 +70,7 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
             if zero(&found, query.source()) {
                 return None;
             }
-            notice(
-                &mut found,
-                query.source(),
-                format!(
-                    "The search for {:?} returned no rows. {} record {} supplies the name {:?}; \
-                     tried the selected source with that name. \
-                     Returned rows and totals belong to the selected source.",
-                    input.as_str(),
-                    stated.source,
-                    stated.id,
-                    name.as_str()
-                ),
-            );
+            recovered(&mut found, query.source(), input, stated, name, group);
             Some(found)
         },
     );
@@ -76,6 +80,7 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
             status::search(&mut found);
             recovery(&mut found, Request::SearchDrug(query.clone()));
         }
+        carry_unfinished(&out, &mut found, query.source());
         return found;
     }
     let unfinished = retries_unfinished(&mut evidence, query.source(), &unanswered);
@@ -88,6 +93,73 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         crate::drug::crl::drugsfda_miss_pivot(cx, Some(input), query.applicant(), &mut out);
     }
     out
+}
+
+/// Finding the drug by one name does not finish a name lookup that was skipped or ran out of
+/// time: other names may match more, so the recovered reply stays partial at the same notice.
+fn carry_unfinished(typed: &Outcome, found: &mut Outcome, source: DrugSource) {
+    if typed.incomplete.is_empty() {
+        return;
+    }
+    let source = source.source();
+    let at = found.sources.iter().enumerate().find_map(|(index, row)| {
+        let notice = row
+            .notices
+            .iter()
+            .position(|notice| matches!(notice, SourceNotice::DrugNameSearch { .. }))?;
+        (row.source == source).then_some((index, notice))
+    });
+    match at {
+        Some((index, notice)) => {
+            crate::drug::search_names::unfinished(found, source, index, notice);
+        }
+        None => status::item(found, true, false, true),
+    }
+}
+
+// Coverage guidance does not substitute a different name into the search.
+fn can_retry(cx: &Ctx<'_>, query: &DrugSearch, input: &Text, out: &mut Outcome) -> bool {
+    if cber::search_miss(cx, query, input, out) {
+        return false;
+    }
+    if query.exact_term() || query.source() == DrugSource::FdaCrl {
+        if query.source() == DrugSource::Drugsfda {
+            crate::drug::crl::drugsfda_miss_pivot(cx, Some(input), query.applicant(), out);
+        }
+        return false;
+    }
+    true
+}
+
+fn recovered(
+    found: &mut Outcome,
+    source: DrugSource,
+    input: &Text,
+    stated: &Stated,
+    name: &Text,
+    group: Option<&SourceNotice>,
+) {
+    if let Some(notice) = group
+        && let Some(row) = found
+            .sources
+            .iter_mut()
+            .find(|row| row.source == source.source())
+    {
+        row.notices.push(notice.clone());
+    }
+    notice(
+        found,
+        source,
+        format!(
+            "The search for {:?} returned no rows. {} record {} supplies the name {:?}; \
+         tried the selected source with that name. \
+         Returned rows and totals belong to the selected source.",
+            input.as_str(),
+            stated.source,
+            stated.id,
+            name.as_str()
+        ),
+    );
 }
 
 fn finish_absent(

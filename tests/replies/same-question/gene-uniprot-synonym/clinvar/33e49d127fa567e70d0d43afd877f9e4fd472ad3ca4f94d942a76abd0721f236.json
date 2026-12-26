@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=4583001&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798293756,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 55,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["4583001"],"4583001":{"uid":"4583001","obj_type":"single nucleotide variant","accession":"VCV004583001","accession_version":"VCV004583001.1","title":"NM_001033578.3(SGK3):c.1283T>C (p.Val428Ala)","variation_set":[{"measure_id":"4694911","variation_xrefs":[],"variation_name":"NM_001033578.3(SGK3):c.1283T>C (p.Val428Ala)","cdna_change":"c.1283T>C","aliases":[],"variation_loc":[{"status":"current","assembly_name":"GRCh38","chr":"8","band":"8q13.1","start":"66850883","stop":"66850883","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"66850883","display_stop":"66850883","assembly_acc_ver":"GCF_000001405.38","annotation_release":"","alt":"","ref":""},{"status":"previous","assembly_name":"GRCh37","chr":"8","band":"8q13.1","start":"67763118","stop":"67763118","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"67763118","display_stop":"67763118","assembly_acc_ver":"GCF_000001405.25","annotation_release":"","alt":"","ref":""}],"allele_freq_set":[],"variant_type":"single nucleotide variant","canonical_spdi":"NC_000008.11:66850882:T:C","common_name":""}],"supporting_submissions":{"scv":["SCV007183394"],"rcv":["RCV006322109"]},"germline_classification":{"description":"Uncertain significance","last_evaluated":"2025/12/04 00:00","review_status":"criteria provided, single submitter","fda_recognized_database":"","trait_set":[{"trait_xrefs":[{"db_source":"MedGen","db_id":"CN169374"}],"trait_name":"not specified"}]},"clinical_impact_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"oncogenicity_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"record_status":"","gene_sort":"C8orf44-SGK3","chr_sort":"08","location_sort":"00000000000066850883","variation_set_name":"","variation_set_id":"","genes":[{"symbol":"C8orf44-SGK3","geneid":"100533105","strand":"+","source":"submitted"},{"symbol":"SGK3","geneid":"23678","strand":"+","source":"submitted"}],"molecular_consequence_list":["missense variant"],"protein_change":"V428A, V396A","fda_recognized_database":""}}}
+      }
+    }
+  ]
+}

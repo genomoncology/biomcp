@@ -10,11 +10,13 @@ use std::sync::{
 };
 #[expect(
     clippy::disallowed_types,
-    reason = "Cancel all request workers through one command-owned atomic flag"
+    reason = "Stop source workers at the deadline and the reply waiter on explicit cancellation"
 )]
 /// A command's cancellation handle cannot shut down another command's connections.
+#[derive(Clone)]
 pub struct Cancellation {
     agents: Arc<Mutex<Vec<Weak<Agents>>>>,
+    sources_stopped: Arc<AtomicBool>,
     cancelled: Arc<AtomicBool>,
     end: Option<CallEnd>,
 }
@@ -44,12 +46,11 @@ impl CallEnd {
             lengthens,
         }
     }
+    fn budget(&self) -> std::time::Duration {
+        std::time::Duration::from_nanos(self.budget.load(Ordering::Acquire))
+    }
     pub(crate) fn remaining(&self) -> std::time::Duration {
-        let budget = std::time::Duration::from_nanos(self.budget.load(Ordering::Acquire));
-        self.start
-            .checked_add(budget)
-            .unwrap_or(self.start)
-            .saturating_duration_since(std::time::Instant::now())
+        self.budget().saturating_sub(self.start.elapsed())
     }
     /// Give a running hosted call `budget` from its start; a fixed or already ended call keeps its end.
     pub(crate) fn lengthen(&self, budget: std::time::Duration) {
@@ -74,6 +75,7 @@ impl Cancellation {
     pub(crate) fn new(end: Option<CallEnd>) -> Self {
         Self {
             agents: Arc::new(Mutex::new(Vec::new())),
+            sources_stopped: Arc::new(AtomicBool::new(false)),
             cancelled: Arc::new(AtomicBool::new(false)),
             end,
         }
@@ -89,32 +91,48 @@ impl Cancellation {
     }
     /// Return the wall-clock budget left, independent of any replay clock.
     pub fn remaining(&self) -> std::time::Duration {
-        if self.is_cancelled() {
+        if self.sources_stopped.load(Ordering::Acquire) {
             return std::time::Duration::ZERO;
         }
         self.end
             .as_ref()
             .map_or(std::time::Duration::MAX, CallEnd::remaining)
     }
+    /// The full source budget from arrival, including any declared extension.
+    pub fn budget(&self) -> std::time::Duration {
+        self.end
+            .as_ref()
+            .map_or(std::time::Duration::MAX, CallEnd::budget)
+    }
+    /// Only the reply may use the allowance. Measure it from the actual source deadline
+    /// even if the waiter woke up late. An explicit cancellation ends both waits.
+    pub fn reply_remaining(&self, allowance: std::time::Duration) -> std::time::Duration {
+        if self.is_cancelled() {
+            return std::time::Duration::ZERO;
+        }
+        self.end.as_ref().map_or(std::time::Duration::MAX, |end| {
+            end.budget()
+                .saturating_add(allowance)
+                .saturating_sub(end.start.elapsed())
+        })
+    }
     pub(crate) fn is_cancelled(&self) -> bool {
         self.cancelled.load(Ordering::Acquire)
     }
-    /// Interrupt active socket work and prevent further requests in this command.
+    /// Cancel the entire call, including any wait for its reply.
     pub fn cancel(&self) {
         self.cancelled.store(true, Ordering::Release);
+        self.stop_sources();
+    }
+    /// Interrupt active socket work and prevent further requests in this command.
+    pub fn stop_sources(&self) {
+        if self.sources_stopped.swap(true, Ordering::AcqRel) {
+            return;
+        }
         for agents in self.agents.lock().unwrap_or_else(|e| e.into_inner()).iter() {
             if let Some(agents) = agents.upgrade() {
                 agents.shutdown();
             }
-        }
-    }
-}
-impl Clone for Cancellation {
-    fn clone(&self) -> Self {
-        Self {
-            agents: self.agents.clone(),
-            cancelled: self.cancelled.clone(),
-            end: self.end.clone(),
         }
     }
 }
@@ -138,12 +156,12 @@ impl Fetch {
             .unwrap_or_else(|e| e.into_inner());
         owners.retain(|owner| owner.strong_count() > 0);
         owners.push(Arc::downgrade(&agents));
-        if cancellation.cancelled.load(Ordering::Acquire) {
+        if cancellation.sources_stopped.load(Ordering::Acquire) {
             agents.shutdown();
         }
         let mut fetch = self.clone();
         fetch.agents = agents;
-        fetch.cancelled = Some(cancellation.cancelled.clone());
+        fetch.cancelled = Some(cancellation.sources_stopped.clone());
         fetch.call_end = cancellation.end.clone();
         Ok(fetch)
     }

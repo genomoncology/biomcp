@@ -9,7 +9,7 @@ biomcp version
 ```
 
 ```text
-biomcp 1.0.2
+biomcp 1.0.3
 ```
 
 ## Which source record identifies KRAS?

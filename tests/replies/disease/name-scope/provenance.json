@@ -22,12 +22,6 @@
    "status": 200
   },
   {
-   "file": "ols/1410ded538a1f35d279195323bdf553ad15163613b334964cb6dd3f4b4f66ae2.json",
-   "url": "https://www.ebi.ac.uk/ols4/api/search?q=acute%20myeloid%20leukaemia&rows=10&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
-   "sha256": "2439ab794dcc5f4e892fd44e716ecaec9fc1a6b4857e147bf9a41ae6ba4ff13e",
-   "status": 200
-  },
-  {
    "file": "ols/3e14503397c5e003bd166d9e07b0b074f7ba9ea8ca550268ebfa1796cac2e48d.json",
    "url": "https://www.ebi.ac.uk/ols4/api/search?q=hemochromatosis&ontology=mondo&exact=true&rows=50",
    "sha256": "8e6f8c34d69332b917bcaad036cba30eb0ee170f54da33bc8eee6f42d66935c6",
@@ -37,12 +31,6 @@
    "file": "ols/3ef2f534bfbb70727367d637901b19e63ed1ede38f8552374d394de3431b3f8c.json",
    "url": "https://www.ebi.ac.uk/ols4/api/search?q=acute%20myeloid%20leukemia&ontology=mondo&exact=true&rows=50",
    "sha256": "3fe3a08837f068d373d694cce22b47d9b7fe549a4db7dd2d6c0b57e831a38b72",
-   "status": 200
-  },
-  {
-   "file": "ols/6c3e32705d4b7ad96ce67284eabd8e98a122172c4ed176e59d5890cfd64a122f.json",
-   "url": "https://www.ebi.ac.uk/ols4/api/search?q=acute%20myeloid%20leukaemia&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
-   "sha256": "75ec6c057cbc72318a9c869e922fa92669b5aa2e5aaf4f1457b7b2e0c759ec62",
    "status": 200
   },
   {
@@ -68,6 +56,20 @@
    "url": "https://www.ebi.ac.uk/ols4/api/search?q=trisomy%2021&ontology=mondo&exact=true&rows=50",
    "sha256": "d6c24178f26614360d8b6bde197ca2c7b4f08d0def98dd3dc3aa362f933b87d7",
    "status": 200
+  },
+  {
+   "file": "ols/94f9a01cf87a47b04619d3abba36540e27c189629fe11b9eee479086c106d7e4.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=acute%20myeloid%20leukaemia&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+   "sha256": "221998831eae13a69ebd76a8f5dd51cf8c0e54488878ecbe8792c729feb0b0d8",
+   "status": 200,
+   "retrieved": "2026-12-26"
+  },
+  {
+   "file": "ols/95527e01344e099f9e5fb09a46ff69390bea4a4e744cdeaf0bc5ff794b89a5ea.json",
+   "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=acute%20myeloid%20leukaemia&rows=10&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+   "sha256": "3efa9f0164b0b7688bf09cba215d1187daf024d7ba22cb6f12d2b5db546540c6",
+   "status": 200,
+   "retrieved": "2026-12-26"
   }
  ]
 }

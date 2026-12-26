@@ -1,7 +1,8 @@
 //! Local EMA medicine name and indication searches against the stored bundle.
 use super::{Authorised, MEDICINES, NameMatches, fields, is_veterinary, map, raw};
 use biomcp_fetch::{Find, KeyKind, Leg, RequestError};
-use biomcp_types::DrugHeader;
+use biomcp_types::{DrugHeader, DrugNameMatch};
+use std::collections::HashSet;
 
 /// Literal medicine-name candidates in native bundle order; reads never refresh the bundle.
 pub fn search(
@@ -184,25 +185,58 @@ fn row_matches_indication(row: &raw::Medicine, needle: &str) -> bool {
         })
 }
 
+fn row_names(row: &raw::Medicine) -> (Option<&str>, [Option<&str>; 2]) {
+    let read = |field| row.field(field).and_then(Result::ok);
+    (
+        read("name_of_medicine"),
+        [
+            read("active_substance"),
+            read("international_non_proprietary_name_common_name"),
+        ],
+    )
+}
+
 fn row_name_fields(row: &raw::Medicine, query: &str) -> (bool, bool) {
-    let exact = |field| {
-        matches!(
-            row.field(field),
-            Some(Ok(n)) if biomcp_types::DrugNameMatch::same_identity(n, query)
-        )
+    let (brand, generics) = row_names(row);
+    let exact = |name: &str| DrugNameMatch::same_identity(name, query);
+    let generic_exact = generics.into_iter().flatten().any(exact);
+    let generic = generics
+        .into_iter()
+        .flatten()
+        .any(|value| DrugNameMatch::generic_name(value, query));
+    (brand.is_some_and(exact) && !generic_exact, generic)
+}
+
+/// Rule out an alias only when the local export cannot match it. Cache exact
+/// identities for one fallback. Searches can also find partial word matches.
+pub fn alias_may_match(
+    leg: &Leg<'_>,
+    name: &str,
+    words: bool,
+    index: &mut Option<HashSet<String>>,
+) -> Result<bool, RequestError> {
+    let keys = match index {
+        Some(keys) => keys,
+        None => index.insert(exact_names(leg)?),
     };
-    let fields = [
-        "active_substance",
-        "international_non_proprietary_name_common_name",
-    ];
-    let generic_exact = fields.iter().any(|field| exact(field));
-    let generic = fields.iter().any(|field| {
-        matches!(
-            row.field(field),
-            Some(Ok(value)) if biomcp_types::DrugNameMatch::generic_name(value, query)
-        )
-    });
-    (exact("name_of_medicine") && !generic_exact, generic)
+    if keys.contains(&DrugNameMatch::identity_key(name)) {
+        return Ok(true);
+    }
+    Ok(words && !leg.stored_rows(&MEDICINES, Find::Words(name))?.0.is_empty())
+}
+
+fn exact_names(leg: &Leg<'_>) -> Result<HashSet<String>, RequestError> {
+    let (rows, _) = leg.stored_rows(&MEDICINES, Find::Prefix(KeyKind::Id, ""))?;
+    let mut keys = HashSet::new();
+    for row in &rows {
+        let (brand, generics) = row_names(row);
+        keys.extend(brand.map(DrugNameMatch::identity_key));
+        for generic in generics.into_iter().flatten() {
+            keys.insert(DrugNameMatch::identity_key(generic));
+            keys.extend(DrugNameMatch::salt_form_base(generic).map(DrugNameMatch::identity_key));
+        }
+    }
+    Ok(keys)
 }
 
 fn name_headers(

@@ -112,6 +112,7 @@ pub(crate) fn finish(fetch: &biomcp_fetch::Fetch, result: &mut Outcome) {
     result.next.retain_mut(|step| {
         if matches!(step.1, Action::NetworkHelp(_))
             || step.2.iter().any(|source| fetch.disabled(*source))
+            || step.1.clone().prepare().is_err()
         {
             return false;
         }

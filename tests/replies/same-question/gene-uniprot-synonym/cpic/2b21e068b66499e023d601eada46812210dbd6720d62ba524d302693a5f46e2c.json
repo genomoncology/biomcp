@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=genesymbol%2Cpairid&genesymbol=imatch.%5E%28ERBB%29%24&order=pairid.asc&limit=1000&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1798306157,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "*/0",
+      "delay_ms": 172,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": []
+      }
+    }
+  ]
+}

@@ -184,7 +184,7 @@ impl Leg<'_> {
             ep.json_server_rejections && codec.name() == "application/json";
         codec.json_absence = ep.json_absence && codec.name() == "application/json";
         codec.json_see_other = ep.json_see_other && codec.name() == "application/json";
-        let (reply, origin, fetched, content_range, pagination) =
+        let (reply, origin, fetched, content_range, pagination, stale) =
             self.cached(ep, &prepared, &codec, || self.attempts(&prepared, &codec))?;
         let metadata = crate::ReplyMetadata {
             identity: prepared.identity,
@@ -192,6 +192,7 @@ impl Leg<'_> {
             fetched,
             content_range,
             pagination,
+            stale,
         };
         self.report
             .lock()

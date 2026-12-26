@@ -8,13 +8,13 @@
       "run": [
         "get",
         "gene",
-        "PDF, 673"
+        "NOTAREALGENEX, 673"
       ],
       "expect": {
         "/status": "complete",
-        "/absent": ["PDF"],
+        "/absent": ["NOTAREALGENEX"],
         "/result/items/*/input": [
-          "PDF",
+          "NOTAREALGENEX",
           "673"
         ],
         "/result/items/1/answer/gene/symbol": "BRAF"

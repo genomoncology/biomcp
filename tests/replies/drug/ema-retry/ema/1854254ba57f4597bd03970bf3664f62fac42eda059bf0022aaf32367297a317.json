@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "ema",
+  "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json",
+  "exchanges": [
+    {
+      "fetched": 1798291705,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "{\"meta\": {\"total_records\": 5, \"timestamp\": \"2026-12-26T06:01:42Z\"}, \"data\": [{\"category\": \"Human\", \"name_of_medicine\": \"Vlustozik (previously Ibuprofen Gen.Orph)\", \"ema_product_number\": \"EMEA/H/C/006129\", \"medicine_status\": \"Authorised\", \"international_non_proprietary_name_common_name\": \"ibuprofen\", \"active_substance\": \"Ibuprofen\", \"therapeutic_area_mesh\": \"Ductus Arteriosus, Patent\", \"therapeutic_indication\": \"Treatment of a haemodynamically significant patent ductus arteriosus in preterm newborn infants less than 34 weeks of gestational age\"}, {\"category\": \"Human\", \"name_of_medicine\": \"Aqneursa\", \"ema_product_number\": \"EMEA/H/C/006327\", \"medicine_status\": \"Authorised\", \"international_non_proprietary_name_common_name\": \"L-acetylleucine\", \"active_substance\": \"L-acetylleucine\", \"therapeutic_area_mesh\": \"Niemann-Pick Disease, Type C\", \"therapeutic_indication\": \"Aqneursa is indicated for the treatment of neurological manifestations of Niemann-Pick type C (NPC) disease, in combination with miglustat, or as a monotherapy in patients where miglustat is not tolerated, in adults and children aged 6 years and older and weighing at least 20 kg.\"}, {\"category\": \"Human\", \"name_of_medicine\": \"Pedea\", \"ema_product_number\": \"EMEA/H/C/000549\", \"medicine_status\": \"Authorised\", \"international_non_proprietary_name_common_name\": \"ibuprofen\", \"active_substance\": \"Ibuprofen\", \"therapeutic_area_mesh\": \"Ductus Arteriosus, Patent\", \"therapeutic_indication\": \"Treatment of a haemodynamically significant patent ductus arteriosus in preterm newborn infants less than 34 weeks of gestational age.\"}, {\"category\": \"Human\", \"name_of_medicine\": \"Wilzin\", \"ema_product_number\": \"EMEA/H/C/000535\", \"medicine_status\": \"Authorised\", \"international_non_proprietary_name_common_name\": \"zinc\", \"active_substance\": \"zinc\", \"therapeutic_area_mesh\": \"Hepatolenticular Degeneration\", \"therapeutic_indication\": \"Treatment of Wilson's disease.\"}, {\"category\": \"Human\", \"name_of_medicine\": \"Ibuprofen/Diphenhydramine Hydrochloride Wyeth\", \"ema_product_number\": \"EMEA/H/C/001108\", \"medicine_status\": \"Application withdrawn\", \"international_non_proprietary_name_common_name\": \"\", \"active_substance\": \"Ibuprofen\", \"therapeutic_area_mesh\": \"Pain\", \"therapeutic_indication\": \"\"}]}"
+      }
+    }
+  ]
+}

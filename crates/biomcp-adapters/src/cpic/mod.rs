@@ -20,6 +20,7 @@ pub static SPEC: SourceSpec = SourceSpec {
 };
 mod diplotype;
 mod drug;
+mod listed;
 mod pair;
 mod phenotypes;
 mod raw;
@@ -27,6 +28,7 @@ mod read;
 mod search;
 pub use diplotype::{diplotype, diplotype_examples};
 pub use drug::{CpicDrug, clinpgx_drug, drugs_named};
+pub use listed::{genes_listed, pair_genes_listed};
 pub use pair::pair;
 pub use phenotypes::{PhenotypeList, drug_phenotypes};
 pub use read::{Page, card, drug_recommendations, guidelines, recommendations};
@@ -55,4 +57,10 @@ fn regex_literal(value: &str) -> String {
 
 fn case_insensitive(value: &str) -> String {
     format!("imatch.^{}$", regex_literal(value))
+}
+
+/// One filter that matches any of the values whole, ignoring case.
+fn case_insensitive_any<'a>(values: impl IntoIterator<Item = &'a str>) -> String {
+    let values: Vec<_> = values.into_iter().map(regex_literal).collect();
+    format!("imatch.^({})$", values.join("|"))
 }

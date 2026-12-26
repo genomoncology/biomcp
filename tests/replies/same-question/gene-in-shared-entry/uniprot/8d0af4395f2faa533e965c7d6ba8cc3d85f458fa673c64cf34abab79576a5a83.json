@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3ASCYA4L2%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1798299368,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 1,
+        "next": null
+      },
+      "delay_ms": 407,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"Q8NHW4","uniProtkbId":"CC4L_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"C-C motif chemokine 4-like"}},"alternativeNames":[{"fullName":{"value":"Lymphocyte activation gene 1 protein"},"shortNames":[{"value":"LAG-1"}]},{"fullName":{"value":"Macrophage inflammatory protein 1-beta"},"shortNames":[{"value":"MIP-1-beta"}]},{"fullName":{"value":"Monocyte adherence-induced protein 5-alpha"}},{"fullName":{"value":"Small-inducible cytokine A4-like"}}],"flag":"Precursor"},"genes":[{"geneName":{"value":"CCL4L1"},"synonyms":[{"value":"CCL4L"},{"value":"LAG1"},{"value":"SCYA4L1"}]},{"geneName":{"value":"CCL4L2"},"synonyms":[{"value":"CCL4L"},{"value":"SCYA4L2"}]}],"sequence":{"length":92},"extraAttributes":{"uniParcId":"UPI0000049CC2"}}]}
+      }
+    }
+  ]
+}

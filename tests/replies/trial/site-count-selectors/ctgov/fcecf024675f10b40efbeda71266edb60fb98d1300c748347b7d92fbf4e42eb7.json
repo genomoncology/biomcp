@@ -1,0 +1,36 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CLocationFacility%2CLocationCity%2CLocationCountry&filter.advanced=%28%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22lung%20cancer%22%29%20OR%20%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22Lung%20Cancer%22%29%20OR%20%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22Lung%20cancer%22%29%29&pageSize=1000&query.cond=%28lung%20cancer%29%20OR%20%28Lung%20Cancer%29%20OR%20%28Lung%20cancer%29",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 1,
+          "studies": [
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT03000001"
+                },
+                "contactsLocationsModule": {
+                  "locations": [
+                    {
+                      "facility": "Example Hospital"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

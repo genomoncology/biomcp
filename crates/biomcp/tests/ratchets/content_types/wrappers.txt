@@ -83,6 +83,7 @@ crates/biomcp-adapters/src/ctgov/mod.rs::SearchPage.condition_word_mismatch | wh
 crates/biomcp-adapters/src/ctgov/mod.rs::SearchPage.count_request | the parameters of BioMCP's own count request when the registry omits a total: the request
 crates/biomcp-adapters/src/ctgov/mod.rs::SearchPage.next | ClinicalTrials.gov's opaque page token, which BioMCP only sends back to read the next page; paging state, never a fact about a trial
 crates/biomcp-adapters/src/ctgov/mod.rs::SearchPage.received | studies BioMCP read from the page before it filtered refused identities; the registry states no such number
+crates/biomcp-adapters/src/ctgov/site_count.rs::SiteCounts | adapter-result | the listed site counts beside the failure of a later registry page
 crates/biomcp-adapters/src/curation.rs::CurationLookup | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/curation.rs::CurationLookup.Expanded.descendants | the lowercase CURIE set BioMCP builds from the MONDO descendants of the asked disease to match curation rows against: a request plan, never in a reply
 crates/biomcp-adapters/src/curation.rs::CurationLookup.TitlePrefix.0 | the disease title prefix the caller typed: the request
@@ -372,6 +373,10 @@ crates/biomcp-adapters/src/sheet/mod.rs::Sheet | adapter-result | seeded: an ada
 crates/biomcp-adapters/src/uniprot/entry.rs::Entry | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/uniprot/entry/lookup.rs::Lookup | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/uniprot/entry/lookup.rs::Scope | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/uniprot/gene_name.rs::GeneNameRead | adapter-result | how far UniProt's exact gene names were read for one typed name, with the genes found so far
+crates/biomcp-adapters/src/uniprot/gene_name.rs::GeneNameRead.stale | whether BioMCP answered from an expired copy, so that a miss is not taken as current
+crates/biomcp-adapters/src/uniprot/gene_name.rs::NamedGene | name-resolution | the entry and symbol a typed gene name matched, joined to HGNC and never shown as a record
+crates/biomcp-adapters/src/uniprot/gene_name.rs::NamedGene.symbol | the text the shown ProteinHeader.gene_names holds, matched to an HGNC symbol; a text HGNC does not list is only named in a notice
 crates/biomcp-adapters/src/uniprot/search.rs::SearchPage | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/uniprot/search.rs::SearchPage.cursor | UniProt's opaque page cursor, which BioMCP only sends back to read the next page; paging state, never a fact about a protein
 crates/biomcp-adapters/src/variantvalidator/fit.rs::FitQuery | adapter-result | seeded: an adapter result or an exposed decode row

@@ -13,7 +13,7 @@
         "disease",
         "SLC6A1",
         "--limit",
-        "12"
+        "5"
       ],
       "expect": {
         "/status": "partial",
@@ -28,7 +28,7 @@
           "action": "search",
           "search": {
             "query": "SLC6A1",
-            "limit": 12
+            "limit": 5
           }
         }
       },

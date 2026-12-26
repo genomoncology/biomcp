@@ -1,0 +1,136 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/Q96BR1.json",
+  "exchanges": [
+    {
+      "fetched": 1798293746,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 444,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "entryType": "UniProtKB reviewed (Swiss-Prot)",
+          "primaryAccession": "Q96BR1",
+          "uniProtkbId": "SGK3_HUMAN",
+          "entryAudit": {
+            "firstPublicDate": "2003-02-22",
+            "lastAnnotationUpdateDate": "2026-11-04",
+            "lastSequenceUpdateDate": "2001-12-01",
+            "entryVersion": 212,
+            "sequenceVersion": 1
+          },
+          "annotationScore": 5.0,
+          "organism": {
+            "scientificName": "Homo sapiens",
+            "commonName": "Human",
+            "taxonId": 9606,
+            "lineage": [
+              "Eukaryota",
+              "Metazoa",
+              "Chordata",
+              "Craniata",
+              "Vertebrata",
+              "Euteleostomi",
+              "Mammalia",
+              "Eutheria",
+              "Euarchontoglires",
+              "Primates",
+              "Haplorrhini",
+              "Catarrhini",
+              "Hominidae",
+              "Homo"
+            ]
+          },
+          "proteinExistence": "1: Evidence at protein level",
+          "proteinDescription": {
+            "recommendedName": {
+              "fullName": {
+                "value": "Serine/threonine-protein kinase Sgk3"
+              },
+              "ecNumbers": [
+                {
+                  "value": "2.7.11.1"
+                }
+              ]
+            },
+            "alternativeNames": [
+              {
+                "fullName": {
+                  "value": "Cytokine-independent survival kinase"
+                }
+              },
+              {
+                "fullName": {
+                  "value": "Serum/glucocorticoid-regulated kinase 3"
+                }
+              },
+              {
+                "fullName": {
+                  "value": "Serum/glucocorticoid-regulated kinase-like"
+                }
+              }
+            ]
+          },
+          "genes": [
+            {
+              "geneName": {
+                "value": "SGK3"
+              },
+              "synonyms": [
+                {
+                  "value": "CISK"
+                },
+                {
+                  "value": "SGKL"
+                }
+              ]
+            }
+          ],
+          "sequence": {
+            "value": "MQRDHTMDYKESCPSVSIPSSDEHREKKKRFTVYKVLVSVGRSEWFVFRRYAEFDKLYNTLKKQFPAMALKIPAKRIFGDNFDPDFIKQRRAGLNEFIQNLVRYPELYNHPDVRAFLQMDSPKHQSDPSEDEDERSSQKLHSTSQNINLGPSGNPHAKPTDFDFLKVIGKGSFGKVLLAKRKLDGKFYAVKVLQKKIVLNRKEQKHIMAERNVLLKNVKHPFLVGLHYSFQTTEKLYFVLDFVNGGELFFHLQRERSFPEHRARFYAAEIASALGYLHSIKIVYRDLKPENILLDSVGHVVLTDFGLCKEGIAISDTTTTFCGTPEYLAPEVIRKQPYDNTVDWWCLGAVLYEMLYGLPPFYCRDVAEMYDNILHKPLSLRPGVSLTAWSILEELLEKDRQNRLGAKEDFLEIQNHPFFESLSWADLVQKKIPPPFNPNVAGPDDIRNFDTAFTEETVPYSVCVSSDYSIVNASVLEADDAFVGFSYAPPSEDLFL",
+            "length": 496,
+            "molWeight": 57108,
+            "crc64": "76A6CCEB69006CF1",
+            "md5": "0AAC7E1AD3DE868D74674B74F06CC8F2"
+          },
+          "extraAttributes": {
+            "countByCommentType": {
+              "FUNCTION": 1,
+              "CATALYTIC ACTIVITY": 2,
+              "ACTIVITY REGULATION": 1,
+              "SUBUNIT": 1,
+              "INTERACTION": 1,
+              "SUBCELLULAR LOCATION": 1,
+              "ALTERNATIVE PRODUCTS": 2,
+              "TISSUE SPECIFICITY": 1,
+              "INDUCTION": 1,
+              "PTM": 1,
+              "SIMILARITY": 1,
+              "SEQUENCE CAUTION": 1
+            },
+            "countByFeatureType": {
+              "Chain": 1,
+              "Domain": 3,
+              "Region": 2,
+              "Motif": 1,
+              "Compositional bias": 2,
+              "Active site": 1,
+              "Binding site": 2,
+              "Modified residue": 4,
+              "Alternative sequence": 1,
+              "Natural variant": 2,
+              "Mutagenesis": 3,
+              "Sequence conflict": 5,
+              "Beta strand": 3,
+              "Helix": 6
+            },
+            "uniParcId": "UPI000013591F"
+          }
+        }
+      }
+    }
+  ]
+}

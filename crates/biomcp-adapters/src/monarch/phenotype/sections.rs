@@ -14,6 +14,17 @@ pub(super) fn rows(
     problems: &mut crate::mapped::Problems,
     refusals: &mut crate::Refusal,
 ) -> Rows {
+    // Monarch's general list repeats the synonyms that its lists by relationship hold (1677).
+    let related: std::collections::BTreeSet<&str> = [
+        &node.exact_synonym,
+        &node.broad_synonym,
+        &node.narrow_synonym,
+        &node.related_synonym,
+    ]
+    .into_iter()
+    .flatten()
+    .flat_map(|rows| rows.iter().map(AsRef::as_ref))
+    .collect();
     let mut synonyms = Vec::new();
     let mut available = false;
     for (rows, relationship) in [
@@ -25,7 +36,10 @@ pub(super) fn rows(
     ] {
         if let Some(rows) = rows {
             available = true;
-            synonyms.extend(rows.iter().map(|value| {
+            let rows = rows
+                .iter()
+                .filter(|value| relationship.is_some() || !related.contains(value.as_ref()));
+            synonyms.extend(rows.map(|value| {
                 let mut record = PhenotypeSynonym::new(value.clone(), attribution.clone());
                 record.relationship = relationship;
                 record

@@ -1,0 +1,51 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "0d586b0702bb631be3998fa8aa57e5accbced05e93180ed4846d64f76674b7ac"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798293701,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 260,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "query": "51177",
+            "HGNC": "24310",
+            "_id": "51177",
+            "_version": 1,
+            "entrezgene": "51177",
+            "genomic_pos": {
+              "chr": "1",
+              "end": 150164720,
+              "ensemblgene": "ENSG00000023902",
+              "start": 150149183,
+              "strand": 1
+            },
+            "genomic_pos_hg19": [
+              {
+                "chr": "1",
+                "end": 150136916,
+                "start": 150121373,
+                "strand": 1
+              },
+              {
+                "chr": "HG1287_PATCH",
+                "end": 150846010,
+                "start": 150836333,
+                "strand": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

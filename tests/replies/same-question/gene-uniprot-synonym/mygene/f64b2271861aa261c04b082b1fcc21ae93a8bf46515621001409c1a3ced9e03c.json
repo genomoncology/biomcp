@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "59968304f97ec444cfd73f932da3dadf8e423ba84443133dcffceb3d5259d07b"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798293721,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 286,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"5594","HGNC":"6871","_id":"5594","_version":3,"entrezgene":"5594","genomic_pos":{"chr":"22","end":21867680,"ensemblgene":"ENSG00000100030","start":21755537,"strand":-1},"genomic_pos_hg19":{"chr":"22","end":22221970,"start":22108789,"strand":-1},"summary":"This gene encodes a member of the MAP kinase family. MAP kinases, also known as extracellular signal-regulated kinases (ERKs), act as an integration point for multiple biochemical signals, and are involved in a wide variety of cellular processes such as proliferation, differentiation, transcription regulation and development. The activation of this kinase requires its phosphorylation by upstream kinases. Upon activation, this kinase translocates to the nucleus of the stimulated cells, where it phosphorylates nuclear targets. One study also suggests that this protein acts as a transcriptional repressor independent of its kinase activity. The encoded protein has been identified as a moonlighting protein based on its ability to perform mechanistically distinct functions. Two alternatively spliced transcript variants encoding the same protein, but differing in the UTRs, have been reported for this gene. [provided by RefSeq, Jan 2014]."}]
+      }
+    }
+  ]
+}

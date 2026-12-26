@@ -1,0 +1,36 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CLocationFacility%2CLocationCity%2CLocationCountry&filter.advanced=%28%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22multiple%20myeloma%22%29%20OR%20%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22Multiple%20Myeloma%22%29%20OR%20%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22Multiple%20myeloma%22%29%20OR%20%28AREA%5BCondition%5DEXPANSION%5BNone%5D%22MULTIPLE%20MYELOMA%22%29%29&pageSize=1000&query.cond=%28multiple%20myeloma%29%20OR%20%28Multiple%20Myeloma%29%20OR%20%28Multiple%20myeloma%29%20OR%20%28MULTIPLE%20MYELOMA%29&query.intr=%28bortezomib%29",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 1,
+          "studies": [
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT03000001"
+                },
+                "contactsLocationsModule": {
+                  "locations": [
+                    {
+                      "facility": "Example Hospital"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 //! Facilities counted over every page of a registry match, each name exactly as registered.
 use biodata::{NctId, Text, TrialLocation};
 use biomcp_fetch::{Arg, BadReply, Input, Leg, Reply, RequestError};
-use biomcp_types::{Source, TrialSearch, TrialSiteCount, TrialSiteCounts};
+use biomcp_types::{Source, SourceNotice, TrialSearch, TrialSiteCount, TrialSiteCounts};
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -66,30 +66,82 @@ impl Study {
     }
 }
 
+/// The sites of the trials read, and why a later page of the match was not.
+#[derive(Debug)]
+pub struct SiteCounts {
+    /// The counts of the pages read.
+    pub counts: TrialSiteCounts,
+    /// The failure of a page after the first. The registry had accepted the search by then, so
+    /// this is never a refusal of the search itself.
+    pub unread: Option<RequestError>,
+}
+
 /// Count the facilities of every matched trial and keep the `limit` most.
 pub fn site_count(
     leg: &Leg<'_>,
     query: &biomcp_types::ResolvedSearch<TrialSearch>,
     gene: Option<&str>,
     conditions: &[Text],
-) -> Result<TrialSiteCounts, RequestError> {
-    let mut params = super::parameters(query, gene);
-    if query.condition_id().is_some()
-        && let Some(condition) = conditions.first()
+) -> (Result<SiteCounts, RequestError>, Vec<SourceNotice>) {
+    let mut notices = Vec::new();
+    let mut count = |id| {
+        let mut params = super::search_query::resolved_parameters(query, gene, conditions, id);
+        params.insert("fields".into(), FIELDS.into());
+        params.insert("pageSize".into(), PAGE_SIZE.to_string());
+        let found = collect(leg, &params, query.limit())?;
+        // Only a successful exact zero permits the registry's broader name search.
+        if !super::search_query::broadens_names(query, Some(found.counts.trials_matched)) {
+            return Ok(found);
+        }
+        let mut broader = params.clone();
+        super::filters::name_parameters(query, true, &mut broader);
+        let advanced = super::filters::advanced(query, true, id, None);
+        if advanced.is_empty() {
+            broader.remove("filter.advanced");
+        } else {
+            broader.insert("filter.advanced".into(), advanced);
+        }
+        notices.push(super::search_query::guidance(format!(
+            "ClinicalTrials.gov exact phrase request {params:?} returned zero trials. \
+             BioMCP tried the registry's broader name request {broader:?} once."
+        )));
+        collect(leg, &broader, query.limit())
+    };
+    let id = query.id().copied();
+    let mut result = count(id);
+    if let Some(id) = id
+        && result
+            .as_ref()
+            .is_ok_and(|found| found.counts.trials_matched == 0)
     {
-        params.insert("query.cond".into(), format!("({condition})"));
+        match super::alias::resolve(leg, id) {
+            Ok(Some(canonical)) => {
+                result = count(Some(canonical));
+                if result.is_ok() {
+                    notices.push(super::alias_notice(id, canonical));
+                }
+            }
+            Ok(None) => {}
+            Err(error) => result = Err(error),
+        }
     }
-    params.insert("fields".into(), FIELDS.into());
-    params.insert("pageSize".into(), PAGE_SIZE.to_string());
-    let (counts, matched, read) = read_pages(leg, params)?;
-    let facilities_total = counts.len() as u64;
-    let mut rows: Vec<_> = counts.into_iter().collect();
+    (result, notices)
+}
+
+fn collect(
+    leg: &Leg<'_>,
+    params: &BTreeMap<String, String>,
+    limit: u32,
+) -> Result<SiteCounts, RequestError> {
+    let pages = read_pages(leg, params.clone())?;
+    let facilities_total = pages.sites.len() as u64;
+    let mut rows: Vec<_> = pages.sites.into_iter().collect();
     // The key order already sorts by name, city and country; a stable sort keeps it within a count.
     rows.sort_by_key(|(_, trials)| std::cmp::Reverse(*trials));
-    rows.truncate(query.limit() as usize);
-    Ok(TrialSiteCounts {
-        trials_matched: matched,
-        trials_read: read,
+    rows.truncate(limit as usize);
+    let counts = TrialSiteCounts {
+        trials_matched: pages.matched,
+        trials_read: pages.read,
         facilities_total,
         facilities: rows
             .into_iter()
@@ -105,20 +157,44 @@ pub fn site_count(
                 trials,
             })
             .collect(),
+    };
+    Ok(SiteCounts {
+        counts,
+        unread: pages.unread,
     })
 }
 
-/// Each site's trial count, the registry's matched total and the trials read, page by page.
+/// What the registry's pages held, up to the first later page that failed.
+struct Pages {
+    /// Each site's trial count.
+    sites: BTreeMap<Key, u64>,
+    /// The registry's total for the search.
+    matched: u64,
+    /// The trials read.
+    read: u64,
+    unread: Option<RequestError>,
+}
+
+/// Read page by page. Only the first page can refuse the search. A part that can't state how many
+/// trials it leaves out is a bad reply, not an answer.
 fn read_pages(
     leg: &Leg<'_>,
     mut params: BTreeMap<String, String>,
-) -> Result<(BTreeMap<Key, u64>, u64, u64), RequestError> {
+) -> Result<Pages, RequestError> {
     let mut counts = BTreeMap::<Key, u64>::new();
     let mut matched = None;
     let mut seen_trials = BTreeSet::new();
     let mut seen_tokens = BTreeSet::new();
+    let mut unread = None;
     loop {
-        let page = fetch(leg, &params)?;
+        let page = match fetch(leg, &params) {
+            Ok(page) => page,
+            Err(error) if !seen_tokens.is_empty() => {
+                unread = Some(error);
+                break;
+            }
+            Err(error) => return Err(error),
+        };
         if let Some(total) = page.total_count {
             if matched.is_some_and(|earlier| earlier != total) {
                 return Err(bad_page());
@@ -143,9 +219,18 @@ fn read_pages(
     }
     let read = seen_trials.len() as u64;
     let matched = matched
-        .filter(|&total| total == read)
+        .filter(|&total| total == read || (unread.is_some() && total > read))
         .ok_or_else(bad_page)?;
-    Ok((counts, matched, read))
+    // A failed page after an empty match contradicts it, and zero is never a part.
+    if unread.is_some() && read == 0 {
+        return Err(bad_page());
+    }
+    Ok(Pages {
+        sites: counts,
+        matched,
+        read,
+        unread,
+    })
 }
 
 fn bad_page() -> RequestError {

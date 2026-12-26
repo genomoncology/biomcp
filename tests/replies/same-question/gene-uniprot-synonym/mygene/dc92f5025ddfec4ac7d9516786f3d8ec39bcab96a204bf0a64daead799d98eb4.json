@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "4b2126efbc1de6d3a7a5f88574cc7d436a5d6ae7b0e5d4ca5b43d3c13ff6c4ef"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798293712,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 360,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"1487","HGNC":"2494","_id":"1487","_version":2,"entrezgene":"1487","genomic_pos":{"chr":"4","end":1250333,"ensemblgene":"ENSG00000159692","start":1211434,"strand":-1},"genomic_pos_hg19":{"chr":"4","end":1243741,"start":1205236,"strand":-1},"summary":"This gene encodes a protein that binds to the C-terminus of adenovirus E1A proteins. This phosphoprotein is a transcriptional repressor and may play a role during cellular proliferation. This protein and the product of a second closely related gene, CTBP2, can dimerize. Both proteins can also interact with a polycomb group protein complex which participates in regulation of gene expression during development. Alternative splicing of transcripts from this gene results in multiple transcript variants. [provided by RefSeq, Jul 2008]."}]
+      }
+    }
+  ]
+}

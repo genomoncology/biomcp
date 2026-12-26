@@ -1,0 +1,15 @@
+feature: trial-search
+story: Both views follow the registry's replacement for an obsolete trial ID.
+live_check: Alias from trial/obsolete-id with synthetic trial and site projections.
+replay: trial/site-count-selectors
+steps:
+  - run: [--format, json, search, trial, --id, NCT01141231]
+    expect:
+      /status: complete
+      /page/total: 1
+      /result/items/0/nct_id: NCT02589938
+  - run: [--format, json, search, trial, --id, NCT01141231, --site-count]
+    expect:
+      /status: complete
+      /result/site_counts/trials_matched: 1
+      /sources/0/notices/*/message: {includes: "ClinicalTrials.gov lists NCT01141231 as an obsolete alias for NCT02589938."}

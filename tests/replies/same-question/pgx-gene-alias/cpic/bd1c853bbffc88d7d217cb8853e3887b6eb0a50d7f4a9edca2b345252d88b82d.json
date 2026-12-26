@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=%2A&genesymbol=eq.GBA&order=pairid.asc&limit=5&offset=1",
+  "exchanges": [
+    {
+      "fetched": 1798294603,
+      "status": 206,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "*/1",
+      "delay_ms": 95,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": []
+      }
+    }
+  ]
+}

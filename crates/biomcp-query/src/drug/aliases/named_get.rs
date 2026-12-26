@@ -1,6 +1,6 @@
 //! Retry a drug get or DDInter partner lookup using source-stated names.
 use super::{
-    alias_lookup::{Stated, usable, with_aliases},
+    alias_lookup::{Retry, Stated, usable, with_aliases},
     label_fallback,
     name_evidence::{Evidence, recovery},
 };
@@ -236,10 +236,16 @@ fn get_named_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
             resolved.evidence,
         )
     } else {
+        let retry = if query.source() == DrugSource::FdaDrugRecall {
+            Retry::Exact(super::alias_lookup::searched_group(out, query.source()))
+        } else {
+            Retry::Plain
+        };
         let (found, stated, evidence) = with_aliases(
             &within(cx, deadline.remaining()),
             input,
             query.source(),
+            retry,
             |stated, name, evidence| {
                 let cx = &within(cx, deadline.remaining());
                 retry_name(cx, queries, stated, name, evidence)
@@ -535,19 +541,25 @@ pub(in crate::drug) fn partner<T>(
     input: &Text,
     mut attempt: impl FnMut(&Text) -> Option<T>,
 ) -> (Option<T>, Aliased) {
-    let (found, _, evidence) = with_aliases(cx, input, DrugSource::Ddinter, |stated, name, _| {
-        attempt(name).map(|found| {
-            let message = format!(
-                "DDInter's files name no drug {:?}. {} record {} supplies the name {:?}; \
+    let (found, _, evidence) = with_aliases(
+        cx,
+        input,
+        DrugSource::Ddinter,
+        Retry::Plain,
+        |stated, name, _| {
+            attempt(name).map(|found| {
+                let message = format!(
+                    "DDInter's files name no drug {:?}. {} record {} supplies the name {:?}; \
                  the partner is DDInter's drug by that name.",
-                input.as_str(),
-                stated.source,
-                stated.id,
-                name.as_str()
-            );
-            (found, message)
-        })
-    });
+                    input.as_str(),
+                    stated.source,
+                    stated.id,
+                    name.as_str()
+                );
+                (found, message)
+            })
+        },
+    );
     let (found, message) = match found {
         Some((found, message)) => (Some(found), message),
         None => (
@@ -575,24 +587,25 @@ pub(in crate::drug) fn listing_name<T>(
     mut attempt: impl FnMut(&Text) -> Option<T>,
 ) -> (Option<T>, Aliased) {
     let selected = DrugSource::WhoEml;
-    let (found, _, mut evidence) = with_aliases(cx, input, selected, |stated, name, _| {
-        if stated.preferred() != Some(name) {
-            return None;
-        }
-        // Once a source identifies the drug and supplies its preferred name, use that name
-        // for one eEML search. Alternate names can include a long list of research codes.
-        let found = attempt(name).map(|found| {
-            let message = format!(
-                "{} record {} supplies the name {:?} for {:?}; the eEML lists that name.",
-                stated.source,
-                stated.id,
-                name.as_str(),
-                input.as_str()
-            );
-            (found, message)
+    let (found, _, mut evidence) =
+        with_aliases(cx, input, selected, Retry::Plain, |stated, name, _| {
+            if stated.preferred() != Some(name) {
+                return None;
+            }
+            // Once a source identifies the drug and supplies its preferred name, use that name
+            // for one eEML search. Alternate names can include a long list of research codes.
+            let found = attempt(name).map(|found| {
+                let message = format!(
+                    "{} record {} supplies the name {:?} for {:?}; the eEML lists that name.",
+                    stated.source,
+                    stated.id,
+                    name.as_str(),
+                    input.as_str()
+                );
+                (found, message)
+            });
+            Some(found)
         });
-        Some(found)
-    });
     // These are the sources of the name lookups. Carried MyChem cross-references did not
     // have separate requests and add no detail about the WHO lookup.
     evidence.sources.retain(|row| {
@@ -743,5 +756,4 @@ pub(super) fn hint(
             fresh,
         ));
     }
-    status::search_for(out, &[selected.source()]);
 }

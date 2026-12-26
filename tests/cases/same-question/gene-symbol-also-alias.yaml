@@ -1,8 +1,8 @@
 {
   "feature": "gene-identity",
-  "story": "A pathologist types TTF1 meaning the lung marker, and a researcher types MST1 meaning the kinase. By HGNC's rules each symbol names its own gene, TTF1 and MST1, so the answer stays complete for that gene; the reply says HGNC also lists the symbol as an alias of NKX2-1 or STK4, and get gene offers that gene next. Every command that takes a gene says the same.",
+  "story": "A pathologist types TTF1 meaning the lung marker, and a researcher types MST1 meaning the kinase. By HGNC's rules each symbol names its own gene, TTF1 and MST1, so the answer stays complete for that gene; the reply says HGNC also lists the symbol as an alias of NKX2-1 or STK4, and get gene offers that gene next. Protein search keeps both reviewed hits and says the name can be a synonym.",
   "live_check": "public",
-  "verified": "Recorded live from the public sources on 2026-12-09; HGNC rows trimmed to the genes the case names. Before 1430, get gene TTF1 and get gene MST1 were complete with no notice and no step to NKX2-1 or STK4.",
+  "verified": "Recorded live from the public sources on 2026-12-09; HGNC rows trimmed to the genes the case names. Before 1430, get gene TTF1 and get gene MST1 were complete with no notice and no step to NKX2-1 or STK4. The reviewed human gene_exact:MST1 page was recorded on 2026-12-26.",
   "replay": "same-question/gene-symbol-also-alias",
   "steps": [
     {
@@ -68,7 +68,39 @@
       "expect": {
         "/status": "complete",
         "/sources/0/source": "hgnc",
-        "/sources/0/notices/0/message": "TTF1 is also an HGNC alias of NKX2-1; this answer is for TTF1."
+        "/sources/0/notices/0/message": "TTF1 is also an HGNC alias of NKX2-1. UniProt was searched for TTF1. Results can include genes that list TTF1 as a synonym.",
+        "/page/total": 2,
+        "/result/items/0/protein/accession": "P43699"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "protein",
+        "--gene",
+        "MST1",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/0/message": "MST1 is also an HGNC alias of STK4. UniProt was searched for MST1. Results can include genes that list MST1 as a synonym.",
+        "/page/total": 2,
+        "/result/items/0/protein/accession": "Q13043"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "protein",
+        "--gene",
+        "NF15S2",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/0/message": "NF15S2 is an HGNC alias of MST1. MST1 is also an HGNC alias of STK4. UniProt was searched for MST1. Results can include genes that list MST1 as a synonym."
       }
     }
   ],

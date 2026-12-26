@@ -1,0 +1,27 @@
+feature: trial-search
+story: Each pair can replay only with identical registry filters. Only the returned fields and page size change for a site count.
+live_check: Synthetic registry requests and responses. Reuses the trial/gene-notices HGNC subset and same-question/obo-ids melanoma annotation.
+replay: trial/site-count-selectors
+steps:
+  - run: [--format, json, search, trial, survival, --condition, melanoma, --condition, lung cancer, --intervention, pembrolizumab, --intervention, nivolumab, --keyword, survival, --keyword, quality of life, --exact-term, --country, USA, --status, COMPLETED, --phase, "1", --study-type, INTERVENTIONAL, --sex, ALL, --age, "50", --sponsor-type, other, --updated-since, "2020-01-01", --updated-until, "2025-12-31", --has-results]
+    mcp: [search, trial, survival, --condition, melanoma, --condition, lung cancer, --intervention, pembrolizumab, --intervention, nivolumab, --keyword, survival, --keyword, quality of life, --exact-term, --country, USA, --status, COMPLETED, --phase, "1", --study-type, INTERVENTIONAL, --sex, ALL, --age, "50", --sponsor-type, other, --updated-since, "2020-01-01", --updated-until, "2025-12-31", --has-results]
+    expect: &one_trial
+      /status: complete
+      /page/total: 1
+  - run: [--format, json, search, trial, survival, --condition, melanoma, --condition, lung cancer, --intervention, pembrolizumab, --intervention, nivolumab, --keyword, survival, --keyword, quality of life, --exact-term, --country, USA, --status, COMPLETED, --phase, "1", --study-type, INTERVENTIONAL, --sex, ALL, --age, "50", --sponsor-type, other, --updated-since, "2020-01-01", --updated-until, "2025-12-31", --has-results, --site-count]
+    mcp: [search, trial, survival, --condition, melanoma, --condition, lung cancer, --intervention, pembrolizumab, --intervention, nivolumab, --keyword, survival, --keyword, quality of life, --exact-term, --country, USA, --status, COMPLETED, --phase, "1", --study-type, INTERVENTIONAL, --sex, ALL, --age, "50", --sponsor-type, other, --updated-since, "2020-01-01", --updated-until, "2025-12-31", --has-results, --site-count]
+    expect: &one_site
+      /status: complete
+      /result/site_counts/trials_matched: 1
+  - run: [--format, json, search, trial, --condition-id, "MONDO:0005105", --gene, BRAF, --variant, V600E, --criteria, melanoma, --exact-term, --lat, "42.3601", --lon, "-71.0589", --distance, 50mi]
+    mcp: [search, trial, --condition-id, "MONDO:0005105", --gene, BRAF, --variant, V600E, --criteria, melanoma, --exact-term, --lat, "42.3601", --lon, "-71.0589", --distance, 50mi]
+    expect: *one_trial
+  - run: [--format, json, search, trial, --condition-id, "MONDO:0005105", --gene, BRAF, --variant, V600E, --criteria, melanoma, --exact-term, --lat, "42.3601", --lon, "-71.0589", --distance, 50mi, --site-count]
+    mcp: [search, trial, --condition-id, "MONDO:0005105", --gene, BRAF, --variant, V600E, --criteria, melanoma, --exact-term, --lat, "42.3601", --lon, "-71.0589", --distance, 50mi, --site-count]
+    expect: *one_site
+  - run: [--format, json, search, trial, --variant, G12C, --criteria, G12C, --acronym, SURMOUNT, --official-title, obesity, --why-stopped, slow enrollment]
+    mcp: [search, trial, --variant, G12C, --criteria, G12C, --acronym, SURMOUNT, --official-title, obesity, --why-stopped, slow enrollment]
+    expect: *one_trial
+  - run: [--format, json, search, trial, --variant, G12C, --criteria, G12C, --acronym, SURMOUNT, --official-title, obesity, --why-stopped, slow enrollment, --site-count]
+    mcp: [search, trial, --variant, G12C, --criteria, G12C, --acronym, SURMOUNT, --official-title, obesity, --why-stopped, slow enrollment, --site-count]
+    expect: *one_site

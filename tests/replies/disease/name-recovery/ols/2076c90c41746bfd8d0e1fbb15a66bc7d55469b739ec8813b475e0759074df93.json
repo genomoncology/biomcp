@@ -1,0 +1,60 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=Huntington%20disease&rows=5&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "fetched": 1798288024,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 233,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0007739",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0007739",
+        "label": "Huntington disease",
+        "obo_id": "MONDO:0007739"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0011487",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0011487",
+        "label": "Huntington disease-like 3",
+        "obo_id": "MONDO:0011487"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0018425",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0018425",
+        "label": "Huntington disease-like syndrome due to C9ORF72 expansions",
+        "obo_id": "MONDO:0018425"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0011671",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0011671",
+        "label": "Huntington disease-like 2",
+        "obo_id": "MONDO:0011671"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0011299",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0011299",
+        "label": "Huntington disease-like 1",
+        "obo_id": "MONDO:0011299"
+       }
+      ],
+      "numFound": 14,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

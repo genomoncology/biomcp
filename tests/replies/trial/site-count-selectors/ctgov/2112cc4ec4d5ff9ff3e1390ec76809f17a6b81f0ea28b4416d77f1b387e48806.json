@@ -1,0 +1,40 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&filter.advanced=AREA%5BAcronym%5D%22SURMOUNT%22%20AND%20AREA%5BOfficialTitle%5D%22obesity%22%20AND%20AREA%5BEligibilityCriteria%5D%28%22G12C%22%20OR%20%22Gly12Cys%22%20OR%20%22p.G12C%22%20OR%20%22p.Gly12Cys%22%29%20AND%20AREA%5BWhyStopped%5D%28%22slow%22%20AND%20%22enrollment%22%29&pageSize=10&query.term=%28%28G12C%29%20OR%20%22G12C%22%20OR%20%22Gly12Cys%22%20OR%20%22p.G12C%22%20OR%20%22p.Gly12Cys%22%20OR%20AREA%5BEligibilityCriteria%5D%28%22G12C%22%20OR%20%22Gly12Cys%22%20OR%20%22p.G12C%22%20OR%20%22p.Gly12Cys%22%29%29",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 1,
+          "studies": [
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT03000001",
+                  "briefTitle": "Synthetic trial"
+                },
+                "statusModule": {
+                  "overallStatus": "COMPLETED"
+                },
+                "conditionsModule": {
+                  "conditions": [
+                    "melanoma",
+                    "lung cancer"
+                  ]
+                }
+              },
+              "hasResults": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

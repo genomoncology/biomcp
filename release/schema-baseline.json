@@ -1,7 +1,7 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "status": "release-candidate",
-  "source_commit": "683d1261dadeaa86d4270d197aa057ddb8bd31ec",
+  "source_commit": "1fb0fe804be996c058096b96af1b5ba99a6f74bc",
   "archive": "schema-baseline.tar.gz",
   "sha256": "f5a650a5df346c07dbfdeb6685a1bec21e514706f63dcd8d4826da1d078525ed",
   "schemas": [

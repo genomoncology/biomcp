@@ -1,0 +1,21 @@
+feature: disease-ols
+story: A page retains the source order with IRI-only, short-form-only and missing IDs.
+live_check: Response-only controls derived from the recorded fever pages.
+replay: disease/ols-identity
+steps:
+  - run: [search, disease, fever, --limit, '2']
+    expect:
+      /status: complete
+      /page: {equals: {offset: 0, returned: 2, total: 125}}
+      /result/items/*/concept/id: ["MONDO:0001195", "MONDO:0005991"]
+      /next/2/kind: page
+      /next/2/args: [search, disease, fever, --limit, '2', --offset, '2']
+  - follow: page
+    expect:
+      /status: partial
+      /page: {equals: {offset: 2, returned: 2, total: 125}}
+      /result/items/0/concept/id: "MONDO:0020501"
+      /result/items/1/concept: {omits: [id]}
+      /result/items/1/concept/label: Colorado tick fever
+      /sources/0/notices/0/message: OLS returned 1 row without a usable identifier on this page.
+      /next/*/kind: [disambiguate, page]

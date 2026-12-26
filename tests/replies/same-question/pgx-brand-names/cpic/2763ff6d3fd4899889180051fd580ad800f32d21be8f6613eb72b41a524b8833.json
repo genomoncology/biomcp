@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=%2A&drugname=imatch.%5ECoumadin%24&order=pairid.asc&limit=5&offset=7",
+  "exchanges": [
+    {
+      "fetched": 1798294446,
+      "status": 416,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "*/0",
+      "delay_ms": 259,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"code":"PGRST103","details":"An offset of 7 was requested, but there are only 0 rows.","hint":null,"message":"Requested range not satisfiable"}
+      }
+    }
+  ]
+}

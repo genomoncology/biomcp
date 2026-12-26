@@ -1,0 +1,11 @@
+feature: drug-fda-safety-signals
+story: An unread quarter prevents confirmation of an empty search.
+live_check: Synthetic FDA current and archive index plus retained report.
+replay: drug/safety-signals-archive
+cache_acquired: 42
+steps:
+  - run: [search, drug, Nonexistent medicine, --source, fda-safety-signals]
+    expect:
+      /status: partial
+      "": {omits: [page, result]}
+      /next/0/args: [sync, fda-safety-signals]

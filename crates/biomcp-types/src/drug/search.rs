@@ -318,6 +318,13 @@ impl DrugSearch {
         query.0.query = Some(name);
         query
     }
+    /// Search a remaining alias on its own, without the original name group's continuation.
+    pub fn with_exact_name(&self, name: Text) -> Self {
+        let mut query = self.with_name(name);
+        query.0.exact_term = true;
+        query.0.name_snapshot = None;
+        query
+    }
     /// Switch a drug name search to an indication search on the same source, from the first page.
     pub fn as_indication(&self, indication: Text) -> Result<Self, QueryInvalid> {
         let mut fields = self.0.clone();
@@ -617,10 +624,18 @@ const WIDENING: [DrugSource; 6] = [
     DrugSource::FdaDsc,
 ];
 
+impl DrugSource {
+    /// A retry on one of these sources must keep the alternate name literal,
+    /// even when the original query took a shortcut before building a group.
+    pub fn searches_name_groups(self) -> bool {
+        WIDENING.contains(&self)
+    }
+}
+
 fn widens(fields: &SearchFields) -> bool {
     let source = fields.source.effective();
     !fields.exact_term
-        && WIDENING.contains(&source)
+        && source.searches_name_groups()
         && fields.query.as_ref().is_some_and(|name| {
             // A native record identifier names one record, never a drug with other names.
             if source == DrugSource::FdaCrl && super::parse_crl_application(name.as_str()).is_some()

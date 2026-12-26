@@ -1217,14 +1217,6 @@
       "reason": "Neither rule, not a publisher value: The optional disclosure or projection parses an already checked identifier or bounded text. Its absence does not remove the independently retained source record or its existing source problems."
     },
     {
-      "path": "crates/biomcp-query/src/gene/name_rule.rs",
-      "site": "uniprot_synonyms: Vec < ( Gene , GeneMatch ) > , RequestError > { let Ok ( symbol ) = text . parse : : < GeneSymbol > ( )",
-      "maximum": 1,
-      "class": "legitimate_absence",
-      "owner": "gene",
-      "reason": "Neither rule, not a publisher value: A typed name that is not a gene symbol cannot be a UniProt gene-name synonym; the reply keeps HGNC's own answer for it."
-    },
-    {
       "path": "crates/biomcp-query/src/gwas/next.rs",
       "site": "search: { let key = serde_json : : to_string ( & request ) . ok ( )",
       "maximum": 1,
@@ -1378,6 +1370,14 @@
     },
     {
       "path": "crates/biomcp-query/src/prepare.rs",
+      "site": "disease_sources: GetDisease ( q ) , . . } = action & & let Ok ( id ) = q . id ( ) . as_str ( ) .",
+      "maximum": 1,
+      "class": "legitimate_absence",
+      "owner": "prepare.rs",
+      "reason": "Neither rule, not a publisher value: This reads the ID the caller typed, only after the request was refused, to choose a better next step. An ID that is not an HP ID goes on to the ordinary refusal that names the accepted sources, so nothing is lost or read as complete."
+    },
+    {
+      "path": "crates/biomcp-query/src/prepare.rs",
       "site": "selector_error: biodata : : Text > , _ > > ( ) ; let Ok ( values ) = values else { return UsageError : : arguments ( )",
       "maximum": 1,
       "class": "migrated",
@@ -1490,19 +1490,11 @@
     },
     {
       "path": "crates/biomcp-query/src/trial.rs",
-      "site": "search: ( ) . or_else ( | | result . as_ref ( ) . ok ( )",
+      "site": "search: ( ) , result . is_err ( ) , missing ) ; if let Ok ( matches ) = result { match matches { Matches : : Rows",
       "maximum": 1,
       "class": "legitimate_absence",
       "owner": "trial.rs",
-      "reason": "Neither rule, not a publisher value: This existing optional query projection keeps its established None or fallback path. The refactor preserves the owning caller and independently retained source outcome; no new source record is silently admitted."
-    },
-    {
-      "path": "crates/biomcp-query/src/trial.rs",
-      "site": "search: mut outcome , found , identity_failed , unavailable ) ; } ; if let Ok ( page ) = result { if page . condition_word_mismatch { condition :",
-      "maximum": 1,
-      "class": "migrated",
-      "owner": "trial.rs",
-      "reason": "Neither rule, not a publisher value: This existing success or checked-selector branch retains its established failure or absence path in the owning function; it does not admit a source record by ignoring an identity error."
+      "reason": "Neither rule, not a publisher value: A failed registry request has already become the source's error and the reply's failed status before this branch, for trial rows and site counts alike. The branch only shows what a successful request returned."
     },
     {
       "path": "crates/biomcp-query/src/trial/condition.rs",

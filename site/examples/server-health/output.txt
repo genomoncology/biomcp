@@ -1,2 +1,2 @@
 {"listening":"127.0.0.1:23308"}
-{"version":"1.0.2","store":true}
+{"version":"1.0.3","store":true}

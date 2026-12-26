@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=SGK3%5BGENE%5D&retmode=json&retmax=1&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798293756,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 153,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"84","retmax":"1","retstart":"0","idlist":["4583001"],"translationset":[],"translationstack":[{"term":"SGK3[GENE]","field":"GENE","count":"84","explode":"N"},"GROUP"],"querytranslation":"SGK3[GENE]"}}
+      }
+    }
+  ]
+}

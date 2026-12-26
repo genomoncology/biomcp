@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "68c8b71562e3cc55401dba936de645484a1395ba5c51188bbf2c21f60e7ad738"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798299351,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 261,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"9560","HGNC":"24066","_id":"9560","_version":3,"entrezgene":"9560","genomic_pos":[{"chr":"17","end":36212878,"ensemblgene":"ENSG00000276070","start":36210924,"strand":1},{"chr":"HSCHR17_7_CTG4","end":447782,"ensemblgene":"ENSG00000276125","start":445828,"strand":1},{"chr":"HSCHR17_10_CTG4","end":268581,"ensemblgene":"ENSG00000282604","start":266611,"strand":1},{"chr":"HSCHR17_10_CTG4","end":167015,"ensemblgene":"ENSG00000293547","start":165061,"strand":1}],"genomic_pos_hg19":[{"chr":"17","end":34540280,"start":34538310,"strand":1},{"chr":"17","end":34641846,"start":34639793,"strand":1},{"chr":"HG75_PATCH","end":34540254,"start":34538284,"strand":1}],"summary":"This gene is one of several cytokine genes that are clustered on the q-arm of chromosome 17. Cytokines are a family of secreted proteins that function in inflammatory and immunoregulatory processes. The protein encoded by this family member is similar to the chemokine (C-C motif) ligand 4 product, which inhibits HIV entry by binding to the cellular receptor CCR5. The copy number of this gene varies among individuals, where most individuals have one to five copies. This gene copy contains a non-consensus splice acceptor site at the 3' terminal exon found in other highly similar gene copies, and it thus uses other alternative splice sites for the 3' terminal exon, resulting in multiple transcript variants. [provided by RefSeq, Apr 2014]."}]
+      }
+    }
+  ]
+}

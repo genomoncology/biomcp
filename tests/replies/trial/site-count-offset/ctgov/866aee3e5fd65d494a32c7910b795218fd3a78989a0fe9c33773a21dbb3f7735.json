@@ -1,0 +1,21 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CLocationFacility%2CLocationCity%2CLocationCountry&filter.advanced=AREA%5BLocationFacility%5D%22North%20Hospital%22&pageSize=1000",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 0,
+          "studies": []
+        }
+      }
+    }
+  ]
+}

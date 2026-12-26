@@ -1,0 +1,38 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CLocationFacility%2CLocationCity%2CLocationCountry&filter.advanced=AREA%5BEligibilityCriteria%5D%22melanoma%22&filter.geo=distance%2842.3601%2C-71.0589%2C50mi%29&pageSize=1000&query.cond=%28melanoma%29&query.term=V600E%20AND%20BRAF",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "totalCount": 1,
+          "studies": [
+            {
+              "protocolSection": {
+                "identificationModule": {
+                  "nctId": "NCT03000001"
+                },
+                "contactsLocationsModule": {
+                  "locations": [
+                    {
+                      "facility": "Example Hospital",
+                      "country": "United States"
+                    }
+                  ]
+                }
+              },
+              "hasResults": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

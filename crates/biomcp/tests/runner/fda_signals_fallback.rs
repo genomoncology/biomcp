@@ -87,7 +87,20 @@ fn quota_fallback_over_typed_mcp(env: &Environment, stub: Stub) -> Result<(), St
         ))?;
         let archive = structured(&server.next()?)?;
         if archive.get("status") != Some(&json!("partial"))
-            || archive.pointer("/result/unread_quarter_ids") != Some(&json!(["Q1 2007"]))
+            || archive.get("page").is_some()
+            || archive.get("result").is_some()
+            || !archive
+                .pointer("/sources/0/notices")
+                .and_then(Value::as_array)
+                .is_some_and(|notes| {
+                    notes.iter().any(|note| {
+                        note.get("message")
+                            .and_then(Value::as_str)
+                            .is_some_and(|message| {
+                                message.contains("archive was not checked for Q1 2007")
+                            })
+                    })
+                })
         {
             return Err(format!("expected unchecked archive reply: {archive}"));
         }

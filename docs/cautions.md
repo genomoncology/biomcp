@@ -18,6 +18,14 @@ An `unsupported` result means the reader cannot handle a feature of the PDF with
 
 A command that saves a file with `--save`, such as `article pdf`, needs `--replace` on the command line to overwrite an existing file. An MCP client over standard input can save new files but cannot use `--replace`. An HTTP server refuses every save. A saved file belongs to the caller: BioMCP keeps no download folder and no list of saved files.
 
+## Gene names
+
+BioMCP checks HGNC symbols, previous symbols and aliases first. If HGNC has no entry, BioMCP checks exact gene names in reviewed human UniProt records. For example, CISK names SGK3. CAPC names both SMC4 and LRRC26, so BioMCP offers both candidates. One UniProt record can hold several genes; a name belongs only to the gene that lists it, so H2ABBD names H2AB3, not H2AB2 from the same record.
+
+BioMCP opens a gene by a UniProt name only when that settles it. When UniProt can't be read in full, or gives the name to a gene that HGNC does not list, the reply is partial, says what is missing, offers the genes it could match and chooses none. Only after UniProt's current records show no match can commands such as `get gene` try another spelling, such as MYC for cMYC. With UniProt switched off, that spelling still works, but the reply is partial and says that UniProt's names were not checked. Article and trial searches accept exact synonyms such as HER1 for EGFR without guessing another spelling.
+
+UniProt protein searches include synonyms. Even when TTF1 is the approved symbol you searched for, a row can belong to NKX2-1, which also goes by TTF1. Check the gene names on each protein.
+
 ## Partial replies and drug-name lookups
 
 A reply's `status` says how much of the request was answered; [reply envelope values](https://biomcp.org/reference/envelope/) defines each value.

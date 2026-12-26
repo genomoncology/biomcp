@@ -1,0 +1,14 @@
+feature: trial-search
+story: An empty exact sponsor and facility match uses the broader names with the other filters intact in both views.
+live_check: Synthetic exact zero and broader match based on the trial/name-fallback requests.
+replay: trial/site-count-selectors
+steps:
+  - run: [--format, json, search, trial, --facility, MD Anderson, --sponsor, AstraZeneca, --sponsor-role, any, --phase, "1"]
+    expect:
+      /status: complete
+      /page/total: 1
+  - run: [--format, json, search, trial, --facility, MD Anderson, --sponsor, AstraZeneca, --sponsor-role, any, --phase, "1", --site-count]
+    expect:
+      /status: complete
+      /result/site_counts/trials_matched: 1
+      /sources/0/notices/1/kind: request-guidance

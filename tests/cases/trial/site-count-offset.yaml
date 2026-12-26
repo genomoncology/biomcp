@@ -1,0 +1,19 @@
+feature: trial-search
+story: A search with an offset past an empty exact sponsor or facility match finds nothing in the list, and the site count doesn't broaden the name either.
+live_check: Synthetic exact zero with three broader matches that neither view may count.
+replay: trial/site-count-offset
+steps:
+  - run: [--format, json, search, trial, --sponsor, NorthGroup, --offset, "1"]
+    expect: &empty_list
+      /status: complete
+      /page/total: 0
+      /sources/0/count: 0
+      /sources/0/notices/0/message: Separate registry release check reported 2026-10-28T00:00:00Z.
+  - run: [--format, md, search, trial, --sponsor, NorthGroup, --offset, "1", --site-count]
+    expect: &empty_count
+      '':
+        includes_all_of: ['**trials\_matched:** 0', '**trials\_read:** 0', '**status:** complete']
+  - run: [--format, json, search, trial, --facility, North Hospital, --offset, "1"]
+    expect: *empty_list
+  - run: [--format, md, search, trial, --facility, North Hospital, --offset, "1", --site-count]
+    expect: *empty_count

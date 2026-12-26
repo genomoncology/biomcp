@@ -29,6 +29,21 @@ pub(super) fn resolved_parameters(
     params
 }
 
+/// Whether the search walks past an offset itself: a token already starts there, and a total has
+/// no rows to skip.
+fn skips_rows(query: &TrialSearch) -> bool {
+    query.offset() > 0 && query.next_page().is_none() && !query.count_only()
+}
+
+/// Whether the registry's broader sponsor and facility search follows this exact total. The list
+/// and the site count both ask here, so they never cover different trials (1676).
+pub(super) fn broadens_names(query: &TrialSearch, total: Option<u64>) -> bool {
+    total == Some(0)
+        && query.next_page().is_none()
+        && !skips_rows(query)
+        && (query.sponsor().is_some() || query.facility().is_some())
+}
+
 /// Search typed selectors with the registry name and obsolete-ID fallbacks.
 ///
 /// The search must carry the drug resolver's terms (1426), so a command that hands the
@@ -86,7 +101,7 @@ fn search_with_id(
 ) {
     let mut params = resolved_parameters(query, gene, conditions, id);
     // An offset without a page token starts where the registry's own pages reach it (1061).
-    if query.offset() > 0 && query.next_page().is_none() && !query.count_only() {
+    if skips_rows(query) {
         match super::skip::start(leg, &params, query.offset()) {
             Ok(super::skip::Start::Token(token)) => {
                 params.insert("pageToken".into(), token);
@@ -112,9 +127,9 @@ fn search_with_id(
         query.arms_for(),
     );
     let mut broader = query.broader_names();
-    let notice = if query.next_page().is_none()
-        && (query.sponsor().is_some() || query.facility().is_some())
-        && result.as_ref().is_ok_and(|page| page.total == Some(0))
+    let notice = if result
+        .as_ref()
+        .is_ok_and(|page| broadens_names(query, page.total))
     {
         // Replace only the exact name selectors. Keep resolved condition/gene
         // parameters and every other strict filter from the actual first request.

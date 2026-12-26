@@ -48,6 +48,52 @@ use biomcp_types::{
     DrugGet, DrugPage, DrugSearch, DrugSource, PageInfo, Request, Source, StepKind,
 };
 pub(crate) use openfda_label::others_unchecked;
+
+/// Finish after source-specific guidance and retries have used the native page.
+/// Coverage warnings and the date of a fully read snapshot do not imply missing rows.
+pub(crate) fn finish_search(selected: DrugSource, out: &mut Outcome) {
+    use biomcp_types::{ReplyData, SourceStatus};
+    let unfinished = out.dropped
+        || !out.incomplete.is_empty()
+        || out.sources.iter().any(|row| {
+            !matches!(row.status(), SourceStatus::Stale(None)) && status::lookup_unread(row)
+        });
+    let Some(page) = &out.page else { return };
+    if !unfinished || out.status() == biomcp_types::Status::Failed {
+        return;
+    }
+    let empty = page.total == 0 && page.returned == 0;
+    status::item(out, true, false, true);
+    if !empty {
+        return;
+    }
+    out.page = None;
+    if let Some(row) = out
+        .sources
+        .iter_mut()
+        .find(|row| row.source == selected.source())
+    {
+        row.count = None;
+    }
+    // Dedicated page types require an integer total. The envelope permits an
+    // absent result, while the common drug page can omit just its total.
+    match &mut out.body {
+        ReplyData::DrugPage {
+            body: Some(page), ..
+        } => page.total = None,
+        ReplyData::DrugFdaPage { body, .. } => *body = None,
+        ReplyData::DrugRecallPage { body, .. } => *body = None,
+        ReplyData::DrugCrlPage { body, .. } => *body = None,
+        ReplyData::DrugSafetyCommunicationPage { body, .. } => *body = None,
+        ReplyData::DrugSafetySignalPage { body, .. } => *body = None,
+        ReplyData::DrugWithdrawalPage { body, .. } => *body = None,
+        ReplyData::DrugWhoPage { body, .. } => *body = None,
+        ReplyData::DrugPurpleBookPage { body, .. } => *body = None,
+        ReplyData::DrugPurpleBookProducts { body, .. } => *body = None,
+        _ => {}
+    }
+}
+
 /// Search an openFDA drug source and name each typed value sent as other words (0841).
 fn openfda_search(cx: &Ctx<'_>, query: &DrugSearch, named_first: bool) -> Option<Outcome> {
     let (mut out, source, values) = match query.source() {

@@ -207,8 +207,18 @@ pub(crate) fn named_genes(
     leg: &Leg<'_>,
     text: &str,
 ) -> Result<Mapped<Vec<(Gene, GeneMatch)>>, RequestError> {
+    lookup_name(leg, text).map(|(genes, _)| genes)
+}
+
+type Matches = Mapped<Vec<(Gene, GeneMatch)>>;
+
+/// Only a genuine miss may trigger another lookup. Withdrawn names have no current
+/// genes either, but HGNC has already answered them.
+pub(crate) fn lookup_name(leg: &Leg<'_>, text: &str) -> Result<(Matches, bool), RequestError> {
     let input = GeneInput::new(text).map_err(|_| biomcp_fetch::InputError::Serialization)?;
     let resolved = resolve(leg, &input)?;
+    let missing = matches!(resolved.value, GeneResolution::NotFound {})
+        && resolved.refusals == biomcp_adapters::Refusal::None;
     let mut problems = resolved.problems;
     let value = match resolved.value {
         GeneResolution::Resolved { gene, r#match } => vec![(*gene, r#match)],
@@ -230,11 +240,14 @@ pub(crate) fn named_genes(
         }
         _ => Vec::new(),
     };
-    Ok(Mapped {
-        refusals: resolved.refusals,
-        value,
-        problems,
-    })
+    Ok((
+        Mapped {
+            refusals: resolved.refusals,
+            value,
+            problems,
+        },
+        missing,
+    ))
 }
 
 /// Say which approved symbol a typed alias, previous symbol or other letter case stands for.
@@ -243,17 +256,11 @@ pub(crate) fn named_note(text: &str, genes: &[(Gene, GeneMatch)]) -> Option<Stri
     if symbols.as_slice() == [text] {
         return None;
     }
-    let kind = |matched: &GeneMatch| match matched.kind {
-        MatchKind::Alias => "an HGNC alias of",
-        MatchKind::PreviousSymbol => "a previous HGNC symbol of",
-        _ => "another letter case of the HGNC symbol",
-    };
     match genes {
         [] => None,
         [(gene, matched)] => Some(format!(
-            "{text} is {} {}; this answer is for {}.",
-            kind(matched),
-            gene.symbol,
+            "{}; this answer is for {}.",
+            name_fact(text, gene, matched),
             gene.symbol
         )),
         _ => Some(format!(
@@ -262,6 +269,15 @@ pub(crate) fn named_note(text: &str, genes: &[(Gene, GeneMatch)]) -> Option<Stri
             symbols.join(", ")
         )),
     }
+}
+
+pub(super) fn name_fact(text: &str, gene: &Gene, matched: &GeneMatch) -> String {
+    let kind = match matched.kind {
+        MatchKind::Alias => "an HGNC alias of",
+        MatchKind::PreviousSymbol => "a previous HGNC symbol of",
+        _ => "another letter case of the HGNC symbol",
+    };
+    format!("{text} is {kind} {}", gene.symbol)
 }
 
 /// Other current genes that HGNC lists the approved symbol `gene` answers for as an alias or
@@ -301,6 +317,22 @@ pub(crate) fn also_named(
 /// this answer is for the symbol's own gene; `next` adds that the reply's next step opens the
 /// other gene.
 pub(crate) fn also_note(gene: &Gene, others: &[(Gene, GeneMatch)], next: bool) -> Option<String> {
+    let fact = also_fact(gene, others)?;
+    let symbol = gene.symbol.as_str();
+    let tail = if next {
+        let which = if others.len() == 1 {
+            "that gene"
+        } else {
+            "each"
+        };
+        format!("; this answer is for {symbol}, and next opens {which}.")
+    } else {
+        format!("; this answer is for {symbol}.")
+    };
+    Some(format!("{fact}{tail}"))
+}
+
+pub(super) fn also_fact(gene: &Gene, others: &[(Gene, GeneMatch)]) -> Option<String> {
     let list = |kind: MatchKind| {
         let symbols: Vec<&str> = others
             .iter()
@@ -319,16 +351,5 @@ pub(crate) fn also_note(gene: &Gene, others: &[(Gene, GeneMatch)], next: bool) -
     if parts.is_empty() {
         return None;
     }
-    let symbol = gene.symbol.as_str();
-    let tail = if next {
-        let which = if others.len() == 1 {
-            "that gene"
-        } else {
-            "each"
-        };
-        format!("; this answer is for {symbol}, and next opens {which}.")
-    } else {
-        format!("; this answer is for {symbol}.")
-    };
-    Some(format!("{symbol} is also {}{tail}", parts.join(" and ")))
+    Some(format!("{} is also {}", gene.symbol, parts.join(" and ")))
 }

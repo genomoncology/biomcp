@@ -1,0 +1,27 @@
+feature: trial-search
+story: A drug lookup that uses up its time leaves both answers partial and names the unfinished input. The site count keeps the trials it could read.
+live_check: Synthetic timed MyChem reply from search/drug-names/budget with one registry trial and one site.
+replay: trial/site-count-selectors
+config:
+  command_timeout_seconds: 2
+  disable_sources: [chembl, openfda-label]
+steps:
+  - run: [--format, json, search, trial, --intervention, Opdivo, --intervention, Libtayo, --condition, melanoma]
+    expect:
+      /status: partial
+      /page/total: 1
+      /sources/0/notices/*/input: {includes: Libtayo}
+  - run: [--format, json, search, trial, --intervention, Opdivo, --intervention, Libtayo, --condition, melanoma, --site-count]
+    expect:
+      /status: partial
+      /result/site_counts/trials_matched: 1
+      /result/site_counts/facilities/0/trials: 1
+      /sources/0/source: mychem
+      /sources/0/reason: deadline-exceeded
+      /sources/0/notices/*/input: {includes: Libtayo}
+      /incomplete/*/source: {includes: mychem}
+  - run: [--format, json, search, trial, --intervention, Opdivo, --intervention, Libtayo, --condition, melanoma, --site-count, --exact-term]
+    expect:
+      /status: complete
+      /result/site_counts/trials_matched: 1
+      /sources/*/source: [ctgov]

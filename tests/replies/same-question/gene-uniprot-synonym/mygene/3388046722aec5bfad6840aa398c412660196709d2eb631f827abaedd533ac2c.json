@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "653844a4eec3e36f76061dc824a9226d7a325729ca3f233e87a90fea495f4a5f"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798293693,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 247,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"23678","HGNC":"10812","_id":"23678","_version":2,"entrezgene":"23678","genomic_pos":{"chr":"8","end":66862022,"ensemblgene":"ENSG00000104205","start":66712484,"strand":1},"genomic_pos_hg19":[{"chr":"8","end":67772707,"start":67579831,"strand":1},{"chr":"8","end":67774257,"start":67624653,"strand":1}],"summary":"This gene is a member of the Ser/Thr protein kinase family and encodes a phosphoprotein with a PX (phox homology) domain. The protein phosphorylates several target proteins and has a role in neutral amino acid transport and activation of potassium and chloride channels. Alternate transcriptional splice variants, encoding different isoforms, have been characterized. [provided by RefSeq, Jul 2008]."}]
+      }
+    }
+  ]
+}

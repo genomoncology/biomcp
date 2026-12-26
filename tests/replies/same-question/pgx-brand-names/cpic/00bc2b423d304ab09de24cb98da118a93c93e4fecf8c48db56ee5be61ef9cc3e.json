@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/pair_view?select=%2A&drugname=imatch.%5EPlavix%24&order=pairid.asc&limit=1&offset=1",
+  "exchanges": [
+    {
+      "fetched": 1798294452,
+      "status": 416,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "*/0",
+      "delay_ms": 124,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"code":"PGRST103","details":"An offset of 1 was requested, but there are only 0 rows.","hint":null,"message":"Requested range not satisfiable"}
+      }
+    }
+  ]
+}

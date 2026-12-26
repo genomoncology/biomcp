@@ -1,0 +1,14 @@
+feature: disease-ols
+story: A phenotype ID entered as a disease leads to the phenotype card.
+live_check: Local argument validation with a synthetic phenotype card.
+replay: disease/phenotype-id
+steps:
+  - run: [get, disease, "HP:0002047"]
+    exit: 2
+    is_error: true
+    expect:
+      /next/0/args: [get, phenotype, "HP:0002047"]
+  - follow: configure
+    expect:
+      /status: complete
+      /result/term/returned_id: "HP:0002047"

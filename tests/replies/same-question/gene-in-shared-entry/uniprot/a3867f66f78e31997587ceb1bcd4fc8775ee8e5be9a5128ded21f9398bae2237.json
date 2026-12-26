@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3AH2ABBD%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1798299333,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 1,
+        "next": null
+      },
+      "delay_ms": 568,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"P0C5Z0","uniProtkbId":"H2AB2_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Histone H2A-Bbd type 2/3"}},"alternativeNames":[{"fullName":{"value":"H2A Barr body-deficient"},"shortNames":[{"value":"H2A.Bbd"}]}]},"genes":[{"geneName":{"evidences":[{"evidenceCode":"ECO:0000312","source":"HGNC","id":"HGNC:18298"}],"value":"H2AB2"},"synonyms":[{"evidences":[{"evidenceCode":"ECO:0000312","source":"HGNC","id":"HGNC:18298"}],"value":"H2AFB2"}]},{"geneName":{"evidences":[{"evidenceCode":"ECO:0000312","source":"HGNC","id":"HGNC:14455"}],"value":"H2AB3"},"synonyms":[{"value":"H2ABBD"},{"value":"H2AFB"},{"evidences":[{"evidenceCode":"ECO:0000312","source":"HGNC","id":"HGNC:14455"}],"value":"H2AFB3"}]}],"sequence":{"length":115},"extraAttributes":{"uniParcId":"UPI0000070AC4"}}]}
+      }
+    }
+  ]
+}

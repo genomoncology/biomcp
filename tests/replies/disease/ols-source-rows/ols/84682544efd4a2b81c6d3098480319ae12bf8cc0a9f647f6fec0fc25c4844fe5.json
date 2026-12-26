@@ -1,0 +1,60 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=seizure&rows=5&start=0&ontology=doid&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "fetched": 1798288100,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 141,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0111294",
+        "ontology_name": "doid",
+        "short_form": "DOID_0111294",
+        "label": "generalized epilepsy with febrile seizures plus 2",
+        "obo_id": "DOID:0111294"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0111296",
+        "ontology_name": "doid",
+        "short_form": "DOID_0111296",
+        "label": "generalized epilepsy with febrile seizures plus 10",
+        "obo_id": "DOID:0111296"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0111301",
+        "ontology_name": "doid",
+        "short_form": "DOID_0111301",
+        "label": "generalized epilepsy with febrile seizures plus 9",
+        "obo_id": "DOID:0111301"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0111302",
+        "ontology_name": "doid",
+        "short_form": "DOID_0111302",
+        "label": "generalized epilepsy with febrile seizures plus 1",
+        "obo_id": "DOID:0111302"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/DOID_0111293",
+        "ontology_name": "doid",
+        "short_form": "DOID_0111293",
+        "label": "generalized epilepsy with febrile seizures plus 4",
+        "obo_id": "DOID:0111293"
+       }
+      ],
+      "numFound": 88,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

@@ -229,16 +229,30 @@ fn gene<'a>(
             named.settle(out, biodata::text!("/query/gene"));
             return Ok(None);
         }
+        // No cohort is read for a gene name UniProt left unsettled either.
+        crate::gene::GeneName::Failed if named.gap.is_some() => {
+            status::item(out, true, false, true);
+            named.settle(out, biodata::text!("/query/gene"));
+            return Ok(None);
+        }
         _ => None,
     };
+    if let Some((source, reason)) = named.gap {
+        status::missing(out, biodata::text!("/query/gene"), source, reason);
+    }
     let failed = matches!(named.name, crate::gene::GeneName::Failed);
     let skipped = matches!(named.name, crate::gene::GeneName::Skipped);
-    out.sources.push(named.source.unwrap_or_else(|| {
+    let mut source = named.source.unwrap_or_else(|| {
         biomcp_adapters::registry::outcome(
             Source::Hgnc,
             biomcp_types::SourceStatus::Skipped(Some(Reason::Disabled)),
         )
-    }));
+    });
+    if let Some(unchecked) = named.unchecked {
+        source.guide(unchecked);
+    }
+    out.sources.push(source);
+    out.sources.extend(named.synonyms);
     if let Some(id) = found {
         return Ok(Some(id));
     }

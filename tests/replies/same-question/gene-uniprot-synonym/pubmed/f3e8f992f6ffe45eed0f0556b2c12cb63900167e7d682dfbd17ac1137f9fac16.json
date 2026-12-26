@@ -1,0 +1,123 @@
+{
+  "method": "POST",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "da7161c214fc1a6d28d6477e20f2fb675e4c049d7ca3114159f8ad2f680239a1"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798293767,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 98,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "header": {
+            "type": "esummary",
+            "version": "0.3"
+          },
+          "result": {
+            "uids": [
+              "32124699"
+            ],
+            "32124699": {
+              "uid": "32124699",
+              "pubdate": "2020",
+              "epubdate": "",
+              "source": "Curr Top Med Chem",
+              "title": "Review on Epidermal Growth Factor Receptor (EGFR) Structure, Signaling Pathways, Interactions, and Recent Updates of EGFR Inhibitors.",
+              "sorttitle": "review on epidermal growth factor receptor egfr structure signaling pathways interactions and recent updates of egfr inhibitors",
+              "volume": "20",
+              "issue": "10",
+              "pages": "815-834",
+              "lang": [
+                "eng"
+              ],
+              "nlmuniqueid": "101119673",
+              "issn": "1568-0266",
+              "essn": "1873-4294",
+              "pubtype": [
+                "Journal Article",
+                "Review"
+              ],
+              "recordstatus": "PubMed - indexed for MEDLINE",
+              "pubstatus": "4",
+              "articleids": [
+                {
+                  "idtype": "pubmed",
+                  "idtypen": 1,
+                  "value": "32124699"
+                },
+                {
+                  "idtype": "doi",
+                  "idtypen": 3,
+                  "value": "10.2174/1568026620666200303123102"
+                },
+                {
+                  "idtype": "pii",
+                  "idtypen": 4,
+                  "value": "CTMC-EPUB-104976"
+                }
+              ],
+              "history": [
+                {
+                  "pubstatus": "received",
+                  "date": "2019/08/29 00:00"
+                },
+                {
+                  "pubstatus": "revised",
+                  "date": "2019/11/21 00:00"
+                },
+                {
+                  "pubstatus": "accepted",
+                  "date": "2019/12/10 00:00"
+                },
+                {
+                  "pubstatus": "pubmed",
+                  "date": "2020/03/04 06:00"
+                },
+                {
+                  "pubstatus": "medline",
+                  "date": "2021/01/09 06:00"
+                },
+                {
+                  "pubstatus": "entrez",
+                  "date": "2020/03/04 06:00"
+                }
+              ],
+              "references": [],
+              "attributes": [
+                "Has Abstract"
+              ],
+              "pmcrefcount": "",
+              "fulljournalname": "Current topics in medicinal chemistry",
+              "elocationid": "doi: 10.2174/1568026620666200303123102",
+              "doctype": "citation",
+              "srccontriblist": [],
+              "booktitle": "",
+              "medium": "",
+              "edition": "",
+              "publisherlocation": "",
+              "publishername": "",
+              "srcdate": "",
+              "reportnumber": "",
+              "availablefromurl": "",
+              "locationlabel": "",
+              "doccontriblist": [],
+              "docdate": "",
+              "bookname": "",
+              "chapter": "",
+              "sortpubdate": "2020/01/01 00:00",
+              "sortfirstauthor": "Sabbah DA",
+              "vernaculartitle": ""
+            }
+          }
+        }
+      }
+    }
+  ]
+}

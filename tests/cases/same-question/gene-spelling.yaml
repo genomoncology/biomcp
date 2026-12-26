@@ -43,6 +43,19 @@
       "run": [
         "get",
         "gene",
+        "c MYC"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:7553",
+        "/sources/1/source": "uniprot",
+        "/sources/1/state": "ok"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
         "MST1"
       ],
       "expect": {
@@ -74,6 +87,24 @@
         "/sources/*/notices/*/message": {
           "includes": "HGNC does not list cMYC; spelled MYC, it names MYC, so this answer is for MYC."
         }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "cMYC",
+        "--disable-sources",
+        "uniprot"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/gene/hgnc_id": "HGNC:7553",
+        "/sources/0/notices/0/message": "HGNC does not list cMYC; spelled MYC, it names MYC, so this answer is for MYC.",
+        "/sources/1/source": "uniprot",
+        "/sources/1/state": "skipped",
+        "/incomplete/0/reason": "disabled",
+        "/sources/0/notices/1/message": "UniProt's exact gene names were not checked for cMYC because the source is switched off."
       }
     }
   ]

@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "mygene",
+  "url": "https://mygene.info/v3/gene",
+  "post": {
+    "request_content_type": "application/x-www-form-urlencoded",
+    "request_body_sha256": "5148965fba0e3e124513a585aaf3905923194c38ab79a17575f160817b1ea40f"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798299334,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 314,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"query":"83740","HGNC":"14455","_id":"83740","_version":1,"entrezgene":"83740","genomic_pos":{"chr":"X","end":155460005,"ensemblgene":"ENSG00000277745","start":155459415,"strand":-1},"genomic_pos_hg19":[{"chr":"HG1497_PATCH","end":154549763,"start":154549247,"strand":1},{"chr":"HG1497_PATCH","end":154628403,"start":154627887,"strand":-1},{"chr":"X","end":154610944,"start":154610428,"strand":1},{"chr":"X","end":154689596,"start":154689080,"strand":-1}],"summary":"Histones are basic nuclear proteins that are responsible for the nucleosome structure of the chromosomal fiber in eukaryotes. Nucleosomes consist of approximately 146 bp of DNA wrapped around a histone octamer composed of pairs of each of the four core histones (H2A, H2B, H3, and H4). The chromatin fiber is further compacted through the interaction of a linker histone, H1, with the DNA between the nucleosomes to form higher order chromatin structures. This gene encodes a replication-independent histone that is a member of the histone H2A family. This gene is part of a region that is repeated three times on chromosome X, once in intron 22 of the F8 gene and twice closer to the Xq telomere. This record represents the most telomeric copy. [provided by RefSeq, Oct 2015]."}]
+      }
+    }
+  ]
+}

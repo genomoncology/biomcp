@@ -1,0 +1,22 @@
+{
+  "method": "GET",
+  "source": "uniprot",
+  "url": "https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3AH4FO%29%20AND%20%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&format=json&size=5&fields=accession%2Cid%2Cprotein_name%2Cgene_names%2Corganism_id%2Creviewed%2Clength",
+  "exchanges": [
+    {
+      "fetched": 1798299378,
+      "status": 200,
+      "content_type": "application/json",
+      "pagination": {
+        "total": 1,
+        "next": null
+      },
+      "delay_ms": 380,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"results":[{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"P62805","uniProtkbId":"H4_HUMAN","organism":{"taxonId":9606},"proteinDescription":{"recommendedName":{"fullName":{"value":"Histone H4"}}},"genes":[{"geneName":{"value":"H4C1"},"synonyms":[{"value":"H4/A"},{"value":"H4FA"},{"value":"HIST1H4A"}]},{"geneName":{"value":"H4C2"},"synonyms":[{"value":"H4/I"},{"value":"H4FI"},{"value":"HIST1H4B"}]},{"geneName":{"value":"H4C3"},"synonyms":[{"value":"H4/G"},{"value":"H4FG"},{"value":"HIST1H4C"}]},{"geneName":{"value":"H4C4"},"synonyms":[{"value":"H4/B"},{"value":"H4FB"},{"value":"HIST1H4D"}]},{"geneName":{"value":"H4C5"},"synonyms":[{"value":"H4/J"},{"value":"H4FJ"},{"value":"HIST1H4E"}]},{"geneName":{"value":"H4C6"},"synonyms":[{"value":"H4/C"},{"value":"H4FC"},{"value":"HIST1H4F"}]},{"geneName":{"value":"H4C8"},"synonyms":[{"value":"H4/H"},{"value":"H4FH"},{"value":"HIST1H4H"}]},{"geneName":{"value":"H4C9"},"synonyms":[{"value":"H4/M"},{"value":"H4FM"},{"value":"HIST1H4I"}]},{"geneName":{"value":"H4C11"},"synonyms":[{"value":"H4/E"},{"value":"H4FE"},{"value":"HIST1H4J"}]},{"geneName":{"value":"H4C12"},"synonyms":[{"value":"H4/D"},{"value":"H4FD"},{"value":"HIST1H4K"}]},{"geneName":{"value":"H4C13"},"synonyms":[{"value":"H4/K"},{"value":"H4FK"},{"value":"HIST1H4L"}]},{"geneName":{"value":"H4C14"},"synonyms":[{"value":"H4/N"},{"value":"H4F2"},{"value":"H4FN"},{"value":"HIST2H4"},{"value":"HIST2H4A"}]},{"geneName":{"value":"H4C15"},"synonyms":[{"value":"H4/O"},{"value":"H4FO"},{"value":"HIST2H4B"}]},{"geneName":{"value":"H4C16"},"synonyms":[{"value":"H4-16"},{"value":"HIST4H4"}]}],"sequence":{"length":103},"extraAttributes":{"uniParcId":"UPI000000003C"}}]}
+      }
+    }
+  ]
+}

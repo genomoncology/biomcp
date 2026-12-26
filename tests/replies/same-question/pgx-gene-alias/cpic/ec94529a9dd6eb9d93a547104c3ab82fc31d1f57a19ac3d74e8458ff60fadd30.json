@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "source": "cpic",
+  "url": "https://api.cpicpgx.org/v1/gene?select=symbol%2Chgncid%2Cncbiid%2Censemblid%2Cclinpgxid%2Clookupmethod%2Cversion&symbol=eq.GBA&limit=5&offset=0",
+  "exchanges": [
+    {
+      "fetched": 1798294570,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_range": "0-0/1",
+      "delay_ms": 85,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": [{"symbol":"GBA","hgncid":"HGNC:4177","ncbiid":"2629","ensemblid":"ENSG00000177628","clinpgxid":"PA28591","lookupmethod":"PHENOTYPE","version":3}]
+      }
+    }
+  ]
+}

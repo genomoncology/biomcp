@@ -1,0 +1,39 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=SLC6A1&exact=true&rows=50&start=0&ontology=mondo%2Cdoid%2Cncit",
+ "exchanges": [
+  {
+   "fetched": 1798288097,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 483,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C207961",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C207961",
+        "label": "SLC6A1 Gene",
+        "obo_id": "NCIT:C207961"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C207964",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C207964",
+        "label": "Sodium- and Chloride-Dependent GABA Transporter 1",
+        "obo_id": "NCIT:C207964"
+       }
+      ],
+      "numFound": 2,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

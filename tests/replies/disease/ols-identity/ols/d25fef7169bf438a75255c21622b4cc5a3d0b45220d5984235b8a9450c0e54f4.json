@@ -1,0 +1,36 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=fever&rows=2&start=0&ontology=mondo&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "fetched": 1798288107,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 174,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/MONDO_0001195",
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0001195",
+        "label": "spotted fever"
+       },
+       {
+        "ontology_name": "mondo",
+        "short_form": "MONDO_0005991",
+        "label": "trench fever"
+       }
+      ],
+      "numFound": 125,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 {
   "feature": "gene-identity",
-  "story": "A clinician asks for HER1, a name UniProt lists for EGFR but HGNC does not. When HGNC lists no symbol, alias or previous symbol for a name, the one gene rule tries UniProt's human gene-name synonyms, so get gene, get protein and variant search all answer for EGFR and say why.",
+  "story": "A clinician asks for HER1, a name UniProt lists for EGFR but HGNC does not. When HGNC lists no symbol, alias or previous symbol for a name, the one gene rule tries UniProt's human gene-name synonyms, so get gene, get protein and variant search all answer for EGFR and say why. A CPIC search or card for HER1 asks CPIC for EGFR and for EGFR's previous symbols, and keeps that explanation.",
   "live_check": "public",
-  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json gene-uniprot-synonym; HGNC rows trimmed to the genes the case names. Before the change, get gene HER1 was absent and variant search for HER1 complete with 0 ClinVar records (EGFR 4,305).",
+  "verified": "Recorded live from the public sources on 2026-12-08 with scripts/same_question_sweep.py --record tests/probes/1421-cases.json gene-uniprot-synonym; HGNC rows trimmed to the genes the case names. Before the change, get gene HER1 was absent and variant search for HER1 complete with 0 ClinVar records (EGFR 4,305). The PubMed and ClinicalTrials.gov pages for EGFR were recorded on 2026-12-26.",
   "replay": "same-question/gene-uniprot-synonym",
   "steps": [
     {
@@ -82,6 +82,113 @@
         "/status": "complete",
         "/page/total": 4305,
         "/sources/0/notices/0/message": "HGNC does not list HER1; UniProt lists it as a gene-name synonym of EGFR, so this answer is for EGFR."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "--gene",
+        "HER1",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/2/term": "EGFR",
+        "/result/items/0/pmid": "32124699"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--gene",
+        "HER1",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/nct_id": "NCT05045404",
+        "/sources/0/notices/0/message": "HGNC does not list HER1; UniProt lists it as a gene-name synonym of EGFR, so this answer is for EGFR."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "gene",
+        "HER1",
+        "--disable-sources",
+        "uniprot"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/items/0/answer/resolution": "not-found",
+        "/sources/1/state": "skipped"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "article",
+        "--gene",
+        "HER1",
+        "--disable-sources",
+        "uniprot"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/1/message": "UniProt's exact gene names were not checked for HER1 because the source is switched off."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "trial",
+        "--gene",
+        "HER1",
+        "--disable-sources",
+        "uniprot"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/1/message": "UniProt's exact gene names were not checked for HER1 because the source is switched off."
+      }
+    },
+    {
+      "run": [
+        "search",
+        "pgx",
+        "--gene",
+        "HER1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/gene": "EGFR",
+        "/result/page/total": 0,
+        "/sources/0/notices/0/message": "HGNC does not list HER1; UniProt lists it as a gene-name synonym of EGFR, so this answer is for EGFR.",
+        "/sources/1/source": "uniprot",
+        "/sources/2/source": "cpic"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "pgx",
+        "--gene",
+        "HER1",
+        "--source",
+        "cpic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/query/gene": "EGFR",
+        "/sources/0/notices/0/message": "HGNC does not list HER1; UniProt lists it as a gene-name synonym of EGFR, so this answer is for EGFR.",
+        "/sources/1/source": "uniprot",
+        "/sources/2/notices/0/message": "CPIC has no gene record for EGFR."
       }
     }
   ]

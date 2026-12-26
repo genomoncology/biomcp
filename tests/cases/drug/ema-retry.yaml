@@ -1,0 +1,17 @@
+feature: drug-name-search
+story: A label hint cannot turn a skipped name lookup into a confirmed zero.
+live_check: Recorded label reads for Jublia and reduced EMA export.
+replay: drug/ema-retry
+steps:
+  - run: [sync, ema]
+  - run: [--disable-sources, mychem, search, drug, Jublia, --source, ema]
+    expect:
+      /status: partial
+      /result/items: []
+      /result: {omits: [total]}
+      "": {omits: [page]}
+      /sources/0/notices/1/names: [Jublia, EFINACONAZOLE]
+      /sources/1/source: openfda-label
+      /sources/1/state: ok
+      /sources/2/source: mychem
+      /sources/2/reason: disabled

@@ -1,0 +1,32 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?q=fever&ontology=mondo&exact=true&rows=50",
+ "exchanges": [
+  {
+   "fetched": 1798288111,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 396,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/HP_0001945",
+        "ontology_name": "mondo",
+        "short_form": "HP_0001945",
+        "label": "Fever",
+        "obo_id": "HP:0001945"
+       }
+      ],
+      "numFound": 1,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

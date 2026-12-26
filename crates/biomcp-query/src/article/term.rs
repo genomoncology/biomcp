@@ -1,6 +1,5 @@
-use crate::{Ctx, Outcome, gene, status};
+use crate::{Ctx, Outcome, gene};
 
-use biomcp_adapters::hgnc;
 use biomcp_fetch::{Deadline, RequestError};
 use biomcp_types::{ArticleSearch, Request, Source, StepKind};
 use biomcp_types::{GeneInput, GeneResolution};
@@ -48,18 +47,10 @@ pub(super) fn resolve<'a>(
             entrez: None,
         }));
     };
-    let leg = cx.fetch.leg(&hgnc::SPEC, *deadline).fresh(cx.fresh);
-    let started = leg.remaining();
-    let resolved = gene::resolve(&leg, input);
-    *deadline = super::consume(*deadline, started, leg.remaining());
-    out.sources.push(status::source(
-        Source::Hgnc,
-        leg.finish(),
-        resolved.as_ref().err().copied(),
-    ));
-    let mapped = resolved?;
-    status::append(&mut out.problems, mapped.problems);
-    match mapped.value {
+    let Some(resolved) = gene::get::search_identity(cx, input, deadline, out)? else {
+        return Ok(None);
+    };
+    match resolved {
         GeneResolution::Resolved { gene, .. } => {
             // PubMed is searched for the approved symbol alone, as trial search does, so an
             // alias such as HER2 finds the same papers as ERBB2 (1405).
@@ -67,6 +58,7 @@ pub(super) fn resolve<'a>(
             if let GeneInput::Text(text) = input
                 && !text.as_str().eq_ignore_ascii_case(&symbol)
                 && let Some(source) = out.sources.last_mut()
+                && source.source == Source::Hgnc
             {
                 source.guide(format!(
                     "\"{text}\" was searched as {symbol}, its HGNC approved symbol.",

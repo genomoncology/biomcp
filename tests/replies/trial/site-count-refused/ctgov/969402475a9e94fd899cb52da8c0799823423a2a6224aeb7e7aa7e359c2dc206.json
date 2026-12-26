@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CLocationFacility%2CLocationCity%2CLocationCountry&pageSize=1000&pageToken=page-2&query.cond=%28psoriasis%29&query.term=%28%28fusion%29%20OR%20%22fusion%22%20OR%20AREA%5BEligibilityCriteria%5D%28%22fusion%22%29%29",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 403,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {}
+      }
+    }
+  ]
+}

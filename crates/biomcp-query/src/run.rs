@@ -155,7 +155,7 @@ fn drug_get(cx: &Ctx<'_>, query: &biomcp_types::DrugGet) -> Outcome {
 fn drug_search(cx: &Ctx<'_>, query: &biomcp_types::DrugSearch) -> Outcome {
     use biomcp_types::DrugSource;
 
-    match query.source() {
+    let mut out = match query.source() {
         DrugSource::PurpleBook => crate::drug::purple_book::search(cx, query),
         DrugSource::FdaSafetySignals => crate::drug::signals::search(cx, query),
         DrugSource::FdaWithdrawnApprovals => crate::drug::withdrawals::search(cx, query),
@@ -172,5 +172,7 @@ fn drug_search(cx: &Ctx<'_>, query: &biomcp_types::DrugSearch) -> Outcome {
         | DrugSource::Ddinter
         | DrugSource::WhoEml
         | DrugSource::FdaDsc => crate::drug::search_with_aliases(cx, query),
-    }
+    };
+    crate::drug::finish_search(query.source(), &mut out);
+    out
 }

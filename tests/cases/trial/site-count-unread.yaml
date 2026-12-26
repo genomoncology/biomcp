@@ -1,0 +1,17 @@
+feature: trial-search
+story: When the broad page cannot be read, the exact matches still count and both answers say the search is partial.
+live_check: Synthetic unavailable spelling probe with one exact match.
+replay: trial/site-count-selectors
+steps:
+  - run: [--format, json, search, trial, --condition, lung cancer, --exact-condition]
+    expect:
+      /status: partial
+      /page/total: 1
+      /sources/0/notices/*/message:
+        includes: '--exact-condition matches the registered condition in its letter case. BioMCP also searched "Lung Cancer", "Lung cancer". The broader condition search that shows the spellings trials register failed, so a letter case only trials use may be missing.'
+  - run: [--format, json, search, trial, --condition, lung cancer, --exact-condition, --site-count]
+    expect:
+      /status: partial
+      /result/site_counts/trials_matched: 1
+      /sources/0/notices/*/message:
+        includes: '--exact-condition matches the registered condition in its letter case. BioMCP also searched "Lung Cancer", "Lung cancer". The broader condition search that shows the spellings trials register failed for "lung cancer", so a letter case only trials use may be missing.'

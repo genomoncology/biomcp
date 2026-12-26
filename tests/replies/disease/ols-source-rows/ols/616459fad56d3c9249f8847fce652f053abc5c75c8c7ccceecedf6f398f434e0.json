@@ -1,0 +1,60 @@
+{
+ "method": "GET",
+ "source": "ols",
+ "url": "https://www.ebi.ac.uk/ols4/api/search?local=true&q=melanoma&rows=5&start=0&ontology=ncit&groupField=iri&queryFields=label%2Csynonym%2Cobo_id%2Cshort_form",
+ "exchanges": [
+  {
+   "fetched": 1798288102,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "delay_ms": 240,
+   "retry_after_ms": null,
+   "body": {
+    "kind": "json",
+    "value": {
+     "response": {
+      "docs": [
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C3224",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C3224",
+        "label": "Melanoma",
+        "obo_id": "NCIT:C3224"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C8423",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C8423",
+        "label": "Stage 0 Cutaneous Melanoma AJCC v6 and v7",
+        "obo_id": "NCIT:C8423"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C204843",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C204843",
+        "label": "Low-CSD Melanoma, Superficial Spreading Melanoma Subtype",
+        "obo_id": "NCIT:C204843"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C7917",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C7917",
+        "label": "Stage II Cutaneous Melanoma AJCC v6 and v7",
+        "obo_id": "NCIT:C7917"
+       },
+       {
+        "iri": "http://purl.obolibrary.org/obo/NCIT_C3510",
+        "ontology_name": "ncit",
+        "short_form": "NCIT_C3510",
+        "label": "Cutaneous Melanoma",
+        "obo_id": "NCIT:C3510"
+       }
+      ],
+      "numFound": 1048,
+      "start": 0
+     }
+    }
+   }
+  }
+ ]
+}

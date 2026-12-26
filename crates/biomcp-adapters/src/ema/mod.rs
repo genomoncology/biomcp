@@ -21,7 +21,8 @@ use biomcp_types::Source;
 use biomcp_types::{DrugCard, DrugHeader, DrugRecords, DrugRegulatory, Section};
 pub use scope::{is_veterinary, veterinary_notice};
 pub use search::{
-    search, search_exact_name, search_indication, search_names, search_with_indication,
+    alias_may_match, search, search_exact_name, search_indication, search_names,
+    search_with_indication,
 };
 use std::marker::PhantomData;
 use std::time::Duration;

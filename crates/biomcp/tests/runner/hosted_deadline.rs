@@ -1,9 +1,9 @@
-//! Feature mcp-hosted: the call timer covers a blocked settings read before source work.
+//! Feature mcp-hosted: return the command's answer at the source deadline, even in real time.
 #[cfg(unix)]
 use biomcp_test_support::wait::machine_wait;
 use libtest_mimic::Trial;
 
-// Bounds diagnose a stuck fixture; no assertion measures admission or cleanup speed.
+// Bound a stuck fixture independently of the server's reply deadline.
 #[cfg(unix)]
 const DEADLOCK_GUARD: std::time::Duration = std::time::Duration::from_secs(60);
 
@@ -11,6 +11,15 @@ pub(super) fn trials() -> Vec<Trial> {
     #[cfg(unix)]
     {
         vec![
+            super::transcript::trial("mcp-hosted/silent-source-at-deadline", || {
+                silent_source(super::mcp::call_text_hosted).map_err(Into::into)
+            }),
+            super::transcript::trial("mcp-http/silent-source-at-deadline", || {
+                silent_source(super::mcp::call_text_http).map_err(Into::into)
+            }),
+            super::transcript::trial("mcp-parity/silent-source-at-deadline", || {
+                silent_source(super::mcp::call_text_with_globals).map_err(Into::into)
+            }),
             super::transcript::trial("mcp-hosted/replay-partial-at-deadline", || {
                 replay_partial().map_err(Into::into)
             }),
@@ -25,6 +34,43 @@ pub(super) fn trials() -> Vec<Trial> {
     }
 }
 
+// The local proxy accepts the connection in its backlog but never answers CONNECT.
+// Expect the same failed source as protein/slow-uniprot.yaml, with a real clock.
+#[cfg(unix)]
+fn silent_source(
+    call: impl FnOnce(
+        &super::launch::Environment,
+        &[String],
+        bool,
+        &[String],
+    ) -> Result<(serde_json::Value, String), String>,
+) -> Result<(), String> {
+    use serde_json::json;
+    let environment = super::launch::Environment::new().map_err(|e| e.to_string())?;
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").map_err(|e| e.to_string())?;
+    let proxy = listener.local_addr().map_err(|e| e.to_string())?;
+    environment
+        .config(&json!({"proxy":format!("http://{proxy}"), "command_timeout_seconds":2}))
+        .map_err(|e| e.to_string())?;
+    let args = ["get", "protein", "P00533"].map(String::from);
+    let reply = call(&environment, &args, true, &[]);
+    listener.set_nonblocking(true).map_err(|e| e.to_string())?;
+    let (stream, _) = listener.accept().map_err(|e| format!("no CONNECT: {e}"))?;
+    let (connected, result) = std::sync::mpsc::channel();
+    let mut stream = super::held_proxy::proxy_request(stream, &connected)?;
+    result.recv().map_err(|e| e.to_string())??;
+    super::held_proxy::peer_eof(&mut stream)?;
+    let (content, _) = reply?;
+    if content.get("status") != Some(&json!("failed"))
+        || content.pointer("/sources/0/source") != Some(&json!("uniprot"))
+        || content.pointer("/sources/0/state") != Some(&json!("failed"))
+        || content.pointer("/sources/0/reason") != Some(&json!("deadline-exceeded"))
+    {
+        return Err(format!("lost the silent source's outcome: {content}"));
+    }
+    Ok(())
+}
+
 #[cfg(unix)]
 fn blocked_settings() -> Result<(), String> {
     use super::http::Server;
@@ -32,7 +78,7 @@ fn blocked_settings() -> Result<(), String> {
     use std::{fs::OpenOptions, io::Write, os::unix::fs::OpenOptionsExt, time::Instant};
     let mut server = Server::configured_globals(
         "127.0.0.1:0",
-        Some(serde_json::json!({})),
+        Some(serde_json::json!({"command_timeout_seconds":2})),
         None,
         None,
         None,
@@ -45,7 +91,11 @@ fn blocked_settings() -> Result<(), String> {
     std::fs::remove_file(&path).map_err(|e| e.to_string())?;
     mkfifo(&path, Mode::S_IRUSR | Mode::S_IWUSR).map_err(|e| e.to_string())?;
     let address = server.address;
-    let worker = std::thread::spawn(move || request(address));
+    let worker = std::thread::spawn(move || {
+        let start = Instant::now();
+        let reply = request(address);
+        (reply, start.elapsed())
+    });
     // A successful nonblocking writer open witnesses the blocked reader's admission.
     let end = Instant::now() + machine_wait(DEADLOCK_GUARD);
     let mut writer = loop {
@@ -72,7 +122,7 @@ fn blocked_settings() -> Result<(), String> {
         }
     };
     // The response must arrive while the settings read still has no EOF.
-    let reply = worker.join().map_err(|_| "deadline client stopped")?;
+    let (reply, elapsed) = worker.join().map_err(|_| "deadline client stopped")?;
     writer.write_all(b"{}").map_err(|e| e.to_string())?;
     drop(writer);
     std::fs::remove_file(&path).map_err(|e| e.to_string())?;
@@ -80,12 +130,7 @@ fn blocked_settings() -> Result<(), String> {
         .environment()
         .config(&serde_json::json!({}))
         .map_err(|e| e.to_string())?;
-    let reply = reply?;
-    if reply.pointer("/error/data/reason") != Some(&serde_json::json!("deadline-exceeded")) {
-        return Err(format!(
-            "whole call did not return the typed timeout: {reply}"
-        ));
-    }
+    check_timeout(reply?, elapsed)?;
     // Finished timed-out work must release ownership so the same service can answer again.
     let (status, reply) = server.request(
         "POST",
@@ -99,6 +144,29 @@ fn blocked_settings() -> Result<(), String> {
         ));
     }
     server.stop()
+}
+
+#[cfg(unix)]
+fn check_timeout(reply: serde_json::Value, elapsed: std::time::Duration) -> Result<(), String> {
+    if elapsed < std::time::Duration::from_secs(2)
+        || elapsed > std::time::Duration::from_secs(4)
+        || reply.pointer("/error/code") != Some(&serde_json::json!(-32000))
+        || reply.pointer("/error/data/reason") != Some(&serde_json::json!("deadline-exceeded"))
+        || !reply
+            .pointer("/error/message")
+            .and_then(serde_json::Value::as_str)
+            .is_some_and(|message| {
+                message.starts_with("Tool deadline exceeded")
+                    && message.contains("2 seconds")
+                    && message.contains("Retry")
+                    && message.contains("cached")
+            })
+    {
+        return Err(format!(
+            "wrong whole-call timeout after {elapsed:?}: {reply}"
+        ));
+    }
+    Ok(())
 }
 
 #[cfg(unix)]

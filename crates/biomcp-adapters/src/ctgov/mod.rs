@@ -270,7 +270,7 @@ pub use search_query::{name_fits, search_query, text_search_notice};
 mod sponsor_names;
 pub use sponsor_names::sponsor_notice;
 mod site_count;
-pub use site_count::site_count;
+pub use site_count::{SiteCounts, site_count};
 mod skip;
 
 /// Complete source policy and command declaration.

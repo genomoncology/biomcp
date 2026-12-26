@@ -142,6 +142,23 @@ fn disease_sections(action: &Action) -> Option<UsageError> {
 /// The sources that serve this disease request, named on `--source`; a source read without
 /// the section it needs names the section instead.
 fn disease_sources(action: &Action) -> UsageError {
+    if let Action::Run {
+        request: Request::GetDisease(q),
+        ..
+    } = action
+        && let Ok(id) = q.id().as_str().parse::<biodata::HpId>()
+    {
+        return UsageError::Arguments(biomcp_types::UsageArguments {
+            argument: Some("id".into()),
+            message: None,
+            valid_values: None,
+            next: vec![biomcp_types::Step {
+                kind: biomcp_types::StepKind::Configure,
+                args: ["get", "phenotype", id.as_str()].map(Into::into).into(),
+                options: Default::default(),
+            }],
+        });
+    }
     if let Some(sections) = disease_sections(action) {
         return sections;
     }

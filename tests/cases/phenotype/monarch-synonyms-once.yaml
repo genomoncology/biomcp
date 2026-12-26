@@ -1,0 +1,13 @@
+feature: phenotype-sections
+live_check: public
+story: Monarch's general synonym list repeats the terms that its exact and related lists hold. Each term of seizure is counted once, with its relationship, so the first page never shows a related term as if it had none.
+verified: Recorded live from Monarch v3 on 2026-12-26. Monarch lists Epilepsy as related, and Epileptic seizure and Seizures as exact. 1.0.2 counted six.
+replay: phenotype/monarch-synonyms-once
+steps:
+  - run: [get, phenotype, 'HP:0001250', synonyms, --source, monarch]
+    expect:
+      /status: complete
+      /page/total: 3
+      /page/returned: 3
+      /result/items/*/value: [Epileptic seizure, Seizures, Epilepsy]
+      /result/items/*/relationship: [exact, exact, related]

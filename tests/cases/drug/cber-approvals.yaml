@@ -1,6 +1,6 @@
 {
   "feature": "drug-approvals",
-  "story": "For a CBER product missing from Drugs@FDA, search and approvals both answer partial with the same coverage notice and exact Purple Book licence; a name the Purple Book does not list stays a plain zero, partial only because the drug-name source is disabled.",
+  "story": "For a CBER product missing from Drugs@FDA, search and approvals both answer partial with the same coverage notice and exact Purple Book licence; a name the Purple Book does not list has an unknown total because the drug-name source is disabled.",
   "replay": "drug/cber-coverage",
   "config": {
     "disable_sources": [
@@ -50,8 +50,7 @@
       ],
       "expect": {
         "/status": "partial",
-        "/page/total": 0,
-        "/result/items": [],
+        "": {"omits": ["page", "result"]},
         "/sources/0/source": "drugsfda",
         "/sources/0/state": "ok",
         "/sources/1/source": "mychem",
@@ -85,7 +84,7 @@
       },
       "expect": {
         "/status": "partial",
-        "/page/total": 0,
+        "": {"omits": ["page", "result"]},
         "/sources/2/source": "purple-book",
         "/sources/2/copies/0/origin": "bundled",
         "/sources/2/copies/0/captured": "2026-11-28",
@@ -103,7 +102,7 @@
       ],
       "expect": {
         "/status": "partial",
-        "/page/total": 0,
+        "": {"omits": ["page", "result"]},
         "/sources/0/source": "drugsfda",
         "/sources/0/state": "ok",
         "/sources/0/notices/0/message": "Publisher dataset date is unknown. An empty search without a dataset date cannot confirm how current the source is.",

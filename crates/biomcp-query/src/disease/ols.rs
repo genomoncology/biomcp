@@ -49,12 +49,8 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DiseaseSearch) -> Outcome {
     out
 }
 pub(super) fn disambiguate(out: &mut Outcome, rows: &[DiseaseHeader]) {
-    // Imported gene records keep their source links instead of disease get commands.
     for row in rows {
         if let Some(id) = &row.concept.id
-            && !id.as_str().split_once(':').is_some_and(|(prefix, _)| {
-                prefix.eq_ignore_ascii_case("HGNC") || prefix.eq_ignore_ascii_case("NCBIGene")
-            })
             && let Some(get) = crate::next::checked(
                 id.to_string()
                     .parse()

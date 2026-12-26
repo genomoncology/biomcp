@@ -241,7 +241,11 @@ Hosted source pacing follows each effective key. Keyless calls share one bucket 
 
 ### Hosted calls
 
-A hosted HTTP call runs until its deadline, its client leaves or the server shuts down. A call that reaches its deadline reports `deadline-exceeded`. The server keeps timed-out work counted against its capacity until that work stops. Its deadline is `command_timeout_seconds`, 20 seconds by [default](../crates/biomcp/src/config.rs), counted from its arrival, or the longer budget a slow source declares, for a command that calls it, as [command deadlines](#command-deadlines-and-drug-approvals) lists. A batched trial get adds one ClinicalTrials.gov pacing interval per trial after the first, 19 seconds for 20 trials at the default pacing, up to 60 seconds. Concurrent hosted batches share one ClinicalTrials.gov queue, so they can still run out of time; each failed trial then says why.
+A hosted HTTP call has `command_timeout_seconds` from arrival to read its sources, 20 seconds by [default](../crates/biomcp/src/config.rs). A command that calls a [source with a longer budget](#command-deadlines-and-drug-approvals) gets that longer budget. A batched trial get adds one ClinicalTrials.gov pacing interval per trial after the first, 19 seconds for 20 trials at the default pacing, up to 60 seconds. Concurrent hosted batches share one ClinicalTrials.gov queue, so they can still run out of time. Each failed trial then says why.
+
+At the deadline, the server stops source requests and waits up to one more second for the command to finish its reply. A partial reply keeps the answers that arrived in time. If all sources failed, the command returns a failed reply. In either case, look in `sources` for the names of sources that ran out of time and the reason `deadline-exceeded`.
+
+If the command still has no reply, the server returns JSON-RPC error `-32000` with `error.data.reason` set to `deadline-exceeded`. The message starts with `Tool deadline exceeded` and gives the call's time limit. Retrying may help if the server cached replies from earlier in the call. A timed-out worker counts against the server's capacity until it stops.
 
 At most `http_max_calls` calls run at once, [8 by default](../crates/biomcp/src/config.rs); a call over the limit waits up to `mcp_queue_wait_seconds`, [10 seconds by default](../crates/biomcp/src/config.rs), and that wait counts against its deadline.
 

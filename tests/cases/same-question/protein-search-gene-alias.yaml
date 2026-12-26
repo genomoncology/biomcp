@@ -31,7 +31,7 @@
       "expect": {
         "/status": "complete",
         "/sources/0/source": "hgnc",
-        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2; this answer is for ERBB2.",
+        "/sources/0/notices/0/message": "HER2 is an HGNC alias of ERBB2. UniProt was searched for ERBB2. Results can include genes that list ERBB2 as a synonym.",
         "/page/total": 1
       }
     },

@@ -1,6 +1,7 @@
 //! Reviewed human UniProt entries and searches.
 use biomcp_fetch::{Input, Read};
 mod entry;
+mod gene_name;
 mod map;
 mod raw;
 mod search;
@@ -10,7 +11,8 @@ use biodata::UniProtAcc;
 use biomcp_fetch::{Arg, Endpoint, Freshness, KeyUse, Leg, RequestError, SourceSpec};
 use biomcp_types::{Protein, Source};
 pub use entry::{Entry, Lookup, Scope, lookup};
-pub use search::{SearchPage, entry_name, gene_candidates, gene_name_entries, search};
+pub use gene_name::{GeneNameRead, NamedGene, gene_name};
+pub use search::{SearchPage, entry_name, gene_candidates, search};
 pub use sequence::sequence;
 use std::time::Duration;
 /// Source policy for UniProt's accession endpoint.
