@@ -8,7 +8,7 @@ drug_approvals_limit: Default page size for drug approval records, from 1 to 50.
 drug_batch_bytes: Total item bytes allowed in one multi-drug get reply.
 drug_label_bytes: Total bytes allowed for drug label text in one reply.
 drug_name_lookup_seconds: Longest a search spends finding which drug a typed name means and its other names, in seconds. A lookup that runs out of time makes the reply `partial`.
-drug_search_name_limit: Maximum names to consider when widening a drug search.
+drug_search_name_limit: Limit on the names picked for one drug in a search. Up to ten official names are kept even when it is lower.
 format: Default CLI reply format. The `--format` flag overrides it.
 hosted_bundle_refresh: Enable scheduled bundle refreshes on a hosted server.
 hosted_bundle_refresh_interval_seconds: Override each hosted bundle's scheduled refresh interval.

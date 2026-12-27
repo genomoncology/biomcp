@@ -50,9 +50,9 @@ When a name lookup finds nothing in the source you chose, BioMCP may read the na
 
 Some sources read a [bundle](https://biomcp.org/concepts/glossary/#bundle), a copy of the publisher's dataset kept in the store. A live read can download a missing bundle within the command's time limit when it is no larger than `auto_sync_max_bytes` (32 MiB by default). A larger bundle, such as GTR or Orphadata, returns the `sync` command to run instead.
 
-For bundles that refresh only when you run `sync`, such as FDA companion diagnostics and Orphadata, a failed first download adds a source notice with the cause, the size when known, and how long BioMCP waits before trying again on its own. If the bundle is over the size limit, the reply offers the `sync` command at once. You can run `sync` at any time.
+For bundles that an ordinary read never refreshes, such as FDA companion diagnostics and Orphadata, a failed first download adds a source notice with the cause, the size when known, and how long BioMCP waits before trying again on its own. If the bundle is over the size limit, the reply offers the `sync` command at once. You can run `sync` at any time.
 
-A local server returns stale HGNC and ClinGen rows at once, marked stale, while it refreshes them in the background. On a hosted server, a stored copy past its refresh date can still answer, with its retrieval date and without a stale marker. One-shot commands and `--fresh` reads wait for the refresh. Other bundles refresh only when you run `sync`. `--offline` never downloads. Stale rows stay readable with a stale marker.
+An ordinary read refreshes only HGNC and ClinGen copies that are past their refresh date. A one-shot command tries the refresh before it answers. A local server returns the old rows at once, marked stale, and refreshes them in the background. On a hosted server, a stored copy past its refresh date can still answer, with its retrieval date and without a stale marker. A `--fresh` read waits for the refresh of an HGNC or ClinGen copy and, except on a hosted server, tries to refresh FDA's companion diagnostics. Every other stored copy changes only when you run `sync` or when a hosted server's [schedule](configuration.md#hosted-servers) refreshes it. `--offline` never downloads. Stale rows stay readable with a stale marker.
 
 ## openFDA text filters
 
