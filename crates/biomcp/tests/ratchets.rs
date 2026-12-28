@@ -415,3 +415,105 @@ fn a_publisher_date_cannot_be_decoded_as_a_closed_calendar_date() -> Check {
         "publisher vocabulary read into closed PartialDate",
     )
 }
+
+#[test]
+#[expect(
+    clippy::disallowed_methods,
+    reason = "The saved reply check owns its Cargo working directory boundary"
+)]
+fn saved_files_omit_public_callers() -> Check {
+    saved_addresses(&std::env::current_dir()?.join("../.."))
+}
+
+#[test]
+#[ignore = "ratchet self-proof"]
+fn saved_caller_addresses_fail_without_echoing_them() -> Check {
+    let tree = proof_support::tree()?;
+    let root = tree.path();
+    let put = |path: &str, text: &str| proof_support::put(root, path, text);
+    put("tests/fixtures/hgnc.tsv", "HGNC:6407\tKRAS\t3.4.21.4\n")?;
+    put(
+        "tests/fixtures/safe.txt",
+        "section 2.3.4.5 12:30:59 crate::item 12:34-12:45 2001:db8::2 fe80::1\n\
+         ip: 192.168.0.1\nclient_ip: 127.0.0.1\nzip: 4.5.6.7\ndescription: 4.5.6.7\nversion: 4.5.6.7\nip: 4.5.6.7-beta",
+    )?;
+    saved_addresses(root)?;
+    let v6 = std::net::Ipv6Addr::new(0x2abc, 0x1234, 0, 0, 0, 0, 0, 57).to_string();
+    let v4 = format!("45.67.89.{}", 57);
+    put(
+        "tests/fixtures/nested/a.txt",
+        &format!("ok\npeer [{v6}]:80"),
+    )?;
+    let fields = [
+        "api-key",
+        "api_key",
+        "apiKey",
+        "ip",
+        "clientIp",
+        "client_ip",
+        "remote_addr",
+        "X-Forwarded-For",
+        "X-Real-IP",
+        "CF-Connecting-IP",
+        "X_real-iP_",
+    ];
+    let mut cases = fields
+        .map(|field| format!(r#"{{"{field}":"{v4}"}}"#))
+        .to_vec();
+    let inner = format!(r#"{{"api-key":"{v4}"}}"#);
+    let nested = serde_json::json!({"body": inner}).to_string();
+    cases.extend([
+        format!("X-Forwarded-For:{v6}"),
+        format!("requests from {v6}: slow down"),
+        format!(r#"{{"log":"api-key:\t{v4}"}}"#),
+        serde_json::json!({"log": nested}).to_string(),
+    ]);
+    for (index, case) in cases.iter().enumerate() {
+        put(
+            &format!("tests/replies/{index}.txt"),
+            &format!("ok\n{case}"),
+        )?;
+    }
+    let error = saved_addresses(root)
+        .err()
+        .ok_or("caller addresses passed")?
+        .to_string();
+    assert!(
+        !error.contains(&v4) && !error.contains(&v6),
+        "diagnostic exposed a caller"
+    );
+    assert!(
+        error.contains("tests/fixtures/nested/a.txt:2"),
+        "missing IPv6 location"
+    );
+    let missing: Vec<_> = (0..cases.len())
+        .filter(|index| !error.contains(&format!("tests/replies/{index}.txt:2")))
+        .collect();
+    assert!(missing.is_empty(), "missing caller locations {missing:?}");
+    Ok(())
+}
+
+fn saved_addresses(root: &Path) -> Check {
+    let mut problems = Vec::new();
+    for folder in ["tests/replies", "tests/fixtures"] {
+        let directory = root.join(folder);
+        if !directory.exists() {
+            continue;
+        }
+        for path in noncommercial_replies::all_files(&directory)? {
+            let bytes = fs::read(&path)?;
+            if let Some(offset) = biomcp_fetch::caller_address_offset(&bytes) {
+                let line = bytes
+                    .split_at(offset)
+                    .0
+                    .iter()
+                    .filter(|b| **b == b'\n')
+                    .count()
+                    + 1;
+                let file = path.strip_prefix(root)?.display();
+                problems.push(Err(format!("{file}:{line}: public caller address").into()));
+            }
+        }
+    }
+    diagnostics(problems)
+}

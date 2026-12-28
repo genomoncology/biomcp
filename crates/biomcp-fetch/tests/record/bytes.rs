@@ -372,3 +372,36 @@ fn cut_binary_body_never_returns_partial_bytes() {
 fn response_overflow_is_typed_and_preserves_explicit_reader_errors() {
     body_overflow_preserves_explicit_reader_reason();
 }
+
+#[test]
+fn binary_caller_is_refused_before_publication() {
+    let dir = tempfile::tempdir().unwrap();
+    let server = Server::new();
+    let spec = spec(&server);
+    let capture = fetch(Mode::Record {
+        dir: dir.path().to_owned(),
+    });
+    thread::scope(|scope| {
+        let worker = scope.spawn(|| bytes(&capture, spec));
+        let payload = std::net::Ipv6Addr::new(0x2abc, 0, 0, 0, 0, 0, 0, 57).to_string();
+        let mut response = format!(
+            "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+            payload.len() + 1
+        )
+        .into_bytes();
+        response.push(0xff);
+        response.extend_from_slice(payload.as_bytes());
+        server.next().bytes(response);
+        assert!(
+            matches!(
+                worker.join().unwrap(),
+                Err(RequestError::Recording(RecordError::Malformed))
+            ),
+            "binary capture must refuse caller data"
+        );
+    });
+    assert!(
+        !dir.path().join("pubmed").exists(),
+        "partial binary capture"
+    );
+}

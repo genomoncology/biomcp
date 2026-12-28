@@ -78,7 +78,7 @@ pub use quota::{
     InvalidRateShare, PACED_CEILING, PacingOverride, PacingRate, Quota, Rate, RateShare, SourceKey,
     SourcePacing,
 };
-pub use record::ReplayCache;
+pub use record::{ReplayCache, addresses::caller_address_offset};
 pub use secret::{KeyFingerprint, Secret, Secrets};
 use std::{collections::BTreeMap, fmt, time::Duration};
 

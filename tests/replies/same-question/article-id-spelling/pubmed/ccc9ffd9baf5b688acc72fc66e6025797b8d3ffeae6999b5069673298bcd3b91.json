@@ -11,7 +11,7 @@
       "retry_after_ms": 2000,
       "body": {
         "kind": "json",
-        "value": {"error":"API rate limit exceeded","api-key":"2600:1702:6e60:73a0:90b7:496:bd9a:8827","count":"4","limit":"3"}
+        "value": {"error":"API rate limit exceeded","api-key":"2001:db8::1","count":"4","limit":"3"}
       }
     },
     {

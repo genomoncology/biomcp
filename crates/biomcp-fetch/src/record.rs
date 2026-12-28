@@ -14,6 +14,8 @@ use std::{
     time::Duration,
 };
 
+#[path = "record_addresses.rs"]
+pub(crate) mod addresses;
 #[path = "record_bundle.rs"]
 mod bundle;
 #[path = "record_rpc.rs"]
@@ -566,6 +568,7 @@ fn read(
 }
 fn publish(root: &Path, path: &Path, value: &Recording, limit: u64) -> Result<(), RecordError> {
     let bytes = serde_json::to_vec_pretty(value).map_err(|_| RecordError::Malformed)?;
+    let bytes = addresses::redact(bytes);
     if bytes.len() as u64 > limit {
         return Err(RecordError::Limit);
     }
