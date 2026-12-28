@@ -1,5 +1,7 @@
 # Changelog
 
+## 1.0.4
+
 ## 1.0.3 (2026-12-26)
 
 This release fixes gene names that opened another gene, searches that listed or counted the wrong records, and drug searches that ran out of time. It answers both faults in issue 299. It removes no command, option or JSON field.
