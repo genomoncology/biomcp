@@ -30,6 +30,9 @@ enum Checked<T> {
     },
 }
 
+/// What a fresh read leaves of its time to read stored copies after the source failed.
+const STORE_READ: std::time::Duration = std::time::Duration::from_secs(1);
+
 impl Leg<'_> {
     fn fetched_origin(&self) -> CopyOrigin {
         if matches!(self.fetch.mode, Mode::Replay { .. }) {
@@ -56,7 +59,7 @@ impl Leg<'_> {
         endpoint: &Endpoint,
         prepared: &crate::prepared::Prepared,
         codec: &Read<T>,
-        live: impl FnOnce() -> Result<crate::request::Decoded<T>, RequestError>,
+        live: impl FnOnce(&Leg<'_>) -> Result<crate::request::Decoded<T>, RequestError>,
     ) -> Result<CachedReply<T>, RequestError> {
         let url = prepared.url.as_str();
         if self.budget().expired() {
@@ -73,24 +76,31 @@ impl Leg<'_> {
             };
         }
         let Some((cache, seconds)) = self.fetch.cache.as_ref().zip(endpoint.fresh.seconds()) else {
-            return live().map(|decoded| self.uncached(decoded));
+            return live(self).map(|decoded| self.uncached(decoded));
         };
         let mut stale = None;
-        if matches!(self.fetch.mode, Mode::Live { .. } | Mode::Replay { .. }) && !self.fresh {
+        if matches!(self.fetch.mode, Mode::Live { .. } | Mode::Replay { .. })
+            && (!self.fresh || endpoint.saved_after.is_some())
+        {
             match self.checked_cached(cache, prepared, codec)? {
-                Some(Checked::Positive(reply, true, fetched, range, pagination)) => {
+                Some(Checked::Positive(reply, true, fetched, range, pagination)) if !self.fresh => {
                     return Ok((reply, CopyOrigin::Cache, fetched, range, pagination, false));
                 }
-                Some(Checked::Positive(reply, false, fetched, range, pagination)) => {
+                Some(Checked::Positive(reply, _, fetched, range, pagination)) => {
                     stale = Some((reply, fetched, range, pagination))
                 }
-                Some(Checked::Absent { fresh: true }) => {
+                Some(Checked::Absent { fresh: true }) if !self.fresh => {
                     return Err(self.failure(Reason::NotFound, Some(404)).into());
                 }
-                Some(Checked::Absent { fresh: false }) | None => {}
+                Some(Checked::Absent { .. }) | None => {}
             }
         }
-        match live() {
+        let short = endpoint.saved_after.filter(|_| stale.is_some());
+        let answer = match short {
+            Some(wait) => self.within(self.saved_wait(wait), live),
+            None => live(self),
+        };
+        match answer {
             Ok(decoded) => self.admit_live(cache, prepared, codec, seconds, decoded),
             Err(RequestError::Source(error)) if error.reason == Reason::NotFound => {
                 // A current absence replaces a formerly positive entry; no stale
@@ -112,11 +122,17 @@ impl Leg<'_> {
                     && !(matches!(self.spec.key, crate::KeyUse::Required(_))
                         && matches!(error.status, Some(401 | 403)))
                 {
+                    let now = self.budget().now();
                     let mut report = self
                         .report
                         .lock()
                         .unwrap_or_else(std::sync::PoisonError::into_inner);
                     report.stale = true;
+                    if let Some(wait) = short.filter(|_| report.saved_after.is_none()) {
+                        let waited = !self.fresh && error.reason == Reason::DeadlineExceeded;
+                        report.saved_after = Some(if waited { wait } else { Default::default() });
+                        report.saved_until = Some(now);
+                    }
                     report.failures.push(error);
                     Ok((reply, CopyOrigin::Cache, fetched, range, pagination, true))
                 } else {
@@ -125,6 +141,27 @@ impl Leg<'_> {
             }
             Err(error) => Err(error),
         }
+    }
+
+    /// What is left of the one wait that all requests of this leg share. A fresh read takes the
+    /// source's own limit, less the time to read the stored copies of other pages when the rest is
+    /// still enough for an ordinary answer.
+    fn saved_wait(&self, ordinary: std::time::Duration) -> std::time::Duration {
+        let limit = self.remaining();
+        let wait = if self.fresh {
+            let rest = limit.saturating_sub(STORE_READ);
+            if rest < ordinary { limit } else { rest }
+        } else {
+            ordinary
+        };
+        let now = self.budget().now();
+        let until = *self
+            .report
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .saved_until
+            .get_or_insert(now.checked_add(wait).unwrap_or(now));
+        until.saturating_duration_since(now)
     }
 
     fn uncached<T>(&self, decoded: crate::request::Decoded<T>) -> CachedReply<T> {
@@ -211,10 +248,12 @@ impl Leg<'_> {
             match self.checked_cached(cache, prepared, codec)? {
                 Some(Checked::Positive(reply, fresh, fetched, range, pagination)) => {
                     if !fresh {
-                        self.report
+                        let mut report = self
+                            .report
                             .lock()
-                            .unwrap_or_else(std::sync::PoisonError::into_inner)
-                            .stale = true;
+                            .unwrap_or_else(std::sync::PoisonError::into_inner);
+                        report.stale = true;
+                        report.saved_after = endpoint.saved_after.map(|_| Default::default());
                     }
                     return Ok((reply, CopyOrigin::Cache, fetched, range, pagination, !fresh));
                 }

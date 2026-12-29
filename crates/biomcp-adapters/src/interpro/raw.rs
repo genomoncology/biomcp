@@ -2,7 +2,7 @@ use biodata::InterProId;
 use biomcp_fetch::{BadReply, Reply};
 use serde::Deserialize;
 use std::collections::BTreeMap;
-#[derive(Debug, Default, Deserialize)]
+#[derive(Debug, Deserialize)]
 pub(super) struct Page {
     pub count: u64,
     pub next: Option<String>,

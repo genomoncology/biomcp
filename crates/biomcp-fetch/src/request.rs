@@ -17,7 +17,7 @@ pub(crate) struct Decoded<T> {
 pub(crate) struct Wire {
     fetched: Option<i64>,
     pub(crate) status: u16,
-    content_type: String,
+    pub(crate) content_type: String,
     content_range: Option<String>,
     pagination: Option<crate::Pagination>,
     #[serde(skip)] // Raw and decoded body scanning stays separate from metadata.
@@ -174,6 +174,9 @@ impl Leg<'_> {
         prepared.stall_limit = ep.stall_limit.filter(|_| prepared.idempotent);
         prepared.wait_throttle = ep.wait_throttle && prepared.idempotent;
         prepared.throttle_retry = ep.throttle_retry.filter(|_| !self.single_attempt);
+        prepared.refusals = ep.refusals;
+        prepared.turn_within = ep.turn_within;
+        prepared.no_content = ep.no_content;
         prepared.exact_count = ep.exact_count;
         if ep.exact_count {
             use sha2::Digest;
@@ -197,7 +200,7 @@ impl Leg<'_> {
         codec.json_absence = ep.json_absence && codec.name() == "application/json";
         codec.json_see_other = ep.json_see_other && codec.name() == "application/json";
         let (reply, origin, fetched, content_range, pagination, stale) =
-            self.cached(ep, &prepared, &codec, || self.attempts(&prepared, &codec))?;
+            self.cached(ep, &prepared, &codec, |leg| leg.ask(&prepared, &codec))?;
         let metadata = crate::ReplyMetadata {
             identity: prepared.identity,
             origin,
@@ -214,6 +217,58 @@ impl Leg<'_> {
         Ok((reply, metadata))
     }
 
+    /// Wait for this source's pacing, at most `within`, and say when only that wait ran out.
+    fn turn(&self, within: Option<Duration>) -> Result<crate::quota::Permit<'_>, SourceError> {
+        let budget = self.budget();
+        let short = within.filter(|wait| *wait < budget.remaining());
+        let turn = short.map_or(budget, |wait| budget.child(wait));
+        self.acquire_quota_by(turn)
+            .map_err(|delay| self.quota_failure(delay))?
+            .ok_or_else(|| {
+                // Pacing also gives up early when a turn can't come in time, so time left in the
+                // budget alone doesn't make it the short wait that ran out.
+                let reason = if short.is_some() && !budget.expired() {
+                    Reason::LocalQuota
+                } else {
+                    Reason::DeadlineExceeded
+                };
+                self.failure(reason, None)
+            })
+    }
+
+    /// Send the request. A source that declares its refusals is asked once more, after a short wait
+    /// at most; when the time or the turn ends first, the refusal is still the answer.
+    fn ask<T: Reply>(
+        &self,
+        prepared: &Prepared,
+        codec: &Read<T>,
+    ) -> Result<Decoded<T>, RequestError> {
+        let reply = self.attempts(prepared, codec);
+        let Err(RequestError::Source(refusal)) = reply else {
+            return reply;
+        };
+        let pause = refusal
+            .retry_after
+            .unwrap_or_default()
+            .max(crate::retry::REFUSED_PAUSE);
+        if prepared.refusals.is_empty()
+            || !matches!(refusal.reason, Reason::Unavailable | Reason::RateLimited)
+            || pause > crate::retry::REFUSED_LIMIT
+            || pause >= self.remaining()
+            || !crate::retry::wait(pause, self.budget())
+        {
+            return Err(refusal.into());
+        }
+        self.attempts(prepared, codec).map_err(|error| match error {
+            RequestError::Source(again)
+                if matches!(again.reason, Reason::DeadlineExceeded | Reason::LocalQuota) =>
+            {
+                refusal.into()
+            }
+            _ => error,
+        })
+    }
+
     fn attempts<T: Reply>(
         &self,
         prepared: &Prepared,
@@ -227,10 +282,7 @@ impl Leg<'_> {
         while attempt < crate::retry::ATTEMPTS {
             let permit = match held.take() {
                 Some(permit) => permit,
-                None => self
-                    .acquire_quota()
-                    .map_err(|delay| self.quota_failure(delay))?
-                    .ok_or_else(|| self.failure(Reason::DeadlineExceeded, None))?,
+                None => self.turn(prepared.turn_within)?,
             };
             let started = Instant::now();
             let limit = prepared.stall_limit.filter(|_| attempt == 0);
@@ -241,7 +293,8 @@ impl Leg<'_> {
                 continue;
             }
             let (mut error, retryable, delay) = match exchange {
-                Ok(response) => {
+                Ok(mut response) => {
+                    prepared.fill(&mut response);
                     let status = response.status;
                     if (200..300).contains(&status) || codec.decodes_error_status(status) {
                         return self.decode(response, codec).map_err(Into::into);
@@ -254,8 +307,13 @@ impl Leg<'_> {
                     let delay = response
                         .retry_after
                         .or(prepared.throttle_retry.filter(|_| status == 429));
+                    let reason = if prepared.refusals.contains(&status) {
+                        Reason::Unavailable
+                    } else {
+                        crate::retry::status_reason(status)
+                    };
                     (
-                        self.failure(crate::retry::status_reason(status), Some(status)),
+                        self.failure(reason, Some(status)),
                         crate::retry::retry_status(status),
                         delay,
                     )

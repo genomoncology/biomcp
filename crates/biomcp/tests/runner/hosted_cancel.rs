@@ -90,7 +90,7 @@ fn client_left() -> Result<(), String> {
 
 /// Take the held call's CONNECT to the source, and keep its socket open.
 #[cfg(unix)]
-fn accept(listener: &std::net::TcpListener) -> Result<std::net::TcpStream, String> {
+pub(super) fn accept(listener: &std::net::TcpListener) -> Result<std::net::TcpStream, String> {
     let end = std::time::Instant::now() + machine_wait(std::time::Duration::from_secs(30));
     listener.set_nonblocking(true).map_err(|e| e.to_string())?;
     let stream = loop {

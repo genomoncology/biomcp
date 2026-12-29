@@ -4,6 +4,10 @@ use std::time::{Duration, Instant, SystemTime};
 
 pub(crate) const ATTEMPTS: u32 = 3;
 const BASE_BACKOFF: Duration = Duration::from_millis(250);
+/// The least wait before a source that declares its refusals is asked once more.
+pub(crate) const REFUSED_PAUSE: Duration = Duration::from_secs(1);
+/// A refusal that asks for a longer wait is the answer, so no call sleeps long for its source.
+pub(crate) const REFUSED_LIMIT: Duration = Duration::from_secs(3);
 
 pub(crate) fn status_reason(status: u16) -> biomcp_types::Reason {
     match status {

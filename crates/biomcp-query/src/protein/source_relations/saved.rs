@@ -199,3 +199,23 @@ impl crate::source_snapshot::Observation for Saved {
         }
     }
 }
+
+/// What a new question may reuse. An answer built from stored replies keeps its own pages, but a new
+/// question reads those replies again, so it can never be served past their day.
+#[derive(serde::Serialize)]
+#[serde(transparent)]
+pub(super) struct Kept<'a> {
+    saved: &'a Saved,
+    #[serde(skip)]
+    reused: bool,
+}
+impl<'a> Kept<'a> {
+    pub(super) fn new(saved: &'a Saved, reused: bool) -> Self {
+        Self { saved, reused }
+    }
+}
+impl crate::source_snapshot::Observation for Kept<'_> {
+    fn whole(&self) -> bool {
+        !self.reused && self.saved.whole()
+    }
+}

@@ -1,0 +1,79 @@
+{
+  "feature": "protein-domains-complexes",
+  "live_check": "public",
+  "story": "When a busy InterPro refuses twice, the reply says InterPro refused and when to ask again. Its 404 with a database error is a refusal too, never a protein without domains.",
+  "verified": "InterPro's replies to the exact page_size=25 request, received 2026-12-28 with their real waits; times and body SHA-256 are in tests/replies/protein/refused-domains/README.md. InterPro integrated entries are CC0 (https://interpro-documentation.readthedocs.io/en/latest/license.html).",
+  "replay": "protein/refused-domains",
+  "steps": [
+    {
+      "run": [
+        "protein",
+        "domains",
+        "P01116"
+      ],
+      "mcp": [
+        "protein",
+        "domains",
+        "P01116"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "unavailable",
+        "/sources/0/notices/0/message": "InterPro refused this request or could not be reached. It refuses requests when it is busy; ask again in a few minutes."
+      }
+    },
+    {
+      "mcp": [
+        "protein",
+        "domains",
+        "P01116"
+      ],
+      "hosted": true,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "unavailable",
+        "/sources/0/notices/0/message": "InterPro refused this request or could not be reached. It refuses requests when it is busy; ask again in a few minutes."
+      }
+    },
+    {
+      "run": [
+        "protein",
+        "domains",
+        "P35222"
+      ],
+      "mcp": [
+        "protein",
+        "domains",
+        "P35222"
+      ],
+      "exit": 4,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "unavailable",
+        "/sources/0/notices/0/message": "InterPro refused this request or could not be reached. It refuses requests when it is busy; ask again in a few minutes."
+      }
+    },
+    {
+      "mcp": [
+        "protein",
+        "domains",
+        "P35222"
+      ],
+      "hosted": true,
+      "is_error": true,
+      "expect": {
+        "/status": "failed",
+        "/sources/0/state": "failed",
+        "/sources/0/reason": "unavailable",
+        "/sources/0/notices/0/message": "InterPro refused this request or could not be reached. It refuses requests when it is busy; ask again in a few minutes."
+      }
+    }
+  ]
+}

@@ -58,6 +58,9 @@ pub fn notices(
         Some(Reason::BadReply) if source == Source::PmcOa => {
             Some("BioMCP could not validate the reply from PMC Open Access.")
         }
+        Some(Reason::Unavailable) if source == Source::InterPro => Some(
+            "InterPro refused this request or could not be reached. It refuses requests when it is busy; ask again in a few minutes.",
+        ),
         Some(Reason::NotFound) if source == Source::MyDisease => {
             Some(crate::mydisease::ABSENCE_SCOPE)
         }

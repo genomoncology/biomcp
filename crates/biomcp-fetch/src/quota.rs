@@ -3,6 +3,7 @@ mod admit;
 pub use admit::PACED_CEILING;
 mod declaration;
 mod limiter;
+pub(crate) use limiter::Permit;
 mod pacing;
 mod rate_share;
 pub use pacing::{PacingOverride, PacingRate, SourcePacing};

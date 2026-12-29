@@ -399,6 +399,17 @@ impl Leg<'_> {
     }
 }
 
+impl crate::LegReport {
+    /// The UTC day of the oldest stored copy this leg served in place of a newer reply.
+    pub fn stale_day(&self) -> Option<String> {
+        let copies = self.replies.iter().filter(|reply| reply.stale);
+        copies
+            .filter_map(|reply| reply.fetched)
+            .min()
+            .and_then(utc_date)
+    }
+}
+
 impl Fetch {
     /// Retain the independent registry check on a continuation, including old snapshots.
     pub fn retain_registry_date(&self, source: &mut SourceOutcome, date: &str) {
