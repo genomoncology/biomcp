@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&pageSize=1&query.term=AREA%5BInterventionSearch%5D%28KRAS%20OR%20%22pan-RAS%22%29%20AND%20AREA%5BPhase%5DPHASE3",
+  "exchanges": [
+    {
+      "fetched": 1798511934,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 254,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":69,"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT01646554","briefTitle":"Efficacy of FOLFOX Versus FOLFOX Plus Aflibercept in K-ras Mutant Patients With Resectable Liver Metastases","officialTitle":"BOS3: Randomized Phase II/III Trial Evaluating the Efficacy of FOLFOX Alone Versus FOLFOX Plus Aflibercept in K-ras Mutant as Perioperative Treatment in Patients With Resectable Liver Metastases From Colorectal Cancer.","acronym":"BOS3"},"statusModule":{"overallStatus":"WITHDRAWN","startDateStruct":{"date":"2012-12"},"primaryCompletionDateStruct":{"date":"2015-12","type":"ESTIMATED"},"lastUpdatePostDateStruct":{"date":"2017-05-09"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"European Organisation for Research and Treatment of Cancer - EORTC"}},"conditionsModule":{"conditions":["Colorectal Cancer Metastatic","Liver Metastases","KRAS Mutated Colorectal Cancer"]},"designModule":{"phases":["PHASE2","PHASE3"]},"armsInterventionsModule":{"interventions":[{"name":"Modified FOLFOX6"},{"name":"Aflibercept"},{"name":"Surgery"}]}},"hasResults":false}
+],"nextPageToken":"ZQV87pDRxqM2wRk2CJf6_LLgj9PZeMcod7KrgP4bnjeTv_8w"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&filter.advanced=AREA%5BPhase%5DPHASE3&pageSize=1&query.cond=%28melanoma%29",
+  "exchanges": [
+    {
+      "fetched": 1798493219,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 121,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":222,"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT05608291","briefTitle":"A Trial to See if the Combination of Fianlimab With Cemiplimab Works Better Than Pembrolizumab for Preventing or Delaying Melanoma From Coming Back After it Has Been Removed With Surgery","officialTitle":"A Phase 3 Trial of Fianlimab (Anti-LAG-3) and Cemiplimab Versus Pembrolizumab in the Adjuvant Setting in Patients With Completely Resected High-risk Melanoma"},"statusModule":{"overallStatus":"ACTIVE_NOT_RECRUITING","startDateStruct":{"date":"2023-01-16","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2027-01-15","type":"ESTIMATED"},"lastUpdatePostDateStruct":{"date":"2026-11-10"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"Regeneron Pharmaceuticals"}},"conditionsModule":{"conditions":["Melanoma"]},"designModule":{"phases":["PHASE3"]},"armsInterventionsModule":{"interventions":[{"name":"Fianlimab"},{"name":"Cemiplimab"},{"name":"Pembrolizumab"},{"name":"Placebo"}]}},"hasResults":false}
+],"nextPageToken":"ZQV87pDRxqM2wRk2CJf6_LLgj9PZeMcod7KrgP4elTiTsPE"}
+      }
+    }
+  ]
+}

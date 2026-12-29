@@ -36,6 +36,10 @@ pub(super) fn expand<'a>(
     }
     search_names::bounded(cx, deadline, |lookup| {
         let mut term = |input: &Text| {
+            // The registry's own syntax holds no drug name, so nothing is looked up or left unread.
+            if biomcp_types::is_registry_expression(input.as_str()) {
+                return search_names::as_typed(input);
+            }
             let resolved = search_names::resolve(
                 cx,
                 input,

@@ -22,6 +22,7 @@ pub(super) fn check(root: &Path) -> Check {
                 | "grammar/reference_contract.rs"
                 | "config/credential_reads_tests.rs"
                 | "mcp/hosted_tests.rs"
+                | "mcp/typed/reading_tests.rs"
         ) {
             continue;
         }

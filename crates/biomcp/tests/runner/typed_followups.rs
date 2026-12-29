@@ -44,8 +44,18 @@ pub(super) fn check() -> Result<(), String> {
     Ok(())
 }
 
-/// Old names and malformed entity calls are refused; a wrong action or a field beside
-/// it is a usage reply naming the advertised choices.
+/// What a reply to an entity call of an unusual shape must be.
+enum Shape {
+    /// A protocol error.
+    Invalid,
+    /// A usage reply naming the advertised choices.
+    Choices(Value),
+    /// An answer to the call as read, with these arguments (1682).
+    Read(Value),
+}
+
+/// Old names and malformed entity calls are refused; a wrong action is a usage reply naming
+/// the advertised choices; one that can mean only one call is read as that call.
 fn entity_admission() -> Result<(), String> {
     let config = json!({"mcp_tool_mode":"typed","mcp_typed_enum_limit":1,
         "disable_sources":["civic","gmdn"]});
@@ -59,25 +69,26 @@ fn entity_admission() -> Result<(), String> {
         None,
         &["--offline".into()],
     )?;
-    for (index, (call, valid)) in [
+    let brafs = json!({"action":"get","get":{"id":["BRAF"]}});
+    for (index, (call, shape)) in [
         (
             json!({"name":"biomcp_reference","arguments":{"command":"get_gene","arguments":{"input":["BRAF"]}}}),
-            None,
+            Shape::Invalid,
         ),
-        (json!({"name":"biomcp_help","arguments":{"command":"get gene"}}), None),
-        (json!({"name":"get_gene","arguments":{"input":["BRAF"]}}), None),
-        (json!({"name":"gene","arguments":"get"}), None),
+        (json!({"name":"biomcp_help","arguments":{"command":"get gene"}}), Shape::Invalid),
+        (json!({"name":"get_gene","arguments":{"input":["BRAF"]}}), Shape::Invalid),
+        (json!({"name":"gene","arguments":"get"}), Shape::Invalid),
         (
             json!({"name":"gene","arguments":{"action":"unknown"}}),
-            Some(json!(["search", "get", "pgx", "pgx_get", "gwas"])),
+            Shape::Choices(json!(["search", "get", "pgx", "pgx_get", "gwas"])),
         ),
         (
             json!({"name":"gene","arguments":{"get":{"input":["BRAF"]}}}),
-            Some(json!(["search", "get", "pgx", "pgx_get", "gwas"])),
+            Shape::Read(brafs.clone()),
         ),
         (
             json!({"name":"gene","arguments":{"action":"get","input":["BRAF"]}}),
-            Some(json!(["action", "get"])),
+            Shape::Read(brafs),
         ),
     ]
     .into_iter()
@@ -88,18 +99,23 @@ fn entity_admission() -> Result<(), String> {
             exchange_with_globals(&env, std::slice::from_ref(&frame), &["--offline".into()])?;
         let stdio = stdio.first().ok_or("stdio reply")?;
         let (status, http) = server.request("POST", "/mcp", &frame.to_string())?;
-        let accepted = match &valid {
-            None => {
+        let accepted = match &shape {
+            Shape::Invalid => {
                 stdio.pointer("/error/code") == Some(&json!(-32602))
                     && http.pointer("/error/code") == Some(&json!(-32602))
             }
-            Some(valid) => [stdio, &http].iter().all(|reply| {
+            Shape::Choices(valid) => [stdio, &http].iter().all(|reply| {
                 reply.pointer("/result/structuredContent/status") == Some(&json!("usage"))
                     && reply.pointer("/result/structuredContent/error/valid_values") == Some(valid)
             }),
+            Shape::Read(arguments) => [stdio, &http].iter().all(|reply| {
+                reply.pointer("/result/structuredContent/status") != Some(&json!("usage"))
+                    && reply.pointer("/result/structuredContent/read_as")
+                        == Some(&json!({"name":"gene","arguments":arguments}))
+            }),
         };
         if status != 200 || !accepted {
-            return Err(format!("entity call shape not refused as expected: {stdio} {http}"));
+            return Err(format!("entity call shape not answered as expected: {stdio} {http}"));
         }
     }
     Ok(())

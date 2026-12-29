@@ -1,0 +1,17 @@
+{
+  "method": "GET",
+  "source": "hgnc",
+  "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+  "exchanges": [
+    {
+      "status": 200,
+      "content_type": "text/tab-separated-values",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "hgnc_id\tsymbol\tname\tlocus_group\tlocus_type\tstatus\tuniprot_ids\talias_symbol\nHGNC:12810\tXIST\tX inactive specific transcript\tnon-coding RNA\tRNA, long non-coding\tApproved\t\tNCRNA00001|DXS1089|swd66|LINC00001\n"
+      }
+    }
+  ]
+}

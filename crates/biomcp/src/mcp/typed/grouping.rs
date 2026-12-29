@@ -14,11 +14,22 @@ pub(in crate::mcp) struct Catalog {
     excluded: BTreeSet<biomcp_types::Source>,
     /// The entity tool being called; a next call names it when it carries the command.
     pub(super) current: Option<String>,
+    /// How this call was read, when it was not sent in its right form.
+    pub(super) reading: Option<super::reading::Reading>,
+    /// The `saved` call as read, when the search it holds was not sent in its right form.
+    pub(super) nested: Option<Value>,
 }
 
 impl Catalog {
     pub(in crate::mcp) fn excluded(&self) -> &BTreeSet<biomcp_types::Source> {
         &self.excluded
+    }
+
+    /// The call as it was read, for the reply to show.
+    pub(in crate::mcp) fn read_as(&self) -> Option<Value> {
+        self.nested
+            .clone()
+            .or_else(|| Some(self.reading.as_ref()?.call(self.current.as_deref()?)))
     }
 
     pub(super) fn permits(&self, parsed: &mut crate::grammar::Parsed) -> bool {
@@ -110,6 +121,8 @@ pub(super) fn catalog(
         read_only,
         excluded,
         current: None,
+        reading: None,
+        nested: None,
     })
 }
 

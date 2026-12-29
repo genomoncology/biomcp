@@ -110,15 +110,46 @@ fn search_args(input: &str) -> Vec<String> {
         vec!["search".into(), "article".into(), input.into()]
     }
 }
+/// The words to run, a gene's lookup when that settles no one protein, and the call as read or
+/// as not read, under the name the reply says it with.
+type AsRead<'a> = (
+    std::borrow::Cow<'a, [OsString]>,
+    Option<crate::command::Outcome>,
+    Option<(&'static str, Value)>,
+);
+
+fn as_read<'a>(
+    call: &'a Call,
+    context: crate::command::Context<'_>,
+    http: bool,
+) -> io::Result<AsRead<'a>> {
+    let args = std::borrow::Cow::Borrowed(call.args.as_slice());
+    let Some(catalog) = call.catalog.as_ref() else {
+        return Ok((args, None, None));
+    };
+    Ok(match super::typed::protein(catalog, context, http)? {
+        None => (args, None, catalog.read_as().map(|read| ("read_as", read))),
+        Some(super::typed::Protein::One(words, said)) => {
+            (words.into(), None, Some(("read_as", said)))
+        }
+        Some(super::typed::Protein::Unsettled(outcome, words, said)) => {
+            let said = said.map(|call| ("not_read", call));
+            (words.into(), Some(outcome), said)
+        }
+    })
+}
+
 pub(super) fn execute(
     call: &Call,
     context: crate::command::Context<'_>,
     http: bool,
 ) -> io::Result<Completed> {
+    let (args, unsettled, said) = as_read(call, context, http)?;
     // Research views have their own shape; chosen fields belong to entity searches.
-    let mut outcome = if matches!(call.projection, Projection::Search | Projection::Fetch(_))
-        && call
-            .args
+    let mut outcome = if let Some(outcome) = unsettled {
+        outcome
+    } else if matches!(call.projection, Projection::Search | Projection::Fetch(_))
+        && args
             .iter()
             .filter_map(|arg| arg.to_str())
             .any(|arg| arg == "--fields" || arg.starts_with("--fields="))
@@ -139,13 +170,13 @@ pub(super) fn execute(
             crate::command::Encoding::Mcp,
         )?
     } else if matches!(call.projection, Projection::Saved) {
-        crate::saved_mcp::tool(&call.args, context)?
+        crate::saved_mcp::tool(&args, context)?
     } else if http {
-        crate::command::tool_http(&call.args, context)?
+        crate::command::tool_http(&args, context)?
     } else {
-        crate::command::tool(&call.args, context)?
+        crate::command::tool(&args, context)?
     };
-    super::hosted::project(&mut outcome, context, &call.args, call.catalog.as_ref())?;
+    super::hosted::project(&mut outcome, context, &args, call.catalog.as_ref())?;
     super::hosted::transport_next(&mut outcome, context, http)?;
     let view = if matches!(
         outcome.status,
@@ -161,13 +192,19 @@ pub(super) fn execute(
     };
     outcome.bound_choices()?;
     if let Some(catalog) = call.catalog.as_ref() {
-        super::typed::prepare_with_catalog(&mut outcome, context, &call.args, catalog)?;
+        super::typed::prepare_with_catalog(&mut outcome, context, &args, catalog)?;
     } else {
-        super::typed::prepare(&mut outcome, context, &call.args, http)?;
+        super::typed::prepare(&mut outcome, context, &args, http)?;
     }
     if let Some(view) = view {
         let original = std::mem::take(outcome.value_mut()?);
         *outcome.value_mut()? = render_view(view, original)?;
+    }
+    // A refused call isn't answered as anything.
+    if let Some((said, call)) = said
+        && (said == "not_read" || !matches!(outcome.status, crate::exit::Status::Usage))
+    {
+        super::typed::say(&mut outcome, said, call)?;
     }
     Ok(Completed { outcome })
 }

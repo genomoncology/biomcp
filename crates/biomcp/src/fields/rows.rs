@@ -42,6 +42,14 @@ impl Row {
             .iter()
             .find(|path| path.rsplit('.').next() == Some(name))
     }
+    /// The dotted path that ends in this name, when just one does.
+    pub(super) fn only_inner(&self, name: &str) -> Option<&String> {
+        let mut paths = self
+            .paths
+            .iter()
+            .filter(|path| path.rsplit('.').next() == Some(name));
+        paths.next().filter(|_| paths.next().is_none())
+    }
     pub(super) fn extend(&mut self, other: Self) {
         self.names.extend(other.names);
         self.paths.extend(other.paths);

@@ -14,6 +14,8 @@ mod compact_log;
 mod label_priority;
 #[path = "mcp_local_reply.rs"]
 mod local_reply;
+#[path = "one_meaning.rs"]
+mod one_meaning;
 #[path = "pool_parity.rs"]
 mod pool_parity;
 #[path = "recent_parity.rs"]
@@ -160,6 +162,15 @@ fn discovery_trials() -> Vec<Trial> {
         }),
         transcript_trial("mcp-typed-discovery/compact-next-steps", || {
             typed_dispatch::followups().map_err(Into::into)
+        }),
+        transcript_trial("mcp-one-meaning/one-meaning-is-answered", || {
+            one_meaning::read().map_err(Into::into)
+        }),
+        transcript_trial("mcp-one-meaning/two-meanings-are-refused", || {
+            one_meaning::refused().map_err(Into::into)
+        }),
+        transcript_trial("mcp-one-meaning/a-lookup-is-no-other-answer", || {
+            one_meaning::unread().map_err(Into::into)
         }),
         transcript_trial("mcp-typed-discovery/short-source-routes", || {
             typed_discovery::short_source_routes().map_err(Into::into)

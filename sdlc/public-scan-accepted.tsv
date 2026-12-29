@@ -1,0 +1,22 @@
+# Findings of the scan that runs before a push, and why each is harmless.
+# Path, kind, mark, reason, with a tab between them. Never the value itself. The scan prints the mark it finds.
+tests/replies/*/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*.json	private-name	any	Ordinary biology words in public sources' replies: journals, institutes, the part of a cell
+tests/fixtures/clinvar*	private-name	8-6a5f8615	Laboratory names in ClinVar rows
+crates/biomcp-types/schemas/*	private-name	61-2f899f82	Schema text about genome builds and gnomAD, whose full name holds the word
+crates/biomcp-adapters/src/gnomad/*	private-name	4-d5a6ffed	gnomAD's full name
+site/examples/*	private-name	3-d00adbcb	Study and journal names in example output
+sdlc/records/2026-11-06-pre-release-review.md	private-name	1-a51b9a87	The word as it was counted in a packed file
+tests/replies/*/ctgov/*	assigned-secret	74-e6295ff3	ClinicalTrials.gov page markers (nextPageToken)
+tests/replies/trial/gene-notices/*.body	assigned-secret	2-4313bd85	ClinicalTrials.gov page markers (nextPageToken)
+tests/cases/*	assigned-secret	18-1d7f9c9a	A made-up NCI key for replays
+tests/retained-cases/trial/nci-sarcoma.yaml	assigned-secret	1-d2a11339	A made-up NCI key for replays
+crates/biomcp/tests/*	assigned-secret	11-b12d7efa	Made-up keys in tests
+crates/biomcp-fetch/tests/*	assigned-secret	3-3ab52af9	Made-up keys in tests
+release/test_gate.py	assigned-secret	3-effa1f8c	A made-up key that must not be inherited
+scripts/test_nightly_live_check.py	assigned-secret	1-d19bccad	A made-up key that must not be logged
+sdlc/planning/upgrade.md	assigned-secret	1-99f26cff	A placeholder for the reader's key
+site/examples/key-set-demo/output.txt	assigned-secret	1-f394f5d6	A placeholder that says it is not a key
+site/src/content/docs/reference/settings.md	assigned-secret	2-4c86b0a7	A placeholder for the reader's key
+crates/biomcp-fetch/*	url-password	3-8c13546d	Made-up sign-ins that the program must refuse or hide
+crates/biomcp/tests/*	url-password	2-b0468ec1	Made-up sign-ins that the program must refuse or hide
+crates/biomcp-fetch/src/destination_tests.rs	public-address	3-8d1770a8	Public name servers and a reserved range, for the test of which addresses are public

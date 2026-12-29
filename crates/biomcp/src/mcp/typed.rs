@@ -10,6 +10,7 @@ mod forms;
 mod grouping;
 #[path = "../../typed_guidance.rs"]
 mod guidance;
+mod reading;
 pub(super) mod recovery;
 pub(super) use grouping::Catalog;
 mod help;
@@ -221,7 +222,6 @@ pub(super) fn parse(
     if mode == crate::config::ToolMode::Single {
         return super::research::parse(params).map(Ok);
     }
-    let root = context.root;
     let mut catalog = catalog(context, read_only).ok()?;
     let called = params.get("name")?.as_str()?;
     catalog.current = Some(called.into());
@@ -240,31 +240,253 @@ pub(super) fn parse(
         Some(Value::Null) | None => &empty,
         Some(_) => return None,
     };
+    let actions = catalog.actions(tool);
+    Some(
+        match understood(context, placed, &actions, fields, (fresh, read_only))? {
+            Understood::Call(read, args) => {
+                catalog.reading = read;
+                Ok(super::research::Call {
+                    args,
+                    projection: super::research::Projection::Cli,
+                    catalog: Some(catalog),
+                })
+            }
+            Understood::Several(several, next) => Err(rejected(
+                &several.argument,
+                &several.valid,
+                next,
+                catalog,
+                several.cause,
+            )),
+            Understood::Refused(refused) => Err(Rejected {
+                catalog: Some(catalog),
+                ..*refused
+            }),
+        },
+    )
+}
+
+/// What an entity call is.
+enum Understood {
+    /// A command line, and the call as read when it was not sent in its right form. One the
+    /// command itself refuses is run all the same, for its own refusal.
+    Call(Option<reading::Reading>, Vec<std::ffi::OsString>),
+    /// Any of these calls, each checked.
+    Several(reading::Several, Vec<biomcp_types::Step>),
+    Refused(Box<Rejected>),
+}
+
+/// A call the ordinary way takes is never read as another. One it refuses is read when that
+/// leaves one call, and is refused as ever when it leaves none.
+fn understood(
+    context: crate::command::Context<'_>,
+    placed: &reading::Placed,
+    actions: &[String],
+    fields: &reading::Fields,
+    asked: (bool, bool),
+) -> Option<Understood> {
+    let ordinary = ordinary(context.root, placed, actions, fields, asked.0)?;
+    if !ordinary
+        .as_ref()
+        .is_ok_and(|args| crate::command::admits(args, context, asked.1))
+    {
+        match settled(context, placed, fields, asked) {
+            Ok(Some((read, args))) => return Some(Understood::Call(Some(read), args)),
+            Ok(None) => {}
+            Err(several) => {
+                let next = offered(context, placed, &several, asked.1);
+                if !next.is_empty() {
+                    return Some(Understood::Several(several, next));
+                }
+            }
+        }
+    }
+    Some(match ordinary {
+        Ok(args) => Understood::Call(None, args),
+        Err(refused) => Understood::Refused(refused),
+    })
+}
+
+/// An entity call as it was sent: its command line, or why it has none.
+fn ordinary(
+    root: &crate::grammar::Root,
+    placed: &reading::Placed,
+    actions: &[String],
+    fields: &reading::Fields,
+    fresh: bool,
+) -> Option<Result<Vec<std::ffi::OsString>, Box<Rejected>>> {
     let action = fields.get("action").and_then(Value::as_str);
-    let Some(&(action, command, _)) = placed.iter().find(|(placed, _, _)| Some(*placed) == action)
-    else {
-        let actions = catalog.actions(tool);
-        let section = action.and_then(|word| refusal::section(root, placed, word, fields));
-        return Some(Err(rejected(
-            "action",
-            &actions,
-            section,
-            catalog,
-            cause(action),
-        )));
+    if placed.iter().any(|(placed, ..)| Some(*placed) == action) {
+        return spelled(root, placed, fields, fresh);
+    }
+    let section = action
+        .and_then(|word| refusal::section(root, placed, word, fields))
+        .map(|args| step(biomcp_types::StepKind::Section, &args));
+    Some(Err(Box::new(rejected(
+        "action",
+        actions,
+        section.into_iter().collect(),
+        None,
+        cause(action),
+    ))))
+}
+
+/// The one call a refused call can mean, with its command line, once that call has passed every
+/// check a sent one passes before a source is read.
+fn settled(
+    context: crate::command::Context<'_>,
+    placed: &reading::Placed,
+    sent: &reading::Fields,
+    asked: (bool, bool),
+) -> Result<Option<(reading::Reading, Vec<std::ffi::OsString>)>, reading::Several> {
+    Ok(reading::read(placed, sent)?.and_then(|read| checked(context, placed, read, asked)))
+}
+
+fn checked(
+    context: crate::command::Context<'_>,
+    placed: &reading::Placed,
+    mut read: reading::Reading,
+    (fresh, read_only): (bool, bool),
+) -> Option<(reading::Reading, Vec<std::ffi::OsString>)> {
+    let root = context.root;
+    let words = |fields: &reading::Fields| spelled(root, placed, fields, fresh)?.ok();
+    // While a gene stands for its accession, a real accession checks the rest of the call.
+    let whole = |read: &reading::Reading| read.with_accession("P00533");
+    let mut args = words(&whole(&read).fields)?;
+    if let Some(names) = crate::fields::one_place(root, &args) {
+        read.fields.insert("fields".into(), json!(names));
+        args = words(&whole(&read).fields)?;
+    }
+    let read_back = arguments_kept(root, placed, &whole(&read), &args)?;
+    if !read_back || !crate::command::admits(&args, context, read_only) {
+        return None;
+    }
+    if read.gene.is_some() {
+        args = words(&read.fields)?;
+    }
+    Some((read, args))
+}
+
+/// Whether the command line reads its plain words as the options they came from. After a
+/// record ID it takes some words for sections, such as `ALL`, which is also a gene's name.
+fn arguments_kept(
+    root: &crate::grammar::Root,
+    placed: &reading::Placed,
+    read: &reading::Reading,
+    args: &[std::ffi::OsString],
+) -> Option<bool> {
+    let (_, command, _) = placed.iter().find(|(action, ..)| *action == read.action)?;
+    let (verb, entity, id) = crate::grammar::command_paths()
+        .into_iter()
+        .find(|&(verb, entity, _)| name(verb, entity) == *command)?;
+    let schema = schema(id).ok()?;
+    let forms = forms::forms(verb, &schema);
+    let sent = read.fields.get(read.action)?.as_object()?;
+    let matches = clap::Command::clone(root)
+        .try_get_matches_from(
+            std::iter::once(std::ffi::OsString::from("biomcp")).chain(args.iter().cloned()),
+        )
+        .ok()?;
+    let (_, matches) = matches.subcommand()?;
+    let (_, matches) = matches.subcommand()?;
+    let understood = crate::grammar::request_arguments(verb, entity, matches).ok()?;
+    let plain = schema
+        .get("properties")?
+        .as_object()?
+        .iter()
+        .filter(|(_, node)| {
+            node.get("x-positional").is_some() || node.get("x-trailing-section").is_some()
+        });
+    Some(plain.map(|(field, _)| field.as_str()).all(|field| {
+        let value = sent
+            .iter()
+            .find(|(key, _)| forms::field(&forms, key) == field)
+            .map(|(_, value)| value);
+        plain_words(value) == plain_words(understood.get(field))
+    }))
+}
+
+/// The words of a text or list, however they are split, joined or cased.
+fn plain_words(value: Option<&Value>) -> Vec<String> {
+    let text = match value {
+        Some(Value::Array(items)) => items
+            .iter()
+            .map(|item| {
+                item.as_str()
+                    .map_or_else(|| item.to_string(), str::to_owned)
+            })
+            .collect::<Vec<_>>()
+            .join(" "),
+        Some(Value::String(text)) => text.clone(),
+        Some(value) if !value.is_null() => value.to_string(),
+        _ => String::new(),
     };
+    text.to_lowercase()
+        .split(|letter: char| letter.is_whitespace() || letter == ',')
+        .filter(|word| !word.is_empty())
+        .map(|word| word.replace('_', "-"))
+        .collect()
+}
+
+/// The calls a refused call could be, each checked like one that was sent. When only one of
+/// them holds some value the caller sent, all are offered or none.
+fn offered(
+    context: crate::command::Context<'_>,
+    placed: &reading::Placed,
+    several: &reading::Several,
+    read_only: bool,
+) -> Vec<biomcp_types::Step> {
+    let calls = several
+        .calls
+        .iter()
+        .map(|call| choice(context, placed, call, read_only));
+    if several.together {
+        calls.collect::<Option<_>>().unwrap_or_default()
+    } else {
+        calls.flatten().take(5).collect()
+    }
+}
+
+/// One of the calls a refused call could be, when it runs as it stands.
+fn choice(
+    context: crate::command::Context<'_>,
+    placed: &reading::Placed,
+    fields: &reading::Fields,
+    read_only: bool,
+) -> Option<biomcp_types::Step> {
+    let (read, args) = settled(context, placed, fields, (false, read_only)).ok()??;
+    if read.gene.is_some() {
+        return None;
+    }
+    let chosen = args
+        .first()
+        .and_then(|word| word.to_str()?.strip_prefix("--fields="));
+    let mut step = refusal::runnable(context.root, &args, chosen)?;
+    step.kind = biomcp_types::StepKind::Disambiguate;
+    Some(step)
+}
+
+/// The command line of an entity call whose action is known.
+fn spelled(
+    root: &crate::grammar::Root,
+    placed: &reading::Placed,
+    fields: &reading::Fields,
+    fresh: bool,
+) -> Option<Result<Vec<std::ffi::OsString>, Box<Rejected>>> {
+    let action = fields.get("action").and_then(Value::as_str);
+    let &(action, command, _) = placed.iter().find(|(placed, ..)| Some(*placed) == action)?;
     // Schema-filling clients may populate every action. Only the chosen payload is read.
     if let Some(key) = fields.keys().find(|key| {
         !matches!(key.as_str(), "action" | "fields")
             && !placed.iter().any(|(name, ..)| *name == key.as_str())
     }) {
-        return Some(Err(rejected(
+        return Some(Err(Box::new(rejected(
             key,
             &["action".into(), action.into()],
+            Vec::new(),
             None,
-            catalog,
             ErrorMessage::ArgumentUnknown,
-        )));
+        ))));
     }
     let path = crate::grammar::command_paths()
         .into_iter()
@@ -274,28 +496,26 @@ pub(super) fn parse(
         Ok(chosen) => chosen,
         Err(cause) => {
             let form = refusal::fields_form(&cause);
-            return Some(Err(rejected("fields", &[form], None, catalog, cause)));
+            return Some(Err(Box::new(rejected(
+                "fields",
+                &[form],
+                Vec::new(),
+                None,
+                cause,
+            ))));
         }
     };
-    command_call(
-        root,
-        path,
-        action,
-        &values,
-        (fresh, chosen.as_deref()),
-        catalog,
-    )
+    command_args(root, path, action, &values, (fresh, chosen.as_deref()))
 }
 
 /// Check one action's object against its command's schema and spell its CLI call.
-fn command_call(
+fn command_args(
     root: &crate::grammar::Root,
     (verb, entity, id): (&'static str, &'static str, &'static str),
     action: &str,
     values: &Value,
     (fresh, chosen): (bool, Option<&str>),
-    catalog: Catalog,
-) -> Option<Result<super::research::Call, Rejected>> {
+) -> Option<Result<Vec<std::ffi::OsString>, Box<Rejected>>> {
     let schema = schema(id).ok()?;
     let input = arguments::input(&schema);
     let forms = forms::forms(verb, &schema);
@@ -352,12 +572,12 @@ fn command_call(
                 usage.next = vec![step];
             }
         }
-        return Some(Err(Rejected {
+        return Some(Err(Box::new(Rejected {
             error,
             args,
             command: Some((verb, entity, id)),
-            catalog: Some(catalog),
-        }));
+            catalog: None,
+        })));
     }
     let mut args = arguments::cli(root, verb, entity, &schema, &values)?;
     if fresh {
@@ -366,11 +586,229 @@ fn command_call(
     if let Some(chosen) = chosen {
         args.insert(0, format!("--fields={chosen}").into());
     }
-    Some(Ok(super::research::Call {
-        args,
-        projection: super::research::Projection::Cli,
-        catalog: Some(catalog),
-    }))
+    Some(Ok(args))
+}
+
+/// A gene read in place of an accession, looked up when the call runs.
+pub(super) enum Protein {
+    /// The call for the one reviewed human accession the gene leads to.
+    One(Vec<std::ffi::OsString>, Value),
+    /// The gene leads to none, to several, or the sources could not say: the reply, the command
+    /// that gave it, and the call that was not read when no other call is offered as ever.
+    Unsettled(
+        crate::command::Outcome,
+        Vec<std::ffi::OsString>,
+        Option<Value>,
+    ),
+}
+
+/// Ask the sources which protein a gene names, as `get protein` does.
+pub(super) fn protein(
+    catalog: &Catalog,
+    context: crate::command::Context<'_>,
+    http: bool,
+) -> io::Result<Option<Protein>> {
+    let Some((read, tool, (symbol, option))) = catalog
+        .reading
+        .as_ref()
+        .zip(catalog.current.as_deref())
+        .and_then(|(read, tool)| Some((read, tool, read.gene.as_ref()?)))
+    else {
+        return Ok(None);
+    };
+    let root = context.root;
+    let placed = catalog::front_map::ENTITY_TOOLS
+        .iter()
+        .find(|(name, ..)| *name == tool)
+        .map(|(_, _, placed, ..)| *placed)
+        .unwrap_or_default();
+    let mut lookup: Vec<std::ffi::OsString> =
+        ["get", "protein", symbol.as_str()].map(Into::into).into();
+    let fresh = context.globals.fresh;
+    if fresh {
+        lookup.insert(2, "--fresh".into());
+    }
+    let mut found = if http {
+        crate::command::tool_http(&lookup, context)?
+    } else {
+        crate::command::tool(&lookup, context)?
+    };
+    let item = found.value()?.pointer("/result/items/0");
+    let accession = |header: &Value| {
+        (header.get("reviewed") == Some(&json!(true)))
+            .then(|| header.pointer("/protein/accession")?.as_str())
+            .flatten()
+            .map(str::to_owned)
+    };
+    let complete = item.and_then(|item| item.get("status")) == Some(&json!("complete"));
+    let one = item
+        .and_then(|item| accession(item.get("header")?))
+        .filter(|_| complete);
+    if let Some(one) = one {
+        let read = read.with_accession(&one);
+        return match spelled(root, placed, &read.fields, fresh) {
+            Some(Ok(args)) => Ok(Some(Protein::One(args, read.call(tool)))),
+            _ => Err(io::Error::other("protein call was not spelled")),
+        };
+    }
+    let several: Vec<_> = item
+        .and_then(|item| item.get("candidates"))
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(accession)
+        .collect();
+    let failed = failed_sources(found.value()?);
+    if complete && !several.is_empty() {
+        let next = calls_with(context, placed, read, &several, http);
+        let refused = rejected(option, &several, next, None, ErrorMessage::ArgumentMissing);
+        let outcome = crate::command::usage_envelope(refused.error, crate::command::Encoding::Mcp)?;
+        return Ok(Some(Protein::Unsettled(outcome, refused.args, None)));
+    }
+    // The lookup only serves the call. Without a protein its reply answers nothing that was
+    // asked, so it never stands in for the answer.
+    let absent = found.value()?.get("status") == Some(&json!("absent"));
+    if failed.is_empty() && (complete || absent) {
+        let why = format!("No reviewed human protein was found for {symbol}");
+        let refused = without_protein(placed, read.action);
+        let outcome = crate::command::usage_envelope(refused.error, crate::command::Encoding::Mcp)?;
+        let said = read.unread(tool, &why);
+        return Ok(Some(Protein::Unsettled(outcome, refused.args, Some(said))));
+    }
+    let open = unread_records(found.value()?);
+    let mut left = failed;
+    left.extend(open.iter().map(|id| format!("{id} was not read")));
+    let left = if left.is_empty() {
+        String::new()
+    } else {
+        format!(" ({})", left.join("; "))
+    };
+    let why = format!("The lookup of the protein for {symbol} did not finish{left}");
+    let known: Vec<_> = several.into_iter().chain(open).collect();
+    let next = calls_with(context, placed, read, &known, http);
+    let said = read.unread(tool, &why);
+    unfinished(&mut found, &next)?;
+    Ok(Some(Protein::Unsettled(found, lookup, Some(said))))
+}
+
+/// The refusal of a gene that names no protein, with the help of the action it was sent to.
+fn without_protein(placed: &reading::Placed, action: &str) -> Rejected {
+    let help = placed
+        .iter()
+        .find(|(name, ..)| *name == action)
+        .and_then(|(_, command, _)| {
+            crate::grammar::command_paths()
+                .into_iter()
+                .find(|&(verb, entity, _)| name(verb, entity) == *command)
+        })
+        .map(|(verb, entity, _)| {
+            let words = ["help", verb, entity].map(std::ffi::OsString::from);
+            step(biomcp_types::StepKind::Configure, &words)
+        });
+    rejected(
+        "gene",
+        &[],
+        help.into_iter().collect(),
+        None,
+        ErrorMessage::ArgumentRefused,
+    )
+}
+
+/// The call for each of these accessions, all or none.
+fn calls_with(
+    context: crate::command::Context<'_>,
+    placed: &reading::Placed,
+    read: &reading::Reading,
+    accessions: &[String],
+    read_only: bool,
+) -> Vec<biomcp_types::Step> {
+    accessions
+        .iter()
+        .map(|id| choice(context, placed, &read.with_accession(id).fields, read_only))
+        .collect::<Option<_>>()
+        .unwrap_or_default()
+}
+
+/// Each source that did not answer, with its reason. One that says `not-found` did answer.
+fn failed_sources(reply: &Value) -> Vec<String> {
+    let sources = reply.get("sources").and_then(Value::as_array);
+    sources
+        .into_iter()
+        .flatten()
+        .filter(|source| {
+            source.get("state") == Some(&json!("failed"))
+                && source.get("reason") != Some(&json!("not-found"))
+        })
+        .filter_map(|source| {
+            let name = source.get("source")?.as_str()?;
+            let reason = source.get("reason").and_then(Value::as_str);
+            Some(match reason {
+                Some(reason) => format!("{name} failed: {reason}"),
+                None => format!("{name} failed"),
+            })
+        })
+        .collect()
+}
+
+/// The UniProt records a reply names but could not read.
+fn unread_records(reply: &Value) -> Vec<String> {
+    let problems = reply.get("problems").and_then(Value::as_array);
+    problems
+        .into_iter()
+        .flatten()
+        .filter(|problem| problem.get("source") == Some(&json!("uniprot")))
+        .filter_map(|problem| Some(problem.get("record")?.as_str()?.to_owned()))
+        .collect()
+}
+
+/// An unfinished lookup as the reply to the call it served: what failed stays, and what it found
+/// goes, because it is no part of that call's answer. `next` keeps the calls for the proteins it
+/// names and the download of a missing copy.
+fn unfinished(found: &mut crate::command::Outcome, calls: &[biomcp_types::Step]) -> io::Result<()> {
+    use crate::exit::Status;
+    if matches!(found.status, Status::Success | Status::Absent) {
+        found.status = Status::Failed;
+    }
+    let Some(reply) = found.value_mut()?.as_object_mut() else {
+        return Ok(());
+    };
+    // What was found in part, or found to be absent, was the protein and not the answer.
+    if let Some(status) = reply.get_mut("status")
+        && matches!(status.as_str(), Some("complete" | "partial" | "absent"))
+    {
+        *status = json!("failed");
+    }
+    for part in ["result", "page", "incomplete"] {
+        reply.shift_remove(part);
+    }
+    let mut next: Vec<Value> = calls
+        .iter()
+        .map(serde_json::to_value)
+        .collect::<Result<_, _>>()?;
+    if let Some(Value::Array(steps)) = reply.shift_remove("next") {
+        let sync = |step: &Value| step.pointer("/args/0") == Some(&json!("sync"));
+        next.extend(steps.into_iter().filter(sync));
+    }
+    if !next.is_empty() {
+        reply.insert("next".into(), json!(next));
+    }
+    Ok(())
+}
+
+/// Say in the reply how a call was read, or that it was not, right after its status.
+pub(super) fn say(
+    outcome: &mut crate::command::Outcome,
+    said: &str,
+    call: Value,
+) -> io::Result<()> {
+    if let Some(reply) = outcome.value_mut()?.as_object_mut() {
+        let at = reply
+            .keys()
+            .position(|key| key == "status")
+            .map_or(reply.len(), |at| at + 1);
+        reply.shift_insert(at, said.into(), call);
+    }
+    Ok(())
 }
 
 fn parse_fixed_tool(
@@ -423,7 +861,7 @@ fn simple_rejection(
         return Some(Err(rejected(
             unknown,
             &[expected.into()],
-            None,
+            Vec::new(),
             catalog,
             ErrorMessage::ArgumentUnknown,
         )));
@@ -433,31 +871,32 @@ fn simple_rejection(
     } else {
         ErrorMessage::ArgumentMissing
     };
-    Some(Err(rejected(expected, &[], None, catalog, message)))
+    Some(Err(rejected(expected, &[], Vec::new(), catalog, message)))
 }
 
-/// Refuse an entity call's own shape: a missing or unknown action, or a field beside it.
-/// A guessed action that is a section of get is answered with that get call.
-fn rejected(
-    argument: &str,
-    valid: &[String],
-    fix: Option<Vec<std::ffi::OsString>>,
-    catalog: Catalog,
-    message: ErrorMessage,
-) -> Rejected {
-    let args = fix.unwrap_or_else(|| vec!["help".into()]);
-    let step = biomcp_types::Step {
-        kind: if args.first().is_some_and(|word| word == "help") {
-            biomcp_types::StepKind::Configure
-        } else {
-            biomcp_types::StepKind::Section
-        },
+fn step(kind: biomcp_types::StepKind, args: &[std::ffi::OsString]) -> biomcp_types::Step {
+    biomcp_types::Step {
+        kind,
         args: args
             .iter()
             .map(|word| word.to_string_lossy().into())
             .collect(),
         options: Default::default(),
-    };
+    }
+}
+
+/// Refuse an entity call's own shape: a missing or unknown action, or a field beside it.
+/// `next` holds the calls it could be; help stands in when there is none.
+fn rejected(
+    argument: &str,
+    valid: &[String],
+    mut next: Vec<biomcp_types::Step>,
+    catalog: impl Into<Option<Catalog>>,
+    message: ErrorMessage,
+) -> Rejected {
+    if next.is_empty() {
+        next.push(step(biomcp_types::StepKind::Configure, &["help".into()]));
+    }
     let error = biomcp_types::UsageError::Arguments(biomcp_types::UsageArguments {
         argument: Some(argument.into()),
         valid_values: (!valid.is_empty())
@@ -469,14 +908,14 @@ fn rejected(
                     .map(Into::into)
             })
             .flatten(),
-        next: vec![step],
+        next,
         message: Some(message),
     });
     Rejected {
         error,
         args: vec!["help".into()],
         command: None,
-        catalog: Some(catalog),
+        catalog: catalog.into(),
     }
 }
 

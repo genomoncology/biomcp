@@ -79,7 +79,7 @@ pub(super) fn parse(
     context: crate::command::Context<'_>,
     params: &Value,
     read_only: bool,
-    catalog: super::Catalog,
+    mut catalog: super::Catalog,
 ) -> Option<Result<super::super::research::Call, super::Rejected>> {
     if !catalog.tools.iter().any(|tool| tool["name"] == NAME) {
         return None;
@@ -95,7 +95,11 @@ pub(super) fn parse(
             .map(|word| (*word).to_owned())
             .collect::<Vec<_>>();
         Some(Err(super::rejected(
-            argument, &valid, None, catalog, message,
+            argument,
+            &valid,
+            Vec::new(),
+            catalog,
+            message,
         )))
     };
     let refuse = |argument: &str, valid: &[&str], catalog| {
@@ -137,7 +141,12 @@ pub(super) fn parse(
         };
         let call = values.get("call").unwrap_or(&Value::Null);
         match search(context, name, call, read_only) {
-            Ok(Some(args)) => args,
+            Ok(Some((args, read))) => {
+                catalog.nested = read.map(|call| {
+                    json!({"name":NAME,"arguments":{"action":action,action:{"name":name,"call":call}}})
+                });
+                args
+            }
             Ok(None) => return refuse("call", allowed, catalog),
             Err(rejected) => return Some(Err(*rejected)),
         }
@@ -154,13 +163,16 @@ pub(super) fn parse(
     }))
 }
 
+/// A call's words, and the right form it was read as.
+type Worded = (Vec<OsString>, Option<Value>);
+
 /// A search call's words with `--save-as NAME`; none when the call is not a first-page search.
 fn search(
     context: crate::command::Context<'_>,
     name: &str,
     call: &Value,
     read_only: bool,
-) -> Result<Option<Vec<OsString>>, Box<super::Rejected>> {
+) -> Result<Option<Worded>, Box<super::Rejected>> {
     let tool = call.get("name").and_then(Value::as_str).unwrap_or_default();
     if !super::catalog::front_map::ENTITY_TOOLS
         .iter()
@@ -168,14 +180,17 @@ fn search(
     {
         return Ok(None);
     }
-    let mut args = match super::parse(
+    let (mut args, read) = match super::parse(
         context,
         call,
         crate::config::ToolMode::Typed,
         false,
         read_only,
     ) {
-        Some(Ok(parsed)) => parsed.args,
+        Some(Ok(parsed)) => (
+            parsed.args,
+            parsed.catalog.and_then(|catalog| catalog.read_as()),
+        ),
         Some(Err(rejected)) => return Err(Box::new(rejected)),
         None => return Ok(None),
     };
@@ -185,7 +200,7 @@ fn search(
     // First, so a `--` the search's own words hold cannot hide it.
     args.insert(0, OsString::from(name));
     args.insert(0, OsString::from(crate::saved::SAVE_AS));
-    Ok(Some(args))
+    Ok(Some((args, read)))
 }
 
 /// One action's object, read field by field.

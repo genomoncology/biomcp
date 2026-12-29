@@ -1,0 +1,34 @@
+{
+  "feature": "trial-search",
+  "live_check": "public",
+  "story": "Search text written in the registry's own syntax names no drug, so no drug name is looked up and the reply doesn't claim one was.",
+  "verified": "BioMCP 1.0.3 recorded the search with --record on 2026-12-28. Without --exact-term it counted the same 69 trials but said it 'Searched names for combination of area[interventionsearch] and area[phase]phase3 stated by MyChem.info product rows'.",
+  "replay": "trial/registry-expression",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "trial",
+        "AREA[InterventionSearch](KRAS OR \"pan-RAS\") AND AREA[Phase]PHASE3",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 69,
+        "/result/items/0/nct_id": "NCT01646554",
+        "/sources/*/source": {
+          "equals": [
+            "ctgov"
+          ]
+        },
+        "/sources/0/notices/*/kind": {
+          "equals": [
+            "registry-release",
+            "request-guidance"
+          ]
+        }
+      }
+    }
+  ]
+}

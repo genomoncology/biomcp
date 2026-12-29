@@ -12,4 +12,6 @@ mod sections;
 mod select;
 
 pub(crate) use arm::arm_projection;
-pub(crate) use select::{Chosen, carried, carry_to_correction, check, help_line, project};
+pub(crate) use select::{
+    Chosen, carried, carry_to_correction, check, help_line, one_place, project,
+};
