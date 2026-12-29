@@ -91,6 +91,17 @@ GROUPS = {
     'gene.agree': ('record', [gene('HGNC:1097'), gene('HGNC:1097'), USAGE], 'agree', REFUSED_2),
     # A refusal the group does not list is a disagreement: get protein B3GAT1 hid this way (1415 review).
     'gene.unlisted-refusal': ('record', [gene('HGNC:1097'), gene('HGNC:1097'), USAGE], 'disagree'),
+    # A source that failed on a way listed as refused says nothing about BioMCP (1710), records beside it do.
+    'variant.listed-source-failed': ('total', [
+        {'schema': 'biomcp.variant-assertions/12', 'status': 'failed', 'sources': [
+            {'source': 'myvariant', 'state': 'ok'}, {'source': 'clinvar', 'state': 'failed', 'reason': 'rate-limited'}]},
+        page(48), page(48)], 'agree', {'0': 'several alleles'}),
+    'variant.listed-refused-partial': ('total', [
+        {'schema': 'biomcp.variant-assertions/12', 'status': 'partial', 'page': {'total': 48}, 'result': {'items': [{}]},
+         'sources': [{'source': 'clinvar', 'state': 'ok'}, {'source': 'myvariant', 'state': 'failed'}]},
+        page(48)], 'disagree', {'0': 'several alleles'}),
+    'disease.listed-refused-answers': ('record', [disease('MONDO:1', failed='mydisease'), disease('MONDO:1')],
+                                       'disagree', {'0': 'several'}),
     # A way listed as refused that answers fails until it leaves the list.
     'gene.listed-refusal-answers': ('record', [gene('HGNC:1097'), USAGE, gene('HGNC:1097')], 'disagree',
                                     REFUSED_2),

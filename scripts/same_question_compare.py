@@ -297,7 +297,8 @@ def linked(answers):
 def judge(name, rule, replies, refused=(), absent=()):
     """One group's verdict and the line that shows each way's answer. A way the group lists as
     refused must still be refused, and one it lists as absent must still find nothing; any other
-    refusal fails the group. Ways that differ only from one whose reply says a source failed leave
+    refusal fails the group. A reply that failed as a whole because of a source breaks neither list.
+    Ways that differ only from one whose reply says a source failed leave
     the group unsettled, when agreement with other ways still links them all."""
     answers, listed = [], {**dict.fromkeys(refused, 'refused'), **dict.fromkeys(absent, 'absent')}
     for index, reply in replies:
@@ -307,7 +308,9 @@ def judge(name, rule, replies, refused=(), absent=()):
             found = ('broken', found[1] + ' (refused; the group lists no reason)')
         elif expected == 'absent' and found[0] == 'absent':
             found = ('listed', 'absent')
-        elif expected and found[0] not in ('refused', 'broken') and (expected, found[0]) != ('absent', 'unsettled'):
+        elif (expected and found[0] not in ('refused', 'broken')
+              and not (found[0] == 'unsettled' and (expected == 'absent' or reply.get('status') == 'failed'
+                                                    and source_failed(reply)))):
             found = ('broken', f'{shown(found)} (answered; the group lists it as {expected})')
         answers.append((index, found))
     answers = linked(answers)
