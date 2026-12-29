@@ -54,8 +54,9 @@ struct Selected {
     full_roster: bool,
 }
 
-fn snapshot(leg: &Leg<'_>, key: &str) -> Result<Selected, RequestError> {
-    let stored = leg.manual_rows(&BUNDLE, Find::ExactOrUnindexed(KeyKind::Alias, key))?;
+/// Every row of the newest list, whatever keys the version that imported it stored.
+fn snapshot(leg: &Leg<'_>) -> Result<Selected, RequestError> {
+    let stored = leg.manual_rows(&BUNDLE, Find::PrefixOrUnindexed(KeyKind::Alias, ""))?;
     let seed = seed()?;
     if let Some((rows, info)) = stored {
         let date = info.data_date.as_deref().ok_or(CacheError::Encoding)?;
@@ -78,7 +79,7 @@ fn snapshot(leg: &Leg<'_>, key: &str) -> Result<Selected, RequestError> {
 }
 
 pub(super) fn probe(leg: &Leg<'_>) -> Result<(), RequestError> {
-    snapshot(leg, "").map(drop)
+    snapshot(leg).map(drop)
 }
 
 /// Matching presentations and the age of the snapshot searched.
@@ -102,7 +103,9 @@ pub fn search(leg: &Leg<'_>, query: &DrugSearch) -> Result<SnapshotSearch, Reque
     } else {
         upper
     };
-    let snapshot = snapshot(leg, &key)?;
+    let snapshot = snapshot(leg)?;
+    let named = |row: &Stored| row.matches_reference(&key) || row.matches_product(&key);
+    let unprefixed = !snapshot.rows.iter().any(named);
     // A named reference appears once, as the roster's reference, not as one of its items.
     let references: HashSet<_> = snapshot
         .rows
@@ -130,21 +133,26 @@ pub fn search(leg: &Leg<'_>, query: &DrugSearch) -> Result<SnapshotSearch, Reque
                 .is_some_and(|cell| cell.eq_ignore_ascii_case(device.as_str()))
         })
     };
-    let rows: Vec<_> = snapshot
-        .rows
-        .into_iter()
-        .filter(|stored| {
-            (stored.matches_reference(&key)
-                || (stored.matches_product(&key) && !references.contains(&stored.row.bla)))
-                && fits(&stored.row)
-        })
-        .map(|stored| stored.row)
-        .collect();
-    let mut omitted = unlinked(leg, &names)?;
-    omitted.retain(|row| fits(row) && rows.iter().all(|found| found.bla != row.bla));
-    let unlinked = notice::Unlinked {
-        listed: rows.iter().filter(|row| is_unlinked(row)).collect(),
-        omitted: omitted.iter().collect(),
+    let (found, others): (Vec<_>, Vec<_>) = snapshot.rows.into_iter().partition(|stored| {
+        (stored.matches_reference(&key)
+            || (stored.matches_product(&key) && !references.contains(&stored.row.bla))
+            || (unprefixed && stored.matches_unprefixed(&key)))
+            && fits(&stored.row)
+    });
+    let rows: Vec<_> = found.into_iter().map(|stored| stored.row).collect();
+    let omitted = |leaves_out: &dyn Fn(&Stored) -> bool| {
+        others
+            .iter()
+            .filter(|stored| leaves_out(stored))
+            .map(|stored| &stored.row)
+            .filter(|row| fits(row) && rows.iter().all(|found| found.bla != row.bla))
+            .collect()
+    };
+    let beside = notice::Beside {
+        unlinked: rows.iter().filter(|row| is_unlinked(row)).collect(),
+        unlinked_omitted: omitted(&|stored| shares_name(stored, &names)),
+        combined_omitted: omitted(&|stored| stored.combines(&key)),
+        asked: input,
     };
     let release_month = snapshot.month.label();
     let notice = notice::for_search(
@@ -153,7 +161,7 @@ pub fn search(leg: &Leg<'_>, query: &DrugSearch) -> Result<SnapshotSearch, Reque
         &release_month,
         snapshot.full_roster,
         rows.is_empty(),
-        &unlinked,
+        &beside,
     );
     Ok(SnapshotSearch {
         release_month: release_month.into(),
@@ -162,43 +170,22 @@ pub fn search(leg: &Leg<'_>, query: &DrugSearch) -> Result<SnapshotSearch, Reque
     })
 }
 
-/// Biosimilars that share a reference product's proper name but for which FDA names no reference.
-fn unlinked(
-    leg: &Leg<'_>,
-    names: &BTreeSet<String>,
-) -> Result<Vec<PurpleBookPresentation>, RequestError> {
-    let mut found = Vec::new();
-    for name in names {
-        found.extend(
-            snapshot(leg, name)?
-                .rows
-                .into_iter()
-                .filter(|stored| {
-                    stored
-                        .unlinked_base()
-                        .is_some_and(|base| base.eq_ignore_ascii_case(name))
-                })
-                .map(|stored| stored.row),
-        );
-    }
-    Ok(found)
+/// Whether FDA names no reference product for a biosimilar that shares one of these proper names.
+fn shares_name(stored: &Stored, names: &BTreeSet<String>) -> bool {
+    stored
+        .unlinked_base()
+        .is_some_and(|base| names.contains(&base.to_ascii_uppercase()))
 }
 
 /// The BLAs among `blas` that the Purple Book names as the reference product of a biosimilar
 /// or interchangeable license, read from the newest snapshot BioMCP holds.
 pub fn reference_products(leg: &Leg<'_>, blas: &[&str]) -> Result<Vec<String>, RequestError> {
-    let mut found = Vec::new();
-    for bla in blas {
-        let key = bla.to_ascii_uppercase();
-        if snapshot(leg, &key)?
-            .rows
-            .iter()
-            .any(|row| row.matches_reference(&key))
-        {
-            found.push(key);
-        }
-    }
-    Ok(found)
+    let rows = snapshot(leg)?.rows;
+    Ok(blas
+        .iter()
+        .map(|bla| bla.to_ascii_uppercase())
+        .filter(|key| rows.iter().any(|row| row.matches_reference(key)))
+        .collect())
 }
 
 fn strength_key(value: &str) -> String {
@@ -225,7 +212,7 @@ pub fn sync_file(fetch: &Fetch, path: Option<&Path>) -> BundleReply {
             "",
             Some(month),
         ),
-        Err((error, message)) => match snapshot(&leg, "") {
+        Err((error, message)) => match snapshot(&leg) {
             Ok(active) => (Err(error), message, Some(active.month)),
             Err(_) => (Err(error), message, None),
         },

@@ -1,0 +1,29 @@
+{
+  "feature": "drug-approvals",
+  "story": "A CBER product asked by its proper name without the four letters FDA adds gets the same Drugs@FDA coverage notice and licence as with them.",
+  "replay": "drug/cber-name-endings",
+  "config": {
+    "disable_sources": ["mychem", "chembl", "openfda-label"]
+  },
+  "steps": [
+    {
+      "run": ["search", "drug", "valoctocogene roxaparvovec", "--source", "drugsfda"],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/source": "drugsfda",
+        "/sources/0/state": "ok",
+        "/sources/2/source": "purple-book",
+        "/sources/2/notices/0/message": "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125720&event=productdetails"
+      }
+    },
+    {
+      "run": ["get", "drug", "valoctocogene roxaparvovec", "approvals"],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/source": "drugsfda",
+        "/sources/1/source": "purple-book",
+        "/sources/1/notices/0/message": "Drugs@FDA excludes CBER-regulated products. Purple Book record: https://purplebooksearch.fda.gov/index.cfm?blaNo=125720&event=productdetails"
+      }
+    }
+  ]
+}

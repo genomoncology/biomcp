@@ -35,7 +35,20 @@ pub(super) fn trials() -> [Trial; 4] {
 /// Lowercase name to its spelling in the file and the BLAs it names.
 type Names = BTreeMap<String, (String, BTreeSet<String>)>;
 
-/// Each proprietary name, proper name and BLA in the shipped file.
+/// A proper name without the four-letter ending FDA gives newer biologics, at its end or before a
+/// comma.
+fn without_ending(name: &str) -> Option<String> {
+    let mut parts: Vec<_> = name.split(',').map(str::to_owned).collect();
+    let part = parts.iter_mut().find(|part| {
+        part.rsplit_once('-').is_some_and(|(_, end)| {
+            end.len() == 4 && end.bytes().all(|byte| byte.is_ascii_lowercase())
+        })
+    })?;
+    part.truncate(part.len() - 5);
+    Some(parts.join(","))
+}
+
+/// Each proprietary name, proper name with and without its ending, and BLA in the shipped file.
 fn shipped_names() -> Result<Names, Box<dyn std::error::Error>> {
     let seed = launch::proof_input("crates/biomcp-adapters/src/purple_book/seed.csv");
     let mut reader = csv::ReaderBuilder::new()
@@ -51,7 +64,8 @@ fn shipped_names() -> Result<Names, Box<dyn std::error::Error>> {
         } else if headings == 2 && record.iter().any(|cell| !cell.is_empty()) {
             let field = |index| record.get(index).unwrap_or_default();
             let bla = format!("BLA{}", field(1));
-            for name in [bla.as_str(), field(2), field(3)] {
+            let base = without_ending(field(3)).unwrap_or_default();
+            for name in [bla.as_str(), field(2), field(3), &base] {
                 if !name.is_empty() {
                     let entry = names.entry(name.to_ascii_lowercase()).or_default();
                     name.clone_into(&mut entry.0);
@@ -68,6 +82,12 @@ fn every_name() -> Result<(), Box<dyn std::error::Error>> {
     if names.len() < 1000 {
         return Err(format!("the shipped release lists only {} names", names.len()).into());
     }
+    let bases: BTreeSet<_> = names
+        .iter()
+        .filter_map(|(name, _)| without_ending(name))
+        .map(|name| name.to_ascii_lowercase())
+        .collect();
+    let mut failed = Vec::new();
     let env = Environment::new()?;
     // Keep this sweep within one harness worker and its queue short under coverage.
     // A queued call waits no longer than the command budget, so both are raised for a busy machine.
@@ -112,12 +132,22 @@ fn every_name() -> Result<(), Box<dyn std::error::Error>> {
                 .filter_map(Value::as_str)
                 .collect();
             if let Some(missing) = owners.iter().find(|bla| !found.contains(bla.as_str())) {
-                return Err(format!("{name} did not find {missing}: {value}").into());
+                failed.push(format!("{name} did not find {missing}"));
+            }
+            // A name that is some product's proper name without its ending finds only products
+            // that share it. A brand or a full name can also name a reference product's roster.
+            if bases.contains(&name.to_ascii_lowercase())
+                && let Some(other) = found.iter().find(|bla| !owners.contains(**bla))
+            {
+                failed.push(format!("{name} also found {other}"));
             }
         }
         if let Some((name, _)) = pending.into_values().next() {
             return Err(format!("missing MCP reply for {name}").into());
         }
+    }
+    if !failed.is_empty() {
+        return Err(format!("{} wrong answers: {}", failed.len(), failed.join("; ")).into());
     }
     Ok(())
 }
@@ -186,7 +216,27 @@ fn import() -> Result<(), Box<dyn std::error::Error>> {
     {
         return Err(format!("the import did not index the biosimilar BLA: {product}").into());
     }
+    older_index(&env, &offline)?;
     legacy_import(&env, &file, &release, &sync, &offline)
+}
+
+/// Up to 1.0.3 an import stored no key for a proper name without its ending. A search finds the
+/// product in such a list too, without a new import.
+fn older_index(env: &Environment, offline: &[String]) -> Result<(), Box<dyn std::error::Error>> {
+    let db = crate::runner::bundle_sync::database(env)?;
+    db.execute(
+        "DELETE FROM bundle_key WHERE bundle='purple-book' AND key='teclistamab'",
+        [],
+    )?;
+    drop(db);
+    let search = ["search", "drug", "teclistamab", "--source", "purple-book"].map(str::to_owned);
+    let found = command(env, &search, offline, 0)?;
+    if found.pointer("/result/release_month") != Some(&json!("December 2026"))
+        || found.pointer("/result/items/0/name") != Some(&json!("Tecvayli"))
+    {
+        return Err(format!("a list with older keys hid a product: {found}").into());
+    }
+    Ok(())
 }
 
 /// A synthetic monthly release adds one presentation of a licence type outside the listed

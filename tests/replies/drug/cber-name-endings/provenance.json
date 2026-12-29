@@ -1,0 +1,15 @@
+{
+  "recorded_on_utc": "2026-12-28",
+  "source": "Keyless BioMCP 1.0.3 CLI --record calls to public openFDA Drugs@FDA endpoints. The recorder files are kept unchanged.",
+  "commands": [
+    "search drug 'valoctocogene roxaparvovec' --source drugsfda",
+    "get drug 'valoctocogene roxaparvovec' approvals"
+  ],
+  "recording_sha256": {
+    "drugsfda/0b322001efc50d16b69882c7809326c83557b2b5f750afbf1258f6e84b408873.json": "4e848aa297ffd09a9277f3ae6e2142994ae3529afd262647da0d16f4e0ec1959",
+    "drugsfda/4ac163f3d56ec42100f43bf316c452829cf688b5bdf063a475a21c10e78b5c6a.json": "bc77ca55a498c39d10b05d95c89c131d0417994ebf0d1e9b3bd41722148b1a02",
+    "drugsfda/61ede2f459474252e0688b7c0cd71525fefc6e67bde71e56c9a78802cf28e51d.json": "bdd8e1e33927e20061e17d01b11eec48d67edf526345b22ce983556c8331829c",
+    "drugsfda/d5075cefea1064dc15706de4485cd74e4a85027b4089f7a0c7853b5096db5af4.json": "bb52148715a93e7af468cc1d301bf567c04012f78a879665f4748331160158dd",
+    "drugsfda/e6f67b5137bf0e595dd5be0f30ea024a25df9ac3d629bb02eee5eb5123bf7072.json": "855de3045446c75e20d8c907727e93b24180cdb58c60a970dbe7098738699803"
+  }
+}
