@@ -2,7 +2,7 @@
   "feature": "drug-approvals",
   "story": "A sponsor's Drugs@FDA applications come newest original approval first: BioMCP reads every match, because openFDA cannot sort on one submission, orders them by original_approval date with rows lacking one last, and pages them with the total, across several 500-row reads when more than 500 match; an approval window, given as days or whole years, keeps only applications first approved in it and counts them; a match set too large to read is refused as too-large with its count.",
   "live_check": "public",
-  "verified": "Native openFDA Drugs@FDA replies recorded 2026-11-13 with biomcp --record in pm jobs j39749 (NOVARTIS, A) and j39970 (SANDOZ); bodies unchanged. Requests, byte counts and SHA-256 are in tests/replies/drug/sponsor-original-approval/README.md. The expected order and window were computed separately from the recorded body.",
+  "verified": "Native openFDA Drugs@FDA replies recorded 2026-11-13 with biomcp --record in pm jobs j39749 (NOVARTIS, A) and j39970 (SANDOZ); bodies unchanged. Requests, byte counts and SHA-256 are in tests/replies/drug/sponsor-original-approval/README.md. The expected order and window were computed separately from the recorded body. Step 7 (NOVARTIS, 2023) allows 7,400 bytes because four FDA overview links add 412 bytes, bringing the reply to 7,254 bytes.",
   "replay": "drug/sponsor-original-approval",
   "steps": [
     {
@@ -413,7 +413,7 @@
         "--approved-to",
         "2023"
       ],
-      "max_bytes": 6900,
+      "max_bytes": 7400,
       "expect": {
         "/status": "complete",
         "/query/approved_from": "2023",

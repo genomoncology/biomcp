@@ -52,6 +52,7 @@
           "2026-10-06",
           "2026-09-22"
         ],
+        "/result/items/1/identity/url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125504",
         "/result/items/0/latest_submission/submission_type": "SUPPL",
         "/result/items/0/latest_submission/submission_number": "11",
         "/result/items/0/latest_submission/status": "AP",
@@ -104,6 +105,34 @@
           "2004-02-27",
           "1986-12-15"
         ]
+      }
+    },
+    {
+      "run": ["search", "drug", "--source", "drugsfda", "--applicant", "NOVARTIS", "--sort", "newest", "--limit", "5", "--fields", "original_approval.submission_number,latest_submission.submission_number", "--format", "md"],
+      "expect": {
+        "": {
+          "includes_all_of": [
+            "| Latest submission submission number | Original approval submission number |",
+            "| NDA212526 |",
+            "| 11 | 1 |",
+            "ApplNo=212526"
+          ]
+        }
+      }
+    },
+    {
+      "run": ["search", "drug", "--source", "drugsfda", "--applicant", "NOVARTIS", "--sort", "newest", "--limit", "5", "--format", "md"],
+      "expect": {
+        "": {
+          "includes_all_of": [
+            "| Latest submission status | FDA application |",
+            "ApplNo=212526",
+            "ApplNo=125504",
+            "ApplNo=761349",
+            "ApplNo=218436",
+            "ApplNo=215358"
+          ]
+        }
       }
     },
     {

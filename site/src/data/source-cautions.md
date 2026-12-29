@@ -165,6 +165,10 @@ The earliest version marked `match` supplies the date. If any older version insi
 
 ## Applicants, approvals and sorting
 
+Each search row links to the FDA application overview in `identity.url`. The same link is in `header.url` on the application card and `identity.url` in its approvals reply.
+
+To list the brand, current sponsor, original approval date and FDA link for new drug applications and biologics first approved since January 1, 2026, use `search drug --source drugsfda --approved-from 2026-01-01 --application-type nda,bla --fields name,original_submission.event.attribution.submitter,original_approval.date,identity.url`. The sponsor can differ from the company named in the original approval letter.
+
 `search drug --source drugsfda --applicant Alnylam` returns the applications whose native `sponsor_name` starts with that text, with the native total. Drugs@FDA stores sponsor names in upper case and matches them only as complete values, so BioMCP upper-cases the text, escapes it and appends the source's own prefix wildcard; a complete name such as `ALNYLAM PHARMS INC` still matches. A source notice states the prefix searched. A prefix can match several unrelated sponsors, and BioMCP adds no company-family or subsidiary inference. An optional name narrows the same search.
 
 `get drug BLA125514 approvals --source drugsfda --decision-from 2024-01-01` keeps only the submissions whose status date falls in the window, inclusive; undated submissions are left out, the page total counts only the window, and a notice states the window and how many of the application's submissions fall in it. Dates accept `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. The window does not combine with `--document-id`. Drugs@FDA approvals take `--section-limit` up to 200, so a whole application history fits in one page; other sections and sources stay at 50. A page asked for with more than 50 rows reads no supplement letters, so its rows carry no `supplement_purpose`; ask for 50 rows or fewer, or one `--document-id`, to read them.

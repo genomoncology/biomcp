@@ -2,6 +2,8 @@
 
 BioMCP 1.0 retrieves source records for cancer care and human health research through the CLI and MCP. Upgrade existing `biomcp-cli` installations with their package manager.
 
+Drugs@FDA search rows and approvals now link to FDA’s application overview in `identity.url`. The application card carries the same link in `header.url`. Include `identity.url` in `--fields` or the MCP `fields` list to select the link in a search.
+
 From 1.0.1, when the install folder is not on your `PATH`, the Mac and Linux installer ends by saying so and prints the one line that fixes it for bash, zsh or fish. It also says when a different `biomcp` on your `PATH` will run instead. It never edits your shell's settings.
 
 From 1.0.1, the PyPI page for `biomcp-cli` says what BioMCP does and how to install it, and the MCP registry entry also lists the hosted server, https://biomcp.org/mcp.

@@ -64,57 +64,59 @@ pub(in crate::drug) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
         if let Some(row) = page.records.first() {
             label_steps(cx, row, &mut out);
             let metadata = (page.metadata.fetched, page.updated);
-            if !read_section(cx, query, row, metadata, deadline, &mut out) {
-                if let Some(request) = crate::next::checked(
-                    query.for_section(DrugSection::Approvals),
-                    biomcp_types::Source::Drugsfda,
-                    &mut out.problems,
-                ) {
-                    out.next.push(crate::next::Step::run(
-                        StepKind::Section,
-                        &[biomcp_types::Source::Drugsfda],
-                        Request::GetDrug(request),
-                        cx.fresh,
-                    ));
+            let read = match query.sections() {
+                [DrugSection::LabelHistory] => history::select(cx, query, row, deadline, &mut out),
+                [DrugSection::Approvals] => {
+                    approvals::select(cx, query, row, metadata, deadline, &mut out)
                 }
-                out.body = (DrugCard {
-                    header: row.header(),
-                    cross_references: Box::default(),
-                    parents: Box::default(),
-                    products: Box::default(),
-                    formulations: Box::default(),
-                    retrieved: received_date(page.metadata.fetched),
-                    available_sections: vec![DrugSection::Approvals].into(),
-                    next: Box::default(),
-                    content_revision: None,
-                    details: biodata::DrugRecordDetails::default(),
-                })
-                .with_query(query.clone());
+                _ => card(cx, query, row, page.metadata.fetched, &mut out),
+            };
+            if let Err(error) = read {
+                fail(&mut out, error);
             }
         }
     }
     command.finish(deadline.remaining());
     out
 }
-/// Read the approvals or label-history section of `row`; false for any other request.
-fn read_section(
+
+fn card(
     cx: &Ctx<'_>,
     query: &DrugGet,
     row: &source::Application,
-    metadata: (Option<i64>, Option<biodata::PartialDate>),
-    deadline: biomcp_fetch::Deadline<'_>,
+    fetched: Option<i64>,
     out: &mut Outcome,
-) -> bool {
-    let read = match query.sections() {
-        [DrugSection::LabelHistory] => history::select(cx, query, row, deadline, out),
-        [DrugSection::Approvals] => approvals::select(cx, query, row, metadata, deadline, out),
-        _ => return false,
-    };
-    if let Err(error) = read {
-        fail(out, error);
+) -> Result<(), biomcp_fetch::RequestError> {
+    let mut header = row.header();
+    header.url = Some(source::application_url(&header.id)?);
+    if let Some(request) = crate::next::checked(
+        query.for_section(DrugSection::Approvals),
+        Source::Drugsfda,
+        &mut out.problems,
+    ) {
+        out.next.push(crate::next::Step::run(
+            StepKind::Section,
+            &[Source::Drugsfda],
+            Request::GetDrug(request),
+            cx.fresh,
+        ));
     }
-    true
+    out.body = (DrugCard {
+        header,
+        cross_references: Box::default(),
+        parents: Box::default(),
+        products: Box::default(),
+        formulations: Box::default(),
+        retrieved: received_date(fetched),
+        available_sections: vec![DrugSection::Approvals].into(),
+        next: Box::default(),
+        content_revision: None,
+        details: biodata::DrugRecordDetails::default(),
+    })
+    .with_query(query.clone());
+    Ok(())
 }
+
 fn empty_get(query: &DrugGet) -> Outcome {
     if query.sections() == [DrugSection::LabelHistory] {
         return history::empty(query);

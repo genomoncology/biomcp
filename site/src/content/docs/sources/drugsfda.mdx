@@ -11,7 +11,7 @@ reader: A BioMCP user checking one data source
 sidebar:
   label: drugsfda
 kind: reference
-verified: 2026-12-21
+verified: 2026-12-29
 ---
 
 import Example from '../../../components/Example.astro';
@@ -90,6 +90,10 @@ When a boxed warning's own text is not in the PDF, as when the box is drawn as a
 The earliest version marked `match` supplies the date. If any older version inside the requested scope was unreadable or unopened, the reply says "on or before" and is `partial`. A caller-requested decision window does not make the reply `partial`, and a source notice names the versions the window left out. When some sections of a version read and others do not, the reply answers for the sections that read and names the rest (`unread_sections` on that version). When older labels were read but their section could not be bounded, the reply names those labels and says why; each such label's PDF link is its `label` in `read`, so a reader can check the section by eye. For a boxed warning, `next` also offers the same search in `warnings_and_precautions`, which restates each boxed topic in plain text. A matching version without a dated approval leaves the first appearance uncertain. When none of the versions read matches and some could not be read or were not opened, the reply says BioMCP could not tell. Sentences are given as the PDF's text gives them, at most two and at most 300 characters each. BioMCP reports text and dates only; it does not judge what a label change means.
 
 ### Applicants, approvals and sorting
+
+Each search row links to the FDA application overview in `identity.url`. The same link is in `header.url` on the application card and `identity.url` in its approvals reply.
+
+To list the brand, current sponsor, original approval date and FDA link for new drug applications and biologics first approved since January 1, 2026, use `search drug --source drugsfda --approved-from 2026-01-01 --application-type nda,bla --fields name,original_submission.event.attribution.submitter,original_approval.date,identity.url`. The sponsor can differ from the company named in the original approval letter.
 
 `search drug --source drugsfda --applicant Alnylam` returns the applications whose native `sponsor_name` starts with that text, with the native total. Drugs@FDA stores sponsor names in upper case and matches them only as complete values, so BioMCP upper-cases the text, escapes it and appends the source's own prefix wildcard; a complete name such as `ALNYLAM PHARMS INC` still matches. A source notice states the prefix searched. A prefix can match several unrelated sponsors, and BioMCP adds no company-family or subsidiary inference. An optional name narrows the same search.
 
