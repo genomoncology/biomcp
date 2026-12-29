@@ -1,0 +1,258 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs121913529&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798514294,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 396,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "took": 35,
+          "total": 3,
+          "max_score": 2.1454926,
+          "hits": [
+            {
+              "_id": "chr12:g.25245350C>G",
+              "_score": 2.1454926,
+              "chrom": "12",
+              "clingen": {
+                "caid": "CA135567"
+              },
+              "clinvar": {
+                "_license": "http://bit.ly/2SQdcI0",
+                "variant_id": 45122
+              },
+              "dbsnp": {
+                "_license": "http://bit.ly/2AqoLOc",
+                "gene": {
+                  "symbol": "KRAS"
+                },
+                "rsid": "rs121913529"
+              },
+              "hg38": {
+                "end": 25245350,
+                "start": 25245350
+              },
+              "snpeff": {
+                "_license": "http://bit.ly/2suyRKt",
+                "ann": [
+                  {
+                    "cdna": {
+                      "length": "5889",
+                      "position": "227"
+                    },
+                    "cds": {
+                      "length": "570",
+                      "position": "35"
+                    },
+                    "effect": "missense_variant",
+                    "feature_id": "NM_033360.3",
+                    "feature_type": "transcript",
+                    "gene_id": "KRAS",
+                    "genename": "KRAS",
+                    "hgvs_c": "c.35G>C",
+                    "hgvs_p": "p.Gly12Ala",
+                    "protein": {
+                      "length": "189",
+                      "position": "12"
+                    },
+                    "putative_impact": "MODERATE",
+                    "rank": "2",
+                    "total": "6",
+                    "transcript_biotype": "protein_coding"
+                  },
+                  {
+                    "cdna": {
+                      "length": "5765",
+                      "position": "227"
+                    },
+                    "cds": {
+                      "length": "567",
+                      "position": "35"
+                    },
+                    "effect": "missense_variant",
+                    "feature_id": "NM_004985.4",
+                    "feature_type": "transcript",
+                    "gene_id": "KRAS",
+                    "genename": "KRAS",
+                    "hgvs_c": "c.35G>C",
+                    "hgvs_p": "p.Gly12Ala",
+                    "protein": {
+                      "length": "188",
+                      "position": "12"
+                    },
+                    "putative_impact": "MODERATE",
+                    "rank": "2",
+                    "total": "5",
+                    "transcript_biotype": "protein_coding"
+                  }
+                ]
+              }
+            },
+            {
+              "_id": "chr12:g.25245350C>A",
+              "_score": 2.1447601,
+              "chrom": "12",
+              "clingen": {
+                "caid": "CA122540"
+              },
+              "clinvar": {
+                "_license": "http://bit.ly/2SQdcI0",
+                "variant_id": 12583
+              },
+              "dbsnp": {
+                "_license": "http://bit.ly/2AqoLOc",
+                "gene": {
+                  "symbol": "KRAS"
+                },
+                "rsid": "rs121913529"
+              },
+              "hg38": {
+                "end": 25245350,
+                "start": 25245350
+              },
+              "snpeff": {
+                "_license": "http://bit.ly/2suyRKt",
+                "ann": [
+                  {
+                    "cdna": {
+                      "length": "5889",
+                      "position": "227"
+                    },
+                    "cds": {
+                      "length": "570",
+                      "position": "35"
+                    },
+                    "effect": "missense_variant",
+                    "feature_id": "NM_033360.3",
+                    "feature_type": "transcript",
+                    "gene_id": "KRAS",
+                    "genename": "KRAS",
+                    "hgvs_c": "c.35G>T",
+                    "hgvs_p": "p.Gly12Val",
+                    "protein": {
+                      "length": "189",
+                      "position": "12"
+                    },
+                    "putative_impact": "MODERATE",
+                    "rank": "2",
+                    "total": "6",
+                    "transcript_biotype": "protein_coding"
+                  },
+                  {
+                    "cdna": {
+                      "length": "5765",
+                      "position": "227"
+                    },
+                    "cds": {
+                      "length": "567",
+                      "position": "35"
+                    },
+                    "effect": "missense_variant",
+                    "feature_id": "NM_004985.4",
+                    "feature_type": "transcript",
+                    "gene_id": "KRAS",
+                    "genename": "KRAS",
+                    "hgvs_c": "c.35G>T",
+                    "hgvs_p": "p.Gly12Val",
+                    "protein": {
+                      "length": "188",
+                      "position": "12"
+                    },
+                    "putative_impact": "MODERATE",
+                    "rank": "2",
+                    "total": "5",
+                    "transcript_biotype": "protein_coding"
+                  }
+                ]
+              }
+            },
+            {
+              "_id": "chr12:g.25245350C>T",
+              "_score": 1.7221184,
+              "chrom": "12",
+              "clingen": {
+                "caid": "CA122538"
+              },
+              "clinvar": {
+                "_license": "http://bit.ly/2SQdcI0",
+                "variant_id": 12582
+              },
+              "dbsnp": {
+                "_license": "http://bit.ly/2AqoLOc",
+                "gene": {
+                  "symbol": "KRAS"
+                },
+                "rsid": "rs121913529"
+              },
+              "hg38": {
+                "end": 25245350,
+                "start": 25245350
+              },
+              "snpeff": {
+                "_license": "http://bit.ly/2suyRKt",
+                "ann": [
+                  {
+                    "cdna": {
+                      "length": "5889",
+                      "position": "227"
+                    },
+                    "cds": {
+                      "length": "570",
+                      "position": "35"
+                    },
+                    "effect": "missense_variant",
+                    "feature_id": "NM_033360.3",
+                    "feature_type": "transcript",
+                    "gene_id": "KRAS",
+                    "genename": "KRAS",
+                    "hgvs_c": "c.35G>A",
+                    "hgvs_p": "p.Gly12Asp",
+                    "protein": {
+                      "length": "189",
+                      "position": "12"
+                    },
+                    "putative_impact": "MODERATE",
+                    "rank": "2",
+                    "total": "6",
+                    "transcript_biotype": "protein_coding"
+                  },
+                  {
+                    "cdna": {
+                      "length": "5765",
+                      "position": "227"
+                    },
+                    "cds": {
+                      "length": "567",
+                      "position": "35"
+                    },
+                    "effect": "missense_variant",
+                    "feature_id": "NM_004985.4",
+                    "feature_type": "transcript",
+                    "gene_id": "KRAS",
+                    "genename": "KRAS",
+                    "hgvs_c": "c.35G>A",
+                    "hgvs_p": "p.Gly12Asp",
+                    "protein": {
+                      "length": "188",
+                      "position": "12"
+                    },
+                    "putative_impact": "MODERATE",
+                    "rank": "2",
+                    "total": "5",
+                    "transcript_biotype": "protein_coding"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

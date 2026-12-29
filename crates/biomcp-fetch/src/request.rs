@@ -156,12 +156,24 @@ impl Leg<'_> {
         codec: Read<T>,
     ) -> Result<(T, crate::ReplyMetadata), RequestError> {
         self.spec.admit(&prepared.url, ep.publisher)?;
+        if self.single_attempt {
+            if let Some(error) = self
+                .report
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .failures
+                .first()
+            {
+                return Err((*error).into());
+            }
+            prepared.idempotent = false;
+        }
         prepared.accept = ep.accept;
         prepared.identity_encoding = ep.identity_encoding;
         prepared.double_gzip = ep.double_gzip;
         prepared.stall_limit = ep.stall_limit.filter(|_| prepared.idempotent);
         prepared.wait_throttle = ep.wait_throttle && prepared.idempotent;
-        prepared.throttle_retry = ep.throttle_retry;
+        prepared.throttle_retry = ep.throttle_retry.filter(|_| !self.single_attempt);
         prepared.exact_count = ep.exact_count;
         if ep.exact_count {
             use sha2::Digest;

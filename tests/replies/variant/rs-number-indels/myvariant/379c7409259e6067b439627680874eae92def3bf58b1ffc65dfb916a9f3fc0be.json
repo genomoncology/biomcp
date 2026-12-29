@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs1555615581&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798506581,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 475,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":2,"max_score":12.493639,"hits":[{"_id":"chr17:g.31236057_31236058del","_score":12.493639,"chrom":"17","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"NF1"},"rsid":"rs1555615581"},"hg38":{"end":31236058,"start":31236057},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"effect":"intron_variant","feature_id":"NM_001042492.2","feature_type":"transcript","gene_id":"NF1","genename":"NF1","hgvs_c":"c.3974+36_3974+37del","putative_impact":"MODIFIER","rank":"29","total":"57","transcript_biotype":"protein_coding"},{"effect":"intron_variant","feature_id":"NM_000267.3","feature_type":"transcript","gene_id":"NF1","genename":"NF1","hgvs_c":"c.3974+36_3974+37del","putative_impact":"MODIFIER","rank":"29","total":"56","transcript_biotype":"protein_coding"}]}},{"_id":"chr17:g.31236057_31236058dup","_score":2.5652962,"chrom":"17","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":1697588},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"NF1"},"rsid":"rs1555615581"}}]}
+      }
+    }
+  ]
+}

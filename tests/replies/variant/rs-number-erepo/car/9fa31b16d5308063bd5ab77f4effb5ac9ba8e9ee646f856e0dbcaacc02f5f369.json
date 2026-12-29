@@ -1,0 +1,152 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele/CA4262070?fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1798512203,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 145,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "@id": "http://reg.genome.network/allele/CA4262070",
+  "communityStandardTitle": [
+    "NM_001082971.2(DDC):c.1058T>C (p.Leu353Pro)"
+  ],
+  "externalRecords": {
+    "ClinVarVariations": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/clinvar/variation/5050873",
+        "RCV": [
+          "RCV007146521"
+        ],
+        "variationId": 5050873
+      }
+    ],
+    "dbSNP": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/snp/745965536",
+        "rs": 745965536
+      }
+    ]
+  },
+  "genomicAlleles": [
+    {
+      "chromosome": "7",
+      "coordinates": [
+        {
+          "allele": "G",
+          "end": 50470155,
+          "referenceAllele": "A",
+          "start": 50470154
+        }
+      ],
+      "hgvs": [
+        "NC_000007.14:g.50470155A>G",
+        "CM000669.2:g.50470155A>G"
+      ],
+      "referenceGenome": "GRCh38",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000055"
+    },
+    {
+      "chromosome": "7",
+      "coordinates": [
+        {
+          "allele": "G",
+          "end": 50537853,
+          "referenceAllele": "A",
+          "start": 50537852
+        }
+      ],
+      "hgvs": [
+        "NC_000007.13:g.50537853A>G",
+        "CM000669.1:g.50537853A>G"
+      ],
+      "referenceGenome": "GRCh37",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000031"
+    },
+    {
+      "chromosome": "7",
+      "coordinates": [
+        {
+          "allele": "G",
+          "end": 50505347,
+          "referenceAllele": "A",
+          "start": 50505346
+        }
+      ],
+      "hgvs": [
+        "NC_000007.12:g.50505347A>G"
+      ],
+      "referenceGenome": "NCBI36",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000007"
+    },
+    {
+      "coordinates": [
+        {
+          "allele": "C",
+          "end": 100302,
+          "referenceAllele": "T",
+          "start": 100301
+        }
+      ],
+      "hgvs": [
+        "NG_008742.1:g.100302T>C"
+      ],
+      "referenceSequence": "http://reg.genome.network/refseq/RS001194"
+    }
+  ],
+  "transcriptAlleles": [
+    {
+      "MANE": {
+        "maneVersion": "1.5",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000444124.7:c.1058T>C"
+          },
+          "RefSeq": {
+            "hgvs": "NM_001082971.2:c.1058T>C"
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000403644.2:p.Leu353Pro"
+          },
+          "RefSeq": {
+            "hgvs": "NP_001076440.2:p.Leu353Pro"
+          }
+        }
+      }
+    },
+    {
+      "MANE": {
+        "maneVersion": "1.5",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000444124.7:c.1058T>C"
+          },
+          "RefSeq": {
+            "hgvs": "NM_001082971.2:c.1058T>C"
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000403644.2:p.Leu353Pro"
+          },
+          "RefSeq": {
+            "hgvs": "NP_001076440.2:p.Leu353Pro"
+          }
+        }
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

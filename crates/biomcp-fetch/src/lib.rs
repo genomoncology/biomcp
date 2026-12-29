@@ -422,6 +422,7 @@ impl Fetch {
             no_key,
             report: std::sync::Arc::new(std::sync::Mutex::new(LegReport::default())),
             nested_batch: false,
+            single_attempt: false,
             refreshed_bundles: Default::default(),
             recorded_bundles: Default::default(),
             fresh: matches!(self.mode, Mode::Live { fresh: true }),
@@ -446,6 +447,7 @@ pub struct Leg<'a> {
     no_key: bool,
     report: std::sync::Arc<std::sync::Mutex<LegReport>>,
     nested_batch: bool,
+    single_attempt: bool,
     fresh: bool,
     refreshed_bundles: std::sync::Arc<std::sync::Mutex<std::collections::BTreeSet<&'static str>>>,
     recorded_bundles: std::sync::Arc<
@@ -570,6 +572,11 @@ impl Leg<'_> {
     /// The process policy cannot be weakened by a call.
     pub fn fresh(mut self, fresh: bool) -> Self {
         self.fresh |= fresh;
+        self
+    }
+    /// Try each request once. Stop a sequence of reads if an expired copy masks a failure.
+    pub fn single_attempt(mut self) -> Self {
+        self.single_attempt = true;
         self
     }
     /// Whether this leg was asked to refresh cached or stored data.

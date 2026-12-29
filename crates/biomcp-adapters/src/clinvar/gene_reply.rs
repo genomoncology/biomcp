@@ -185,6 +185,16 @@ pub(super) struct VariationMember {
     /// Other names submitters gave the allele, such as F508del or factor V Leiden; none when
     /// ClinVar lists no other name.
     pub(super) aliases: Option<Vec<String>>,
+    /// The allele's numbers in other databases, such as dbSNP and ClinGen.
+    pub(super) variation_xrefs: Option<Vec<AlleleNumber>>,
+    /// The exact GRCh38 allele: sequence, start counted from 0, deleted and inserted bases, over
+    /// the whole stretch where the change can be written.
+    pub(super) canonical_spdi: Option<String>,
+}
+#[derive(Deserialize)]
+pub(super) struct AlleleNumber {
+    pub(super) db_source: Option<String>,
+    pub(super) db_id: Option<String>,
 }
 #[derive(Deserialize)]
 pub(super) struct Germline {

@@ -1,0 +1,52 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele/CA325636?fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1798390105,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "@id": "http://reg.genome.network/allele/CA325636",
+          "genomicAlleles": [
+            {
+              "chromosome": "11",
+              "coordinates": [
+                {
+                  "allele": "A",
+                  "end": 46761055,
+                  "referenceAllele": "G",
+                  "start": 46761054
+                }
+              ],
+              "hgvs": [
+                "NC_000011.9:g.46761055G>A"
+              ],
+              "referenceGenome": "GRCh37"
+            },
+            {
+              "chromosome": "11",
+              "coordinates": [
+                {
+                  "allele": "A",
+                  "end": 46739505,
+                  "referenceAllele": "G",
+                  "start": 46739504
+                }
+              ],
+              "hgvs": [
+                "NC_000011.10:g.46739505G>A"
+              ],
+              "referenceGenome": "GRCh38"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

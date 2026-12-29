@@ -1,0 +1,15 @@
+feature: variant-identity
+story: ClinVar refused the PTEN deletion after returning the replacement allele. The lookup stops on that refusal.
+live_check: Replay the recorded 429 and subsequent 200 for archive 2687553. Only the first response should be used.
+replay: variant/rs-number-refusal
+steps:
+  - run: [get, variant, rs1114167641, clinvar]
+    expect:
+      /status: partial
+      /sources: {count: 4}
+      /sources/3/source: clinvar
+      /sources/3/state: failed
+      /sources/3/reason: rate-limited
+      /result/candidates/0/sections/clinvar/reason: rate-limited
+      /result/candidates/1/sections/clinvar/reason: rate-limited
+      /result/candidates/2/sections/clinvar/data/assertions/0/record: VCV000428216

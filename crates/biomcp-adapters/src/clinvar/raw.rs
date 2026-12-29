@@ -4,6 +4,9 @@ use biomcp_decode::BadReply;
 use serde::Deserialize;
 #[derive(Deserialize)]
 pub(super) struct Records {
+    #[cfg(feature = "fetch")]
+    #[serde(skip)]
+    pub allele: Option<super::allele::Allele>,
     pub id: Option<String>,
     #[cfg(feature = "fetch")]
     pub title: Option<biodata::Text>,
@@ -29,6 +32,8 @@ impl biomcp_fetch::xml::XmlReply for Records {
 impl Records {
     fn empty() -> Self {
         Self {
+            #[cfg(feature = "fetch")]
+            allele: None,
             id: None,
             #[cfg(feature = "fetch")]
             title: None,
@@ -85,6 +90,11 @@ impl Records {
             })),
         );
         if let Some(classified) = archive.child("ClassifiedRecord")? {
+            #[cfg(feature = "fetch")]
+            {
+                reply.allele =
+                    super::allele::subject(classified, archive.attr("VariationType")?.as_deref())?;
+            }
             let subject = match id {
                 Some(id) => super::subject::map(archive, classified, id, &mut problems)?,
                 None => None,

@@ -1,0 +1,16 @@
+feature: variant-assertions
+story: When the rs334 ClinVar search times out, the assertions reply reports the failure and offers no unchecked choice.
+live_check: Replay the recorded rs334 replies with the ClinVar search delayed past its deadline.
+replay: variant/rs-number-outage
+steps:
+  - run: [variant, assertions, rs334, --source, clinvar]
+    exit: 4
+    expect:
+      /status: failed
+      /sources/3/source: clinvar
+      /sources/3/state: failed
+      /sources/3/reason: deadline-exceeded
+      "": {omits: [error]}
+      /next: {count: 1}
+      /next/0/kind: restart
+      /next/0/args: [variant, assertions, rs334, --source, clinvar]

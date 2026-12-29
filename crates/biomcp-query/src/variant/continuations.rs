@@ -158,7 +158,7 @@ pub(super) fn next(
     resolution: VariantResolution,
     candidates: &[VariantHeader],
     page: Option<&biomcp_types::PageInfo>,
-    myvariant_build: Option<biodata::Build>,
+    (myvariant_build, rejected): (Option<biodata::Build>, &[biodata::Text]),
     problems: &mut Vec<biomcp_types::Problem>,
 ) -> Vec<crate::next::Step> {
     let mut next = Vec::new();
@@ -170,6 +170,12 @@ pub(super) fn next(
             })
     {
         for row in candidates {
+            // An unchecked search or registry lookup would restore the discarded number.
+            if rejected.contains(&row.record.entry.id)
+                && super::identity::native_build(row).is_none()
+            {
+                continue;
+            }
             if let Some((request, sources)) =
                 candidate_request(fetch, query, resolution, row, myvariant_build, problems)
             {

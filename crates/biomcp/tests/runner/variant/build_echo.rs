@@ -1,16 +1,18 @@
 //! Caller build selection crosses the real command and TLS transport.
-use super::{call, myvariant_body};
+use super::{super::variant_hotspots, call};
 use serde_json::json;
 
 pub(super) fn check() -> Result<(), String> {
     let (output, requests) = call(
-        "myvariant.info",
-        myvariant_body,
+        variant_hotspots::stub()?,
         &["get", "variant", "chr7:g.140753336A>T", "--build", "GRCh38"],
     )?;
-    let [(_, request)] = requests.as_slice() else {
-        return Err("expected one exact MyVariant request".into());
+    let [(_, request), (_, archive)] = requests.as_slice() else {
+        return Err("expected one MyVariant request and one ClinVar archive".into());
     };
+    if !archive.contains(variant_hotspots::ARCHIVE) {
+        return Err(format!("unexpected archive request: {archive}"));
+    }
     if !request.starts_with(
         "GET \
         /v1/variant/chr7%3Ag.140753336A%3ET?fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid\

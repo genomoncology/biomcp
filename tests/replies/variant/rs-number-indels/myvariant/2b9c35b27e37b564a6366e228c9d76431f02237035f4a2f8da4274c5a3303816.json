@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs80357906&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798499956,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 531,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":2,"max_score":9.718266,"hits":[{"_id":"chr17:g.43057065dup","_score":9.718266,"chrom":"17","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"BRCA1"},"rsid":"rs80357906"}},{"_id":"chr17:g.43057062_43057063dup","_score":0.04795456,"chrom":"17","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":17677},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"BRCA1"},"rsid":"rs2051500205"}}]}
+      }
+    }
+  ]
+}

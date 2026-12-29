@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=1659816&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798508046,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 291,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["1659816"],"1659816":{"uid":"1659816","obj_type":"Deletion","accession":"VCV001659816","accession_version":"VCV001659816.8","title":"NM_000141.5(FGFR2):c.109+12791del","variation_set":[{"measure_id":"1606187","variation_xrefs":[{"db_source":"ClinGen","db_id":"CA214313037"},{"db_source":"dbSNP","db_id":"35054928"}],"variation_name":"NM_000141.5(FGFR2):c.109+12791del","cdna_change":"NM_000141.5(FGFR2):c.109+12791del","aliases":[],"variation_loc":[{"status":"current","assembly_name":"GRCh38","chr":"10","band":"10q26.13","start":"121580918","stop":"121580918","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"121580918","display_stop":"121580918","assembly_acc_ver":"GCF_000001405.38","annotation_release":"","alt":"","ref":""},{"status":"previous","assembly_name":"GRCh37","chr":"10","band":"10q26.13","start":"123340432","stop":"123340432","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"123340432","display_stop":"123340432","assembly_acc_ver":"GCF_000001405.25","annotation_release":"","alt":"","ref":""}],"allele_freq_set":[{"source":"1000 Genomes Project","value":"0.50879","minor_allele":"C"}],"variant_type":"Deletion","canonical_spdi":"NC_000010.11:121580917:CC:C","common_name":""}],"supporting_submissions":{"scv":["SCV002479462"],"rcv":["RCV002181031"]},"germline_classification":{"description":"Benign","last_evaluated":"2026/01/19 00:00","review_status":"criteria provided, single submitter","fda_recognized_database":"","trait_set":[{"trait_xrefs":[{"db_source":"MedGen","db_id":"CN231480"}],"trait_name":"FGFR2-related craniosynostosis"}]},"clinical_impact_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"oncogenicity_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"record_status":"","gene_sort":"FGFR2","chr_sort":"10","location_sort":"00000000000121580918","variation_set_name":"","variation_set_id":"","genes":[{"symbol":"FGFR2","geneid":"2263","strand":"-","source":"submitted"},{"symbol":"LOC124416922","geneid":"124416922","strand":"+","source":"submitted"}],"molecular_consequence_list":["intron variant"],"protein_change":"","fda_recognized_database":""}}}
+      }
+    }
+  ]
+}

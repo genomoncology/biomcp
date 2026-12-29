@@ -17,18 +17,21 @@ type Completed<'a> = (VariantSections, Collected, Deadline<'a>);
 pub(super) fn apply_resolved(
     cx: &Ctx<'_>,
     query: &VariantGet,
-    candidates: &mut Vec<VariantHeader>,
+    found: &mut super::identity::Identity,
     deadline: &mut Deadline<'_>,
     resolution: &mut VariantResolution,
-    reason: Option<Reason>,
 ) -> (Vec<SourceOutcome>, Vec<Problem>, Option<RequestError>, bool) {
     let population = super::identity::requested(query) && !cx.fetch.disabled(Source::Gnomad);
     let native = population && super::population_identity::use_native_coordinate(cx.fetch, query);
     let reason = if native && *resolution != VariantResolution::Candidates {
         None
     } else {
-        super::population_reason(population, *resolution, reason)
+        super::population_reason(population, *resolution, found.reason)
     };
+    if !found.rows.is_empty() && super::stated::applies(cx, query, found) {
+        return checked(cx, query, found, deadline, reason);
+    }
+    let candidates = &mut found.rows;
     if !population || !candidates.is_empty() || *resolution == VariantResolution::Candidates {
         return apply(cx, query, candidates, deadline, reason);
     }
@@ -69,6 +72,47 @@ pub(super) fn apply_resolved(
     )
 }
 
+/// Only sections missing their CAid need an identifier from the archive search.
+fn checked(
+    cx: &Ctx<'_>,
+    query: &VariantGet,
+    found: &mut super::identity::Identity,
+    deadline: &mut Deadline<'_>,
+    reason: Option<Reason>,
+) -> (Vec<SourceOutcome>, Vec<Problem>, Option<RequestError>, bool) {
+    found.elapsed = std::time::Duration::ZERO;
+    let mut rows = found.rows.clone();
+    let mut first = Default::default();
+    super::stated::alongside(cx, query, None, *deadline, found, || {
+        first = apply_sections(cx, query, &mut rows, deadline, reason, Phase::Independent);
+    });
+    for (row, checked) in rows.iter_mut().zip(&mut found.rows) {
+        if let Some(sections) = &mut row.sections {
+            sections.clinvar = checked.sections.as_mut().and_then(|s| s.clinvar.take());
+        }
+        checked.sections = row.sections.take();
+    }
+    let more = apply_sections(
+        cx,
+        query,
+        &mut found.rows,
+        deadline,
+        reason,
+        Phase::Remaining,
+    );
+    first.0.extend(more.0);
+    first.1.extend(more.1);
+    (first.0, first.1, first.2.or(more.2), first.3 || more.3)
+}
+
+#[derive(Clone, Copy)]
+enum Phase {
+    All,
+    Unresolved,
+    Independent,
+    Remaining,
+}
+
 pub(super) fn apply<'a>(
     cx: &Ctx<'_>,
     query: &VariantGet,
@@ -76,7 +120,14 @@ pub(super) fn apply<'a>(
     deadline: &mut Deadline<'a>,
     population_reason: Option<Reason>,
 ) -> (Vec<SourceOutcome>, Vec<Problem>, Option<RequestError>, bool) {
-    apply_sections(cx, query, candidates, deadline, population_reason, false)
+    apply_sections(
+        cx,
+        query,
+        candidates,
+        deadline,
+        population_reason,
+        Phase::All,
+    )
 }
 
 pub(super) fn apply_unresolved<'a>(
@@ -85,7 +136,7 @@ pub(super) fn apply_unresolved<'a>(
     candidates: &mut [VariantHeader],
     deadline: &mut Deadline<'a>,
 ) -> (Vec<SourceOutcome>, Vec<Problem>, Option<RequestError>, bool) {
-    apply_sections(cx, query, candidates, deadline, None, true)
+    apply_sections(cx, query, candidates, deadline, None, Phase::Unresolved)
 }
 
 fn apply_sections<'a>(
@@ -94,7 +145,7 @@ fn apply_sections<'a>(
     candidates: &mut [VariantHeader],
     deadline: &mut Deadline<'a>,
     population_reason: Option<Reason>,
-    archive_only: bool,
+    phase: Phase,
 ) -> (Vec<SourceOutcome>, Vec<Problem>, Option<RequestError>, bool) {
     let mut collected = Collected::default();
     for candidate in candidates {
@@ -104,10 +155,24 @@ fn apply_sections<'a>(
             .map(|sections| *sections)
             .unwrap_or_default();
         let existing_clinvar = sections.clinvar.is_some();
+        let has_ca = candidate
+            .identity
+            .ids
+            .iter()
+            .any(|id| matches!(id, biodata::VariantId::Ca(_)));
+        let archive_only = matches!(phase, Phase::Unresolved);
         let origin = *deadline;
         let candidate_ref = &*candidate;
         let jobs: Vec<Box<dyn FnOnce() -> Completed<'a> + Send + '_>> = selected(query)
             .filter(|section| *section != VariantSection::Clinvar || !existing_clinvar)
+            .filter(|section| match (phase, section) {
+                (Phase::Independent, VariantSection::Clinvar) => false,
+                (Phase::Independent, VariantSection::Civic | VariantSection::Erepo) => has_ca,
+                (Phase::Remaining, VariantSection::Civic) => sections.civic.is_none(),
+                (Phase::Remaining, VariantSection::Erepo) => sections.erepo.is_none(),
+                (Phase::Remaining, section) => *section == VariantSection::Clinvar,
+                _ => true,
+            })
             .map(|section| {
                 Box::new(move || {
                     read(

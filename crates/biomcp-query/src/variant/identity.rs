@@ -12,6 +12,8 @@ use biomcp_types::{
 pub(super) struct Identity {
     pub dropped: bool,
     pub rows: Vec<VariantHeader>,
+    /// MyVariant records whose proposed ClinVar number was disproved.
+    pub rejected: Vec<biodata::Text>,
     pub sources: Vec<SourceOutcome>,
     pub problems: Vec<Problem>,
     pub local: Option<RequestError>,

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=1704857&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798506591,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 228,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["1704857"],"1704857":{"uid":"1704857","obj_type":"Duplication","accession":"VCV001704857","accession_version":"VCV001704857.3","title":"NM_144599.5(NIPA1):c.445_446insCGACTC (p.Thr148_Gln149insProThr)","variation_set":[{"measure_id":"1699389","variation_xrefs":[{"db_source":"ClinGen","db_id":"CA2580089107"},{"db_source":"dbSNP","db_id":"2503810813"}],"variation_name":"NM_144599.5(NIPA1):c.445_446insCGACTC (p.Thr148_Gln149insProThr)","cdna_change":"c.445_446insCGACTC","aliases":[],"variation_loc":[{"status":"current","assembly_name":"GRCh38","chr":"15","band":"15q11.2","start":"22820436","stop":"22820437","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"22820436","display_stop":"22820437","assembly_acc_ver":"GCF_000001405.38","annotation_release":"","alt":"","ref":""},{"status":"previous","assembly_name":"GRCh37","chr":"15","band":"15q11.2","start":"23052627","stop":"23052628","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"23052627","display_stop":"23052628","assembly_acc_ver":"GCF_000001405.25","annotation_release":"","alt":"","ref":""}],"allele_freq_set":[],"variant_type":"Duplication","canonical_spdi":"NC_000015.10:22820436:ACTC:ACTCCGACTC","common_name":""}],"supporting_submissions":{"scv":["SCV002571408"],"rcv":["RCV002283184"]},"germline_classification":{"description":"Uncertain significance","last_evaluated":"2025/05/06 00:00","review_status":"criteria provided, single submitter","fda_recognized_database":"","trait_set":[{"trait_xrefs":[{"db_source":"MedGen","db_id":"C3661900"}],"trait_name":"not provided"}]},"clinical_impact_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"oncogenicity_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"record_status":"","gene_sort":"NIPA1","chr_sort":"15","location_sort":"00000000000022820436","variation_set_name":"","variation_set_id":"","genes":[{"symbol":"NIPA1","geneid":"123606","strand":"+","source":"submitted"}],"molecular_consequence_list":["inframe_insertion"],"protein_change":"","fda_recognized_database":""}}}
+      }
+    }
+  ]
+}

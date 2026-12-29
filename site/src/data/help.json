@@ -6261,7 +6261,7 @@
         },
         {
           "name": "--candidate-offset",
-          "description": "The candidates' --offset when a section is named. Value form: string; example: --candidate-offset <candidate-offset> (syntax; replace the placeholder with your retained value).",
+          "description": "The candidates' --offset when a section is named. Value form: string; example: --candidate-offset 1.",
           "value_type": "string",
           "required": false
         }

@@ -3939,7 +3939,7 @@ Form: get variant INPUT SECTION...; not --section.
 - `--tumor-type`: Tumor
 Explicit tumor context for keyed OncoKB annotation. Value form: string; example: --tumor-type Melanoma.
 - `--candidate-limit`: The candidates' --limit when a section is named. Value form: string; example: --candidate-limit 1.
-- `--candidate-offset`: The candidates' --offset when a section is named. Value form: string; example: --candidate-offset <candidate-offset> (syntax; replace the placeholder with your retained value).
+- `--candidate-offset`: The candidates' --offset when a section is named. Value form: string; example: --candidate-offset 1.
 
 Named source sections; omitted by default. Each calls its own source. all keeps bounded pages and source skips; it never enables a missing key.
 

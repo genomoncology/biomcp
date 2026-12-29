@@ -1,6 +1,6 @@
 feature: variant-assertions
 story: ClinVar assertions explain how to recover from an rsID with multiple allele candidates.
-replay: variant/source-scope
+replay: paging/variant
 config:
   mcp_tool_mode: typed
   mcp_typed_output_schema: true

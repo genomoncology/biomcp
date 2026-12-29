@@ -1,0 +1,222 @@
+{
+  "feature": "variant-identity",
+  "live_check": "public",
+  "story": "A known insertion or deletion asked by its rs number shows what ClinVar says about it, such as CFTR F508del (rs113993960). Where ClinVar files several alleles under one rs number, each keeps its own name and classification and BioMCP chooses none: rs80357914 is a deletion and a duplication in BRCA1, and rs334 is the sickle cell change of HBB beside a likely benign one. An allele ClinVar does not file under the number says so on its own row. An rs number MyVariant does not hold, rs2148982736 (UROD), is answered by ClinVar alone.",
+  "verified": "Recorded live from MyVariant, ClinVar and the ClinGen Evidence Repository on 2026-12-28. The Variation IDs are those ClinVar's own search gives for each rs number. BioMCP 1.0.3 joined none of the insertions and deletions, and showed rs334's T>A as clinvar:446730, a record of two changes together.",
+  "replay": "variant/rs-number-indels",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs113993960",
+        "clinvar"
+      ],
+      "expect": {
+        "/result/resolution": "candidates",
+        "/result/candidates": {
+          "count": 2
+        },
+        "/result/candidates/0/record/id": "chr7:g.117559592_117559594dup",
+        "/result/candidates/0/identity/ids": [
+          "rs113993960"
+        ],
+        "/result/candidates/0/sections/clinvar/reason": "no-join-id",
+        "/result/candidates/1/record/id": "chr7:g.117559592_117559594del",
+        "/result/candidates/1/identity/ids": [
+          "rs113993960",
+          "CA118639",
+          "clinvar:7105"
+        ],
+        "/result/candidates/1/sections/clinvar/data/label": "NM_000492.3(CFTR):c.1521_1523del (p.Phe508del)",
+        "/sources/1/source": "clinvar",
+        "/sources/1/notices/0/message": "ClinVar also names rs113993960 in records of several changes together or of the unchanged bases. They are not one of these alleles: clinvar:634837."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs80357914",
+        "clinvar"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/resolution": "candidates",
+        "/result/candidates/*/record/id": [
+          "chr17:g.43124028CT[1]",
+          "chr17:g.43124028CT[3]"
+        ],
+        "/result/candidates/*/sections/clinvar/data/label": [
+          "NM_007294.4(BRCA1):c.68_69del (p.Glu23fs)",
+          "NM_007294.4(BRCA1):c.68_69dup (p.Cys24fs)"
+        ],
+        "/result/candidates/*/sections/clinvar/data/assertions/0/record": [
+          "VCV000017662",
+          "VCV000055667"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs387906309",
+        "clinvar"
+      ],
+      "expect": {
+        "/result/resolution": "resolved",
+        "/result/candidates/0/sections/clinvar/data/assertions/0/record": "VCV000003889",
+        "/result/candidates/0/identity/ids": [
+          "rs387906309",
+          "clinvar:3889",
+          "CA325516"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs2066847",
+        "clinvar"
+      ],
+      "expect": {
+        "/result/candidates/*/record/id": [
+          "chr16:g.50729870dup",
+          "chr16:g.50729870del"
+        ],
+        "/result/candidates/0/sections/clinvar/data/assertions/0/record": "VCV000004691",
+        "/result/candidates/1/sections/clinvar/reason": "no-join-id"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs334",
+        "clinvar"
+      ],
+      "expect": {
+        "/result/candidates/*/record/id": [
+          "chr11:g.5227002T>C",
+          "chr11:g.5227002T>A",
+          "chr11:g.5227002T>G"
+        ],
+        "/result/candidates/0/sections/clinvar/reason": "no-join-id",
+        "/result/candidates/1/identity/ids": [
+          "rs334",
+          "CA125138",
+          "clinvar:15333"
+        ],
+        "/next/1/args": [
+          "get",
+          "variant",
+          "chr11:g.5227002T>A",
+          "--build",
+          "GRCh38"
+        ],
+        "/result/candidates/1/sections/clinvar/data/assertions/0/statement/classification/label": "Pathogenic",
+        "/result/candidates/2/identity/ids": [
+          "rs334",
+          "clinvar:15175",
+          "CA124861"
+        ],
+        "/result/candidates/2/sections/clinvar/data/assertions/0/statement/classification/label": "Likely benign"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs1114167641",
+        "clinvar"
+      ],
+      "expect": {
+        "/result/resolution": "candidates",
+        "/result/candidates/*/record/id": [
+          "chr10:g.87933201dup",
+          "chr10:g.87933201del",
+          "chr10:g.87933200_87933201delinsA"
+        ],
+        "/result/candidates/*/sections/clinvar/data/label": [
+          "NM_000314.8(PTEN):c.442dup (p.Ala148fs)",
+          "NM_000314.8(PTEN):c.442del (p.Ala148fs)",
+          "NM_000314.8(PTEN):c.441_442delinsA (p.Ala148fs)"
+        ],
+        "/result/candidates/*/sections/clinvar/data/assertions/0/record": [
+          "VCV001740537",
+          "VCV002687553",
+          "VCV000428216"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs2148982736",
+        "clinvar"
+      ],
+      "expect": {
+        "/result/resolution": "resolved",
+        "/result/source": "clinvar",
+        "/result/candidates/0/label": "NM_000374.5(UROD):c.399_401delinsCCA (p.Val134Gln)"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs80357906",
+        "erepo"
+      ],
+      "expect": {
+        "/result/candidates/0/identity/ids": [
+          "rs80357906",
+          "clinvar:17677",
+          "CA003404"
+        ],
+        "/result/candidates/0/sections/erepo/state": "empty"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "variant",
+        "rs80338939",
+        "erepo",
+        "--build",
+        "GRCh37"
+      ],
+      "expect": {
+        "/result/candidates/*/record/id": [
+          "chr13:g.20763691del",
+          "chr13:g.20763691dup"
+        ],
+        "/result/candidates/0/identity/ids": [
+          "rs80338939",
+          "clinvar:17004",
+          "CA127023"
+        ],
+        "/result/candidates/1/identity/ids": [
+          "rs80338939",
+          "clinvar:94392",
+          "CA222247"
+        ]
+      }
+    },
+    {
+      "run": [
+        "variant",
+        "assertions",
+        "rs387906309",
+        "--source",
+        "clinvar"
+      ],
+      "expect": {
+        "/result/assertions/0/record": "VCV000003889"
+      }
+    }
+  ]
+}

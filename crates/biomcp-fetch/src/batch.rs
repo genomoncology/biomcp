@@ -125,6 +125,7 @@ impl Leg<'_> {
             no_key: self.no_key,
             report: self.report.clone(),
             nested_batch: true,
+            single_attempt: self.single_attempt,
         }
     }
 }

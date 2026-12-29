@@ -132,7 +132,7 @@ fn finish(
         resolution,
         &candidates,
         None,
-        None,
+        (None, &[]),
         &mut problems,
     );
     status::finish(

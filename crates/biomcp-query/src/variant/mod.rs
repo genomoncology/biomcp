@@ -24,6 +24,7 @@ mod scope;
 pub(crate) mod search;
 mod sections;
 mod shorthand;
+mod stated;
 use crate::{Ctx, Outcome, status};
 use biodata::Text;
 use biomcp_adapters::{allele_registry, mutalyzer, myvariant, variantvalidator};
@@ -59,6 +60,9 @@ fn get<'a>(cx: &Ctx<'a>, query: &VariantGet, deadline: &mut biomcp_fetch::Deadli
         return direct::get(cx, query, source, *deadline);
     }
     let mut found = identity::for_get(cx, query, *deadline);
+    if found.rows.is_empty() && !query.sections().is_empty() {
+        stated::join(cx, query, None, *deadline, &mut found);
+    }
     *deadline = deadline.after_stage(found.elapsed);
     if query.input().namespace() == VariantNamespace::ClinVar && found.rows.is_empty() {
         return clinvar::fallback(cx, query, deadline, found);
@@ -94,22 +98,16 @@ fn finish_get<'a>(
     cx: &Ctx<'a>,
     query: &VariantGet,
     deadline: &mut biomcp_fetch::Deadline<'a>,
-    found: identity::Identity,
+    mut found: identity::Identity,
     resolver: Source,
     mut resolution: VariantResolution,
 ) -> Outcome {
-    let mut candidates = found.rows;
+    let page = candidate_page(query, resolution, &mut found.rows);
+    let (section_sources, section_problems, section_error, incomplete) =
+        sections::apply_resolved(cx, query, &mut found, deadline, &mut resolution);
+    let candidates = found.rows;
     let mut sources = found.sources;
     let mut problems = found.problems;
-    let page = candidate_page(query, resolution, &mut candidates);
-    let (section_sources, section_problems, section_error, incomplete) = sections::apply_resolved(
-        cx,
-        query,
-        &mut candidates,
-        deadline,
-        &mut resolution,
-        found.reason,
-    );
     if let Some(refused) = civic::mismatch(query, &candidates, &section_sources, page.as_ref()) {
         return refused;
     }
@@ -121,7 +119,7 @@ fn finish_get<'a>(
         query,
         resolution,
         (&candidates, page.as_ref()),
-        found.myvariant_build,
+        (found.myvariant_build, &found.rejected),
         &mut sources,
         &mut problems,
     );
@@ -155,18 +153,12 @@ fn steps(
     query: &VariantGet,
     resolution: VariantResolution,
     (candidates, page): (&[VariantHeader], Option<&biomcp_types::PageInfo>),
-    myvariant_build: Option<biodata::Build>,
+    choices: (Option<biodata::Build>, &[Text]),
     sources: &mut [biomcp_types::SourceOutcome],
     problems: &mut Vec<biomcp_types::Problem>,
 ) -> Vec<crate::next::Step> {
     let mut next = next(
-        cx.fetch,
-        query,
-        resolution,
-        candidates,
-        page,
-        myvariant_build,
-        problems,
+        cx.fetch, query, resolution, candidates, page, choices, problems,
     );
     next.extend(continuations::alternate_build(
         cx.fetch, query, resolution, sources, problems,

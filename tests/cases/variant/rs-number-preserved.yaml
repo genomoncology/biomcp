@@ -1,0 +1,30 @@
+feature: variant-identity
+story: A different alignment or incomplete sequence must not erase an existing ClinVar record.
+live_check: public
+verified: ClinVar gives the two BRCA1 deletions in SequenceLocation, the mitochondrial substitutions on NC_012920.1 and an insertion containing unknown bases in 1439476.
+replay: variant/rs-number-preserved
+steps:
+  - run: [get, variant, "chr17:g.43054846_43062993del", clinvar, --build, GRCh38]
+    expect:
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000267587
+  - run: [get, variant, "chr17:g.43045009_43053087del", clinvar, --build, GRCh38]
+    expect:
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV003337589
+  - run: [get, variant, chrM-8993-T-G, clinvar, --build, GRCh37]
+    expect:
+      /status: complete
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000009641
+  - run: [get, variant, chrMT-11778-G-A, clinvar, --build, GRCh37]
+    expect:
+      /status: complete
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000009708
+  - run: [get, variant, chrMT-3243-A-T, clinvar, --build, GRCh37]
+    expect:
+      /status: complete
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000689856
+  - run: [get, variant, rs2103121762, clinvar]
+    expect:
+      /status: complete
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV001439476
+      /sources/1/notices: {count: 1}
+      /sources/1/notices/0/message: "BioMCP could not check the MyVariant number clinvar:1439476 against ClinVar's description of the change."

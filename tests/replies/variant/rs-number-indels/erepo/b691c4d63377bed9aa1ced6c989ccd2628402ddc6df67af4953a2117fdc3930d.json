@@ -1,0 +1,112 @@
+{
+  "method": "GET",
+  "source": "erepo",
+  "url": "https://erepo.clinicalgenome.org/evrepo/api/summary/classifications?columns=caId&values=CA127023&matchTypes=exact&pgSize=3&pg=1",
+  "exchanges": [
+    {
+      "fetched": 1798499959,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 316,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "data": [
+    {
+      "PCERDocID": "PCER000000142",
+      "_id": "AlleleRecords/1573008832",
+      "_key": "1573008832",
+      "_rev": "_lZDYJvi--A",
+      "affiliationId": "50007",
+      "approvedDate": "2018-09-20",
+      "caId": "CA127023",
+      "classification": "Pathogenic",
+      "condition": "nonsyndromic genetic deafness",
+      "cvId": "17004",
+      "docVersion": "1.0.0",
+      "ep": "Hearing Loss VCEP",
+      "gene": "GJB2",
+      "geneNcbiId": "2706",
+      "hgvs": [
+        "NM_004004.5:c.35delG",
+        "NM_004004.5:c.35del",
+        "NC_000013.11:g.20189552del",
+        "CM000675.2:g.20189552del",
+        "NC_000013.10:g.20763691del",
+        "CM000675.1:g.20763691del",
+        "NC_000013.9:g.19661691del",
+        "NG_008358.1:g.8429del",
+        "ENST00000382844.2:c.35del",
+        "ENST00000382848.5:c.35del",
+        "ENST00000382844.1:c.35del",
+        "ENST00000382848.4:c.35del",
+        "XM_011535049.1:c.35del",
+        "XM_011535049.2:c.35del",
+        "NM_004004.6:c.35del",
+        "NM_004004.5(GJB2):c.35delG (p.Gly12Valfs)"
+      ],
+      "hgvsSearch": "nm_004004.5:c.35delg nm_004004.5:c.35del nc_000013.11:g.20189552del cm000675.2:g.20189552del nc_000013.10:g.20763691del cm000675.1:g.20763691del nc_000013.9:g.19661691del ng_008358.1:g.8429del enst00000382844.2:c.35del enst00000382848.5:c.35del enst00000382844.1:c.35del enst00000382848.4:c.35del xm_011535049.1:c.35del xm_011535049.2:c.35del nm_004004.6:c.35del nm_004004.5(gjb2):c.35delg (p.gly12valfs)",
+      "metCodes": [
+        "PVS1",
+        "PM3_Very",
+        "PS4",
+        "BA1"
+      ],
+      "metCodesSearch": "pvs1 pm3_very ps4 ba1",
+      "moi": "Autosomal recessive inheritance",
+      "mondoId": "MONDO:0019497",
+      "preferredVarTitle": "NM_004004.5(GJB2):c.35delG (p.Gly12Valfs)",
+      "pubMedArticles": [
+        "26969326",
+        "25999548"
+      ],
+      "publishedDate": "2019-07-17",
+      "retracted": false,
+      "summaryDesc": "The c.35delG variant in GJB2 is predicted to cause a premature stop codon in biologically-relevant-exon 2/2 that leads to a truncated or absent protein in a gene in which loss-of-function is an established mechanism (PVS1). This variant has been detected in patients with hearing loss in trans with at least 4 pathogenic or suspected-pathogenic variants (PM3_VS; PMID: 26445815). This variant was found to have a statistically higher prevalence in affected individuals over controls (PS4; PMID: 26969326, 25999548). The filtering allele frequency of the c.35delG variant in the GJB2 gene is 0.9% for European (Non-Finnish) chromosomes in the Genome Aggregation Database (1207/124552 with 95% CI), which is  a high enough frequency to be classified as benign based on thresholds defined by the ClinGen Hearing Loss Expert Panel for autosomal recessive hearing loss variants (BA1). The ClinGen Hearing Loss Expert Panel believes that the evidence for the pathogenicity of this variant for hearing loss outweighs the high allele frequency of the variant in population databases. Therefore, the BA1 code will not contribute to the overall classification. In summary, this variant meets criteria to be classified as pathogenic for autosomal recessive non-syndromic hearing loss based on the ACMG/AMP criteria applied, as specified by the Hearing Loss Expert Panel: PVS1, PM3_VS, PS4, BA1.",
+      "unMetCodes": [
+        "PM6",
+        "PM2",
+        "PS1",
+        "PS2",
+        "PS3",
+        "PM1",
+        "PP1",
+        "PP2",
+        "PP3",
+        "PP4",
+        "BS2",
+        "BS1",
+        "BS4",
+        "BS3",
+        "BP5",
+        "BP7",
+        "PM5",
+        "BP4",
+        "BP3",
+        "BP1",
+        "BP2",
+        "PM4"
+      ],
+      "unMetCodesSearch": "pm6 pm2 ps1 ps2 ps3 pm1 pp1 pp2 pp3 pp4 bs2 bs1 bs4 bs3 bp5 bp7 pm5 bp4 bp3 bp1 bp2 pm4",
+      "uuid": "58892872-8c79-4342-854b-6878c83611db",
+      "versionsList": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "metadata": {
+    "rendered": {
+      "by": "https://erepo.genome.network/evrepo/api/summary/srvc",
+      "when": "2026-12-28T23:19:19.184Z"
+    }
+  },
+  "status": {
+    "code": 200,
+    "name": "OK"
+  }
+}
+      }
+    }
+  ]
+}

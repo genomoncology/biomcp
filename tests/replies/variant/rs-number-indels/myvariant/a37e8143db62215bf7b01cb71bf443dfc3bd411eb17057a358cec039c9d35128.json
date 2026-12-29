@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs80338939&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg19",
+  "exchanges": [
+    {
+      "fetched": 1798499958,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 410,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":5,"total":4,"max_score":11.605028,"hits":[{"_id":"chr13:g.20763691del","_score":11.605028,"chrom":"13","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"GJB2"},"rsid":"rs80338939"},"hg19":{"end":20763692,"start":20763691},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"cdna":{"length":"2332","position":"245"},"cds":{"length":"681","position":"30"},"effect":"frameshift_variant","feature_id":"NM_004004.5","feature_type":"transcript","gene_id":"GJB2","genename":"GJB2","hgvs_c":"c.30del","hgvs_p":"p.Gly12fs","protein":{"length":"226","position":"10"},"putative_impact":"HIGH","rank":"2","total":"2","transcript_biotype":"protein_coding"}}},{"_id":"chr13:g.20763691dup","_score":11.605028,"chrom":"13","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"GJB2"},"rsid":"rs80338939"}},{"_id":"chr13:g.20763685_20763686dup","_score":1.9826813,"chrom":"13","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":94392}},{"_id":"chr13:g.20763686del","_score":1.817936,"chrom":"13","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":17004},"hg19":{"end":20763687,"start":20763686},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"cdna":{"length":"2332","position":"250"},"cds":{"length":"681","position":"35"},"effect":"frameshift_variant","feature_id":"NM_004004.5","feature_type":"transcript","gene_id":"GJB2","genename":"GJB2","hgvs_c":"c.35del","hgvs_p":"p.Gly12fs","protein":{"length":"226","position":"12"},"putative_impact":"HIGH","rank":"2","total":"2","transcript_biotype":"protein_coding"}}}]}
+      }
+    }
+  ]
+}

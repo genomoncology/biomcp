@@ -22,7 +22,9 @@
         "/result/candidates/0/sections/predict/state": "data",
         "/result/candidates/0/sections/conservation/state": "data",
         "/result/candidates/0/sections/cosmic/state": "skipped",
-        "/result/candidates/0/identity/ids": {
+        "/result/candidates/0/identity/ids": ["rs113488022"],
+        "/result/candidates/1/record/id": "chr7:g.140453136A>T",
+        "/result/candidates/1/identity/ids": {
           "includes": "clinvar:13961"
         }
       }

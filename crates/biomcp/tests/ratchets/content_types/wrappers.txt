@@ -51,12 +51,15 @@ crates/biomcp-adapters/src/clingen/mod.rs::RegionFind.Id.0 | the ISCA region ide
 crates/biomcp-adapters/src/clingen/mod.rs::RegionFind.Overlap.0 | the chromosome of the GRCh38 interval the caller searched
 crates/biomcp-adapters/src/clingen/mod.rs::RegionFind.Overlap.1 | the start of the GRCh38 interval the caller searched
 crates/biomcp-adapters/src/clingen/mod.rs::RegionFind.Overlap.2 | the end of the GRCh38 interval the caller searched
+crates/biomcp-adapters/src/clinvar/allele.rs::Comparison | adapter-result | whether ClinVar confirms, disproves or leaves unresolved the match to the requested allele
 crates/biomcp-adapters/src/clinvar/mod.rs::Assertions | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/clinvar/names.rs::NameMatch | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/clinvar/names.rs::Names | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/clinvar/search.rs::SearchPage | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/clinvar/search.rs::SearchPage.consumed | native result positions BioMCP's paging used up, refused records included: paging
 crates/biomcp-adapters/src/clinvar/search.rs::SearchPage.excluded | candidates BioMCP withheld because the structured record did not confirm the asked change: a count BioMCP computes
+crates/biomcp-adapters/src/clinvar/stated.rs::Stated | adapter-result | the records one ClinVar search for an rs number returns, with what it left aside
+crates/biomcp-adapters/src/clinvar/stated.rs::Stated.unread | whether ClinVar's search matched more records than BioMCP read: paging
 crates/biomcp-adapters/src/complex_portal/mod.rs::Collection | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/complex_portal/mod.rs::Collection.native_total | the source's own search total before BioMCP selects and admits rows: paging
 crates/biomcp-adapters/src/complex_portal/mod.rs::Complex | adapter-result | seeded: an adapter result or an exposed decode row

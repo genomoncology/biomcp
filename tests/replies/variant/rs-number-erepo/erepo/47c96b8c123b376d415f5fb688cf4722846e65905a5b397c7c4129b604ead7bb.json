@@ -1,0 +1,106 @@
+{
+  "method": "GET",
+  "source": "erepo",
+  "url": "https://erepo.clinicalgenome.org/evrepo/api/summary/classifications?columns=caId&values=CA4262070&matchTypes=exact&pgSize=3&pg=1",
+  "exchanges": [
+    {
+      "fetched": 1798512204,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 179,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "data": [
+    {
+      "PCERDocID": "PCER000014120",
+      "_id": "AlleleRecords/1708739681",
+      "_key": "1708739681",
+      "_rev": "_mmV7iXO---",
+      "affiliationId": "50118",
+      "approvedDate": "2026-12-17",
+      "caId": "CA4262070",
+      "classification": "Pathogenic",
+      "condition": "aromatic L-amino acid decarboxylase deficiency",
+      "docVersion": "1.2.0",
+      "ep": "Dopa Decarboxylase (Aromatic L-Amino Acid Decarboxylase) VCEP",
+      "gene": "DDC",
+      "geneNcbiId": "1644",
+      "hgvs": [
+        "NM_001242889.2:c.779T>C",
+        "NC_000007.14:g.50470155A>G",
+        "CM000669.2:g.50470155A>G",
+        "NC_000007.13:g.50537853A>G",
+        "CM000669.1:g.50537853A>G",
+        "NC_000007.12:g.50505347A>G",
+        "NG_008742.1:g.100302T>C",
+        "ENST00000444124.7:c.1058T>C",
+        "ENST00000357936.9:c.1058T>C",
+        "ENST00000426377.5:c.824T>C",
+        "ENST00000430300.5:c.700T>C",
+        "ENST00000431062.5:c.779T>C",
+        "ENST00000444124.6:c.1058T>C",
+        "ENST00000444733.5:c.*159T>C",
+        "ENST00000494914.1:n.214T>C",
+        "ENST00000613602.3:c.-10-22858T>C",
+        "ENST00000615193.4:c.779T>C",
+        "ENST00000617822.4:c.914T>C",
+        "ENST00000622873.4:c.944T>C",
+        "NM_000790.3:c.1058T>C",
+        "NM_001082971.1:c.1058T>C",
+        "NM_001242886.1:c.944T>C",
+        "NM_001242887.1:c.914T>C",
+        "NM_001242888.1:c.824T>C",
+        "NM_001242889.1:c.779T>C",
+        "XM_005271745.3:c.944T>C",
+        "XM_011515161.1:c.707T>C",
+        "XM_005271745.4:c.944T>C",
+        "XM_011515161.2:c.1001T>C",
+        "NM_001082971.2:c.1058T>C",
+        "NM_000790.4:c.1058T>C",
+        "NM_001242888.2:c.824T>C",
+        "NM_001242886.2:c.944T>C",
+        "NM_001242887.2:c.914T>C"
+      ],
+      "hgvsSearch": "nm_001242889.2:c.779t>c nc_000007.14:g.50470155a>g cm000669.2:g.50470155a>g nc_000007.13:g.50537853a>g cm000669.1:g.50537853a>g nc_000007.12:g.50505347a>g ng_008742.1:g.100302t>c enst00000444124.7:c.1058t>c enst00000357936.9:c.1058t>c enst00000426377.5:c.824t>c enst00000430300.5:c.700t>c enst00000431062.5:c.779t>c enst00000444124.6:c.1058t>c enst00000444733.5:c.*159t>c enst00000494914.1:n.214t>c enst00000613602.3:c.-10-22858t>c enst00000615193.4:c.779t>c enst00000617822.4:c.914t>c enst00000622873.4:c.944t>c nm_000790.3:c.1058t>c nm_001082971.1:c.1058t>c nm_001242886.1:c.944t>c nm_001242887.1:c.914t>c nm_001242888.1:c.824t>c nm_001242889.1:c.779t>c xm_005271745.3:c.944t>c xm_011515161.1:c.707t>c xm_005271745.4:c.944t>c xm_011515161.2:c.1001t>c nm_001082971.2:c.1058t>c nm_000790.4:c.1058t>c nm_001242888.2:c.824t>c nm_001242886.2:c.944t>c nm_001242887.2:c.914t>c",
+      "metCodes": [
+        "PM2_Supporting",
+        "PS3_Moderate",
+        "PM3_Strong",
+        "PM1",
+        "PP3",
+        "PP4"
+      ],
+      "metCodesSearch": "pm2_supporting ps3_moderate pm3_strong pm1 pp3 pp4",
+      "moi": "Autosomal recessive inheritance",
+      "mondoId": "MONDO:0012084",
+      "pubMedArticles": [
+        "31953134"
+      ],
+      "publishedDate": "2026-12-17",
+      "retracted": false,
+      "summaryDesc": "The NM_001082971.2(DDC):c.1058T>C variant in the DDC gene is a missense variant predicted to result in a substitution of leucine with proline at codon 353 (p.Leu353Pro). This variant has been reported in at least two individuals affected with AADC deficiency (PMID 28856607, 34763085, 34161777, 37348148). Both individuals were compound heterozygous with the pathogenic founder variant c.714+4A>T (PM3_Strong). Biochemical findings showed that CSF neurotransmitter 3-OMD was significantly elevated, while HVA and 5-HIAA were reduced. Urine 3-OMD and VLA levels were elevated (PMID 34161777) (PP4). The Leu353 residue has been shown to be important in the catalytic activity of DDC enzyme and therefore has been defined as a critical residue by the ClinGen DDC VCEP (PMID: 29300386) (PM1). Computational evidence supports a deleterious effect on the gene or gene product (REVEL score 0.85) which is above the threshold of 0.55 (PP3). This variant is absent in gnomAD v4.1.0 (PM2_Supporting). When measured in solution, the DDC activity of the variant was undetectable compared to wild type, which is below the DDC VCEP’s threshold of 10%, indicating that this variant may impact protein function (PMID 31953134)(PS3_Moderate). In summary, this variant meets the criteria to be classified as pathogenic for Dopa Decarboxylase deficiency based on the ACMG/AMP criteria applied, as specified by the ClinGen DDC Variant Curation Expert Panel (Specifications Version v1.0; approved November 12, 2026): PS3_moderate, PM1, PM2_Supporting, PM3_Strong, PP3, PP4_Moderate.",
+      "uuid": "8d61bcc0-db12-4ea3-946b-284d8a26101b",
+      "versionsList": [
+        "1.2.0",
+        "1.1.0",
+        "1.0.0"
+      ]
+    }
+  ],
+  "metadata": {
+    "rendered": {
+      "by": "https://erepo.genome.network/evrepo/api/summary/srvc",
+      "when": "2026-12-29T02:43:24.216Z"
+    }
+  },
+  "status": {
+    "code": 200,
+    "name": "OK"
+  }
+}
+      }
+    }
+  ]
+}

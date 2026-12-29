@@ -16,11 +16,60 @@ fn trials() -> Vec<Trial> {
             "gene-identity/query-resolution-keeps-actual-refusals",
             || query_resolution().map_err(|e| e.to_string().into()),
         ),
+        Trial::test("variant-assertions/stale-rs334", || {
+            stale_rs334().map_err(|e| e.to_string().into())
+        }),
         Trial::test("drug-label/stale-rows-survive-name-lookup-timeout", || {
             label_search_freshness::check().map_err(|e| e.to_string().into())
         }),
     ]
 }
+fn stale_rs334() -> Check {
+    use biomcp_fetch::{Fetch, FetchConfig, Mode, ReplayCache};
+    use biomcp_types::{AssertionSource, Request, Source, SourceState, VariantAssertionsGet};
+
+    let root = tempfile::tempdir()?;
+    let case = root.path().join("case");
+    let cache = ReplayCache::create_case_with_owners(&case, &[biomcp_query::store::OWNER])?;
+    let query = Request::VariantAssertions(VariantAssertionsGet::new(
+        "rs334".parse()?,
+        AssertionSource::Clinvar,
+    )?);
+    let ask = |name: &str| -> Result<_, biomcp_fetch::FetchError> {
+        let dir = biomcp_test_support::fixtures::fixtures()
+            .join("replies/variant")
+            .join(name);
+        let fetch = Fetch::open(FetchConfig {
+            mode: Mode::Replay { dir },
+            replay_cache: Some(cache.clone()),
+            ..Default::default()
+        })?;
+        let mut cx = context(&fetch);
+        cx.budget = Duration::from_secs(15);
+        Ok(biomcp_query::run(&cx, &query))
+    };
+    let fresh = ask("rs-number-indels")?;
+    assert!(
+        matches!(fresh.body, biomcp_types::ReplyData::Usage(_)),
+        "several alleles"
+    );
+    let db = rusqlite::Connection::open(case.join("replay.sqlite"))?;
+    // Expire within the grace period so writing the first archive cannot prune the search.
+    let expired = db.execute(
+        "UPDATE reply SET fresh_until = unixepoch() - 1 WHERE source = 'clinvar'",
+        [],
+    )?;
+    assert!(expired > 0, "expected cached ClinVar replies");
+    let stale = ask("rs-number-outage")?;
+    assert!(
+        stale.sources.iter().any(|s| {
+            s.source == Source::ClinVar && s.state == SourceState::Stale && s.reason.is_some()
+        }),
+        "the assertions reply must disclose the failed ClinVar refresh"
+    );
+    Ok(())
+}
+
 fn query_resolution() -> Check {
     for refused in [false, true] {
         let mut changed = false;

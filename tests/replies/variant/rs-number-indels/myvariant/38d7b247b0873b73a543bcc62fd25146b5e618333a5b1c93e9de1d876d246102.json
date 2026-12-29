@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs334&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798499945,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 8005,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":50,"total":3,"max_score":7.9436893,"hits":[{"_id":"chr11:g.5227002T>C","_score":7.9436893,"chrom":"11","clingen":{"caid":"CA217115521"},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"HBB"},"rsid":"rs334"},"hg38":{"end":5227002,"start":5227002},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"cdna":{"length":"626","position":"70"},"cds":{"length":"444","position":"20"},"effect":"missense_variant","feature_id":"NM_000518.4","feature_type":"transcript","gene_id":"HBB","genename":"HBB","hgvs_c":"c.20A>G","hgvs_p":"p.Glu7Gly","protein":{"length":"147","position":"7"},"putative_impact":"MODERATE","rank":"1","total":"3","transcript_biotype":"protein_coding"}}},{"_id":"chr11:g.5227002T>A","_score":2.856659,"chrom":"11","clingen":{"caid":"CA125138"},"clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":446730},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"HBB"},"rsid":"rs334"},"hg38":{"end":5227002,"start":5227002},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"cdna":{"length":"626","position":"70"},"cds":{"length":"444","position":"20"},"effect":"missense_variant","feature_id":"NM_000518.4","feature_type":"transcript","gene_id":"HBB","genename":"HBB","hgvs_c":"c.20A>T","hgvs_p":"p.Glu7Val","protein":{"length":"147","position":"7"},"putative_impact":"MODERATE","rank":"1","total":"3","transcript_biotype":"protein_coding"}}},{"_id":"chr11:g.5227002T>G","_score":2.8471298,"chrom":"11","clingen":{"caid":"CA124861"},"clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":15175},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"HBB"},"rsid":"rs334"},"hg38":{"end":5227002,"start":5227002},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"cdna":{"length":"626","position":"70"},"cds":{"length":"444","position":"20"},"effect":"missense_variant","feature_id":"NM_000518.4","feature_type":"transcript","gene_id":"HBB","genename":"HBB","hgvs_c":"c.20A>C","hgvs_p":"p.Glu7Ala","protein":{"length":"147","position":"7"},"putative_impact":"MODERATE","rank":"1","total":"3","transcript_biotype":"protein_coding"}}}]}
+      }
+    }
+  ]
+}

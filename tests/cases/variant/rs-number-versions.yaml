@@ -1,0 +1,17 @@
+feature: variant-assertions
+story: An explicit ClinVar version selects that historical archive even when the input is an rs number.
+live_check: public
+replay: variant/rs-number-preserved
+steps:
+  - run: [variant, assertions, rs1050828, --source, clinvar, --assertion, VCV000037123, --version, "111"]
+    expect:
+      /status: complete
+      /result/assertions: {count: 1}
+      /result/assertions/0/record: VCV000037123
+      /result/assertions/0/statement/attribution/version: "111"
+  - run: [variant, assertions, rs555607708, --source, clinvar, --assertion, VCV000128042, --version, "178"]
+    expect:
+      /status: complete
+      /result/assertions: {count: 1}
+      /result/assertions/0/record: VCV000128042
+      /result/assertions/0/statement/attribution/version: "178"

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs1555844416&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798512205,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 368,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":1,"max_score":3.2749557,"hits":[{"_id":"chr20:g.44624252C>T","_score":3.2749557,"chrom":"20","clingen":{"caid":"CA409120840"},"clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":556213},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"ADA"},"rsid":"rs1555844416"},"hg38":{"end":44624252,"start":44624252},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"effect":"structural_interaction_variant","feature_id":"3IAR:A_186-A_216:NM_000022.3","feature_type":"interaction","gene_id":"ADA","genename":"ADA","hgvs_c":"c.556G>A","putative_impact":"HIGH","rank":"6","total":"12","transcript_biotype":"protein_coding"},{"effect":"structural_interaction_variant","feature_id":"3IAR:A_186-A_217:NM_000022.3","feature_type":"interaction","gene_id":"ADA","genename":"ADA","hgvs_c":"c.556G>A","putative_impact":"HIGH","rank":"6","total":"12","transcript_biotype":"protein_coding"},{"cdna":{"length":"1558","position":"707"},"cds":{"length":"1092","position":"556"},"effect":"missense_variant","feature_id":"NM_000022.3","feature_type":"transcript","gene_id":"ADA","genename":"ADA","hgvs_c":"c.556G>A","hgvs_p":"p.Glu186Lys","protein":{"length":"363","position":"186"},"putative_impact":"MODERATE","rank":"6","total":"12","transcript_biotype":"protein_coding"},{"cdna":{"length":"1442","position":"591"},"cds":{"length":"687","position":"151"},"effect":"missense_variant","feature_id":"NM_001322050.1","feature_type":"transcript","gene_id":"ADA","genename":"ADA","hgvs_c":"c.151G>A","hgvs_p":"p.Glu51Lys","protein":{"length":"228","position":"51"},"putative_impact":"MODERATE","rank":"5","total":"11","transcript_biotype":"protein_coding"},{"cdna":{"length":"1486","position":"707"},"cds":{"length":"1020","position":"556"},"effect":"missense_variant","feature_id":"NM_001322051.1","feature_type":"transcript","gene_id":"ADA","genename":"ADA","hgvs_c":"c.556G>A","hgvs_p":"p.Glu186Lys","protein":{"length":"339","position":"186"},"putative_impact":"MODERATE","rank":"6","total":"11","transcript_biotype":"protein_coding"},{"effect":"non_coding_transcript_exon_variant","feature_id":"NR_136160.1","feature_type":"transcript","gene_id":"ADA","genename":"ADA","hgvs_c":"n.707G>A","putative_impact":"MODIFIER","rank":"6","total":"11","transcript_biotype":"pseudogene"}]}}]}
+      }
+    }
+  ]
+}

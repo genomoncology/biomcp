@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs2503810813&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg19",
+  "exchanges": [
+    {
+      "fetched": 1798506590,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 465,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":1,"max_score":16.98586,"hits":[{"_id":"chr15:g.23052631_23052632insCGGAGT","_score":16.98586,"chrom":"15","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"NIPA1"},"rsid":"rs2503810813"},"hg19":{"end":23052632,"start":23052631},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"6565","position":"466"},"cds":{"length":"990","position":"441"},"effect":"conservative_inframe_insertion","feature_id":"NM_144599.4","feature_type":"transcript","gene_id":"NIPA1","genename":"NIPA1","hgvs_c":"c.441_442insACTCCG","hgvs_p":"p.Thr147_Thr148insThrPro","protein":{"length":"329","position":"147"},"putative_impact":"MODERATE","rank":"4","total":"5","transcript_biotype":"protein_coding"},{"cdna":{"length":"6386","position":"287"},"cds":{"length":"765","position":"216"},"effect":"conservative_inframe_insertion","feature_id":"NM_001142275.1","feature_type":"transcript","gene_id":"NIPA1","genename":"NIPA1","hgvs_c":"c.216_217insACTCCG","hgvs_p":"p.Thr72_Thr73insThrPro","protein":{"length":"254","position":"72"},"putative_impact":"MODERATE","rank":"4","total":"5","transcript_biotype":"protein_coding"}]}}]}
+      }
+    }
+  ]
+}

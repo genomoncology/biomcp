@@ -106,7 +106,7 @@ pub(super) fn get(
         resolution,
         &candidates,
         None,
-        None,
+        (None, &[]),
         &mut problems,
     );
     crate::status::finish(

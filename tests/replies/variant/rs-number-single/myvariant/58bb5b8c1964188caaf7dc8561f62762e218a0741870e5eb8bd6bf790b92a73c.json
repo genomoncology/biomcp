@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs7902257&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798517348,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 494,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":1,"max_score":1.1080093,"hits":[{"_id":"chr10:g.94761665G>A","_score":1.1080093,"chrom":"10","clingen":{"caid":"CA211665304"},"clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":633851},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"CYP2C19"},"rsid":"rs7902257"},"hg38":{"end":94761665,"start":94761665},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"distance_to_feature":"1016","effect":"upstream_gene_variant","feature_id":"NM_000769.2","feature_type":"transcript","gene_id":"CYP2C19","genename":"CYP2C19","hgvs_c":"c.-1041G>A","putative_impact":"MODIFIER","transcript_biotype":"protein_coding"},{"effect":"intergenic_region","feature_id":"CYP2C18-CYP2C19","feature_type":"intergenic_region","gene_id":"CYP2C18-CYP2C19","genename":"CYP2C18-CYP2C19","hgvs_c":"n.94761665G>A","putative_impact":"MODIFIER"}]}}]}
+      }
+    }
+  ]
+}

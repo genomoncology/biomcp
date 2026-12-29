@@ -1,0 +1,30 @@
+{
+  "method": "GET",
+  "source": "erepo",
+  "url": "https://erepo.clinicalgenome.org/evrepo/api/summary/classifications?columns=caId&values=CA1139665561&matchTypes=exact&pgSize=3&pg=1",
+  "exchanges": [
+    {
+      "fetched": 1798506637,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 264,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "metadata": {
+    "rendered": {
+      "by": "https://erepo.genome.network/evrepo/api/summary/srvc",
+      "when": "2026-12-29T01:10:37.732Z"
+    }
+  },
+  "status": {
+    "code": 404,
+    "msg": "No records were found for given query",
+    "name": "Not Found"
+  }
+}
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 //! One joined local peer holds two independent provider replies behind request events.
-use super::super::super::{launch, network_stub, variant_hotspots};
+use super::super::super::{network_stub, variant_hotspots};
 use biomcp_test_support::wait::machine_wait;
 use rustls::{ServerConnection, StreamOwned};
-use serde_json::{Value, json};
+use serde_json::json;
 use std::{
     fs,
     io::Write,
@@ -164,16 +164,11 @@ fn body(host: &str, request: &str) -> Result<(&'static str, &'static str, String
             "application/json",
             variant_hotspots::body(request)?,
         )),
-        "eutils.ncbi.nlm.nih.gov" if line == CLINVAR => {
-            let record: Value = serde_json::from_str(&launch::fixture_text(
-                "replies/variant/assertions/domains/clinvar/6a9b3417762c8df2c211a1274e35df0d0b977ecdeb574ebf4d16d85fd90a2def.json",
-            )?).map_err(|e| e.to_string())?;
-            let xml = record
-                .pointer("/exchanges/0/body/value")
-                .and_then(Value::as_str)
-                .ok_or("ClinVar body")?;
-            Ok(("clinvar", "application/xml", xml.to_owned()))
-        }
+        "eutils.ncbi.nlm.nih.gov" if line == CLINVAR => Ok((
+            "clinvar",
+            "application/xml",
+            variant_hotspots::body(request)?,
+        )),
         _ => Err(format!("unexpected rendezvous request: {host} {request}")),
     }
 }
