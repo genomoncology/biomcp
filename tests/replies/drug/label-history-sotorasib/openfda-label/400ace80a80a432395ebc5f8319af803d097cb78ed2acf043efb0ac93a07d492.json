@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "openfda-label",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/c80a362c-7ac3-4894-a076-0691e68ef8c1/history.json",
+  "exchanges": [
+    {
+      "fetched": 1798505946,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 288,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data": {"spl": {"title": "LUMAKRAS (SOTORASIB) TABLET, COATED [AMGEN, INC]", "setid": "c80a362c-7ac3-4894-a076-0691e68ef8c1"}, "history": [{"spl_version": 20, "published_date": "Nov 09, 2026"}, {"spl_version": 19, "published_date": "Jan 30, 2025"}, {"spl_version": 18, "published_date": "Dec 18, 2024"}, {"spl_version": 17, "published_date": "Nov 15, 2024"}, {"spl_version": 16, "published_date": "Oct 14, 2024"}, {"spl_version": 15, "published_date": "Jul 09, 2024"}, {"spl_version": 13, "published_date": "Oct 30, 2023"}, {"spl_version": 12, "published_date": "May 08, 2023"}, {"spl_version": 9, "published_date": "Feb 03, 2023"}, {"spl_version": 6, "published_date": "Dec 06, 2022"}, {"spl_version": 5, "published_date": "Aug 11, 2022"}, {"spl_version": 4, "published_date": "Jul 22, 2022"}, {"spl_version": 2, "published_date": "Jun 03, 2021"}]}, "metadata": {"db_published_date": "Dec 25, 2026 09:45:16PM EST", "elements_per_page": 100, "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/c80a362c-7ac3-4894-a076-0691e68ef8c1/history.json", "next_page_url": "null", "total_elements": 13, "total_pages": 1, "current_page": 1, "previous_page": "null", "previous_page_url": "null", "next_page": "null"}}
+      }
+    }
+  ]
+}

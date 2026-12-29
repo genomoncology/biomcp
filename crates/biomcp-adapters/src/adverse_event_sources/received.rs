@@ -92,6 +92,48 @@ fn source_parts(
     }
 }
 
+/// The source could not establish a newest receipt for the requested release.
+#[derive(Debug)]
+pub struct UnknownReceipt;
+
+/// Latest receipt across all reports, independent of the product filter and update day.
+/// A stale or different release cannot establish the end of the searched data.
+pub fn latest_receipt(
+    leg: &Leg<'_>,
+    query: &AdverseEventSearch,
+    updated: PartialDate,
+) -> Result<PartialDate, UnknownReceipt> {
+    #[derive(Deserialize)]
+    struct Receipt {
+        #[serde(alias = "date_received")]
+        receivedate: String,
+    }
+    impl crate::openfda::Item for Receipt {}
+    let (spec, field, _) = source_parts(leg, query).map_err(|_| UnknownReceipt)?;
+    let sort = format!("{field}:desc");
+    let probe = leg.probe_data_date(
+        &spec.get("").fresh(Freshness::Days(1)),
+        Input::Params(&[("limit", Arg::Num(1)), ("sort", Arg::Text(&sort))]),
+        Read::<crate::openfda::Envelope<Receipt>>::json().check(&|reply| match reply {
+            crate::openfda::Envelope::Page { meta, .. }
+                if meta.results.skip == 0 && meta.results.limit == 1 =>
+            {
+                Ok(())
+            }
+            _ => Err(BadReply),
+        }),
+    );
+    let (reply, _) = probe.ok_or(UnknownReceipt)?;
+    let crate::openfda::Envelope::Page { meta, results } = reply else {
+        return Err(UnknownReceipt);
+    };
+    if crate::openfda::revision_gap(Some(updated), meta.last_updated()).is_some() {
+        return Err(UnknownReceipt);
+    }
+    let newest = results.first().ok_or(UnknownReceipt)?;
+    day_of(&newest.receivedate).map_err(|_| UnknownReceipt)
+}
+
 /// Count matching reports by FDA receipt date with the search's own expression and filters.
 pub fn counts(
     leg: &Leg<'_>,
@@ -141,7 +183,7 @@ pub fn counts(
         updated = crate::openfda::date::ensure_empty(leg, &endpoint);
     }
     Ok(ReceivedPage {
-        items: periods(aggregate, (from, to), &months, updated)?,
+        items: periods(aggregate, (from, to), &months)?,
         updated,
         fetched: received.meta.fetched,
         components,
@@ -183,27 +225,18 @@ fn daily_buckets(
     )
 }
 
-/// Every year or month of the range up to the source's last update, oldest first, with zeros and
-/// partial periods marked.
+/// Fill gaps inside the requested range. The query layer checks the newest receipt
+/// for all answer shapes, including these periods.
 fn periods(
     aggregate: AdverseEventAggregate,
     (from, to): (PartialDate, PartialDate),
     months: &BTreeMap<(u16, u8), u64>,
-    updated: Option<PartialDate>,
 ) -> Result<Vec<AdverseEventReceivedCount>, RequestError> {
     let partial = |first: PartialDate, last: PartialDate| {
-        first.to_string() < from.to_string()
-            || last.to_string() > to.to_string()
-            || updated.is_some_and(|date| date.to_string() < last.to_string())
+        first.to_string() < from.to_string() || last.to_string() > to.to_string()
     };
-    // Periods that start after the source's last update hold no reports yet, so they are left out.
-    let started =
-        |first: PartialDate| updated.is_none_or(|date| first.to_string() <= date.to_string());
     let mut items = Vec::new();
     for year in from.year()..=to.year() {
-        if !started(date(year, 1, 1)?) {
-            break;
-        }
         if aggregate == AdverseEventAggregate::ReceivedYear {
             items.push(AdverseEventReceivedCount {
                 received: year.to_string().into(),
@@ -223,9 +256,6 @@ fn periods(
             12
         };
         for month in first_month..=last_month {
-            if !started(date(year, month, 1)?) {
-                break;
-            }
             items.push(AdverseEventReceivedCount {
                 received: format!("{year:04}-{month:02}").into(),
                 count: months.get(&(year, month)).copied().unwrap_or(0),

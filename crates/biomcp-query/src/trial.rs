@@ -75,7 +75,7 @@ fn search<'a>(
     };
     let earlier = earlier(&outcome);
     let expanded = drug_names::expand(cx, query, &mut outcome, deadline);
-    let widened = variant_spellings::widen(&expanded.query, gene.is_some());
+    let widened = variant_spellings::widen(&expanded.query, gene.as_deref());
     let leg = cx.fetch.leg(&ctgov::SPEC, *deadline).fresh(cx.fresh);
     let started = leg.remaining();
     let conditions = condition
@@ -104,9 +104,11 @@ fn search<'a>(
     *deadline = deadline.after_stage(started.saturating_sub(leg.remaining()));
     let mut source = status::source(Source::ClinicalTrialsGov, leg.finish(), error);
     source.notices.extend(search_notices);
-    source.notices.extend(widened.notices);
-    if sent.typed_only {
-        retract(&expanded.inputs, &mut source, &mut outcome);
+    if result.is_ok() {
+        source.notices.extend(widened.notices);
+        if sent.typed_only {
+            retract(&expanded.inputs, &mut source, &mut outcome);
+        }
     }
     let missing = earlier || error.is_some() || source.state == SourceState::Stale || sent.unread;
     status::item(&mut outcome, result.is_ok(), result.is_err(), missing);

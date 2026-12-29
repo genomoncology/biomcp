@@ -295,17 +295,18 @@ fn dailymed_history(
             Ok((versions, more)) => {
                 truncated |= more;
                 let doc_id = text(&set_id.to_string())?;
-                let url = text(&format!(
-                    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid={set_id}"
-                ))?;
                 for version in versions {
+                    let number = version.spl_version();
+                    let url = text(&format!(
+                        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid={set_id}&version={number}"
+                    ))?;
                     entries.push(LabelVersionSummary {
                         source: LabelHistorySource::Dailymed,
                         date: Some(version.published_date().into()),
-                        version: text(&format!("SPL v{}", version.spl_version()))?,
+                        version: text(&format!("SPL v{number}"))?,
                         change: None,
                         document_id: Some(doc_id.clone()),
-                        url: Some(url.clone()),
+                        url: Some(url),
                     });
                 }
             }

@@ -8,6 +8,18 @@ From 1.0.1, when the install folder is not on your `PATH`, the Mac and Linux ins
 
 From 1.0.1, the PyPI page for `biomcp-cli` says what BioMCP does and how to install it, and the MCP registry entry also lists the hosted server, https://biomcp.org/mcp.
 
+## Corrections to source replies
+
+- When PubTator cannot retrieve a paper, you can still read the article summary and try again for the annotations.
+
+- Each link in a drug’s label history opens the DailyMed label for the date and version shown.
+
+- When a search uses several names for a drug, BioMCP warns if it could read only some of the matching articles.
+
+- Drug and device safety searches flag dates after the newest report in the FDA data and omit later months from the table.
+
+- Trial searches recognize alternative spellings of BRAF V600E and also look for changes at position 600 when you specify BRAF separately.
+
 ## Moving from biomcp-python 0.7.3
 
 `biomcp-python` now installs `biomcp-cli` at the same version. Upgrade with `pip install --upgrade biomcp-python`. Stdio clients can keep `biomcp run` and refresh their tools. HTTP clients need Streamable HTTP at `/mcp`. Pin `biomcp-python==0.7.3` if you still import `biomcp`. See the [migration steps](../docs/upgrade.md#move-from-biomcp-python-073).

@@ -496,10 +496,7 @@ pub(crate) fn reason(error: RequestError) -> Option<biomcp_types::Reason> {
     }
 }
 
-pub(crate) fn range_starts_after(
-    dataset_date: &str,
-    start: biodata::PartialDate,
-) -> Option<(&str, String)> {
+fn range_starts_after(dataset_date: &str, start: biodata::PartialDate) -> Option<(&str, String)> {
     let dataset_day = biomcp_fetch::dataset_day(dataset_date)?;
     let start_day = format!(
         "{:04}-{:02}-{:02}",

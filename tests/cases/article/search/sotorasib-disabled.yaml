@@ -1,0 +1,29 @@
+{
+  "feature": "article-search",
+  "story": "A disabled Semantic Scholar source makes no claim to have searched the names of sotorasib.",
+  "live_check": "public",
+  "replay": "article/search/sotorasib-window",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "article",
+        "sotorasib",
+        "--source",
+        "pubmed,semantic-scholar",
+        "--disable-sources",
+        "semantic-scholar"
+      ],
+      "expect": {
+        "/sources/9/source": "semantic-scholar",
+        "/sources/9/state": "skipped",
+        "/sources/9/reason": "disabled",
+        "/sources/9": {
+          "omits": [
+            "notices"
+          ]
+        }
+      }
+    }
+  ]
+}

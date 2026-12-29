@@ -1,0 +1,12 @@
+feature: drug-label-history
+story: The links to two sotorasib revisions select their own DailyMed versions.
+live_check: public
+replay: drug/label-history-sotorasib
+steps:
+  - run: [get, drug, sotorasib, label-history]
+    expect:
+      /status: complete
+      /result/history/0/version: SPL v20
+      /result/history/0/url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c80a362c-7ac3-4894-a076-0691e68ef8c1&version=20'
+      /result/history/1/version: SPL v19
+      /result/history/1/url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c80a362c-7ac3-4894-a076-0691e68ef8c1&version=19'

@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "maude",
+  "url": "https://api.fda.gov/device/event.json?search=device.generic_name%3A%22insulin%20pump%22%20AND%20date_received%3A%5B20261201%20TO%20%2A%5D&limit=1&skip=0&sort=date_received%3Adesc",
+  "exchanges": [
+    {
+      "fetched": 1798505968,
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 475,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "error": {
+            "code": "NOT_FOUND",
+            "message": "No matches found!"
+          }
+        }
+      }
+    }
+  ]
+}

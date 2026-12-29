@@ -1,0 +1,14 @@
+feature: article-sections
+story: PubTator could not retrieve a publication. Keep its card and offer a retry.
+live_check: public
+replay: article/annotations/retrieval-failure
+steps:
+  - run: [get, article, '33123537', annotations]
+    expect:
+      /status: partial
+      /result/items/0/answer/card/pmid: '33123537'
+      /result/items/0/sections/annotations/state: unavailable
+      /sources/1/source: pubtator
+      /sources/1/state: failed
+      /sources/1/reason: unavailable
+      /next/0/kind: fresh

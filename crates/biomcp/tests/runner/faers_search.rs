@@ -82,7 +82,7 @@ fn encoded(value: &str) -> String {
         })
         .collect()
 }
-fn body(limit: u32, offset: u32) -> Value {
+fn body(limit: u32, offset: u32, updated: &str) -> Value {
     let rows: Vec<_> = (0..limit)
         .map(|n| {
             json!(
@@ -92,7 +92,7 @@ fn body(limit: u32, offset: u32) -> Value {
             )
         })
         .collect();
-    json!({"meta":{"last_updated":"2024-09-01","results":{"skip":offset,"limit":limit,"total":20}},"results":rows})
+    json!({"meta":{"last_updated":updated,"results":{"skip":offset,"limit":limit,"total":20}},"results":rows})
 }
 fn setup(query: &str, limit: u32) -> Result<(Environment, Stub), String> {
     let line = |query: &str, limit: u32| {
@@ -101,6 +101,9 @@ fn setup(query: &str, limit: u32) -> Result<(Environment, Stub), String> {
             encoded(query)
         )
     };
+    // Use the October 2026 FAERS release for these historical 2024 pages.
+    // The example generator keeps its original September 2024 metadata.
+    let historical = |limit, offset| body(limit, offset, "2026-10-28").to_string();
     let expected = line(query, limit);
     let count = line(&query.replace(expression(), AS_REPORTED), 1);
     let stub = Stub::for_sources(
@@ -108,7 +111,7 @@ fn setup(query: &str, limit: u32) -> Result<(Environment, Stub), String> {
         |_| "application/json",
         move |request| {
             if request.lines().next() == Some(count.as_str()) {
-                return Ok(body(1, 0).to_string());
+                return Ok(historical(1, 0));
             }
             let offset = if request.lines().next() == Some(expected.as_str()) {
                 0
@@ -118,7 +121,7 @@ fn setup(query: &str, limit: u32) -> Result<(Environment, Stub), String> {
             } else {
                 return Err(format!("wrong literal selector: {request}"));
             };
-            Ok(body(limit, offset).to_string())
+            Ok(historical(limit, offset))
         },
     )?;
     let env = environment(&stub)?;
