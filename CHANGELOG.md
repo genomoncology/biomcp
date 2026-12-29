@@ -6,31 +6,32 @@ This release is about answers that said less than the source holds, or "none" wh
 
 ### Drugs
 
-- **A brand with several ingredients answers for each of them.** In 1.0.3, `get drug Entresto interactions --partner "Potassium chloride"` said there was no interaction. It had looked at sacubitril alone; valsartan, the other ingredient, has a major one. The reply now names every ingredient, says which one it covers, is `partial` while one is missing, and offers the call for each of the others. The same holds when the brand is the partner, and for searches: `search drug Truvada --source who-pq` found nothing, and now shows 24 records for emtricitabine and offers tenofovir disoproxil fumarate.
+- **A brand with several ingredients no longer passes one of them off as the whole.** In 1.0.3, `get drug Entresto interactions --partner "Potassium chloride"` said there was no interaction. It had looked at sacubitril alone; valsartan, the other ingredient, has a major one. The reply now says which ingredient it covers, names the others, is `partial` while one is missing, and offers the calls for them. For a brand name sold as several products, such as Tylenol, it lists the first five ingredients and says how many more there are. The same holds when the brand is the partner, and for searches: `search drug Truvada --source who-pq` found nothing, and now shows 24 records for emtricitabine and offers tenofovir disoproxil fumarate.
 - **More brands lead to their drug.** `get drug Coumadin interactions` and `get drug Synthroid interactions` found nothing. They now answer for warfarin and levothyroxine, and the reply says how the name was read.
 - **A brand says when BioMCP couldn't check its ingredients.** If FDA's product list can't be read, an answer for a brand is `partial` and says so. A plain substance name, such as `imatinib mesylate`, isn't affected.
 - **A biologic is found without FDA's four-letter ending.** `search drug teclistamab --source purple-book` answered 0, because FDA lists it as teclistamab-cqyv. 169 such names found nothing. Products that combine the drug with another, such as Keytruda Qlex, are named in a notice.
-- **Companion tests are found by the names people use.** At `--source fda-cdx`, `--name "trastuzumab deruxtecan"` and `--biomarker` with `MSI-H`, `BRCA` or `CLDN18.2` found no test. The reply says which words were searched.
+- **Companion tests are found by the names people use.** At `--source fda-cdx`, `--name "trastuzumab deruxtecan"` and `--biomarker` with `MSI-H`, `BRCA` or `CLDN18.2` found no test. When a marker is searched in FDA's spelling, the reply says so.
 - **Every row of a Drugs@FDA search links to FDA's page for that application.**
 
 ### Variants
 
 - **An insertion or deletion asked by its rs number gets its ClinVar record.** `get variant rs113993960 clinvar` (CFTR F508del) and `rs80357906` (BRCA1) came back without one.
-- **A ClinVar record belongs to the change you asked about.** For six rs numbers, among them rs334 and rs429358, 1.0.3 showed a record of another change, or of several changes together. BioMCP now compares the change itself with ClinVar's description. If ClinVar can't be reached, the reply says that it could not check.
+- **A ClinVar record belongs to the change you asked about.** For rs334, rs429358 and other rs numbers, 1.0.3 showed a record of another change, or of several changes together. BioMCP now compares the change itself with ClinVar's description. If ClinVar can't be reached, the reply says that it could not check.
 
 ### Trials, articles and safety reports
 
 - **Naming the gene twice no longer hides trials.** `search trial --gene BRAF --variant "BRAF V600E"` finds 511 trials, the same as with `V600E`. It found 317.
-- **A safety search says how far FDA's data reach.** A period after the newest report was answered with 0 and `complete`. The reply is now `partial`, gives the date of the newest report, and leaves out months that aren't there yet.
-- When a drug's names match more articles than BioMCP read, the reply says so. A source you switched off is no longer said to have been searched. Each version in a label's history links to that version at DailyMed. When PubTator doesn't hold a paper, the reply says so and offers the summary.
+- **A safety search says how far FDA's data reach.** A period after the newest report was answered with 0 and `complete`. The reply is now `partial`, gives the date of the newest report, and leaves out months that aren't there yet. If none of the months are, `received_counts` is left out.
+- When a drug's names match more articles than BioMCP read, the reply says so. A source you switched off is no longer said to have been searched. A DailyMed version in a label's history links to that version. When PubTator returns no annotations, the reply says that they couldn't be read and offers to ask again; it used to say that PubTator doesn't hold the paper.
+- A trial search written in the registry's own syntax, such as `AREA[Phase]PHASE3`, no longer claims that a drug name was looked up.
 
 ### Proteins
 
-- **Protein domains answer when InterPro is slow or busy.** BioMCP asks once more if InterPro wants a short wait. Otherwise it answers at once with its saved copy and that copy's date, or says that InterPro refused.
+- **Protein domains answer when InterPro is slow or busy.** BioMCP asks once more if InterPro wants a short wait. Otherwise it answers within seconds with its saved copy and that copy's date, or says that InterPro couldn't be reached.
 
 ### Agents that connect over MCP
 
-- **A call that can mean only one thing is answered.** `{"search":{"condition":"melanoma"}}` was refused because `action` was missing. The reply says in `read_as` how the call was read. A call that could mean two things is still refused, with both calls ready to send.
+- **A call that can mean only one thing is answered.** `{"search":{"condition":"melanoma"}}` was refused because `action` was missing. A trial search also takes `drug`, several statuses, and a `city` or US `state`. The reply says in `read_as` how the call was read. A call that could mean two things is still refused, with both calls ready to send.
 
 ## 1.0.3 (2026-12-26)
 
