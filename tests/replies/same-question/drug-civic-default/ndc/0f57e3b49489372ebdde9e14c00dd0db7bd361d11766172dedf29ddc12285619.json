@@ -1,0 +1,103 @@
+{
+  "method": "GET",
+  "source": "ndc",
+  "url": "https://api.fda.gov/drug/ndc.json?search=brand_name%3A%22Zelboraf%22&limit=200",
+  "exchanges": [
+    {
+      "fetched": 1798548762,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 326,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-28",
+    "results": {
+      "skip": 0,
+      "limit": 200,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "product_ndc": "50242-090",
+      "generic_name": "Vemurafenib",
+      "labeler_name": "Genentech, Inc.",
+      "brand_name": "ZELBORAF",
+      "active_ingredients": [
+        {
+          "name": "VEMURAFENIB",
+          "strength": "240 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "50242-090-02",
+          "description": "1 BOTTLE, PLASTIC in 1 CARTON (50242-090-02)  / 112 TABLET, FILM COATED in 1 BOTTLE, PLASTIC",
+          "marketing_start_date": "20150908",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Genentech, Inc."
+        ],
+        "rxcui": [
+          "1147223",
+          "1147228"
+        ],
+        "spl_set_id": [
+          "38eea320-7e0c-485a-bc30-98c3c45e2763"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "nui": [
+          "N0000175605",
+          "N0000175076",
+          "N0000182138",
+          "N0000185503"
+        ],
+        "pharm_class_epc": [
+          "Kinase Inhibitor [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Protein Kinase Inhibitors [MoA]",
+          "Cytochrome P450 1A2 Inhibitors [MoA]",
+          "P-Glycoprotein Inhibitors [MoA]"
+        ],
+        "unii": [
+          "207SMY3FQT"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "fa75c9ca-ecdf-4906-9cd3-0552e59b91ca",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20110817",
+      "product_id": "50242-090_fa75c9ca-ecdf-4906-9cd3-0552e59b91ca",
+      "application_number": "NDA202429",
+      "brand_name_base": "ZELBORAF",
+      "pharm_class": [
+        "Cytochrome P450 1A2 Inhibitors [MoA]",
+        "Kinase Inhibitor [EPC]",
+        "P-Glycoprotein Inhibitors [MoA]",
+        "Protein Kinase Inhibitors [MoA]"
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

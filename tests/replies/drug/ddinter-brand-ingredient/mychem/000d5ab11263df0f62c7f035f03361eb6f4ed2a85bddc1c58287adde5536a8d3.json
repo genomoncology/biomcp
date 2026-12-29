@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "mychem",
+  "url": "https://mychem.info/v1/query?q=chembl.pref_name%3A%22Vistaril%22%20OR%20chembl.molecule_synonyms.molecule_synonym%3A%22Vistaril%22&size=50&fields=chembl.molecule_chembl_id%2Cchembl.pref_name%2Cchembl.molecule_synonyms",
+  "exchanges": [
+    {
+      "fetched": 1798501024,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 164,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":2,"total":2,"max_score":7.764743,"hits":[{"_id":"ASDOKGIIKXGMNB-UHFFFAOYSA-N","_score":7.764743,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL1200467","molecule_synonyms":[{"molecule_synonym":"Hydroxyzine embonate","syn_type":"OTHER","synonyms":"HYDROXYZINE EMBONATE"},{"molecule_synonym":"Hydroxyzine pamoate","syn_type":"FDA","synonyms":"HYDROXYZINE PAMOATE"},{"molecule_synonym":"Hydroxyzine pamoate","syn_type":"TRADE_NAME","synonyms":"HYDROXYZINE PAMOATE"},{"molecule_synonym":"Hy-pam","syn_type":"TRADE_NAME","synonyms":"HY-PAM"},{"molecule_synonym":"Hy-pam \"25\"","syn_type":"TRADE_NAME","synonyms":"HY-PAM \"25\""},{"molecule_synonym":"NSC-757063","syn_type":"RESEARCH_CODE","synonyms":"NSC-757063"},{"molecule_synonym":"Vistaril","syn_type":"TRADE_NAME","synonyms":"VISTARIL"}],"pref_name":"HYDROXYZINE PAMOATE"}},{"_id":"ANOMHKZSQFYSBR-UHFFFAOYSA-N","_score":6.254739,"chembl":{"_license":"http://bit.ly/2KAUCAm","molecule_chembl_id":"CHEMBL3186993","molecule_synonyms":[{"molecule_synonym":"Alamon","syn_type":"TRADE_NAME","synonyms":"ALAMON"},{"molecule_synonym":"Atarax","syn_type":"TRADE_NAME","synonyms":"ATARAX"},{"molecule_synonym":"Atarax dihydrochloride","syn_type":"TRADE_NAME","synonyms":"ATARAX DIHYDROCHLORIDE"},{"molecule_synonym":"Aterax","syn_type":"TRADE_NAME","synonyms":"ATERAX"},{"molecule_synonym":"Atranine a","syn_type":"TRADE_NAME","synonyms":"ATRANINE A"},{"molecule_synonym":"Durrax","syn_type":"TRADE_NAME","synonyms":"DURRAX"},{"molecule_synonym":"Hydroxyzine dihydrochloride","syn_type":"MERCK_INDEX","synonyms":"HYDROXYZINE DIHYDROCHLORIDE"},{"molecule_synonym":"Hydroxyzine hydrochloride","syn_type":"BNF","synonyms":"HYDROXYZINE HYDROCHLORIDE"},{"molecule_synonym":"Hydroxyzine hydrochloride","syn_type":"FDA","synonyms":"HYDROXYZINE HYDROCHLORIDE"},{"molecule_synonym":"Hydroxyzine hydrochloride","syn_type":"OTHER","synonyms":"HYDROXYZINE HYDROCHLORIDE"},{"molecule_synonym":"Hydroxyzine hydrochloride","syn_type":"TRADE_NAME","synonyms":"HYDROXYZINE HYDROCHLORIDE"},{"molecule_synonym":"Orgatrax","syn_type":"TRADE_NAME","synonyms":"ORGATRAX"},{"molecule_synonym":"Ucerax","syn_type":"TRADE_NAME","synonyms":"UCERAX"},{"molecule_synonym":"Vistaril","syn_type":"TRADE_NAME","synonyms":"VISTARIL"}],"pref_name":"HYDROXYZINE HYDROCHLORIDE"}}]}
+      }
+    }
+  ]
+}

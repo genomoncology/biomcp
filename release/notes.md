@@ -10,6 +10,8 @@ From 1.0.1, the PyPI page for `biomcp-cli` says what BioMCP does and how to inst
 
 ## Corrections to source replies
 
+- For two-drug brands such as Entresto and Symbicort, an interaction check that covers only one drug says `partial`, names both drugs and gives a command to check the other, even when you specify a partner. If BioMCP cannot read the current FDA listing for a brand, it keeps the interactions it found and warns that other ingredients may be missing.
+
 - When PubTator cannot retrieve a paper, you can still read the article summary and try again for the annotations.
 
 - Each link in a drug’s label history opens the DailyMed label for the date and version shown.

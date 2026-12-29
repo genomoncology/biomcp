@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "who-eml",
+  "url": "https://list.essentialmeds.org/?query=Budesonide",
+  "exchanges": [
+    {
+      "fetched": 1798554773,
+      "status": 200,
+      "content_type": "text/html",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "391f887469e6572100652d8b981cf210f6dd06d22f4544837065a1dbd4a9c03e-0.bin"
+      }
+    }
+  ]
+}

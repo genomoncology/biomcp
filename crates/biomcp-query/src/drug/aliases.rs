@@ -10,6 +10,8 @@ mod label_fallback;
 #[path = "name_evidence.rs"]
 pub(super) mod name_evidence;
 mod named_get;
-pub(super) use named_get::{Aliased, get, get_parts, listing_name, partner};
+pub(super) use named_get::{Aliased, get, get_parts, lookup};
 mod search;
 pub(crate) use search::search;
+
+pub(super) mod gate;

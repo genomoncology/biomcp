@@ -53,6 +53,16 @@ impl Molecule {
             });
         biomcp_types::DrugNameMatch::from_fields(brand, generic)
     }
+    /// A named substance or development code, excluding unclassified synonyms.
+    pub fn substance_synonym(&self, input: &str) -> bool {
+        self.0.molecule_synonyms.iter().any(|s| {
+            let kind = s.syn_type.as_deref();
+            (crate::drug_card::official_name(kind) || crate::drug_card::code_name(kind))
+                && s.molecule_synonym
+                    .as_deref()
+                    .is_some_and(|n| biomcp_types::DrugNameMatch::same_identity(n, input))
+        })
+    }
     /// Actual refused native child identities.
     pub fn refusals(&self) -> crate::Refusal {
         self.0.refusals

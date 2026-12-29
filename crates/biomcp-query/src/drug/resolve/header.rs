@@ -17,7 +17,7 @@ pub(in crate::drug) fn header_name_resolution(
     header_mut(&mut out.body)?.name_resolution.as_mut()
 }
 
-pub(super) fn header_mut(body: &mut ReplyData) -> Option<&mut DrugHeader> {
+pub(in crate::drug) fn header_mut(body: &mut ReplyData) -> Option<&mut DrugHeader> {
     Some(match body {
         ReplyData::DrugCard {
             body: Some(body), ..
@@ -38,6 +38,9 @@ pub(super) fn header_mut(body: &mut ReplyData) -> Option<&mut DrugHeader> {
             body: Some(body), ..
         } => &mut body.identity,
         ReplyData::DrugCivic {
+            body: Some(body), ..
+        } => &mut body.identity,
+        ReplyData::DrugEssentialMedicines {
             body: Some(body), ..
         } => &mut body.identity,
         ReplyData::DrugInteractions {

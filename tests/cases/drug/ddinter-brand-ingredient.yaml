@@ -1,0 +1,481 @@
+{
+  "feature": "drug-ddinter",
+  "live_check": "Authored synthetic DDInter rows; local replay only, excluded from provider live checks.",
+  "story": "A brand whose record is a salt answers with its ingredient's interactions: Coumadin with warfarin's, Synthroid with levothyroxine's, and Vistaril, which ChEMBL names two hydroxyzine salts, with hydroxyzine's. Ventolin HFA's ingredient, albuterol, is Salbutamol at DDInter, which ChEMBL also names it. The reply names the ingredient. Glucophage and Plavix answer by a name their record states, as before. Combination brands name every ingredient and offer the missing calls, even for a partner or a search. A typed salt keeps the original answer and alternative. A later page keeps the same total.",
+  "verified": "Real name replies and synthetic DDInter rows; see tests/replies/drug/ddinter-brand-ingredient/README.md.",
+  "replay": "drug/ddinter-brand-ingredient",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "warfarin",
+        "interactions",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 2,
+        "/result/identity/id": "DDInter9031"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Coumadin",
+        "interactions",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 2,
+        "/result/identity/id": "DDInter9031",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Coumadin. Read Coumadin as warfarin. The same brand can contain a different drug in another country."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "warfarin sodium",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--disable-sources",
+        "openfda-label"
+      ],
+      "expect": {
+        "/status": "absent",
+        "/next/0/args": [
+          "--disable-sources",
+          "openfda-label",
+          "get",
+          "drug",
+          "CHEMBL1200879",
+          "--source",
+          "chembl"
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Synthroid",
+        "interactions",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/identity/id": "DDInter9032"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Vistaril",
+        "interactions",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/result/identity/id": "DDInter9033"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Ventolin HFA",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--disable-sources",
+        "openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/identity/id": "DDInter9036"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Coumadin",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Coumadin. Read Coumadin as warfarin. The same brand can contain a different drug in another country."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9031",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "Coumadin"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Coumadin. Read Coumadin as warfarin. The same brand can contain a different drug in another country."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Glucophage",
+        "interactions",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/identity/id": "DDInter9034"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Plavix",
+        "interactions",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/identity/id": "DDInter9035"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Treximet",
+        "interactions",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Treximet is a combination product of naproxen and sumatriptan. This reply covers only Naproxen."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "sumatriptan"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Treximet",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "Apixaban",
+        "--disable-sources",
+        "ndc,openfda-label,drugsfda"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Treximet may be missing. Other sources associate Treximet with naproxen and sumatriptan. This reply covers only Naproxen."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "sumatriptan",
+            "interactions",
+            "--partner",
+            "Apixaban"
+          ]
+        },
+        "/page/total": 0
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Entresto",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "Potassium chloride"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Entresto is a combination product of sacubitril and valsartan. This reply covers only Sacubitril."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "valsartan",
+            "interactions",
+            "--partner",
+            "Potassium chloride"
+          ]
+        },
+        "/page/total": 0
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Lotrel",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "Enzalutamide"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine and benazepril. This reply covers only Benazepril. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "amlodipine",
+            "interactions",
+            "--partner",
+            "Enzalutamide"
+          ]
+        },
+        "/page/total": 0
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Symbicort",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "Timolol (ophthalmic)"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Symbicort is a combination product of budesonide and formoterol. This reply covers only Budesonide."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "formoterol",
+            "interactions",
+            "--partner",
+            "Timolol (ophthalmic)"
+          ]
+        },
+        "/page/total": 0
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9048",
+        "interactions",
+        "--source",
+        "ddinter",
+        "--partner",
+        "Treximet",
+        "--disable-sources",
+        "ndc,drugsfda"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Treximet may be missing. Other sources associate Treximet with naproxen and sumatriptan. This reply covers only Naproxen."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "DDInter9048",
+            "interactions",
+            "--partner",
+            "sumatriptan"
+          ]
+        },
+        "/page/total": 0,
+        "/sources/*/state": {
+          "includes": "failed"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Treximet",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Treximet is a combination product of naproxen and sumatriptan. This reply shows records found by naproxen; records with only sumatriptan are not shown."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "drug",
+            "sumatriptan"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Synthroid",
+        "interactions",
+        "--disable-sources",
+        "mychem"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/id": "DDInter9032",
+        "/page/total": 1
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "ketamine hydrochloride",
+        "--source",
+        "ddinter",
+        "--limit",
+        "1",
+        "--offset",
+        "0"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "CHEMBL1714",
+          "--source",
+          "chembl"
+        ],
+        "/page/total": 0,
+        "/page/offset": 0,
+        "/page/returned": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "The completed queries in ddinter found no matching record for \"ketamine hydrochloride\". chembl record CHEMBL1714 matches the input; its presence does not establish a record in ddinter."
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "ketamine hydrochloride",
+        "--source",
+        "ddinter",
+        "--limit",
+        "1",
+        "--offset",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "CHEMBL1714",
+          "--source",
+          "chembl"
+        ],
+        "/page/total": 0,
+        "/page/offset": 1,
+        "/page/returned": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "The completed queries in ddinter found no matching record for \"ketamine hydrochloride\". chembl record CHEMBL1714 matches the input; its presence does not establish a record in ddinter."
+        }
+      }
+    },
+    {
+      "run": [
+        "sync",
+        "who-pq"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Coumadin",
+        "--source",
+        "who-pq"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Coumadin. Searched for warfarin sodium as the ingredient of Coumadin. The same brand can contain a different drug in another country."
+        }
+      }
+    }
+  ]
+}

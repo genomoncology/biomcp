@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "who-eml",
+  "url": "https://list.essentialmeds.org/?query=WARFARIN%20SODIUM",
+  "exchanges": [
+    {
+      "fetched": 1798500938,
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "delay_ms": 212,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "efa83618384ae50ac4ab9936121230aece4f8335600d4c5c205229b306bad04a-0.bin"
+      }
+    }
+  ]
+}

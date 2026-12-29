@@ -31,8 +31,8 @@
         "1"
       ],
       "expect": {
-        "/status": "complete",
-        "/page/total": 0,
+        "/status": "partial",
+        "/sources/0/notices/*/message": {"includes": "FDA's current listing could not be read, so other ingredients of EX-66 may be missing. Ask by the active ingredients."},
         "/sources/0/notices/0/data_date": "2026-09",
         "/sources/1/source": "mychem",
         "/sources/1/reason": "disabled",

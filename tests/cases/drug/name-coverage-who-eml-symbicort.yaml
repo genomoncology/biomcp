@@ -1,0 +1,39 @@
+{
+  "feature": "drug-who-eml",
+  "story": "A search for budesonide finds a row naming both ingredients of Symbicort. The other ingredient still needs its own search.",
+  "live_check": "public",
+  "verified": "See tests/replies/drug/name-coverage/README.md for the recorded searches.",
+  "replay": "drug/name-coverage",
+  "config": { "disable_sources": ["openfda-label"] },
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "Symbicort",
+        "--source",
+        "who-eml",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/query/query": "Budesonide",
+        "/page/total": 3,
+        "/sources/0/notices/*/message": {
+          "includes": "Symbicort is a combination product of budesonide and formoterol fumarate. This reply shows records found by Budesonide; records with only formoterol fumarate are not shown."
+        },
+        "/next/0/args": [
+          "search",
+          "drug",
+          "formoterol fumarate",
+          "--limit",
+          "50",
+          "--source",
+          "who-eml"
+        ],
+        "/result/items/1/name": "Budesonide + formoterol"
+      }
+    }
+  ]
+}

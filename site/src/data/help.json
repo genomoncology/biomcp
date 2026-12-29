@@ -3924,7 +3924,7 @@
         },
         {
           "name": "--partner",
-          "description": "Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.\nOnly with section interactions. Value form: string; example: --partner DDInter9005; only with --source ddinter.",
+          "description": "Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.\nOnly with section interactions. Value form: string; example: --partner Coumadin; only with --source ddinter.",
           "value_type": "string",
           "required": false
         },

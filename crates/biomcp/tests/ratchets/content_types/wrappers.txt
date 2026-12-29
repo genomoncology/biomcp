@@ -278,6 +278,7 @@ crates/biomcp-adapters/src/nci/mod.rs::Detail | adapter-result | seeded: an adap
 crates/biomcp-adapters/src/nci/mod.rs::Page | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/nci/mod.rs::Page.received | rows BioMCP counted on the received page before it refused malformed identities; NCI states no such number
 crates/biomcp-adapters/src/nci/mod.rs::Trial | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/ndc.rs::Listing | name-resolution | directory ingredient sets and coverage for resolving a typed name, never a published drug record
 crates/biomcp-adapters/src/ols/ancestors.rs::Ancestors | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::DescendantLookup | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::Descendants | adapter-result | seeded: an adapter result or an exposed decode row

@@ -29,6 +29,7 @@ pub(super) fn parts(
     queries: &[DrugGet],
     unsettled: &mut bool,
     (stated, had_record): (Option<Vec<String>>, bool),
+    read: &mut crate::drug::aliases::name_evidence::Evidence,
 ) -> Option<Vec<Outcome>> {
     let query = queries.first()?;
     let typed = query.input();
@@ -37,7 +38,8 @@ pub(super) fn parts(
         Some(components) => (components, None),
         None => {
             let (components, evidence) = brand(cx, typed);
-            (components?, Some(evidence))
+            read.approval = Some((components.clone(), evidence.clone()));
+            (molecules(components?), Some(evidence))
         }
     };
     let first = components.first()?;
@@ -290,6 +292,7 @@ pub(super) fn line_reason(mut out: Outcome, typed: &str, sets: &[Vec<String>]) -
     if alone {
         return out;
     }
+    out.drug_line = true;
     let note = line_note(typed, sets);
     resolution.reason = Some(
         match resolution.reason.take() {
@@ -426,7 +429,7 @@ pub(in crate::drug) fn unbracketed(name: &str) -> String {
 
 /// The ingredients every Drugs@FDA product sold under this brand lists, when they are the same;
 /// the read's source row either way.
-fn brand(cx: &Ctx<'_>, typed: &Text) -> (Option<Vec<String>>, SourceOutcome) {
+pub(in crate::drug) fn brand(cx: &Ctx<'_>, typed: &Text) -> (Option<Vec<String>>, SourceOutcome) {
     let spec = &biomcp_adapters::drugsfda::SPEC;
     let command = cx.fetch.command_deadline(cx.budget);
     let leg = cx.fetch.leg(spec, command.deadline()).fresh(cx.fresh);
@@ -444,17 +447,26 @@ fn brand(cx: &Ctx<'_>, typed: &Text) -> (Option<Vec<String>>, SourceOutcome) {
         .flat_map(|application| application.products().into_vec())
         .filter_map(|product| {
             let brand = product.brand_name.as_ref()?.to_string();
-            let ingredients = molecules(
-                product
-                    .active_ingredients
-                    .iter()
-                    .filter_map(|ingredient| ingredient.name.as_ref())
-                    .map(|name| name.to_string()),
-            );
+            let mut ingredients: Vec<_> = product
+                .active_ingredients
+                .iter()
+                .filter_map(|ingredient| ingredient.name.as_ref())
+                .map(|name| name.to_string())
+                .collect();
+            ingredients.sort();
+            ingredients.dedup();
             Some((brand, ingredients))
         })
         .collect();
-    (sold_as(&products, typed.as_str()), evidence)
+    let ingredients = sold_as(&products, typed.as_str()).or_else(|| {
+        // Products of the same drug can differ only by salt (Proventil).
+        let normalized: Vec<_> = products
+            .into_iter()
+            .map(|(name, parts)| (name, molecules(parts)))
+            .collect();
+        sold_as(&normalized, typed.as_str())
+    });
+    (ingredients, evidence)
 }
 
 /// The one ingredient set every product sold under a brand lists. Products named exactly as

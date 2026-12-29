@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "13f12ba5174ee07b6dc3031196d2278e59db75ddaa582f5df93efb21ceb806e6"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798514213,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 487,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"data":{"therapies":{"totalCount":1,"pageInfo":{"hasNextPage":false,"endCursor":"MQ"},"nodes":[{"id":26978,"name":"Atilotrelvir","link":"/therapies/26978","ncitId":"C203185","therapyAliases":[],"deprecated":false}]}}}
+      }
+    }
+  ]
+}

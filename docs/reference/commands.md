@@ -3511,7 +3511,7 @@ contraindications, warnings_and_cautions, adverse_reactions, drug_interactions o
 use_in_specific_populations (comma-separated).
 Only with section label or label-history. Value form: string; example: --label-section warnings_and_cautions.
 - `--partner`: Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.
-Only with section interactions. Value form: string; example: --partner DDInter9005; only with --source ddinter.
+Only with section interactions. Value form: string; example: --partner Coumadin; only with --source ddinter.
 - `--product-number`: Application product number. Only with --source drugsfda. Only with section approvals. Value form: string; example: --product-number 001.
 - `--section`: Source sections. Value form: repeatable values (repeat the flag); example: --section xrefs.
 - `--section-limit`: Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).

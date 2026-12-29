@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "who-eml",
+  "url": "https://list.essentialmeds.org/?query=emtricitabine",
+  "exchanges": [
+    {
+      "fetched": 1798549305,
+      "status": 200,
+      "content_type": "text/html",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "b7477384dd51b87fd07e2e12175901803c2fa1bed46eccdd420784054f4556a9-0.bin"
+      }
+    }
+  ]
+}

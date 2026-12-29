@@ -157,14 +157,15 @@ fn read_interactions(
             .is_ok_and(|id| DrugSource::Ddinter.accepts(&id))
     {
         let mut failure = None;
-        let (found, alias) =
-            super::aliases::partner(cx, partner, |name| match read(Some(name.as_str())) {
+        let (found, alias) = super::aliases::lookup(cx, partner, DrugSource::Ddinter, |name| {
+            match read(Some(name.as_str())) {
                 Ok(found) => (!unnamed(&found)).then_some(found),
                 Err(error) => {
                     failure.get_or_insert(error);
                     None
                 }
-            });
+            }
+        });
         aliased = Some(alias);
         match (found, failure) {
             (Some(found), _) => body = found,

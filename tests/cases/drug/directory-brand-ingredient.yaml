@@ -1,0 +1,493 @@
+{
+  "feature": "drug-ddinter",
+  "story": "A substance keeps its records and next calls even on a miss. A refused directory check cannot settle a brand. An ingredient shown under another name or as a WHO product counts as covered.",
+  "live_check": "Local replay with synthetic DDInter and WHO rows only.",
+  "verified": "December 29 public name replies and the observed directory refusal. See the replay README.",
+  "replay": "drug/ddinter-brand-ingredient",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "sync",
+        "who-pq"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Yasmin",
+        "interactions",
+        "--partner",
+        "Dantrolene"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Yasmin may be missing. Other sources associate Yasmin with drospirenone and ethinylestradiol. This reply covers only Drospirenone."
+        },
+        "/page/total": 0,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "ethinylestradiol",
+            "--partner",
+            "Dantrolene"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Dantrolene",
+        "interactions",
+        "--partner",
+        "Yasmin"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Yasmin may be missing. Other sources associate Yasmin with drospirenone and ethinylestradiol. This reply covers only Drospirenone."
+        },
+        "/page/total": 0,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "ethinylestradiol",
+            "--partner",
+            "Dantrolene"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "ethinylestradiol",
+        "interactions",
+        "--partner",
+        "Dantrolene"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Yasmin",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Yasmin may be missing. Other sources associate Yasmin with drospirenone and ethinylestradiol. This reply covers only Drospirenone."
+        },
+        "/page/total": 1,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "ethinylestradiol"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Yasmin",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Yasmin may be missing. Other sources associate Yasmin with drospirenone and ethinylestradiol. This reply shows records found by Drospirenone; records with only ethinylestradiol are not shown."
+        },
+        "/page/total": 1,
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "drug",
+            "ethinylestradiol"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Symbicort",
+        "interactions",
+        "--partner",
+        "Timolol (ophthalmic)",
+        "--disable-sources",
+        "ndc"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Symbicort may be missing. Other sources associate Symbicort with budesonide and formoterol. This reply covers only Budesonide."
+        },
+        "/page/total": 0,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "formoterol",
+            "--partner",
+            "Timolol (ophthalmic)"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Ziac",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Ziac may be missing. Other sources associate Ziac with bisoprolol and hydrochlorothiazide. This reply covers only Hydrochlorothiazide."
+        },
+        "/page/total": 1,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "bisoprolol"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Ultracet",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Ultracet may be missing. Other sources associate Ultracet with acetaminophen and tramadol. This reply covers only Tramadol."
+        },
+        "/page/total": 1,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "acetaminophen"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Symbyax",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Symbyax may be missing. Other sources associate Symbyax with fluoxetine and olanzapine. This reply covers only Fluoxetine."
+        },
+        "/page/total": 1,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "olanzapine"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "insulin",
+        "--source",
+        "who-pq"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 7
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "aspirin",
+        "--source",
+        "who-pq",
+        "--disable-sources",
+        "openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 0,
+        "/next/0/args": [
+          "--disable-sources",
+          "openfda-label",
+          "get",
+          "drug",
+          "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+          "--source",
+          "mychem"
+        ],
+        "/sources/0/notices/*/message": {
+          "includes": "The completed queries in who-pq found no matching record for \"aspirin\". mychem record BSYNRYMUTXBXSQ-UHFFFAOYSA-N matches the input; its presence does not establish a record in who-pq."
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "metformin",
+        "--source",
+        "who-pq"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/*/source": {
+          "excludes": "drugsfda"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "warfarin",
+        "--source",
+        "who-pq"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/*/source": {
+          "excludes": "drugsfda"
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "ibuprofen",
+        "--source",
+        "who-pq"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/*/source": {
+          "excludes": "drugsfda"
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "sotorasib",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "failed",
+        "/sources/*/source": {
+          "excludes": "drugsfda"
+        }
+      },
+      "exit": 4
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "tirzepatide",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "failed",
+        "/sources/*/source": {
+          "excludes": "drugsfda"
+        }
+      },
+      "exit": 4
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "lecanemab",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "failed",
+        "/sources/*/source": {
+          "excludes": "drugsfda"
+        }
+      },
+      "exit": 4
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "albuterol sulfate",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "failed",
+        "/sources/*/source": {
+          "excludes": "drugsfda"
+        }
+      },
+      "exit": 4
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Combivent Respimat",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Combivent Respimat is a combination product of albuterol sulfate and ipratropium. This reply covers only Salbutamol."
+        },
+        "/page/total": 1,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "ipratropium"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Airsupra",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Airsupra is a combination product of albuterol sulfate and budesonide. This reply covers only Salbutamol."
+        },
+        "/page/total": 1,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "budesonide"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Truvada",
+        "--source",
+        "who-pq"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Truvada may be missing. Other sources associate Truvada with emtricitabine and tenofovir disoproxil. This reply shows records found by emtricitabine; records with only tenofovir disoproxil are not shown."
+        },
+        "/page/total": 24,
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "drug",
+            "tenofovir disoproxil",
+            "--source",
+            "who-pq"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Anoro Ellipta",
+        "interactions",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Anoro Ellipta may be missing. Other sources associate Anoro Ellipta with umeclidinium and vilanterol. This reply covers only Umeclidinium."
+        },
+        "/page/total": 1,
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "vilanterol"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "sotorasib",
+        "interactions",
+        "--disable-sources",
+        "openfda-label"
+      ],
+      "expect": {
+        "/status": "absent",
+        "/next/0/args": [
+          "--disable-sources",
+          "openfda-label",
+          "get",
+          "drug",
+          "CHEMBL4535757",
+          "--source",
+          "chembl"
+        ]
+      },
+      "exit": 1
+    }
+  ]
+}

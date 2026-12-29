@@ -236,11 +236,7 @@ fn get_named_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
             resolved.evidence,
         )
     } else {
-        let retry = if query.source() == DrugSource::FdaDrugRecall {
-            Retry::Exact(super::alias_lookup::searched_group(out, query.source()))
-        } else {
-            Retry::Plain
-        };
+        let retry = Retry::for_get(query.source(), out);
         let (found, stated, evidence) = with_aliases(
             &within(cx, deadline.remaining()),
             input,
@@ -255,7 +251,10 @@ fn get_named_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
     };
     let lookup_failed = evidence.lookup_failed();
     if let Some(found) = found {
-        return evidence.answered(found, queries, line.as_deref());
+        return evidence.answered(
+            resolve::lined(found, input.as_str(), line.as_deref()),
+            queries,
+        );
     }
     let Some(mut out) = outcomes.pop() else {
         return outcomes;
@@ -429,7 +428,9 @@ fn chembl_identity(cx: &Ctx<'_>, query: &DrugGet, primary: &mut Outcome) -> Opti
         DrugSource::Chembl.source(),
         &mut primary.problems,
     )?;
-    let mut found = get(cx, &chembl);
+    // This is recovery from a failed MyChem read. Read ChEMBL directly
+    // instead of entering the same name lookup again.
+    let mut found = resolve::get(cx, &chembl);
     if !matches!(found.body, ReplyData::DrugCard { body: Some(_), .. }) {
         return None;
     }
@@ -461,7 +462,7 @@ fn chembl_identity(cx: &Ctx<'_>, query: &DrugGet, primary: &mut Outcome) -> Opti
 pub(super) fn retry_name(
     cx: &Ctx<'_>,
     queries: &[DrugGet],
-    stated: &Stated,
+    stated: Option<&Stated>,
     name: &Text,
     evidence: &mut Evidence,
 ) -> Option<Vec<Outcome>> {
@@ -472,7 +473,7 @@ pub(super) fn retry_name(
         .map(|query| {
             crate::next::checked(
                 query.with_name(name.clone()),
-                stated.source.source(),
+                query.source().source(),
                 &mut evidence.problems,
             )
         })
@@ -498,17 +499,16 @@ pub(super) fn retry_name(
                 resolution.input = input.clone();
             }
         }
+        let Some(stated) = stated else { continue };
         notice(
             found,
             query.source(),
             format!(
-                "The source did not resolve {:?}. {} record {} supplies the name {:?}; \
+                "The source did not resolve {:?}. {}; \
                  tried resolving that name in the selected source. \
                  Only that source can supply its own record.",
                 input.as_str(),
-                stated.source,
-                stated.id,
-                name.as_str()
+                stated.supplies(name)
             ),
         );
     }
@@ -534,110 +534,76 @@ pub(super) fn answered_alias(
     answered
 }
 
-/// Retry a DDInter partner DDInter does not name under each exact name another source states
-/// for it; the first name that DDInter names is the partner.
-pub(in crate::drug) fn partner<T>(
+/// A partner and a WHO listing both ask for one drug by name. Return
+/// what the source said and carry the name check to the final reply.
+pub(in crate::drug) fn lookup<T>(
     cx: &Ctx<'_>,
     input: &Text,
+    selected: DrugSource,
     mut attempt: impl FnMut(&Text) -> Option<T>,
 ) -> (Option<T>, Aliased) {
-    let (found, _, evidence) = with_aliases(
-        cx,
-        input,
-        DrugSource::Ddinter,
-        Retry::Plain,
-        |stated, name, _| {
-            attempt(name).map(|found| {
-                let message = format!(
-                    "DDInter's files name no drug {:?}. {} record {} supplies the name {:?}; \
-                 the partner is DDInter's drug by that name.",
-                    input.as_str(),
-                    stated.source,
-                    stated.id,
-                    name.as_str()
-                );
-                (found, message)
-            })
-        },
-    );
-    let (found, message) = match found {
-        Some((found, message)) => (Some(found), message),
-        None => (
-            None,
-            format!(
-                "Could not resolve {:?} to a DDInter partner.",
-                input.as_str()
-            ),
-        ),
+    let mut message = None;
+    let retry = if selected == DrugSource::WhoEml {
+        Retry::Preferred
+    } else {
+        Retry::Plain
     };
-    (
-        found,
-        Aliased {
-            message: Some(message),
-            evidence,
-            selected: DrugSource::Ddinter,
-        },
-    )
-}
-
-/// Retry a WHO listing under the preferred name for a uniquely resolved drug.
-pub(in crate::drug) fn listing_name<T>(
-    cx: &Ctx<'_>,
-    input: &Text,
-    mut attempt: impl FnMut(&Text) -> Option<T>,
-) -> (Option<T>, Aliased) {
-    let selected = DrugSource::WhoEml;
-    let (found, _, mut evidence) =
-        with_aliases(cx, input, selected, Retry::Plain, |stated, name, _| {
-            if stated.preferred() != Some(name) {
-                return None;
-            }
-            // Once a source identifies the drug and supplies its preferred name, use that name
-            // for one eEML search. Alternate names can include a long list of research codes.
-            let found = attempt(name).map(|found| {
-                let message = format!(
-                    "{} record {} supplies the name {:?} for {:?}; the eEML lists that name.",
-                    stated.source,
-                    stated.id,
-                    name.as_str(),
+    let (found, _, mut evidence) = with_aliases(cx, input, selected, retry, |record, name, _| {
+        if selected == DrugSource::WhoEml && record.is_some_and(|r| r.preferred() != Some(name)) {
+            return None;
+        }
+        let hit = attempt(name)?;
+        if let Some(record) = record {
+            let supplied = record.supplies(name);
+            message = Some(if selected == DrugSource::Ddinter {
+                format!(
+                    "DDInter's files name no drug {:?}. {supplied}; the partner is DDInter's drug by that name.",
                     input.as_str()
-                );
-                (found, message)
+                )
+            } else {
+                format!(
+                    "{supplied} for {:?}; the eEML lists that name.",
+                    input.as_str()
+                )
             });
-            Some(found)
-        });
-    // These are the sources of the name lookups. Carried MyChem cross-references did not
-    // have separate requests and add no detail about the WHO lookup.
-    evidence.sources.retain(|row| {
-        matches!(
-            row.source,
-            biomcp_types::Source::Mychem
-                | biomcp_types::Source::Chembl
-                | biomcp_types::Source::OpenfdaLabel
-        )
+        }
+        Some(hit)
     });
-    let (found, message) = found
-        .flatten()
-        .map(|(found, message)| (Some(found), Some(message)))
-        .unwrap_or_default();
+    if selected == DrugSource::Ddinter && found.is_none() {
+        message = Some(format!(
+            "Could not resolve {:?} to a DDInter partner.",
+            input.as_str()
+        ));
+    }
+    if selected == DrugSource::WhoEml {
+        evidence.sources.retain(|s| {
+            matches!(
+                s.source,
+                biomcp_types::Source::Mychem
+                    | biomcp_types::Source::Chembl
+                    | biomcp_types::Source::OpenfdaLabel
+                    | biomcp_types::Source::Ndc
+                    | biomcp_types::Source::Drugsfda
+            )
+        });
+    }
     (
         found,
         Aliased {
-            message,
-            evidence,
             selected,
+            evidence,
+            message,
         },
     )
 }
 
-/// The other-source lookups and the resolution notice, if one is needed.
 pub(in crate::drug) struct Aliased {
     selected: DrugSource,
-    message: Option<String>,
     evidence: Evidence,
+    message: Option<String>,
 }
+
 impl Aliased {
-    /// Add the lookups' source outcomes and any resolution notice.
     pub(in crate::drug) fn append(self, out: &mut Outcome) {
         self.evidence.append(out, self.selected);
         if let Some(message) = self.message {

@@ -1,0 +1,26 @@
+{
+  "feature": "drug-who-eml",
+  "story": "Coumadin's record is warfarin sodium, which the WHO eEML does not list. The eEML is asked for the ingredient, warfarin, and lists its four listings, as it does for warfarin itself.",
+  "live_check": "public",
+  "verified": "Replies recorded unchanged with biomcp --record on 2026-12-28; see tests/replies/drug/who-eml-brand-ingredient/README.md.",
+  "replay": "drug/who-eml-brand-ingredient",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Coumadin",
+        "essential-medicines"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 4,
+        "/result/identity/id": "128",
+        "/result/identity/name": "warfarin",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Coumadin. Read Coumadin as warfarin. The same brand can contain a different drug in another country."
+        }
+      }
+    }
+  ]
+}

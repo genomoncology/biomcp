@@ -148,7 +148,11 @@ fn article(source: &'static str) -> Result<(), String> {
     Ok(())
 }
 fn opentargets_reply(request: &str) -> Result<String, String> {
-    if request.contains("drugsfda") {
+    if request.contains("drugsfda")
+        || request.starts_with(
+            "GET /drug/ndc.json?search=brand_name%3A%22synthetic%20words%22&limit=200 ",
+        )
+    {
         return Ok(
             json!({"meta":{"results":{"skip":0,"limit":10,"total":0}},"results":[]}).to_string(),
         );

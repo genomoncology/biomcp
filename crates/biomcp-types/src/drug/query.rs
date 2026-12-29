@@ -295,6 +295,20 @@ impl DrugGet {
         get.requested_section_limit = self.requested_section_limit;
         Ok(get)
     }
+    /// Start a newly requested ingredient at its first page, keeping the filters.
+    pub fn for_ingredient(&self, name: Text, partner: bool) -> Result<Self, QueryInvalid> {
+        let mut fields = self.fields.clone();
+        fields.section_offset = None;
+        fields.civic_cursor = None;
+        if partner {
+            fields.partner = Some(name);
+        } else {
+            fields.input = name;
+        }
+        let mut query = Self::try_from(fields)?;
+        query.requested_section_limit = self.requested_section_limit;
+        Ok(query)
+    }
     /// Continue one native claim collection while preserving selected drug, source and section paging.
     pub fn with_civic_page(
         &self,

@@ -8,6 +8,9 @@ use biomcp_types::{
 pub struct Outcome {
     /// Overall outcome.
     status: Status,
+    /// A product line can include a synonym of a single drug (Robitussin).
+    pub(crate) drug_line: bool,
+    pub(crate) drug_names: Vec<crate::drug::Name>,
     pub(crate) publish_error: Option<biomcp_fetch::CacheError>,
     /// At least one requested native member was refused or left unread.
     pub(crate) dropped: bool,
@@ -43,6 +46,8 @@ pub(crate) fn finish(items: impl IntoIterator<Item = Status>, parts: Parts) -> O
     let mut out = Outcome {
         status: status(items.into_iter()),
         publish_error: None,
+        drug_line: false,
+        drug_names: Vec::new(),
         body: parts.body,
         page: parts.page,
         sources: parts.sources,
@@ -241,6 +246,8 @@ pub(crate) fn search_for(out: &mut Outcome, providers: &[Source]) {
 pub(crate) fn empty(body: ReplyData) -> Outcome {
     Outcome {
         publish_error: None,
+        drug_line: false,
+        drug_names: Vec::new(),
         dropped: false,
         status: Status::Failed,
         body,

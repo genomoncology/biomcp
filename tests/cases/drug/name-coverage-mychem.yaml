@@ -1,0 +1,34 @@
+{
+  "feature": "drug-native-sources",
+  "story": "Both Truvada ingredients are shown in the search results. Each has its own record.",
+  "live_check": "public",
+  "verified": "Public replies from December 29, 2026. See tests/replies/drug/name-coverage/README.md.",
+  "replay": "drug/name-coverage",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "Truvada",
+        "--source",
+        "mychem",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 3,
+        "/result/items/0/name": "Tenofovir disoproxil",
+        "/result/items/1/name": "Emtricitabine",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "JFVZFKDSXNQEJW-CQSZACIVSA-N",
+          "--source",
+          "mychem"
+        ],
+        "/query/query": "Truvada"
+      }
+    }
+  ]
+}

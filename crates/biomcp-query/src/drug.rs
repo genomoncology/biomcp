@@ -5,6 +5,7 @@ mod abbreviations;
 #[cfg(test)]
 mod abbreviations_tests;
 mod aliases;
+pub(crate) use aliases::gate::{Name, finish_names};
 mod cber;
 mod civic;
 mod common_words;
@@ -158,6 +159,10 @@ fn search_rows(cx: &Ctx<'_>, query: &DrugSearch, named_first: bool) -> Outcome {
     if query.source() == DrugSource::Ddinter {
         return ddinter::search(cx, query);
     }
+    mychem_search(cx, query)
+}
+
+fn mychem_search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
     let mut out = empty(
         (DrugPage {
             items: Box::default(),
@@ -182,7 +187,7 @@ fn search_rows(cx: &Ctx<'_>, query: &DrugSearch, named_first: bool) -> Outcome {
         mychem::search(&leg, name.as_str(), limit, offset).map(|(page, received)| {
             let short =
                 biomcp_adapters::native_page_short(offset, limit, page.value.total, received);
-            (page, received, short)
+            (page, received, short, false)
         })
     };
     let error = result.as_ref().err().copied();
@@ -190,7 +195,10 @@ fn search_rows(cx: &Ctx<'_>, query: &DrugSearch, named_first: bool) -> Outcome {
     out.sources
         .push(status::source(Source::Mychem, leg.finish(), error));
     match result {
-        Ok((page, received, short)) => {
+        Ok((page, received, short, substance)) => {
+            if substance {
+                out.drug_names.push(Name::own(name));
+            }
             out.include_refusals(page.refusals);
             out.problems = page.problems;
             if short {
@@ -369,6 +377,8 @@ fn selected_as(
 fn fork(read: &Outcome, body: biomcp_types::ReplyData) -> Outcome {
     let mut out = empty(body);
     out.local = read.local;
+    out.drug_names.clone_from(&read.drug_names);
+    out.drug_line = read.drug_line;
     out.sources = read.sources.clone();
     out.problems = read.problems.clone();
     out.dropped = read.dropped;

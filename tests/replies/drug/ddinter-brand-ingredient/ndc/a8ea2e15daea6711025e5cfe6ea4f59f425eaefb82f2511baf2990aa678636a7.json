@@ -1,0 +1,23 @@
+{
+  "method": "GET",
+  "source": "ndc",
+  "url": "https://api.fda.gov/drug/ndc.json?search=brand_name%3A%22Truvada%22&limit=200",
+  "exchanges": [
+    {
+      "fetched": 1793329799,
+      "status": 429,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": 60000,
+      "body": {
+        "kind": "json",
+        "value": {
+          "error": {
+            "code": "OVER_RATE_LIMIT",
+            "message": "Synthetic rate limit exceeded"
+          }
+        }
+      }
+    }
+  ]
+}

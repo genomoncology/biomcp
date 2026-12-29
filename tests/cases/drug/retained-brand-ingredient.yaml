@@ -1,0 +1,172 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Substance synonyms still find their records. A brand with different products retains its interactions and explains whose they are. A kit wipe cannot replace the medicine.",
+  "live_check": "Synthetic interaction rows for local replay only.",
+  "verified": "Recorded name replies and synthetic DDInter rows for the December 29 comparison. See the replay README.",
+  "replay": "drug/ddinter-brand-ingredient",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "aspirin",
+        "interactions",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/identity/name": "Acetylsalicylic acid"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "aspirin",
+        "interactions",
+        "--partner",
+        "Coumadin"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/result/identity/name": "Acetylsalicylic acid",
+        "/result/interactions/data/records/0/partner/name": "Warfarin",
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "aspirin",
+            "interactions",
+            "--partner",
+            "warfarin"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "insulin",
+        "interactions",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/result/identity/name": "Insulin human"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Tylenol",
+        "interactions",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/result/identity/name": "Acetaminophen",
+        "/sources/0/notices/*/message": {
+          "includes": "Tylenol names several products in FDA's current listing. This reply covers only Acetaminophen. Ingredients across the products include acetaminophen, camphor, dextromethorphan, diphenhydramine, doxylamine and 6 more."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "acetaminophen",
+            "interactions",
+            "--limit",
+            "1"
+          ]
+        },
+        "/next/1/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "camphor",
+            "interactions",
+            "--limit",
+            "1"
+          ]
+        },
+        "/next/2/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "dextromethorphan",
+            "interactions",
+            "--limit",
+            "1"
+          ]
+        },
+        "/next/3/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "diphenhydramine",
+            "interactions",
+            "--limit",
+            "1"
+          ]
+        },
+        "/next/4/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "doxylamine",
+            "interactions",
+            "--limit",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Humira",
+        "interactions",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/identity/name": "Adalimumab"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "paracetamol",
+        "interactions",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/identity/name": "Acetaminophen"
+      }
+    }
+  ]
+}

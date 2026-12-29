@@ -115,7 +115,7 @@ pub(crate) static NDC: SourceDecl = SourceDecl {
     registry_order: None,
     probe: Probe::Component,
     components: &[],
-    auxiliary: &[],
+    auxiliary: &[&crate::ndc::SPEC],
     bundles: &[],
     guidance: Guidance {
         deadline: None,

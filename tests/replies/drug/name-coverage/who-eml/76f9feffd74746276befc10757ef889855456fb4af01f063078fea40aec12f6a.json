@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "who-eml",
+  "url": "https://list.essentialmeds.org/?query=Symbicort",
+  "exchanges": [
+    {
+      "fetched": 1798554295,
+      "status": 200,
+      "content_type": "text/html",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "76f9feffd74746276befc10757ef889855456fb4af01f063078fea40aec12f6a-0.bin"
+      }
+    }
+  ]
+}
