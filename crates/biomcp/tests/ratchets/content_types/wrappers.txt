@@ -163,6 +163,8 @@ crates/biomcp-adapters/src/fda_510k/counts.rs::ProductCodes.without_product_code
 crates/biomcp-adapters/src/fda_510k/mod.rs::Failure | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/fda_510k/mod.rs::Failure.identity_conflict | whether the reply named another exact identity than the one asked: a reply status
 crates/biomcp-adapters/src/fda_cdx/search.rs::Search | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/fda_cdx/search.rs::Search.biomarker_notice | BioMCP's sentence on how it read a marker shorthand such as MSI-H
+crates/biomcp-adapters/src/fda_cdx/search.rs::Search.drug_notices | BioMCP's sentences naming a drug that FDA's list misspells, with the row
 crates/biomcp-adapters/src/fda_crl/map.rs::Letter | adapter-result | one openFDA complete response letter header paired with its served text
 crates/biomcp-adapters/src/fda_crl/map.rs::Letter.address_omitted | whether BioMCP omitted the letter's address block and salutation from served text
 crates/biomcp-adapters/src/fda_crl/mod.rs::Letters | adapter-result | bounded openFDA complete response letters fetched for a lookup

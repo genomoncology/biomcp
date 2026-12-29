@@ -1,0 +1,106 @@
+feature: diagnostic-cdx
+live_check: recorded only
+story: Find companion tests by the drug without its FDA suffix or by a marker shorthand, retaining FDA's wording, row order and negations.
+verified: The 2026-11-13 cdx-group-join capture has nine Enhertu rows (one spaces nxki), three Rybrevant rows (two spell amivantamb), and fourteen rows naming both BRCA1 and BRCA2. Indices below are physical positions in the individual table.
+replay: diagnostic/cdx-group-join
+steps:
+  - run: [sync, fda-cdx]
+    expect: {/result/rows: 244}
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, Anti-A]
+    expect: {/page/total: 0}
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, CLDN18.3]
+    expect: {/page/total: 0}
+  - run: [search, diagnostic, --source, fda-cdx, --name, trastuzumab deruxtecan, --limit, "50"]
+    expect:
+      /page/total: 9
+      /result/items/*/index: [18, 19, 26, 104, 132, 139, 218, 233, 234]
+  - run: [search, diagnostic, --source, fda-cdx, --name, amivantamab]
+    expect:
+      /page/total: 3
+      /result/items/*/drug_applications: [[BLA761210], [BLA761210], [BLA761210]]
+      /result/items/0/name_match: [drug]
+      /result/items/1: {omits: [name_match]}
+      /result/items/2: {omits: [name_match]}
+      /sources/0/notices/*/message:
+        includes_all_of:
+          - FDA's list spells amivantamab-vmjw "amivantamb" in individual row 102.
+          - FDA's list spells amivantamab-vmjw "amivantamb" in individual row 130.
+  - run: [search, diagnostic, --source, fda-cdx, --name, cemiplimab]
+    expect:
+      /page/total: 2
+      /result/items/*/index: [146, 198]
+  - run: [search, diagnostic, --source, fda-cdx, --name, mirvetuximab soravtansine]
+    expect:
+      /page/total: 1
+      /result/items/0/index: 169
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, MSI-H, --limit, "50"]
+    expect:
+      /page/total: 6
+      /result/items/*/index: [0, 84, 209, 210, 211, 231]
+      /result/items/0/biomarker: MSI-High
+      /result/items/4/biomarker_negated: true
+      /result/items/5/biomarker_negated: true
+      /sources/0/notices/*/message: {includes: 'Searched for "MSI-H" as "MSI-High" in the FDA biomarker column.'}
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, BRCA, --limit, "50"]
+    expect:
+      /page/total: 14
+      /result/items/*/index: [36, 37, 38, 39, 40, 41, 61, 76, 95, 189, 193, 199, 200, 214]
+      /query/biomarker: BRCA
+      /sources/0/notices/*/message: {includes: 'Searched for "BRCA" as BRCA1 or BRCA2 in the FDA biomarker column.'}
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, CLDN18.2]
+    expect:
+      /page/total: 1
+      /result/items/0/biomarker: Claudin 18 (CLDN18)
+      /sources/0/notices/*/message: {includes: 'Searched for "CLDN18.2" as "CLDN18" in the FDA biomarker column.'}
+  - run: [search, diagnostic, --source, fda-cdx, --biomarker, BRCA1, --limit, "50"]
+    expect:
+      /page/total: 14
+      /query/biomarker: BRCA1
+      /sources/0/notices/*/message: {excludes: 'Searched for "BRCA1" as BRCA1 or BRCA2 in the FDA biomarker column.'}
+  # Remaining suffixed generic names as printed, including both Jemperli spellings.
+  - run: [search, diagnostic, --source, fda-cdx, --name, zanidatamab]
+    expect: {/result/items/*/index: [5, 6, 212]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, fam-trastuzumab deruxtecan, --limit, "50"]
+    expect: {/result/items/*/index: [18, 19, 26, 104, 132, 139, 218, 233, 234]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, atezolizumab and hyaluronidase]
+    expect: {/result/items/*/index: [29]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, hyaluronidase]
+    expect: {/result/items/*/index: [29, 30]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, tebentafusp]
+    expect: {/result/items/*/index: [150]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, dostarlimag]
+    expect: {/result/items/*/index: [171, 213]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, valoctocogene roxaparvovec]
+    expect: {/result/items/*/index: [186]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, dostarlimab]
+    expect:
+      /page/total: 3
+      /result/items/*/index: [171, 210, 213]
+      /result/items/0: {omits: [name_match]}
+      /result/items/1/name_match: [drug]
+      /result/items/2: {omits: [name_match]}
+      /sources/0/notices/*/message:
+        includes_all_of:
+          - FDA's list spells dostarlimab-gxly "dostarlimag-gxly" in individual row 171.
+          - FDA's list spells dostarlimab-gxly "dostarlimag-gxly" in individual row 213.
+      /result/items/0/drug: Jemperli (dostarlimag-gxly) BLA 761174
+      /result/items/2/drug: Jemperli (dostarlimag-gxly) BLA 761174
+  - run: [search, diagnostic, --source, fda-cdx, --name, dostarlimab-gxly]
+    expect: {/result/items/*/index: [171, 210, 213]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, dostarlimag-gxly]
+    expect: {/result/items/*/index: [171, 213]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, delandistrogene moxeparvovec]
+    expect: {/result/items/*/index: [226]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, telisotuzumab vedotin]
+    expect: {/result/items/*/index: [227]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, cemiplimab-rwlc]
+    expect: {/result/items/*/index: [146, 198]}
+  # Proper names from the November 2026 Purple Book for the same brand and BLA.
+  - run: [search, diagnostic, --source, fda-cdx, --name, amivantamab-vmjw]
+    expect: {/result/items/*/index: [24, 102, 130]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, fidanacogene elaparvovec-dzkt]
+    expect: {/result/items/*/index: [122]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, concizumab-mtci]
+    expect: {/result/items/*/index: [225]}
+  - run: [search, diagnostic, --source, fda-cdx, --name, zolbetuximab-clzb]
+    expect: {/result/items/*/index: [202]}
