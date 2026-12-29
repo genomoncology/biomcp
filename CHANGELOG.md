@@ -6,7 +6,7 @@ This release is about answers that said less than the source holds, or "none" wh
 
 ### Drugs
 
-- **A brand with several ingredients no longer passes one of them off as the whole.** In 1.0.3, `get drug Entresto interactions --partner "Potassium chloride"` said there was no interaction. It had looked at sacubitril alone; valsartan, the other ingredient, has a major one. The reply now says which ingredient it covers, names the others, is `partial` while one is missing, and offers the calls for them. For a brand name sold as several products, such as Tylenol, it lists the first five ingredients and says how many more there are. The same holds when the brand is the partner, and for searches: `search drug Truvada --source who-pq` found nothing, and now shows 24 records for emtricitabine and offers tenofovir disoproxil fumarate.
+- **A brand with several ingredients no longer passes one of them off as the whole.** In 1.0.3, `get drug Entresto interactions --partner "Potassium chloride"` said there was no interaction. It had looked at sacubitril alone; valsartan, the other ingredient, has a major one. The reply now says which ingredient it covers, names the others, is `partial` while one is missing, and offers the calls for them. For a brand name sold as several products, such as Tylenol, it lists up to five ingredients and counts any others. The same holds when the brand is the partner, and for searches: `search drug Truvada --source who-pq` found nothing, and now shows 24 records for emtricitabine and offers tenofovir disoproxil fumarate.
 - **More brands lead to their drug.** `get drug Coumadin interactions` and `get drug Synthroid interactions` found nothing. They now answer for warfarin and levothyroxine, and the reply says how the name was read.
 - **A brand says when BioMCP couldn't check its ingredients.** If FDA's product list can't be read, an answer for a brand is `partial` and says so. A plain substance name, such as `imatinib mesylate`, isn't affected.
 - **A biologic is found without FDA's four-letter ending.** `search drug teclistamab --source purple-book` answered 0, because FDA lists it as teclistamab-cqyv. 169 such names found nothing. Products that combine the drug with another, such as Keytruda Qlex, are named in a notice.
@@ -22,12 +22,12 @@ This release is about answers that said less than the source holds, or "none" wh
 
 - **Naming the gene twice no longer hides trials.** `search trial --gene BRAF --variant "BRAF V600E"` finds 511 trials, the same as with `V600E`. It found 317.
 - **A safety search says how far FDA's data reach.** A period after the newest report was answered with 0 and `complete`. The reply is now `partial`, gives the date of the newest report, and leaves out months that aren't there yet. If none of the months are, `received_counts` is left out.
-- When a drug's names match more articles than BioMCP read, the reply says so. A source you switched off is no longer said to have been searched. A DailyMed version in a label's history links to that version. When PubTator returns no annotations, the reply says that they couldn't be read and offers to ask again; it used to say that PubTator doesn't hold the paper.
-- A trial search written in the registry's own syntax, such as `AREA[Phase]PHASE3`, no longer claims that a drug name was looked up.
+- When a drug's names match more articles than BioMCP read, the reply says so. A source you switched off is no longer said to have been searched. A DailyMed version in a label's history links to that version. When PubTator reports that it couldn't retrieve a paper, the reply says that the annotations couldn't be read and offers to ask again. It used to say that PubTator's index lacks the paper.
+- A trial search written in the registry's own syntax, such as `AREA[InterventionSearch](KRAS OR BRAF) AND AREA[Phase]PHASE3`, no longer claims that a drug name was looked up.
 
 ### Proteins
 
-- **Protein domains answer when InterPro is slow or busy.** BioMCP asks once more if InterPro wants a short wait. Otherwise it answers within seconds with its saved copy and that copy's date, or says that InterPro couldn't be reached.
+- **Protein domains answer when InterPro is slow or busy.** BioMCP asks once more if InterPro wants a short wait. Otherwise it answers within seconds with its saved copy and that copy's date, or says that InterPro refused the request or couldn't be reached.
 
 ### Agents that connect over MCP
 
