@@ -4,14 +4,17 @@ use super::super::{
     alias_lookup::{self, Retry, Stated},
     name_evidence::Evidence,
 };
-use super::{Basis, Name};
+use super::{
+    Basis, Name,
+    identity::{self, Identity},
+};
 use crate::drug::{
     resolve::{self, lookup_deadline, within},
     search_names::salt_base,
 };
 use crate::{Ctx, status};
 use biodata::Text;
-use biomcp_adapters::{ddinter, ndc};
+use biomcp_adapters::ndc;
 use biomcp_types::{DrugSource, Source, SourceState};
 
 fn directory(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -> Name {
@@ -48,6 +51,7 @@ fn directory(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -> Name {
     // first formulation for the lookup, including its salt.
     let mut unique = std::collections::BTreeSet::new();
     let mut sets = listing.ingredient_sets();
+    identity::align_names(&mut sets);
     sets.retain_mut(|set| {
         let mut seen = std::collections::BTreeSet::new();
         set.retain(|part| seen.insert(salt_base(part).unwrap_or(part).to_owned()));
@@ -108,24 +112,6 @@ fn product(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -> Name {
     name
 }
 
-/// DDInter's word search is broader than identity. Only use a shorter
-/// spelling when a drug actually bears it, including on later pages.
-fn ddinter_name(cx: &Ctx<'_>, text: &str) -> bool {
-    let command = cx.fetch.command_deadline(cx.budget);
-    let leg = cx.fetch.leg(&ddinter::SPEC, command.deadline());
-    let result = ddinter::search(&leg, text);
-    let remaining = leg.command_remaining();
-    leg.finish();
-    command.finish(remaining);
-    result.is_ok_and(|rows| {
-        rows.value.iter().any(|r| {
-            r.name
-                .as_ref()
-                .is_some_and(|n| n.as_str().eq_ignore_ascii_case(text))
-        })
-    })
-}
-
 /// Ask exactly as for an existing record first. Only an unanswered name
 /// can trigger a new lookup under an ingredient.
 pub(in crate::drug::aliases) fn retry<T>(
@@ -136,15 +122,58 @@ pub(in crate::drug::aliases) fn retry<T>(
     mut attempt: impl FnMut(Option<&Stated>, &Text, &mut Evidence) -> Option<T>,
 ) -> (Option<T>, Option<Stated>, Evidence) {
     let deadline = lookup_deadline(cx);
-    let (original, stated, mut evidence) =
-        alias_lookup::stated_aliases(cx, input, selected, retry, &mut attempt);
+    // When DDInter has a family, a direct form takes precedence over a
+    // vocabulary synonym of its parent. Otherwise retain the original hit.
+    let mut local = if matches!(retry, Retry::Interaction) {
+        identity::local(cx, input.as_str(), &[])
+    } else {
+        Identity::Missing
+    };
+    let family = match &local {
+        Identity::Found(record) => record.name.contains('(') || !record.others.is_empty(),
+        Identity::Choices(_) => true,
+        _ => false,
+    };
+    let (original, stated, mut evidence) = if family {
+        (None, None, Evidence::default())
+    } else {
+        alias_lookup::stated_aliases(cx, input, selected, retry, &mut attempt)
+    };
     let cx = &within(cx, deadline.remaining());
+    if original.is_none() && matches!(retry, Retry::Interaction) && !evidence.lookup_failed() {
+        if matches!(local, Identity::Missing) && !evidence.vocabulary.is_empty() {
+            local = identity::local(cx, input.as_str(), &evidence.vocabulary);
+        }
+        let part = input.to_string();
+        let mut name = Name::new(input, Basis::Current, vec![part.clone()]);
+        match local {
+            Identity::Choices(rows) => {
+                name.choices.insert(part, rows);
+                evidence.name = Some(name);
+                return (None, None, evidence);
+            }
+            Identity::Found(record) if !record.name.eq_ignore_ascii_case(input.as_str()) => {
+                if let Some(term) = crate::next::checked(
+                    Text::new(&record.name),
+                    selected.source(),
+                    &mut evidence.problems,
+                ) && let Some(found) = attempt(None, &term, &mut evidence)
+                {
+                    name.resolved.insert(part, record);
+                    name.asked = Some(term);
+                    evidence.name = Some(name);
+                    return (Some(found), None, evidence);
+                }
+            }
+            _ => (),
+        }
+    }
     let substance = evidence.substance && !evidence.product_line && evidence.components.len() < 2;
     let mut name = Name::settle(input, substance, original.is_some(), || {
         product(cx, input, &mut evidence)
     });
     if original.is_some() || name.basis == Basis::Own {
-        plain_names(cx, selected, &mut name);
+        name.resolve_parts(cx, selected, &evidence.vocabulary);
         evidence.name = Some(name);
         return (original, stated, evidence);
     }
@@ -159,9 +188,9 @@ pub(in crate::drug::aliases) fn retry<T>(
         evidence.name = Some(Name::own(input));
         return (original, stated, evidence);
     }
+    name.resolve_parts(cx, selected, &evidence.vocabulary);
     let found = ingredient(cx, input, selected, &mut name, &mut evidence, &mut attempt);
-    plain_names(cx, selected, &mut name);
-    name.failed = evidence.lookup_failed();
+    name.failed |= evidence.lookup_failed();
     evidence.name = Some(name);
     (found, None, evidence)
 }
@@ -172,7 +201,10 @@ pub(super) fn identify(
     selected: DrugSource,
     evidence: &mut Evidence,
 ) -> Name {
-    if selected == DrugSource::Ddinter && ddinter_name(cx, input.as_str()) {
+    if selected == DrugSource::Ddinter
+        && let Identity::Found(record) = identity::local(cx, input.as_str(), &[])
+        && record.name.eq_ignore_ascii_case(input.as_str())
+    {
         return Name::own(input);
     }
     // A hidden eEML match bypasses the ordinary alias lookup. It supplies no
@@ -192,25 +224,8 @@ pub(super) fn identify(
     } else {
         product(cx, input, evidence)
     };
-    plain_names(cx, selected, &mut name);
+    name.resolve_parts(cx, selected, &evidence.vocabulary);
     name
-}
-
-fn plain_names(cx: &Ctx<'_>, selected: DrugSource, name: &mut Name) {
-    if selected == DrugSource::Ddinter && name.ingredients.len() > 1 && name.basis != Basis::Line {
-        for part in &mut name.ingredients {
-            let compact = part.replace(' ', "");
-            if compact != *part && ddinter_name(cx, &compact) {
-                *part = compact;
-            } else if let Some(base) = salt_base(part)
-                && !ddinter_name(cx, part)
-                && ddinter_name(cx, base)
-            {
-                *part = base.to_owned();
-            }
-        }
-        name.ingredients.dedup();
-    }
 }
 
 fn ingredient<T>(
@@ -224,6 +239,7 @@ fn ingredient<T>(
     let mut found = None;
     if name.basis != Basis::Line
         && let Some(full) = name.ingredients.first().cloned()
+        && !name.choices.contains_key(&full)
     {
         let mut ask = |text: &str, evidence: &mut Evidence| {
             let term =
@@ -234,43 +250,36 @@ fn ingredient<T>(
             }
             attempt(None, &term, evidence)
         };
-        found = ask(&full, evidence);
-        if found.is_none()
-            && selected == DrugSource::Ddinter
-            && let Some(base) = salt_base(&full)
-        {
-            if ddinter_name(cx, base) {
-                found = ask(base, evidence);
-            } else if let Some(base_text) = crate::next::checked(
-                Text::new(&base.to_uppercase()),
-                selected.source(),
-                &mut evidence.problems,
-            ) && let Some(copy) =
-                alias_lookup::chembl(cx, &base_text, evidence).filter(|c| {
-                    !c.ambiguous
-                        && c.names()
-                            .iter()
-                            .any(|n| n.as_str().eq_ignore_ascii_case(base))
-                })
-                && let Some(other) = copy.own.iter().find(|n| ddinter_name(cx, n))
+        let resolved = name.resolved.get(&full);
+        let term = resolved.map_or_else(|| full.clone(), |r| r.name.to_lowercase());
+        found = ask(&term, evidence);
+        if found.is_none() && selected == DrugSource::Ddinter && resolved.is_none() {
+            let alias = if let Some(base) = salt_base(&full) {
+                let base = crate::next::checked(
+                    Text::new(&base.to_uppercase()),
+                    selected.source(),
+                    &mut evidence.problems,
+                )?;
+                alias_lookup::chembl(cx, &base, evidence).filter(|r| r.literal(&base))
+            } else if name.basis == Basis::Missing
+                && name.ingredients.len() == 1
+                && !cx.fetch.disabled(Source::Mychem)
             {
-                found = ask(other, evidence);
+                let text =
+                    crate::next::checked(Text::new(&full), Source::Mychem, &mut evidence.problems)?;
+                alias_lookup::mychem_card(cx, &text, evidence).filter(|r| r.literal(&text))
+            } else {
+                None
+            };
+            if let Some(mut alias) = alias.filter(|r| !r.ambiguous) {
+                // The literal match above can be a synonym, absent from the
+                // preferred and official names (alendronate, alendronic acid).
+                alias.own.push(full.clone());
+                if let Identity::Found(record) = identity::local(cx, &full, &[alias.own]) {
+                    found = ask(&record.name.to_lowercase(), evidence);
+                    name.resolved.insert(full.clone(), record);
+                }
             }
-        }
-        if found.is_none()
-            && selected == DrugSource::Ddinter
-            && name.basis == Basis::Missing
-            && name.ingredients.len() == 1
-            && salt_base(&full).is_none()
-            && !cx.fetch.disabled(Source::Mychem)
-            && let Some(term) =
-                crate::next::checked(Text::new(&full), Source::Mychem, &mut evidence.problems)
-            && let Some(record) = alias_lookup::mychem_card(cx, &term, evidence)
-            && !record.ambiguous
-            && record.literal(&term)
-            && let Some(other) = record.names().iter().find(|n| ddinter_name(cx, n.as_str()))
-        {
-            found = ask(&other.as_str().to_lowercase(), evidence);
         }
         if found.is_none()
             && selected == DrugSource::WhoEml

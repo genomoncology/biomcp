@@ -1,0 +1,96 @@
+{
+  "feature": "drug-ddinter",
+  "story": "The next call for Duavee opens conjugated estrogens as one drug. Prempro opens it directly.",
+  "verified": "December 29 review, public name replies and synthetic interaction rows. See tests/replies/drug/ingredient-identity/README.md.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Duavee",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/identity/name": "Bazedoxifene",
+        "/sources/0/notices/*/message": {
+          "includes": "Duavee is a combination product of bazedoxifene and estrogens, conjugated. This reply covers only Bazedoxifene."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "conjugated estrogens",
+          "interactions",
+          "--source",
+          "ddinter"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "conjugated estrogens",
+        "interactions",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/result/identity/name": "Conjugated estrogens"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Prempro",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/identity/name": "Conjugated estrogens",
+        "/sources/0/notices/*/message": {
+          "includes": "Prempro is a combination product of estrogens, conjugated and medroxyprogesterone acetate. This reply covers only Conjugated estrogens."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "medroxyprogesterone acetate",
+          "interactions",
+          "--source",
+          "ddinter"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Potassium Phosphates",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "monopotassium phosphate",
+          "interactions",
+          "--source",
+          "ddinter"
+        ]
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

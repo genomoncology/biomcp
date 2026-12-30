@@ -1,0 +1,36 @@
+{
+  "feature": "drug-ddinter",
+  "story": "bupivacaine and ropivacaine retain their own rows. Bupivacaine (liposome) lists this pair as Major.",
+  "verified": "December 30 review of DDInter pairs and public source replies.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "bupivacaine",
+        "interactions",
+        "--partner",
+        "ropivacaine"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/sources/0/notices/*/message": {
+          "includes": "Bupivacaine (liposome) lists this pair as Major."
+        },
+        "/result/interactions/data/records/0/level": "Moderate"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

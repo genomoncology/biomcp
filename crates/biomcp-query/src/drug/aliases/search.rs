@@ -98,7 +98,7 @@ fn search_alias(
 ) -> Option<Outcome> {
     let retry = match retry {
         Retry::Exact(_) => query.with_exact_name(name.clone()),
-        Retry::Plain | Retry::Preferred => query.with_name(name.clone()),
+        Retry::Plain | Retry::Preferred | Retry::Interaction => query.with_name(name.clone()),
     };
 
     let found = if query.source() == DrugSource::Chembl {

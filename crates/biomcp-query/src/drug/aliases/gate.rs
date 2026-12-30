@@ -1,5 +1,6 @@
 //! Qualify a drug reply without replacing its source records. Keep substance
 //! matches intact and identify the coverage of products with several ingredients.
+mod identity;
 mod settlement;
 use super::{name_evidence::Evidence, named_get::notice};
 use crate::drug::{resolve, search_names::salt_base};
@@ -9,6 +10,7 @@ use biomcp_types::{
     DrugGet, DrugNameMatch, DrugSearch, DrugSource, Paged, ReplyData, Request, SourceState, Status,
     StepKind,
 };
+use identity::{Identity, Lookup, Record};
 use settlement::identify;
 pub(super) use settlement::retry;
 
@@ -43,6 +45,8 @@ pub(crate) struct Name {
     basis: Basis,
     ingredients: Vec<String>,
     asked: Option<Text>,
+    resolved: std::collections::BTreeMap<String, Record>,
+    choices: std::collections::BTreeMap<String, Vec<Record>>,
     pub(super) failed: bool,
 }
 
@@ -57,13 +61,32 @@ impl Name {
         }
     }
 
+    pub(super) fn has_choices(&self) -> bool {
+        !self.choices.is_empty()
+    }
+
+    fn terms(&self, part: &str, fallback: &str) -> Vec<String> {
+        if let Some(rows) = self.choices.get(part) {
+            return rows.iter().map(Record::term).collect();
+        }
+        vec![
+            self.resolved
+                .get(part)
+                .map(Record::term)
+                .unwrap_or_else(|| fallback.to_owned()),
+        ]
+    }
+
     fn unknown(&self) -> bool {
         self.basis == Basis::Missing && self.ingredients.is_empty()
     }
 
     // Both alias and ingredient retries retain the actual query on the page.
     // A second drug named in a hit was not itself searched.
-    fn searched_ingredient(&self, body: &ReplyData) -> Option<(usize, Text)> {
+    fn searched_ingredient(&self, body: &ReplyData, has_records: bool) -> Option<(usize, Text)> {
+        if !has_records || self.ingredients.len() < 2 || self.basis == Basis::Line {
+            return None;
+        }
         let term = match body {
             ReplyData::DrugPage { query, .. } | ReplyData::DrugWhoPage { query, .. } => {
                 query.query()?
@@ -74,7 +97,10 @@ impl Name {
             return None;
         }
         let index = self.ingredients.iter().position(|part| {
-            DrugNameMatch::generic_name(part, term.as_str())
+            self.resolved
+                .get(part)
+                .is_some_and(|record| record.name.eq_ignore_ascii_case(term.as_str()))
+                || DrugNameMatch::generic_name(part, term.as_str())
                 || DrugNameMatch::generic_name(term.as_str(), part)
         });
         let index = index.or_else(|| (self.asked.as_ref() == Some(term)).then_some(0))?;
@@ -94,6 +120,7 @@ impl Name {
         }
         let name = product();
         if existing
+            && !name.has_choices()
             && name.ingredients.len() <= 1
             && matches!(
                 name.basis,
@@ -116,6 +143,8 @@ impl Name {
             basis,
             ingredients,
             asked: None,
+            resolved: Default::default(),
+            choices: Default::default(),
             failed: false,
         }
     }
@@ -142,34 +171,29 @@ impl Question<'_> {
             Self::Search(q) => Ok(Request::SearchDrug(q.with_name(name).restart())),
         }
     }
-    fn records(self, out: &mut Outcome) -> Vec<String> {
+    fn records(self, out: &mut Outcome) -> Vec<Record> {
         let partner = matches!(self, Self::Partner(_));
         match &mut out.body {
             ReplyData::DrugPage {
                 body: Some(page), ..
-            } => page
-                .items
-                .iter()
-                .filter_map(|r| r.name.as_ref().map(Text::to_string))
-                .collect(),
+            } => page.items.iter().filter_map(Record::header).collect(),
             ReplyData::DrugWhoPage {
                 body: Some(page), ..
             } => page
                 .items
                 .iter()
-                .map(|r| r.inn_dosage_form_strength.to_string())
+                .map(|r| Record {
+                    id: None,
+                    others: Vec::new(),
+                    name: r.inn_dosage_form_strength.to_string(),
+                })
                 .collect(),
             ReplyData::DrugInteractions {
                 body: Some(body), ..
-            } if partner => body
-                .partners
-                .iter()
-                .filter_map(|r| r.name.as_ref().map(Text::to_string))
-                .collect(),
+            } if partner => body.partners.iter().filter_map(Record::header).collect(),
             _ if partner => Vec::new(),
             _ => resolve::header_mut(&mut out.body)
-                .and_then(|h| h.name.as_ref())
-                .map(Text::to_string)
+                .and_then(|h| Record::header(h))
                 .into_iter()
                 .collect(),
         }
@@ -255,7 +279,7 @@ fn finish_one(
                 _ => {
                     records
                         .iter()
-                        .any(|record| matches_record(source, record, input.as_str()))
+                        .any(|record| matches_record(source, &record.name, input.as_str()))
                         || resolve::header_mut(&mut first.body)
                             .is_some_and(|h| h.id.to_string().eq_ignore_ascii_case(input.as_str()))
                 }
@@ -270,7 +294,7 @@ fn finish_one(
     if name.basis == Basis::Line {
         // Count the ingredient shown among the five choices (Advil).
         name.ingredients
-            .sort_by_key(|part| shown(source, &records, part).is_none());
+            .sort_by_key(|part| shown(source, &records, part, name.resolved.get(part)).is_none());
     }
     for (index, out) in outs.iter_mut().enumerate() {
         let part = match question {
@@ -302,16 +326,71 @@ fn line(name: &Name, covered: Option<&str>) -> String {
     text
 }
 
+fn scope(
+    name: &Name,
+    records: &[Record],
+    searched: Option<(usize, Text)>,
+    covered: bool,
+) -> String {
+    if let Some((index, term)) = searched {
+        let others = name
+            .ingredients
+            .iter()
+            .enumerate()
+            .filter_map(|(i, part)| (i != index).then_some(part.as_str()))
+            .collect::<Vec<_>>()
+            .join(" or ");
+        return format!(
+            " This reply shows records found by {term}; records with only {others} are not shown."
+        );
+    }
+    if covered {
+        return String::new();
+    }
+    match records.first() {
+        Some(first) => format!(
+            " Could not tell which ingredient the record for {} covers.",
+            first.name
+        ),
+        None if name.basis != Basis::Unavailable => {
+            " No matching ingredient record is shown.".to_owned()
+        }
+        None => String::new(),
+    }
+}
+
+fn describe_forms(text: &mut String, name: &Name) {
+    for part in name.visible() {
+        if let Some(choices) = name.choices.get(part) {
+            let names = choices.iter().map(|r| r.name.clone()).collect::<Vec<_>>();
+            text.push_str(&format!(
+                " Could not tell which DDInter record covers {part}. Choose from {}.",
+                resolve::listed(&names)
+            ));
+        } else if let Some(record) = name.resolved.get(part)
+            && record.name.contains(" (")
+            && !text.to_lowercase().contains(&record.name.to_lowercase())
+        {
+            text.push_str(&format!(" DDInter lists {part} as {}.", record.name));
+        } else if part.contains(',') && !name.resolved.contains_key(part) {
+            text.push_str(&format!(
+                " Could not tell which DDInter record covers {part}."
+            ));
+        }
+    }
+}
+
 fn explanation(
     name: &Name,
     covered: Option<&str>,
-    empty: bool,
+    records: &[Record],
     searched: Option<(usize, Text)>,
 ) -> String {
     let input = &name.input;
     let ingredients = &name.ingredients;
     let several = ingredients.len() > 1;
     let unknown = name.unknown();
+    let empty = records.is_empty();
     let mut text = match name.basis {
         Basis::Own => return String::new(),
         Basis::Missing if unknown => format!(
@@ -339,6 +418,7 @@ fn explanation(
             }
         }
         [_] if name.basis == Basis::Unavailable && covered.is_some() => (),
+        [part] if name.choices.contains_key(part) && part.eq_ignore_ascii_case(input.as_str()) => {}
         [part] => {
             let read = name.asked.as_ref().map_or(part.as_str(), Text::as_str);
             let sentence = if name.basis == Basis::Description {
@@ -357,19 +437,7 @@ fn explanation(
             } else {
                 text.push_str(&format!(" Other sources associate {input} with {list}."));
             }
-            if let Some((index, term)) = searched {
-                let others = parts
-                    .iter()
-                    .enumerate()
-                    .filter_map(|(i, part)| (i != index).then_some(part.as_str()))
-                    .collect::<Vec<_>>()
-                    .join(" or ");
-                text.push_str(&format!(
-                    " This reply shows records found by {term}; records with only {others} are not shown."
-                ));
-            } else if covered.is_none() && name.basis != Basis::Unavailable {
-                text.push_str(" No matching ingredient record is shown.");
-            }
+            text.push_str(&scope(name, records, searched, covered.is_some()));
         }
     }
     if (several || name.basis == Basis::Unavailable)
@@ -402,16 +470,23 @@ fn matches_record(source: DrugSource, record: &str, part: &str) -> bool {
         || salt_base(record).is_some_and(|base| DrugNameMatch::same_identity(base, part))
 }
 
-fn shown<'a>(source: DrugSource, records: &'a [String], part: &str) -> Option<&'a str> {
-    let base = salt_base(part).unwrap_or(part);
-    let names = records.iter().flat_map(|r| r.split(['+', '/']));
-    names.map(str::trim).find(|r| {
-        matches_record(source, r, part)
-            || (base != part && matches_record(source, r, base))
-            // The eEML lists tenofovir disoproxil fumarate as tenofovir.
-            || (source == DrugSource::WhoEml
-                && base.strip_suffix(" disoproxil").is_some_and(|n| matches_record(source, r, n)))
-    })
+fn shown(
+    source: DrugSource,
+    records: &[Record],
+    part: &str,
+    resolved: Option<&Record>,
+) -> Option<String> {
+    if source == DrugSource::Ddinter {
+        let id = resolved?.id.as_ref()?;
+        return records
+            .iter()
+            .find(|r| r.id.as_ref() == Some(id))
+            .map(|r| r.name.clone());
+    }
+    match identity::resolve(Lookup::Page(source, records), part) {
+        Identity::Found(record) => Some(record.name),
+        _ => None,
+    }
 }
 
 /// The single decision about status, explanation and next calls. The native
@@ -420,22 +495,19 @@ fn qualify(
     out: &mut Outcome,
     q: Question<'_>,
     name: &Name,
-    records: &[String],
+    records: &[Record],
     evidence: &Evidence,
 ) {
-    let input = &name.input;
     let selected = q.source();
     let source = selected.source();
     let several = name.ingredients.len() > 1;
     let line = name.basis == Basis::Line;
-    let partial = !name.unknown() && (name.basis != Basis::Current || several || name.failed);
-    let searched = if several && !line && !records.is_empty() {
-        name.searched_ingredient(&out.body)
-    } else {
-        None
-    };
+    let partial = !name.unknown()
+        && (name.basis != Basis::Current || several || name.failed || name.has_choices());
+    let searched = name.searched_ingredient(&out.body, !records.is_empty());
     let mut covered = Vec::new();
     let mut calls = Vec::new();
+    let mut offered = std::collections::BTreeSet::new();
     for (i, part) in name.visible().iter().enumerate() {
         // A synonym retry can open the first ingredient under another
         // main name (albuterol and salbutamol).
@@ -444,34 +516,31 @@ fn qualify(
             if i == *index {
                 continue;
             }
-        } else if let Some(found) = shown(selected, records, part)
-            .or_else(|| asked.and_then(|term| shown(selected, records, term)))
+        } else if let Some(found) = shown(selected, records, part, name.resolved.get(part))
+            .or_else(|| asked.and_then(|term| shown(selected, records, term, None)))
         {
-            covered.push(if selected == DrugSource::WhoPq {
-                part.clone()
-            } else {
-                found.to_owned()
-            });
+            covered.push(found);
             if several && !line {
                 continue;
             }
         }
-        let term = if several {
-            part.as_str()
-        } else {
-            asked.unwrap_or(part)
-        };
-        if partial
-            && !term.eq_ignore_ascii_case(input.as_str())
-            && let Some(term) = crate::next::checked(Text::new(term), source, &mut out.problems)
-            && let Some(call) = crate::next::checked(q.call(term), source, &mut out.problems)
-        {
-            calls.push(crate::next::Step::run(
-                StepKind::Disambiguate,
-                &[source],
-                call,
-                false,
-            ));
+        let fallback = if several { part } else { asked.unwrap_or(part) };
+        for term in name.terms(part, fallback) {
+            if partial
+                && (matches!(q, Question::Search(_)) || !term.contains(','))
+                && !term.eq_ignore_ascii_case(name.input.as_str())
+                && offered.insert(term.to_lowercase())
+                && let Some(term) =
+                    crate::next::checked(Text::new(&term), source, &mut out.problems)
+                && let Some(call) = crate::next::checked(q.call(term), source, &mut out.problems)
+            {
+                calls.push(crate::next::Step::run(
+                    StepKind::Disambiguate,
+                    &[source],
+                    call,
+                    false,
+                ));
+            }
         }
     }
     if several
@@ -479,6 +548,9 @@ fn qualify(
         && !name.failed
         && covered.len() == name.ingredients.len()
     {
+        if selected == DrugSource::Ddinter {
+            together(out, name, records);
+        }
         return;
     }
     evidence.append(out, selected);
@@ -486,11 +558,59 @@ fn qualify(
         && name.ingredients.is_empty()
         && let [only] = records
     {
-        covered.push(only.clone());
+        covered.push(only.name.clone());
     }
     out.next.splice(..0, calls);
     let record = (!covered.is_empty()).then(|| resolve::listed(&covered));
-    let text = explanation(name, record.as_deref(), records.is_empty(), searched);
+    let mut text = explanation(name, record.as_deref(), records, searched);
+    if selected == DrugSource::Ddinter && name.basis != Basis::Description {
+        describe_forms(&mut text, name);
+        text = text.trim().to_owned();
+    }
+    apply_notice(out, selected, text, partial);
+    if selected == DrugSource::Ddinter {
+        separate_forms(out, name, records);
+    }
+}
+
+fn together(out: &mut Outcome, name: &Name, records: &[Record]) {
+    if let [record] = records {
+        let list = resolve::listed(&name.ingredients);
+        notice(
+            out,
+            DrugSource::Ddinter,
+            format!(
+                "DDInter lists the ingredients of {} ({list}) together under {}.",
+                name.input, record.name
+            ),
+        );
+    }
+}
+
+// A different formulation can have Major partners missing from the
+// selected record. Keep the distinction separate from the name reading.
+fn separate_forms(out: &mut Outcome, name: &Name, records: &[Record]) {
+    for record in records {
+        if let Some(picked) = name
+            .resolved
+            .values()
+            .find(|r| r.id == record.id && !r.others.is_empty())
+        {
+            notice(
+                out,
+                DrugSource::Ddinter,
+                format!(
+                    "DDInter lists {} separately from {}.",
+                    resolve::listed(&picked.others),
+                    picked.name
+                ),
+            );
+        }
+    }
+}
+
+fn apply_notice(out: &mut Outcome, selected: DrugSource, text: String, partial: bool) {
+    let source = selected.source();
     if let Some(index) = out.sources.iter().position(|row| row.source == source) {
         let position = out.sources.get(index).map_or(0, |row| row.notices.len());
         notice(out, selected, text);

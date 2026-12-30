@@ -16,7 +16,9 @@ pub(in crate::drug) struct Evidence {
     /// A single substance identified during the original lookup, even on a miss.
     pub(in crate::drug) substance: bool,
     pub(in crate::drug) components: Vec<String>,
-    pub(super) product_line: bool,
+    pub(in crate::drug) product_line: bool,
+    /// Main and official names grouped by the single record that states them.
+    pub(super) vocabulary: Vec<Vec<String>>,
     /// Reuse the approval read from the original card, even for a miss.
     pub(in crate::drug) approval: Option<(Option<Vec<String>>, SourceOutcome)>,
     pub(super) name: Option<super::gate::Name>,

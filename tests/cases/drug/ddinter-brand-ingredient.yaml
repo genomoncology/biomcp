@@ -1,7 +1,7 @@
 {
   "feature": "drug-ddinter",
   "live_check": "Authored synthetic DDInter rows; local replay only, excluded from provider live checks.",
-  "story": "A brand whose record is a salt answers with its ingredient's interactions: Coumadin with warfarin's, Synthroid with levothyroxine's, and Vistaril, which ChEMBL names two hydroxyzine salts, with hydroxyzine's. Ventolin HFA's ingredient, albuterol, is Salbutamol at DDInter, which ChEMBL also names it. The reply names the ingredient. Glucophage and Plavix answer by a name their record states, as before. Combination brands name every ingredient and offer the missing calls, even for a partner or a search. A typed salt keeps the original answer and alternative. A later page keeps the same total.",
+  "story": "A brand whose record is a salt answers with its ingredient's interactions: Coumadin with warfarin's, Synthroid with levothyroxine's, and Vistaril, which ChEMBL names two hydroxyzine salts, with hydroxyzine's. Ventolin HFA's ingredient, albuterol, is Salbutamol at DDInter, which ChEMBL also names it. The reply names the ingredient. Glucophage and Plavix answer by a name their record states, as before. Combination brands name every ingredient and offer the missing calls, even for a partner or a search. An unanswered salt opens its verified base record and names that reading. A later page keeps the same total.",
   "verified": "Real name replies and synthetic DDInter rows; see tests/replies/drug/ddinter-brand-ingredient/README.md.",
   "replay": "drug/ddinter-brand-ingredient",
   "steps": [
@@ -59,18 +59,12 @@
         "openfda-label"
       ],
       "expect": {
-        "/status": "absent",
-        "/next/0/args": [
-          "--disable-sources",
-          "openfda-label",
-          "get",
-          "drug",
-          "CHEMBL1200879",
-          "--source",
-          "chembl"
-        ]
-      },
-      "exit": 1
+        "/status": "complete",
+        "/result/identity/id": "DDInter9031",
+        "/sources/0/notices/*/message": {
+          "includes": "Read warfarin sodium as Warfarin."
+        }
+      }
     },
     {
       "run": [

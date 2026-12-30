@@ -9,6 +9,6 @@ steps:
       /status: partial
       /result/items/0/name: Atilotrelvir
       /sources/0/notices/*/message:
-        includes: "FDA's current listing could not be read, so other ingredients of Lotrel may be missing. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride."
+        includes: "FDA's current listing could not be read, so other ingredients of Lotrel may be missing. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride. Could not tell which ingredient the record for Atilotrelvir covers."
       /next/0/args: [search, drug, amlodipine besylate, --limit, "2", --source, civic]
       /next/1/args: [search, drug, benazepril hydrochloride, --limit, "2", --source, civic]

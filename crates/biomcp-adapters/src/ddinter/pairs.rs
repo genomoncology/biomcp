@@ -149,13 +149,7 @@ pub(super) fn level_counts(pairs: &[Pair]) -> Box<[biomcp_types::DrugLevelCount]
     for pair in pairs {
         let level = pair.level();
         let name = level.map(biodata::Text::as_str);
-        let rank = match name {
-            Some("Major") => 0,
-            Some("Moderate") => 1,
-            Some("Minor") => 2,
-            Some(_) => 3,
-            None => 4,
-        };
+        let rank = level_rank(name);
         counts.entry((rank, name)).or_insert((level, 0)).1 += 1;
     }
     counts
@@ -185,4 +179,55 @@ fn attribution(origin: &Provenance) -> Result<biodata::Attribution, biodata::Err
         record.url = Some(Text::new(&format!("https://ddinter.scbdd.com{path}"))?);
         record
     })
+}
+
+#[cfg(feature = "fetch")]
+fn level_rank(name: Option<&str>) -> u8 {
+    match name {
+        Some("Major") => 0,
+        Some("Moderate") => 1,
+        Some("Minor") => 2,
+        Some(_) => 3,
+        None => 4,
+    }
+}
+
+/// Route labels in the local name index.
+#[cfg(feature = "fetch")]
+pub fn is_route(title: &str) -> bool {
+    title.split_once(" (").is_some_and(|(_, form)| {
+        matches!(
+            form.trim_end_matches(')'),
+            "topical" | "ophthalmic" | "nasal" | "otic" | "topical ophthalmic"
+        )
+    })
+}
+
+#[cfg(feature = "fetch")]
+pub(super) fn higher_forms(
+    forms: &mut Vec<biodata::DrugInteractionClaim>,
+    pairs: &[Pair],
+    other: &biomcp_types::DrugHeader,
+    current: Option<&biodata::Text>,
+) -> Result<(), biodata::Error> {
+    let Some(base) = other.name.as_ref() else {
+        return Ok(());
+    };
+    if base.as_str().contains('(') {
+        return Ok(());
+    }
+    let rank = level_rank(current.map(biodata::Text::as_str));
+    for pair in pairs {
+        let (Some(name), Some(level)) = (pair.partner_name(), pair.level()) else {
+            continue;
+        };
+        if level_rank(Some(level.as_str())) < rank
+            && let Some((root, _)) = name.split_once(" (")
+            && root.eq_ignore_ascii_case(base.as_str())
+            && !is_route(name)
+        {
+            forms.push(pair.claim()?.value);
+        }
+    }
+    Ok(())
 }

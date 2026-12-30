@@ -1,0 +1,106 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Oxymetazoline has three routes and no unqualified record. Offer all three.",
+  "verified": "December 30 review of DDInter names, replayed with synthetic pairs and IDs.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "oxymetazoline hydrochloride",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Could not tell which DDInter record covers oxymetazoline hydrochloride. Choose from Oxymetazoline (nasal), Oxymetazoline (ophthalmic) and Oxymetazoline (topical)."
+        },
+        "/next/0/args": [
+          "--disable-sources",
+          "mychem,openfda-label",
+          "get",
+          "drug",
+          "oxymetazoline (nasal)",
+          "interactions",
+          "--source",
+          "ddinter"
+        ],
+        "/next/1/args": [
+          "--disable-sources",
+          "mychem,openfda-label",
+          "get",
+          "drug",
+          "oxymetazoline (ophthalmic)",
+          "interactions",
+          "--source",
+          "ddinter"
+        ],
+        "/next/2/args": [
+          "--disable-sources",
+          "mychem,openfda-label",
+          "get",
+          "drug",
+          "oxymetazoline (topical)",
+          "interactions",
+          "--source",
+          "ddinter"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "oxymetazoline (nasal)",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Oxymetazoline (nasal)"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "oxymetazoline (ophthalmic)",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Oxymetazoline (ophthalmic)"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "oxymetazoline (topical)",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Oxymetazoline (topical)"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

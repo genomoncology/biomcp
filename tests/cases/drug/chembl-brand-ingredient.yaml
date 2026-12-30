@@ -176,7 +176,7 @@
       "expect": {
         "/status": "partial",
         "/sources/0/notices/*/message": {
-          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride. No matching ingredient record is shown. The same brand can contain a different drug in another country."
+          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride. Could not tell which ingredient the record for Atilotrelvir covers. The same brand can contain a different drug in another country."
         },
         "/next/0/args": {
           "includes_all_of": [

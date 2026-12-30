@@ -159,6 +159,9 @@ pub(super) fn stated_aliases<T>(
         let Some(stated) = found else {
             continue;
         };
+        if selected == DrugSource::Ddinter && source == DrugSource::Chembl {
+            evidence.vocabulary.push(stated.own.clone());
+        }
         evidence.substance |= stated.substance(input);
         let exact = !stated.ambiguous && stated.literal(input);
         evidence.veterinary |= exact && stated.veterinary();
@@ -283,6 +286,9 @@ pub(super) fn card(
         return None;
     };
     let mut stated = Stated::card(card);
+    if source == DrugSource::Mychem {
+        evidence.vocabulary.push(stated.own.clone());
+    }
     stated.trade = trade(card, input);
     evidence.substance |= substance_card(card, input);
     if unsettled || !usable(&out, source) || out.dropped {
@@ -409,6 +415,7 @@ pub(super) fn searched_group(out: &Outcome, source: DrugSource) -> Option<&Sourc
 #[derive(Clone, Copy)]
 pub(super) enum Retry<'a> {
     Plain,
+    Interaction,
     Preferred,
     Exact(Option<&'a SourceNotice>),
 }

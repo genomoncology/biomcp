@@ -1,0 +1,35 @@
+{
+  "feature": "drug-ddinter",
+  "story": "lidocaine and Exparel retain their own rows. Bupivacaine (liposome) lists this pair as Major.",
+  "verified": "December 30 review of DDInter pairs and public source replies.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "lidocaine",
+        "interactions",
+        "--partner",
+        "Exparel"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "Bupivacaine (liposome) lists this pair as Major."
+        }
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

@@ -1,0 +1,73 @@
+{
+  "feature": "drug-ddinter",
+  "story": "insulin human and lomefloxacin retain their own rows. Insulin human (isophane) lists this pair as Major.",
+  "verified": "December 30 review of DDInter pairs and public source replies.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "insulin human",
+        "interactions",
+        "--partner",
+        "lomefloxacin"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "Insulin human (isophane) lists this pair as Major."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "insulin human (isophane)",
+          "interactions",
+          "--partner",
+          "lomefloxacin",
+          "--source",
+          "ddinter"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "insulin human",
+        "interactions",
+        "--partner",
+        "Estrone"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/partner/name": "Estrone sulfate",
+        "/sources/0/notices/*/message": {
+          "includes": "Insulin human (isophane) lists this pair as Moderate."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "insulin human (isophane)",
+          "interactions",
+          "--partner",
+          "DDInter9424",
+          "--source",
+          "ddinter"
+        ]
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

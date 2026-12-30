@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "ddinter",
+  "url": "https://ddinter.scbdd.com/static/media/download/ddinter_downloads_code_B.csv",
+  "exchanges": [
+    {
+      "fetched": 1792886400,
+      "status": 200,
+      "content_type": "text/csv",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "DDInterID_A,Drug_A,DDInterID_B,Drug_B,Level\r\nDDInter9003,Synthetic Anchor Three,DDInter9004,Synthetic PartnerFour,Major\r\nDDInter9400,Insulin human,DDInter9004,Synthetic PartnerFour,Minor\r\nDDInter9401,Insulin human (isophane),DDInter9420,Lomefloxacin,Major\r\nDDInter9403,Benzylpenicillin,DDInter9004,Synthetic PartnerFour,Minor\r\nDDInter9404,Benzylpenicillin (potassium),DDInter9421,Heparin,Minor\r\nDDInter9405,Benzylpenicillin (sodium),DDInter9421,Heparin,Minor\r\nDDInter9410,Bupivacaine,DDInter9423,Ropivacaine,Moderate\r\nDDInter9411,Bupivacaine (liposome),DDInter9422,Lidocaine,Major\r\nDDInter9411,Bupivacaine (liposome),DDInter9423,Ropivacaine,Major\r\nDDInter9400,Insulin human,DDInter9425,Estrone sulfate,Moderate\r\nDDInter9401,Insulin human (isophane),DDInter9424,Estrone,Moderate\r\nDDInter9401,Insulin human (isophane),DDInter9425,Estrone sulfate,Moderate\r\n"
+      }
+    }
+  ]
+}

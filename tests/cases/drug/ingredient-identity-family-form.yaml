@@ -1,0 +1,60 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Overlapping words and a formulation in parentheses still identify a specific record.",
+  "verified": "December 30 review of DDInter names, replayed with synthetic pairs and IDs.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "insulin aspart protamine",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Insulin aspart (aspart protamine)"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "insulin lispro protamine",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Insulin lispro (protamine)"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "doxorubicin liposomal",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Doxorubicin (liposomal)"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

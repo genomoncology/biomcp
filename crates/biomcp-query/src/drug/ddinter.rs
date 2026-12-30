@@ -70,8 +70,9 @@ pub(super) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
     let deadline = command.deadline();
     let leg = cx.fetch.leg(&ddinter::SPEC, deadline).fresh(cx.fresh);
     let mut aliased = None;
+    let mut forms = Vec::new();
     let result = if interactions {
-        read_interactions(cx, query, &leg, &id, &mut out).map(|(found, alias)| {
+        read_interactions(cx, query, &leg, &id, &mut out, &mut forms).map(|(found, alias)| {
             aliased = alias;
             found
         })
@@ -107,7 +108,8 @@ pub(super) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
     out.sources
         .push(status::source(Source::Ddinter, leg.finish(), error));
     if let Some(found) = found {
-        let unavailable = !out.incomplete.is_empty();
+        let unavailable = !out.incomplete.is_empty() || !forms.is_empty();
+        offer_forms(query, &mut out, forms);
         status::item(&mut out, found, false, unavailable);
     }
     export_date(&mut out, error);
@@ -118,6 +120,65 @@ pub(super) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
     }
     command.finish(deadline.remaining());
     out
+}
+
+fn offer_forms(query: &DrugGet, out: &mut Outcome, forms: Vec<biodata::DrugInteractionClaim>) {
+    let biomcp_types::ReplyData::DrugInteractions {
+        body: Some(body), ..
+    } = &out.body
+    else {
+        return;
+    };
+    let Some(source) = out.sources.iter_mut().find(|s| s.source == Source::Ddinter) else {
+        return;
+    };
+    let mut calls = Vec::new();
+    for form in forms {
+        let (Some(name), Some(level)) = (&form.partner().name, form.level()) else {
+            continue;
+        };
+        source
+            .notices
+            .push(biomcp_types::SourceNotice::RequestGuidance {
+                data_date: None,
+                message: format!("{name} lists this pair as {level}.").into(),
+                retry_after_seconds: None,
+            });
+        // Each alternative is oriented from the unchanged record to the form.
+        let partner = form.anchor().id == body.identity.id;
+        let term = if name.as_str().contains(',') {
+            form.partner().id.to_string()
+        } else {
+            name.as_str().to_lowercase()
+        };
+        let Some(term) = crate::next::checked(
+            biodata::Text::new(&term),
+            Source::Ddinter,
+            &mut out.problems,
+        ) else {
+            continue;
+        };
+        let mut get = query.for_ingredient(term, partner);
+        if !partner && body.partners.len() > 1 {
+            let Some(exact) = crate::next::checked(
+                biodata::Text::new(&form.anchor().id.to_string()),
+                Source::Ddinter,
+                &mut out.problems,
+            ) else {
+                continue;
+            };
+            get = get.and_then(|q| q.for_ingredient(exact, true));
+        }
+        if let Some(get) = crate::next::checked(get, Source::Ddinter, &mut out.problems) {
+            calls.push(crate::next::Step::run(
+                StepKind::Disambiguate,
+                &[Source::Ddinter],
+                Request::GetDrug(get),
+                false,
+            ));
+        }
+    }
+    out.next.splice(..0, calls);
 }
 
 /// No DDInter identity answers the partner and none was refused.
@@ -137,14 +198,16 @@ fn read_interactions(
     leg: &biomcp_fetch::Leg<'_>,
     id: &biodata::DrugId,
     out: &mut Outcome,
+    forms: &mut Vec<biodata::DrugInteractionClaim>,
 ) -> Result<(bool, Option<super::aliases::Aliased>), biomcp_fetch::RequestError> {
-    let read = |partner: Option<&str>| {
-        ddinter::interactions(
+    let mut read = |partner: Option<&str>| {
+        ddinter::interactions_with_forms(
             leg,
             id,
             partner,
             query.section_limit().unwrap_or(5),
             query.section_offset().unwrap_or(0),
+            forms,
         )
     };
     let mut body = read(query.partner().map(|p| p.as_str()))?;

@@ -154,6 +154,11 @@ fn absent(cx: &Ctx<'_>, query: &DrugGet, unresolved: &Outcome, fresh: bool) -> O
             biomcp_types::SourceStatus::Ok,
         ));
     }
+    if out.drug_names.iter().any(super::gate::Name::has_choices) {
+        // The gate supplies the actual alternatives, not a generic miss.
+        status::item(&mut out, false, false, false);
+        return out;
+    }
     notice(
         &mut out,
         selected,
@@ -236,7 +241,13 @@ fn get_named_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
             resolved.evidence,
         )
     } else {
-        let retry = Retry::for_get(query.source(), out);
+        let retry = if query.source() == DrugSource::Ddinter
+            && query.sections() == [biomcp_types::DrugSection::Interactions]
+        {
+            Retry::Interaction
+        } else {
+            Retry::for_get(query.source(), out)
+        };
         let (found, stated, evidence) = with_aliases(
             &within(cx, deadline.remaining()),
             input,
@@ -546,7 +557,7 @@ pub(in crate::drug) fn lookup<T>(
     let retry = if selected == DrugSource::WhoEml {
         Retry::Preferred
     } else {
-        Retry::Plain
+        Retry::Interaction
     };
     let (found, _, mut evidence) = with_aliases(cx, input, selected, retry, |record, name, _| {
         if selected == DrugSource::WhoEml && record.is_some_and(|r| r.preferred() != Some(name)) {

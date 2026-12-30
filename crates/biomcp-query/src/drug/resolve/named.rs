@@ -102,12 +102,14 @@ pub(super) fn resolve_parts_from(
     let outs = resolve_named(cx, queries, unsettled, mode, &mut read);
     let NameRead {
         products_only,
+        product_label,
         stated,
         line,
     } = read;
     if !products || !queries.first().is_some_and(super::combination::applies) {
         return (outs, None);
     }
+    evidence.product_line |= product_label;
     if let Some(parts) = &stated {
         evidence.components.clone_from(parts);
     }
@@ -170,6 +172,7 @@ pub(super) fn unfinished(why: Reason) -> bool {
 struct NameRead {
     /// The name found no drug record, only product rows or none.
     products_only: bool,
+    product_label: bool,
     /// The one ingredient set of two or more the product rows sold under the name give.
     stated: Option<Vec<String>>,
     /// The different ingredient sets of products sold as the name (1428 review), and of those
@@ -181,6 +184,17 @@ impl NameRead {
     fn of(names: &MychemNames, typed: &str) -> Self {
         Self {
             products_only: names.products_only(),
+            // MyChem can file a trade name as a generic synonym on one drug
+            // while listing the product as "Brand (ingredient description)".
+            product_label: !names.named()
+                && names.sold_rows().any(|(brand, generic)| {
+                    brand.split_once(" (").is_some_and(|(prefix, suffix)| {
+                        prefix.eq_ignore_ascii_case(typed)
+                            && suffix
+                                .strip_suffix(')')
+                                .is_some_and(|s| s.eq_ignore_ascii_case(generic))
+                    })
+                }),
             stated: super::combination::stated(names, typed),
             line: super::combination::lines(names, typed),
         }
