@@ -11,27 +11,42 @@ const HOSTED_HELP: &str = "FDA does not allow automatic download. FDA downloads:
 const MONTHLY_NOTE: &str =
     "FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads";
 
-/// Biosimilars for which FDA names no reference product: those a search lists, and those it
-/// leaves out although they share the proper name of the reference it found.
-pub(super) struct Unlinked<'a> {
-    pub(super) listed: Vec<&'a PurpleBookPresentation>,
-    pub(super) omitted: Vec<&'a PurpleBookPresentation>,
+/// Products a search says more about than its rows do.
+pub(super) struct Beside<'a> {
+    /// Biosimilars it lists for which FDA names no reference product.
+    pub(super) unlinked: Vec<&'a PurpleBookPresentation>,
+    /// Such biosimilars it leaves out although they share the proper name of the reference it found.
+    pub(super) unlinked_omitted: Vec<&'a PurpleBookPresentation>,
+    /// Products it leaves out because they combine the ingredient asked with another.
+    pub(super) combined_omitted: Vec<&'a PurpleBookPresentation>,
+    /// The name asked.
+    pub(super) asked: &'a str,
 }
-impl Unlinked<'_> {
+impl Beside<'_> {
     fn sentences(&self) -> impl Iterator<Item = String> {
+        const UNLINKED: &str = "FDA names no reference product for ";
+        let combined = format!(
+            "Left out, as a combination of {} with another ingredient: ",
+            self.asked
+        );
         [
-            (&self.listed, ""),
-            (&self.omitted, ", so this search did not match it"),
+            (&self.unlinked, UNLINKED.to_owned(), "."),
+            (
+                &self.unlinked_omitted,
+                UNLINKED.to_owned(),
+                ", so this search did not match it.",
+            ),
+            (&self.combined_omitted, combined, "."),
         ]
         .into_iter()
-        .filter(|(rows, _)| !rows.is_empty())
-        .map(|(rows, effect)| {
+        .filter(|(rows, ..)| !rows.is_empty())
+        .map(|(rows, before, after)| {
             let names: BTreeSet<_> = rows
                 .iter()
                 .map(|row| format!("{} ({}, {})", row.name, row.proper_name, row.bla))
                 .collect();
             let names = names.into_iter().collect::<Vec<_>>().join("; ");
-            format!("FDA names no reference product for {names}{effect}.")
+            format!("{before}{names}{after}")
         })
     }
 }
@@ -42,7 +57,7 @@ pub(super) fn for_search(
     release_month: &str,
     full_roster: bool,
     empty: bool,
-    unlinked: &Unlinked<'_>,
+    beside: &Beside<'_>,
 ) -> SourceNotice {
     let unrefreshed = leg.is_fresh().then_some(if leg.is_offline() {
         Unrefreshed::Offline
@@ -61,7 +76,7 @@ pub(super) fn for_search(
     let note = legacy_note
         .as_deref()
         .or_else(|| (!needs_update).then_some(MONTHLY_NOTE));
-    let note = unlinked
+    let note = beside
         .sentences()
         .chain(note.map(Into::into))
         .collect::<Vec<String>>()

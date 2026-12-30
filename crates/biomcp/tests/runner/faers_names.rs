@@ -62,11 +62,12 @@ fn setup(mode: u8, extra: Value) -> Result<(Environment, Stub, mpsc::Sender<()>)
             if mode == 6 {
                 return Ok(json!({"meta":"malformed"}).to_string());
             }
+            // The 2024 selector is historical in the October 2026 FAERS release.
             if request.contains("&count=") {
-                return Ok(json!({"meta":{"last_updated":"2024-09-01"},"results":[{"term":"SYNTHETIC","count":2}]}).to_string());
+                return Ok(json!({"meta":{"last_updated":"2026-10-28"},"results":[{"term":"SYNTHETIC","count":2}]}).to_string());
             }
             let offset = u32::from(request.contains("skip=1"));
-            Ok(json!({"meta":{"last_updated":"2024-09-01","results":{"skip":offset,"limit":1,"total":2}},
+            Ok(json!({"meta":{"last_updated":"2026-10-28","results":{"skip":offset,"limit":1,"total":2}},
             "results":[{"safetyreportid":(100+offset).to_string(),"safetyreportversion":"1","receivedate":"20240102",
                 "serious":"1","patient":{"drug":[],"reaction":[]}}]}).to_string())
         },

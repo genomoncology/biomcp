@@ -1,0 +1,158 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele/CA127512?fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1798506637,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 205,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "@id": "http://reg.genome.network/allele/CA127512",
+  "communityStandardTitle": [
+    "NM_000041.4(APOE):c.388T>C (p.Cys130Arg)"
+  ],
+  "externalRecords": {
+    "ClinVarVariations": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/clinvar/variation/17864",
+        "RCV": [
+          "RCV000019448",
+          "RCV000292119",
+          "RCV000826089",
+          "RCV000845581",
+          "RCV000991302",
+          "RCV001262791",
+          "RCV001195807"
+        ],
+        "variationId": 17864
+      }
+    ],
+    "dbSNP": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/snp/429358",
+        "rs": 429358
+      }
+    ]
+  },
+  "genomicAlleles": [
+    {
+      "chromosome": "19",
+      "coordinates": [
+        {
+          "allele": "C",
+          "end": 44908684,
+          "referenceAllele": "T",
+          "start": 44908683
+        }
+      ],
+      "hgvs": [
+        "NC_000019.10:g.44908684T>C",
+        "CM000681.2:g.44908684T>C"
+      ],
+      "referenceGenome": "GRCh38",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000067"
+    },
+    {
+      "chromosome": "19",
+      "coordinates": [
+        {
+          "allele": "C",
+          "end": 45411941,
+          "referenceAllele": "T",
+          "start": 45411940
+        }
+      ],
+      "hgvs": [
+        "NC_000019.9:g.45411941T>C",
+        "CM000681.1:g.45411941T>C"
+      ],
+      "referenceGenome": "GRCh37",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000043"
+    },
+    {
+      "chromosome": "19",
+      "coordinates": [
+        {
+          "allele": "C",
+          "end": 50103781,
+          "referenceAllele": "T",
+          "start": 50103780
+        }
+      ],
+      "hgvs": [
+        "NC_000019.8:g.50103781T>C"
+      ],
+      "referenceGenome": "NCBI36",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000019"
+    },
+    {
+      "coordinates": [
+        {
+          "allele": "C",
+          "end": 7903,
+          "referenceAllele": "T",
+          "start": 7902
+        }
+      ],
+      "hgvs": [
+        "NG_007084.2:g.7903T>C"
+      ],
+      "referenceSequence": "http://reg.genome.network/refseq/RS000464"
+    }
+  ],
+  "transcriptAlleles": [
+    {
+      "MANE": {
+        "maneVersion": "1.5",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000252486.9:c.388T>C"
+          },
+          "RefSeq": {
+            "hgvs": "NM_000041.4:c.388T>C"
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000252486.3:p.Cys130Arg"
+          },
+          "RefSeq": {
+            "hgvs": "NP_000032.1:p.Cys130Arg"
+          }
+        }
+      }
+    },
+    {
+      "MANE": {
+        "maneVersion": "1.5",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000252486.9:c.388T>C"
+          },
+          "RefSeq": {
+            "hgvs": "NM_000041.4:c.388T>C"
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000252486.3:p.Cys130Arg"
+          },
+          "RefSeq": {
+            "hgvs": "NP_000032.1:p.Cys130Arg"
+          }
+        }
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

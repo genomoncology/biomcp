@@ -122,7 +122,14 @@ pub(in crate::drug) fn get_direct_with_name_state(
     query: &DrugGet,
 ) -> (Outcome, bool) {
     let mut unsettled = false;
-    let mut out = resolve_parts_from(cx, std::slice::from_ref(query), &mut unsettled, false).0;
+    let mut out = resolve_parts_from(
+        cx,
+        std::slice::from_ref(query),
+        &mut unsettled,
+        false,
+        &mut Default::default(),
+    )
+    .0;
     let out = out.pop().unwrap_or_else(|| {
         crate::status::empty(biomcp_types::ReplyData::Usage(
             biomcp_types::UsageError::argument("input".into()),
@@ -143,7 +150,7 @@ pub(super) fn renamed_parts(
         .iter()
         .map(|q| q.with_name(name.clone()).ok())
         .collect::<Option<Vec<DrugGet>>>()?;
-    Some(resolve_parts_from(cx, &renamed, unsettled, false).0)
+    Some(resolve_parts_from(cx, &renamed, unsettled, false, &mut Default::default()).0)
 }
 
 /// Whether a reply opened a record whose own name is `name`.

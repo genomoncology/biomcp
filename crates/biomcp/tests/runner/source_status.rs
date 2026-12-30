@@ -1,5 +1,5 @@
 //! Source status agrees with reasons in single and typed MCP replies.
-use super::{launch::Environment, mcp, network_stub::Stub};
+use super::{launch::Environment, mcp};
 use libtest_mimic::Trial;
 use serde_json::{Value, json};
 use std::fs;
@@ -328,11 +328,7 @@ fn diagnostic() -> Result<(), String> {
 fn hotspots() -> Result<(), String> {
     let mut failures = Vec::new();
     for mode in ["single", "typed"] {
-        let stub = Stub::for_sources(
-            &["myvariant.info", "www.cancerhotspots.org"],
-            |_| "application/json",
-            super::variant_hotspots::body,
-        )?;
+        let stub = super::variant_hotspots::stub()?;
         let env = Environment::new().map_err(|e| e.to_string())?;
         let ca = env.root().join("synthetic-ca.pem");
         stub.retain(env.shared_root());

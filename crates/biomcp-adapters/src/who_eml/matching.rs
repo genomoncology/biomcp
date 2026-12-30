@@ -19,7 +19,8 @@ pub(super) fn matching_medicine<'a>(hits: &'a [DrugHeader], name: &str) -> Optio
         .then_some(first)
 }
 
-fn alternate_name(title: &str, name: &str) -> bool {
+/// Whether the listing title states this substance or its alternate name.
+pub fn alternate_name(title: &str, name: &str) -> bool {
     if DrugNameMatch::generic_name(title, name) {
         return true;
     }

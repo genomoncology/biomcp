@@ -1,6 +1,6 @@
 {
   "product": "BioMCP",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "platforms": "Linux, macOS, Windows",
   "platforms_detail": "Linux and macOS on x86_64 and arm64, and Windows on x86_64",
   "repo": "https://github.com/genomoncology/biomcp",

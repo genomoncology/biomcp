@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=1465976&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798499954,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 156,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["1465976"],"1465976":{"uid":"1465976","obj_type":"Indel","accession":"VCV001465976","accession_version":"VCV001465976.8","title":"NM_000374.5(UROD):c.399_401delinsCCA (p.Val134Gln)","variation_set":[{"measure_id":"1448801","variation_xrefs":[{"db_source":"ClinGen","db_id":"CA2573132409"},{"db_source":"dbSNP","db_id":"2148982736"}],"variation_name":"NM_000374.5(UROD):c.399_401delinsCCA (p.Val134Gln)","cdna_change":"c.399_401delinsCCA","aliases":["p.Val134Gln"],"variation_loc":[{"status":"current","assembly_name":"GRCh38","chr":"1","band":"1p34.1","start":"45013716","stop":"45013718","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"45013716","display_stop":"45013718","assembly_acc_ver":"GCF_000001405.38","annotation_release":"","alt":"","ref":""},{"status":"previous","assembly_name":"GRCh37","chr":"1","band":"1p34.1","start":"45479388","stop":"45479390","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"45479388","display_stop":"45479390","assembly_acc_ver":"GCF_000001405.25","annotation_release":"","alt":"","ref":""}],"allele_freq_set":[],"variant_type":"Indel","canonical_spdi":"NC_000001.11:45013715:TGT:CCA","common_name":""}],"supporting_submissions":{"scv":["SCV004225766","SCV002256851","SCV007972147"],"rcv":["RCV001963850","RCV006975429"]},"germline_classification":{"description":"Pathogenic/Likely pathogenic","last_evaluated":"2025/10/25 00:00","review_status":"criteria provided, multiple submitters, no conflicts","fda_recognized_database":"","trait_set":[{"trait_xrefs":[{"db_source":"MedGen","db_id":"C3661900"}],"trait_name":"not provided"},{"trait_xrefs":[],"trait_name":"UROD-related disorder"}]},"clinical_impact_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"oncogenicity_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"record_status":"","gene_sort":"UROD","chr_sort":"01","location_sort":"00000000000045013716","variation_set_name":"","variation_set_id":"","genes":[{"symbol":"UROD","geneid":"7389","strand":"+","source":"submitted"}],"molecular_consequence_list":["missense variant","non-coding transcript variant"],"protein_change":"V134Q","fda_recognized_database":""}}}
+      }
+    }
+  ]
+}

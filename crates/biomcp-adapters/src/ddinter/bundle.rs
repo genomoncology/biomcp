@@ -8,7 +8,7 @@ use biomcp_types::{
     DrugCard, DrugHeader, DrugInteractions, DrugRecords, DrugSection, Section, Source,
 };
 use std::marker::PhantomData;
-const PAIRS: BundleSet<NativeRow> = BundleSet {
+pub(super) const PAIRS: BundleSet<NativeRow> = BundleSet {
     spec: &SPEC,
     name: "ddinter",
     parts: PARTS,
@@ -191,7 +191,9 @@ pub fn interactions(
                     content_revision: info
                         .content_revision
                         .as_deref()
-                        .and_then(|v| Text::new(v).ok()),
+                        .map(Text::new)
+                        .transpose()
+                        .map_err(|_| biomcp_fetch::CacheError::Limit)?,
                     retrieved: crate::received_date(info.retrieved_at),
                 },
             },

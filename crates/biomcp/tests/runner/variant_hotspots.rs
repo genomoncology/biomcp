@@ -11,12 +11,25 @@ pub(super) fn trials() -> Vec<Trial> {
         || candidate().map_err(Into::into),
     )]
 }
-fn candidate() -> Result<(), String> {
-    let stub = Stub::for_sources(
-        &["myvariant.info", "www.cancerhotspots.org"],
-        |_| "application/json",
+pub(super) fn stub() -> Result<Stub, String> {
+    Stub::for_sources(
+        &[
+            "myvariant.info",
+            "www.cancerhotspots.org",
+            "eutils.ncbi.nlm.nih.gov",
+        ],
+        |request| {
+            if request.contains("efetch.fcgi") {
+                "application/xml"
+            } else {
+                "application/json"
+            }
+        },
         body,
-    )?;
+    )
+}
+fn candidate() -> Result<(), String> {
+    let stub = stub()?;
     let environment = Environment::new().map_err(|e| e.to_string())?;
     let ca = environment.root().join("synthetic-ca.pem");
     stub.retain(environment.shared_root());
@@ -76,7 +89,10 @@ fn candidate() -> Result<(), String> {
         return Err("disabled hotspots did not skip before joins".into());
     }
     let requests = stub.finish()?;
-    if requests.len() != 2
+    if requests.len() != 3
+        || !requests
+            .iter()
+            .any(|(_, request)| request.contains(ARCHIVE))
         || !requests.iter().any(|(_, request)| {
             request.starts_with("GET /api/hotspots/single/byGene/BRAF HTTP/1.1")
         })
@@ -85,7 +101,19 @@ fn candidate() -> Result<(), String> {
     }
     Ok(())
 }
+pub(super) const ARCHIVE: &str = "efetch.fcgi?db=clinvar&id=13961&rettype=vcv";
+
 pub(super) fn body(request: &str) -> Result<String, String> {
+    if request.contains(ARCHIVE) {
+        let record: Value = serde_json::from_str(&super::launch::fixture_text(
+            "replies/variant/assertions/domains/clinvar/6a9b3417762c8df2c211a1274e35df0d0b977ecdeb574ebf4d16d85fd90a2def.json",
+        )?).map_err(|e| e.to_string())?;
+        let xml = record
+            .pointer("/exchanges/0/body/value")
+            .and_then(Value::as_str)
+            .ok_or("ClinVar body")?;
+        return Ok(xml.to_owned());
+    }
     if request.starts_with("GET /v1/variant/") {
         Ok(json!({"_id":"chr7:g.140753336A>T",
         "chrom":"7","hg38":{"start":140753336,"end":140753336},

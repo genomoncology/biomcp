@@ -1,0 +1,83 @@
+{
+  "feature": "drug-purple-book",
+  "story": "A search for one ingredient names the products that combine it with another in its notice, and lists and counts only the products of that ingredient. A comma before a property makes no combination, and neither do the groups or diseases of a vaccine.",
+  "live_check": "The Purple Book reads only the bundled or manually imported snapshot. Replay pins the calendar.",
+  "replay": "drug/purple-book-january-clock",
+  "steps": [
+    {
+      "run": ["search", "drug", "pembrolizumab", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 1,
+        "/result/items/*/name": ["Keytruda"],
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Left out, as a combination of pembrolizumab with another ingredient: Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph, BLA761467). FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads"
+      }
+    },
+    {
+      "run": ["search", "drug", "daratumumab", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 1,
+        "/result/items/*/name": ["Darzalex"],
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Left out, as a combination of daratumumab with another ingredient: Darzalex Faspro (daratumumab and hyaluronidase-fihj, BLA761145). FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads"
+      }
+    },
+    {
+      "run": ["search", "drug", "trastuzumab", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 6,
+        "/result/items/*/name": ["Kanjinti", "Ogivri", "Trazimera", "Herzuma", "Ontruzant", "Hercessi"],
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Left out, as a combination of trastuzumab with another ingredient: Herceptin Hylecta (trastuzumab and hyaluronidase-oysk, BLA761106); Phesgo (pertuzumab, trastuzumab, and hyaluronidase-zzxf, BLA761170). FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads"
+      }
+    },
+    {
+      "run": ["search", "drug", "pembrolizumab and berahyaluronidase alfa", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 1,
+        "/result/items/*/name": ["Keytruda Qlex"],
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads"
+      }
+    },
+    {
+      "run": ["search", "drug", "fecal microbiota", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 0,
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Products approved or designated after November 2026 are not included. FDA does not allow automatic download. Download the monthly CSV from https://purplebooksearch.fda.gov/downloads and run biomcp sync purple-book --file PATH."
+      }
+    },
+    {
+      "run": ["search", "drug", "Meningococcal Polysaccharide Vaccine", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 0,
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Products approved or designated after November 2026 are not included. FDA does not allow automatic download. Download the monthly CSV from https://purplebooksearch.fda.gov/downloads and run biomcp sync purple-book --file PATH."
+      }
+    },
+    {
+      "run": ["search", "drug", "smallpox", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 0,
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Products approved or designated after November 2026 are not included. FDA does not allow automatic download. Download the monthly CSV from https://purplebooksearch.fda.gov/downloads and run biomcp sync purple-book --file PATH."
+      }
+    },
+    {
+      "run": ["search", "drug", "berahyaluronidase alfa-pmph", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 0,
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Left out, as a combination of berahyaluronidase alfa-pmph with another ingredient: Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph, BLA761467). Products approved or designated after November 2026 are not included. FDA does not allow automatic download. Download the monthly CSV from https://purplebooksearch.fda.gov/downloads and run biomcp sync purple-book --file PATH."
+      }
+    },
+    {
+      "run": ["search", "drug", "Immune Globulin Infusion (Human)", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 1,
+        "/result/items/*/bla": ["BLA125105"],
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Left out, as a combination of Immune Globulin Infusion (Human) with another ingredient: Hyqvia (Immune Globulin Infusion (Human), 10% with Recombinant Human Hyaluronidase, BLA125402). FDA updates the list monthly. FDA downloads: https://purplebooksearch.fda.gov/downloads"
+      }
+    },
+    {
+      "run": ["search", "drug", "chloramphenicol", "--source", "purple-book"],
+      "expect": {
+        "/page/total": 0,
+        "/sources/0/notices/0/message": "This is the November 2026 Purple Book snapshot (2 months old). Left out, as a combination of chloramphenicol with another ingredient: Elase-chloromycetin (fibrinolysin and desoxyribonuclease combined [bovine], with chloramphenicol, BLA050294). Products approved or designated after November 2026 are not included. FDA does not allow automatic download. Download the monthly CSV from https://purplebooksearch.fda.gov/downloads and run biomcp sync purple-book --file PATH."
+      }
+    }
+  ]
+}

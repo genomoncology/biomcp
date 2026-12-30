@@ -56,8 +56,10 @@ pub(super) fn select(
     {
         guidance(DOCUMENT_DATES.into(), out);
     }
+    let mut identity = row.header();
+    identity.url = Some(source::application_url(&identity.id)?);
     out.body = (DrugApprovals {
-        identity: row.header(),
+        identity,
         products,
         source_updated: updated.map(Into::into),
         approvals,

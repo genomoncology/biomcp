@@ -19,6 +19,7 @@ struct ChemblRow {
     official: Vec<String>,
     /// Whether ChEMBL explicitly types the requested name as a research code.
     research_code: bool,
+    trade_name: bool,
 }
 impl ChemblRecord {
     /// ChEMBL molecule identifier.
@@ -37,6 +38,11 @@ impl ChemblRecord {
     pub fn research_code(&self) -> bool {
         self.0.research_code
     }
+    /// Whether the requested synonym is a ChEMBL trade name.
+    pub fn trade_name(&self) -> bool {
+        self.0.trade_name
+    }
+
     /// The identifier, names, preferred name and official synonyms, taken apart.
     pub fn into_parts(self) -> (String, Vec<biodata::Text>, Vec<String>, Vec<String>) {
         let row = self.0;
@@ -52,6 +58,14 @@ pub struct ChemblNames {
     pub received: u32,
     /// Molecules whose preferred name or a synonym is the name.
     pub molecules: Vec<ChemblRecord>,
+    evidence: super::name_record::NamePageEvidence,
+}
+
+impl ChemblNames {
+    /// Component relationships retained before exact-name filtering.
+    pub fn component_of(&self) -> &[(String, String, String)] {
+        &self.evidence.component_of
+    }
 }
 /// ChEMBL's name fields in MyChem: the ones ChEMBL's exact-name filters read.
 const CHEMBL_NAME_FIELDS: &str = "chembl.pref_name,chembl.molecule_synonyms.molecule_synonym";
@@ -78,6 +92,7 @@ pub fn chembl_names(
                 total: 0,
                 received: 0,
                 molecules: Vec::new(),
+                evidence: Default::default(),
             },
             problems: Vec::new(),
         });
@@ -98,13 +113,15 @@ pub fn chembl_names(
         .value;
     let total = reply.total;
     let received = reply.hits.len() as u32;
-    let mapped = chembl_records(reply, leg, query);
+    let mut evidence = super::name_record::NamePageEvidence::default();
+    let mapped = chembl_records(reply, leg, query, &mut evidence);
     Ok(crate::Mapped {
         refusals: mapped.refusals,
         value: ChemblNames {
             total,
             received,
             molecules: mapped.value,
+            evidence,
         },
         problems: mapped.problems,
     })
@@ -115,6 +132,7 @@ fn chembl_records(
     page: super::raw::Page,
     leg: &biomcp_fetch::Leg<'_>,
     query: &str,
+    evidence: &mut super::name_record::NamePageEvidence,
 ) -> crate::Mapped<Vec<ChemblRecord>> {
     let mut problems = crate::mapped::Problems {
         source: biomcp_types::Source::Mychem,
@@ -135,10 +153,17 @@ fn chembl_records(
             refusals = crate::Refusal::Refused;
             continue;
         }
-        let (_, _, rows) = super::map::components(
+        let (id, _, rows) = super::map::components(
             hit,
             &crate::drug_sources::components::on_leg(leg),
             &mut problems,
+        );
+        super::name_record::collect_page_evidence(
+            &id,
+            &rows,
+            query,
+            &query.to_lowercase(),
+            evidence,
         );
         for (_, c) in rows.iter().filter(|(component, _)| *component == "chembl") {
             let synonyms = || {
@@ -174,6 +199,7 @@ fn chembl_records(
                 names,
                 preferred: c.pref_name.clone().into_iter().collect(),
                 official: super::kinds::official(c),
+                trade_name: super::kinds::brands(c).iter().any(|n| exact(n)),
                 research_code: c.molecule_synonyms.iter().flatten().any(|synonym| {
                     synonym.syn_type.as_deref() == Some("RESEARCH_CODE")
                         && synonym.molecule_synonym.as_deref().is_some_and(exact)

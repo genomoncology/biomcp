@@ -57,7 +57,7 @@ impl Resolver for PublicResolver {
         Ok(addresses)
     }
 }
-fn public(ip: IpAddr) -> bool {
+pub(crate) fn public(ip: IpAddr) -> bool {
     match ip {
         IpAddr::V4(ip) => v4(ip),
         IpAddr::V6(ip) => v6(ip),

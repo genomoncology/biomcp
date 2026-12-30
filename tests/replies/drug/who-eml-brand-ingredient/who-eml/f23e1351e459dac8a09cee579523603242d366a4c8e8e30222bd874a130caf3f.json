@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "who-eml",
+  "url": "https://list.essentialmeds.org/?query=WARFARIN",
+  "exchanges": [
+    {
+      "fetched": 1798500940,
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "delay_ms": 1557,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "f23e1351e459dac8a09cee579523603242d366a4c8e8e30222bd874a130caf3f-0.bin"
+      }
+    }
+  ]
+}

@@ -393,14 +393,24 @@ fn source_total(query: Cursor<'_>, sources: &[biomcp_types::SourceOutcome]) -> O
         .zip(source.retrieved_count)
         .and_then(|(count, fetched)| (count > u64::from(fetched)).then_some(count))
 }
+pub(super) fn short_window(source: &biomcp_types::SourceOutcome) -> bool {
+    source
+        .count
+        .zip(source.retrieved_count)
+        .is_some_and(|(count, fetched)| count > u64::from(fetched))
+}
+
 /// Some source matched more than it returned, or still had graph pages.
 fn truncated(sources: &[biomcp_types::SourceOutcome]) -> bool {
     sources.iter().any(|s| {
-        s.count
-            .zip(s.retrieved_count)
-            .is_some_and(|(count, fetched)| count > u64::from(fetched))
+        short_window(s)
             || s.notices.iter().any(|n| match n {
                 biomcp_types::SourceNotice::GraphTruncated { .. } => true,
+                biomcp_types::SourceNotice::RequestGuidance { message, .. }
+                    if message.as_ref() == sources::NAME_WINDOW =>
+                {
+                    true
+                }
                 biomcp_types::SourceNotice::RequestGuidance { message, .. }
                     if s.source == Source::LitSense =>
                 {

@@ -1,0 +1,13 @@
+feature: trial-search
+story: Repeating the separate gene in a variant phrase searches the same trials and codons.
+live_check: public
+verified: Both spellings use the same recorded ClinicalTrials.gov request from the separate-gene case.
+replay: trial/variant-codon
+steps:
+  - run: [search, trial, --gene, BRAF, --variant, 'BRAF V600E', --limit, '10']
+    expect:
+      /status: complete
+      /page/total: 508
+      /sources/1/notices/1/input: BRAF V600E
+      /sources/1/notices/1/codon: [V600, V600X]
+      /result/items/*/nct_id: {includes: NCT01927419}

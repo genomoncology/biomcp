@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs745965536&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798512203,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 376,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":5,"total":1,"max_score":14.588772,"hits":[{"_id":"chr7:g.50470155A>G","_score":14.588772,"chrom":"7","clingen":{"caid":"CA4262070"},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"DDC"},"rsid":"rs745965536"},"hg38":{"end":50470155,"start":50470155},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"1955","position":"1144"},"cds":{"length":"1443","position":"1058"},"effect":"missense_variant","feature_id":"NM_000790.3","feature_type":"transcript","gene_id":"DDC","genename":"DDC","hgvs_c":"c.1058T>C","hgvs_p":"p.Leu353Pro","protein":{"length":"480","position":"353"},"putative_impact":"MODERATE","rank":"12","total":"15","transcript_biotype":"protein_coding"},{"cdna":{"length":"1841","position":"1030"},"cds":{"length":"1329","position":"944"},"effect":"missense_variant","feature_id":"NM_001242886.1","feature_type":"transcript","gene_id":"DDC","genename":"DDC","hgvs_c":"c.944T>C","hgvs_p":"p.Leu315Pro","protein":{"length":"442","position":"315"},"putative_impact":"MODERATE","rank":"11","total":"14","transcript_biotype":"protein_coding"},{"cdna":{"length":"1811","position":"1000"},"cds":{"length":"1299","position":"914"},"effect":"missense_variant","feature_id":"NM_001242887.1","feature_type":"transcript","gene_id":"DDC","genename":"DDC","hgvs_c":"c.914T>C","hgvs_p":"p.Leu305Pro","protein":{"length":"432","position":"305"},"putative_impact":"MODERATE","rank":"11","total":"14","transcript_biotype":"protein_coding"},{"cdna":{"length":"1721","position":"910"},"cds":{"length":"1209","position":"824"},"effect":"missense_variant","feature_id":"NM_001242888.1","feature_type":"transcript","gene_id":"DDC","genename":"DDC","hgvs_c":"c.824T>C","hgvs_p":"p.Leu275Pro","protein":{"length":"402","position":"275"},"putative_impact":"MODERATE","rank":"10","total":"13","transcript_biotype":"protein_coding"},{"cdna":{"length":"1676","position":"865"},"cds":{"length":"1164","position":"779"},"effect":"missense_variant","feature_id":"NM_001242889.1","feature_type":"transcript","gene_id":"DDC","genename":"DDC","hgvs_c":"c.779T>C","hgvs_p":"p.Leu260Pro","protein":{"length":"387","position":"260"},"putative_impact":"MODERATE","rank":"10","total":"13","transcript_biotype":"protein_coding"},{"cdna":{"length":"2070","position":"1259"},"cds":{"length":"1443","position":"1058"},"effect":"missense_variant","feature_id":"NM_001082971.1","feature_type":"transcript","gene_id":"DDC","genename":"DDC","hgvs_c":"c.1058T>C","hgvs_p":"p.Leu353Pro","protein":{"length":"480","position":"353"},"putative_impact":"MODERATE","rank":"12","total":"15","transcript_biotype":"protein_coding"}]}}]}
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+feature: variant-identity
+story: A delayed ClinVar check leaves the F2 identity complete and marks the unchecked number.
+live_check: Replay rs1799963 with the ClinVar archive delayed past the check deadline.
+replay: variant/rs-number-bare
+steps:
+  - run: [get, variant, rs1799963]
+    expect:
+      /status: complete
+      /result/candidates/0/record/id: chr11:g.46739505G>A
+      /result/candidates/0/identity/ids: [rs1799963, "clinvar:13310", CA325636]
+      /sources/2/source: clinvar
+      /sources/2/state: skipped
+      /sources/2/reason: deadline-exceeded
+      /sources/2/notices/0/message: BioMCP could not check every MyVariant number against ClinVar's description of the change.

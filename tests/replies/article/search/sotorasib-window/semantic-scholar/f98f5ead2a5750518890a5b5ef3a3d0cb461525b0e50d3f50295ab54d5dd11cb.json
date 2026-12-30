@@ -1,0 +1,422 @@
+{
+  "method": "GET",
+  "source": "semantic-scholar",
+  "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=AMG-510&limit=100&fields=externalIds%2Ctitle%2Cvenue%2Cyear%2CpublicationDate%2Cauthors",
+  "exchanges": [
+    {
+      "fetched": 1798505959,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "total": 100,
+          "data": [
+            {
+              "paperId": "0000000000000000000000000000000000000065",
+              "title": "Synthetic article 101"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000066",
+              "title": "Synthetic article 102"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000067",
+              "title": "Synthetic article 103"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000068",
+              "title": "Synthetic article 104"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000069",
+              "title": "Synthetic article 105"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000006a",
+              "title": "Synthetic article 106"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000006b",
+              "title": "Synthetic article 107"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000006c",
+              "title": "Synthetic article 108"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000006d",
+              "title": "Synthetic article 109"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000006e",
+              "title": "Synthetic article 110"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000006f",
+              "title": "Synthetic article 111"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000070",
+              "title": "Synthetic article 112"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000071",
+              "title": "Synthetic article 113"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000072",
+              "title": "Synthetic article 114"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000073",
+              "title": "Synthetic article 115"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000074",
+              "title": "Synthetic article 116"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000075",
+              "title": "Synthetic article 117"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000076",
+              "title": "Synthetic article 118"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000077",
+              "title": "Synthetic article 119"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000078",
+              "title": "Synthetic article 120"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000079",
+              "title": "Synthetic article 121"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000007a",
+              "title": "Synthetic article 122"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000007b",
+              "title": "Synthetic article 123"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000007c",
+              "title": "Synthetic article 124"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000007d",
+              "title": "Synthetic article 125"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000007e",
+              "title": "Synthetic article 126"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000007f",
+              "title": "Synthetic article 127"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000080",
+              "title": "Synthetic article 128"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000081",
+              "title": "Synthetic article 129"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000082",
+              "title": "Synthetic article 130"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000083",
+              "title": "Synthetic article 131"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000084",
+              "title": "Synthetic article 132"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000085",
+              "title": "Synthetic article 133"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000086",
+              "title": "Synthetic article 134"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000087",
+              "title": "Synthetic article 135"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000088",
+              "title": "Synthetic article 136"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000089",
+              "title": "Synthetic article 137"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000008a",
+              "title": "Synthetic article 138"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000008b",
+              "title": "Synthetic article 139"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000008c",
+              "title": "Synthetic article 140"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000008d",
+              "title": "Synthetic article 141"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000008e",
+              "title": "Synthetic article 142"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000008f",
+              "title": "Synthetic article 143"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000090",
+              "title": "Synthetic article 144"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000091",
+              "title": "Synthetic article 145"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000092",
+              "title": "Synthetic article 146"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000093",
+              "title": "Synthetic article 147"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000094",
+              "title": "Synthetic article 148"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000095",
+              "title": "Synthetic article 149"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000096",
+              "title": "Synthetic article 150"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000097",
+              "title": "Synthetic article 151"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000098",
+              "title": "Synthetic article 152"
+            },
+            {
+              "paperId": "0000000000000000000000000000000000000099",
+              "title": "Synthetic article 153"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000009a",
+              "title": "Synthetic article 154"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000009b",
+              "title": "Synthetic article 155"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000009c",
+              "title": "Synthetic article 156"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000009d",
+              "title": "Synthetic article 157"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000009e",
+              "title": "Synthetic article 158"
+            },
+            {
+              "paperId": "000000000000000000000000000000000000009f",
+              "title": "Synthetic article 159"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a0",
+              "title": "Synthetic article 160"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a1",
+              "title": "Synthetic article 161"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a2",
+              "title": "Synthetic article 162"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a3",
+              "title": "Synthetic article 163"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a4",
+              "title": "Synthetic article 164"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a5",
+              "title": "Synthetic article 165"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a6",
+              "title": "Synthetic article 166"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a7",
+              "title": "Synthetic article 167"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a8",
+              "title": "Synthetic article 168"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000a9",
+              "title": "Synthetic article 169"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000aa",
+              "title": "Synthetic article 170"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000ab",
+              "title": "Synthetic article 171"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000ac",
+              "title": "Synthetic article 172"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000ad",
+              "title": "Synthetic article 173"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000ae",
+              "title": "Synthetic article 174"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000af",
+              "title": "Synthetic article 175"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b0",
+              "title": "Synthetic article 176"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b1",
+              "title": "Synthetic article 177"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b2",
+              "title": "Synthetic article 178"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b3",
+              "title": "Synthetic article 179"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b4",
+              "title": "Synthetic article 180"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b5",
+              "title": "Synthetic article 181"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b6",
+              "title": "Synthetic article 182"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b7",
+              "title": "Synthetic article 183"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b8",
+              "title": "Synthetic article 184"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000b9",
+              "title": "Synthetic article 185"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000ba",
+              "title": "Synthetic article 186"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000bb",
+              "title": "Synthetic article 187"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000bc",
+              "title": "Synthetic article 188"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000bd",
+              "title": "Synthetic article 189"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000be",
+              "title": "Synthetic article 190"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000bf",
+              "title": "Synthetic article 191"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000c0",
+              "title": "Synthetic article 192"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000c1",
+              "title": "Synthetic article 193"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000c2",
+              "title": "Synthetic article 194"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000c3",
+              "title": "Synthetic article 195"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000c4",
+              "title": "Synthetic article 196"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000c5",
+              "title": "Synthetic article 197"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000c6",
+              "title": "Synthetic article 198"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000c7",
+              "title": "Synthetic article 199"
+            },
+            {
+              "paperId": "00000000000000000000000000000000000000c8",
+              "title": "Synthetic article 200"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

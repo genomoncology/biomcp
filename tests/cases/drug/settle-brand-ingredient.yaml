@@ -1,0 +1,371 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Check the current product before accepting a brand, on either side of an interaction. Preserve vaccine names, full fumarate names and the first page of a missing drug.",
+  "live_check": "Synthetic DDInter rows. Replay only.",
+  "verified": "Reported interactions and searches on December 28, 2026. The replay substitutes synthetic DDInter pairs. See the replay README.",
+  "replay": "drug/ddinter-brand-ingredient",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Levolet",
+        "interactions",
+        "--partner",
+        "Crizotinib"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Levolet. Read Levolet as levothyroxine. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "levothyroxine",
+            "interactions",
+            "--partner",
+            "Crizotinib"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Crizotinib",
+        "interactions",
+        "--partner",
+        "Levolet"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Levolet. Read Levolet as levothyroxine. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "Crizotinib",
+            "interactions",
+            "--partner",
+            "levothyroxine"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Flomax",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Flomax. Read Flomax as tamsulosin. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "tamsulosin",
+            "interactions"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Septrin",
+        "interactions",
+        "--partner",
+        "Warfarin"
+      ],
+      "expect": {
+        "/status": "absent",
+        "/sources/0/notices/*/message": {
+          "includes": "Septrin was not found under this name at the sources asked. Ask by another name or by its ingredients."
+        }
+      },
+      "exit": 1
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Septrin",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/*/message": {
+          "includes": "Septrin was not found under this name at the sources asked. Ask by another name or by its ingredients."
+        },
+        "/page/total": 0
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Kaletra",
+        "interactions",
+        "--partner",
+        "Apixaban",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Kaletra may be missing. Ask by the active ingredients."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Apixaban",
+        "interactions",
+        "--partner",
+        "Kaletra",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Kaletra may be missing. Ask by the active ingredients."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Breztri Aerosphere",
+        "interactions",
+        "--disable-sources",
+        "ndc,openfda-label,drugsfda"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing could not be read, so other ingredients of Breztri Aerosphere may be missing. Ask by the active ingredients."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Neosporin",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Neosporin names several products in FDA's current listing. Ingredients across the products include bacitracin zinc, lidocaine, neomycin, petrolatum, polymyxin b and 1 more."
+        },
+        "/next/0/kind": "disambiguate"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Tecfidera",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/items/0/name": "Dimethyl fumarate"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Vumerity",
+        "--source",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/*/message": {
+          "includes": "The search for \"Vumerity\" returned no rows. mychem record YIMYDTCOUQIDMT-SNAWJCMRSA-N supplies the name \"Diroximel fumarate\"; tried the selected source with that name. Returned rows and totals belong to the selected source."
+        },
+        "/page/total": 1,
+        "/result/items/0/name": "Diroximel fumarate"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Shingrix",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA describes Shingrix as one product. Its description does not establish a list of ingredients. Searched for Zoster Vaccine Recombinant, Adjuvanted. The same brand can contain a different drug in another country."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Comirnaty",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA describes Comirnaty as one product. Its description does not establish a list of ingredients. Searched for COVID-19 Vaccine, mRNA. The same brand can contain a different drug in another country."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Suboxone",
+        "interactions",
+        "--offset",
+        "100",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "naloxone",
+          "interactions",
+          "--limit",
+          "1",
+          "--source",
+          "ddinter"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Potassium chloride",
+        "interactions",
+        "--partner",
+        "Entresto"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Entresto is a combination product of sacubitril and valsartan. This reply covers only Sacubitril."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "Potassium chloride",
+            "interactions",
+            "--partner",
+            "valsartan"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Enzalutamide",
+        "interactions",
+        "--partner",
+        "Lotrel"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine and benazepril. This reply covers only Benazepril. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "Enzalutamide",
+            "interactions",
+            "--partner",
+            "amlodipine"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Timolol (ophthalmic)",
+        "interactions",
+        "--partner",
+        "Symbicort"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Symbicort is a combination product of budesonide and formoterol. This reply covers only Budesonide."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "Timolol (ophthalmic)",
+            "interactions",
+            "--partner",
+            "formoterol"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Ritalin",
+        "interactions",
+        "--disable-sources",
+        "mychem"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/notices/*/message": {
+          "includes": "Read Ritalin as methylphenidate."
+        },
+        "/page/total": 1
+      }
+    }
+  ]
+}

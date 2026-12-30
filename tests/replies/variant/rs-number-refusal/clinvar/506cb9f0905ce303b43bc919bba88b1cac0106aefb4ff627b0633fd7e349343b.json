@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=rs1114167641&retmode=json&retmax=50&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798499949,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 336,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"3","retmax":"3","retstart":"0","idlist":["2687553","1740537","428216"],"translationset":[],"translationstack":[{"term":"rs1114167641[All Fields]","field":"All Fields","count":"3","explode":"N"},"GROUP"],"querytranslation":"rs1114167641[All Fields]"}}
+      }
+    }
+  ]
+}

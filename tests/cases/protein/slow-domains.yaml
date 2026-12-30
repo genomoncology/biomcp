@@ -1,0 +1,69 @@
+{
+  "feature": "protein-domains-complexes",
+  "live_check": "public",
+  "story": "A domain question is answered when InterPro takes 10.5 seconds, and when it refuses after 15.7 seconds and answers the second request after 15.7 more: on the command line, over MCP and on a hosted server.",
+  "verified": "InterPro's replies to the exact page_size=25 request, received 2026-12-28 with their real waits; times and body SHA-256 are in tests/replies/protein/slow-domains/README.md. InterPro integrated entries are CC0 (https://interpro-documentation.readthedocs.io/en/latest/license.html).",
+  "replay": "protein/slow-domains",
+  "steps": [
+    {
+      "run": [
+        "protein",
+        "domains",
+        "P36888"
+      ],
+      "mcp": [
+        "protein",
+        "domains",
+        "P36888"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/state": "ok",
+        "/page/total": 12
+      }
+    },
+    {
+      "mcp": [
+        "protein",
+        "domains",
+        "P36888"
+      ],
+      "hosted": true,
+      "expect": {
+        "/status": "complete",
+        "/sources/0/state": "ok",
+        "/page/total": 12
+      }
+    },
+    {
+      "run": [
+        "protein",
+        "domains",
+        "P10721"
+      ],
+      "mcp": [
+        "protein",
+        "domains",
+        "P10721"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/sources/0/state": "ok",
+        "/page/total": 15
+      }
+    },
+    {
+      "mcp": [
+        "protein",
+        "domains",
+        "P10721"
+      ],
+      "hosted": true,
+      "expect": {
+        "/status": "complete",
+        "/sources/0/state": "ok",
+        "/page/total": 15
+      }
+    }
+  ]
+}

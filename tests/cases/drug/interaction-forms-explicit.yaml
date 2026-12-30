@@ -1,0 +1,33 @@
+{
+  "feature": "drug-ddinter",
+  "story": "An explicitly named form returns its own listed interaction without another form warning.",
+  "verified": "December 30 review of DDInter pairs and public source replies.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "lomefloxacin",
+        "interactions",
+        "--partner",
+        "Insulin human (isophane)"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/level": "Major"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

@@ -5,11 +5,13 @@ mod continuation;
 mod country;
 mod drug_terms;
 mod filters;
+mod registry_filter;
 use crate::{CtgovStudyType, CtgovTrialStatus, GeneInput, NctId, PartialDate, Text, TrialSex};
 pub use biomarker::NciBiomarkerUse;
 pub use capability::TrialFilter;
 pub use country::near as country_near;
 pub use filters::{PhaseFilter, SponsorRole, SponsorType, TrialPhaseFilter, TrialStatusFilter};
+pub use registry_filter::{is_registry_expression, registry_filter};
 use serde::{Deserialize, Serialize};
 const MAX_ALTERNATIVES: usize = 5;
 /// Search ClinicalTrials.gov or keyed NCI with native counts. NCI --facility matches exact organization names; a listed site is not necessarily enrolling.

@@ -1,0 +1,13 @@
+feature: trial-search
+story: A disabled registry does not claim to have searched the spellings of BRAF V600E.
+live_check: The registry is switched off before the request.
+steps:
+  - run: [search, trial, --variant, 'BRAF V600E', --disable-sources, ctgov]
+    exit: 4
+    is_error: true
+    expect:
+      /status: failed
+      /sources/0/source: ctgov
+      /sources/0/state: skipped
+      /sources/0/reason: disabled
+      /sources/0: {omits: [notices]}

@@ -10,6 +10,7 @@ use biomcp_fetch::{KeyUse, SourceSpec, Terms};
 use biomcp_types::Source;
 pub use bundle::{card, interactions, search, sync};
 use pairs::{PartRow, level_counts, partners};
+pub use pairs::{higher_forms, is_route};
 use raw::NativeRow;
 pub use record::to_interactions;
 use std::time::Duration;

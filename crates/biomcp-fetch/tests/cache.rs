@@ -59,6 +59,15 @@ fn exchange<T: Send>(
     body: &str,
     call: impl FnOnce() -> T + Send,
 ) -> T {
+    exchange_with(server, status, "", body, call)
+}
+fn exchange_with<T: Send>(
+    server: &Server,
+    status: u16,
+    headers: &str,
+    body: &str,
+    call: impl FnOnce() -> T + Send,
+) -> T {
     thread::scope(|scope| {
         let worker = scope.spawn(call);
         let request = server.next();
@@ -66,7 +75,7 @@ fn exchange<T: Send>(
             request.text.starts_with("GET /answer"),
             "Cache admission must perform only the expected network exchange"
         );
-        request.respond(status, "", body);
+        request.respond(status, headers, body);
         worker.join().unwrap()
     })
 }

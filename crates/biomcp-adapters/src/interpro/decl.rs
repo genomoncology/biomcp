@@ -11,7 +11,7 @@ pub(crate) static DECL: SourceDecl = SourceDecl {
         &[("page_size", Arg::Num(5))],
     ),
     components: &[],
-    auxiliary: &[],
+    auxiliary: &[&super::DOMAINS],
     bundles: &[],
     guidance: Guidance {
         deadline: Some(
@@ -19,7 +19,9 @@ pub(crate) static DECL: SourceDecl = SourceDecl {
             InterPro documents that some queries take minutes; this timeout does not establish an outage. Please \
             retry later or check https://www.ebi.ac.uk/interpro/. See https://interpro-documentation.readthedocs.io/en/latest/faq.html.",
         ),
-        quota: None,
+        quota: Some(
+            "InterPro is busy: BioMCP asks it one question at a time, and another one is still waiting for its answer. Ask again in about half a minute.",
+        ),
     },
     key: None,
 };

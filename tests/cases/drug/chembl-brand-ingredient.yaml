@@ -1,0 +1,204 @@
+{
+  "feature": "drug-native-sources",
+  "live_check": "public",
+  "story": "ChEMBL indexes Lotrel under benazepril and Symbicort under budesonide. Keep the matching record, say which ingredient it covers and offer a call for the other one.",
+  "verified": "Recorded public ChEMBL and CIViC replies on December 28, 2026, including the native Atilotrelvir match, with FDA directory and approval rows. See the replay README.",
+  "replay": "drug/ddinter-brand-ingredient",
+  "steps": [
+    {
+      "run": [
+        "get",
+        "drug",
+        "Lotrel",
+        "--source",
+        "chembl"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/header/id": "CHEMBL838",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride. This reply covers only BENAZEPRIL. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "amlodipine besylate",
+          "--source",
+          "chembl"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Symbicort",
+        "--source",
+        "chembl"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/header/id": "CHEMBL1370",
+        "/sources/0/notices/*/message": {
+          "includes": "Symbicort is a combination product of budesonide and formoterol fumarate. This reply covers only BUDESONIDE."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "formoterol fumarate",
+          "--source",
+          "chembl"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Lotrel",
+        "targets",
+        "indications",
+        "--source",
+        "chembl"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/parts/0/reply/status": "partial",
+        "/result/parts/0/reply/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride. This reply covers only BENAZEPRIL. The same brand can contain a different drug in another country."
+        },
+        "/result/parts/0/reply/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "amlodipine besylate",
+            "targets",
+            "--source",
+            "chembl"
+          ]
+        },
+        "/result/parts/1/reply/status": "partial",
+        "/result/parts/1/reply/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride. This reply covers only BENAZEPRIL. The same brand can contain a different drug in another country."
+        },
+        "/result/parts/1/reply/next/0/args": {
+          "includes_all_of": [
+            "get",
+            "drug",
+            "amlodipine besylate",
+            "indications",
+            "--source",
+            "chembl"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Lotrel",
+        "targets",
+        "--source",
+        "chembl"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride. This reply covers only BENAZEPRIL. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "amlodipine besylate",
+            "targets"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Lotrel",
+        "--source",
+        "chembl"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride. This reply covers only BENAZEPRIL. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "drug",
+            "amlodipine besylate",
+            "--source",
+            "chembl"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Symbicort",
+        "--source",
+        "chembl"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "Symbicort is a combination product of budesonide and formoterol fumarate. This reply covers only BUDESONIDE."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "drug",
+            "formoterol fumarate",
+            "--source",
+            "chembl"
+          ]
+        }
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Lotrel",
+        "--source",
+        "civic",
+        "--limit",
+        "2"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Lotrel. Other sources associate Lotrel with amlodipine besylate and benazepril hydrochloride. Could not tell which ingredient the record for Atilotrelvir covers. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": {
+          "includes_all_of": [
+            "search",
+            "drug",
+            "amlodipine besylate",
+            "--source",
+            "civic",
+            "--limit",
+            "2"
+          ]
+        },
+        "/next/1/args": [
+          "search",
+          "drug",
+          "benazepril hydrochloride",
+          "--limit",
+          "2",
+          "--source",
+          "civic"
+        ]
+      }
+    }
+  ]
+}

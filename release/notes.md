@@ -2,9 +2,25 @@
 
 BioMCP 1.0 retrieves source records for cancer care and human health research through the CLI and MCP. Upgrade existing `biomcp-cli` installations with their package manager.
 
+Drugs@FDA search rows and approvals now link to FDA’s application overview in `identity.url`. The application card carries the same link in `header.url`. Include `identity.url` in `--fields` or the MCP `fields` list to select the link in a search.
+
 From 1.0.1, when the install folder is not on your `PATH`, the Mac and Linux installer ends by saying so and prints the one line that fixes it for bash, zsh or fish. It also says when a different `biomcp` on your `PATH` will run instead. It never edits your shell's settings.
 
 From 1.0.1, the PyPI page for `biomcp-cli` says what BioMCP does and how to install it, and the MCP registry entry also lists the hosted server, https://biomcp.org/mcp.
+
+## Corrections to source replies
+
+- For two-drug brands such as Entresto and Symbicort, an interaction check that covers only one drug says `partial`, names both drugs and gives a command to check the other, even when you specify a partner. If BioMCP cannot read the current FDA listing for a brand, it keeps the interactions it found and warns that other ingredients may be missing.
+
+- When PubTator cannot retrieve a paper, you can still read the article summary and try again for the annotations.
+
+- Each link in a drug’s label history opens the DailyMed label for the date and version shown.
+
+- When a search uses several names for a drug, BioMCP warns if it could read only some of the matching articles.
+
+- Drug and device safety searches flag dates after the newest report in the FDA data and omit later months from the table.
+
+- Trial searches recognize alternative spellings of BRAF V600E and also look for changes at position 600 when you specify BRAF separately.
 
 ## Moving from biomcp-python 0.7.3
 
@@ -23,6 +39,8 @@ This changes what an existing setup gets:
 - `search_tools` no longer accepts `names`. Load one definition per call by `name`, and make parallel calls for several.
 
 Explicit configuration wins over the defaults, and flags win over configuration. The typed catalog has 18 tools: 13 entity tools (`gene`, `variant`, `disease`, `drug`, `trial`, `article`, `protein`, `pathway`, `phenotype`, `adverse_event`, `diagnostic`, `cell_line` and `study`) plus `biomcp`, `help`, `search`, `fetch` and `saved`. A server run with `--hosted` offers `saved` only when started with `--saved-folder`. An entity tool takes `action` and one object named after the action, for example `gene` with `{"action":"get","get":{"id":"BRAF"}}`. Every search takes its text as `query`, every get takes its record ID as `id`, and sections go in `section`; an ID, a section or any list argument may be one string or a list. The server also reads `input`, `text`, `name`, `keyword`, `keywords` and `sections` as the argument they mean, and section words are plain text it checks. Every registry command is reachable through a typed schema. Available tools and source choices follow the server's policy; use its `tools/list` response for the current catalog.
+
+From 1.0.4, an entity tool answers a call that can mean only one thing, and its reply says in `read_as` which call it answered. `{"search":{"condition":"melanoma"}}` needs no `action`, a trial search takes `drug` for `intervention`, several statuses, and a site's `city` or US `state` (with the United States as its country), an article search takes `title` in `fields`, and a protein action takes `id` or a `gene` with one reviewed protein. A call that could mean two things is still refused, as is one that couldn't be read without leaving out something you sent. If no protein is found for a gene, `not_read` names the call that was not read and why. The [MCP tools reference](../docs/reference/mcp-tools.md) lists every reading. A call that worked before gives the same reply as before.
 
 Typed MCP errors name tools, actions and fields. If you request CPIC recommendations or guidelines by drug alone, follow `next` to see the genes CPIC pairs with the drug and each pair's `cpiclevel`.
 
@@ -254,6 +272,7 @@ Drug-name searches also search the drug's other names by default: ClinicalTrials
 - A combination product's name, such as Percocet, Entresto or Excedrin Migraine, is `partial`: the reply names each ingredient and offers each as a next read, because no one drug record is the product's record.
 - A plain drug name, development code or class word is never a usage error. `get drug statin` answers `absent` and says what was tried.
 - Every command that takes a gene looks it up in HGNC first and searches under the approved symbol, so an alias such as HER2 or a previous symbol gives the answer its approved symbol gives. An alias several genes share gives `partial` and names those genes, and a failed lookup gives `partial` with the reason. `get protein` gives a gene symbol the same answer as its accession.
+- Looking up an rs number now finds ClinVar classifications for insertions and deletions such as CFTR F508del. BioMCP excludes classifications that belong to a different DNA change or a combination of changes, and flags reported matches it cannot confirm.
 - From 1.0.2, when `get variant` finds two or three candidates and a section was asked for, as in `get variant "MEFV M694V" clinvar`, each of them shows that section. BioMCP still chooses none. When every section was read, the reply is `complete`; it was `partial`. With more candidates it lists them, as before.
 - `get variant` reads a gene with a variant name in another form, such as `CFTR F508del`, `TP53 R213X` or `MTHFR 677C>T`, through the names ClinVar files for its records. BioMCP translates no name itself: one matching record is the answer with a notice, several are candidates in a `partial` reply, and a name ClinVar does not carry is `absent`.
 - A new source, `dbsnp` (NCBI dbSNP, labelled `open`), answers one question: which rsID an older rsID was merged into. When the variant sources hold no record for an rsID, `get variant` answers for the rsID dbSNP merged it into, with a notice, and still echoes the rsID asked.
@@ -312,6 +331,7 @@ Devices and diagnostics:
 - FDA PMA: `search diagnostic --source fda-pma --intended-use TEXT` matches the approval order's intended-use statement. `get diagnostic P... summary --find TEXT` returns the matching passages of FDA's safety and effectiveness summary with their fragment numbers, and summary text keeps its words whole. PMA and 510(k) pages carry `source_query`, the openFDA expression that matched. FDA PDF downloads ask for a PDF in the form FDA's servers accept, and a refusal names the document's URL and status.
 - FDA 510(k): `--aggregate product-code` counts the matching records by FDA product code, up to openFDA's 1,000 codes, and says whether the counts sum to the total. `--classification-name TEXT` matches FDA's device classification name. `get diagnostic DEN... --source fda-510k` reads a De Novo record, and rows show `decision_reading`, such as `de-novo-granted`, after `k_number`.
 - Drugs@FDA name searches, `get drug NAME approvals --source drugsfda` and `get drug NAME markets` also match openFDA's own `openfda.brand_name` and `openfda.generic_name` fields when `products` has no match (such as newly approved drugs whose product rows are not yet populated), preferring product matches when both exist; when a name still finds nothing in Drugs@FDA and an openFDA label for it states an application number, `next` offers that application number.
+- You can find FDA companion tests by a drug’s plain name, such as trastuzumab deruxtecan, and see which rows spell the name differently. Only three marker searches expand when the exact name is absent — MSI-H to MSI-High, CLDN18.2 to CLDN18, and BRCA to BRCA1 or BRCA2.
 - FDA companion diagnostics: rows of both FDA tables start with `row_date`, `diagnostic`, `indication`, `device` and `drug`; individual-table rows add `biomarker` and `biomarker_details`. Each of FDA's cells is stated once under that name, with the cell's links under `links` and the stored snapshot once per page as `result.snapshot`, so the per-row `cells` and `snapshot` are gone and `drug_applications` lists bare NDA/BLA IDs whose links are in `links.drug`. `--fields` narrows a row to the columns asked for. `--name` finds rows whose `diagnostic` or `drug` cell names a test or drug whole, in any case, and `name_match` says which. `diagnostic` and `indication` read as one line, so a test listed in both tables has one name. `--date-from`, `--date-to` and `--sort date` filter and order the whole list. A search by drug application includes the group-labeling rows. `--biomarker` matches a whole biomarker name in any case, so `PIK3CA` also finds `PIK3CA, AKT1, and PTEN` and cells with trailing spaces, and a row whose cell names it only as "Not NAME", such as "Not MSI-High", carries `biomarker_negated: true`; the group table, which has no biomarker cell, is named with the new `filter.unsupported` problem.
 - GTR: `--name` matches test names and `--condition` matches condition names, ignoring letter case and hyphens, with whole-word matches first and each row's `name_match` saying which. `--gene` with `--condition-id` returns tests that list both. Cards and rows carry `specimens`, `gene_count`, `method_categories` and the lab's state and postcode; cards add `laboratory_certifications`, `laboratory_address`, `laboratory_directors`, `order_url` and `test_url`. `sync gtr` now also downloads NCBI's GTR XML release, about 245 MB in all.
 - FDA device recalls: `--name TEXT` matches the recall's product description, `--classification` selects a recall class, and `--firm` is another name for `--manufacturer`. Rows carry `product_description` and `reason`; cards add `voluntary_mandated`, `initial_firm_notification`, `product_quantity`, `classified` and `reported`. Older recall numbers such as `Z-1192-03` appear and can be read, pages name each record they drop, and recall text joins line breaks into spaces.

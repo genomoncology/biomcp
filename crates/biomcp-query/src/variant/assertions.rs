@@ -184,6 +184,18 @@ pub(super) fn section(
 }
 struct AmbiguousClinvar(BTreeSet<ClinVarVariationId>);
 
+fn ambiguous_ids(rows: &[VariantHeader]) -> AmbiguousClinvar {
+    let ids = rows
+        .iter()
+        .flat_map(|row| row.identity.ids.iter())
+        .filter_map(|id| match id {
+            VariantId::ClinVarVariation(id) => Some(*id),
+            _ => None,
+        })
+        .collect();
+    AmbiguousClinvar(ids)
+}
+
 fn resolved(
     cx: &Ctx<'_>,
     query: &VariantAssertionsGet,
@@ -204,20 +216,29 @@ fn resolved(
         Ok(identity) => identity,
         Err(_) => return Ok(missing(query, Vec::new(), Vec::new(), None, false)),
     };
-    let found = super::identity::read(cx, &identity, deadline);
+    let mut found = super::identity::read(cx, &identity, deadline);
+    // A selected VCV is the caller's own archive. A known CAid can answer independently.
+    let selected = matches!(query.assertion(), Some(biomcp_types::AssertionId::Vcv(_)));
+    let independent = query.source() == AssertionSource::Erepo
+        && matches!(select(query.source(), &found.rows), Selection::Found(_));
+    if !selected && !independent {
+        let failure = super::stated::join(cx, &identity, Some(query), deadline, &mut found);
+        if query.source() == AssertionSource::Clinvar
+            && let Some(section) = checked_section(query, &mut found, failure)
+        {
+            return Ok((
+                section,
+                found.sources,
+                found.problems,
+                found.local,
+                found.dropped,
+            ));
+        }
+    }
     let id = match select(query.source(), &found.rows) {
         Selection::Found(id) => id,
         Selection::Ambiguous if query.source() == AssertionSource::Clinvar => {
-            let ids = found
-                .rows
-                .iter()
-                .flat_map(|row| row.identity.ids.iter())
-                .filter_map(|id| match id {
-                    VariantId::ClinVarVariation(id) => Some(*id),
-                    _ => None,
-                })
-                .collect();
-            return Err(AmbiguousClinvar(ids));
+            return Err(ambiguous_ids(&found.rows));
         }
         Selection::Missing | Selection::Ambiguous => {
             return Ok(missing(
@@ -234,20 +255,41 @@ fn resolved(
         Err(_) => return Ok(unreadable_selector(query.source(), found)),
     };
     let converted = query.with_input(input);
-    let (section, sources, problems, local, dropped) =
-        read(cx, &converted, deadline.after_stage(found.elapsed));
-    let mut all_sources = found.sources;
-    all_sources.extend(sources);
-    let mut all_problems = found.problems;
-    all_problems.extend(problems);
+    let stage = deadline.after_stage(found.elapsed);
+    let (section, sources, problems, local, dropped) = if independent {
+        let mut result = missing(query, Vec::new(), Vec::new(), None, false);
+        super::stated::alongside(cx, &identity, Some(query), deadline, &mut found, || {
+            result = read(cx, &converted, stage);
+        });
+        result
+    } else {
+        read(cx, &converted, stage)
+    };
+    found.sources.extend(sources);
+    found.problems.extend(problems);
     Ok((
         section,
-        all_sources,
-        all_problems,
+        found.sources,
+        found.problems,
         found.local.or(local),
         found.dropped || dropped,
     ))
 }
+
+fn checked_section(
+    query: &VariantAssertionsGet,
+    found: &mut super::identity::Identity,
+    failure: Option<Reason>,
+) -> Option<Section<VariantAssertions>> {
+    if let [row] = found.rows.as_mut_slice()
+        && let Some(section) = row.sections.as_mut().and_then(|s| s.clinvar.take())
+    {
+        return Some(section);
+    }
+    // A usage error cannot carry source outcomes. Disclose a failed refresh instead.
+    failure.map(|reason| Section::unavailable(query.source().source(), reason))
+}
+
 fn native_id(source: AssertionSource, id: &VariantId) -> bool {
     matches!(
         (source, id),
@@ -345,21 +387,37 @@ fn missing(
         dropped,
     )
 }
-type FetchedAssertions = (
-    (
-        Vec<biomcp_types::VariantAssertion>,
-        Option<biomcp_types::SourceRecord>,
-        biodata::ClinvarVariationTitle,
-    ),
-    Option<biodata::ClinvarIncluded>,
-    Vec<biomcp_types::Problem>,
-    biomcp_adapters::Refusal,
-);
+pub(super) fn archive_section(
+    query: &VariantAssertionsGet,
+    archive: biomcp_adapters::clinvar::Assertions,
+) -> Section<VariantAssertions> {
+    let record = match archive.archive {
+        Ok(Some(vcv)) => archived(vcv),
+        Ok(None) => None,
+        // An archive ClinVar served unreadably still names the asked record.
+        Err(_) => biomcp_types::SourceRecord::asked(None, query.input().source_id().as_ref()),
+    };
+    let data = page(query, archive.rows, archive.included_only, archive.label);
+    section_data(query, data, record)
+}
+
+fn section_data(
+    query: &VariantAssertionsGet,
+    data: VariantAssertions,
+    record: Option<biomcp_types::SourceRecord>,
+) -> Section<VariantAssertions> {
+    let source = query.source().source();
+    if data.page.total == 0 && data.included_only.is_none() {
+        Section::Empty { source, record }
+    } else {
+        Section::Data { source, data }
+    }
+}
 
 fn fetch_source(
     leg: &biomcp_fetch::Leg<'_>,
     query: &VariantAssertionsGet,
-) -> Result<FetchedAssertions, biomcp_fetch::RequestError> {
+) -> Result<biomcp_adapters::Mapped<Section<VariantAssertions>>, biomcp_fetch::RequestError> {
     let native = query.input().source_id();
     let input = native.as_ref();
     let selection = query
@@ -372,32 +430,19 @@ fn fetch_source(
             query.input().versioned_vcv(),
             selection,
         )
-        .map(|mapped| {
-            let record = match mapped.value.archive {
-                Ok(Some(vcv)) => archived(vcv),
-                Ok(None) => None,
-                // An archive ClinVar served unreadably still names the asked record.
-                Err(_) => biomcp_types::SourceRecord::asked(None, input),
-            };
-            (
-                (mapped.value.rows, record, mapped.value.label),
-                mapped.value.included_only,
-                mapped.problems,
-                mapped.refusals,
-            )
+        .map(|mapped| biomcp_adapters::Mapped {
+            value: archive_section(query, mapped.value),
+            problems: mapped.problems,
+            refusals: mapped.refusals,
         }),
         AssertionSource::Erepo => {
             biomcp_adapters::erepo::assertions(leg, input, selection).map(|mapped| {
-                (
-                    (
-                        mapped.value,
-                        None,
-                        biodata::ClinvarVariationTitle::default(),
-                    ),
-                    None,
-                    mapped.problems,
-                    mapped.refusals,
-                )
+                let data = page(query, mapped.value, None, Default::default());
+                biomcp_adapters::Mapped {
+                    value: section_data(query, data, None),
+                    problems: mapped.problems,
+                    refusals: mapped.refusals,
+                }
             })
         }
     }
@@ -422,23 +467,10 @@ fn read(
     let mut dropped = false;
     let mut problems = Vec::new();
     let section = match result {
-        Ok(((rows, record, label), included_only, mapped_problems, refusals)) => {
-            dropped = refusals == biomcp_adapters::Refusal::Refused;
-            problems = mapped_problems;
-            let data = page(query, rows, included_only, label);
-            if data.page.total == 0 && data.included_only.is_none() {
-                // An empty section names the archive ClinVar served, as the archive route's does;
-                // with no archive there is no such variation (1416).
-                Section::Empty {
-                    source: spec.source,
-                    record,
-                }
-            } else {
-                Section::Data {
-                    source: spec.source,
-                    data,
-                }
-            }
+        Ok(mapped) => {
+            dropped = mapped.refusals == biomcp_adapters::Refusal::Refused;
+            problems = mapped.problems;
+            mapped.value
         }
         Err(error) => Section::unavailable(
             spec.source,

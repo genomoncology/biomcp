@@ -29,8 +29,11 @@ pub(super) fn seed(env: &Environment) -> Result<PathBuf, String> {
     Ok(replay)
 }
 
-pub(super) fn trials() -> [Trial; 3] {
+pub(super) fn trials() -> [Trial; 4] {
     [
+        super::transcript::trial("diagnostic-cdx/literal-markers", || {
+            literal_markers().map_err(Into::into)
+        }),
         super::transcript::trial("diagnostic-cdx/copy-currency-match-and-empty", || {
             match_and_empty().map_err(Into::into)
         }),
@@ -46,6 +49,85 @@ pub(super) fn trials() -> [Trial; 3] {
 
 fn words(args: &[&str]) -> Vec<String> {
     args.iter().map(|word| (*word).to_owned()).collect()
+}
+
+/// Compare the CLI with literal words and phrases in the unfiltered FDA rows.
+/// FDA breaks ERBB2 and (HER2) across lines. Query each printed line and each
+/// individual token, including hyphenated names, without passing a control character.
+fn literal_markers() -> Check {
+    let env = Environment::new().map_err(|e| e.to_string())?;
+    let replay = fixtures().join("replies/diagnostic/cdx-group-join");
+    let globals = env.globals(Some(&replay), false);
+    command(&env, &words(&["sync", "fda-cdx"]), &globals, 0)?;
+    let search = |args: &[&str]| {
+        let mut request = words(&[
+            "search",
+            "diagnostic",
+            "--source",
+            "fda-cdx",
+            "--limit",
+            "50",
+        ]);
+        request.extend(words(args));
+        command(&env, &request, &globals, 0)
+    };
+    let mut cells = Vec::new();
+    for offset in (0..244).step_by(50) {
+        let page = search(&["--offset", &offset.to_string()])?;
+        for row in marker_rows(&page)? {
+            if let Some(text) = row.get("biomarker").and_then(Value::as_str) {
+                cells.push((
+                    row.get("index").ok_or("missing index")?.clone(),
+                    text.trim().to_uppercase(),
+                ));
+            }
+        }
+    }
+    if cells.len() != 235 {
+        return Err(format!(
+            "expected 235 individual markers, got {}",
+            cells.len()
+        ));
+    }
+    let delimiter = |c: char| !c.is_alphanumeric() && c != '-';
+    let mut names = std::collections::BTreeSet::new();
+    for (_, cell) in &cells {
+        names.extend(cell.lines().map(str::trim).filter(|line| !line.is_empty()));
+        names.extend(cell.split(delimiter).filter(|word| !word.is_empty()));
+    }
+    names.extend(["MSI-H", "CLDN18.2", "BRCA", "ANTI-A", "CLDN18.3"]);
+    for name in names {
+        let expected: Vec<_> = cells
+            .iter()
+            .filter(|(_, cell)| {
+                let has = |word: &str| cell.split(delimiter).any(|token| token == word);
+                match name {
+                    "MSI-H" => has("MSI-HIGH"),
+                    "CLDN18.2" => has("CLDN18"),
+                    "BRCA" => has("BRCA1") || has("BRCA2"),
+                    phrase if phrase.contains(delimiter) => cell.contains(phrase),
+                    word => has(word),
+                }
+            })
+            .map(|(index, _)| index)
+            .collect();
+        let page = search(&["--biomarker", name]).map_err(|e| format!("{name:?}: {e}"))?;
+        let actual: Vec<_> = marker_rows(&page)?
+            .iter()
+            .map(|row| row.get("index").ok_or("missing index"))
+            .collect::<Result<_, _>>()?;
+        if actual != expected || page.pointer("/page/total") != Some(&json!(expected.len())) {
+            return Err(format!("{name}: expected {expected:?}, got {actual:?}"));
+        }
+    }
+    Ok(())
+}
+
+fn marker_rows(page: &Value) -> Result<&[Value], String> {
+    page.pointer("/result/items")
+        .and_then(Value::as_array)
+        .map(Vec::as_slice)
+        .ok_or_else(|| "missing companion rows".to_owned())
 }
 
 fn single_copy_notice(reply: &Value) -> Result<&str, String> {

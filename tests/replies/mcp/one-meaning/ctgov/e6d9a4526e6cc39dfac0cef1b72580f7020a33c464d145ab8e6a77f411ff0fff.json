@@ -1,0 +1,77 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/version",
+  "exchanges": [
+    {
+      "fetched": 1798493215,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 85,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "apiVersion" : "2.0.5",
+  "dataTimestamp" : "2026-12-28T10:00:05"
+}
+      }
+    },
+    {
+      "fetched": 1798493218,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 95,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "apiVersion" : "2.0.5",
+  "dataTimestamp" : "2026-12-28T10:00:05"
+}
+      }
+    },
+    {
+      "fetched": 1798493220,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 95,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "apiVersion" : "2.0.5",
+  "dataTimestamp" : "2026-12-28T10:00:05"
+}
+      }
+    },
+    {
+      "fetched": 1798493222,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 82,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "apiVersion" : "2.0.5",
+  "dataTimestamp" : "2026-12-28T10:00:05"
+}
+      }
+    },
+    {
+      "fetched": 1798493224,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 49,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "apiVersion" : "2.0.5",
+  "dataTimestamp" : "2026-12-28T10:00:05"
+}
+      }
+    }
+  ]
+}

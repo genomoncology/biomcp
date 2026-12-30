@@ -11,7 +11,7 @@ pub(super) struct Widened {
 }
 
 /// A page token already belongs to one registry query, so continuing never widens again.
-pub(super) fn widen(query: &ResolvedSearch<TrialSearch>, gene: bool) -> Widened {
+pub(super) fn widen(query: &ResolvedSearch<TrialSearch>, gene: Option<&str>) -> Widened {
     let mut notices = Vec::new();
     if query.exact_term() || query.next_page().is_some() {
         return Widened {
@@ -20,17 +20,32 @@ pub(super) fn widen(query: &ResolvedSearch<TrialSearch>, gene: bool) -> Widened 
         };
     }
     let variant = query.variant().map(|typed| {
-        let spellings = VariantSpellings::of(typed.as_str(), gene);
-        match Text::new(&variant_terms(typed.as_str(), spellings.as_ref())) {
+        let term = typed.as_str().trim();
+        let (term, spellings, advice) = if let Some((symbol, change)) =
+            biomcp_types::VariantSearch::shorthand_fields(term)
+            && let Some(forms) = VariantSpellings::of(change, true)
+            && !forms.codon.is_empty()
+        {
+            // Without a separate gene, keep the original registry expression. The
+            // alternative spellings are advice, not terms sent in this search.
+            match gene {
+                None => (term, None, Some(phrase_notice(typed, symbol, &forms))),
+                Some(filter) if filter.eq_ignore_ascii_case(symbol) => (change, Some(forms), None),
+                Some(_) => (term, None, None),
+            }
+        } else {
+            (term, VariantSpellings::of(term, gene.is_some()), None)
+        };
+        match Text::new(&variant_terms(term, spellings.as_ref())) {
             Ok(terms) => {
-                notices.push(notice(typed, spellings.as_ref(), true));
+                notices.push(advice.unwrap_or_else(|| notice(typed, spellings.as_ref(), true)));
                 terms
             }
             Err(_) => typed.clone(),
         }
     });
     let criteria = query.criteria().map(|typed| {
-        let Some(spellings) = VariantSpellings::of(typed.as_str(), gene) else {
+        let Some(spellings) = VariantSpellings::of(typed.as_str(), gene.is_some()) else {
             return typed.clone();
         };
         match Text::new(&spellings.criteria_terms(typed.as_str())) {
@@ -44,6 +59,20 @@ pub(super) fn widen(query: &ResolvedSearch<TrialSearch>, gene: bool) -> Widened 
     Widened {
         query: query.with_variant_terms(variant, criteria),
         notices,
+    }
+}
+
+fn phrase_notice(typed: &Text, symbol: &str, forms: &VariantSpellings) -> SourceNotice {
+    SourceNotice::VariantSearch {
+        input: typed.clone(),
+        spellings: vec![typed.clone()].into(),
+        codon: Box::default(),
+        message: format!(
+            "Searched general text and eligibility criteria for {typed}. Add --gene {symbol} to search {} and codon forms {}. This changes which trials may match.",
+            forms.spellings.join(", "),
+            forms.codon.join(", ")
+        )
+        .into(),
     }
 }
 

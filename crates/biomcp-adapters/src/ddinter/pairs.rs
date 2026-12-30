@@ -50,11 +50,7 @@ impl Pair {
     pub(super) fn claim(
         &self,
     ) -> Result<crate::Mapped<biodata::DrugInteractionClaim>, biodata::Error> {
-        let anchor_id = if self.reversed {
-            self.native.id_b()
-        } else {
-            self.native.id_a()
-        };
+        let anchor_id = self.anchor_id();
         let mut origins = self.provenance.iter().map(attribution);
         let primary = origins.next().ok_or(biodata::Error::TextEmpty)??;
         let additional = origins.collect::<Result<Vec<_>, _>>()?;
@@ -71,6 +67,13 @@ impl Pair {
             value,
             problems,
         })
+    }
+    fn anchor_id(&self) -> &str {
+        if self.reversed {
+            self.native.id_b()
+        } else {
+            self.native.id_a()
+        }
     }
     /// Exact native partner ID, without a name join.
     pub(super) fn partner_id(&self) -> &str {
@@ -149,13 +152,7 @@ pub(super) fn level_counts(pairs: &[Pair]) -> Box<[biomcp_types::DrugLevelCount]
     for pair in pairs {
         let level = pair.level();
         let name = level.map(biodata::Text::as_str);
-        let rank = match name {
-            Some("Major") => 0,
-            Some("Moderate") => 1,
-            Some("Minor") => 2,
-            Some(_) => 3,
-            None => 4,
-        };
+        let rank = level_rank(name);
         counts.entry((rank, name)).or_insert((level, 0)).1 += 1;
     }
     counts
@@ -185,4 +182,106 @@ fn attribution(origin: &Provenance) -> Result<biodata::Attribution, biodata::Err
         record.url = Some(Text::new(&format!("https://ddinter.scbdd.com{path}"))?);
         record
     })
+}
+
+#[cfg(feature = "fetch")]
+fn level_rank(name: Option<&str>) -> u8 {
+    match name {
+        Some("Major") => 0,
+        Some("Moderate") => 1,
+        Some("Minor") => 2,
+        Some(_) => 3,
+        None => 4,
+    }
+}
+
+/// Route labels in the local name index.
+#[cfg(feature = "fetch")]
+pub fn is_route(title: &str) -> bool {
+    title.split_once(" (").is_some_and(|(_, form)| {
+        matches!(
+            form.trim_end_matches(')'),
+            "topical" | "ophthalmic" | "nasal" | "otic" | "topical ophthalmic"
+        )
+    })
+}
+
+#[cfg(feature = "fetch")]
+fn family(name: &str) -> &str {
+    name.split_once(" (").map_or(name, |(base, _)| base)
+}
+
+#[cfg(feature = "fetch")]
+fn accepts(selected: &biomcp_types::DrugHeader, typed: &str, id: &str, name: Option<&str>) -> bool {
+    let key = selected.id.to_string();
+    if key == id {
+        return true;
+    }
+    let (Some(shown), Some(candidate)) = (&selected.name, name) else {
+        return false;
+    };
+    let shown = shown.as_str();
+    let explicit = typed.eq_ignore_ascii_case(&key)
+        || (shown.contains(" (") && typed.eq_ignore_ascii_case(shown));
+    !explicit
+        && !is_route(shown)
+        && !is_route(candidate)
+        && family(shown).eq_ignore_ascii_case(family(candidate))
+}
+
+/// Compare exact pairs in the local index before paging. A row may name
+/// a different formulation on either or both sides, in either CSV order.
+#[cfg(feature = "fetch")]
+pub fn higher_forms(
+    leg: &biomcp_fetch::Leg<'_>,
+    body: &biomcp_types::DrugInteractions,
+    input: &str,
+    partner: &str,
+) -> Result<Vec<biodata::DrugInteractionClaim>, biomcp_fetch::RequestError> {
+    use biomcp_fetch::{CacheError, Find};
+    let left = &body.identity;
+    let Some(name) = &left.name else {
+        return Ok(Vec::new());
+    };
+    let mut forms = Vec::new();
+    let mut seen = std::collections::BTreeSet::new();
+    for right in &body.partners {
+        let Some(other) = &right.name else {
+            continue;
+        };
+        // The index holds both titles together. Check the complete names
+        // below, since a word match alone cannot establish identity.
+        let terms = format!("{} {}", family(name.as_str()), family(other.as_str()));
+        let (mut rows, _) = leg.stored_set_rows(&super::bundle::PAIRS, Find::Words(&terms))?;
+        rows.sort_by(|a, b| (&a.part, a.row).cmp(&(&b.part, b.row)));
+        let mut current = level_rank(None);
+        let mut candidates = Vec::new();
+        for row in rows {
+            let mut pair = Pair::published(row.value, &row.part, row.row);
+            let matches = |p: &Pair| {
+                accepts(left, input, p.anchor_id(), p.anchor_name())
+                    && accepts(right, partner, p.partner_id(), p.partner_name())
+            };
+            if !matches(&pair) {
+                pair.reversed = true;
+                if !matches(&pair) {
+                    continue;
+                }
+            }
+            let (a, b) = (pair.anchor_id(), pair.partner_id());
+            if a == left.id.to_string() && b == right.id.to_string() {
+                current = level_rank(pair.level().map(biodata::Text::as_str));
+            } else if seen.insert((a.to_owned(), b.to_owned())) {
+                candidates.push(pair);
+            }
+        }
+        for pair in candidates {
+            let rank = level_rank(pair.level().map(biodata::Text::as_str));
+            if rank < current {
+                forms.push(pair.claim().map_err(|_| CacheError::Limit)?.value);
+            }
+        }
+    }
+    forms.sort_by_key(|pair| level_rank(pair.level().map(biodata::Text::as_str)));
+    Ok(forms)
 }

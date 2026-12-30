@@ -45,9 +45,9 @@ impl Selection {
             _ => Source::ComplexPortal,
         }
     }
-    fn spec(&self) -> &'static biomcp_fetch::SourceSpec {
+    pub(super) fn spec(&self) -> &'static biomcp_fetch::SourceSpec {
         match self {
-            Self::Domains(_) => &interpro::SPEC,
+            Self::Domains(_) => &interpro::DOMAINS,
             _ => &complex_portal::SPEC,
         }
     }
@@ -82,10 +82,10 @@ impl Selection {
     }
 }
 pub(super) fn run(cx: &Ctx<'_>, q: Selection) -> Outcome {
-    let command = cx.fetch.command_deadline(cx.budget);
+    let command = cx.fetch.source_command_deadline(q.spec(), cx.budget);
     let deadline = command.deadline();
     let mut out = super::empty(q.empty());
-    if let Err(e) = read(cx, &q, deadline, &mut out) {
+    if let Err(e) = read(cx, &q, q.spec(), deadline, &mut out) {
         out.local = status::local(e);
         out.next.push(crate::next::Step::run(
             StepKind::Fresh,
@@ -109,10 +109,11 @@ fn restart(q: &Selection, out: &mut Outcome, mismatch: bool) {
 pub(super) fn read(
     cx: &Ctx<'_>,
     q: &Selection,
+    spec: &'static biomcp_fetch::SourceSpec,
     deadline: Deadline<'_>,
     out: &mut Outcome,
 ) -> Result<(), RequestError> {
-    let leg = cx.fetch.leg(q.spec(), deadline).fresh(cx.fresh);
+    let leg = cx.fetch.leg(spec, deadline).fresh(cx.fresh);
     if cx.fetch.disabled(q.source()) {
         let e = SourceError::disabled(q.source()).into();
         out.sources
@@ -199,12 +200,23 @@ fn load(
         }
         let result = Saved::fetch(q, &leg);
         let error = result.as_ref().err().copied();
-        let omitted = if matches!(q, Selection::Domains(_)) && result.is_ok() {
-            unintegrated_notice(&leg, q.accession())
-        } else {
-            None
+        let mut report = leg.take_report();
+        let omitted = match (q, &result) {
+            // A stored answer is whole without the count, so nobody waits for it.
+            (Selection::Domains(_), Ok(_)) if report.stale => Some(unintegrated(None)),
+            (Selection::Domains(_), Ok(_)) => unintegrated_notice(&leg, q.accession()),
+            _ => None,
         };
-        let mut source = status::source(q.source(), leg.finish(), error);
+        // A collection that could not be completed gave the caller no stored copy.
+        if error.is_some() && report.saved_after.take().is_some() {
+            report.stale = false;
+        }
+        let reused = matches!(q, Selection::Domains(_))
+            && report
+                .replies
+                .iter()
+                .any(|reply| reply.origin == biomcp_types::CopyOrigin::Cache);
+        let mut source = status::source(q.source(), report, error);
         source.notices.extend(omitted);
         let absent = mark_absence(q, &mut source, error.and_then(status::reason));
         out.sources.push(source);
@@ -221,7 +233,15 @@ fn load(
         };
         let size = saved.total() as u32;
         let pool = crate::publish::keep(
-            source_snapshot::publish(cx, &key, &saved, size, &out.sources, None, deadline),
+            source_snapshot::publish(
+                cx,
+                &key,
+                &saved::Kept::new(&saved, reused),
+                size,
+                &out.sources,
+                None,
+                deadline,
+            ),
             out,
         )?;
         (saved, pool.map(|p| p.info))
@@ -257,19 +277,28 @@ fn unintegrated_notice(
     leg: &biomcp_fetch::Leg<'_>,
     id: &UniProtIsoform,
 ) -> Option<biomcp_types::SourceNotice> {
-    let count_leg = leg.sibling(&interpro::SPEC);
-    let count = interpro::unintegrated_count(&count_leg, id);
-    let message = match (count, count_leg.finish().stale) {
+    let count_leg = leg.sibling(leg.spec());
+    let count = count_leg.within(interpro::COUNT_WAIT, |leg| {
+        interpro::unintegrated_count(leg, id)
+    });
+    match (count, count_leg.finish().stale) {
         // Existing recordings predate this optional lookup.
         (Err(RequestError::Recording(biomcp_fetch::RecordError::Missing)), _) | (Ok(0), false) => {
-            return None;
+            None
         }
-        (Ok(count), false) => format!("Omitted {count} unintegrated member-database signatures."),
-        _ => "The count of unintegrated member-database signatures is unavailable.".into(),
-    };
-    Some(biomcp_types::SourceNotice::RequestGuidance {
+        (Ok(count), false) => Some(unintegrated(Some(count))),
+        _ => Some(unintegrated(None)),
+    }
+}
+
+fn unintegrated(count: Option<u64>) -> biomcp_types::SourceNotice {
+    let message = count.map_or_else(
+        || "The count of unintegrated member-database signatures is unavailable.".into(),
+        |count| format!("Omitted {count} unintegrated member-database signatures."),
+    );
+    biomcp_types::SourceNotice::RequestGuidance {
         data_date: None,
         message: message.into(),
         retry_after_seconds: None,
-    })
+    }
 }

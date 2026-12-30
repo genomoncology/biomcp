@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "who-eml",
+  "url": "https://list.essentialmeds.org/?query=Coumadin",
+  "exchanges": [
+    {
+      "fetched": 1798500934,
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "delay_ms": 504,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "236203b50bb81d646293a8b96d2a36b9de9d025259b429566148b945faeda1f7-0.bin"
+      }
+    }
+  ]
+}

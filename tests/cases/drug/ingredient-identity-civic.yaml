@@ -1,0 +1,22 @@
+{
+  "feature": "drug-native-sources",
+  "story": "The one CIViC therapy for Lonsurf names both ingredients.",
+  "verified": "December 29 review, public name replies and synthetic interaction rows. See tests/replies/drug/ingredient-identity/README.md.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "Lonsurf",
+        "--source",
+        "civic"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/items/0/id": "834",
+        "/page/total": 1
+      }
+    }
+  ]
+}

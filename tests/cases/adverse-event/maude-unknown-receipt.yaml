@@ -1,0 +1,29 @@
+{
+  "feature": "maude-reports",
+  "story": "A zero for insulin pumps is partial when the newest MAUDE receipt cannot be read.",
+  "live_check": "The recorded empty search and release date are available. Withhold the latest-receipt reply to exercise the unreadable check.",
+  "replay": "adverse-event/maude-unknown-receipt",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "adverse-event",
+        "insulin pump",
+        "--source",
+        "maude",
+        "--received-from",
+        "2026-12-01",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/state": "ok",
+        "/sources/0/notices/*/message": {
+          "includes": "The newest receipt date could not be read. How far the data extend into the requested range is unknown."
+        }
+      }
+    }
+  ]
+}

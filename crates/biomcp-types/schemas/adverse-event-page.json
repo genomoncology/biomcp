@@ -126,7 +126,7 @@
           "description": "Explicit analyzed reaction selector semantics when a reaction was supplied."
         },
         "received_counts": {
-          "description": "Report counts per receipt year or month, oldest first, every period of the requested\nrange listed up to the source's last update; present only when a receipt-date aggregate\nwas requested.",
+          "description": "Report counts per receipt year or month, oldest first, for a receipt-date aggregate.\nPeriods beyond the newest known receipt are omitted.",
           "items": {
             "$ref": "#/$defs/Reply_AdverseEventReceivedCount"
           },
@@ -210,7 +210,7 @@
           "type": "integer"
         },
         "partial": {
-          "description": "The requested range, or the source's data as of its last update, covers only part of\nthis period.",
+          "description": "The requested range or the newest receipt cuts this period short.",
           "type": "boolean"
         },
         "received": {

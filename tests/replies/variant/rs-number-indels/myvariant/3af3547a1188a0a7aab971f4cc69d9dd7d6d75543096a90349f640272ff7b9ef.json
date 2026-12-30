@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs387906309&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798499933,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 637,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":2,"max_score":17.516996,"hits":[{"_id":"chr15:g.72346580_72346583dup","_score":17.516996,"chrom":"15","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"HEXA"},"rsid":"rs387906309"}},{"_id":"chr15:g.72346579_72346580dup","_score":1.9360237,"chrom":"15","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":3889}}]}
+      }
+    }
+  ]
+}

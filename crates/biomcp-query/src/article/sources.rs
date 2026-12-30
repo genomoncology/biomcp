@@ -136,6 +136,7 @@ fn note_request_limit(query: &ArticleSearch, names: &[SearchName], out: &mut Out
         .sources
         .iter_mut()
         .filter(|s| matches!(s.source, Source::SemanticScholar | Source::LitSense))
+        .filter(|s| matches!(s.state, SourceState::Ok | SourceState::Stale))
     {
         source
             .notices
@@ -218,11 +219,17 @@ fn append_results(out: &mut Outcome, results: &[ResultLeg]) {
     }
     note_overlapping_counts(out, results);
 }
+pub(super) const NAME_WINDOW: &str =
+    "Some drug names matched more articles than BioMCP read. Narrow the search to reach them.";
+
 /// A source searched once per drug name states one count per name. One article can match
 /// several names, so those counts overlap; they are never added, and the page total counts
 /// the distinct articles read (0979).
 fn note_overlapping_counts(out: &mut Outcome, results: &[ResultLeg]) {
     for source in &mut out.sources {
+        if source.state == SourceState::Skipped {
+            continue;
+        }
         let legs: Vec<_> = results
             .iter()
             .filter(|r| r.outcome.source == source.source)
@@ -260,6 +267,14 @@ fn note_overlapping_counts(out: &mut Outcome, results: &[ResultLeg]) {
                 .into(),
                 retry_after_seconds: None,
             });
+        // The merged row has no single pair of counters. Keep the shortfall in the
+        // stored source notices so every page of this pool reports the same limit.
+        if legs
+            .iter()
+            .any(|leg| super::page::short_window(&leg.outcome))
+        {
+            source.guide(NAME_WINDOW);
+        }
     }
 }
 // Boolean providers receive one literal OR group. Sentence/ranked providers run each

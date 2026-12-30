@@ -2,6 +2,7 @@
 # One line per excused field of a wrapper: crates/NAME/src/FILE.rs::Type.field | REASON
 # One line per wrapper type: crates/NAME/src/FILE.rs::Type | KIND | REASON
 crates/biomcp-adapters/src/adverse_event_sources/received.rs::ReceivedPage | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/adverse_event_sources/received.rs::UnknownReceipt | adapter-result | signals that BioMCP could not establish the newest receipt for the requested release
 crates/biomcp-adapters/src/allele_registry/mod.rs::Resolution | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/allele_registry/mod.rs::Resolution.Rejected.0 | the Allele Registry's refusal code for the caller's notation, with the reference base it expected: a name-resolution outcome of the request, never kept as a fact about a variant
 crates/biomcp-adapters/src/alphagenome/score.rs::ScoreRequest | adapter-result | seeded: an adapter result or an exposed decode row
@@ -51,12 +52,15 @@ crates/biomcp-adapters/src/clingen/mod.rs::RegionFind.Id.0 | the ISCA region ide
 crates/biomcp-adapters/src/clingen/mod.rs::RegionFind.Overlap.0 | the chromosome of the GRCh38 interval the caller searched
 crates/biomcp-adapters/src/clingen/mod.rs::RegionFind.Overlap.1 | the start of the GRCh38 interval the caller searched
 crates/biomcp-adapters/src/clingen/mod.rs::RegionFind.Overlap.2 | the end of the GRCh38 interval the caller searched
+crates/biomcp-adapters/src/clinvar/allele.rs::Comparison | adapter-result | whether ClinVar confirms, disproves or leaves unresolved the match to the requested allele
 crates/biomcp-adapters/src/clinvar/mod.rs::Assertions | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/clinvar/names.rs::NameMatch | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/clinvar/names.rs::Names | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/clinvar/search.rs::SearchPage | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/clinvar/search.rs::SearchPage.consumed | native result positions BioMCP's paging used up, refused records included: paging
 crates/biomcp-adapters/src/clinvar/search.rs::SearchPage.excluded | candidates BioMCP withheld because the structured record did not confirm the asked change: a count BioMCP computes
+crates/biomcp-adapters/src/clinvar/stated.rs::Stated | adapter-result | the records one ClinVar search for an rs number returns, with what it left aside
+crates/biomcp-adapters/src/clinvar/stated.rs::Stated.unread | whether ClinVar's search matched more records than BioMCP read: paging
 crates/biomcp-adapters/src/complex_portal/mod.rs::Collection | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/complex_portal/mod.rs::Collection.native_total | the source's own search total before BioMCP selects and admits rows: paging
 crates/biomcp-adapters/src/complex_portal/mod.rs::Complex | adapter-result | seeded: an adapter result or an exposed decode row
@@ -163,6 +167,8 @@ crates/biomcp-adapters/src/fda_510k/counts.rs::ProductCodes.without_product_code
 crates/biomcp-adapters/src/fda_510k/mod.rs::Failure | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/fda_510k/mod.rs::Failure.identity_conflict | whether the reply named another exact identity than the one asked: a reply status
 crates/biomcp-adapters/src/fda_cdx/search.rs::Search | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/fda_cdx/search.rs::Search.biomarker_notice | BioMCP's sentence on how it read a marker shorthand such as MSI-H
+crates/biomcp-adapters/src/fda_cdx/search.rs::Search.drug_notices | BioMCP's sentences naming a drug that FDA's list misspells, with the row
 crates/biomcp-adapters/src/fda_crl/map.rs::Letter | adapter-result | one openFDA complete response letter header paired with its served text
 crates/biomcp-adapters/src/fda_crl/map.rs::Letter.address_omitted | whether BioMCP omitted the letter's address block and salutation from served text
 crates/biomcp-adapters/src/fda_crl/mod.rs::Letters | adapter-result | bounded openFDA complete response letters fetched for a lookup
@@ -272,6 +278,7 @@ crates/biomcp-adapters/src/nci/mod.rs::Detail | adapter-result | seeded: an adap
 crates/biomcp-adapters/src/nci/mod.rs::Page | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/nci/mod.rs::Page.received | rows BioMCP counted on the received page before it refused malformed identities; NCI states no such number
 crates/biomcp-adapters/src/nci/mod.rs::Trial | adapter-result | seeded: an adapter result or an exposed decode row
+crates/biomcp-adapters/src/ndc.rs::Listing | name-resolution | directory ingredient sets and coverage for resolving a typed name, never a published drug record
 crates/biomcp-adapters/src/ols/ancestors.rs::Ancestors | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::DescendantLookup | adapter-result | seeded: an adapter result or an exposed decode row
 crates/biomcp-adapters/src/ols/descendants.rs::Descendants | adapter-result | seeded: an adapter result or an exposed decode row

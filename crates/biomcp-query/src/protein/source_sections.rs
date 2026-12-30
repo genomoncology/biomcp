@@ -5,10 +5,10 @@ use super::{
     source_relations::{self, Selection},
 };
 use crate::{Ctx, Outcome, status};
-use biomcp_adapters::string_db;
+use biomcp_adapters::{interpro, string_db};
 use biomcp_fetch::{Deadline, SourceError};
 use biomcp_types::{
-    ProteinCardItem, ProteinDomainsQuery, ProteinGet, ProteinRelationQuery, ProteinSection,
+    ProteinCardItem, ProteinDomainsQuery, ProteinGet, ProteinRelationQuery, ProteinSection, Reason,
     ReplyData, Section, Source, Status,
 };
 pub(super) fn supplement(
@@ -49,7 +49,12 @@ pub(super) fn supplement(
             selections.push(Selection::Complexes(query));
         }
         for selection in selections {
-            apply(item, out, page(cx, &selection, deadline));
+            // Beside other sections InterPro keeps its short limit, so it never holds them up.
+            let spec = match selection {
+                Selection::Domains(_) if !domains_alone(q) => &interpro::SPEC,
+                _ => selection.spec(),
+            };
+            apply(item, out, page(cx, &selection, spec, deadline));
         }
         if wants(q, ProteinSection::Interactions) {
             interactions(cx, q, item, out, deadline);
@@ -174,9 +179,57 @@ fn apply(item: &mut ProteinCardItem, out: &mut Outcome, result: Outcome) {
     );
 }
 
-fn page(cx: &Ctx<'_>, selection: &Selection, deadline: Deadline<'_>) -> Outcome {
+/// Whether the question is one protein's domains and nothing else, which waits for a slow InterPro.
+pub(super) fn domains_alone(q: &ProteinGet) -> bool {
+    q.sections() == [ProteinSection::Domains] && q.input().len() == 1
+}
+
+/// Offer the command that waits for a slow InterPro where a card's short limit left domains unread.
+pub(super) fn domains_next(
+    q: &ProteinGet,
+    items: &[ProteinCardItem],
+    problems: &mut Vec<biomcp_types::Problem>,
+) -> Vec<crate::next::Step> {
+    if domains_alone(q) {
+        return Vec::new();
+    }
+    items
+        .iter()
+        .filter(|item| {
+            item.sections.as_ref().is_some_and(|sections| {
+                matches!(
+                    sections.domains,
+                    Some(Section::Unavailable {
+                        reason: Reason::DeadlineExceeded | Reason::Unavailable,
+                        ..
+                    })
+                )
+            })
+        })
+        .filter_map(|item| {
+            let id = item.header.as_ref()?.protein.accession.clone();
+            let query = ProteinDomainsQuery::new(id, q.section_limit());
+            crate::next::checked(query, Source::InterPro, problems)
+        })
+        .map(|query| {
+            crate::next::Step::run(
+                biomcp_types::StepKind::Section,
+                &[Source::InterPro],
+                biomcp_types::Request::ProteinDomains(query),
+                false,
+            )
+        })
+        .collect()
+}
+
+fn page(
+    cx: &Ctx<'_>,
+    selection: &Selection,
+    spec: &'static biomcp_fetch::SourceSpec,
+    deadline: Deadline<'_>,
+) -> Outcome {
     let mut out = super::empty(selection.empty());
-    if let Err(e) = source_relations::read(cx, selection, deadline, &mut out) {
+    if let Err(e) = source_relations::read(cx, selection, spec, deadline, &mut out) {
         out.local = status::local(e);
     }
     out

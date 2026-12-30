@@ -1,0 +1,42 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs1799963&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798390105,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "total": 1,
+          "hits": [
+            {
+              "_id": "chr11:g.46739505G>A",
+              "chrom": "11",
+              "dbsnp": {
+                "rsid": "rs1799963",
+                "gene": {
+                  "symbol": "F2"
+                }
+              },
+              "hg38": {
+                "start": 46739505,
+                "end": 46739505
+              },
+              "clingen": {
+                "caid": "CA325636"
+              },
+              "clinvar": {
+                "variant_id": 13310
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

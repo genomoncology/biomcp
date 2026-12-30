@@ -1,0 +1,19 @@
+feature: adverse-event-search
+story: A nonzero total and a monthly table both name the dates beyond the newest FAERS receipt.
+live_check: public
+verified: The openFDA search on 2026-12-28 returned 1,193 reports, 573 naming the product directly. The October daily count returned no matches. Only report headers and metadata are retained.
+replay: adverse-event/faers-last-receipt
+steps:
+  - run: [search, adverse-event, pembrolizumab, --exact-term, --received-from, '2026-09-01', --received-to, '2026-10-28', --limit, '1']
+    expect:
+      /status: partial
+      /page/total: 1193
+      /result/source_updated: '2026-10-28'
+      /sources/0/notices/*/message:
+        includes: The newest report in this data was received on 2026-09-30. The requested dates from 2026-10-01 through 2026-10-28 fall after that receipt.
+  - run: [search, adverse-event, pembrolizumab, --exact-term, --received-from, '2026-10-01', --received-to, '2026-10-31', --aggregate, received-month]
+    expect:
+      /status: partial
+      /result: {omits: [received_counts]}
+      /sources/0/notices/*/message:
+        includes: 'The newest report in this data was received on 2026-09-30. The requested dates from 2026-10-01 through 2026-10-31 fall after that receipt. The table omits 2026-10.'

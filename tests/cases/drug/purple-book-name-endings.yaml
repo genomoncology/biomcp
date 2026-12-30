@@ -1,0 +1,60 @@
+{
+  "feature": "drug-purple-book",
+  "story": "A proper name without the four letters FDA adds, or without FDA's prefix, finds its product. A prefixed product stays out of a search for another product's name.",
+  "live_check": "Offline shipped roster.",
+  "steps": [
+    {
+      "run": ["search", "drug", "vusolimogene oderparepvec", "--source", "purple-book", "--offline"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/name": ["TUDRIQEV"],
+        "/result/items/0/proper_name": "vusolimogene oderparepvec-wtpg"
+      }
+    },
+    {
+      "run": ["search", "drug", "trastuzumab deruxtecan", "--source", "purple-book", "--offline"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/proper_name": ["fam-trastuzumab deruxtecan-nxki"]
+      }
+    },
+    {
+      "run": ["search", "drug", "trastuzumab emtansine", "--source", "purple-book", "--offline"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/proper_name": ["ado-trastuzumab emtansine"]
+      }
+    },
+    {
+      "run": ["search", "drug", "ado-trastuzumab emtansine", "--source", "purple-book", "--offline"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/name": ["Kadcyla"]
+      }
+    },
+    {
+      "run": ["search", "drug", "trastuzumab", "--source", "purple-book", "--offline"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/name": ["Kanjinti", "Ogivri", "Trazimera", "Herzuma", "Ontruzant", "Hercessi"],
+        "/result/references/*/name": ["Herceptin"]
+      }
+    },
+    {
+      "run": ["search", "drug", "filgrastim", "--source", "purple-book", "--offline"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/name": ["Zarxio", "Filkri", "Nivestym", "Releuko", "Nypozi"],
+        "/result/references/*/name": ["Neupogen"]
+      }
+    },
+    {
+      "run": ["search", "drug", "Immune Globulin Intravenous, Human, 10% Solution", "--source", "purple-book", "--offline"],
+      "expect": {
+        "/status": "complete",
+        "/result/items/*/bla": ["BLA125822"],
+        "/result/items/0/proper_name": "Immune Globulin Intravenous, Human-kthm, 10% Solution"
+      }
+    }
+  ]
+}

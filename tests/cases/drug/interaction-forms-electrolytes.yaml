@@ -1,0 +1,48 @@
+{
+  "feature": "drug-ddinter",
+  "story": "The listed combination opens the electrolyte record.",
+  "verified": "December 30 pair review, with local synthetic DDInter identifiers and public product records.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "amiodarone",
+        "interactions",
+        "--partner",
+        "Golytely"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/level": "Major"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Golytely",
+        "interactions",
+        "--partner",
+        "amiodarone"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/level": "Major"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

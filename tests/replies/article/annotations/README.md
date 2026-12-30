@@ -7,3 +7,5 @@ Every `synthetic-*` directory contains edited or invented records for the named 
 PubTator3's checked reply has numeric `gene_id`, string `identifier` and document `id`, and independent title/abstract annotations. The local `BATCH_LIMIT` bounds each GET export, including DOI expansions. NCBI's previous export API documents GET batches up to100 (https://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/PubTatorCentral/api.html). The application limit is deliberately narrower; no provider maximum or numeric rate limit is inferred from that earlier endpoint.
 
 The original PMID17611497 example is captured and tested outside Git because its abstract is not CC BY.
+
+`retrieval-failure` pairs the saved PubMed card with the single HTTP 400 export reply reported on 2026-12-28 for PMID 33123537 (ticket 1702). The timestamp uses midnight UTC for the reported day. No latency was recorded.

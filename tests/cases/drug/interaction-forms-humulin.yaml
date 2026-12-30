@@ -1,0 +1,35 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Humulin N and lomefloxacin retain their own rows. Insulin human (isophane) lists this pair as Major.",
+  "verified": "December 30 review of DDInter pairs and public source replies.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Humulin N",
+        "interactions",
+        "--partner",
+        "lomefloxacin"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "Insulin human (isophane) lists this pair as Major."
+        }
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

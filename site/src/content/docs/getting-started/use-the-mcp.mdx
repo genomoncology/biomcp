@@ -7,7 +7,7 @@ description: "Add one address to Claude, ChatGPT or another AI app, sign in with
 goal: The reader connects BioMCP to an AI app and gets a first answer they can check.
 reader: Anyone who uses an AI app for biomedical research
 kind: how-to
-verified: 2026-12-21
+verified: 2026-12-27
 ---
 import PatientNotice from '../../../components/PatientNotice.astro';
 import Address from '../../../components/Address.astro';
@@ -16,19 +16,28 @@ BioMCP works inside the AI app you already use. It's free and there is nothing t
 
 ## Connect
 
-1. In your AI app's settings, find where you add a custom connector. Some apps call it a plugin or an MCP server.
+On a Claude Team or Enterprise plan, [start here](#on-a-claude-team-or-enterprise-plan) instead.
+
+1. In Claude, open [claude.ai/customize/connectors](https://claude.ai/customize/connectors), click "+ Add", then "Add custom connector". In another AI app's settings, find where you add a custom connector. Some apps call it a plugin or an MCP server.
 2. Name it BioMCP and paste this address:
 
    <Address url="https://biomcp.org/mcp" />
+
+   In Claude, the address comes first. Then click "Continue", check the name, keep "OAuth" as the sign-in method and click "Add".
 
 3. Sign in with Google when asked.
 4. Start a new chat, turn BioMCP on, and ask: "Use BioMCP to find one recruiting melanoma trial and give me its link."
 
 You're connected when the answer includes a ClinicalTrials.gov link.
 
-Can't find the setting? Follow your app's own instructions: [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [Gemini](https://support.google.com/gemini/answer/17209137) or [Claude Code](https://code.claude.com/docs/en/mcp). On a work account, an administrator may need to add BioMCP first.
+Can't find the setting? Follow your app's own instructions: [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [Gemini](https://support.google.com/gemini/answer/17209137) or [Claude Code](/getting-started/mcp-clients/#use-the-hosted-service-in-claude-code). On a work account, an administrator may need to add BioMCP first.
 
 By connecting, you accept the [terms](https://biomcp.org/terms). The [privacy policy](https://biomcp.org/privacy) says what is stored.
+
+### On a Claude Team or Enterprise plan
+
+1. An owner adds BioMCP once for everyone. Open [claude.ai/admin-settings/connectors](https://claude.ai/admin-settings/connectors), click "Add", then "Custom" and "Web". Paste the address above, click "Continue", keep "OAuth" as the sign-in method and click "Add".
+2. Each member opens [claude.ai/customize/connectors](https://claude.ai/customize/connectors), finds BioMCP and clicks "Connect". Then go on from step 3 above.
 
 ## Ask good questions
 
@@ -53,6 +62,7 @@ This service uses only sources whose terms allow commercial use. It leaves out A
 - **BioMCP doesn't appear.** Check the address, and check that BioMCP is turned on in the chat.
 - **The app answers without it.** Start your question with "Use BioMCP to".
 - **Sign-in keeps repeating.** Sign out on your [account page](https://biomcp.org/account), then connect again.
+- **In Claude Code, the sign-in page can't connect to localhost.** [Copy that page's address into the waiting sign-in](/getting-started/mcp-clients/#if-the-sign-in-page-cant-connect-to-localhost).
 - **A source didn't answer.** Wait a minute and ask again.
 
 Still stuck? [Get help](https://biomcp.org/support). To run BioMCP on your own computer, see [install](/getting-started/installation/).

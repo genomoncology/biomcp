@@ -8,11 +8,11 @@ pub fn to_annotations(
     reply: &[u8],
 ) -> Result<Vec<Vec<biodata::AnnotatedEntity>>, crate::ConvertError> {
     let export: raw::Export = crate::convert::json(reply)?;
-    export.saved()?;
+    export.checked()?;
     let mut problems = Vec::new();
     let mut refusals = crate::Refusal::None;
     Ok(export
-        .documents()
+        .documents
         .into_iter()
         .filter_map(crate::raw::Field::value)
         .map(|document| map::entities(document.id, &document, &mut problems, &mut refusals))
@@ -77,18 +77,12 @@ pub fn annotations(leg: &Leg<'_>, ids: &[Pmid]) -> Result<Vec<ArticleAnnotations
         .call(
             &EXPORT,
             Input::Params(&[("pmids", Arg::Ids(&names))]),
-            Read::<raw::Export>::json().filter_body(&|body| {
-                crate::article_rights::pubtator::filter(leg, body).or_else(|error| {
-                    if raw::Export::missing(body) {
-                        Ok(body.to_vec())
-                    } else {
-                        Err(error)
-                    }
-                })
-            }),
+            Read::<raw::Export>::json()
+                .validate_body(&raw::check_retrieval)
+                .filter_body(&|body| crate::article_rights::pubtator::filter(leg, body)),
         )?
         .value
-        .documents();
+        .documents;
     let malformed_identity = documents.iter().any(|v| v.as_ref().is_none());
     let mut results: Vec<_> = ids
         .iter()

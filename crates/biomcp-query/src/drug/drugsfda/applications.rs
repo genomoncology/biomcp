@@ -199,11 +199,13 @@ fn rows(query: &DrugSearch, page: &source::Page) -> Result<Box<[DrugFdaCandidate
     page.records
         .iter()
         .map(|row| {
-            if window {
-                row.approved_candidate()
+            let mut candidate = if window {
+                row.approved_candidate()?
             } else {
-                Ok(row.candidate())
-            }
+                row.candidate()
+            };
+            candidate.identity.url = Some(source::application_url(&candidate.id)?);
+            Ok(candidate)
         })
         .collect()
 }

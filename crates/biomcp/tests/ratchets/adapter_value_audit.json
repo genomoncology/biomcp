@@ -129,14 +129,6 @@
       "reason": "Neither rule, not a publisher value: The optional revision comes from internal bundle provenance; it is not an upstream row field."
     },
     {
-      "path": "crates/biomcp-adapters/src/ddinter/bundle.rs",
-      "site": "interactions: and_then ( | v | Text : : new ( v ) . ok ( )",
-      "maximum": 1,
-      "class": "legitimate_absence",
-      "owner": "ddinter",
-      "reason": "Neither rule, not a publisher value: The optional revision comes from internal bundle provenance; it is not an upstream row field."
-    },
-    {
       "path": "crates/biomcp-adapters/src/ema/mod.rs",
       "site": "fields: mapped : : text ( & id . to_string ( ) ) . ok ( )",
       "maximum": 1,

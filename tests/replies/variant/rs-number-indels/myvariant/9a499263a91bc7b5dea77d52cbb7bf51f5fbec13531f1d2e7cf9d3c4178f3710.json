@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs2148982736&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798499954,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 526,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":6,"total":1,"max_score":2.1827965,"hits":[{"_id":"chr1:g.45013716_45013718delinsCCA","_score":2.1827965,"chrom":"1","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":1465976},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"effect":"structural_interaction_variant","feature_id":"3GVQ:A_59-A_133:NM_000374.4","feature_type":"interaction","gene_id":"UROD","genename":"UROD","hgvs_c":"c.399_401delinsCCA","putative_impact":"HIGH","rank":"5","total":"10","transcript_biotype":"protein_coding"},{"effect":"structural_interaction_variant","feature_id":"3GVV:A_59-A_133:NM_000374.4","feature_type":"interaction","gene_id":"UROD","genename":"UROD","hgvs_c":"c.399_401delinsCCA","putative_impact":"HIGH","rank":"5","total":"10","transcript_biotype":"protein_coding"},{"effect":"structural_interaction_variant","feature_id":"3GVW:A_59-A_133:NM_000374.4","feature_type":"interaction","gene_id":"UROD","genename":"UROD","hgvs_c":"c.399_401delinsCCA","putative_impact":"HIGH","rank":"5","total":"10","transcript_biotype":"protein_coding"},{"cdna":{"length":"1408","position":"532"},"cds":{"length":"1104","position":"399"},"effect":"missense_variant","feature_id":"NM_000374.4","feature_type":"transcript","gene_id":"UROD","genename":"UROD","hgvs_c":"c.399_401delinsCCA","hgvs_p":"p.Val133Gln","protein":{"length":"367","position":"133"},"putative_impact":"MODERATE","rank":"5","total":"10","transcript_biotype":"protein_coding"},{"distance_to_feature":"2361","effect":"upstream_gene_variant","feature_id":"NM_024602.5","feature_type":"transcript","gene_id":"HECTD3","genename":"HECTD3","hgvs_c":"c.-2461_-2459delinsTGG","putative_impact":"MODIFIER","transcript_biotype":"protein_coding"},{"distance_to_feature":"2688","effect":"downstream_gene_variant","feature_id":"NM_020883.1","feature_type":"transcript","gene_id":"ZSWIM5","genename":"ZSWIM5","hgvs_c":"c.*4736_*4738delinsTGG","putative_impact":"MODIFIER","transcript_biotype":"protein_coding"},{"effect":"non_coding_transcript_exon_variant","feature_id":"NR_036510.1","feature_type":"transcript","gene_id":"UROD","genename":"UROD","hgvs_c":"n.582_584delinsCCA","putative_impact":"MODIFIER","rank":"5","total":"10","transcript_biotype":"pseudogene"}]}}]}
+      }
+    }
+  ]
+}

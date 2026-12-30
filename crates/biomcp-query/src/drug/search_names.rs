@@ -406,6 +406,7 @@ pub(super) fn phrase_found(cx: &Ctx<'_>, read: super::resolver::PhraseRead) -> F
 
 /// The ChEMBL molecules stating one name, read from MyChem's copy of ChEMBL.
 pub(super) struct ChemblCopy {
+    pub(super) components: Option<Vec<String>>,
     /// The molecules, or `None` when the read failed, was refused or was cut short.
     pub(super) molecules: Option<Vec<biomcp_adapters::mychem::ChemblRecord>>,
     pub(super) error: Option<RequestError>,
@@ -433,6 +434,7 @@ pub(super) fn chembl_copy(cx: &Ctx<'_>, input: &Text) -> ChemblCopy {
         Ok(mapped) => mapped,
         Err(_) => {
             return ChemblCopy {
+                components: None,
                 molecules: None,
                 error,
                 evidence,
@@ -442,7 +444,14 @@ pub(super) fn chembl_copy(cx: &Ctx<'_>, input: &Text) -> ChemblCopy {
     };
     let complete = mapped.refusals != biomcp_adapters::Refusal::Refused
         && u64::from(mapped.value.received) == mapped.value.total;
+    let components = match super::ingredients::by_component_of(mapped.value.component_of(), input) {
+        Some(super::ingredients::PageIngredients::Combination { ingredients, .. }) => {
+            Some(ingredients)
+        }
+        _ => None,
+    };
     ChemblCopy {
+        components,
         molecules: complete.then_some(mapped.value.molecules),
         error,
         evidence,

@@ -9,6 +9,7 @@ mod complexes;
 
 mod paging;
 mod retention;
+mod slow;
 
 pub(super) fn trials() -> Vec<Trial> {
     // The peers verify source request counts and runtime pool ownership while native pages and members are reconstructed.
@@ -23,6 +24,36 @@ pub(super) fn trials() -> Vec<Trial> {
         transcript_trial(crate::runner::pool_contract::MEMBERS.0, || {
             complexes::run().map_err(Into::into)
         }),
+        transcript_trial("protein-domains-complexes/slow-stored-copy", || {
+            slow::stored().map_err(Into::into)
+        }),
+        transcript_trial("protein-domains-complexes/slow-stored-day", || {
+            slow::day().map_err(Into::into)
+        }),
+        transcript_trial("protein-domains-complexes/slow-retry-after", || {
+            slow::retry_after().map_err(Into::into)
+        }),
+        transcript_trial("protein-domains-complexes/slow-refused-copy", || {
+            slow::refused_copy().map_err(Into::into)
+        }),
+        transcript_trial("protein-domains-complexes/slow-short-limit", || {
+            slow::short_limit().map_err(Into::into)
+        }),
+        transcript_trial("protein-domains-complexes/slow-confirmed-nothing", || {
+            slow::nothing().map_err(Into::into)
+        }),
+        #[cfg(unix)]
+        transcript_trial("protein-domains-complexes/slow-refused-places", || {
+            slow::refused_places().map_err(Into::into)
+        }),
+        #[cfg(unix)]
+        transcript_trial("protein-domains-complexes/slow-second-question", || {
+            slow::turn().map_err(Into::into)
+        }),
+        transcript_trial(
+            "protein-domains-complexes/slow-beside-other-sections",
+            || slow::sections().map_err(Into::into),
+        ),
         transcript_trial(crate::runner::pool_contract::DOMAIN_TYPE.0, || {
             domains().map_err(Into::into)
         }),

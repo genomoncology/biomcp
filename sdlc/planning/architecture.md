@@ -177,6 +177,7 @@ The runner tool proof `schema-discovery/capture-retains-replay-owner` drops the 
 | `crates/biomcp/src/mcp/http/call.rs` | Prove HTTP failure recovery, safe diagnostic fields and hosted worker capacity and shutdown ownership at private boundaries. |
 | `crates/biomcp/src/config/credential_reads_tests.rs` | Observe forbidden credential environment reads at the private settings boundary while executing real commands. |
 | `crates/biomcp/src/mcp/hosted_tests.rs` | Count excluded-source computations per hosted help page at the private projection boundary without exporting a hook. |
+| `crates/biomcp/src/mcp/typed/reading_tests.rs` | Change every recorded typed call at the private reading boundary, thousands of calls that would take hours through a server. |
 | `crates/biomcp/src/view/tests.rs` | Put one hostile text in a paragraph, a list item and a table cell at the private Markdown view, which no recorded reply does. |
 | `crates/biomcp-adapters/tests/deferred_keys_tests.rs` | Exercise deferred credential admission through the public AlphaGenome adapter without reading binary settings. |
 | `crates/biomcp-types/tests/author_contracts.rs` | Exercise checked source-qualified author records and standalone native paper and work-group contracts before adapters exist. |

@@ -1,0 +1,47 @@
+{
+  "feature": "drug-who-medicines",
+  "story": "A search for emtricitabine finds a row naming both ingredients of Truvada. The other ingredient still needs its own search.",
+  "live_check": "Replay only with synthetic WHO prequalification rows.",
+  "verified": "See tests/replies/drug/name-coverage/README.md for the recorded searches.",
+  "replay": "drug/name-coverage",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "who-pq"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "search",
+        "drug",
+        "Truvada",
+        "--source",
+        "who-pq",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/query/query": "emtricitabine",
+        "/page/total": 24,
+        "/sources/0/notices/*/message": {
+          "includes": "Truvada is a combination product of emtricitabine and tenofovir disoproxil fumarate. This reply shows records found by emtricitabine; records with only tenofovir disoproxil fumarate are not shown."
+        },
+        "/next/0/args": [
+          "search",
+          "drug",
+          "tenofovir disoproxil fumarate",
+          "--limit",
+          "50",
+          "--source",
+          "who-pq"
+        ],
+        "/result/items/1/inn_dosage_form_strength": "Emtricitabine/Tenofovir disoproxil fumarate Tablet 200mg/300mg"
+      }
+    }
+  ]
+}

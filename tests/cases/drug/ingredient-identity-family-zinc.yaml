@@ -1,0 +1,53 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Removing the zinc word would give a complete zero for a listed Major pair.",
+  "verified": "December 30 review of DDInter names, replayed with synthetic pairs and IDs.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "lomefloxacin",
+        "interactions",
+        "--partner",
+        "insulin human zinc",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/partners/0/name": "Insulin human (zinc)",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/level": "Major",
+        "/sources/0/notices/*/message": {
+          "includes": "DDInter lists Insulin human and Insulin human (zinc extended) separately from Insulin human (zinc)."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "insulin human zinc extended",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Insulin human (zinc extended)"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

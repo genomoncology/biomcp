@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "clinvar",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&id=988271&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798506586,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 276,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esummary","version":"0.3"},"result":{"uids":["988271"],"988271":{"uid":"988271","obj_type":"Duplication","accession":"VCV000988271","accession_version":"VCV000988271.2","title":"NM_007294.4(BRCA1):c.5266_5267dup (p.Gln1756fs)","variation_set":[{"measure_id":"976421","variation_xrefs":[{"db_source":"dbSNP","db_id":"2051500205"},{"db_source":"ClinGen","db_id":"CA1139665561"}],"variation_name":"NM_007294.4(BRCA1):c.5266_5267dup (p.Gln1756fs)","cdna_change":"c.5266_5267dup","aliases":[],"variation_loc":[{"status":"current","assembly_name":"GRCh38","chr":"17","band":"17q21.31","start":"43057061","stop":"43057062","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"43057061","display_stop":"43057062","assembly_acc_ver":"GCF_000001405.38","annotation_release":"","alt":"","ref":""},{"status":"previous","assembly_name":"GRCh37","chr":"17","band":"17q21.31","start":"41209078","stop":"41209079","inner_start":"","inner_stop":"","outer_start":"","outer_stop":"","display_start":"41209078","display_stop":"41209079","assembly_acc_ver":"GCF_000001405.25","annotation_release":"","alt":"","ref":""}],"allele_freq_set":[],"variant_type":"Duplication","canonical_spdi":"NC_000017.11:43057061:TG:TGTG","common_name":""}],"supporting_submissions":{"scv":["SCV001449547"],"rcv":["RCV001269509"]},"germline_classification":{"description":"Pathogenic","last_evaluated":"2019/09/25 00:00","review_status":"criteria provided, single submitter","fda_recognized_database":"","trait_set":[{"trait_xrefs":[{"db_source":"MedGen","db_id":"C3661900"}],"trait_name":"not provided"}]},"clinical_impact_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"oncogenicity_classification":{"description":"","last_evaluated":"1/01/01 00:00","review_status":"","fda_recognized_database":"","trait_set":[]},"record_status":"","gene_sort":"BRCA1","chr_sort":"17","location_sort":"00000000000043057061","variation_set_name":"","variation_set_id":"","genes":[{"symbol":"BRCA1","geneid":"672","strand":"-","source":"submitted"}],"molecular_consequence_list":["frameshift variant","non-coding transcript variant"],"protein_change":"Q1709fs, Q1756fs, Q1777fs, Q652fs","fda_recognized_database":""}}}
+      }
+    }
+  ]
+}

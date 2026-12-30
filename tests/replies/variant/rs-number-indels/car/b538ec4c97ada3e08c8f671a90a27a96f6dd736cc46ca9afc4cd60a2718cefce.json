@@ -1,0 +1,181 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele/CA125138?fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1798506636,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 245,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "@id": "http://reg.genome.network/allele/CA125138",
+  "communityStandardTitle": [
+    "NM_000518.5(HBB):c.20A>T (p.Glu7Val)"
+  ],
+  "externalRecords": {
+    "ClinVarVariations": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/clinvar/variation/15333",
+        "RCV": [
+          "RCV000016573",
+          "RCV000016574",
+          "RCV000016575",
+          "RCV000224000",
+          "RCV000477892",
+          "RCV000623118",
+          "RCV000576548",
+          "RCV000723337",
+          "RCV001192494",
+          "RCV001255121",
+          "RCV001535873",
+          "RCV002251908",
+          "RCV002288496",
+          "RCV001824571",
+          "RCV003150808",
+          "RCV003989286"
+        ],
+        "variationId": 15333
+      }
+    ],
+    "dbSNP": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/snp/334",
+        "rs": 334
+      }
+    ]
+  },
+  "genomicAlleles": [
+    {
+      "chromosome": "11",
+      "coordinates": [
+        {
+          "allele": "A",
+          "end": 5227002,
+          "referenceAllele": "T",
+          "start": 5227001
+        }
+      ],
+      "hgvs": [
+        "NC_000011.10:g.5227002T>A",
+        "CM000673.2:g.5227002T>A"
+      ],
+      "referenceGenome": "GRCh38",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000059"
+    },
+    {
+      "chromosome": "11",
+      "coordinates": [
+        {
+          "allele": "A",
+          "end": 5248232,
+          "referenceAllele": "T",
+          "start": 5248231
+        }
+      ],
+      "hgvs": [
+        "NC_000011.9:g.5248232T>A",
+        "CM000673.1:g.5248232T>A"
+      ],
+      "referenceGenome": "GRCh37",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000035"
+    },
+    {
+      "chromosome": "11",
+      "coordinates": [
+        {
+          "allele": "A",
+          "end": 5204808,
+          "referenceAllele": "T",
+          "start": 5204807
+        }
+      ],
+      "hgvs": [
+        "NC_000011.8:g.5204808T>A"
+      ],
+      "referenceGenome": "NCBI36",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000011"
+    },
+    {
+      "coordinates": [
+        {
+          "allele": "T",
+          "end": 70614,
+          "referenceAllele": "A",
+          "start": 70613
+        }
+      ],
+      "hgvs": [
+        "NG_000007.3:g.70614A>T"
+      ],
+      "referenceSequence": "http://reg.genome.network/refseq/RS000435"
+    },
+    {
+      "coordinates": [
+        {
+          "allele": "T",
+          "end": 5070,
+          "referenceAllele": "A",
+          "start": 5069
+        }
+      ],
+      "hgvs": [
+        "NG_059281.1:g.5070A>T"
+      ],
+      "referenceSequence": "http://reg.genome.network/refseq/RS617598"
+    }
+  ],
+  "transcriptAlleles": [
+    {
+      "MANE": {
+        "maneVersion": "1.5",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000335295.4:c.20A>T"
+          },
+          "RefSeq": {
+            "hgvs": "NM_000518.5:c.20A>T"
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000333994.3:p.Glu7Val"
+          },
+          "RefSeq": {
+            "hgvs": "NP_000509.1:p.Glu7Val"
+          }
+        }
+      }
+    },
+    {
+      "MANE": {
+        "maneVersion": "1.5",
+        "maneStatus": "MANE Select",
+        "nucleotide": {
+          "Ensembl": {
+            "hgvs": "ENST00000335295.4:c.20A>T"
+          },
+          "RefSeq": {
+            "hgvs": "NM_000518.5:c.20A>T"
+          }
+        },
+        "protein": {
+          "Ensembl": {
+            "hgvs": "ENSP00000333994.3:p.Glu7Val"
+          },
+          "RefSeq": {
+            "hgvs": "NP_000509.1:p.Glu7Val"
+          }
+        }
+      }
+    }
+  ]
+}
+      }
+    }
+  ]
+}

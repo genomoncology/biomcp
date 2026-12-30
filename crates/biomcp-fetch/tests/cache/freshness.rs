@@ -571,3 +571,105 @@ fn unchecked_json_404_skips_a_stale_positive() {
 fn json_absence_skips_a_status_only_404_entry() {
     absence::status_only_404_entry_cannot_answer_a_json_absence_read();
 }
+
+/// A source that sends 404 when it is busy is refusing: the stored copy answers and stays stored,
+/// where an ordinary 404 replaces it with an absence (1683).
+#[test]
+fn a_declared_refusal_status_never_replaces_the_stored_copy() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let server = Server::new();
+    let spec = spec(&server, KeyUse::None);
+    let fetch = Fetch::open(config(&path)).unwrap();
+    let ordinary = spec.get("/answer").fresh(Freshness::Hours(1)).once();
+    let busy = ordinary.clone().refusals(&[404]);
+    let wait = "Retry-After: 4\r\n";
+    exchange(&server, 200, r#"{"answer":true}"#, || {
+        get(&fetch, spec, &busy, &[])
+    })
+    .unwrap();
+    for _ in 0..2 {
+        expire(&path);
+        let reply = exchange_with(&server, 404, wait, r#"{"Error":1040}"#, || {
+            get(&fetch, spec, &busy, &[])
+        });
+        assert!(reply.unwrap().answer, "the stored copy survives a refusal");
+    }
+    expire(&path);
+    let absent = exchange(&server, 404, "", || get(&fetch, spec, &ordinary, &[]));
+    assert_eq!(source(absent.unwrap_err()).reason, Reason::NotFound);
+    expire(&path);
+    let refused = exchange_with(&server, 404, wait, r#"{"Error":1040}"#, || {
+        get(&fetch, spec, &busy, &[])
+    });
+    assert_eq!(source(refused.unwrap_err()).reason, Reason::Unavailable);
+}
+
+/// A reply that may say no, unlike `Answer`.
+#[derive(Debug, serde::Deserialize)]
+struct Said {
+    answer: bool,
+}
+impl biomcp_fetch::Reply for Said {
+    fn check(&self) -> Result<(), biomcp_fetch::BadReply> {
+        Ok(())
+    }
+}
+
+/// A source that confirms nothing with HTTP 204 is believed: its empty answer replaces the copy (1683).
+#[test]
+fn a_confirmed_nothing_replaces_the_stored_copy() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let server = Server::new();
+    let spec = spec(&server, KeyUse::None);
+    let fetch = Fetch::open(config(&path)).unwrap();
+    let endpoint = spec
+        .get("/answer")
+        .fresh(Freshness::Hours(1))
+        .saved_after(machine_wait(CACHE_WAIT))
+        .no_content(r#"{"answer":false}"#);
+    let read = || {
+        fetch
+            .leg(spec, fetch.deadline(machine_wait(CACHE_WAIT)))
+            .call(&endpoint, Input::Params(&[]), Read::<Said>::json())
+            .unwrap()
+            .value
+            .answer
+    };
+    assert!(exchange(&server, 200, r#"{"answer":true}"#, read));
+    expire(&path);
+    assert!(!exchange(&server, 204, "", read), "nothing is the answer");
+    assert!(!read(), "nothing is stored like any reply");
+    assert!(server.requests.try_recv().is_err());
+}
+
+/// A read that must be new takes the stored copy only after the source failed (1683).
+#[test]
+fn a_failed_fresh_read_takes_a_declared_stored_copy() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("cache.sqlite");
+    let server = Server::new();
+    let spec = spec(&server, KeyUse::None);
+    let fetch = Fetch::open(config(&path)).unwrap();
+    let endpoint = spec
+        .get("/answer")
+        .fresh(Freshness::Hours(1))
+        .once()
+        .saved_after(Duration::from_secs(3));
+    let read = || {
+        let leg = fetch
+            .leg(spec, fetch.deadline(machine_wait(CACHE_WAIT)))
+            .fresh(true);
+        let reply = leg.call(&endpoint, Input::Params(&[]), Read::<Said>::json());
+        (reply.map(|reply| reply.value.answer), leg.finish())
+    };
+    let (reply, report) = exchange(&server, 200, r#"{"answer":true}"#, read);
+    assert!(reply.unwrap() && !report.stale);
+    let (reply, report) = exchange(&server, 200, r#"{"answer":false}"#, read);
+    assert!(!reply.unwrap() && !report.stale, "the new reply wins");
+    let (reply, report) = exchange(&server, 503, "", read);
+    assert!(!reply.unwrap() && report.stale, "the copy answers");
+    assert_eq!(report.saved_after, Some(Duration::ZERO));
+    assert_eq!(report.failures[0].reason, Reason::Unavailable);
+}

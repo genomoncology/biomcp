@@ -1,0 +1,14 @@
+feature: article-search
+story: A cut-off search for one drug name makes the merged Semantic Scholar result truncated on every page.
+live_check: Synthetic paper identities replace noncommercial data. See the recording notes.
+replay: article/search/sotorasib-window
+steps:
+  - run: [search, article, sotorasib, --source, semantic-scholar]
+    expect:
+      /page/truncated: true
+      /page/total: 293
+      /page/pool/size: 293
+  - follow: page
+    expect:
+      /page/truncated: true
+      /page/total: 293

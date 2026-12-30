@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "source": "ctgov",
+  "url": "https://clinicaltrials.gov/api/v2/studies?countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CCondition%2CInterventionName%2CLastUpdatePostDate%2CHasResults%2CLeadSponsorName%2CStartDate%2CStartDateType%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CWhyStopped%2CAcronym%2COfficialTitle&pageSize=1&query.cond=%28melanoma%29&query.term=AREA%5BOverallStatus%5D%28RECRUITING%20OR%20NOT_YET_RECRUITING%29",
+  "exchanges": [
+    {
+      "fetched": 1798493222,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 219,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"totalCount":577,"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT06472661","briefTitle":"FUSA With Intratumoral PolyICLC in Regionally Advanced Resectable Melanoma","officialTitle":"Pilot Evaluation of Focused Ultrasound Ablation and Intratumoral PolyICLC in Patients With Regionally Advanced Resectable Melanoma Who Are Receiving Neoadjuvant Immunotherapy","acronym":"Mel 70"},"statusModule":{"overallStatus":"RECRUITING","startDateStruct":{"date":"2024-09-27","type":"ACTUAL"},"primaryCompletionDateStruct":{"date":"2026-08","type":"ESTIMATED"},"lastUpdatePostDateStruct":{"date":"2025-11-20"}},"sponsorCollaboratorsModule":{"leadSponsor":{"name":"University of Virginia"}},"conditionsModule":{"conditions":["Advanced Melanoma"]},"designModule":{"phases":["EARLY_PHASE1"]},"armsInterventionsModule":{"interventions":[{"name":"Echopulse or Echopulse HD"},{"name":"PolyICLC"}]}},"hasResults":false}
+],"nextPageToken":"ZQV87pDRxqM2wRk2CJf6_LLgj9PZeMcod7KrgP4cnj6QtA"}
+      }
+    }
+  ]
+}

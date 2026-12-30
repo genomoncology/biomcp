@@ -61,6 +61,10 @@ pub(super) const ALLOWED: &[(&str, &str)] = &[
         "Count excluded-source computations per hosted help page at the private projection boundary without exporting a hook.",
     ),
     (
+        "crates/biomcp/src/mcp/typed/reading_tests.rs",
+        "Change every recorded typed call at the private reading boundary, thousands of calls that would take hours through a server.",
+    ),
+    (
         "crates/biomcp/src/view/tests.rs",
         "Put one hostile text in a paragraph, a list item and a table cell at the private Markdown view, which no recorded reply does.",
     ),

@@ -21,10 +21,12 @@ steps:
       /status: absent
       /next/0/args: [search, drug, statin]
   - run: [get, drug, Excedrin PM]
-    exit: 1
     expect:
-      /status: absent
-      /next/0/args: [search, drug, Excedrin PM]
+      /status: partial
+      /next/0/args: [get, drug, acetaminophen, --source, mychem]
+      /next/1/args: [get, drug, aspirin, --source, mychem]
+      /next/2/args: [get, drug, diphenhydramine citrate, --source, mychem]
+      /next/3/args: [search, drug, Excedrin PM]
   - run: [get, drug, Tylenol with Codeine]
     exit: 1
     expect:

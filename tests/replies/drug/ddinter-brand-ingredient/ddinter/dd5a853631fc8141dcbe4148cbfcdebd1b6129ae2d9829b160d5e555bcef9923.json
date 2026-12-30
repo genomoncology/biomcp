@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "ddinter",
+  "url": "https://ddinter.scbdd.com/static/media/download/ddinter_downloads_code_B.csv",
+  "exchanges": [
+    {
+      "fetched": 1792886400,
+      "status": 200,
+      "content_type": "text/csv",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "text",
+        "value": "DDInterID_A,Drug_A,DDInterID_B,Drug_B,Level\r\nDDInter9003,Synthetic Anchor Three,DDInter9004,Synthetic PartnerFour,Major\r\nDDInter9031,Warfarin,DDInter9002,Synthetic PartnerTwo,Major\r\nDDInter9031,Warfarin,DDInter9065,Acetylsalicylic acid,Moderate\r\nDDInter9032,Levothyroxine,DDInter9002,Synthetic PartnerTwo,Moderate\r\nDDInter9033,Hydroxyzine,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9034,Metformin,DDInter9002,Synthetic PartnerTwo,Moderate\r\nDDInter9035,Clopidogrel,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9036,Salbutamol,DDInter9002,Synthetic PartnerTwo,Moderate\r\nDDInter9037,Sumatriptan,DDInter9002,Synthetic PartnerTwo,Major\r\nDDInter9048,Synthetic Anchor,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9038,Sacubitril,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9039,Potassium chloride,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9040,Amlodipine,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9041,Enzalutamide,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9042,Budesonide,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9043,Timolol (ophthalmic),DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9044,Apixaban,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9045,Naproxen,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9046,Ketamine,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9047,Esketamine,DDInter9046,Ketamine,Minor\r\nDDInter9050,Crizotinib,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9051,Tamsulosin,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9052,Dimethyl fumarate,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9053,Dimethyl sulfoxide,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9054,Diroximel fumarate,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9055,Buprenorphine,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9056,Naloxone,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9057,Formoterol,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9058,Benazepril,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9059,Valsartan,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9061,Methylphenidate,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9062,Insulin human,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9063,Acetaminophen,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9064,Adalimumab,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9070,Drospirenone,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9071,Hydrochlorothiazide,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9072,Tramadol,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9073,Fluoxetine,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9074,Umeclidinium,DDInter9002,Synthetic PartnerTwo,Minor\r\nDDInter9075,Ethinylestradiol,DDInter9076,Dantrolene,Major\r\nDDInter9077,Ipratropium,DDInter9002,Synthetic PartnerTwo,Minor\r\n"
+      }
+    }
+  ]
+}

@@ -53,11 +53,14 @@ pub(super) fn search(
     let (mut shown, rest): (Vec<_>, Vec<_>) = first(columns.iter().map(|(path, _)| *path), &fields)
         .into_iter()
         .partition(|path| filled(path) && columns.iter().any(|(column, _)| column == path));
+    let fda_link =
+        columns.contains(&search::FDA_APPLICATION) && shown.contains(&search::FDA_APPLICATION.0);
+    let widest = search::WIDEST + usize::from(fda_link);
     // Every field when they fit. Rows narrowed with `--fields` can hold no leading column.
-    if fields.len() <= search::WIDEST || shown.is_empty() {
+    if fields.len() <= widest || shown.is_empty() {
         shown.extend(rest.iter().filter(|path| filled(path)));
     }
-    shown.truncate(search::WIDEST);
+    shown.truncate(widest);
     // A field is not left out when a shown one of the same name holds all its values.
     let last = |path: &str| path.rsplit('/').next().map(str::to_owned);
     let repeats = |path: &str| {

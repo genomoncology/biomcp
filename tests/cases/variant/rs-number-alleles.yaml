@@ -1,0 +1,48 @@
+feature: variant-identity
+live_check: public
+story: A ClinVar classification belongs only to the single change the caller selected. Adding a section, following a candidate or asking for assertions keeps that identity.
+verified: Recorded from MyVariant and ClinVar on 2026-12-28. The ClinVar archives give the genomic changes on each assembly. Records 1697588 and 2700705 duplicate one base, 17677 duplicates one base instead of two, and 446730 and 440870 describe pairs of changes.
+replay: variant/rs-number-indels
+steps:
+  - run: [get, variant, rs80357906, clinvar]
+    expect:
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000017677
+  - run: [get, variant, rs80338939, clinvar, --build, GRCh37]
+    expect:
+      /result/candidates/*/sections/clinvar/data/assertions/0/record: [VCV000017004, VCV000094392]
+  - run: [get, variant, rs1555615581, clinvar, --candidate-offset, "1", --candidate-limit, "1"]
+    expect:
+      /next/*/kind: {excludes: disambiguate}
+      /result/candidates/0/record/id: "chr17:g.31236057_31236058dup"
+      /result/candidates/0/identity/ids: [rs1555615581]
+      /result/candidates/0/sections/clinvar/reason: no-join-id
+  - run: [get, variant, rs764472102, clinvar]
+    expect:
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000475011
+      /result/candidates/1/identity/ids: [rs764472102]
+      /result/candidates/1/sections/clinvar/reason: no-join-id
+  - run: [get, variant, rs2051500205, clinvar]
+    expect:
+      /next/*/kind: {excludes: disambiguate}
+      /result/candidates/0/identity/ids: [rs2051500205, "clinvar:988271", CA1139665561]
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000988271
+  - run: [get, variant, rs2051500205, clinvar, erepo]
+    expect:
+      /result/candidates/0/identity/ids: [rs2051500205, "clinvar:988271", CA1139665561]
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000988271
+  - run: [get, variant, "chr11:g.5227002T>A", --build, GRCh38]
+    expect:
+      /result/candidates/0/identity/ids: [rs334, CA125138, "clinvar:15333"]
+  - run: [get, variant, rs429358, clinvar]
+    expect:
+      /result/candidates/0/identity/ids: [rs429358, CA127512, "clinvar:17864"]
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000017864
+  - run: [get, variant, rs2503810813, clinvar, --build, GRCh37]
+    expect:
+      /result/resolution: resolved
+      /result/candidates: {count: 1}
+      /result/candidates/0/record/id: "chr15:g.23052631_23052632insCGGAGT"
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV001704857
+  - run: [variant, assertions, rs2503810813, --source, clinvar, --build, GRCh37]
+    expect:
+      /result/assertions/0/record: VCV001704857

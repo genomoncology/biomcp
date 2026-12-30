@@ -1,0 +1,132 @@
+{
+  "feature": "drug-ddinter",
+  "story": "The Major interaction with Combivent is the Salbutamol record. Only ipratropium remains. Activella likewise opens Norethisterone in either direction.",
+  "verified": "December 29 review, public name replies and synthetic interaction rows. See tests/replies/drug/ingredient-identity/README.md.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "propranolol",
+        "interactions",
+        "--partner",
+        "Combivent"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/partners/0/name": "Salbutamol",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/level": "Major",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Combivent. Other sources associate Combivent with albuterol sulfate and ipratropium. This reply covers only Salbutamol. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "propranolol",
+          "interactions",
+          "--partner",
+          "ipratropium",
+          "--source",
+          "ddinter"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Combivent",
+        "interactions",
+        "--partner",
+        "propranolol"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/identity/name": "Salbutamol",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/level": "Major",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Combivent. Other sources associate Combivent with albuterol sulfate and ipratropium. This reply covers only Salbutamol. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "ipratropium",
+          "interactions",
+          "--partner",
+          "propranolol",
+          "--source",
+          "ddinter"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "warfarin",
+        "interactions",
+        "--partner",
+        "Activella"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/partners/0/name": "Norethisterone",
+        "/page/total": 1,
+        "/sources/0/notices/*/message": {
+          "includes": "Activella is a combination product of estradiol and norethindrone acetate. This reply covers only Norethisterone."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "warfarin",
+          "interactions",
+          "--partner",
+          "estradiol",
+          "--source",
+          "ddinter"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Activella",
+        "interactions",
+        "--partner",
+        "warfarin"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/identity/name": "Norethisterone",
+        "/page/total": 1,
+        "/sources/0/notices/*/message": {
+          "includes": "Activella is a combination product of estradiol and norethindrone acetate. This reply covers only Norethisterone."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "estradiol",
+          "interactions",
+          "--partner",
+          "warfarin",
+          "--source",
+          "ddinter"
+        ]
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

@@ -1,6 +1,13 @@
 //! Complete native names used by the same MyChem search source.
 use super::{kinds::split, kinds::synonyms, links::strings, raw::Component};
 use biomcp_types::DrugNameMatch;
+/// Keep the evidence from the whole ranked window when returning a later page.
+pub(super) fn contains_substance(page: &biomcp_types::DrugPage, query: &str) -> bool {
+    page.items
+        .iter()
+        .filter_map(|row| row.name.as_ref())
+        .any(|n| DrugNameMatch::generic_name(n.as_str(), query))
+}
 pub(super) fn matching(rows: &[(&str, Component)], query: &str) -> Option<DrugNameMatch> {
     matching_with(rows, query, DrugNameMatch::generic_name, |c| {
         c.synonyms.as_ref().is_some_and(|v| {

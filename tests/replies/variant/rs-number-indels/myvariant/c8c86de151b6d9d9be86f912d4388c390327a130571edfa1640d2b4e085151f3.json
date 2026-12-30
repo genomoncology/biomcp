@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs429358&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798506587,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 470,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":5,"total":2,"max_score":3.2884483,"hits":[{"_id":"chr19:g.44908684T>C","_score":3.2884483,"chrom":"19","clingen":{"caid":"CA127512"},"clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":440870},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":{"symbol":"APOE"},"rsid":"rs429358"},"hg38":{"end":44908684,"start":44908684},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"1297","position":"586"},"cds":{"length":"1032","position":"466"},"effect":"missense_variant","feature_id":"NM_001302688.1","feature_type":"transcript","gene_id":"APOE","genename":"APOE","hgvs_c":"c.466T>C","hgvs_p":"p.Cys156Arg","protein":{"length":"343","position":"156"},"putative_impact":"MODERATE","rank":"4","total":"4","transcript_biotype":"protein_coding"},{"cdna":{"length":"1215","position":"504"},"cds":{"length":"954","position":"388"},"effect":"missense_variant","feature_id":"NM_000041.3","feature_type":"transcript","gene_id":"APOE","genename":"APOE","hgvs_c":"c.388T>C","hgvs_p":"p.Cys130Arg","protein":{"length":"317","position":"130"},"putative_impact":"MODERATE","rank":"4","total":"4","transcript_biotype":"protein_coding"},{"cdna":{"length":"1230","position":"519"},"cds":{"length":"954","position":"388"},"effect":"missense_variant","feature_id":"NM_001302691.1","feature_type":"transcript","gene_id":"APOE","genename":"APOE","hgvs_c":"c.388T>C","hgvs_p":"p.Cys130Arg","protein":{"length":"317","position":"130"},"putative_impact":"MODERATE","rank":"4","total":"4","transcript_biotype":"protein_coding"},{"cdna":{"length":"1146","position":"435"},"cds":{"length":"954","position":"388"},"effect":"missense_variant","feature_id":"NM_001302689.1","feature_type":"transcript","gene_id":"APOE","genename":"APOE","hgvs_c":"c.388T>C","hgvs_p":"p.Cys130Arg","protein":{"length":"317","position":"130"},"putative_impact":"MODERATE","rank":"4","total":"4","transcript_biotype":"protein_coding"},{"cdna":{"length":"1246","position":"535"},"cds":{"length":"954","position":"388"},"effect":"missense_variant","feature_id":"NM_001302690.1","feature_type":"transcript","gene_id":"APOE","genename":"APOE","hgvs_c":"c.388T>C","hgvs_p":"p.Cys130Arg","protein":{"length":"317","position":"130"},"putative_impact":"MODERATE","rank":"4","total":"4","transcript_biotype":"protein_coding"},{"distance_to_feature":"4995","effect":"downstream_gene_variant","feature_id":"NM_001128916.1","feature_type":"transcript","gene_id":"TOMM40","genename":"TOMM40","hgvs_c":"c.*5515T>C","putative_impact":"MODIFIER","transcript_biotype":"protein_coding"},{"distance_to_feature":"4995","effect":"downstream_gene_variant","feature_id":"NM_001128917.1","feature_type":"transcript","gene_id":"TOMM40","genename":"TOMM40","hgvs_c":"c.*5515T>C","putative_impact":"MODIFIER","transcript_biotype":"protein_coding"},{"distance_to_feature":"4995","effect":"downstream_gene_variant","feature_id":"NM_006114.2","feature_type":"transcript","gene_id":"TOMM40","genename":"TOMM40","hgvs_c":"c.*5515T>C","putative_impact":"MODIFIER","transcript_biotype":"protein_coding"}]}},{"_id":"chr19:g.44908684T>T","_score":2.1283722,"chrom":"19","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":17863},"hg38":{"end":44908684,"start":44908684}}]}
+      }
+    }
+  ]
+}

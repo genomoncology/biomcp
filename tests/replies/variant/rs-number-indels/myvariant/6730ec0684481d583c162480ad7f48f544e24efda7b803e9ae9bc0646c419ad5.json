@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs2066847&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798499936,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 469,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":8,"total":4,"max_score":8.743061,"hits":[{"_id":"chr16:g.50729870dup","_score":8.743061,"chrom":"16","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"NOD2"},{"symbol":"LOC124903774"}],"rsid":"rs2066847"}},{"_id":"chr16:g.50729870del","_score":8.485712,"chrom":"16","dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"NOD2"},{"symbol":"LOC124903774"}],"rsid":"rs2066847"},"hg38":{"end":50729871,"start":50729870},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"4486","position":"3124"},"cds":{"length":"3123","position":"3019"},"effect":"frameshift_variant","feature_id":"NM_022162.2","feature_type":"transcript","gene_id":"NOD2","genename":"NOD2","hgvs_c":"c.3019del","hgvs_p":"p.Glu1008fs","protein":{"length":"1040","position":"1007"},"putative_impact":"HIGH","rank":"11","total":"12","transcript_biotype":"protein_coding"},{"cdna":{"length":"4446","position":"3084"},"cds":{"length":"3042","position":"2938"},"effect":"frameshift_variant","feature_id":"NM_001293557.1","feature_type":"transcript","gene_id":"NOD2","genename":"NOD2","hgvs_c":"c.2938del","hgvs_p":"p.Glu981fs","protein":{"length":"1013","position":"980"},"putative_impact":"HIGH","rank":"10","total":"11","transcript_biotype":"protein_coding"}]}},{"_id":"chr16:g.50729867_50729868insC","_score":7.9444714,"chrom":"16","clingen":{"caid":"CA129325"},"hg38":{"end":50729868,"start":50729867},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"cdna":{"length":"4486","position":"3125"},"cds":{"length":"3123","position":"3020"},"effect":"frameshift_variant","feature_id":"NM_022162.2","feature_type":"transcript","gene_id":"NOD2","genename":"NOD2","hgvs_c":"c.3019dup","hgvs_p":"p.Leu1007fs","protein":{"length":"1040","position":"1007"},"putative_impact":"HIGH","rank":"11","total":"12","transcript_biotype":"protein_coding"},{"cdna":{"length":"4446","position":"3085"},"cds":{"length":"3042","position":"2939"},"effect":"frameshift_variant","feature_id":"NM_001293557.1","feature_type":"transcript","gene_id":"NOD2","genename":"NOD2","hgvs_c":"c.2938dup","hgvs_p":"p.Leu980fs","protein":{"length":"1013","position":"980"},"putative_impact":"HIGH","rank":"10","total":"11","transcript_biotype":"protein_coding"}]}},{"_id":"chr16:g.50729867_50729868dup","_score":1.3447456,"chrom":"16","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":4691}}]}
+      }
+    }
+  ]
+}

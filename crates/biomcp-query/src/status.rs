@@ -8,6 +8,9 @@ use biomcp_types::{
 pub struct Outcome {
     /// Overall outcome.
     status: Status,
+    /// A product line can include a synonym of a single drug (Robitussin).
+    pub(crate) drug_line: bool,
+    pub(crate) drug_names: Vec<crate::drug::Name>,
     pub(crate) publish_error: Option<biomcp_fetch::CacheError>,
     /// At least one requested native member was refused or left unread.
     pub(crate) dropped: bool,
@@ -43,6 +46,8 @@ pub(crate) fn finish(items: impl IntoIterator<Item = Status>, parts: Parts) -> O
     let mut out = Outcome {
         status: status(items.into_iter()),
         publish_error: None,
+        drug_line: false,
+        drug_names: Vec::new(),
         body: parts.body,
         page: parts.page,
         sources: parts.sources,
@@ -241,6 +246,8 @@ pub(crate) fn search_for(out: &mut Outcome, providers: &[Source]) {
 pub(crate) fn empty(body: ReplyData) -> Outcome {
     Outcome {
         publish_error: None,
+        drug_line: false,
+        drug_names: Vec::new(),
         dropped: false,
         status: Status::Failed,
         body,
@@ -387,6 +394,26 @@ fn source_limit_notice(source: Source, limit: std::time::Duration) -> String {
         biomcp_adapters::registry::display_name(source)
     )
 }
+/// Say why a stored older reply answered, and its date (1683).
+fn saved_copy_notice(
+    source: Source,
+    wait: std::time::Duration,
+    asked: bool,
+    day: Option<String>,
+) -> String {
+    let day = day.map(|day| format!(" from {day}")).unwrap_or_default();
+    if !asked {
+        return format!("This is BioMCP's stored copy{day}.");
+    }
+    let within = match wait.as_secs() {
+        0 => String::new(),
+        seconds => format!(" within {seconds} s"),
+    };
+    format!(
+        "{} gave no new reply{within}, so this is BioMCP's stored copy{day}.",
+        biomcp_adapters::registry::display_name(source),
+    )
+}
 pub(crate) fn source(
     source: Source,
     report: LegReport,
@@ -395,6 +422,7 @@ pub(crate) fn source(
     let reason = error
         .and_then(reason)
         .or_else(|| report.failures.first().map(|failure| failure.reason));
+    let stale_day = report.stale_day();
     let mut outcome = biomcp_adapters::registry::outcome(
         source,
         if matches!(
@@ -421,11 +449,18 @@ pub(crate) fn source(
         .extend(report.failures.iter().find_map(|error| error.tls_notice()));
     outcome.notices.extend(biomcp_adapters::guidance::notices(
         source,
-        reason,
-        error.and_then(|e| match e {
-            RequestError::Source(e) => e.retry_after,
-            _ => None,
+        // The stored copy's own notice replaces the advice for a spent deadline.
+        reason.filter(|reason| {
+            report.saved_after.is_none() || *reason != biomcp_types::Reason::DeadlineExceeded
         }),
+        match error {
+            Some(RequestError::Source(e)) => e.retry_after,
+            Some(_) => None,
+            // A stored copy served after a refusal still passes on the wait the source asked for.
+            None => report
+                .saved_after
+                .and_then(|_| report.failures.first()?.retry_after),
+        },
     ));
     outcome.notices.extend(
         report
@@ -437,7 +472,9 @@ pub(crate) fn source(
             .notices
             .push(biomcp_adapters::article_rights::unchecked_notice());
     }
-    if reason == Some(biomcp_types::Reason::DeadlineExceeded)
+    if let Some(wait) = report.saved_after {
+        outcome.guide(saved_copy_notice(source, wait, reason.is_some(), stale_day));
+    } else if reason == Some(biomcp_types::Reason::DeadlineExceeded)
         && let Some(limit) = report.source_limit
     {
         outcome.guide(source_limit_notice(source, limit));
@@ -496,10 +533,7 @@ pub(crate) fn reason(error: RequestError) -> Option<biomcp_types::Reason> {
     }
 }
 
-pub(crate) fn range_starts_after(
-    dataset_date: &str,
-    start: biodata::PartialDate,
-) -> Option<(&str, String)> {
+fn range_starts_after(dataset_date: &str, start: biodata::PartialDate) -> Option<(&str, String)> {
     let dataset_day = biomcp_fetch::dataset_day(dataset_date)?;
     let start_day = format!(
         "{:04}-{:02}-{:02}",

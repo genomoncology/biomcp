@@ -27,7 +27,7 @@ pub(super) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
     if let Some(aliased) = aliased {
         aliased.append(&mut out);
     }
-    // A failed read is already in `sources`; the reply keeps no body.
+    // A failed read is already in sources.
     let mapped = match result {
         Ok(listings) => listings.medicine,
         Err(_) => {
@@ -83,16 +83,18 @@ fn read_listings(
         return (result, None);
     }
     let mut failed = None;
-    let (found, aliased) =
-        super::aliases::listing_name(&super::resolve::within(cx, remaining), input, |name| {
-            match read(name.as_str()) {
-                Ok(listings) => listings.medicine.value.is_some().then_some(listings),
-                Err(error) => {
-                    failed.get_or_insert(error);
-                    None
-                }
+    let (found, aliased) = super::aliases::lookup(
+        &super::resolve::within(cx, remaining),
+        input,
+        biomcp_types::DrugSource::WhoEml,
+        |name| match read(name.as_str()) {
+            Ok(listings) => listings.medicine.value.is_some().then_some(listings),
+            Err(error) => {
+                failed.get_or_insert(error);
+                None
             }
-        });
+        },
+    );
     let result = match (found, failed) {
         (Some(mapped), _) => Ok(mapped),
         (None, Some(error)) => Err(error),

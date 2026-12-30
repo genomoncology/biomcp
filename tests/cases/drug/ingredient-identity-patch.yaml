@@ -1,0 +1,41 @@
+{
+  "feature": "drug-ddinter",
+  "story": "The CombiPatch brand also names an estradiol product. The norethisterone record cannot cover both ingredients.",
+  "verified": "December 29 review, public name replies and synthetic interaction rows. See tests/replies/drug/ingredient-identity/README.md.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Combipatch",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/identity/name": "Norethisterone",
+        "/sources/0/notices/*/message": {
+          "includes": "FDA's current listing has no product named Combipatch. Other sources associate Combipatch with estradiol and norethindrone acetate. This reply covers only Norethisterone. The same brand can contain a different drug in another country."
+        },
+        "/next/0/args": [
+          "get",
+          "drug",
+          "estradiol",
+          "interactions",
+          "--source",
+          "ddinter"
+        ]
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

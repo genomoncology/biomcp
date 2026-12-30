@@ -11,7 +11,7 @@ reader: A BioMCP user or agent checking one command
 sidebar:
   label: get drug
 kind: reference
-verified: 2026-12-21
+verified: 2026-12-29
 ---
 
 Get drug or medicine. Sources: chembl, civic, ddinter, drugsfda, ema, fda-crl, fda-drug-recall, fda-dsc, mychem, openfda-label, opentargets, who-eml, who-pq.
@@ -41,7 +41,7 @@ biomcp get drug [OPTIONS] <input>...
 | `--evidence-status` | string | no |  | `accepted`, `submitted`, `rejected` | Status<br />Defaults to accepted and submitted. Also filters assertions.<br />Only with --source civic on get drug, and the civic section on get variant. Value form: string; example: --evidence-status submitted. |
 | `--find` | array | no | max 5 |  | Exact label text. Repeat for OR. Ignore case and whitespace breaks. History also ignores hyphenation.<br />Label: search all fields if no section. Two excerpts per section, up to five named sections and five SPL sets.<br />Only with section label or label-history. Value form: repeatable values (repeat the flag); example: --find vasculitis. |
 | `--label-section` | string | no |  |  | Named openFDA section (warnings_and_cautions, adverse_reactions; label takes numbers).<br />Comma-separated. Omit to list fields.<br />Current subsections take :NUMBER or :TITLE, e.g. dosage_and_administration:2.1.<br />warnings_and_precautions reads warnings_and_cautions.<br />For Drugs@FDA history: boxed_warning, indications_and_usage, dosage_forms_and_strengths,<br />contraindications, warnings_and_cautions, adverse_reactions, drug_interactions or<br />use_in_specific_populations (comma-separated).<br />Only with section label or label-history. Value form: string; example: --label-section warnings_and_cautions. |
-| `--partner` | string | no |  |  | Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.<br />Only with section interactions. Value form: string; example: --partner DDInter9005; only with --source ddinter. |
+| `--partner` | string | no |  |  | Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.<br />Only with section interactions. Value form: string; example: --partner Coumadin; only with --source ddinter. |
 | `--product-number` | string | no |  |  | Application product number. Only with --source drugsfda. Only with section approvals. Value form: string; example: --product-number 001. |
 | `--section` | array | no |  | `xrefs`, `targets`, `indications`, `civic`, `label`, `approvals`, `label-history`, `regulatory`, `interactions`, `markets`, `essential-medicines` | Source sections. Value form: repeatable values (repeat the flag); example: --section xrefs. |
 | `--section-limit` | integer | no | min 1, max 200 |  | Page size. Max 200: approvals, interactions, label, regulatory, xrefs, essential-medicines, CIViC claims (or mixed).<br />Else 1–50; label-history opens at most 10 PDFs. Value form: integer; example: --section-limit 1. |

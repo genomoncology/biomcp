@@ -1,0 +1,52 @@
+{
+  "feature": "drug-ddinter",
+  "story": "The listed pair can require another form on each side.",
+  "verified": "December 30 pair review, with local synthetic DDInter identifiers and public product records.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Afrezza",
+        "interactions",
+        "--partner",
+        "Arikayce"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "Insulin human (inhalation, rapid acting) with Amikacin (liposome) lists this pair as Moderate."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Arikayce",
+        "interactions",
+        "--partner",
+        "Afrezza"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "Amikacin (liposome) with Insulin human (inhalation, rapid acting) lists this pair as Moderate."
+        }
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

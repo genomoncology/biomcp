@@ -29,6 +29,8 @@ mod native_text;
 mod native_text_tests;
 /// Explicit keyed NCI native trials.
 pub mod nci;
+#[cfg(feature = "fetch")]
+pub mod ndc;
 pub mod ols;
 mod openfda;
 pub mod orphadata;

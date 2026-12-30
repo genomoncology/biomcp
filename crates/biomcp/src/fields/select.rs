@@ -238,6 +238,45 @@ fn kept_step(
     (step.into_iter().collect(), unplaced.into(), unsaid)
 }
 
+/// The chosen fields of this command line with each name its rows lack given as the one path
+/// that ends in it, such as `header.title` for an article's `title`. None when nothing is to be
+/// placed, or when a name has no place, several, or a like-named field beside it (1682).
+pub(crate) fn one_place(
+    root: &crate::grammar::Root,
+    args: &[std::ffi::OsString],
+) -> Option<Vec<String>> {
+    // A call that chose no fields isn't parsed for them.
+    args.first()?.to_str()?.strip_prefix("--fields=")?;
+    let parsed = crate::grammar::parse(root, args).ok()?;
+    let fields = &parsed.globals.fields;
+    let Some(Action::Run { request, .. }) = &parsed.action else {
+        return None;
+    };
+    let row = selected(request)
+        .and_then(|(_, id)| reply_row(id))
+        .unwrap_or_else(|| union(call_lists(&Call::new(request))));
+    if fields.iter().all(|name| row.knows(name)) {
+        return None;
+    }
+    let like = |name: &str| {
+        SOURCE_NAMES.iter().any(|(source, _)| *source == name)
+            || row
+                .names
+                .iter()
+                .any(|field| field.contains(name) || name.contains(field.as_str()))
+    };
+    fields
+        .iter()
+        .map(|name| {
+            if row.knows(name) {
+                Some(name.clone())
+            } else {
+                row.only_inner(name).filter(|_| !like(name)).cloned()
+            }
+        })
+        .collect()
+}
+
 /// The source a search query selects, with the reply schema of its rows, when the
 /// query alone fixes it.
 fn selected(request: &Request) -> Option<(Source, &'static str)> {

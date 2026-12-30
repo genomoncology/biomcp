@@ -1,0 +1,14 @@
+feature: trial-search
+story: An unfiltered variant phrase keeps the original search and explains how to search alternate spellings.
+live_check: public
+replay: trial/variant-gene-phrase
+steps:
+  - run: [search, trial, --variant, 'BRAF V600E']
+    expect:
+      /sources/0/notices/1/input: BRAF V600E
+      /sources/0/notices/1/spellings: [BRAF V600E]
+      /sources/0/notices/1/message: Searched general text and eligibility criteria for BRAF V600E. Add --gene BRAF to search p.V600E, p.Val600Glu, V600E, Val600Glu and codon forms V600, V600X. This changes which trials may match.
+      /page/total: 589
+      /sources/0/notices/1: {omits: [codon]}
+      /query/variant: BRAF V600E
+      /status: complete

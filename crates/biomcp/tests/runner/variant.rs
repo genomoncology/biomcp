@@ -37,12 +37,7 @@ pub(super) fn trials() -> Vec<Trial> {
     ]
 }
 
-fn call(
-    host: &'static str,
-    body: fn(&str) -> Result<String, String>,
-    args: &[&str],
-) -> Result<(Value, Requests), String> {
-    let stub = Stub::for_source(host, "application/json", body)?;
+fn call(stub: Stub, args: &[&str]) -> Result<(Value, Requests), String> {
     let environment = source_environment(&stub)?;
     let args = args.iter().map(|s| (*s).into()).collect::<Vec<_>>();
     let output = environment
@@ -66,8 +61,11 @@ pub(super) fn source_environment(stub: &Stub) -> Result<Environment, String> {
 
 fn validator_order() -> Result<(), String> {
     let (value, requests) = call(
-        "rest.variantvalidator.org",
-        validator_body,
+        Stub::for_source(
+            "rest.variantvalidator.org",
+            "application/json",
+            validator_body,
+        )?,
         &[
             "get",
             "variant",
@@ -101,8 +99,7 @@ fn validator_body(_: &str) -> Result<String, String> {
 
 fn car() -> Result<(), String> {
     let (output, requests) = call(
-        "reg.genome.network",
-        car_body,
+        Stub::for_source("reg.genome.network", "application/json", car_body)?,
         &[
             "get",
             "variant",
@@ -134,12 +131,5 @@ fn car_body(_: &str) -> Result<String, String> {
         "referenceSequence":"http://reg.genome.network/refseq/RS000055","hgvs":["NC_000007.14:g.140753336A>T"],
         "coordinates":[{"start":140753335,"end":140753336,"referenceAllele":"A","allele":"T"}]}]}
     )
-    .to_string())
-}
-
-fn myvariant_body(_: &str) -> Result<String, String> {
-    Ok(json!({"_id":"chr7:g.140753336A>T",
-        "chrom":"7","hg38":{"start":140753336,"end":140753336},
-        "dbsnp":{"rsid":"rs113488022","gene":{"symbol":"BRAF"}},"clinvar":{"variant_id":13961}})
     .to_string())
 }

@@ -341,3 +341,131 @@ fn worker_legs_one_after_another_add_up() {
         "replay never reaches the provider"
     );
 }
+
+/// An endpoint that asks for a short wait beside a stored copy serves the copy after that wait,
+/// charges only that wait, and still takes the source's whole limit when nothing is stored (1683).
+#[test]
+fn a_stored_copy_answers_after_the_short_wait_and_a_missing_one_waits_in_full() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = tempfile::tempdir().unwrap();
+    let case = store.path().join("case");
+    let stored = biomcp_fetch::ReplayCache::create_case_with_owners(&case, &[]).unwrap();
+    let server = Server::new();
+    let original = spec(&server);
+    capture(
+        &server,
+        original,
+        dir.path(),
+        &[(200, "", r#"{"answer":true}"#); 2],
+    );
+    change(dir.path(), |v| {
+        for exchange in v["exchanges"].as_array_mut().unwrap() {
+            exchange["delay_ms"] = 25_000.into();
+        }
+    });
+    let slow = slow(original, Some(Duration::from_secs(60)));
+    let wait = Duration::from_secs(3);
+    let endpoint = slow
+        .get("/answer")
+        .fresh(biomcp_fetch::Freshness::Hours(1))
+        .saved_after(wait);
+    let read = |fresh: bool, times: usize| {
+        let fetch = Fetch::open(FetchConfig {
+            mode: Mode::Replay {
+                dir: dir.path().to_owned(),
+            },
+            replay_cache: Some(stored.clone()),
+            ..FetchConfig::default()
+        })
+        .unwrap();
+        let leg = fetch
+            .leg(slow, fetch.deadline(Duration::from_secs(60)))
+            .fresh(fresh);
+        for _ in 0..times {
+            let reply = leg
+                .call(&endpoint, Input::Params(&[]), Read::<Answer>::json())
+                .unwrap();
+            assert!(reply.value.answer, "replayed or stored answer");
+        }
+        let spent = Duration::from_secs(60).saturating_sub(leg.remaining());
+        (spent, leg.finish())
+    };
+    let (spent, report) = read(false, 1);
+    assert_eq!(
+        spent,
+        Duration::from_secs(25),
+        "with nothing stored the slow reply is awaited"
+    );
+    assert!(!report.stale && report.saved_after.is_none());
+    rusqlite::Connection::open(case.join(biomcp_fetch::ReplayCache::DATABASE_FILE))
+        .unwrap()
+        .execute("UPDATE reply SET fresh_until=0", [])
+        .unwrap();
+    let (spent, report) = read(false, 2);
+    assert_eq!(
+        spent, wait,
+        "two stored copies are served after one short wait"
+    );
+    assert!(report.stale, "the stored copy is marked stale");
+    assert_eq!(report.saved_after, Some(wait));
+    let (spent, report) = read(true, 1);
+    assert_eq!(
+        spent,
+        Duration::from_secs(25),
+        "a fresh read waits for the source although a copy is stored"
+    );
+    assert!(!report.stale);
+}
+
+/// A source that declares its refusals is asked once more after the wait it names, or after 1 s, and
+/// not at all when it asks for more than 3 s (1683).
+#[test]
+fn a_refusal_is_asked_once_more_only_after_a_short_wait() {
+    use biomcp_types::Reason;
+    let dir = tempfile::tempdir().unwrap();
+    let server = Server::new();
+    let original = spec(&server);
+    capture(
+        &server,
+        original,
+        dir.path(),
+        &[(200, "", r#"{"answer":true}"#); 2],
+    );
+    let limit = Duration::from_secs(60);
+    let slow = slow(original, Some(limit));
+    let endpoint = slow.get("/answer").once().refusals(&[404]);
+    for (status, asked, spent, refused) in [
+        (503, None, 1_000, None),
+        (503, Some(0), 1_000, None),
+        (429, Some(1_000), 1_000, None),
+        (404, Some(3_000), 3_000, None),
+        (503, Some(3_001), 0, Some(Reason::Unavailable)),
+        (429, Some(600_000), 0, Some(Reason::RateLimited)),
+    ] {
+        change(dir.path(), |v| {
+            for exchange in v["exchanges"].as_array_mut().unwrap() {
+                exchange["delay_ms"] = 0.into();
+            }
+            v["exchanges"][0]["status"] = status.into();
+            v["exchanges"][0]["retry_after_ms"] = asked.into();
+        });
+        let fetch = fetch(Mode::Replay {
+            dir: dir.path().to_owned(),
+        });
+        let leg = fetch.leg(slow, fetch.deadline(limit));
+        let reply = leg.call(&endpoint, Input::Params(&[]), Read::<Answer>::json());
+        assert_eq!(
+            limit.saturating_sub(leg.remaining()),
+            Duration::from_millis(spent),
+            "{status} asking for {asked:?} ms"
+        );
+        match (reply, refused) {
+            (Ok(reply), None) => assert!(reply.value.answer),
+            (Err(RequestError::Source(error)), Some(reason)) => {
+                assert_eq!(error.reason, reason);
+                assert_eq!(error.retry_after, asked.map(Duration::from_millis));
+            }
+            (reply, _) => panic!("{status} asking for {asked:?} ms: {:?}", reply.err()),
+        }
+    }
+}

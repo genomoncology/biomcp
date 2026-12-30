@@ -41,7 +41,7 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
     let command = cx.fetch.command_deadline(cx.budget);
     let deadline = command.deadline();
     let leg = cx.fetch.leg(spec(query.source()), deadline).fresh(cx.fresh);
-    let result = search_page(&leg, query, &mut out.problems);
+    let result = search_page(&leg, query, &mut out);
     let error = result.as_ref().err().copied();
     if let Ok(window) = result {
         out.include_refusals(window.refusals());
@@ -96,8 +96,9 @@ pub(super) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
 fn search_page(
     leg: &Leg<'_>,
     query: &DrugSearch,
-    problems: &mut Vec<biomcp_types::Problem>,
+    out: &mut Outcome,
 ) -> Result<NativeWindow<biomcp_types::DrugHeader>, RequestError> {
+    let problems = &mut out.problems;
     let name = query
         .query()
         .ok_or(biomcp_fetch::InputError::Serialization)?;
@@ -110,6 +111,15 @@ fn search_page(
             query.limit(),
             query.offset(),
         )?;
+        if page.window.total() == Some(1)
+            && page
+                .window
+                .rows
+                .iter()
+                .any(|r| r.substance_synonym(name.as_str()))
+        {
+            out.drug_names.push(super::Name::own(name));
+        }
         problems.extend(page.problems);
         let items = page
             .window

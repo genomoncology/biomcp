@@ -1,7 +1,7 @@
 //! Resolve complete source names before the unchanged native-ID path.
 use super::header::{annotate, header_mut};
 use super::name_pages::{self, MychemNames};
-use crate::drug::aliases::name_evidence::recovery;
+use crate::drug::aliases::name_evidence::{Evidence, recovery};
 use crate::drug::{cber, fork, label_choice, label_elsewhere, rejected_input, selected_as};
 use crate::{Ctx, Outcome, status};
 use biodata::{DrugId, Text};
@@ -19,13 +19,24 @@ use std::cmp::Reverse;
 /// packager before repackagers, a label's newest effective date first, then a source key.
 pub(in crate::drug) type Rank = (u8, u8, u8, Reverse<u32>, String);
 pub(in crate::drug) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
-    get_with_name_state(cx, query).0
+    get_with_name_state(cx, query, &mut Evidence::default()).0
 }
 
 /// Also report whether MyChem left the name unresolved or tied.
-pub(in crate::drug) fn get_with_name_state(cx: &Ctx<'_>, query: &DrugGet) -> (Outcome, bool) {
+pub(in crate::drug) fn get_with_name_state(
+    cx: &Ctx<'_>,
+    query: &DrugGet,
+    evidence: &mut Evidence,
+) -> (Outcome, bool) {
     let mut unsettled = false;
-    let mut out = resolve_parts(cx, std::slice::from_ref(query), &mut unsettled);
+    let mut out = resolve_parts_from(
+        cx,
+        std::slice::from_ref(query),
+        &mut unsettled,
+        true,
+        evidence,
+    )
+    .0;
     let out = out
         .pop()
         .unwrap_or_else(|| status::empty(ReplyData::Usage(UsageError::argument("input".into()))));
@@ -38,10 +49,12 @@ pub(in crate::drug) fn get_with_name_state(cx: &Ctx<'_>, query: &DrugGet) -> (Ou
 pub(in crate::drug) fn get_parts(cx: &Ctx<'_>, queries: &[DrugGet]) -> Vec<Outcome> {
     // Only recall gets discover a name through a widening search. These parts
     // are retries under a source-stated alias, already resolved by the caller.
-    if queries
-        .first()
-        .is_some_and(|query| query.source() == DrugSource::FdaDrugRecall)
-    {
+    if queries.first().is_some_and(|query| {
+        matches!(
+            query.source(),
+            DrugSource::FdaDrugRecall | DrugSource::Chembl
+        )
+    }) {
         return resolve_named(
             cx,
             queries,
@@ -59,11 +72,11 @@ pub(in crate::drug) fn get_parts_and_line(
     cx: &Ctx<'_>,
     queries: &[DrugGet],
 ) -> (Vec<Outcome>, Line) {
-    resolve_parts_from(cx, queries, &mut false, true)
+    resolve_parts_from(cx, queries, &mut false, true, &mut Evidence::default())
 }
 
 fn resolve_parts(cx: &Ctx<'_>, queries: &[DrugGet], unsettled: &mut bool) -> Vec<Outcome> {
-    resolve_parts_from(cx, queries, unsettled, true).0
+    resolve_parts_from(cx, queries, unsettled, true, &mut Evidence::default()).0
 }
 
 /// A brand's ingredient sets, when MyChem sells it as products of different ingredients.
@@ -78,6 +91,7 @@ pub(super) fn resolve_parts_from(
     queries: &[DrugGet],
     unsettled: &mut bool,
     products: bool,
+    evidence: &mut Evidence,
 ) -> (Vec<Outcome>, Line) {
     let mut read = NameRead::default();
     let mode = if products {
@@ -88,11 +102,16 @@ pub(super) fn resolve_parts_from(
     let outs = resolve_named(cx, queries, unsettled, mode, &mut read);
     let NameRead {
         products_only,
+        product_label,
         stated,
         line,
     } = read;
     if !products || !queries.first().is_some_and(super::combination::applies) {
         return (outs, None);
+    }
+    evidence.product_line |= product_label;
+    if let Some(parts) = &stated {
+        evidence.components.clone_from(parts);
     }
     // A name read that failed for any reason but MyChem's refusal of the input has not shown
     // which record the name opens, so no other source's reading of the brand stands in for it:
@@ -111,7 +130,8 @@ pub(super) fn resolve_parts_from(
         .first()
         .is_some_and(|out| !super::combination::unopened(out, false));
     if (stated.is_some() || unopened)
-        && let Some(parts) = super::combination::parts(cx, queries, unsettled, (stated, had_record))
+        && let Some(parts) =
+            super::combination::parts(cx, queries, unsettled, (stated, had_record), evidence)
     {
         return (parts, None);
     }
@@ -152,6 +172,7 @@ pub(super) fn unfinished(why: Reason) -> bool {
 struct NameRead {
     /// The name found no drug record, only product rows or none.
     products_only: bool,
+    product_label: bool,
     /// The one ingredient set of two or more the product rows sold under the name give.
     stated: Option<Vec<String>>,
     /// The different ingredient sets of products sold as the name (1428 review), and of those
@@ -163,6 +184,17 @@ impl NameRead {
     fn of(names: &MychemNames, typed: &str) -> Self {
         Self {
             products_only: names.products_only(),
+            // MyChem can file a trade name as a generic synonym on one drug
+            // while listing the product as "Brand (ingredient description)".
+            product_label: !names.named()
+                && names.sold_rows().any(|(brand, generic)| {
+                    brand.split_once(" (").is_some_and(|(prefix, suffix)| {
+                        prefix.eq_ignore_ascii_case(typed)
+                            && suffix
+                                .strip_suffix(')')
+                                .is_some_and(|s| s.eq_ignore_ascii_case(generic))
+                    })
+                }),
             stated: super::combination::stated(names, typed),
             line: super::combination::lines(names, typed),
         }
@@ -196,7 +228,9 @@ fn resolve_named(
     };
     let (mut discovery, mut candidates, mychem) =
         discover(cx, (query, queries), &search, product, unsettled);
-    if let Some(names) = &mychem {
+    if matches!(mode, Discovery::Normal)
+        && let Some(names) = &mychem
+    {
         *read = NameRead::of(names, query.input().as_str());
     }
     let names = mychem
@@ -577,6 +611,7 @@ fn chosen_name(
 
 /// Keep the lookup's problems and source reads on the record it chose.
 pub(in crate::drug) fn carry(discovery: &Outcome, out: &mut Outcome) {
+    out.drug_names.extend(discovery.drug_names.iter().cloned());
     out.problems.extend(discovery.problems.iter().cloned());
     for source in &discovery.sources {
         if let Some(existing) = out.sources.iter_mut().find(|s| s.source == source.source) {

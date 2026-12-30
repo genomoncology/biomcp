@@ -207,13 +207,66 @@ fn narrowed(
             narrow.get("fields")
         ));
     }
-    if !within(narrow.get("result"), whole.get("result")) {
+    let result = whole.get("result");
+    let mut expected = result.filter(|r| r.get("parts").is_some()).cloned();
+    if let Some(parts) = expected
+        .as_mut()
+        .and_then(|v| v.get_mut("parts"))
+        .and_then(Value::as_array_mut)
+    {
+        for (index, part) in parts.iter_mut().enumerate() {
+            let Some(reply) = part.get_mut("reply") else {
+                continue;
+            };
+            section_pages(probe, reply, name)?;
+            for key in ["status", "sources", "next"] {
+                let path = format!("/result/parts/{index}/reply/{key}");
+                if narrow.pointer(&path).map(unstamped) != reply.get(key).map(unstamped) {
+                    return Err(format!("--fields {name}: unexpected change at {path}"));
+                }
+            }
+        }
+    }
+    if !within(narrow.get("result"), expected.as_ref().or(result)) {
         return Err(format!(
             "--fields {name}: narrowed rows are not the whole rows, in order, with keys left out"
         ));
     }
     carried(probe, &narrow)?;
     Ok(narrow)
+}
+
+/// Section replies put paging commands inside the result. Expect exactly the
+/// chosen field on a page that takes it, preserving the original command.
+fn section_pages(probe: &Probe, reply: &mut Value, name: &str) -> Result<(), String> {
+    let Some(steps) = reply.get_mut("next").and_then(Value::as_array_mut) else {
+        return Ok(());
+    };
+    for step in steps {
+        if step.get("kind").and_then(Value::as_str) != Some("page") {
+            continue;
+        }
+        let Some(args) = step.get_mut("args").and_then(Value::as_array_mut) else {
+            continue;
+        };
+        let words: Vec<String> = args
+            .iter()
+            .filter_map(Value::as_str)
+            .map(str::to_owned)
+            .collect();
+        let (_, target) = probe.run(Some(name), &words)?;
+        if usage_code(&target).is_none() {
+            args.insert(0, Value::from(format!("--fields={name}")));
+        }
+    }
+    Ok(())
+}
+
+fn usage_code(reply: &Value) -> Option<&str> {
+    reply
+        .pointer("/error/code")
+        .and_then(Value::as_str)
+        .filter(|code| code.starts_with("usage"))
 }
 
 /// Every next step that carries `--fields` is one its target takes, never a usage refusal.
@@ -233,11 +286,7 @@ fn carried(probe: &Probe, reply: &Value) -> Result<(), String> {
         .filter(|args| args.iter().any(|arg| arg.starts_with("--fields")));
     for args in steps {
         let (_, value) = probe.run(None, &args)?;
-        let code = value
-            .pointer("/error/code")
-            .and_then(Value::as_str)
-            .unwrap_or_default();
-        if code.starts_with("usage") {
+        if let Some(code) = usage_code(&value) {
             return Err(format!("next step {} is refused: {code}", args.join(" ")));
         }
     }

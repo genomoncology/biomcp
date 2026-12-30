@@ -7,18 +7,21 @@ use biomcp_types::{
     PhenotypePage, ProteinPage, ResponseBody, StudyPage, TrialPage, VariantPage,
 };
 
-/// The most columns a search table shows.
+/// The most data columns a search table shows, excluding the FDA application link.
 pub(super) const WIDEST: usize = 8;
 
 /// A path to one value in a row, with `*` for every record of a list, and the column's name.
 /// An empty name takes the field's own.
 pub(super) type Column = (&'static str, &'static str);
 
+/// The overview link accompanies the application ID without displacing a data column.
+pub(super) const FDA_APPLICATION: Column = ("identity/url", "FDA application");
+
 /// The list whose records say whether the search matched them, and what the note under a table
 /// calls the values of those it did not.
 pub(super) const MATCHED: (&str, &str) = ("transcripts", "other transcripts' changes");
 
-/// Columns in order; a table that must leave fields out shows the first eight its rows hold.
+/// Leading columns in display order for each search table.
 pub(super) fn columns(schema: &str) -> Option<&'static [Column]> {
     SEARCHES
         .iter()
@@ -141,6 +144,7 @@ const SEARCHES: &[(&str, &[Column])] = &[
                 "Latest submission type",
             ),
             ("latest_submission/status", "Latest submission status"),
+            FDA_APPLICATION,
         ],
     ),
     (

@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "pubmed",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%2834554671%5Buid%5D%20OR%2031666701%5Buid%5D%20OR%2034776511%5Buid%5D%20OR%2036546651%5Buid%5D%20OR%2037870968%5Buid%5D%20OR%2034096690%5Buid%5D%20OR%2036764316%5Buid%5D%20OR%2032430388%5Buid%5D%20OR%2037831007%5Buid%5D%20OR%2039499616%5Buid%5D%29%20AND%20%22pubmed%20pmc%20open%20access%22%5Bfilter%5D&retmax=9999&retmode=json&tool=biomcp",
+  "exchanges": [
+    {
+      "fetched": 1798518702,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 147,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"1","retmax":"1","retstart":"0","idlist":["34776511"],"translationset":[],"querytranslation":"(34554671[UID] OR 31666701[UID] OR 34776511[UID] OR 36546651[UID] OR 37870968[UID] OR 34096690[UID] OR 36764316[UID] OR 32430388[UID] OR 37831007[UID] OR 39499616[UID]) AND \"pubmed pmc open access\"[Filter]"}}
+      }
+    }
+  ]
+}

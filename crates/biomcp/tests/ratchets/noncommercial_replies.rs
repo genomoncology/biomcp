@@ -245,7 +245,7 @@ fn orcid_at(bytes: &[u8], start: usize) -> Option<String> {
     Some(token.to_owned())
 }
 
-fn all_files(path: &Path) -> Result<Vec<PathBuf>, std::io::Error> {
+pub(super) fn all_files(path: &Path) -> Result<Vec<PathBuf>, std::io::Error> {
     let mut files = Vec::new();
     for entry in fs::read_dir(path)? {
         let path = entry?.path();

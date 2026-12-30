@@ -136,6 +136,7 @@ pub fn run_with_arm_projection(
 /// Run the parts of a several-section drug get, in order; parts that read one record share it.
 pub fn run_drug_parts(cx: &Ctx<'_>, parts: &[biomcp_types::DrugGet]) -> Vec<Outcome> {
     let mut outcomes = crate::drug::get_parts(cx, parts);
+    crate::drug::finish_names(cx, parts, None, &mut outcomes);
     for (part, out) in parts.iter().zip(&mut outcomes) {
         crate::drug::others_unchecked(part, out);
         let request = Request::GetDrug(part.clone());
@@ -149,6 +150,12 @@ pub fn run_drug_parts(cx: &Ctx<'_>, parts: &[biomcp_types::DrugGet]) -> Vec<Outc
 fn drug_get(cx: &Ctx<'_>, query: &biomcp_types::DrugGet) -> Outcome {
     let mut out = crate::drug::get(cx, query);
     crate::drug::others_unchecked(query, &mut out);
+    crate::drug::finish_names(
+        cx,
+        std::slice::from_ref(query),
+        None,
+        std::slice::from_mut(&mut out),
+    );
     out
 }
 
@@ -173,6 +180,7 @@ fn drug_search(cx: &Ctx<'_>, query: &biomcp_types::DrugSearch) -> Outcome {
         | DrugSource::WhoEml
         | DrugSource::FdaDsc => crate::drug::search_with_aliases(cx, query),
     };
+    crate::drug::finish_names(cx, &[], Some(query), std::slice::from_mut(&mut out));
     crate::drug::finish_search(query.source(), &mut out);
     out
 }

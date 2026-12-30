@@ -9,7 +9,6 @@ use biomcp_types::{
 use std::collections::HashSet;
 
 pub(super) fn search(cx: &Ctx<'_>, q: &DiagnosticSearch) -> Outcome {
-    let echo = q;
     let mut out = super::empty(
         (DiagnosticCompanion {
             items: Box::default(),
@@ -23,10 +22,12 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DiagnosticSearch) -> Outcome {
     let deadline = command.deadline();
     let leg = cx.fetch.leg(&fda_cdx::SPEC, deadline).fresh(cx.fresh);
     let mut other = None;
+    let mut drug_notices = Vec::new();
     let error = match fda_cdx::search(&leg, q) {
         Ok(page) => {
             record_copy_notice(&leg, &page);
-            let q = page
+            drug_notices = page.drug_notices;
+            let pinned = page
                 .info
                 .content_revision
                 .as_deref()
@@ -39,7 +40,7 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DiagnosticSearch) -> Outcome {
                     &mut out,
                     StepKind::Page,
                     &[q.source().source()],
-                    Request::SearchDiagnostic(q.at_offset(q.offset() + returned)),
+                    Request::SearchDiagnostic(pinned.at_offset(q.offset() + returned)),
                     cx.fresh,
                 );
             }
@@ -58,8 +59,11 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DiagnosticSearch) -> Outcome {
                 distinct_id_total: None,
                 snapshot: page.info.content_revision.clone(),
             })
-            .with_query(echo.clone());
-            other = spellings(cx, &q, &leg, deadline, &mut out, page.total);
+            .with_query(q.clone());
+            other = match page.biomarker_notice {
+                Some(note) => Some((note, None)),
+                None => spellings(cx, &pinned, &leg, deadline, &mut out, page.total),
+            };
             None
         }
         Err(error) => Some(error),
@@ -69,11 +73,23 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DiagnosticSearch) -> Outcome {
     if error.is_none() && q.biomarker().is_some() {
         source.guide(fda_cdx::BIOMARKER_SCOPE);
     }
+    for notice in drug_notices {
+        source.guide(notice);
+    }
     let other = other.and_then(|(text, hgnc)| (source.guide(text), hgnc).1);
     if matches!(source.state, SourceState::Stale) && out.status() == Status::Complete {
         crate::status::item(&mut out, true, false, true);
     }
-    if crate::next::wants_sync(&source) {
+    suggest_sync(&mut out, &source);
+    out.sources.push(source);
+    out.sources.extend(other);
+    status::search(&mut out);
+    command.finish(deadline.remaining());
+    out
+}
+
+fn suggest_sync(out: &mut Outcome, source: &biomcp_types::SourceOutcome) {
+    if crate::next::wants_sync(source) {
         out.next.push(crate::next::Step::new(
             StepKind::Sync,
             &[biomcp_types::Source::FdaCdx],
@@ -82,11 +98,6 @@ pub(super) fn search(cx: &Ctx<'_>, q: &DiagnosticSearch) -> Outcome {
             },
         ));
     }
-    out.sources.push(source);
-    out.sources.extend(other);
-    status::search(&mut out);
-    command.finish(deadline.remaining());
-    out
 }
 
 fn record_copy_notice(leg: &biomcp_fetch::Leg<'_>, page: &fda_cdx::Search) {
@@ -181,7 +192,9 @@ fn offer<'g>(
         }) else {
             continue;
         };
-        if fda_cdx::search(cdx, &other).is_ok_and(|page| page.total > 0) {
+        if fda_cdx::search(cdx, &other)
+            .is_ok_and(|page| page.total > 0 && page.biomarker_notice.is_none())
+        {
             offered.push(name);
             super::next::push(
                 out,

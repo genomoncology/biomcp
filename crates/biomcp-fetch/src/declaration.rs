@@ -46,6 +46,10 @@ impl SourceSpec {
             stall_limit: None,
             wait_throttle: false,
             throttle_retry: None,
+            saved_after: None,
+            refusals: &[],
+            turn_within: None,
+            no_content: None,
             octet_stream: None,
             publisher: false,
             byte_limit: None,
@@ -111,6 +115,10 @@ pub struct Endpoint {
     pub(crate) stall_limit: Option<Duration>,
     pub(crate) wait_throttle: bool,
     pub(crate) throttle_retry: Option<Duration>,
+    pub(crate) saved_after: Option<Duration>,
+    pub(crate) refusals: &'static [u16],
+    pub(crate) turn_within: Option<Duration>,
+    pub(crate) no_content: Option<&'static str>,
     pub(crate) octet_stream: Option<&'static str>,
     pub(crate) publisher: bool,
     pub(crate) byte_limit: Option<u64>,
@@ -310,6 +318,31 @@ impl Endpoint {
     /// unread, so the second request repeats nothing. The source's own spacing sets `wait`.
     pub const fn throttle_retry(mut self, wait: Duration) -> Self {
         self.throttle_retry = Some(wait);
+        self
+    }
+    /// Name statuses that this source sends when it is too busy, whatever they mean elsewhere. They
+    /// read as unavailable, so a 404 among them is never taken or stored as an absence. After any
+    /// refusal the source is asked once more if it asks for a wait of at most 3 s, or for none.
+    pub const fn refusals(mut self, statuses: &'static [u16]) -> Self {
+        self.refusals = statuses;
+        self
+    }
+    /// Give up after `wait` when BioMCP's own pacing has not let this request start, so a call never
+    /// holds its place for the source's whole limit only to stand in line.
+    pub const fn turn_within(mut self, wait: Duration) -> Self {
+        self.turn_within = Some(wait);
+        self
+    }
+    /// Read a source's HTTP 204, its confirmed nothing, as this JSON body, stored like any reply.
+    pub const fn no_content(mut self, body: &'static str) -> Self {
+        self.no_content = Some(body);
+        self
+    }
+    /// When the store holds a copy that must be renewed, all such requests of one leg together wait
+    /// only `wait` for newer replies, then serve the copies as stale. Without a copy the source's own
+    /// limit stands. A fresh read waits for that limit too, and takes a copy only if the read fails.
+    pub const fn saved_after(mut self, wait: Duration) -> Self {
+        self.saved_after = Some(wait);
         self
     }
     /// Attempt this endpoint once, without retries for status or transport failures.

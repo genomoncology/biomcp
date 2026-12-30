@@ -1,0 +1,104 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Ecotrin opens the aspirin record on its own and on both sides of a pair. Fiasp opens the record for insulin aspart.",
+  "verified": "December 29 review, public name replies and synthetic interaction rows. See tests/replies/drug/ingredient-identity/README.md.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Ecotrin",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Acetylsalicylic acid"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "warfarin",
+        "interactions",
+        "--partner",
+        "Ecotrin"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/partners/0/name": "Acetylsalicylic acid",
+        "/page/total": 1
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Ecotrin",
+        "interactions",
+        "--partner",
+        "warfarin"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Acetylsalicylic acid",
+        "/page/total": 1
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Fiasp",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Insulin aspart (aspart)"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Fosamax Plus D",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/result/identity/name": "Alendronic acid",
+        "/next/0/args": [
+          "get",
+          "drug",
+          "cholecalciferol",
+          "interactions",
+          "--source",
+          "ddinter"
+        ]
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Bayer Low Dose",
+        "interactions"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Acetylsalicylic acid"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

@@ -323,7 +323,10 @@ fn matches_drug_records(page: &NamePage, molecule: &str) -> bool {
         })
 }
 
-fn by_component_of(entries: &[(String, String, String)], input: &Text) -> Option<PageIngredients> {
+pub(super) fn by_component_of(
+    entries: &[(String, String, String)],
+    input: &Text,
+) -> Option<PageIngredients> {
     let typed = input.as_str();
     let exact: Vec<_> = entries
         .iter()

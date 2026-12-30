@@ -25,7 +25,7 @@ All top-level settings are optional. [Write config.json](/getting-started/api-ke
 | `drug_batch_bytes` | positive integer | 40960 on CLI, 16384 on MCP | `{"drug_batch_bytes":32768}` | Total item bytes allowed in one multi-drug get reply. |
 | `drug_label_bytes` | positive integer | 16384 | `{"drug_label_bytes":24576}` | Total bytes allowed for drug label text in one reply. |
 | `drug_name_lookup_seconds` | positive integer | 8 | `{"drug_name_lookup_seconds":12}` | Longest a search spends finding which drug a typed name means and its other names, in seconds. A lookup that runs out of time makes the reply `partial`. |
-| `drug_search_name_limit` | positive integer | 30 | `{"drug_search_name_limit":12}` | Maximum names to consider when widening a drug search. |
+| `drug_search_name_limit` | positive integer | 30 | `{"drug_search_name_limit":12}` | Limit on the names picked for one drug in a search. Up to ten official names are kept even when it is lower. |
 | `format` | `"json"`, `"md"` | json | `{"format":"md"}` | Default CLI reply format. The `--format` flag overrides it. |
 | `hosted_bundle_recheck_seconds` | positive integer | 60 | `{"hosted_bundle_recheck_seconds":120}` | Check for a missing hosted bundle at this interval. |
 | `hosted_bundle_refresh` | boolean | false | `{"hosted_bundle_refresh":true}` | Enable scheduled bundle refreshes on a hosted server. |

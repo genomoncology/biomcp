@@ -1,6 +1,7 @@
 //! WHO Model List of Essential Medicines listings, read live from the WHO eEML's JSON-LD pages.
 pub(crate) mod decl;
 mod matching;
+pub use matching::alternate_name;
 mod medicine;
 mod raw;
 mod read;

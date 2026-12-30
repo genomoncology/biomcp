@@ -2,6 +2,7 @@
 use biomcp_types::Paged;
 use biomcp_types::ReplyBody;
 mod counts;
+mod coverage;
 mod get;
 mod names;
 mod oversize;
@@ -37,6 +38,7 @@ pub(crate) fn search_command(cx: &Ctx<'_>, query: &AdverseEventSearch) -> Outcom
     };
     let mut out = disclose(out, query);
     reported::ask(cx, query, deadline, &mut out);
+    coverage::disclose(cx, query, deadline, &mut out);
     command.finish(deadline.remaining());
     out
 }
@@ -273,37 +275,6 @@ fn empty_faers_search(
     if query.drug_role() == biomcp_types::AdverseEventDrugRole::Any {
         report.count = Some(0);
     }
-    if query.received_from().is_none() && query.received_to().is_none() {
-        return;
-    }
-    // When the requested range starts after the publisher dataset date, the shared
-    // range-after-dataset-date notice explains why the search found nothing (1581).
-    if let Some((updated, start)) = page.updated.zip(query.received_from())
-        && crate::status::range_starts_after(&updated.to_string(), start).is_some()
-    {
-        return;
-    }
-    // openFDA's last_updated is an endpoint update, not the last date covered by its reports.
-    // A search ending after that update cannot establish a zero through its requested end.
-    if let Some((updated, end)) = page.updated.zip(query.received_to()) {
-        let updated = updated.to_string();
-        let end = end.to_string();
-        // Compare only to the precision the publisher supplied.
-        if end
-            .get(..updated.len())
-            .is_some_and(|end| updated.as_str() < end)
-        {
-            report.guide(format!(
-                "Zero matching reports in the available FAERS data. openFDA last updated FAERS \
-                 on {updated}, before the requested end date {end}."
-            ));
-            return;
-        }
-    }
-    report.guide(
-        "Zero matching reports in the available FAERS data. Coverage of the full requested \
-         receipt-date range is unknown.",
-    );
 }
 
 fn unmatched_reaction<'a>(

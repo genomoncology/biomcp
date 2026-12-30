@@ -32,6 +32,10 @@ pub(crate) use reference::reference_agrees;
 pub use reference::reference_window;
 mod search;
 mod search_errors;
+mod allele;
+pub use allele::Comparison;
+mod stated;
+pub use stated::{Stated, stated};
 mod synonymous;
 use crate::quotas;
 use biomcp_fetch::{
@@ -81,6 +85,7 @@ const FETCH: Endpoint = SPEC.get("/efetch.fcgi").fresh(Freshness::Days(1));
 /// Assertions and included-only relationships from a single ClinVar archive.
 #[derive(Debug)]
 pub struct Assertions {
+    allele: Option<allele::Allele>,
     /// Checked accession and version of the archive served.
     pub archive: Result<Option<VcvId>, biomcp_decode::BadReply>,
     /// ClinVar's own variation title, kept as published.
@@ -158,6 +163,7 @@ pub fn assertions(
     Ok(crate::Mapped {
         refusals: reply.refusals,
         value: Assertions {
+            allele: reply.allele,
             archive,
             label: {
                 let mut record = biodata::ClinvarVariationTitle::default();

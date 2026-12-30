@@ -109,7 +109,7 @@ pub fn names(
 }
 
 /// The record IDs read, and whether ClinVar matched more than were read.
-fn search(leg: &Leg<'_>, term: &str) -> Result<(Vec<Box<str>>, bool), RequestError> {
+pub(super) fn search(leg: &Leg<'_>, term: &str) -> Result<(Vec<Box<str>>, bool), RequestError> {
     let reply = leg.call(
         &SEARCH,
         Input::Params(&[
@@ -131,7 +131,7 @@ fn search(leg: &Leg<'_>, term: &str) -> Result<(Vec<Box<str>>, bool), RequestErr
     ))
 }
 
-fn rows<'a>(
+pub(super) fn rows<'a>(
     chosen: impl Iterator<Item = (&'a str, &'a VariationSummary)>,
 ) -> Mapped<Vec<VariantHeader>> {
     let mut problems = crate::mapped::Problems {

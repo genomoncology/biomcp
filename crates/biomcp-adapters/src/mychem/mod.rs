@@ -74,19 +74,20 @@ pub const RANKED_ROWS: u32 = 250;
 const RANK_FIELDS: &str = "drugbank.synonyms,chembl.molecule_synonyms.molecule_synonym,drugcentral.synonyms,\
                     gtopdb.synonyms,openfda.generic_name,openfda.brand_name";
 /// Rank one fixed prefix before applying user offsets. Later rows retain the source order.
-/// Return consumed page slots and whether the native read was short.
+/// Return consumed page slots, whether the native read was short and whether
+/// the window contained the substance itself before paging.
 pub fn search_ranked(
     leg: &Leg<'_>,
     query: &str,
     limit: u32,
     offset: u32,
-) -> Result<(crate::Mapped<DrugPage>, u32, bool), RequestError> {
+) -> Result<(crate::Mapped<DrugPage>, u32, bool, bool), RequestError> {
     let fields = format!("{SEARCH_FIELDS},{RANK_FIELDS}");
     if offset >= RANKED_ROWS {
         let (mapped, received) =
             search_fields(leg, query, limit, offset, &fields, names::exact_matching)?;
         let short = crate::native_page_short(offset, limit, mapped.value.total, received);
-        return Ok((mapped, received, short));
+        return Ok((mapped, received, short, false));
     }
     let (mut mapped, received) =
         search_fields(leg, query, RANKED_ROWS, 0, &fields, names::exact_matching)?;
@@ -95,6 +96,7 @@ pub fn search_ranked(
         .items
         .sort_by_key(|row| row.matched_name.is_none());
     // A rejected native row still consumes a position. Never assign its slot to a tail row.
+    let substance = names::contains_substance(&mapped.value, query);
     let consumed = received.saturating_sub(offset).min(limit);
     mapped.value.items = mapped
         .value
@@ -105,7 +107,7 @@ pub fn search_ranked(
         .take(consumed as usize)
         .collect();
     let short = crate::native_page_short(0, RANKED_ROWS, mapped.value.total, received);
-    Ok((mapped, consumed, short))
+    Ok((mapped, consumed, short, substance))
 }
 /// A bounded native candidate window, before and after identity admission.
 #[derive(Debug)]

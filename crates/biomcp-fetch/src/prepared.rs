@@ -24,6 +24,9 @@ pub(crate) struct Prepared {
     pub(crate) stall_limit: Option<std::time::Duration>,
     pub(crate) wait_throttle: bool,
     pub(crate) throttle_retry: Option<std::time::Duration>,
+    pub(crate) refusals: &'static [u16],
+    pub(crate) turn_within: Option<std::time::Duration>,
+    pub(crate) no_content: Option<&'static str>,
     pub(crate) publisher: bool,
     pub(crate) exact_count: bool,
 }
@@ -74,12 +77,22 @@ impl Prepared {
             stall_limit: None,
             wait_throttle: false,
             throttle_retry: None,
+            refusals: &[],
+            turn_within: None,
+            no_content: None,
             publisher: false,
             exact_count: false,
         }
     }
 }
 impl Prepared {
+    /// Give a source's confirmed nothing the JSON body this endpoint declares, whatever its media type.
+    pub(crate) fn fill(&self, reply: &mut crate::request::Wire) {
+        if let (204, Some(body)) = (reply.status, self.no_content) {
+            reply.body = body.into();
+            reply.content_type = "application/json".into();
+        }
+    }
     pub(crate) fn cache_key(&self, revision: Option<&str>) -> [u8; 32] {
         let Some(revision) = revision else {
             return self.identity;

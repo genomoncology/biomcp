@@ -1,0 +1,1 @@
+Copies of two synthetic records from `protein/synthetic`: the HGNC set, where CDKN2A leads to P42771 and Q8N726, and the UniProt entry of P42771. Q8N726 has no recording, so its read fails and the lookup stays unfinished (1682).

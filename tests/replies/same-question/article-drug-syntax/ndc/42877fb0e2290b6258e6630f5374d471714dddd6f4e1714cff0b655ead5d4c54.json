@@ -1,0 +1,825 @@
+{
+  "method": "GET",
+  "source": "ndc",
+  "url": "https://api.fda.gov/drug/ndc.json?search=brand_name%3A%22Cortef%22&limit=200",
+  "exchanges": [
+    {
+      "fetched": 1798548760,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "delay_ms": 352,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-28",
+    "results": {
+      "skip": 0,
+      "limit": 200,
+      "total": 12
+    }
+  },
+  "results": [
+    {
+      "product_ndc": "0009-0825",
+      "generic_name": "hydrocortisone sodium succinate",
+      "labeler_name": "Pharmacia & Upjohn Company LLC",
+      "brand_name": "Solu-Cortef",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE SODIUM SUCCINATE",
+          "strength": "100 mg/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0009-0825-01",
+          "description": "1 VIAL in 1 CARTON (0009-0825-01)  / 2 mL in 1 VIAL",
+          "marketing_start_date": "19550427",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pharmacia & Upjohn Company LLC"
+        ],
+        "rxcui": [
+          "105398",
+          "238755",
+          "1738586",
+          "1738589",
+          "1738590",
+          "1738592",
+          "1738594",
+          "1738596"
+        ],
+        "spl_set_id": [
+          "65eefd58-b166-4d71-ade6-45c8fdf86922"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300090016128",
+          "0300090013059",
+          "0300090825010",
+          "0300090005016"
+        ],
+        "unii": [
+          "50LQB69S1Z"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, POWDER, FOR SOLUTION",
+      "spl_id": "d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR",
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "19550427",
+      "product_id": "0009-0825_d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "application_number": "NDA009866",
+      "brand_name_base": "Solu-Cortef",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0009-0013",
+      "generic_name": "hydrocortisone sodium succinate",
+      "labeler_name": "Pharmacia & Upjohn Company LLC",
+      "brand_name": "Solu-Cortef",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE SODIUM SUCCINATE",
+          "strength": "250 mg/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0009-0013-05",
+          "description": "1 VIAL, SINGLE-DOSE in 1 CARTON (0009-0013-05)  / 2 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "19550427",
+          "sample": false
+        },
+        {
+          "package_ndc": "0009-0013-06",
+          "description": "25 VIAL, SINGLE-DOSE in 1 PACKAGE (0009-0013-06)  / 2 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "19550427",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pharmacia & Upjohn Company LLC"
+        ],
+        "rxcui": [
+          "105398",
+          "238755",
+          "1738586",
+          "1738589",
+          "1738590",
+          "1738592",
+          "1738594",
+          "1738596"
+        ],
+        "spl_set_id": [
+          "65eefd58-b166-4d71-ade6-45c8fdf86922"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300090016128",
+          "0300090013059",
+          "0300090825010",
+          "0300090005016"
+        ],
+        "unii": [
+          "50LQB69S1Z"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, POWDER, FOR SOLUTION",
+      "spl_id": "d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR",
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "19550427",
+      "product_id": "0009-0013_d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "application_number": "NDA009866",
+      "brand_name_base": "Solu-Cortef",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0009-0011",
+      "generic_name": "hydrocortisone sodium succinate",
+      "labeler_name": "Pharmacia & Upjohn Company LLC",
+      "brand_name": "Solu-Cortef",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE SODIUM SUCCINATE",
+          "strength": "100 mg/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0009-0011-03",
+          "description": "1 VIAL, SINGLE-DOSE in 1 CARTON (0009-0011-03)  / 2 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "19550427",
+          "sample": false
+        },
+        {
+          "package_ndc": "0009-0011-04",
+          "description": "25 VIAL, SINGLE-DOSE in 1 PACKAGE (0009-0011-04)  / 2 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "19550427",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pharmacia & Upjohn Company LLC"
+        ],
+        "rxcui": [
+          "105398",
+          "238755",
+          "1738586",
+          "1738589",
+          "1738590",
+          "1738592",
+          "1738594",
+          "1738596"
+        ],
+        "spl_set_id": [
+          "65eefd58-b166-4d71-ade6-45c8fdf86922"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300090016128",
+          "0300090013059",
+          "0300090825010",
+          "0300090005016"
+        ],
+        "unii": [
+          "50LQB69S1Z"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, POWDER, FOR SOLUTION",
+      "spl_id": "d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR",
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "19550427",
+      "product_id": "0009-0011_d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "application_number": "NDA009866",
+      "brand_name_base": "Solu-Cortef",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "84549-011",
+      "generic_name": "hydrocortisone sodium succinate",
+      "labeler_name": "ProPharma Distribution",
+      "brand_name": "Solu-Cortef",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE SODIUM SUCCINATE",
+          "strength": "100 mg/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "84549-011-04",
+          "description": "2 mL in 1 VIAL, SINGLE-DOSE (84549-011-04)",
+          "marketing_start_date": "20250827",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "ProPharma Distribution"
+        ],
+        "rxcui": [
+          "105398",
+          "238755"
+        ],
+        "spl_set_id": [
+          "386942d3-c75f-25f1-e063-6394a90a5af2"
+        ],
+        "unii": [
+          "50LQB69S1Z"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, POWDER, FOR SOLUTION",
+      "spl_id": "3a38d1c4-e75c-f6e9-e063-6394a90a888b",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR",
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "19550427",
+      "product_id": "84549-011_3a38d1c4-e75c-f6e9-e063-6394a90a888b",
+      "application_number": "NDA009866",
+      "brand_name_base": "Solu-Cortef",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0009-0031",
+      "generic_name": "hydrocortisone",
+      "labeler_name": "Pharmacia & Upjohn Company LLC",
+      "brand_name": "CORTEF",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE",
+          "strength": "10 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0009-0031-01",
+          "description": "100 TABLET in 1 BOTTLE (0009-0031-01)",
+          "marketing_start_date": "19521215",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pharmacia & Upjohn Company LLC"
+        ],
+        "rxcui": [
+          "197782",
+          "197783",
+          "197787",
+          "208680",
+          "208712",
+          "208816"
+        ],
+        "spl_set_id": [
+          "9ce19944-dd88-4a7b-84ca-b07f4ec23bad"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300090044015",
+          "0300090031015",
+          "0300090012014"
+        ],
+        "nui": [
+          "N0000175576",
+          "N0000175450"
+        ],
+        "pharm_class_epc": [
+          "Corticosteroid [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Corticosteroid Hormone Receptor Agonists [MoA]"
+        ],
+        "unii": [
+          "WI4X0X7BPJ"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "TABLET",
+      "spl_id": "17306ca2-c631-4281-824c-1cb6d63dcac1",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "19521215",
+      "product_id": "0009-0031_17306ca2-c631-4281-824c-1cb6d63dcac1",
+      "application_number": "NDA008697",
+      "brand_name_base": "CORTEF",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "55154-3942",
+      "generic_name": "hydrocortisone sodium succinate",
+      "labeler_name": "Cardinal Health 107, LLC",
+      "brand_name": "Solu-Cortef",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE SODIUM SUCCINATE",
+          "strength": "100 mg/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "55154-3942-5",
+          "description": "5 VIAL, SINGLE-DOSE in 1 BAG (55154-3942-5)  / 2 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "19550427",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Cardinal Health 107, LLC"
+        ],
+        "rxcui": [
+          "105398",
+          "238755"
+        ],
+        "spl_set_id": [
+          "f5bb0854-a477-4e59-914b-eeeaef92a596"
+        ],
+        "upc": [
+          "0055154394253"
+        ],
+        "unii": [
+          "50LQB69S1Z"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, POWDER, FOR SOLUTION",
+      "spl_id": "a0dd7395-4ec5-4323-83f4-b2d874697f3f",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR",
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "19550427",
+      "product_id": "55154-3942_a0dd7395-4ec5-4323-83f4-b2d874697f3f",
+      "application_number": "NDA009866",
+      "brand_name_base": "Solu-Cortef",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "51662-1261",
+      "generic_name": "SOLU-CORTEF",
+      "labeler_name": "HF Acquisition Co. LLC, DBA HealthFirst",
+      "brand_name": "SOLU-CORTEF",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE SODIUM SUCCINATE",
+          "strength": "100 mg/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "51662-1261-1",
+          "description": "2 mL in 1 VIAL, SINGLE-DOSE (51662-1261-1)",
+          "marketing_start_date": "20180903",
+          "sample": false
+        },
+        {
+          "package_ndc": "51662-1261-3",
+          "description": "25 POUCH in 1 CASE (51662-1261-3)  / 1 VIAL, SINGLE-DOSE in 1 POUCH (51662-1261-2)  / 2 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "20221110",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "HF Acquisition Co. LLC, DBA HealthFirst"
+        ],
+        "rxcui": [
+          "238755"
+        ],
+        "spl_set_id": [
+          "74f84173-a43f-7788-e053-2991aa0a8fb2"
+        ],
+        "unii": [
+          "50LQB69S1Z"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, POWDER, FOR SOLUTION",
+      "spl_id": "1203ca7f-080b-4c49-e063-6294a90a90e0",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR",
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "20180903",
+      "product_id": "51662-1261_1203ca7f-080b-4c49-e063-6294a90a90e0",
+      "application_number": "NDA009866",
+      "brand_name_base": "SOLU-CORTEF",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "51662-1262",
+      "generic_name": "SOLU-CORTEF",
+      "labeler_name": "HF Acquisition Co. LLC, DBA HealthFirst",
+      "brand_name": "SOLU-CORTEF",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE SODIUM SUCCINATE",
+          "strength": "250 mg/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "51662-1262-1",
+          "description": "2 mL in 1 VIAL, SINGLE-DOSE (51662-1262-1)",
+          "marketing_start_date": "20180903",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "HF Acquisition Co. LLC, DBA HealthFirst"
+        ],
+        "rxcui": [
+          "1738590"
+        ],
+        "spl_set_id": [
+          "74f8ccd6-b263-7cc4-e053-2991aa0a896d"
+        ],
+        "unii": [
+          "50LQB69S1Z"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, POWDER, FOR SOLUTION",
+      "spl_id": "11ffdbc5-43f8-e2f2-e063-6294a90a43e0",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR",
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "20180903",
+      "product_id": "51662-1262_11ffdbc5-43f8-e2f2-e063-6294a90a43e0",
+      "application_number": "NDA009866",
+      "brand_name_base": "SOLU-CORTEF",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0009-0016",
+      "generic_name": "hydrocortisone sodium succinate",
+      "labeler_name": "Pharmacia & Upjohn Company LLC",
+      "brand_name": "Solu-Cortef",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE SODIUM SUCCINATE",
+          "strength": "500 mg/4mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0009-0016-12",
+          "description": "1 VIAL, SINGLE-DOSE in 1 CARTON (0009-0016-12)  / 4 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "19550427",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pharmacia & Upjohn Company LLC"
+        ],
+        "rxcui": [
+          "105398",
+          "238755",
+          "1738586",
+          "1738589",
+          "1738590",
+          "1738592",
+          "1738594",
+          "1738596"
+        ],
+        "spl_set_id": [
+          "65eefd58-b166-4d71-ade6-45c8fdf86922"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300090016128",
+          "0300090013059",
+          "0300090825010",
+          "0300090005016"
+        ],
+        "unii": [
+          "50LQB69S1Z"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, POWDER, FOR SOLUTION",
+      "spl_id": "d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR",
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "19550427",
+      "product_id": "0009-0016_d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "application_number": "NDA009866",
+      "brand_name_base": "Solu-Cortef",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0009-0044",
+      "generic_name": "hydrocortisone",
+      "labeler_name": "Pharmacia & Upjohn Company LLC",
+      "brand_name": "CORTEF",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE",
+          "strength": "20 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0009-0044-01",
+          "description": "100 TABLET in 1 BOTTLE (0009-0044-01)",
+          "marketing_start_date": "19521215",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pharmacia & Upjohn Company LLC"
+        ],
+        "rxcui": [
+          "197782",
+          "197783",
+          "197787",
+          "208680",
+          "208712",
+          "208816"
+        ],
+        "spl_set_id": [
+          "9ce19944-dd88-4a7b-84ca-b07f4ec23bad"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300090044015",
+          "0300090031015",
+          "0300090012014"
+        ],
+        "nui": [
+          "N0000175576",
+          "N0000175450"
+        ],
+        "pharm_class_epc": [
+          "Corticosteroid [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Corticosteroid Hormone Receptor Agonists [MoA]"
+        ],
+        "unii": [
+          "WI4X0X7BPJ"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "TABLET",
+      "spl_id": "17306ca2-c631-4281-824c-1cb6d63dcac1",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "19521215",
+      "product_id": "0009-0044_17306ca2-c631-4281-824c-1cb6d63dcac1",
+      "application_number": "NDA008697",
+      "brand_name_base": "CORTEF",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0009-0012",
+      "generic_name": "hydrocortisone",
+      "labeler_name": "Pharmacia & Upjohn Company LLC",
+      "brand_name": "CORTEF",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE",
+          "strength": "5 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0009-0012-01",
+          "description": "50 TABLET in 1 BOTTLE (0009-0012-01)",
+          "marketing_start_date": "19521215",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pharmacia & Upjohn Company LLC"
+        ],
+        "rxcui": [
+          "197782",
+          "197783",
+          "197787",
+          "208680",
+          "208712",
+          "208816"
+        ],
+        "spl_set_id": [
+          "9ce19944-dd88-4a7b-84ca-b07f4ec23bad"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300090044015",
+          "0300090031015",
+          "0300090012014"
+        ],
+        "nui": [
+          "N0000175576",
+          "N0000175450"
+        ],
+        "pharm_class_epc": [
+          "Corticosteroid [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Corticosteroid Hormone Receptor Agonists [MoA]"
+        ],
+        "unii": [
+          "WI4X0X7BPJ"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "TABLET",
+      "spl_id": "17306ca2-c631-4281-824c-1cb6d63dcac1",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "19521215",
+      "product_id": "0009-0012_17306ca2-c631-4281-824c-1cb6d63dcac1",
+      "application_number": "NDA008697",
+      "brand_name_base": "CORTEF",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0009-0005",
+      "generic_name": "hydrocortisone sodium succinate",
+      "labeler_name": "Pharmacia & Upjohn Company LLC",
+      "brand_name": "Solu-Cortef",
+      "active_ingredients": [
+        {
+          "name": "HYDROCORTISONE SODIUM SUCCINATE",
+          "strength": "1000 mg/8mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0009-0005-01",
+          "description": "1 VIAL, SINGLE-DOSE in 1 CARTON (0009-0005-01)  / 8 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "19550427",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pharmacia & Upjohn Company LLC"
+        ],
+        "rxcui": [
+          "105398",
+          "238755",
+          "1738586",
+          "1738589",
+          "1738590",
+          "1738592",
+          "1738594",
+          "1738596"
+        ],
+        "spl_set_id": [
+          "65eefd58-b166-4d71-ade6-45c8fdf86922"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300090016128",
+          "0300090013059",
+          "0300090825010",
+          "0300090005016"
+        ],
+        "unii": [
+          "50LQB69S1Z"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, POWDER, FOR SOLUTION",
+      "spl_id": "d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR",
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "19550427",
+      "product_id": "0009-0005_d14e74dc-0706-4e2b-915d-ea9b0260e247",
+      "application_number": "NDA009866",
+      "brand_name_base": "Solu-Cortef",
+      "pharm_class": [
+        "Corticosteroid Hormone Receptor Agonists [MoA]",
+        "Corticosteroid [EPC]"
+      ]
+    }
+  ]
+}
+      }
+    }
+  ]
+}

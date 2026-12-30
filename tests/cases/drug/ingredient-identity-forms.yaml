@@ -1,0 +1,324 @@
+{
+  "feature": "drug-ddinter",
+  "story": "An ingredient opens the exact local name first, then a supported form. Identify the specific route when that is the only record.",
+  "verified": "December 29 review, public name replies and synthetic interaction rows. See tests/replies/drug/ingredient-identity/README.md.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "olmesartan medoxomil",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Olmesartan",
+        "/sources/0/notices/*/message": {
+          "includes": "Read olmesartan medoxomil as Olmesartan."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "darunavir ethanolate",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Darunavir",
+        "/sources/0/notices/*/message": {
+          "includes": "Read darunavir ethanolate as Darunavir."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "dapagliflozin propanediol",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Dapagliflozin",
+        "/sources/0/notices/*/message": {
+          "includes": "Read dapagliflozin propanediol as Dapagliflozin."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "fluticasone furoate",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Fluticasone",
+        "/sources/0/notices/*/message": {
+          "includes": "Read fluticasone furoate as Fluticasone."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "fluticasone propionate",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Fluticasone",
+        "/sources/0/notices/*/message": {
+          "includes": "Read fluticasone propionate as Fluticasone."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "betamethasone dipropionate",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Betamethasone",
+        "/sources/0/notices/*/message": {
+          "includes": "Read betamethasone dipropionate as Betamethasone."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "bacitracin zinc",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Bacitracin",
+        "/sources/0/notices/*/message": {
+          "includes": "Read bacitracin zinc as Bacitracin."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "benzoyl peroxide",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Benzoyl peroxide (topical)",
+        "/sources/0/notices/*/message": {
+          "includes": "Read benzoyl peroxide as Benzoyl peroxide (topical)."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "benzocaine",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Benzocaine (topical)",
+        "/sources/0/notices/*/message": {
+          "includes": "Read benzocaine as Benzocaine (topical)."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "cyclopentolate hydrochloride",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Cyclopentolate (ophthalmic)",
+        "/sources/0/notices/*/message": {
+          "includes": "Read cyclopentolate hydrochloride as Cyclopentolate (ophthalmic)."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "sulfacetamide sodium",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Sulfacetamide (ophthalmic)",
+        "/sources/0/notices/*/message": {
+          "includes": "Read sulfacetamide sodium as Sulfacetamide (ophthalmic)."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "hyaluronidase (human recombinant)",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Hyaluronidase",
+        "/sources/0/notices/*/message": {
+          "includes": "Read hyaluronidase (human recombinant) as Hyaluronidase."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "pancrelipase lipase",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Pancrelipase",
+        "/sources/0/notices/*/message": {
+          "includes": "Read pancrelipase lipase as Pancrelipase."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "pancrelipase amylase",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Pancrelipase",
+        "/sources/0/notices/*/message": {
+          "includes": "Read pancrelipase amylase as Pancrelipase."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "pancrelipase protease",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Pancrelipase",
+        "/sources/0/notices/*/message": {
+          "includes": "Read pancrelipase protease as Pancrelipase."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "pyrilamine maleate",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Mepyramine",
+        "/sources/0/notices/*/message": {
+          "includes": "Read pyrilamine maleate as Mepyramine."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "oxycodone terephthalate",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Oxycodone",
+        "/sources/0/notices/*/message": {
+          "includes": "Read oxycodone terephthalate as Oxycodone."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "trisodium citrate dihydrate",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Sodium citrate",
+        "/sources/0/notices/*/message": {
+          "includes": "Read trisodium citrate dihydrate as Sodium citrate."
+        }
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

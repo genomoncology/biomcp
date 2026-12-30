@@ -150,7 +150,7 @@ mod sources;
     reason = "Read the inventory filenames to check their coverage of the source registry"
 )]
 fn every_structured_request_has_an_inventory() -> Check {
-    use biomcp_adapters::{registry, semantic_scholar};
+    use biomcp_adapters::{interpro, registry, semantic_scholar};
     use biomcp_types::Source;
 
     let extra = auxiliary::requests();
@@ -170,6 +170,8 @@ fn every_structured_request_has_an_inventory() -> Check {
             );
         } else if std::ptr::eq(spec, &semantic_scholar::PUBLISHER) {
             // External publisher PDFs are unstructured article text from arbitrary admitted publishers.
+        } else if std::ptr::eq(spec, &interpro::DOMAINS) {
+            // The same InterPro page with a longer wait. It is inventoried once, as InterPro.
         } else if spec.source == Source::FdaSafetySignals
             && matches!(
                 spec.base,

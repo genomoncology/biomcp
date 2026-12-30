@@ -1,6 +1,6 @@
 feature: variant-assertions
 story: ClinVar assertions explain how to recover from an rsID with multiple allele candidates.
-replay: variant/source-scope
+replay: paging/variant
 steps:
   - run: [variant, assertions, rs113488022, --source, clinvar]
     exit: 2

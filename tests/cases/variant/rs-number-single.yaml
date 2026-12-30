@@ -1,0 +1,12 @@
+feature: variant-identity
+story: ClinVar describes CYP2C19*27 as a haplotype with just one change.
+live_check: public
+verified: ClinVar 633851 contains one SimpleAllele with canonical SPDI NC_000010.11:94761664:G:A.
+replay: variant/rs-number-single
+steps:
+  - run: [get, variant, rs7902257, clinvar]
+    expect:
+      /status: complete
+      /result/candidates/0/record/id: chr10:g.94761665G>A
+      /result/candidates/0/sections/clinvar/data/assertions/0/record: VCV000633851
+      /sources: {count: 3}

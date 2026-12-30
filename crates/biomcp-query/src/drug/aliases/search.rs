@@ -17,7 +17,10 @@ use biomcp_types::{
 pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
     let deadline = lookup_deadline(cx);
     let (mut out, hidden) = search_spelling(cx, query);
-    if hidden || query.offset() != 0 || !zero(&out, query.source()) {
+    if hidden
+        || (query.offset() != 0 && !super::gate::by_drug(query.source()))
+        || !zero(&out, query.source())
+    {
         return out;
     }
     let Some(input) = query.query() else {
@@ -30,11 +33,7 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         return out;
     }
     let group = searched_group(&out, query.source());
-    let retry = if query.source().searches_name_groups() {
-        Retry::Exact(group)
-    } else {
-        Retry::Plain
-    };
+    let retry = Retry::for_search(query.source(), group);
     let mut empty_scope = None;
     let mut unanswered = Vec::new();
     let (found, stated, mut evidence) = with_aliases(
@@ -56,21 +55,16 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
             {
                 return None;
             }
-            let retry = match retry {
-                Retry::Exact(_) => query.with_exact_name(name.clone()),
-                Retry::Plain => query.with_name(name.clone()),
-            };
-            let (mut found, _) = search_spelling(&within(cx, deadline.remaining()), &retry);
-            // A retry the selected source did not answer leaves the typed search's own answer
-            // standing; it is named in a notice, never returned in its place (1450).
-            if !usable(&found, query.source()) {
-                unanswered.push(name.clone());
-                return None;
+            let mut found = search_alias(
+                &within(cx, deadline.remaining()),
+                query,
+                name,
+                retry,
+                &mut unanswered,
+            )?;
+            if let Some(stated) = stated {
+                recovered(&mut found, query.source(), input, stated, name, group);
             }
-            if zero(&found, query.source()) {
-                return None;
-            }
-            recovered(&mut found, query.source(), input, stated, name, group);
             Some(found)
         },
     );
@@ -93,6 +87,35 @@ pub(crate) fn search(cx: &Ctx<'_>, query: &DrugSearch) -> Outcome {
         crate::drug::crl::drugsfda_miss_pivot(cx, Some(input), query.applicant(), &mut out);
     }
     out
+}
+
+fn search_alias(
+    cx: &Ctx<'_>,
+    query: &DrugSearch,
+    name: &Text,
+    retry: Retry<'_>,
+    unanswered: &mut Vec<Text>,
+) -> Option<Outcome> {
+    let retry = match retry {
+        Retry::Exact(_) => query.with_exact_name(name.clone()),
+        Retry::Plain | Retry::Preferred | Retry::Interaction => query.with_name(name.clone()),
+    };
+
+    let found = if query.source() == DrugSource::Chembl {
+        super::super::search(cx, &retry)
+    } else {
+        search_spelling(cx, &retry).0
+    };
+    // A retry the selected source did not answer leaves the typed search's own answer
+    // standing; it is named in a notice, never returned in its place (1450).
+    if !usable(&found, query.source()) {
+        unanswered.push(name.clone());
+        return None;
+    }
+    if zero(&found, query.source()) {
+        return None;
+    }
+    Some(found)
 }
 
 /// Finding the drug by one name does not finish a name lookup that was skipped or ran out of
@@ -151,13 +174,11 @@ fn recovered(
         found,
         source,
         format!(
-            "The search for {:?} returned no rows. {} record {} supplies the name {:?}; \
+            "The search for {:?} returned no rows. {}; \
          tried the selected source with that name. \
          Returned rows and totals belong to the selected source.",
             input.as_str(),
-            stated.source,
-            stated.id,
-            name.as_str()
+            stated.supplies(name)
         ),
     );
 }
@@ -193,6 +214,13 @@ fn finish_absent(
 /// answered Pepaxto with no application, and a retry under Melflufen that started with no time
 /// left made the whole search read as Drugs@FDA failing at 20 seconds (1450).
 fn retries_unfinished(evidence: &mut Evidence, selected: DrugSource, unanswered: &[Text]) -> bool {
+    // The retry notice names these ingredients. An unanswered request cannot
+    // support a notice saying no record was found.
+    if !unanswered.is_empty()
+        && let Some(name) = &mut evidence.name
+    {
+        name.failed = true;
+    }
     let before = evidence.sources.len();
     evidence.sources.retain(|row| {
         row.source != selected.source() || row.reason != Some(Reason::DeadlineExceeded)

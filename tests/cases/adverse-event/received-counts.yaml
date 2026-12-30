@@ -1,8 +1,8 @@
 {
   "feature": "adverse-event-search",
   "live_check": "public",
-  "story": "One search returns FAERS or MAUDE report counts per FDA receipt year or month, from openFDA's daily receipt-date counts over the whole range in one request, with the same widened drug names and filters as the search. Each year equals the report total of the same search dated to that year; a year the source has not finished is marked partial. Periods that start after the source's last update are left out.",
-  "verified": "The actual CLI recorded these replies from the public sources on 2026-11-13 (job j39406). openFDA's count=receivedate returns every daily bucket of the range with no limit sent (no cap: aspirin 2004-2025 gave 846,202 reports summed from 7,359 daily buckets in one reply, equal to the dated search total), and refuses a limit above 100 without an API key. The per-year counts 142, 198, 319, 433 and 512 equal the pv-scientist run's five dated searches and the recorded dated search totals; openFDA's last update was 2026-10-28, so 2026 is partial. The clipping steps were recorded the same way (job j39564): with openFDA last updated 2026-10-28, September 2026 has 35 reports, October 0 (partial), and November and December are left out. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: the widened names add GME751 and ABP 234 from pembrolizumab's record; every year's count is unchanged.",
+  "story": "One search returns FAERS or MAUDE report counts per FDA receipt year or month, from openFDA's daily receipt-date counts over the whole range, with the same widened drug names and filters as the search. Each year equals the report total of the same search dated to that year; a year the source has not finished is marked partial. Periods that start after the source's newest receipt are left out.",
+  "verified": "The actual CLI recorded these replies from the public sources on 2026-11-13 (job j39406). openFDA's count=receivedate returns every daily bucket of the range with no limit sent (no cap: aspirin 2004-2025 gave 846,202 reports summed from 7,359 daily buckets in one reply, equal to the dated search total), and refuses a limit above 100 without an API key. The per-year counts 142, 198, 319, 433 and 512 equal the pv-scientist run's five dated searches and the recorded dated search totals; the newest FAERS receipt is 2026-09-30, so 2026 is partial. The clipping steps were recorded the same way (job j39564): with openFDA last updated 2026-10-28, September 2026 has 35 reports, and October through December fall beyond the newest receipt. The receipt dates use the same releases as the last-receipt cases. Re-recorded whole on 2026-12-08 with scripts/fill_replays.py --replace, after the 1420 review made the drug-name resolver read the record by its key: the widened names add GME751 and ABP 234 from pembrolizumab's record; every year's count is unchanged.",
   "replay": "adverse-event/received-counts",
   "config": {
     "mcp_tool_mode": "typed",
@@ -24,7 +24,7 @@
         "2026"
       ],
       "expect": {
-        "/status": "complete",
+        "/status": "partial",
         "/query/aggregate": "received-year",
         "/query/received_from": "2021-01-01",
         "/query/received_to": "2026-12-31",
@@ -208,7 +208,7 @@
         "1"
       ],
       "expect": {
-        "/status": "complete",
+        "/status": "partial",
         "/page/total": 365,
         "/sources/*/notices/*/message": {"includes": "177 of 365 say the typed name or a longer name."}
       }
@@ -330,17 +330,12 @@
         "2026-12"
       ],
       "expect": {
-        "/status": "complete",
+        "/status": "partial",
         "/result/source_updated": "2026-10-28",
         "/result/received_counts": [
           {
             "received": "2026-09",
             "count": 35
-          },
-          {
-            "received": "2026-10",
-            "count": 0,
-            "partial": true
           }
         ]
       }
@@ -360,14 +355,14 @@
         "1"
       ],
       "expect": {
-        "/status": "complete",
+        "/status": "partial",
         "/query/received_from": "2026-10-01",
         "/query/received_to": "2026-10-31",
         "/page/total": 0,
         "/page/returned": 0,
         "/result/source_updated": "2026-10-28",
         "/sources/0/state": "ok",
-        "/sources/0/notices/*/message": {"includes": "Zero matching reports in the available FAERS data. openFDA last updated FAERS on 2026-10-28, before the requested end date 2026-10-31."}
+        "/sources/0/notices/*/message": {"includes": "The newest report in this data was received on 2026-09-30. The requested dates from 2026-10-01 through 2026-10-31 fall after that receipt."}
       }
     },
     {
@@ -422,11 +417,10 @@
         }
       },
       "expect": {
-        "/status": "complete",
+        "/status": "partial",
         "/result/source_updated": "2026-10-28",
         "/result/received_counts": [
-          {"received": "2026-09", "count": 35},
-          {"received": "2026-10", "count": 0, "partial": true}
+          {"received": "2026-09", "count": 35}
         ]
       }
     },
@@ -445,11 +439,11 @@
         }
       },
       "expect": {
-        "/status": "complete",
+        "/status": "partial",
         "/page/total": 0,
         "/result/source_updated": "2026-10-28",
         "/sources/0/state": "ok",
-        "/sources/0/notices/*/message": {"includes": "Zero matching reports in the available FAERS data. openFDA last updated FAERS on 2026-10-28, before the requested end date 2026-10-31."}
+        "/sources/0/notices/*/message": {"includes": "The newest report in this data was received on 2026-09-30. The requested dates from 2026-10-01 through 2026-10-31 fall after that receipt."}
       }
     }
   ]

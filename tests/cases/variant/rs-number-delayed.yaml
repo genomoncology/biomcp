@@ -1,0 +1,17 @@
+feature: variant-identity
+story: A stalled ClinVar check leaves predictions available for every KRAS candidate.
+live_check: Replay the recorded three candidates with a delayed ClinVar archive and synthetic predictor scores.
+replay: variant/rs-number-delayed
+steps:
+  - run: [get, variant, rs121913529, predict, population]
+    expect:
+      /status: partial
+      /sources: {count: 5}
+      /result/candidates/*/identity/ids/1: ["clinvar:45122", "clinvar:12583", "clinvar:12582"]
+      /result/candidates/*/record/id: [chr12:g.25245350C>G, chr12:g.25245350C>A, chr12:g.25245350C>T]
+      /result/candidates/*/sections/predict/state: [data, data, data]
+      /result/candidates/*/sections/population/reason: [no-join-id, no-join-id, no-join-id]
+      /sources/1/source: clinvar
+      /sources/1/reason: deadline-exceeded
+      /sources/1/state: skipped
+      /sources/1/notices/0/message: BioMCP could not check every MyVariant number against ClinVar's description of the change.

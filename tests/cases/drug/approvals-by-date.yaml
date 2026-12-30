@@ -15,6 +15,7 @@ steps:
       /result/items/*/id: [NDA220740, NDA221283, NDA220905, NDA221325]
       /result/items/*/original_approval/date: ["2026-11-24", "2026-11-24", "2026-11-23", "2026-11-23"]
       /result/items/2/name: WELGEMDA
+      /result/items/2/identity/url: https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220905
       /result/items/*/original_submission/submission_class_code: [TYPE 3, TYPE 1, TYPE 1, TYPE 1]
       /result/items/2/original_submission/submission_class_code_description: Type 1 - New Molecular Entity
       /result/items/2/original_submission/review_priority: PRIORITY
@@ -39,6 +40,7 @@ steps:
     expect:
       /status: complete
       /page/total: 8
+      /result/items/0/identity/url: https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214494
       /result/items/*/id: [ANDA214494, ANDA217395, ANDA217829, ANDA218971, ANDA220279, ANDA220370, NDA220905, NDA221325]
       /sources/0/notices/*/message:
         includes: "--approved-from/--approved-to: BioMCP read all 15 applications with a submission dated in the window and kept the 8 whose original_approval date falls in the window, inclusive; the total counts those."
@@ -61,3 +63,19 @@ steps:
       /sources/0/notices/0/data_date: "2026-12-16"
       /sources/0/notices/*/message:
         includes: "--approved-from/--approved-to: openFDA lists no matching application with a submission dated in the window, so none was first approved in it."
+  - mcp_call:
+      name: drug
+      arguments:
+        action: search
+        search:
+          source: drugsfda
+          approved_from: "2026-11-23"
+          approved_to: "2026-11-24"
+          application_type: [nda, bla]
+        fields: [name, original_submission.event.attribution.submitter, original_approval.date, identity.url]
+    expect:
+      /status: complete
+      /result/items/2/name: WELGEMDA
+      /result/items/2/original_submission/event/attribution/submitter: ML BIO
+      /result/items/2/original_approval/date: "2026-11-23"
+      /result/items/2/identity/url: https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220905

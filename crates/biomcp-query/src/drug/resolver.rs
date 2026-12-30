@@ -333,7 +333,7 @@ fn why_unfinished(rows: &[biomcp_types::SourceOutcome]) -> Option<&'static str> 
 }
 
 /// The base molecule's name of a name given as a salt or ester form.
-fn molecule(own: &Text) -> Option<Text> {
+pub(super) fn molecule(own: &Text) -> Option<Text> {
     super::search_names::salt_base(own.as_str()).and_then(|base| Text::new(base).ok())
 }
 

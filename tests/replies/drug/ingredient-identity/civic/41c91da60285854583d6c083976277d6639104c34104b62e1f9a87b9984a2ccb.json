@@ -1,0 +1,53 @@
+{
+  "method": "POST",
+  "source": "civic",
+  "url": "https://civicdb.org/api/graphql",
+  "post": {
+    "request_content_type": "application/json",
+    "request_body_sha256": "1593c83f88533491fbfa7138a5393bc8d8bca38ce5f0cab1162db940aa94e82f"
+  },
+  "exchanges": [
+    {
+      "fetched": 1798596427,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+          "data": {
+            "therapies": {
+              "totalCount": 1,
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": "MQ"
+              },
+              "nodes": [
+                {
+                  "id": 834,
+                  "name": "Trifluridine And Tipiracil Hydrochloride",
+                  "link": "/therapies/834",
+                  "ncitId": "C102554",
+                  "therapyAliases": [
+                    "FTD-TPI",
+                    "Lonsurf",
+                    "TAS 102",
+                    "TAS-102",
+                    "TAS102",
+                    "Thymidine, Alpha,alpha,alpha-trifluoro-, Mixt. With 5-Chloro-6-((2-imino-1-pyrrolidinyl)methyl)-2,4(1H,3H)-pyrimidinedione Monohydrochloride",
+                    "Tipiracil Hydrochloride Mixture With Trifluridine",
+                    "Trifluridine And Tipiracil",
+                    "Trifluridine/Tipiracil",
+                    "Trifluridine/Tipiracil Hydrochloride Combination Agent TAS-102"
+                  ],
+                  "deprecated": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

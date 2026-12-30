@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "who-eml",
+  "url": "https://list.essentialmeds.org/?query=Truvada",
+  "exchanges": [
+    {
+      "fetched": 1798502113,
+      "status": 200,
+      "content_type": "text/html",
+      "delay_ms": 0,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "sidecar",
+        "value": "725c3f2619a14b5f15a1ad75f9aa2fdd3c684ddd7af035208f0ff3346107db89-0.bin"
+      }
+    }
+  ]
+}

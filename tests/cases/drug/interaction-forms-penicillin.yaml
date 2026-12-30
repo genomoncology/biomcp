@@ -1,0 +1,35 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Pfizerpen and heparin retain their own rows. Benzylpenicillin (potassium) lists this pair as Minor.",
+  "verified": "December 30 review of DDInter pairs and public source replies.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "Pfizerpen",
+        "interactions",
+        "--partner",
+        "heparin"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "Benzylpenicillin (potassium) lists this pair as Minor."
+        }
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

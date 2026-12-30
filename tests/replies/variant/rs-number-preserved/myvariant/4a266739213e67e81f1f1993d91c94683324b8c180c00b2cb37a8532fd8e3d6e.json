@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/variant/chrMT%3Ag.3243A%3ET?fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg19",
+  "exchanges": [
+    {
+      "fetched": 1798512191,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 414,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"chrMT:g.3243A>T","_version":2,"chrom":"MT","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":689856},"hg19":{"end":3243,"start":3243},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"distance_to_feature":"1640","effect":"downstream_gene_variant","feature_id":"NR_137294.1","feature_type":"transcript","gene_id":"RNR1","genename":"RNR1","hgvs_c":"n.*1640A>T","putative_impact":"MODIFIER","transcript_biotype":"pseudogene"},{"distance_to_feature":"13","effect":"downstream_gene_variant","feature_id":"NR_137295.1","feature_type":"transcript","gene_id":"RNR2","genename":"RNR2","hgvs_c":"n.*13A>T","putative_impact":"MODIFIER","transcript_biotype":"pseudogene"},{"effect":"intergenic_region","feature_id":"RNR2-END","feature_type":"intergenic_region","gene_id":"RNR2-END","genename":"RNR2-END","hgvs_c":"n.3243A>T","putative_impact":"MODIFIER"}]}}
+      }
+    }
+  ]
+}

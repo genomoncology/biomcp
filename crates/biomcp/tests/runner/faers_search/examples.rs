@@ -13,12 +13,12 @@ pub(super) fn record(directory: &Path) -> Check {
                 return Err("unexpected synthetic example request".into());
             }
             if request.contains("search=safetyreportid%3A%22100%22&") {
-                let mut report = body(1, 0);
+                let mut report = body(1, 0, "2024-09-01");
                 *report.pointer_mut("/meta/results/total").ok_or("total")? = serde_json::json!(1);
                 *report.pointer_mut("/meta/results/limit").ok_or("limit")? = serde_json::json!(5);
                 Ok(report.to_string())
             } else {
-                Ok(body(5, 0).to_string())
+                Ok(body(5, 0, "2024-09-01").to_string())
             }
         },
     )?;

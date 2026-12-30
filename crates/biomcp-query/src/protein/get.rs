@@ -8,11 +8,15 @@ use biomcp_types::{
     ErrorMessage, ProteinCard, ProteinCardItem, ProteinGet, ProteinInput, ReplyData, Request,
     Section, Source, SourceNotice, SourceState, Status, StepKind,
 };
-/// ChEMBL target counts declare a longer budget than the default; other legs keep their caps.
+/// ChEMBL target counts, and InterPro when only domains are asked for, declare a longer budget
+/// than the default; other legs keep their caps.
 fn budget(cx: &Ctx<'_>, q: &ProteinGet) -> std::time::Duration {
     if super::sections::wants(q, biomcp_types::ProteinSection::Chembl) {
         cx.fetch
             .source_budget(&biomcp_adapters::chembl::TARGET_COUNTS, cx.budget)
+    } else if super::source_sections::domains_alone(q) {
+        cx.fetch
+            .source_budget(&biomcp_adapters::interpro::DOMAINS, cx.budget)
     } else {
         cx.budget
     }
@@ -81,6 +85,8 @@ pub(crate) fn get(cx: &Ctx<'_>, q: &ProteinGet) -> Outcome {
     if out.next.is_empty() {
         out.next = next::cards(&items, &mut out.problems);
     }
+    let domains = super::source_sections::domains_next(q, &items, &mut out.problems);
+    out.next.splice(0..0, domains);
     let steps = next::unread(cx, q, &unread, &mut out.problems);
     out.next.extend(steps);
     recovery(q, &mut out);

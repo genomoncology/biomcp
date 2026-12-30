@@ -16,6 +16,7 @@
       "expect": {
         "/status": "complete",
         "/result/identity/id": "BLA761445",
+        "/result/identity/url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761445",
         "/result/approvals/data/records/0/event/dates/0/role": "submission_status_date",
         "/result/approvals/data/records/0/event/dates/0/date": "2026-07-09"
       }
@@ -38,6 +39,14 @@
         "/result/approvals/data/records/0/event/dates/0/role": "submission_status_date",
         "/result/approvals/data/records/0/event/dates/0/date": "2026-07-09",
         "/query/product_number": "001"
+      }
+    },
+    {
+      "run": ["get", "drug", "BLA761445", "--source", "drugsfda"],
+      "expect": {
+        "/status": "complete",
+        "/result/header/id": "BLA761445",
+        "/result/header/url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761445"
       }
     }
   ],

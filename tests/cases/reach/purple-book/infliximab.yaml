@@ -1,7 +1,7 @@
 {
   "feature": "drug-purple-book",
   "live_check": "Offline shipped roster.",
-  "story": "The shipped Purple Book roster returns every INFLIXIMAB biosimilar application and its presentation count.",
+  "story": "The shipped Purple Book roster returns every INFLIXIMAB biosimilar application, and Zymfentra, licensed on its own under the same base name, with its presentation count.",
   "steps": [
     {
       "run": [
@@ -14,18 +14,20 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 4,
+        "/page/total": 5,
         "/result/items/*/bla": [
           "BLA125544",
           "BLA761054",
           "BLA761072",
-          "BLA761086"
+          "BLA761086",
+          "BLA761358"
         ],
         "/result/items/*/presentation_count": [
           1,
           1,
           1,
-          1
+          1,
+          2
         ]
       }
     }

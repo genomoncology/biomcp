@@ -111,7 +111,7 @@ impl Leg<'_> {
         call(self, chunk)
     }
 
-    fn branch(&self) -> Leg<'_> {
+    pub(crate) fn branch(&self) -> Leg<'_> {
         Leg {
             fresh: self.fresh,
             refreshed_bundles: self.refreshed_bundles.clone(),
@@ -125,6 +125,7 @@ impl Leg<'_> {
             no_key: self.no_key,
             report: self.report.clone(),
             nested_batch: true,
+            single_attempt: self.single_attempt,
         }
     }
 }

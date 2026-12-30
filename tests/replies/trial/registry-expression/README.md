@@ -1,0 +1,1 @@
+Actual ClinicalTrials.gov replies, recorded by BioMCP 1.0.3 with `--record` on 2026-12-28: the search `AREA[InterventionSearch](KRAS OR "pan-RAS") AND AREA[Phase]PHASE3` and the registry's version (1682).

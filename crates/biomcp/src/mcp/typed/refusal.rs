@@ -253,24 +253,33 @@ pub(super) fn split(
             if let Some(chosen) = chosen {
                 args.insert(0, format!("--fields={chosen}").into());
             }
-            let mut step = crate::grammar::candidate(root, &args)?;
-            if let Some(chosen) = chosen
-                && !step.args.iter().any(|arg| arg.starts_with("--fields="))
-            {
-                let mut words = step.args.into_vec();
-                words.insert(0, format!("--fields={chosen}").into());
-                step.args = words.into();
-            }
-            let words = step
-                .args
-                .iter()
-                .map(|word| OsString::from(&**word))
-                .collect::<Vec<_>>();
-            let checked = crate::grammar::parse(root, &words).ok()?;
-            crate::fields::check(&checked).ok()?;
-            checked.action?.prepare().ok()?;
-            Some(step)
+            runnable(root, &args, chosen)
         })
         .collect::<Option<Vec<_>>>()
         .unwrap_or_default()
+}
+
+/// A step for these words when the call passes every check made before a source is read.
+pub(super) fn runnable(
+    root: &crate::grammar::Root,
+    args: &[OsString],
+    chosen: Option<&str>,
+) -> Option<biomcp_types::Step> {
+    let mut step = crate::grammar::candidate(root, args)?;
+    if let Some(chosen) = chosen
+        && !step.args.iter().any(|arg| arg.starts_with("--fields="))
+    {
+        let mut words = step.args.into_vec();
+        words.insert(0, format!("--fields={chosen}").into());
+        step.args = words.into();
+    }
+    let words = step
+        .args
+        .iter()
+        .map(|word| OsString::from(&**word))
+        .collect::<Vec<_>>();
+    let checked = crate::grammar::parse(root, &words).ok()?;
+    crate::fields::check(&checked).ok()?;
+    checked.action?.prepare().ok()?;
+    Some(step)
 }

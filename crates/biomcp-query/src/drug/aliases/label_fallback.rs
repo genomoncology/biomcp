@@ -314,7 +314,7 @@ fn research_code_recover(
             let Some(found) = retry_name(
                 &within(cx, deadline.remaining()),
                 queries,
-                stated,
+                Some(stated),
                 name,
                 evidence,
             ) else {

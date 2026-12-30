@@ -1,0 +1,28 @@
+{
+  "feature": "adverse-event-search",
+  "story": "An empty FAERS page after the latest report cannot establish zero for that period.",
+  "live_check": "public",
+  "replay": "adverse-event/faers-last-receipt",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "adverse-event",
+        "pembrolizumab",
+        "--exact-term",
+        "--received-from",
+        "2026-10-01",
+        "--limit",
+        "1"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/state": "ok",
+        "/sources/0/notices/*/message": {
+          "includes": "The newest report in this data was received on 2026-09-30. The requested dates from 2026-10-01 onward fall after that receipt."
+        }
+      }
+    }
+  ]
+}

@@ -129,6 +129,20 @@ fn prepare(action: Action) -> Result<Action, UsageError> {
     })
 }
 
+/// Whether an MCP tool call with these words passes every check `tool` makes before a source is
+/// read, in the same order.
+pub(crate) fn admits(args: &[OsString], context: Context<'_>, http: bool) -> bool {
+    if mcp_policy::saved_refusal(context, args, http).is_some() {
+        return false;
+    }
+    let Ok(Ok(mut parsed)) = parse_arguments(context.root, args, Encoding::Mcp) else {
+        return false;
+    };
+    parsed.globals.inherit(context.globals).is_ok()
+        && mcp_policy::refusal(&parsed, http).is_none()
+        && (parsed.help.is_some() || parsed.action.is_some_and(|action| prepare(action).is_ok()))
+}
+
 /// Whether the program takes `args`, as far as it can tell before any source is read.
 pub(crate) fn accepts(root: &crate::grammar::Root, args: &[OsString]) -> bool {
     match parse_arguments(root, args, Encoding::Json) {

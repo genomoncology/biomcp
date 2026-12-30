@@ -120,6 +120,8 @@ The two latest updates cannot form one transaction. GHCR updates first. If the G
 
 After a release is published, set main to the next version before landing anything else, because the landing gate freezes the reply schemas of the version main names.
 
+The branch `release/1.0.x` holds the fixes for 1.0. It begins at the commit whose files are those of the public tag v1.0.3. It takes fixes, each with its own test: something that exists answers wrong, misleads, drops something or refuses what it could do. A fix may add a field to a reply; it removes, renames or changes none. A new ability waits for the next minor version. Make the fix on main first and bring that commit over with `git cherry-pick -x`; never merge main into the branch. A release from it follows the same steps: the qualified commit is on the branch, and the tag names its merge onto public main.
+
 Before publication, verify the existing repository and publisher settings:
 
 - Retain the existing `pypi` and `release-publication` environments in `genomoncology/biomcp`. Only `publish-pypi` uses `pypi`; other publication and promotion jobs use `release-publication`, with no reviewers and deployment rules that admit release tags.

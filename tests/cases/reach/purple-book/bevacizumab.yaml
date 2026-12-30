@@ -1,7 +1,7 @@
 {
   "feature": "drug-purple-book",
   "live_check": "Offline shipped roster.",
-  "story": "The shipped Purple Book roster returns every BEVACIZUMAB biosimilar application and its presentation count.",
+  "story": "The shipped Purple Book roster returns every BEVACIZUMAB biosimilar application, and Lytenava, licensed on its own under the same base name, with its presentation count.",
   "steps": [
     {
       "run": [
@@ -14,14 +14,15 @@
       ],
       "expect": {
         "/status": "complete",
-        "/page/total": 6,
+        "/page/total": 7,
         "/result/items/*/bla": [
           "BLA761028",
           "BLA761099",
           "BLA761175",
           "BLA761198",
           "BLA761231",
-          "BLA761268"
+          "BLA761268",
+          "BLA761320"
         ],
         "/result/items/*/presentation_count": [
           2,
@@ -29,7 +30,8 @@
           2,
           2,
           2,
-          2
+          2,
+          1
         ]
       }
     }

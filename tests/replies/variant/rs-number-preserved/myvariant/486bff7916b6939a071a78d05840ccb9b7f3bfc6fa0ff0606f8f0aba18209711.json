@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/variant/chrMT%3Ag.11778G%3EA?fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg19",
+  "exchanges": [
+    {
+      "fetched": 1798512189,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 369,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"_id":"chrMT:g.11778G>A","_version":2,"chrom":"MT","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":9708},"hg19":{"end":11778,"start":11778},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":{"effect":"intergenic_region","feature_id":"RNR2-END","feature_type":"intergenic_region","gene_id":"RNR2-END","genename":"RNR2-END","hgvs_c":"n.11778G>A","putative_impact":"MODIFIER"}}}
+      }
+    }
+  ]
+}

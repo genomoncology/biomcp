@@ -286,8 +286,9 @@ fn check_match_and_warm_empty(case: SourceCase) -> Check {
     }
     assert_dataset_date(&empty, case)?;
     let requests = stub.finish()?;
-    // A FAERS match also counts the reports giving the typed name as the product (1666).
-    let expected = if path == "/drug/event.json" { 3 } else { 2 };
+    // FAERS also counts reports naming the typed product (1666) and checks the
+    // newest receipt for the open-ended December search (1702).
+    let expected = if path == "/drug/event.json" { 4 } else { 2 };
     if requests.len() != expected {
         return Err(format!(
             "expected {expected} requests (match + empty), got {}: {requests:?}",
@@ -340,6 +341,16 @@ fn check_cold_empty(case: SourceCase) -> Check {
     Ok(())
 }
 
+// The dated FAERS zero cannot establish coverage without a readable newest receipt.
+// These stubs only supply a dataset date or its failure, never a sorted receipt.
+fn dated_empty_status(case: SourceCase) -> Value {
+    if case.path == FAERS.path {
+        json!("partial")
+    } else {
+        json!("complete")
+    }
+}
+
 /// 3. An asked date range starting after the dataset date says so plainly in the notice.
 fn check_range_past_dataset(case: SourceCase) -> Check {
     let path = case.path;
@@ -362,7 +373,7 @@ fn check_range_past_dataset(case: SourceCase) -> Check {
     let env = env_for(&stub)?;
     let reply = run(&env, case.past_args)?;
     stub.finish()?;
-    if reply.pointer("/status") != Some(&json!("complete"))
+    if reply.pointer("/status") != Some(&dated_empty_status(case))
         || reply.pointer("/page/total") != Some(&json!(0))
         || reply.pointer("/sources/0/state") != Some(&json!("ok"))
     {
@@ -379,7 +390,7 @@ fn check_range_past_dataset(case: SourceCase) -> Check {
 }
 
 /// 4. When the dataset date cannot be learned (probe fails with HTTP 500), the empty search
-///    stays complete and states that the dataset date is unknown.
+///    states that the dataset date is unknown.
 fn check_unknown_dataset_date(case: SourceCase) -> Check {
     let path = case.path;
     let stub = Stub::for_source_status(
@@ -408,13 +419,11 @@ fn check_unknown_dataset_date(case: SourceCase) -> Check {
             requests.len()
         ));
     }
-    if reply.pointer("/status") != Some(&json!("complete"))
+    if reply.pointer("/status") != Some(&dated_empty_status(case))
         || reply.pointer("/page/total") != Some(&json!(0))
         || reply.pointer("/sources/0/state") != Some(&json!("ok"))
     {
-        return Err(format!(
-            "unknown-date empty search should stay complete: {reply}"
-        ));
+        return Err(format!("unexpected unknown-date empty search: {reply}"));
     }
     let unknown = notices(&reply).into_iter().any(|notice| {
         notice.get("data_date").is_none()

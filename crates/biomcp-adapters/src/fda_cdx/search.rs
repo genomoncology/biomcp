@@ -1,4 +1,4 @@
-use super::biomarker::names;
+use super::biomarker::Filter;
 use super::date::{key, row_date};
 use super::identity::{ApplicationMention, application_mention};
 use biodata::{CompanionDiagnosticRelation, PartialDate, PublisherDate};
@@ -25,6 +25,10 @@ pub struct Search {
     pub unrefreshed: Option<biomcp_fetch::Unrefreshed>,
     /// Identity conflicts, undated rows and unsupported group-table biomarker evaluation.
     pub problems: Vec<Problem>,
+    /// How FDA's biomarker wording was used when the literal name was absent.
+    pub biomarker_notice: Option<String>,
+    /// Alternate drug spellings identified by table and physical row on this page.
+    pub drug_notices: Vec<String>,
 }
 /// Search source-owned fields without parsing clinical text, refreshing on `--fresh` when within
 /// the bundle time limit.
@@ -46,6 +50,15 @@ pub fn search(leg: &Leg<'_>, query: &DiagnosticSearch) -> Result<Search, Request
         return Err(changed_revision());
     }
     let snapshot = info.content_revision.as_deref().ok_or(invalid_reply)?;
+    let biomarker = query.biomarker().map_or_else(Filter::default, |asked| {
+        let cells = rows.iter().filter_map(|row| match &row.value.relation {
+            CompanionDiagnosticRelation::Individual { cells, .. } => {
+                Some(cells.biomarker.text.as_ref())
+            }
+            CompanionDiagnosticRelation::Group { .. } => None,
+        });
+        Filter::resolve(asked.as_str(), cells)
+    });
     let mut matching = Vec::new();
     let mut unreadable = Vec::new();
     let mut newest_date: Option<PartialDate> = None;
@@ -67,11 +80,12 @@ pub fn search(leg: &Leg<'_>, query: &DiagnosticSearch) -> Result<Search, Request
                 }
             }
         }
-        if matches(&native.relation, query) {
+        if matches(&native.relation, query, &biomarker) {
             matching.push((native, date));
         }
     }
-    let (items, total, mut conflicts) = page(query, matching);
+    let mut drug_notices = Vec::new();
+    let (items, total, mut conflicts) = page(query, matching, &biomarker, &mut drug_notices);
     conflicts.extend(unreadable);
     let mut problems: Vec<Problem> = conflicts
         .into_iter()
@@ -98,12 +112,16 @@ pub fn search(leg: &Leg<'_>, query: &DiagnosticSearch) -> Result<Search, Request
         newest_date,
         unrefreshed,
         problems,
+        biomarker_notice: biomarker.notice,
+        drug_notices,
     })
 }
 /// Window, order and page every matching row of the snapshot, never one page.
 fn page(
     query: &DiagnosticSearch,
     mut matching: Vec<Dated>,
+    biomarker: &Filter<'_>,
+    drug_notices: &mut Vec<String>,
 ) -> (Box<[CompanionDiagnosticRow]>, u64, Vec<Conflict>) {
     let whole = query.sort().is_some() || query.date_from().is_some() || query.date_to().is_some();
     let mut conflicts = Vec::new();
@@ -124,7 +142,7 @@ fn page(
             if !whole {
                 conflicts.extend(undated(&row));
             }
-            super::row::reply(row.0, row.1, query)
+            super::row::reply(row.0, row.1, query, biomarker, drug_notices)
         })
         .collect();
     (items, total, conflicts)
@@ -229,7 +247,7 @@ fn changed_revision() -> RequestError {
     }
     .into()
 }
-fn matches(row: &CompanionDiagnosticRelation, query: &DiagnosticSearch) -> bool {
+fn matches(row: &CompanionDiagnosticRelation, query: &DiagnosticSearch, filter: &Filter<'_>) -> bool {
     let (devices, biomarker) = match row {
         CompanionDiagnosticRelation::Individual {
             device_ids, cells, ..
@@ -247,10 +265,10 @@ fn matches(row: &CompanionDiagnosticRelation, query: &DiagnosticSearch) -> bool 
         })
     }) && query
         .biomarker()
-        .is_none_or(|q| biomarker.is_some_and(|cell| names(cell, q.as_str())))
+        .is_none_or(|_| biomarker.is_some_and(|cell| filter.matches(cell)))
         && query
             .name()
-            .is_none_or(|q| !super::row::name_match(row, q.as_str()).is_empty())
+            .is_none_or(|q| super::row::name_match(row, q.as_str()).found())
         && query
             .regimen_partner()
             .is_none_or(|q| super::row::regimen_partner(row, q.as_str()))

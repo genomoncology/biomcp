@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "source": "myvariant",
+  "url": "https://myvariant.info/v1/query?q=rs2103121762&size=1000&from=0&fields=_id%2Cdbsnp.rsid%2Cdbsnp.gene.symbol%2Cclinvar.variant_id%2Csnpeff.ann%2Cchrom%2Chg19%2Chg38%2Cclingen.caid&assembly=hg38",
+  "exchanges": [
+    {
+      "fetched": 1798512192,
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "delay_ms": 369,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {"took":4,"total":1,"max_score":6.169956,"hits":[{"_id":"chr1:g.193135607_193135608insTTTTTTTTNNNNNNN","_score":6.169956,"chrom":"1","clinvar":{"_license":"http://bit.ly/2SQdcI0","variant_id":1439476},"dbsnp":{"_license":"http://bit.ly/2AqoLOc","gene":[{"symbol":"CDC73"},{"symbol":"MIR1278"}],"rsid":"rs2103121762"},"hg38":{"end":193135608,"start":193135607},"snpeff":{"_license":"http://bit.ly/2suyRKt","ann":[{"distance_to_feature":"895","effect":"upstream_gene_variant","feature_id":"NR_031691.1","feature_type":"transcript","gene_id":"MIR1278","genename":"MIR1278","hgvs_c":"n.-896_-895insTTTTTTTTNNNNNNN","putative_impact":"MODIFIER","transcript_biotype":"pseudogene"},{"effect":"intron_variant","feature_id":"NM_024529.4","feature_type":"transcript","gene_id":"CDC73","genename":"CDC73","hgvs_c":"c.423+18_423+19insTTTTTTTTNNNNNNN","putative_impact":"MODIFIER","rank":"5","total":"16","transcript_biotype":"protein_coding"}]}}]}
+      }
+    }
+  ]
+}

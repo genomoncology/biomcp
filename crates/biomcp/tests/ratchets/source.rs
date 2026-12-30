@@ -29,6 +29,10 @@ const EXCEPTIONS: &[(&str, &str)] = &[
         "Count excluded-source computations per hosted help page on one isolated test thread",
     ),
     (
+        "crates/biomcp/src/mcp/typed/reading_tests.rs",
+        "Share the parsing of thousands of changed calls between joined test threads",
+    ),
+    (
         "crates/biomcp/src/mcp/http/admission.rs",
         "Bound HTTP framing readers separately from active requests with owned atomic permits",
     ),

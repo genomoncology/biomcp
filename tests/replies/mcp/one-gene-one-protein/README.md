@@ -1,0 +1,1 @@
+Copies of synthetic records already in this repository, together so that one call can go from a gene to its protein's domains (1682): the HGNC set from `protein/synthetic`, and the UniProt P00533 entry and its InterPro reply from `protein/examples`. A recorded exchange answers once, so the call after the gene lookup asks a different source.

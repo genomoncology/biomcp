@@ -3924,7 +3924,7 @@
         },
         {
           "name": "--partner",
-          "description": "Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.\nOnly with section interactions. Value form: string; example: --partner DDInter9005; only with --source ddinter.",
+          "description": "Interaction partner. Keep pairs matching a DDInter ID or full name (any case). Retry missing names with aliases.\nOnly with section interactions. Value form: string; example: --partner Coumadin; only with --source ddinter.",
           "value_type": "string",
           "required": false
         },
@@ -6261,7 +6261,7 @@
         },
         {
           "name": "--candidate-offset",
-          "description": "The candidates' --offset when a section is named. Value form: string; example: --candidate-offset <candidate-offset> (syntax; replace the placeholder with your retained value).",
+          "description": "The candidates' --offset when a section is named. Value form: string; example: --candidate-offset 1.",
           "value_type": "string",
           "required": false
         }

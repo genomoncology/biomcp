@@ -1,0 +1,73 @@
+{
+  "about": "The fixed list of name_table.py. means: the ingredients or records a name stands for, for sources that hold only those. code: another name used in early trials. trials: read the extra trials one by one. right: [hand count, source count] for the answer looked up by hand on 2026-12-28, where a plain count is wrong. WHO lists Truvada's two drugs without a third in 13 products; FDA's two ketamine reports are about esketamine; FDA misspells amivantamab in two of three rows.",
+  "drug": [
+    {"name": "Coumadin", "kind": "brand", "means": ["warfarin"]},
+    {"name": "Synthroid", "kind": "brand", "means": ["levothyroxine"]},
+    {"name": "Plavix", "kind": "brand", "means": ["clopidogrel"]},
+    {"name": "Flomax", "kind": "brand, another drug in Italy", "means": ["tamsulosin"]},
+    {"name": "Truvada", "kind": "brand of two drugs", "means": ["emtricitabine", "tenofovir disoproxil"], "right": {"who-pq": [13, 18]}},
+    {"name": "warfarin", "kind": "ingredient", "code": "Coumadin", "trials": true},
+    {"name": "sotorasib", "kind": "ingredient", "code": "AMG 510", "trials": true},
+    {"name": "adagrasib", "kind": "ingredient", "code": "MRTX849", "trials": true},
+    {"name": "glecirasib", "kind": "ingredient", "code": "JAB-21822", "trials": true},
+    {"name": "daraxonrasib", "kind": "ingredient", "code": "RMC-6236", "trials": true},
+    {"name": "olomorasib", "kind": "ingredient", "code": "LY3537982", "trials": true},
+    {"name": "divarasib", "kind": "ingredient", "code": "GDC-6036", "trials": true},
+    {"name": "zoldonrasib", "kind": "ingredient", "code": "RMC-9805", "trials": true},
+    {"name": "calderasib", "kind": "ingredient", "code": "MK-1084", "trials": true},
+    {"name": "ketamine", "kind": "ingredient", "right": {"fda-safety-signals": [0, 0]}},
+    {"name": "warfarin sodium", "kind": "salt", "means": ["warfarin"]},
+    {"name": "imatinib mesylate", "kind": "salt", "means": ["imatinib"]},
+    {"name": "MK-3475", "kind": "code name", "means": ["pembrolizumab"]},
+    {"name": "STI571", "kind": "code name", "means": ["imatinib"]},
+    {"name": "trastuzumab", "kind": "biologic", "code": "Herceptin", "trials": true},
+    {"name": "filgrastim", "kind": "biologic"},
+    {"name": "interferon-β1a", "kind": "biologic, Greek letter", "means": ["interferon beta-1a"]},
+    {"name": "vusolimogene oderparepvec", "kind": "biologic"},
+    {"name": "teclistamab", "kind": "biologic", "code": "JNJ-64007957", "trials": true},
+    {"name": "tarlatamab", "kind": "biologic", "code": "AMG 757", "trials": true},
+    {"name": "emapalumab", "kind": "biologic", "code": "NI-0501", "trials": true},
+    {"name": "sacituzumab govitecan", "kind": "biologic", "code": "IMMU-132", "trials": true},
+    {"name": "trastuzumab deruxtecan", "kind": "biologic", "code": "DS-8201", "trials": true},
+    {"name": "datopotamab deruxtecan", "kind": "biologic", "code": "Dato-DXd", "trials": true},
+    {"name": "amivantamab", "kind": "biologic", "code": "JNJ-61186372", "trials": true, "right": {"fda-cdx": [3, 1]}},
+    {"name": "tisagenlecleucel", "kind": "cell therapy", "code": "CTL019", "trials": true},
+    {"name": "Gardasil 9", "kind": "vaccine", "code": "V503", "trials": true},
+    {"name": "sacubitril/valsartan", "kind": "two drugs", "means": ["sacubitril", "valsartan"], "code": "LCZ696", "trials": true},
+    {"name": "ritonavir+nirmatrelvir", "kind": "two drugs", "means": ["ritonavir", "nirmatrelvir"]},
+    {"name": "abacavir lamivudine", "kind": "two drugs", "means": ["abacavir", "lamivudine"]},
+    {"name": "elexacaftor/tezacaftor/ivacaftor", "kind": "three drugs", "means": ["elexacaftor", "tezacaftor", "ivacaftor"]},
+    {"name": "levodopa carbidopa", "kind": "two drugs", "means": ["levodopa", "carbidopa"]},
+    {"name": "nivolumab/relatlimab", "kind": "two drugs", "means": ["nivolumab", "relatlimab"]},
+    {"name": "trimethoprim/sulfamethoxazole", "kind": "two drugs", "means": ["trimethoprim", "sulfamethoxazole"]}
+  ],
+  "gene": [
+    {"name": "TNF-alpha", "kind": "Greek letter, spelled out"},
+    {"name": "TNF-α", "kind": "Greek letter"},
+    {"name": "IFN-γ", "kind": "Greek letter"},
+    {"name": "HER2", "kind": "everyday name"},
+    {"name": "p53", "kind": "everyday name"},
+    {"name": "MLL2", "kind": "old name"},
+    {"name": "PD-L1", "kind": "everyday name"}
+  ],
+  "marker": [
+    {"name": "MSI-H", "kind": "marker"},
+    {"name": "BRCA", "kind": "marker"},
+    {"name": "CLDN18.2", "kind": "marker", "means": ["CLDN18"]}
+  ],
+  "variant": [
+    {"name": "rs113993960", "kind": "rs number, deletion"},
+    {"name": "rs80357906", "kind": "rs number, insertion"},
+    {"name": "rs80338939", "kind": "rs number, deletion"},
+    {"name": "rs334", "kind": "rs number, several alleles"},
+    {"name": "rs113488022", "kind": "rs number, one letter"},
+    {"name": "CFTR F508del", "kind": "protein change", "means": ["CFTR", "F508del"]},
+    {"name": "BRAF V600E", "kind": "protein change", "means": ["BRAF", "V600E"]}
+  ],
+  "disease": [
+    {"name": "heart attack", "kind": "everyday name"},
+    {"name": "high blood pressure", "kind": "everyday name"},
+    {"name": "flu", "kind": "everyday name"},
+    {"name": "ALS", "kind": "short name"}
+  ]
+}

@@ -26,7 +26,7 @@ impl Step {
     ) -> Self {
         Self::new(kind, sources, Action::Run { request, fresh })
     }
-    fn is_get(&self) -> bool {
+    fn selects_record(&self) -> bool {
         use biomcp_types::Request::*;
         matches!(
             &self.1,
@@ -37,6 +37,7 @@ impl Step {
                     | GetTrial(_)
                     | GetDisease(_)
                     | GetDrug(_)
+                    | SearchDrug(_)
                     | GetDrugBatch(_)
                     | GetWhoMedicine(_)
                     | GetDrugMarkets(_)
@@ -269,11 +270,11 @@ fn network_steps(
         steps.truncate(5);
         return;
     }
-    // Some disambiguate actions are searches or relations, not candidate gets.
+    // Drug searches can select a missing ingredient. Keep them with the record choices.
     let (mut candidates, mut extras): (Vec<_>, Vec<_>) =
         std::mem::take(steps).into_iter().partition(|step| {
             step.0 == biomcp_types::StepKind::Pivot
-                || step.0 == biomcp_types::StepKind::Disambiguate && step.is_get()
+                || step.0 == biomcp_types::StepKind::Disambiguate && step.selects_record()
         });
     if candidates.is_empty() {
         append_network_steps(&mut extras, sources);

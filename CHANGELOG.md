@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.0.4 (2026-12-30)
+
+This release is about answers that said less than the source holds, or "none" where there was something. It removes no command, option or JSON field.
+
+### Drugs
+
+- **A brand with several ingredients no longer passes one of them off as the whole.** In 1.0.3, `get drug Entresto interactions --partner "Potassium chloride"` said there was no interaction. It had looked at sacubitril alone; valsartan, the other ingredient, has a major one. The reply now says which ingredient it covers, names the others, is `partial` while one is missing, and offers the calls for them. For a brand name sold as several products, such as Tylenol, it lists up to five ingredients and counts any others. The same holds when the brand is the partner, and for searches: `search drug Truvada --source who-pq` found nothing, and now shows 24 records for emtricitabine and offers tenofovir disoproxil fumarate.
+- **More brands lead to their drug.** `get drug Coumadin interactions` and `get drug Synthroid interactions` found nothing. They now answer for warfarin and levothyroxine, and the reply says how the name was read.
+- **A drug is found under its other name, and its other forms are named.** `get drug Ecotrin interactions` and `get drug "olmesartan medoxomil" interactions` found nothing, because DDInter lists acetylsalicylic acid and olmesartan. Both now answer, and the reply says how the name was read. When another form of a drug has a stronger interaction, the reply says so: `get drug lidocaine interactions --partner Exparel` said there was none. It is now `partial` and names liposomal bupivacaine, which DDInter lists as Major.
+- **A brand says when BioMCP couldn't check its ingredients.** If FDA's product list can't be read, an answer for a brand is `partial` and says so. A plain substance name, such as `imatinib mesylate`, isn't affected.
+- **A biologic is found without FDA's four-letter ending.** `search drug teclistamab --source purple-book` answered 0, because FDA lists it as teclistamab-cqyv. 169 such names found nothing. Products that combine the drug with another, such as Keytruda Qlex, are named in a notice.
+- **Companion tests are found by the names people use.** At `--source fda-cdx`, `--name "trastuzumab deruxtecan"` and `--biomarker` with `MSI-H`, `BRCA` or `CLDN18.2` found no test. When a marker is searched in FDA's spelling, the reply says so.
+- **Every row of a Drugs@FDA search links to FDA's page for that application.**
+
+### Variants
+
+- **An insertion or deletion asked by its rs number gets its ClinVar record.** `get variant rs113993960 clinvar` (CFTR F508del) and `rs80357906` (BRCA1) came back without one.
+- **A ClinVar record belongs to the change you asked about.** For rs334, rs429358 and other rs numbers, 1.0.3 showed a record of another change, or of several changes together. BioMCP now compares the change itself with ClinVar's description. If ClinVar can't be reached, the reply says that it could not check.
+
+### Trials, articles and safety reports
+
+- **Naming the gene twice no longer hides trials.** `search trial --gene BRAF --variant "BRAF V600E"` finds 511 trials, the same as with `V600E`. It found 317.
+- **A safety search says how far FDA's data reach.** A period after the newest report was answered with 0 and `complete`. The reply is now `partial`, gives the date of the newest report, and leaves out months that aren't there yet. If none of the months are, `received_counts` is left out.
+- When a drug's names match more articles than BioMCP read, the reply says so. A source you switched off is no longer said to have been searched. A DailyMed version in a label's history links to that version. When PubTator reports that it couldn't retrieve a paper, the reply says that the annotations couldn't be read and offers to ask again. It used to say that PubTator's index lacks the paper.
+- A trial search written in the registry's own syntax, such as `AREA[InterventionSearch](KRAS OR BRAF) AND AREA[Phase]PHASE3`, no longer claims that a drug name was looked up.
+
+### Proteins
+
+- **Protein domains answer when InterPro is slow or busy.** BioMCP asks once more if InterPro wants a short wait. Otherwise it answers within seconds with its saved copy and that copy's date, or says that InterPro refused the request or couldn't be reached.
+
+### Agents that connect over MCP
+
+- **A call that can mean only one thing is answered.** `{"search":{"condition":"melanoma"}}` was refused because `action` was missing. A trial search also takes `drug`, several statuses, and a `city` or US `state`. The reply says in `read_as` how the call was read. A call that could mean two things is still refused, with both calls ready to send.
+
 ## 1.0.3 (2026-12-26)
 
 This release fixes gene names that opened another gene, searches that listed or counted the wrong records, and drug searches that ran out of time. It answers both faults in issue 299. It removes no command, option or JSON field.

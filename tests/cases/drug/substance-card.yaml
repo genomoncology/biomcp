@@ -1,0 +1,23 @@
+feature: drug-name-get
+story: A salt or a generic synonym on the selected MyChem record stays a substance when more records match and the FDA listing is disabled.
+live_check: public
+verified: Public MyChem name and record responses cached on December 29, 2026. The replay has no FDA product directory responses.
+replay: drug/substance-card
+config:
+  disable_sources: [ndc]
+steps:
+  - run: [get, drug, imatinib mesylate]
+    expect:
+      /status: complete
+      /result/header/name: Imatinib
+      /result/header/name_resolution/total: 2
+  - run: [get, drug, warfarin sodium]
+    expect:
+      /status: complete
+      /result/header/name: Warfarin
+      /result/header/name_resolution/total: 2
+  - run: [get, drug, thyroxine]
+    expect:
+      /status: complete
+      /result/header/name: Levothyroxine
+      /result/header/name_resolution/total: 3

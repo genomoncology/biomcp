@@ -1,0 +1,97 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Estrogens, stereoisomers, thyroid hormones, insulins and antibody conjugates keep their own identities even when a related name occurs earlier in the file.",
+  "verified": "December 29 review, public name replies and synthetic interaction rows. See tests/replies/drug/ingredient-identity/README.md.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "conjugated estrogens",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Conjugated estrogens"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "esomeprazole magnesium",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Esomeprazole",
+        "/sources/0/notices/*/message": {
+          "includes": "Read esomeprazole magnesium as Esomeprazole."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "levothyroxine sodium",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Levothyroxine",
+        "/sources/0/notices/*/message": {
+          "includes": "Read levothyroxine sodium as Levothyroxine."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "insulin aspart",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Insulin aspart (aspart)",
+        "/sources/0/notices/*/message": {
+          "includes": "Read insulin aspart as Insulin aspart (aspart)."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "trastuzumab deruxtecan",
+        "interactions",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/identity/name": "Trastuzumab deruxtecan"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

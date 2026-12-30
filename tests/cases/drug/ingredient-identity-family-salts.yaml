@@ -1,0 +1,54 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Both penicillin salts have their own partner records.",
+  "verified": "December 30 review of DDInter names, replayed with synthetic pairs and IDs.",
+  "replay": "drug/ingredient-identity",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "heparin",
+        "interactions",
+        "--partner",
+        "benzylpenicillin potassium",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/partners/0/name": "Benzylpenicillin (potassium)",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/level": "Minor"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "heparin",
+        "interactions",
+        "--partner",
+        "benzylpenicillin sodium",
+        "--disable-sources",
+        "mychem,openfda-label"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/result/partners/0/name": "Benzylpenicillin (sodium)",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/level": "Minor"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter rows for local replay only."
+}

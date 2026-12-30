@@ -1,0 +1,78 @@
+{
+  "method": "GET",
+  "source": "car",
+  "url": "https://reg.genome.network/allele/CA211665304?fields=none%2B%40id%2BcommunityStandardTitle%2BgenomicAlleles%2BtranscriptAlleles.MANE%2BexternalRecords.dbSNP%2BexternalRecords.ClinVarVariations",
+  "exchanges": [
+    {
+      "fetched": 1798517518,
+      "status": 200,
+      "content_type": "application/json",
+      "delay_ms": 298,
+      "retry_after_ms": null,
+      "body": {
+        "kind": "json",
+        "value": {
+  "@id": "http://reg.genome.network/allele/CA211665304",
+  "communityStandardTitle": [
+    "NC_000010.11:g.94761665G>A"
+  ],
+  "externalRecords": {
+    "dbSNP": [
+      {
+        "@id": "http://www.ncbi.nlm.nih.gov/snp/7902257",
+        "rs": 7902257
+      }
+    ]
+  },
+  "genomicAlleles": [
+    {
+      "chromosome": "10",
+      "coordinates": [
+        {
+          "allele": "A",
+          "end": 94761665,
+          "referenceAllele": "G",
+          "start": 94761664
+        }
+      ],
+      "hgvs": [
+        "NC_000010.11:g.94761665G>A",
+        "CM000672.2:g.94761665G>A"
+      ],
+      "referenceGenome": "GRCh38",
+      "referenceSequence": "http://reg.genome.network/refseq/RS000058"
+    },
+    {
+      "coordinates": [
+        {
+          "allele": "A",
+          "end": 3960,
+          "referenceAllele": "G",
+          "start": 3959
+        }
+      ],
+      "hgvs": [
+        "NG_008384.2:g.3960G>A"
+      ],
+      "referenceSequence": "http://reg.genome.network/refseq/RS001067"
+    },
+    {
+      "coordinates": [
+        {
+          "allele": "A",
+          "end": 3985,
+          "referenceAllele": "G",
+          "start": 3984
+        }
+      ],
+      "hgvs": [
+        "NG_008384.3:g.3985G>A"
+      ],
+      "referenceSequence": "http://reg.genome.network/refseq/RS616102"
+    }
+  ]
+}
+      }
+    }
+  ]
+}

@@ -216,6 +216,7 @@ pub(in crate::drug::resolve) fn chembl(
         biomcp_types::DrugNameSelector::Synonym,
     ] {
         let mut refused_identity = false;
+        let mut substance = false;
         let (mut out, candidates) = native_names(
             &within(cx, deadline.remaining()),
             query,
@@ -236,6 +237,7 @@ pub(in crate::drug::resolve) fn chembl(
                 let mut problems = page.problems;
                 let mut candidates = Vec::new();
                 for row in &page.window.rows {
+                    substance |= row.substance_synonym(get.input().as_str());
                     if let Some(matched) = row.name_match(get.input().as_str()) {
                         let header =
                             biomcp_adapters::chembl::molecule_header(row).map_err(|_| {
@@ -244,6 +246,9 @@ pub(in crate::drug::resolve) fn chembl(
                                 )
                             })?;
                         problems.extend(header.problems);
+                        substance |= header.value.name.as_ref().is_some_and(|name| {
+                            DrugNameMatch::same_identity(name.as_str(), get.input().as_str())
+                        });
                         let rank = u8::from(matched == DrugNameMatch::Generic);
                         candidates.push((plain(rank, 0, String::new()), header.value));
                     }
@@ -273,7 +278,15 @@ pub(in crate::drug::resolve) fn chembl(
         if dropped || failed {
             return (outcome, Vec::new());
         }
+        if substance && candidates.len() == 1 {
+            outcome.drug_names.push(crate::drug::Name::own(get.input()));
+        }
         all.extend(candidates);
+        // An ingredient retry has one preferred name. Only the typed name also
+        // needs ChEMBL's synonym selector.
+        if query.exact_term() {
+            break;
+        }
     }
     (outcome, all)
 }

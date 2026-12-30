@@ -87,6 +87,9 @@ pub(super) fn publish(
     if bytes.len() as u64 > limit {
         return Err(RecordError::Limit);
     }
+    if super::addresses::caller_address_offset(bytes).is_some() {
+        return Err(RecordError::Malformed);
+    }
     let parent = owner
         .parent()
         .ok_or(RecordError::Io(std::io::ErrorKind::InvalidInput))?;

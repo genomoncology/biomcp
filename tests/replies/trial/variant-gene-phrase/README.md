@@ -1,0 +1,1 @@
+The original ClinicalTrials.gov request for `--variant "BRAF V600E"` returned 589 trials. The case checks that the notice distinguishes the phrase searched from other spellings available with a separate gene filter. The first-page recording omits the unused page cursor.

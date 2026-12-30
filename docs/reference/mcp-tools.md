@@ -29,6 +29,29 @@ A client can also request the compact list from a full typed server by including
 
 The typed catalog has 18 tools: 13 entity tools, `biomcp`, `help`, `search`, `fetch` and `saved`. A server you run with `--hosted` offers `saved` only when started with `--saved-folder`. An entity tool takes `action` and one object named after the action, such as `gene` with `{"action":"get","get":{"id":"BRAF"}}`. That object is the command's own schema, so every filter, section and paging option is named and typed. Every search takes its text as `query`, every get takes its record ID as `id`, and sections go in `section`; an ID, a section or any list argument may be one string or a list. The advertised entity schemas accept only their named fields. The server still recognizes common aliases (`input`, `text`, `name`, `keyword`, `keywords`, `sections`) when a client sends them directly. Section words are plain text listed in each action's description rather than a fixed list in its schema, so a wrong one reaches the server, which answers with the call that works: article `text` names `fulltext`. A section sent as an action, such as `approvals` on `drug`, is answered with the `get` call that reads it. The same action name means the same command on every tool that carries it. `get` returns the first page of a record, and a facet action such as `features` or `text` returns all of it. Links between things are views on the tools for the things they link: `gwas` on gene, variant, disease and study, and `pgx_get` on gene and drug. Helpers sit on the tool whose filters use them: authors on `article`, organizations and biomarkers on `trial`.
 
+An entity tool also answers a call that can mean only one thing, and says how it read it. The reply carries `read_as`, with the `name` and `arguments` of the call in its right form, so the next call can use that form. A call that was already right has no `read_as`.
+
+| Sent | Read as |
+| --- | --- |
+| `trial` without an `action`, or with the search object or its options in another place | `trial` with `{"action":"search","search":{"condition":"melanoma"}}` |
+| `drug` in a trial search | `intervention` |
+| `symbol` in a gene `get` | `id` |
+| The plural of an option that takes a list, such as `conditions` | `condition` |
+| `id` in a `protein` action that takes an `accession` or an `isoform` | That option |
+| `gene` in one of those actions, when it leads to one reviewed human accession | That accession |
+| `Phase 3` or `Phase III` in a ClinicalTrials.gov search | `3` |
+| A list of statuses in a ClinicalTrials.gov search | Either of them, as `query` text the registry reads as a filter |
+| `city` in a ClinicalTrials.gov search | A site in that city, and in the `country` you name, as `query` text |
+| A US `state` by name or code in a ClinicalTrials.gov search | One site in that state and in the United States, as `query` text |
+| A GTR test ID in a diagnostic `get` without `source` | `gtr` |
+| A name in `fields` that ends just one path of the rows, such as an article's `title` | `header.title` |
+
+A call that worked without this is answered as before. A call that could mean two things is refused, and where each of them would run, `next` holds them all: an ID or limit given twice with different values, a gene with two reviewed proteins such as CDKN2A, or an ID that two actions take. A call is also refused when reading it would leave out something you sent. `open` as a status or a `state` is refused, because it could mean recruiting trials or a place. So is a `state` with another country.
+
+An option sent as `null`, an empty text or an empty list counts as not sent when a call is read this way, so it never decides what a call means.
+
+When no protein is found for a gene, or a source doesn't answer, the reply says so instead of answering something else. `not_read` holds the call that was not read and the `reason`, such as "No reviewed human protein was found for XIST, so protein features with position 45, limit 1 was not read."
+
 For CPIC pair levels, call `gene` with `{"action":"pgx","pgx":{"source":"cpic","drug":"oxcarbazepine"}}`. Read `genesymbol` and `cpiclevel` in each row of `result.items`. To list pairs for one gene, replace `"drug":"oxcarbazepine"` with `"gene":"HLA-A"`. Recommendations and guidelines use `pgx_get` with a gene. If you give only a drug, the error's first `next` call lists its gene pairs. In compact mode, pass the step's `name` and `arguments` to `call_tool`.
 
 | Tool | Reads | Actions | Example |

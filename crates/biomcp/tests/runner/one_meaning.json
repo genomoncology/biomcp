@@ -1,0 +1,1213 @@
+{
+ "read": [
+  {
+   "name": "action left out",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    }
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "action holds the object",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": {
+     "search": {
+      "condition": "melanoma",
+      "limit": 1
+     }
+    }
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "options beside the action",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "condition": "melanoma",
+    "limit": 1
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "one option beside the object",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma"
+    },
+    "limit": 1
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "only one action takes these options",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "condition": "melanoma",
+    "limit": 1
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "chosen fields stay beside the action",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    },
+    "fields": [
+     "title"
+    ]
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    },
+    "fields": [
+     "title"
+    ]
+   }
+  },
+  {
+   "name": "action left out of a get",
+   "replay": "gene/main",
+   "tool": "gene",
+   "sent": {
+    "get": {
+     "id": "BRAF"
+    }
+   },
+   "read_as": {
+    "action": "get",
+    "get": {
+     "id": "BRAF"
+    }
+   }
+  },
+  {
+   "name": "action left out for a disease name",
+   "replay": "disease/name-opens",
+   "tool": "disease",
+   "sent": {
+    "get": {
+     "id": "cystic fibrosis"
+    }
+   },
+   "read_as": {
+    "action": "get",
+    "get": {
+     "id": "cystic fibrosis"
+    }
+   }
+  },
+  {
+   "name": "drug for intervention",
+   "replay": "trial/intervention",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "drug": "pembrolizumab",
+     "exact_term": true
+    }
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "exact_term": true,
+     "intervention": "pembrolizumab"
+    }
+   }
+  },
+  {
+   "name": "symbol for a gene's id, action left out",
+   "replay": "gene/main",
+   "tool": "gene",
+   "sent": {
+    "get": {
+     "symbol": "BRAF"
+    }
+   },
+   "read_as": {
+    "action": "get",
+    "get": {
+     "id": "BRAF"
+    }
+   }
+  },
+  {
+   "name": "symbols for several gene ids",
+   "replay": "gene/main",
+   "tool": "gene",
+   "sent": {
+    "action": "get",
+    "get": {
+     "symbols": [
+      "BRAF",
+      "NOTAREALGENEX"
+     ]
+    }
+   },
+   "read_as": {
+    "action": "get",
+    "get": {
+     "id": [
+      "BRAF",
+      "NOTAREALGENEX"
+     ]
+    }
+   }
+  },
+  {
+   "name": "plural of a list's name",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "conditions": [
+      "melanoma"
+     ],
+     "limit": 1
+    }
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": [
+      "melanoma"
+     ],
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "id for an accession",
+   "replay": "protein/synthetic",
+   "tool": "protein",
+   "sent": {
+    "action": "isoforms",
+    "isoforms": {
+     "id": "P00533",
+     "limit": 1
+    }
+   },
+   "read_as": {
+    "action": "isoforms",
+    "isoforms": {
+     "accession": "P00533",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "id for an isoform",
+   "replay": "protein/isoform-scope",
+   "tool": "protein",
+   "sent": {
+    "action": "sequence",
+    "sequence": {
+     "id": "Q8N726-2"
+    }
+   },
+   "read_as": {
+    "action": "sequence",
+    "sequence": {
+     "isoform": "Q8N726-2"
+    }
+   }
+  },
+  {
+   "name": "gene for its one accession",
+   "replay": "mcp/one-gene-one-protein",
+   "tool": "protein",
+   "sent": {
+    "action": "domains",
+    "domains": {
+     "gene": "EGFR",
+     "limit": 1
+    }
+   },
+   "read_as": {
+    "action": "domains",
+    "domains": {
+     "accession": "P00533",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "gene for a protein's id",
+   "replay": "protein/synthetic",
+   "tool": "protein",
+   "sent": {
+    "action": "get",
+    "get": {
+     "gene": "EGFR"
+    }
+   },
+   "read_as": {
+    "action": "get",
+    "get": {
+     "id": "EGFR"
+    }
+   }
+  },
+  {
+   "name": "Phase 3 in words",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "phase": "Phase 3",
+     "limit": 1
+    }
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "phase": "3",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "Phase III in words",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "phase": "Phase III",
+     "limit": 1
+    }
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "phase": "3",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "either of two statuses",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "status": [
+      "RECRUITING",
+      "NOT_YET_RECRUITING"
+     ],
+     "limit": 1
+    }
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1,
+     "query": "AREA[OverallStatus](RECRUITING OR NOT_YET_RECRUITING)"
+    }
+   }
+  },
+  {
+   "name": "one site's city, state and country",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "city": "Cleveland",
+     "state": "Ohio",
+     "country": "US",
+     "limit": 1
+    }
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "country": "US",
+     "limit": 1,
+     "query": "SEARCH[Location](AREA[LocationCity]\"Cleveland\" AND AREA[LocationState]\"Ohio\" AND AREA[LocationCountry]\"United States\")"
+    }
+   }
+  },
+  {
+   "name": "a state of the United States",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "state": "Washington",
+     "limit": 1
+    }
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1,
+     "query": "SEARCH[Location](AREA[LocationState]\"Washington\" AND AREA[LocationCountry]\"United States\")"
+    }
+   }
+  },
+  {
+   "name": "options and actions without a value",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "search": {
+     "condition": "melanoma",
+     "limit": 1,
+     "intervention": [],
+     "drug": ""
+    },
+    "get": {
+     "id": null
+    },
+    "phase": null
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "name": "genes only Monarch has",
+   "replay": "mcp/one-meaning",
+   "tool": "disease",
+   "sent": {
+    "action": "get",
+    "get": {
+     "id": "MONDO:0005105",
+     "ontology": "mondo",
+     "section": "genes"
+    }
+   },
+   "read_as": {
+    "action": "get",
+    "get": {
+     "id": "MONDO:0005105",
+     "section": "genes",
+     "source": "monarch"
+    }
+   }
+  },
+  {
+   "name": "a registry's own test ID",
+   "replay": "diagnostic/gtr-version-sections",
+   "sync": "gtr",
+   "tool": "diagnostic",
+   "sent": {
+    "action": "get",
+    "get": {
+     "id": "GTR000527948.7"
+    }
+   },
+   "read_as": {
+    "action": "get",
+    "get": {
+     "id": "GTR000527948.7",
+     "source": "gtr"
+    }
+   }
+  },
+  {
+   "name": "an article's title column",
+   "replay": "article/short-native-page",
+   "tool": "article",
+   "sent": {
+    "action": "search",
+    "search": {
+     "query": "next-generation sequencing recommendations advanced cancer ESMO",
+     "source": "pubtator",
+     "exact_term": true
+    },
+    "fields": [
+     "pmid",
+     "title"
+    ]
+   },
+   "read_as": {
+    "action": "search",
+    "search": {
+     "query": "next-generation sequencing recommendations advanced cancer ESMO",
+     "source": "pubtator",
+     "exact_term": true
+    },
+    "fields": [
+     "pmid",
+     "header.title"
+    ]
+   }
+  }
+ ],
+ "refused": [
+  {
+   "name": "two objects and no action",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    },
+    "get": {
+     "id": "NCT02578680"
+    }
+   },
+   "option": "action",
+   "next": [
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "condition": [
+        "melanoma"
+       ],
+       "limit": 1
+      }
+     }
+    },
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "get",
+      "get": {
+       "id": [
+        "NCT02578680"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "an id two actions take",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "id": "NCT02578680"
+   },
+   "option": "action",
+   "next": [
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "id": "NCT02578680"
+      }
+     }
+    },
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "get",
+      "get": {
+       "id": [
+        "NCT02578680"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "an option given twice, differently",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "limit": 1
+    },
+    "limit": 2
+   },
+   "option": "limit",
+   "next": [
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "condition": [
+        "melanoma"
+       ],
+       "limit": 1
+      }
+     }
+    },
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "condition": [
+        "melanoma"
+       ],
+       "limit": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "two names, two drugs",
+   "replay": "trial/intervention",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "drug": "pembrolizumab",
+     "intervention": "nivolumab",
+     "exact_term": true
+    }
+   },
+   "option": "intervention",
+   "next": [
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "condition": [
+        "melanoma"
+       ],
+       "exact_term": true,
+       "intervention": [
+        "pembrolizumab"
+       ]
+      }
+     }
+    },
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "condition": [
+        "melanoma"
+       ],
+       "exact_term": true,
+       "intervention": [
+        "nivolumab"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "a gene with two reviewed proteins",
+   "replay": "protein/synthetic",
+   "tool": "protein",
+   "sent": {
+    "action": "isoforms",
+    "isoforms": {
+     "gene": "CDKN2A",
+     "limit": 1
+    }
+   },
+   "option": "accession",
+   "next": [
+    {
+     "name": "protein",
+     "arguments": {
+      "action": "isoforms",
+      "isoforms": {
+       "accession": "P42771",
+       "limit": 1
+      }
+     }
+    },
+    {
+     "name": "protein",
+     "arguments": {
+      "action": "isoforms",
+      "isoforms": {
+       "accession": "Q8N726",
+       "limit": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "an accession and a gene",
+   "replay": "protein/synthetic",
+   "tool": "protein",
+   "sent": {
+    "action": "isoforms",
+    "isoforms": {
+     "accession": "P00533",
+     "gene": "CDKN2A",
+     "limit": 1
+    }
+   },
+   "option": "gene",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "protein isoforms"
+     }
+    }
+   ]
+  },
+  {
+   "name": "an id that could name either part",
+   "replay": "protein/synthetic",
+   "tool": "protein",
+   "sent": {
+    "action": "complex_members",
+    "complex_members": {
+     "id": "CPX-2158"
+    }
+   },
+   "option": "id",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "protein complex-members"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a phase of two",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "phase": [
+      "Phase 2",
+      "Phase 3"
+     ]
+    }
+   },
+   "option": "--phase",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "search trial"
+     }
+    }
+   ]
+  },
+  {
+   "name": "open for a status",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "status": "open"
+    }
+   },
+   "option": "--status",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "search trial"
+     }
+    }
+   ]
+  },
+  {
+   "name": "open beside a status",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "status": [
+      "RECRUITING",
+      "open"
+     ]
+    }
+   },
+   "option": "--status",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "search trial"
+     }
+    }
+   ]
+  },
+  {
+   "name": "state that is a status",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "state": "Recruiting"
+    }
+   },
+   "option": "state",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "search trial"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a city with its state in one text",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "city": "Cleveland, Ohio"
+    }
+   },
+   "option": "city",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "search trial"
+     }
+    }
+   ]
+  },
+  {
+   "name": "genes from an ontology the ID isn't in",
+   "replay": "mcp/one-meaning",
+   "tool": "disease",
+   "sent": {
+    "action": "get",
+    "get": {
+     "id": "MONDO:0005105",
+     "ontology": "efo",
+     "section": "genes"
+    }
+   },
+   "option": "--ontology",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "get disease"
+     }
+    }
+   ]
+  },
+  {
+   "name": "two drug sources have targets",
+   "replay": "mcp/one-meaning",
+   "tool": "drug",
+   "sent": {
+    "action": "get",
+    "get": {
+     "id": "atacicept",
+     "section": [
+      "targets"
+     ]
+    }
+   },
+   "option": "source",
+   "next": null
+  },
+  {
+   "name": "a test ID that isn't GTR's",
+   "replay": "mcp/one-meaning",
+   "tool": "diagnostic",
+   "sent": {
+    "action": "get",
+    "get": {
+     "id": "P170019"
+    }
+   },
+   "option": "--source",
+   "next": [
+    {
+     "name": "diagnostic",
+     "arguments": {
+      "action": "get",
+      "get": {
+       "id": "P170019",
+       "source": "fda-pma"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "a null chooses no action",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "id": "NCT03783377",
+    "status": "RECRUITING",
+    "section": null,
+    "limit": 1
+   },
+   "option": "action",
+   "next": [
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "id": "NCT03783377",
+       "status": "RECRUITING",
+       "limit": 1
+      }
+     }
+    },
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "get",
+      "get": {
+       "id": [
+        "NCT03783377"
+       ],
+       "section": [
+        "locations"
+       ],
+       "status": "RECRUITING",
+       "limit": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "an empty text chooses no action",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "id": "NCT03783377",
+    "status": "RECRUITING",
+    "section": "",
+    "limit": 1
+   },
+   "option": "action",
+   "next": [
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "id": "NCT03783377",
+       "status": "RECRUITING",
+       "limit": 1
+      }
+     }
+    },
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "get",
+      "get": {
+       "id": [
+        "NCT03783377"
+       ],
+       "section": [
+        "locations"
+       ],
+       "status": "RECRUITING",
+       "limit": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "an empty list chooses no action",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "id": "NCT03783377",
+    "status": "RECRUITING",
+    "section": [],
+    "limit": 1
+   },
+   "option": "action",
+   "next": [
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "id": "NCT03783377",
+       "status": "RECRUITING",
+       "limit": 1
+      }
+     }
+    },
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "get",
+      "get": {
+       "id": [
+        "NCT03783377"
+       ],
+       "section": [
+        "locations"
+       ],
+       "status": "RECRUITING",
+       "limit": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "an empty object chooses no action",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "search": {},
+    "id": "NCT03783377",
+    "status": "RECRUITING",
+    "limit": 1
+   },
+   "option": "action",
+   "next": [
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "search",
+      "search": {
+       "id": "NCT03783377",
+       "status": "RECRUITING",
+       "limit": 1
+      }
+     }
+    },
+    {
+     "name": "trial",
+     "arguments": {
+      "action": "get",
+      "get": {
+       "id": [
+        "NCT03783377"
+       ],
+       "section": [
+        "locations"
+       ],
+       "status": "RECRUITING",
+       "limit": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "a state of another country",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "state": "Washington",
+     "country": "Australia"
+    }
+   },
+   "option": "state",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "search trial"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a state the registry lists as a country",
+   "replay": "mcp/one-meaning",
+   "tool": "trial",
+   "sent": {
+    "action": "search",
+    "search": {
+     "condition": "melanoma",
+     "state": "Puerto Rico"
+    }
+   },
+   "option": "state",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "search trial"
+     }
+    }
+   ]
+  }
+ ],
+ "unread": [
+  {
+   "name": "a gene without a protein",
+   "replay": "mcp/gene-without-protein",
+   "tool": "protein",
+   "sent": {
+    "action": "features",
+    "features": {
+     "gene": "XIST",
+     "position": 45,
+     "limit": 1
+    }
+   },
+   "status": "usage",
+   "reason": "No reviewed human protein was found for XIST, so protein features with position 45, limit 1 was not read.",
+   "next": [
+    {
+     "name": "help",
+     "arguments": {
+      "command": "protein features"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a gene with a protein that was not read",
+   "replay": "mcp/one-protein-unread",
+   "tool": "protein",
+   "sent": {
+    "action": "isoforms",
+    "isoforms": {
+     "gene": "CDKN2A",
+     "limit": 1
+    }
+   },
+   "status": "failed",
+   "reason": "The lookup of the protein for CDKN2A did not finish (uniprot failed: replay-miss; Q8N726 was not read), so protein isoforms with limit 1 was not read.",
+   "next": [
+    {
+     "name": "protein",
+     "arguments": {
+      "action": "isoforms",
+      "isoforms": {
+       "accession": "P42771",
+       "limit": 1
+      }
+     }
+    },
+    {
+     "name": "protein",
+     "arguments": {
+      "action": "isoforms",
+      "isoforms": {
+       "accession": "Q8N726",
+       "limit": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "a gene whose lookup gets no answer",
+   "replay": "mcp/one-meaning",
+   "tool": "protein",
+   "sent": {
+    "action": "features",
+    "features": {
+     "gene": "XIST",
+     "position": 45,
+     "limit": 1
+    }
+   },
+   "status": "failed",
+   "reason": "The lookup of the protein for XIST did not finish (hgnc failed: replay-miss), so protein features with position 45, limit 1 was not read.",
+   "next": [
+    {
+     "name": "biomcp",
+     "arguments": {
+      "args": [
+       "sync",
+       "hgnc"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

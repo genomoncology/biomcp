@@ -1,7 +1,9 @@
 //! The monthly CSV omits the regulating center. The advanced search table publishes it.
+use super::stored::without_ending;
 use biodata::PartialDate;
 use biomcp_decode::BadReply;
 use biomcp_types::DrugNameMatch;
+use std::borrow::Cow;
 
 const TABLE: &str = include_str!("cber.tsv");
 
@@ -83,13 +85,19 @@ impl CberProduct {
     }
 }
 
-/// Resolve an exact published name to one CBER licence, preferring the proprietary name.
+/// Resolve a published name to one CBER licence: its proprietary name first, then its proper name,
+/// then its proper name without the four-letter ending.
 pub fn cber_product(name: &str) -> Option<CberProduct> {
     let indexed = rows().enumerate();
-    for field in [|row: &Row| row.brand, |row: &Row| row.proper] {
+    let fields: [fn(&Row) -> Cow<'static, str>; 3] = [
+        |row| Cow::Borrowed(row.brand),
+        |row| Cow::Borrowed(row.proper),
+        |row| without_ending(row.proper).unwrap_or_default(),
+    ];
+    for field in fields {
         let mut matches = indexed.clone().filter(|(_, row)| {
             let value = field(row);
-            !value.is_empty() && DrugNameMatch::same_identity(value, name)
+            !value.is_empty() && DrugNameMatch::same_identity(&value, name)
         });
         if let Some((index, first)) = matches.next() {
             return matches

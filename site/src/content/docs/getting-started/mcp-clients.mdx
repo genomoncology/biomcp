@@ -3,18 +3,46 @@ title: Connect an agent
 head:
   - tag: title
     content: "Add BioMCP to Claude Code, Codex, Cursor or VS Code"
-description: "Run BioMCP on your own computer as an MCP server for Claude Code, Codex, Cursor, VS Code or another client, then check that the connection works."
-goal: The reader adds a local server to an agent and checks a record.
-reader: Someone with an agent that can start a local MCP server
+description: "Use hosted BioMCP in Claude Code, or run BioMCP on your computer as an MCP server for Claude Code, Codex, Cursor, VS Code or another client."
+goal: The reader connects Claude Code to the hosted service or adds a local server to an agent, and checks a record.
+reader: Someone who uses Claude Code with the hosted service or has an agent that can start a local MCP server
 kind: how-to
-verified: 2026-12-21
+verified: 2026-12-27
 ---
 import PatientNotice from '../../../components/PatientNotice.astro';
 import InstallLine from '../../../components/InstallLine.astro';
 
-Run BioMCP on your computer if your agent can start a local MCP server over stdio. If your app asks for a web address, [connect your AI app](/getting-started/use-the-mcp/) instead. For [Claude Desktop](/getting-started/mcp-clients/claude-desktop/), you can also use the desktop extension.
+Connect BioMCP to Claude Code with the hosted service, or run it on your computer if your agent can start a local MCP server over stdio. For another app that asks for a web address, [connect your AI app](/getting-started/use-the-mcp/) instead. For [Claude Desktop](/getting-started/mcp-clients/claude-desktop/), you can also use the desktop extension.
 
-## Add the server
+## Use the hosted service in Claude Code
+
+There is nothing to install. If you already added BioMCP in the Claude app and use the same Claude account here, type `/mcp` in Claude Code. When BioMCP is in the list, you don't need the commands below.
+
+Otherwise, run these two commands in a terminal:
+
+```sh
+claude mcp add --scope user --transport http biomcp https://biomcp.org/mcp
+```
+
+```sh
+claude mcp login biomcp
+```
+
+`--scope user` makes BioMCP available in every folder. Without it, BioMCP is available only in the folder where you ran the command.
+
+The second command opens a page where you sign in with Google. If no browser opens, open the link it prints. When you have signed in, run `claude mcp list` to see that BioMCP is connected.
+
+### If the sign-in page can't connect to localhost
+
+This happens when you sign in on a phone, or on a different computer from the one that runs Claude Code. The sign-in itself can still have worked.
+
+1. Leave the terminal open, with `claude mcp login` still waiting.
+2. In the browser, copy the whole address of the page that failed. It starts with `http://localhost`.
+3. Paste it in that terminal, after "Or paste the redirect URL here:".
+
+The address you copied works for one sign-in only. Don't share it or paste it anywhere else.
+
+## Run BioMCP on your own computer
 
 [Install BioMCP](/getting-started/installation/). In a terminal on the same computer as your agent, run the command for your client. Follow the maker's instructions to add the server.
 
@@ -50,6 +78,8 @@ Local tools can download data, save files and clean your store. Read [what the t
 
 ## If no tools appear
 
-Run the full path followed by `version` in your terminal. If you moved BioMCP, print the configuration again. Your agent may also need your [company network settings](/getting-started/api-keys/config-file/#company-networks).
+For the hosted service, type `/mcp` in Claude Code and choose BioMCP. If it needs authentication, sign in from there.
+
+For BioMCP on your own computer, run the full path followed by `version` in your terminal. If you moved BioMCP, print the configuration again. Your agent may also need your [company network settings](/getting-started/api-keys/config-file/#company-networks).
 
 For research clients that expect tools named `search` and `fetch`, see [search and fetch](/reference/mcp-server/#search-and-fetch). Agents with shell access can use the [BioMCP skill](/getting-started/mcp-clients/agent-skill/).

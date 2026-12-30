@@ -1,11 +1,12 @@
 //! Read candidate names from other sources and try each unique, literal alias.
-use super::name_evidence::Evidence;
+use super::{gate, name_evidence::Evidence};
 use crate::drug::resolve::{lookup_deadline, within};
 use crate::{Ctx, Outcome, status};
 use biodata::{DrugId, Text};
 use biomcp_adapters::ema;
 use biomcp_types::{
-    DrugCard, DrugGet, DrugSource, Reason, ReplyData, SourceNotice, SourceState, SourceStatus,
+    DrugCard, DrugGet, DrugNameMatch, DrugSource, Reason, ReplyData, SourceNotice, SourceState,
+    SourceStatus,
 };
 
 /// One other source's record for a name, with the names it states.
@@ -14,11 +15,22 @@ pub(super) struct Stated {
     pub(super) id: DrugId,
     names: Vec<Text>,
     /// Preferred and official names, even when the typed term displaced them.
-    own: Vec<String>,
+    pub(super) own: Vec<String>,
     /// The source holds more than one record for the name.
     pub(super) ambiguous: bool,
+    /// Whether the vocabulary identifies the input as a trade name.
+    pub(super) trade: bool,
 }
 impl Stated {
+    pub(super) fn supplies(&self, name: &Text) -> String {
+        format!(
+            "{} record {} supplies the name {:?}",
+            self.source,
+            self.id,
+            name.as_str()
+        )
+    }
+
     pub(super) fn new(source: DrugSource, id: DrugId, names: Vec<Text>, ambiguous: bool) -> Self {
         Self {
             source,
@@ -26,6 +38,7 @@ impl Stated {
             own: names.first().map(Text::to_string).into_iter().collect(),
             names,
             ambiguous,
+            trade: false,
         }
     }
 
@@ -51,6 +64,7 @@ impl Stated {
                 .chain(card.official_names.iter())
                 .map(Text::to_string)
                 .collect(),
+            trade: false,
             ambiguous: card
                 .header
                 .name_resolution
@@ -58,6 +72,15 @@ impl Stated {
                 .is_none_or(|r| r.total != 1),
         }
     }
+    pub(super) fn substance(&self, input: &Text) -> bool {
+        self.source != DrugSource::OpenfdaLabel
+            && (self
+                .own
+                .iter()
+                .any(|n| DrugNameMatch::same_identity(n, input.as_str()))
+                || !self.trade && !self.ambiguous && self.literal(input))
+    }
+
     /// The record states a name for veterinary use, as ChEMBL's "Carprofen for veterinary use".
     pub(super) fn veterinary(&self) -> bool {
         self.names.iter().any(|name| {
@@ -70,7 +93,7 @@ impl Stated {
     pub(super) fn literal(&self, input: &Text) -> bool {
         self.names
             .iter()
-            .any(|name| biomcp_types::DrugNameMatch::same_identity(name.as_str(), input.as_str()))
+            .any(|name| DrugNameMatch::same_identity(name.as_str(), input.as_str()))
     }
 }
 
@@ -82,7 +105,26 @@ pub(super) fn with_aliases<T>(
     input: &Text,
     selected: DrugSource,
     retry: Retry<'_>,
-    mut attempt: impl FnMut(&Stated, &Text, &mut Evidence) -> Option<T>,
+    mut attempt: impl FnMut(Option<&Stated>, &Text, &mut Evidence) -> Option<T>,
+) -> (Option<T>, Option<Stated>, Evidence) {
+    if gate::by_drug(selected) && selected != DrugSource::Mychem {
+        return gate::retry(cx, input, selected, retry, attempt);
+    }
+    let (found, stated, mut evidence) = stated_aliases(cx, input, selected, retry, &mut attempt);
+    if selected == DrugSource::Mychem && evidence.substance && evidence.components.is_empty() {
+        evidence.name = Some(gate::Name::own(input));
+    }
+    (found, stated, evidence)
+}
+
+/// The original record lookup. Its choice is independent of any product
+/// listing, including when the spelling occurs on several different products.
+pub(super) fn stated_aliases<T>(
+    cx: &Ctx<'_>,
+    input: &Text,
+    selected: DrugSource,
+    retry: Retry<'_>,
+    mut attempt: impl FnMut(Option<&Stated>, &Text, &mut Evidence) -> Option<T>,
 ) -> (Option<T>, Option<Stated>, Evidence) {
     let deadline = lookup_deadline(cx);
     let mut evidence = Evidence::default();
@@ -117,6 +159,10 @@ pub(super) fn with_aliases<T>(
         let Some(stated) = found else {
             continue;
         };
+        if selected == DrugSource::Ddinter && source == DrugSource::Chembl {
+            evidence.vocabulary.push(stated.own.clone());
+        }
+        evidence.substance |= stated.substance(input);
         let exact = !stated.ambiguous && stated.literal(input);
         evidence.veterinary |= exact && stated.veterinary();
         if exact {
@@ -142,10 +188,14 @@ pub(super) fn with_aliases<T>(
                         continue;
                     }
                 }
-                if let Some(found) = attempt(&stated, name, &mut evidence) {
+                if let Some(found) = attempt(Some(&stated), name, &mut evidence) {
                     return (Some(found), None, evidence);
                 }
             }
+        }
+        // The eEML gets one search under the preferred name, even on a miss.
+        if exact && matches!(retry, Retry::Preferred) {
+            return (None, Some(stated), evidence);
         }
         if alternatives.as_ref().is_none_or(|previous: &Stated| {
             exact && (previous.ambiguous || !previous.literal(input))
@@ -178,25 +228,80 @@ pub(super) fn mychem_card(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -
     Some(Stated::card(card))
 }
 
+fn trade(card: &DrugCard, input: &Text) -> bool {
+    let typed = |n: &Text| n.as_str().eq_ignore_ascii_case(input.as_str());
+    card.header.source() == DrugSource::OpenfdaLabel
+        || card
+            .header
+            .name_resolution
+            .as_ref()
+            .is_some_and(|r| r.basis == DrugNameMatch::Brand)
+        || (card.brand_names.iter().any(typed) && !card.official_names.iter().any(typed))
+}
+
+/// A generic search hit can still be a trade synonym on the selected record.
+pub(super) fn substance_card(card: &DrugCard, input: &Text) -> bool {
+    let typed = |n: &Text| n.as_str().eq_ignore_ascii_case(input.as_str());
+    if card
+        .official_names
+        .iter()
+        .chain(card.code_names.iter())
+        .any(typed)
+    {
+        return true;
+    }
+    if card.header.source() != DrugSource::Mychem {
+        return false;
+    }
+    if let Some(own) = &card.header.name
+        && DrugNameMatch::generic_name(input.as_str(), own.as_str())
+    {
+        return true;
+    }
+    !trade(card, input)
+        && card.header.name_resolution.as_ref().is_some_and(|r| {
+            matches!(r.basis, DrugNameMatch::Generic | DrugNameMatch::Both)
+                && (r.total == 1 || card.alternate_names.iter().any(typed))
+        })
+}
+
 /// The record a source's own name resolution chooses for the name.
-fn card(cx: &Ctx<'_>, input: &Text, source: DrugSource, evidence: &mut Evidence) -> Option<Stated> {
+pub(super) fn card(
+    cx: &Ctx<'_>,
+    input: &Text,
+    source: DrugSource,
+    evidence: &mut Evidence,
+) -> Option<Stated> {
     let query = crate::next::checked(
         DrugGet::named(input.clone(), source),
         source.source(),
         &mut evidence.problems,
     )?;
-    let (out, unsettled) = super::super::resolve::get_with_name_state(cx, &query);
+    let (out, unsettled) = super::super::resolve::get_with_name_state(cx, &query, evidence);
     evidence.observe(&out, source, unsettled);
-    if unsettled || !usable(&out, source) || out.dropped {
-        return None;
-    }
     let ReplyData::DrugCard {
         body: Some(card), ..
     } = &out.body
     else {
         return None;
     };
-    let stated = Stated::card(card);
+    let mut stated = Stated::card(card);
+    if source == DrugSource::Mychem {
+        evidence.vocabulary.push(stated.own.clone());
+    }
+    stated.trade = trade(card, input);
+    evidence.substance |= substance_card(card, input);
+    if unsettled || !usable(&out, source) || out.dropped {
+        return None;
+    }
+    if source == DrugSource::OpenfdaLabel {
+        stated.own = card
+            .alternate_names
+            .iter()
+            .filter(|n| !card.brand_names.contains(n))
+            .map(Text::to_string)
+            .collect();
+    }
     if source == DrugSource::OpenfdaLabel && stated.literal(input) {
         for number in card.header.application_numbers.iter() {
             let raw = number.as_str();
@@ -221,7 +326,7 @@ fn card(cx: &Ctx<'_>, input: &Text, source: DrugSource, evidence: &mut Evidence)
 }
 
 /// The ChEMBL molecule stating the name, from MyChem's copy of ChEMBL rather than ChEMBL's API.
-fn chembl(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -> Option<Stated> {
+pub(super) fn chembl(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -> Option<Stated> {
     if cx.fetch.disabled(DrugSource::Chembl.source()) {
         evidence.sources.push(biomcp_adapters::registry::outcome(
             DrugSource::Chembl.source(),
@@ -237,9 +342,30 @@ fn chembl(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -> Option<Stated>
     evidence.observe_sources(copy.evidence, DrugSource::Mychem, copy.molecules.is_none());
     evidence.problems.extend(copy.problems);
     evidence.local = evidence.local.or(copy.error.and_then(status::local));
+    if evidence.components.is_empty()
+        && let Some(parts) = copy.components
+    {
+        evidence.components = parts;
+    }
     let molecules = copy.molecules?;
     let ambiguous = molecules.len() > 1;
-    let (record, names, mut own, official) = molecules.into_iter().next()?.into_parts();
+    // Different salts can suggest the same ingredient (Vistaril). Preserve
+    // the full spelling for the first lookup. The source must verify the base.
+    if ambiguous
+        && evidence.components.is_empty()
+        && let Some(full) = molecules.first().and_then(|m| m.preferred().first())
+        && let Some(base) = super::super::search_names::salt_base(full)
+        && molecules.iter().all(|m| {
+            m.preferred()
+                .first()
+                .is_some_and(|n| super::super::search_names::salt_base(n) == Some(base))
+        })
+    {
+        evidence.components.push(full.clone());
+    }
+    let molecule = molecules.into_iter().next()?;
+    let trade = molecule.trade_name();
+    let (record, names, mut own, official) = molecule.into_parts();
     own.extend(official);
     // The record's ID becomes the follow-up command's input.
     let id = crate::next::checked(
@@ -253,6 +379,7 @@ fn chembl(cx: &Ctx<'_>, input: &Text, evidence: &mut Evidence) -> Option<Stated>
         names,
         own,
         ambiguous,
+        trade,
     })
 }
 
@@ -288,10 +415,26 @@ pub(super) fn searched_group(out: &Outcome, source: DrugSource) -> Option<&Sourc
 #[derive(Clone, Copy)]
 pub(super) enum Retry<'a> {
     Plain,
+    Interaction,
+    Preferred,
     Exact(Option<&'a SourceNotice>),
 }
 
-impl Retry<'_> {
+impl<'a> Retry<'a> {
+    pub(super) fn for_get(source: DrugSource, out: &'a Outcome) -> Self {
+        match source {
+            DrugSource::FdaDrugRecall => Self::Exact(searched_group(out, source)),
+            _ => Self::Plain,
+        }
+    }
+
+    pub(super) fn for_search(source: DrugSource, group: Option<&'a SourceNotice>) -> Self {
+        if source.searches_name_groups() {
+            Self::Exact(group)
+        } else {
+            Self::Plain
+        }
+    }
     fn eligible(self, source: DrugSource, stated: &Stated, name: &Text) -> bool {
         let Self::Exact(group) = self else {
             return true;

@@ -13,8 +13,7 @@ pub struct AdverseEventReceivedCount {
     /// Matching reports with an FDA receipt date in this period, summed from openFDA's daily
     /// receipt-date counts; reports, not exposed people.
     pub count: u64,
-    /// The requested range, or the source's data as of its last update, covers only part of
-    /// this period.
+    /// The requested range or the newest receipt cuts this period short.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub partial: bool,
 }

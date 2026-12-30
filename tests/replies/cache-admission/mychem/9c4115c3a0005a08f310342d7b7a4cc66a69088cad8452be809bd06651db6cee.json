@@ -11,12 +11,32 @@
       "body": {
         "kind": "json",
         "value": {
-          "took": 2,
-          "total": 0,
-          "max_score": null,
-          "hits": []
+          "took": 9,
+          "total": 2,
+          "max_score": 22.818066,
+          "hits": [
+            {
+              "_id": "YLMAHDNUQAMNNX-UHFFFAOYSA-N",
+              "_score": 22.818066,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_chembl_id": "CHEMBL1642",
+                "pref_name": "IMATINIB MESYLATE"
+              }
+            },
+            {
+              "_id": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+              "_score": 22.5732,
+              "chembl": {
+                "_license": "http://bit.ly/2KAUCAm",
+                "molecule_chembl_id": "CHEMBL941",
+                "pref_name": "IMATINIB"
+              }
+            }
+          ]
         }
-      }
+      },
+      "fetched": 1798499948
     }
   ]
 }

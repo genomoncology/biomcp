@@ -78,7 +78,7 @@ pub use quota::{
     InvalidRateShare, PACED_CEILING, PacingOverride, PacingRate, Quota, Rate, RateShare, SourceKey,
     SourcePacing,
 };
-pub use record::ReplayCache;
+pub use record::{ReplayCache, addresses::caller_address_offset};
 pub use secret::{KeyFingerprint, Secret, Secrets};
 use std::{collections::BTreeMap, fmt, time::Duration};
 
@@ -422,6 +422,7 @@ impl Fetch {
             no_key,
             report: std::sync::Arc::new(std::sync::Mutex::new(LegReport::default())),
             nested_batch: false,
+            single_attempt: false,
             refreshed_bundles: Default::default(),
             recorded_bundles: Default::default(),
             fresh: matches!(self.mode, Mode::Live { fresh: true }),
@@ -446,6 +447,7 @@ pub struct Leg<'a> {
     no_key: bool,
     report: std::sync::Arc<std::sync::Mutex<LegReport>>,
     nested_batch: bool,
+    single_attempt: bool,
     fresh: bool,
     refreshed_bundles: std::sync::Arc<std::sync::Mutex<std::collections::BTreeSet<&'static str>>>,
     recorded_bundles: std::sync::Arc<
@@ -507,6 +509,11 @@ pub struct LegReport {
     pub license_unchecked: bool,
     /// The source's own time limit, when it ended this leg's wait before the command's did (1516).
     pub source_limit: Option<Duration>,
+    /// The short wait after which a stored copy was served instead of a newer reply, zero when no
+    /// short wait applied: offline, or after a fresh read failed.
+    pub saved_after: Option<Duration>,
+    /// When this leg stops waiting beside stored copies: after one wait, or once a copy was served.
+    pub(crate) saved_until: Option<std::time::Instant>,
     /// The key a publisher refused during this leg.
     pub rejected_key: Option<RejectedKey>,
 }
@@ -530,6 +537,10 @@ impl Leg<'_> {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .license_unchecked
+    }
+    /// The source declaration this leg was opened for; its endpoints must come from it.
+    pub fn spec(&self) -> &'static SourceSpec {
+        self.spec
     }
     /// Whether this leg sent its source any request since its last report. A leg that ran out of
     /// time in its publisher's queue never did.
@@ -558,6 +569,17 @@ impl Leg<'_> {
             .advance(started.saturating_sub(leg.remaining()));
         result
     }
+    /// Run a step of this leg for at most `wait`, sharing its report and charging its time here.
+    pub fn within<T>(&self, wait: Duration, operation: impl FnOnce(&Leg<'_>) -> T) -> T {
+        let mut leg = self.branch();
+        leg.nested_batch = self.nested_batch;
+        leg.deadline = self.deadline.until(self.budget().child(wait).end());
+        let started = leg.remaining();
+        let result = operation(&leg);
+        self.budget()
+            .advance(started.saturating_sub(leg.remaining()));
+        result
+    }
     /// Inspect the same source policy without opening another transport leg.
     pub fn disabled_source(&self, source: biomcp_types::Source) -> bool {
         self.fetch.disabled(source)
@@ -566,10 +588,16 @@ impl Leg<'_> {
     pub fn disabled_use(&self, usage: biomcp_types::Use) -> bool {
         self.fetch.disabled_use(usage)
     }
-    /// Bypass cached reads and stale fallback for this leg and its batch children.
+    /// Bypass cached reads and stale fallback for this leg and its batch children. An endpoint with
+    /// `saved_after` still falls back to its stored copy when the source fails.
     /// The process policy cannot be weakened by a call.
     pub fn fresh(mut self, fresh: bool) -> Self {
         self.fresh |= fresh;
+        self
+    }
+    /// Try each request once. Stop a sequence of reads if an expired copy masks a failure.
+    pub fn single_attempt(mut self) -> Self {
+        self.single_attempt = true;
         self
     }
     /// Whether this leg was asked to refresh cached or stored data.

@@ -1,0 +1,39 @@
+{
+  "feature": "drug-who-eml",
+  "story": "A search for emtricitabine finds a row naming both ingredients of Truvada. The other ingredient still needs its own search.",
+  "live_check": "public",
+  "verified": "See tests/replies/drug/name-coverage/README.md for the recorded searches.",
+  "replay": "drug/name-coverage",
+  "steps": [
+    {
+      "run": [
+        "search",
+        "drug",
+        "Truvada",
+        "--source",
+        "who-eml",
+        "--limit",
+        "50"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/query/query": "emtricitabine",
+        "/page/total": 2,
+        "/sources/0/notices/*/message": {
+          "includes": "Truvada is a combination product of emtricitabine and tenofovir disoproxil fumarate. This reply shows records found by emtricitabine; records with only tenofovir disoproxil fumarate are not shown."
+        },
+        "/next/0/args": [
+          "search",
+          "drug",
+          "tenofovir disoproxil fumarate",
+          "--limit",
+          "50",
+          "--source",
+          "who-eml"
+        ],
+        "/result/items/0/name": "Efavirenz + emtricitabine + tenofovir",
+        "/result/items/1/name": "Emtricitabine + tenofovir"
+      }
+    }
+  ]
+}
