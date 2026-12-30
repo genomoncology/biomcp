@@ -51,6 +51,14 @@ pub(crate) struct Name {
 }
 
 impl Name {
+    // The listing distinguishes a PEG-only product from the formulation
+    // containing extra ingredients. A plain substance name has no such evidence.
+    pub(in crate::drug) fn verified_peg(&self, typed: &Text) -> bool {
+        self.input == *typed
+            && self.basis == Basis::Current
+            && matches!(self.ingredients.as_slice(),[part] if part == "polyethylene glycol 3350" && !part.eq_ignore_ascii_case(typed.as_str()))
+    }
+
     fn visible(&self) -> &[String] {
         match self.basis {
             Basis::Line => self
@@ -208,6 +216,16 @@ pub(crate) fn finish_names(
     search: Option<&DrugSearch>,
     outs: &mut [Outcome],
 ) {
+    for (query, out) in gets.iter().zip(outs.iter_mut()) {
+        if crate::drug::ddinter::offer_forms(cx, query, out) {
+            // The ranked pair notices replace the generic list of other forms.
+            for name in &mut out.drug_names {
+                for record in name.resolved.values_mut() {
+                    record.others.clear();
+                }
+            }
+        }
+    }
     finish_with(gets, search, outs, |input, question, evidence| {
         identify(cx, input, question.source(), evidence)
     });

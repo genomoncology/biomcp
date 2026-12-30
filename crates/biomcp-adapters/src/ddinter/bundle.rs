@@ -1,4 +1,3 @@
-use super::pairs::{Pair, higher_forms};
 use super::parts::PARTS;
 use super::{NativeRow, SPEC, identity, level_counts, partners};
 use biodata::{DrugId, Text};
@@ -9,7 +8,7 @@ use biomcp_types::{
     DrugCard, DrugHeader, DrugInteractions, DrugRecords, DrugSection, Section, Source,
 };
 use std::marker::PhantomData;
-const PAIRS: BundleSet<NativeRow> = BundleSet {
+pub(super) const PAIRS: BundleSet<NativeRow> = BundleSet {
     spec: &SPEC,
     name: "ddinter",
     parts: PARTS,
@@ -93,9 +92,6 @@ const LEVELS_ONLY: &str = "DDInter's published files give each listed pair a lev
 fn partner_identities(
     leg: &Leg<'_>,
     partner: &str,
-    anchor: &DrugHeader,
-    selected: &[Pair],
-    forms: &mut Vec<biodata::DrugInteractionClaim>,
 ) -> Result<(Vec<DrugHeader>, crate::Refusal), RequestError> {
     let id = super::raw::valid_id(partner);
     let find = if id {
@@ -123,23 +119,6 @@ fn partner_identities(
             }
         }
     }
-    // The two native lookups already contain both sides' pairs. Check the
-    // complete lists before filtering or paging, without widening the result.
-    for other in &headers {
-        let id = other.id.to_string();
-        let current = selected
-            .iter()
-            .find(|p| p.partner_id() == id)
-            .and_then(Pair::level);
-        // One partner spelling can match both a base and its salt. Compare
-        // each ID against its own level, even when only the salt has a row.
-        let matching = rows
-            .extract_if(.., |r| r.value.id_a() == id || r.value.id_b() == id)
-            .collect();
-        higher_forms(forms, selected, other, current)
-            .and_then(|()| higher_forms(forms, &partners(matching, &id), anchor, current))
-            .map_err(|_| biomcp_fetch::CacheError::Limit)?;
-    }
     Ok((headers, refusals))
 }
 
@@ -151,18 +130,6 @@ pub fn interactions(
     partner: Option<&str>,
     limit: u32,
     offset: u32,
-) -> Result<crate::Mapped<Option<DrugInteractions>>, RequestError> {
-    interactions_with_forms(leg, id, partner, limit, offset, &mut Vec::new())
-}
-
-/// Read the same page and retain separate warnings about higher levels on other forms.
-pub fn interactions_with_forms(
-    leg: &Leg<'_>,
-    id: &DrugId,
-    partner: Option<&str>,
-    limit: u32,
-    offset: u32,
-    forms: &mut Vec<biodata::DrugInteractionClaim>,
 ) -> Result<crate::Mapped<Option<DrugInteractions>>, RequestError> {
     let (rows, info) = exact(leg, id)?;
     let (selected, mut refusals) = selected(&rows, &id.to_string());
@@ -177,7 +144,7 @@ pub fn interactions_with_forms(
     let mut named = Vec::new();
     let mut hint = String::from(LEVELS_ONLY);
     if let Some(partner) = partner {
-        let (found, refused) = partner_identities(leg, partner, &identity, &pairs, forms)?;
+        let (found, refused) = partner_identities(leg, partner)?;
         refusals.include(refused);
         named = found;
         pairs.retain(|pair| named.iter().any(|h| h.id.to_string() == pair.partner_id()));

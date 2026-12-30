@@ -328,8 +328,41 @@ impl Name {
             return;
         }
         let several = self.ingredients.len() > 1 && self.basis != super::Basis::Line;
+        // These bowel preparations contain PEG 3350 with three or four
+        // electrolytes. Require the entire set and a matching local record.
+        let electrolytes = several
+            && matches!(
+                self.ingredients
+                    .iter()
+                    .map(String::as_str)
+                    .collect::<Vec<_>>()
+                    .as_slice(),
+                [
+                    "polyethylene glycol 3350",
+                    "potassium chloride",
+                    "sodium bicarbonate",
+                    "sodium chloride"
+                ] | [
+                    "polyethylene glycol 3350",
+                    "potassium chloride",
+                    "sodium bicarbonate",
+                    "sodium chloride",
+                    "sodium sulfate" | "sodium sulfate anhydrous"
+                ]
+            );
         for part in &mut self.ingredients {
-            match local(cx, part, vocabulary) {
+            let mut found = local(cx, part, vocabulary);
+            if electrolytes
+                && part == "polyethylene glycol 3350"
+                && let Identity::Found(record) = &found
+                && let Some(title) = record.others.iter().find(|s| {
+                    s.eq_ignore_ascii_case("polyethylene glycol (3350 with electrolytes)")
+                })
+                && let combined @ Identity::Found(_) = local(cx, title, vocabulary)
+            {
+                found = combined;
+            }
+            match found {
                 Identity::Found(record) => {
                     let term = record.name.to_lowercase();
                     if several

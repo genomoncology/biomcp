@@ -1,0 +1,35 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Five other records yield three level notices and a count.",
+  "verified": "December 30 pair review, with local synthetic DDInter identifiers and public product records.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "lomefloxacin",
+        "interactions",
+        "--partner",
+        "insulin human"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "DDInter lists this pair for 2 more forms."
+        }
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

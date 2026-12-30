@@ -70,9 +70,8 @@ pub(super) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
     let deadline = command.deadline();
     let leg = cx.fetch.leg(&ddinter::SPEC, deadline).fresh(cx.fresh);
     let mut aliased = None;
-    let mut forms = Vec::new();
     let result = if interactions {
-        read_interactions(cx, query, &leg, &id, &mut out, &mut forms).map(|(found, alias)| {
+        read_interactions(cx, query, &leg, &id, &mut out).map(|(found, alias)| {
             aliased = alias;
             found
         })
@@ -108,8 +107,7 @@ pub(super) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
     out.sources
         .push(status::source(Source::Ddinter, leg.finish(), error));
     if let Some(found) = found {
-        let unavailable = !out.incomplete.is_empty() || !forms.is_empty();
-        offer_forms(query, &mut out, forms);
+        let unavailable = !out.incomplete.is_empty();
         status::item(&mut out, found, false, unavailable);
     }
     export_date(&mut out, error);
@@ -122,54 +120,71 @@ pub(super) fn get(cx: &Ctx<'_>, query: &DrugGet) -> Outcome {
     out
 }
 
-fn offer_forms(query: &DrugGet, out: &mut Outcome, forms: Vec<biodata::DrugInteractionClaim>) {
+/// Only the original request distinguishes a selected ID from one opened
+/// by a brand or an unparenthesized name.
+pub(super) fn offer_forms(cx: &Ctx<'_>, query: &DrugGet, out: &mut Outcome) -> bool {
     let biomcp_types::ReplyData::DrugInteractions {
-        body: Some(body), ..
+        body: Some(body),
+        query: resolved,
     } = &out.body
     else {
-        return;
+        return false;
     };
+    let Some(partner) = query.partner() else {
+        return false;
+    };
+    if body.partners.is_empty() {
+        return false;
+    }
+    let command = cx.fetch.command_deadline(cx.budget);
+    let leg = cx.fetch.leg(&ddinter::SPEC, command.deadline());
+    let input = |typed: &biodata::Text| {
+        if out.drug_names.iter().any(|n| n.verified_peg(typed)) {
+            "Polyethylene glycol (3350)".to_owned()
+        } else {
+            typed.to_string()
+        }
+    };
+    let result = ddinter::higher_forms(&leg, body, &input(query.input()), &input(partner));
+    let remaining = leg.command_remaining();
+    leg.finish();
+    command.finish(remaining);
     let Some(source) = out.sources.iter_mut().find(|s| s.source == Source::Ddinter) else {
-        return;
+        return false;
+    };
+    let forms = match result {
+        Ok(forms) if forms.is_empty() => return false,
+        Ok(forms) => forms,
+        Err(error) => {
+            out.local = status::local(error).or(out.local);
+            source.guide("Could not check other DDInter forms for this pair.");
+            status::item(out, true, false, true);
+            return false;
+        }
     };
     let mut calls = Vec::new();
-    for form in forms {
-        let (Some(name), Some(level)) = (&form.partner().name, form.level()) else {
+    for form in forms.iter().take(3) {
+        let (Some(a), Some(b), Some(level)) =
+            (&form.anchor().name, &form.partner().name, form.level())
+        else {
             continue;
         };
-        source
-            .notices
-            .push(biomcp_types::SourceNotice::RequestGuidance {
-                data_date: None,
-                message: format!("{name} lists this pair as {level}.").into(),
-                retry_after_seconds: None,
-            });
-        // Each alternative is oriented from the unchanged record to the form.
-        let partner = form.anchor().id == body.identity.id;
-        let term = if name.as_str().contains(',') {
-            form.partner().id.to_string()
-        } else {
-            name.as_str().to_lowercase()
+        let left = form.anchor().id != body.identity.id;
+        let right = !body.partners.iter().any(|r| r.id == form.partner().id);
+        let label = match (left, right) {
+            (true, true) => format!("{a} with {b}"),
+            (true, false) => a.to_string(),
+            _ => b.to_string(),
         };
-        let Some(term) = crate::next::checked(
-            biodata::Text::new(&term),
-            Source::Ddinter,
+        source.guide(format!("{label} lists this pair as {level}."));
+        let get = form_call(
+            resolved,
+            form,
+            left,
+            right || body.partners.len() > 1,
             &mut out.problems,
-        ) else {
-            continue;
-        };
-        let mut get = query.for_ingredient(term, partner);
-        if !partner && body.partners.len() > 1 {
-            let Some(exact) = crate::next::checked(
-                biodata::Text::new(&form.anchor().id.to_string()),
-                Source::Ddinter,
-                &mut out.problems,
-            ) else {
-                continue;
-            };
-            get = get.and_then(|q| q.for_ingredient(exact, true));
-        }
-        if let Some(get) = crate::next::checked(get, Source::Ddinter, &mut out.problems) {
+        );
+        if let Some(get) = get {
             calls.push(crate::next::Step::run(
                 StepKind::Disambiguate,
                 &[Source::Ddinter],
@@ -178,7 +193,39 @@ fn offer_forms(query: &DrugGet, out: &mut Outcome, forms: Vec<biodata::DrugInter
             ));
         }
     }
+    if forms.len() > 3 {
+        source.guide(format!(
+            "DDInter lists this pair for {} more forms.",
+            forms.len() - 3
+        ));
+    }
     out.next.splice(..0, calls);
+    status::item(out, true, false, true);
+    true
+}
+
+fn form_call(
+    query: &DrugGet,
+    form: &biodata::DrugInteractionClaim,
+    left: bool,
+    right: bool,
+    problems: &mut Vec<biomcp_types::Problem>,
+) -> Option<DrugGet> {
+    let mut get = query.clone();
+    for (change, partner, drug) in [(left, false, form.anchor()), (right, true, form.partner())] {
+        if change {
+            let name = drug.name.as_ref()?.as_str();
+            let term = if name.contains(" (") && !name.contains(',') {
+                name.to_lowercase()
+            } else {
+                drug.id.to_string()
+            };
+            let term = crate::next::checked(biodata::Text::new(&term), Source::Ddinter, problems)?;
+            get =
+                crate::next::checked(get.for_ingredient(term, partner), Source::Ddinter, problems)?;
+        }
+    }
+    Some(get)
 }
 
 /// No DDInter identity answers the partner and none was refused.
@@ -198,16 +245,14 @@ fn read_interactions(
     leg: &biomcp_fetch::Leg<'_>,
     id: &biodata::DrugId,
     out: &mut Outcome,
-    forms: &mut Vec<biodata::DrugInteractionClaim>,
 ) -> Result<(bool, Option<super::aliases::Aliased>), biomcp_fetch::RequestError> {
-    let mut read = |partner: Option<&str>| {
-        ddinter::interactions_with_forms(
+    let read = |partner: Option<&str>| {
+        ddinter::interactions(
             leg,
             id,
             partner,
             query.section_limit().unwrap_or(5),
             query.section_offset().unwrap_or(0),
-            forms,
         )
     };
     let mut body = read(query.partner().map(|p| p.as_str()))?;

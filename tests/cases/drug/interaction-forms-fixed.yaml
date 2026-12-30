@@ -1,0 +1,48 @@
+{
+  "feature": "drug-ddinter",
+  "story": "An explicit form or ID selects only its own rows.",
+  "verified": "December 30 pair review, with local synthetic DDInter identifiers and public product records.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "lomefloxacin",
+        "interactions",
+        "--partner",
+        "Insulin lispro (protamine)"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 0,
+        "/result/hint": "DDInter's published files give each listed pair a level and no management or mechanism text. A pair with no row is one these files do not list, which does not show the drugs are safe together."
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "DDInter9504",
+        "interactions",
+        "--partner",
+        "lomefloxacin"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 0,
+        "/result/hint": "DDInter's published files give each listed pair a level and no management or mechanism text. A pair with no row is one these files do not list, which does not show the drugs are safe together."
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

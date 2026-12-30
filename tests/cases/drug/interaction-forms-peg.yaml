@@ -1,0 +1,33 @@
+{
+  "feature": "drug-ddinter",
+  "story": "Polyethylene glycol alone retains its own interaction.",
+  "verified": "December 30 pair review, with local synthetic DDInter identifiers and public product records.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "amiodarone",
+        "interactions",
+        "--partner",
+        "MiraLAX"
+      ],
+      "expect": {
+        "/status": "complete",
+        "/page/total": 1,
+        "/result/interactions/data/records/0/level": "Moderate"
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}

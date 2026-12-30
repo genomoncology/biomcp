@@ -1,0 +1,52 @@
+{
+  "feature": "drug-ddinter",
+  "story": "The name without parentheses opens protamine but also reports the plain record.",
+  "verified": "December 30 pair review, with local synthetic DDInter identifiers and public product records.",
+  "replay": "drug/interaction-forms",
+  "steps": [
+    {
+      "run": [
+        "sync",
+        "ddinter"
+      ],
+      "expect": {
+        "/status": "complete"
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "lomefloxacin",
+        "interactions",
+        "--partner",
+        "insulin lispro protamine"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "Insulin lispro lists this pair as Major."
+        }
+      }
+    },
+    {
+      "run": [
+        "get",
+        "drug",
+        "insulin lispro protamine",
+        "interactions",
+        "--partner",
+        "lomefloxacin"
+      ],
+      "expect": {
+        "/status": "partial",
+        "/page/total": 0,
+        "/sources/0/notices/*/message": {
+          "includes": "Insulin lispro lists this pair as Major."
+        }
+      }
+    }
+  ],
+  "live_check": "Synthetic DDInter records for local replay only."
+}
